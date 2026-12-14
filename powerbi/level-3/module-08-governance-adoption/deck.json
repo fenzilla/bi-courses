@@ -1,0 +1,875 @@
+{
+ "course": "powerbi",
+ "courseTitle": "Power BI",
+ "level": 3,
+ "module": 8,
+ "title": "Governance and adoption",
+ "subtitle": "Tenant settings, trust signals, standards and a Center of Excellence for Meridian",
+ "icon": "FaBalanceScale",
+ "slides": [
+  {
+   "type": "title",
+   "notes": "Welcome to Module 8. Up to now in Level 3 you have built the enterprise model, moved it into Fabric, automated refresh and export, and scripted the admin APIs. Today we step back and ask how Meridian keeps all of that trustworthy once forty people are building on it. Governance is not a brake. It is the set of agreements that lets more people do more with data without anyone getting hurt. Sam Kowalczyk has asked for a governance audit of the Meridian tenant, and that is the lab. By the end you will know which tenant settings matter, how endorsement, lineage and audit logs build trust, how to run workspaces and a Center of Excellence, and what the capacity bill actually depends on."
+  },
+  {
+   "type": "agenda",
+   "items": [
+    "Why govern, and the Fabric adoption roadmap",
+    "Admin portal, tenant settings and capacity",
+    "Trust: endorsement, lineage, catalog and audit",
+    "Standards: workspaces, models and reports",
+    "Operating it: CoE, protection, residency and cost",
+    "Lab 8: the Meridian governance audit"
+   ],
+   "notes": "Five lecture sections and a lab, about 65 minutes of talking. Section one is the why: what governance is for and how Microsoft's Fabric adoption roadmap frames it. Section two is the admin portal: the tenant settings that matter most, the capacity metrics app and domains. Section three is about trust signals: endorsement, lineage, impact analysis, the OneLake catalog, Purview and the audit logs you already know how to pull from Module 7. Section four is standards for workspaces, semantic models and reports. Section five covers how to run it: a Center of Excellence, information protection and DLP, data residency and cost. Then the lab, which is an audit of a real or sample tenant, ending in a governance folder of findings and a one-page standards document."
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "Why govern, and the Fabric adoption roadmap",
+   "kicker": "Governance is what makes self-service safe enough to scale",
+   "notes": "Section one. Many analysts hear governance and picture a committee saying no. We start by replacing that picture. Governance at Meridian means Lena can trust a number before she puts it in the board pack, Marcus can find the right store report without asking, and Sam can prove to an auditor who saw what. We will use Microsoft's Fabric adoption roadmap as the frame because it is free, detailed and the vocabulary most Fabric teams share."
+  },
+  {
+   "type": "big_idea",
+   "text": "Governance exists to enable, not to block. Every rule must make it easier to do the right thing than the wrong one.",
+   "attribution": "Course mantra for Module 8",
+   "notes": "Say this slowly, because the whole module hangs on it. A rule that only blocks pushes people into shadow IT: a copy of sales_all.csv in a Downloads folder, a personal workspace shared with a Gmail address. You will find exactly that in the lab data. A rule that enables gives people a faster legitimate path: a certified model with Build permission, a template, office hours. Microsoft's roadmap calls the balance between control and empowerment the central tension of a data culture. When you write the Meridian standards in the lab, test every line against this slide: does it make the right thing easier, or only the wrong thing harder?"
+  },
+  {
+   "type": "cards",
+   "title": "The adoption roadmap in six themes",
+   "cards": [
+    {
+     "icon": "FaBullseye",
+     "heading": "Strategy",
+     "text": "BI strategy aligned to business goals; executive sponsor; measurable adoption objectives"
+    },
+    {
+     "icon": "FaUsers",
+     "heading": "People",
+     "text": "Content ownership and roles: who builds, who consumes, who stewards; business and IT alignment"
+    },
+    {
+     "icon": "FaLightbulb",
+     "heading": "Culture",
+     "text": "Data culture: decisions by evidence, sharing by default, change management"
+    },
+    {
+     "icon": "FaBalanceScale",
+     "heading": "Governance",
+     "text": "Policies, tenant settings, system oversight, auditing, compliance"
+    },
+    {
+     "icon": "FaBook",
+     "heading": "Mentoring",
+     "text": "User enablement: training paths, office hours, documentation, standards"
+    },
+    {
+     "icon": "FaShareAlt",
+     "heading": "Community",
+     "text": "Community of practice, champions network, user support tiers"
+    }
+   ],
+   "notes": "Microsoft's Fabric adoption roadmap is a set of about a dozen articles on Microsoft Learn. We group them into six themes. Strategy: why Meridian invests in BI and who sponsors it; Dana is the executive sponsor. People: who owns content, which the next slide details. Culture: whether a store manager reaches for the dashboard or for a gut feeling. Governance in the narrow sense: tenant settings, oversight and auditing, most of today. Mentoring: how new analysts learn the Meridian way. Community: champions in each department and a place to ask questions. Notice that only one of six themes is technical. Most governance failures are people failures with a technical symptom."
+  },
+  {
+   "type": "table",
+   "title": "Content ownership models",
+   "headers": [
+    "Model",
+    "Who builds",
+    "Who owns the data",
+    "Meridian example",
+    "Risk if unmanaged"
+   ],
+   "rows": [
+    [
+     "Business-led self-service",
+     "Analysts in each department",
+     "The department",
+     "Lena's Finance Sandbox models",
+     "Duplicates, no single truth"
+    ],
+    [
+     "Managed self-service",
+     "IT or CoE owns the model; business builds reports",
+     "Shared, certified",
+     "Thin reports on Meridian Enterprise Model",
+     "Model becomes a bottleneck if under-staffed"
+    ],
+    [
+     "Enterprise (IT-led)",
+     "Central team builds everything",
+     "IT",
+     "Store P&L paginated report",
+     "Slow; business routes around it"
+    ]
+   ],
+   "caption": "The roadmap recommends managed self-service as the default for shared subjects such as Sales.",
+   "colW": [
+    2.2,
+    2.6,
+    2.0,
+    2.9,
+    2.6
+   ],
+   "notes": "The roadmap describes three ownership models. Business-led self-service: departments build their own models and reports; fast, but every department ends up with its own revenue number. Enterprise BI: a central team builds everything; consistent, but slow, and the business routes around it. Managed self-service sits between: a central team owns and certifies the semantic model, the business builds reports on it with Build permission. That is exactly the pattern from Module 1's golden dataset and Module 11 of Level 2's thin reports. Meridian uses all three, deliberately. The lab asks you to find where business-led copies of the Sales data have appeared and decide which should move to managed self-service."
+  },
+  {
+   "type": "cards",
+   "title": "Content delivery scope",
+   "cards": [
+    {
+     "icon": "FaFolderOpen",
+     "heading": "Personal",
+     "text": "My workspace. Exploration only. Never a production report, never shared externally."
+    },
+    {
+     "icon": "FaUsers",
+     "heading": "Team",
+     "text": "A small group, informal. A team workspace with Viewer access, no endorsement needed."
+    },
+    {
+     "icon": "FaSitemap",
+     "heading": "Departmental",
+     "text": "A department relies on it. Prod workspace, Promoted, owner named, refresh monitored."
+    },
+    {
+     "icon": "FaGlobe",
+     "heading": "Enterprise",
+     "text": "Executives or many departments. Certified, pipeline-deployed, labelled, impact-analysed."
+    }
+   ],
+   "notes": "The second roadmap concept you need is delivery scope. Governance effort should scale with how many people depend on the content. A personal exploration needs no review. A team dashboard needs a sensible workspace and a named owner. A departmental report needs Promoted endorsement, a refresh schedule with alerts and a Prod workspace. Enterprise content, like the executive overview Dana opens every Monday, needs everything: certification, pipeline deployment, a sensitivity label, impact analysis before changes. Write this into your standards as tiers, so a champion can say 'this is team scope, you do not need the full checklist'. That is governance enabling rather than blocking."
+  },
+  {
+   "type": "quiz",
+   "question": "Tomás built a Sales report in his personal workspace and shared it with his buying team, who now use it daily. According to the roadmap, what has happened?",
+   "options": [
+    "Nothing wrong: personal workspaces are for sharing",
+    "The delivery scope has grown from personal to team without the governance moving with it",
+    "He has created enterprise BI",
+    "He has violated the enterprise ownership model"
+   ],
+   "answer": 1,
+   "explanation": "Scope grew (people now depend on it) but ownership, refresh monitoring and a proper workspace did not follow. The fix is to move it to a team workspace, not to delete it.",
+   "notes": "Give thirty seconds. The trap is option one, which many analysts believe. The point is the mismatch: content can drift from personal to team to departmental scope while its governance stays at personal level. The right response is not punishment but migration: move the report to a team workspace, name an owner, consider pointing it at the enterprise model. You will meet this exact case in the lab's sample data, including a publish-to-web event from that personal workspace."
+  },
+  {
+   "type": "section",
+   "number": 2,
+   "title": "Admin portal, tenant settings and capacity",
+   "kicker": "The switches that decide what is possible in your tenant",
+   "notes": "Section two is the technical core. The Fabric admin portal holds tenant settings, capacity settings, domains, usage metrics and the audit links. Most analysts never see it, because it needs the Fabric administrator role. You still need to know it, because every 'why can't I do X' question in the lab and in real life ends here. We will tour the portal, then focus on the ten settings that matter most, then the capacity metrics app."
+  },
+  {
+   "type": "bullets",
+   "title": "The Fabric admin portal, pane by pane",
+   "bullets": [
+    "Tenant settings: ~100 switches grouped by area, each Enabled / specific groups / Disabled",
+    "Usage metrics and Admin monitoring workspace: Feature Usage and Adoption report",
+    "Capacity settings: Fabric F SKUs, Premium Per User, admins, workloads",
+    "Domains: group workspaces by business area with delegated settings",
+    "Workspaces, Users, Audit logs (link to Purview), Organizational visuals, Featured content",
+    "Who gets in: Fabric administrator or Power Platform administrator role in Entra"
+   ],
+   "callout": {
+    "heading": "Where",
+    "text": "Settings gear → Admin portal. Students without the role: ask the instructor to screen-share Tenant settings during the demo.",
+    "icon": "FaUserShield"
+   },
+   "notes": "Open the portal from the settings gear in the top right of the Fabric portal. The Tenant settings pane is a long scrolling list with a search box; each setting can be enabled for everyone, enabled for specific security groups with optional exclusions, or disabled. Delegation: some settings can be delegated to capacity admins or domain admins. Usage metrics shows tenant-level adoption, and the Admin monitoring workspace, created automatically for admins, holds the Feature Usage and Adoption report. Capacity settings lists each capacity, its admins and workload toggles. Domains is where you group workspaces by business area. The Audit logs entry sends you to the Purview portal. In the lab you review 25 settings against a checklist, hypothetically if you lack the role."
+  },
+  {
+   "type": "table",
+   "title": "Tenant settings that matter most",
+   "headers": [
+    "Setting",
+    "Meridian value",
+    "Why"
+   ],
+   "rows": [
+    [
+     "Export to Excel / .csv / Download reports",
+     "Excel on; csv and download for authors group",
+     "Downloads bypass RLS; labels protect Excel"
+    ],
+    [
+     "Publish to web",
+     "Disabled",
+     "Anonymous public access, no RLS, no labels"
+    ],
+    [
+     "Guest / external sharing",
+     "Disabled except approved group",
+     "Sharing outside the tenant is a decision"
+    ],
+    [
+     "Certification",
+     "Enabled for MER-BI-Certifiers",
+     "Certified must mean reviewed"
+    ],
+    [
+     "Sensitivity labels (apply, inherit, downstream)",
+     "Enabled",
+     "Protection that travels with exports"
+    ],
+    [
+     "Service principals: Fabric APIs, read-only admin APIs",
+     "Specific group of SPNs",
+     "Automation without personal credentials"
+    ],
+    [
+     "Users can create workspaces",
+     "Specific authors group",
+     "Sprawl is the first symptom"
+    ],
+    [
+     "Copilot and Azure OpenAI",
+     "Pilot group; no cross-geo processing",
+     "Module 9; residency"
+    ],
+    [
+     "Custom visuals: certified only",
+     "Enabled, plus org allow-list",
+     "Uncertified visuals can call out"
+    ],
+    [
+     "R and Python visuals",
+     "Disabled, data-science exception",
+     "Script visuals run code on your data"
+    ]
+   ],
+   "caption": "Full 25-row checklist with defaults and rationale: snippets/tenant_settings_checklist.md",
+   "colW": [
+    4.4,
+    3.6,
+    4.1
+   ],
+   "notes": "These ten settings cover ninety percent of governance incidents. Walk the table. Exports: Excel export is fine because sensitivity labels travel with the workbook; csv and pbix download leak unprotected data, so limit them to authors. Publish to web creates a public URL with no authentication; disable it, or at most allow existing codes. External sharing and guest access should be disabled by default with an approved group. Certification must be restricted to a reviewers group, otherwise the badge is meaningless. The three sensitivity label settings make labels apply, inherit from sources and flow downstream. Service principals need two switches, one for regular APIs and one for the read-only admin APIs your Module 7 scan uses. Workspace creation limited to authors. Copilot restricted to a pilot until Module 9's readiness work is done. Certified-only custom visuals. R and Python visuals off except for data science."
+  },
+  {
+   "type": "cards",
+   "title": "Capacity metrics app and throttling",
+   "cards": [
+    {
+     "icon": "FaTachometerAlt",
+     "heading": "Capacity Metrics app",
+     "text": "Install from AppSource as capacity admin. Shows CU usage by item, operation and user, 14 days of history."
+    },
+    {
+     "icon": "FaClock",
+     "heading": "Smoothing",
+     "text": "Interactive work smoothed over 5 minutes, background jobs over 24 hours. Bursts are allowed; sustained overage is not."
+    },
+    {
+     "icon": "FaExclamationTriangle",
+     "heading": "Throttling stages",
+     "text": "Overage 10 min → interactive delay (20 s). 60 min → interactive rejection. 24 h → background rejection."
+    },
+    {
+     "icon": "FaSearch",
+     "heading": "What to look for",
+     "text": "One semantic model eating most CU; refreshes stacked at 06:00; a heavy DAX query from one report page."
+    }
+   ],
+   "notes": "A Fabric capacity sells capacity units, CU, per second. Every operation consumes CU, and Fabric smooths the consumption: interactive queries over five minutes, background refreshes over twenty-four hours. That is why a big refresh at 06:00 does not knock out the morning's report viewers, as long as the day's total fits. When usage stays above the purchased CU, throttling escalates through stages: after ten minutes of overage, interactive requests are delayed by twenty seconds; after sixty minutes they are rejected; after twenty-four hours background jobs such as refresh are rejected too. The Microsoft Fabric Capacity Metrics app, installed by a capacity admin, shows which items and operations consume CU, with a timepoint drill-through. It is where you find the one duplicated model that costs more than the certified one."
+  },
+  {
+   "type": "bullets",
+   "title": "Fabric domains",
+   "bullets": [
+    "A domain groups workspaces by business area: Sales, Finance, Supply Chain",
+    "Domain admins and contributors; subdomains for finer structure",
+    "Some tenant settings can be delegated to the domain level",
+    "Domain filter in the OneLake catalog: find Sales content in one click",
+    "Default domain for users by security group",
+    "Meridian plan: Retail Sales, Finance, E-commerce, Merchandising, Platform"
+   ],
+   "icon": "FaSitemap",
+   "notes": "Domains are Fabric's answer to data mesh vocabulary. A domain is a logical grouping of workspaces by business area, with its own admins and contributors. Why bother? Three reasons. Discovery: the OneLake catalog can filter by domain, so Lena sees Finance content first. Delegation: a Fabric admin can hand some tenant settings, such as certification, to a domain admin, so the Finance domain can decide who certifies Finance models. Organisation: subdomains let Retail Sales hold Stores and Online. Meridian's plan is five domains that mirror the stakeholders you know: Retail Sales for Marcus, Finance for Lena, E-commerce for Priya, Merchandising for Tomás, and Platform for Sam's shared models. Domains are configured in the admin portal under Domains and need the Fabric administrator role to create."
+  },
+  {
+   "type": "demo",
+   "title": "Reading the tenant settings page",
+   "steps": [
+    "Settings gear → Admin portal → Tenant settings",
+    "Search 'Publish to web'; read the three states and the embed-code option",
+    "Search 'Certification'; show the security group and process URL fields",
+    "Search 'sensitivity'; count the Information protection settings",
+    "Search 'read-only admin'; this is what the Module 7 scan needed",
+    "Open Capacity settings; show the metrics app link"
+   ],
+   "watch_for": [
+    "Setting names drift between releases; use search",
+    "Specific security groups, not individual users",
+    "Export and sharing section is the longest for a reason",
+    "Delegation icons on settings that can go to domain admins"
+   ],
+   "notes": "If the instructor has admin on a training tenant, do this live; otherwise use the screenshots from your own tenant. The teaching point is reading a tenant setting: its state, its security groups, its exceptions and, for some, extra fields such as the certification process URL or the publish-to-web embed-code policy. Show how search beats scrolling, because Microsoft renames settings every few months. Point out that you assign security groups, never individuals; group membership becomes the governance process. End in Capacity settings to show where the metrics app is linked. In the lab, students do this review on paper with the 25-row checklist, so the demo is their reference for what each state looks like."
+  },
+  {
+   "type": "quiz",
+   "question": "A report viewer complains that interactive visuals suddenly show a 20-second delay every morning around 08:30, then recover. Which is the most likely cause?",
+   "options": [
+    "The semantic model lost its endorsement",
+    "The capacity has been in overage for more than 10 minutes and interactive delay throttling has started",
+    "Publish to web was disabled",
+    "The sensitivity label is encrypting the visuals"
+   ],
+   "answer": 1,
+   "explanation": "A consistent 20-second delay is the first throttling stage. Check the Capacity Metrics app timepoint view for what consumed CU before 08:30, often stacked refreshes.",
+   "notes": "A diagnostic question. The twenty-second interactive delay is the signature of the first throttling stage, which begins after ten minutes of sustained overage. The time of day hints at the cause: scheduled refreshes stacked at 06:00 to 08:00 are smoothed over twenty-four hours, but a burst of interactive use on top can tip the capacity over. The Capacity Metrics app's timepoint drill-through shows exactly which items were consuming CU at 08:30. None of the other options affect performance. Students sometimes pick the endorsement option because they conflate trust badges with technical state; endorsement changes nothing about how the model runs."
+  },
+  {
+   "type": "section",
+   "number": 3,
+   "title": "Trust: endorsement, lineage, catalog and audit",
+   "kicker": "How a consumer knows which number to believe, and how an admin knows who did what",
+   "notes": "Section three. Governance produces two kinds of trust. Consumer trust: when Lena opens the OneLake catalog and sees three Sales models, which one should she use? Endorsement, descriptions, lineage and the catalog answer that. Operator trust: Sam needs to know who exported what, which content is stale, which refresh failed. Activity events, the admin scan and Purview audit logs answer that, and Module 7 already gave you the scripts."
+  },
+  {
+   "type": "compare",
+   "title": "Promoted vs Certified",
+   "left_heading": "Promoted",
+   "right_heading": "Certified",
+   "rows": [
+    [
+     "Who can apply",
+     "Anyone with write permission on the item",
+     "Only users in the tenant's Certification security group"
+    ],
+    [
+     "Meaning",
+     "Author says: ready for others to use",
+     "Reviewer says: meets the organisation's standard"
+    ],
+    [
+     "Criteria at Meridian",
+     "Standards sections 2 to 5 met; owner named; refresh scheduled",
+     "Full certification checklist (12+ items), reviewed by a certifier"
+    ],
+    [
+     "Where it shows",
+     "Badge in catalog, Get data picker, lineage view",
+     "Same, plus Certified sorts first in the picker"
+    ],
+    [
+     "Also",
+     "Make discoverable: visible in catalog to those without access",
+     "Master data endorsement exists for Fabric data items"
+    ],
+    [
+     "Revoked when",
+     "Owner leaves, standard changes",
+     "Any checklist item fails at quarterly review"
+    ]
+   ],
+   "notes": "Endorsement is the badge consumers see. Promoted is the author's own statement: this is ready. Anyone with write permission on the item can set it in Settings under Endorsement and discovery. Certified is a reviewer's statement, and only members of the security group named in the Certification tenant setting can apply it; the setting also stores a URL to your certification process, which in the lab is your standards document. Discoverable lets people without access see the item exists and request access. Fabric also has a third endorsement, Master data, for data items that are the authoritative source. In the lab you promote the executive report yourself and certify the enterprise model if your account is in the certifiers group; if not, you record the request, which is itself the correct process."
+  },
+  {
+   "type": "cards",
+   "title": "Finding and understanding content",
+   "cards": [
+    {
+     "icon": "FaProjectDiagram",
+     "heading": "Lineage view",
+     "text": "Workspace View → Lineage. Sources → models → reports → dashboards. Badge and sensitivity on each card."
+    },
+    {
+     "icon": "FaBolt",
+     "heading": "Impact analysis",
+     "text": "Icon on a model's lineage card. Lists downstream items across workspaces and viewer counts. Run it before a rename."
+    },
+    {
+     "icon": "FaSearch",
+     "heading": "OneLake catalog",
+     "text": "Explore tab: every item you can see, filter by domain, endorsement, type. Govern tab: your items' health and recommendations."
+    },
+    {
+     "icon": "FaShieldAlt",
+     "heading": "Microsoft Purview",
+     "text": "Purview hub in Fabric; Data Map scans metadata; Unified Catalog adds glossary and data products; audit log home."
+    }
+   ],
+   "notes": "Four tools, in the order a consumer meets them. Lineage view is a per-workspace switch from list to diagram, showing data sources on the left flowing through semantic models to reports and dashboards, each card wearing its endorsement badge and sensitivity label. Impact analysis is the lightning icon on a semantic model's card: it lists every downstream report and dashboard, including other workspaces, with how many viewers each has, and lets you notify contacts. The OneLake catalog replaced the data hub: the Explore tab searches across the tenant with filters for domain, endorsement and type; the Govern tab, for your own items, surfaces missing descriptions, labels and endorsements. Purview is the enterprise layer: the Purview hub inside Fabric, Data Map scanning Fabric metadata into a tenant-wide catalog, and the audit log we use next."
+  },
+  {
+   "type": "table",
+   "title": "Usage and audit: what to monitor",
+   "headers": [
+    "Signal",
+    "Source",
+    "Threshold",
+    "Action"
+   ],
+   "rows": [
+    [
+     "Stale content",
+     "Admin scan modifiedDateTime; activity ViewReport counts",
+     "No views in 90 days",
+     "Owner confirms or archives"
+    ],
+    [
+     "Oversharing",
+     "Activity ShareReport, PublishToWebReport; scan users list",
+     "Any external recipient; any publish to web",
+     "Revoke, educate, check label"
+    ],
+    [
+     "Refresh failures",
+     "Refresh history; activity RefreshDataset status",
+     "2 consecutive failures",
+     "Alert owner; fix credentials or gateway"
+    ],
+    [
+     "Heavy queries",
+     "Capacity Metrics app; Log Analytics on the workspace",
+     "Top 5 CU consumers weekly",
+     "Tune model or move to aggregation"
+    ],
+    [
+     "Inactive licences",
+     "Activity events vs user roster",
+     "No activity in 60 days",
+     "Reclaim Pro licence"
+    ],
+    [
+     "Duplicate models",
+     "Admin scan datasource paths",
+     "Same Sales source in 2+ models",
+     "Consolidate on certified model"
+    ]
+   ],
+   "caption": "Activity events keep 30 days; Purview audit keeps 180 days (longer with Audit Premium). Archive your extracts.",
+   "colW": [
+    2.3,
+    4.0,
+    2.9,
+    2.9
+   ],
+   "notes": "This table is the lab's Part A and B in one picture. Each row is a signal, where you get it, a threshold that triggers action, and the action. Three sources: the activity events API, which Module 7's script calls one day at a time and which retains only thirty days, so the nightly extract must be archived; the admin scan API, which returns workspaces, items, owners, endorsement, data sources and, with the detailed-metadata setting on, tables and expressions; and Purview audit, the same events kept 180 days in the compliance portal, searchable by admins. Refresh history comes from the dataset refreshes endpoint or the service UI. Heavy queries come from the Capacity Metrics app, or from Azure Log Analytics if the workspace is connected to a workspace. Thresholds are Meridian's starting values; argue about them in the lab."
+  },
+  {
+   "type": "code",
+   "title": "activity_report.py: the shape of the extraction",
+   "language": "Python",
+   "code": "API = \"https://api.powerbi.com/v1.0/myorg/admin/activityevents\"\ndef fetch_day(token, day):\n    # one UTC day per call; follow continuationUri\n    url = (f\"{API}?startDateTime='{day}T00:00:00'\"\n           f\"&endDateTime='{day}T23:59:59'\")\n    out = []\n    while url:\n        page = get_json(url, token)\n        out += page[\"activityEventEntities\"]\n        url = page.get(\"continuationUri\")\n    return out\n\nviews = Counter((e[\"WorkSpaceName\"], e[\"ReportName\"])\n                for e in events if e[\"Operation\"] == \"ViewReport\")",
+   "explain": [
+    "Max window per call is one day; loop over 30 days",
+    "Pages chain through continuationUri",
+    "Group by workspace AND report: Dev, Test and Prod share names",
+    "--dry-run reads snippets/sample_activity.json offline"
+   ],
+   "caption": "snippets/activity_report.py; the admin scan equivalent is snippets/lineage_map.py",
+   "notes": "This is the skeleton of the lab's Part A script, trimmed to fit. The activity events endpoint accepts a start and end time no more than one day apart, so you loop over days and chain pages through continuationUri until it is null. Each event has an Operation such as ViewReport, ExportReport, ShareReport or PublishToWebReport, plus workspace, item, user and operation-specific fields: ExportedArtifactInfo for exports, SharingInformation with recipient emails for shares, an EmbedUrl for publish to web. The counting line shows a subtle point: group by workspace and report name together, because the same report name exists in Dev, Test and Prod. In dry-run mode the script reads a sample file of 198 events over 30 days, so the lab works without a tenant; the live mode needs a token from Module 7's PowerShell step."
+  },
+  {
+   "type": "quiz",
+   "question": "Which endpoint tells you that 'Finance Sales Copy' and 'Meridian Enterprise Model' both load sales_all.csv?",
+   "options": [
+    "GET /admin/activityevents",
+    "POST /admin/workspaces/getInfo with datasourceDetails=True, then GET scanResult",
+    "GET /datasets/{id}/refreshes",
+    "The Capacity Metrics app"
+   ],
+   "answer": 1,
+   "explanation": "The admin scan (workspace info) returns datasourceInstances and each model's datasourceUsages, which is how lineage_map.py finds duplicates. Activity events record actions, not structure.",
+   "notes": "Students confuse the two admin APIs. Activity events answer who did what and when. The admin scan, the getInfo and scanResult pair, answers what exists and how it is wired: workspaces, items, owners, endorsement, data sources and, with detailed metadata enabled, tables, columns, measures and the M expressions. Duplicate detection is a structural question, so it is the scan. Refresh history is per dataset and about timing. The metrics app is about CU consumption. In the lab's Part B you run lineage_map.py over the sample scan and find three duplicate Sales models."
+  },
+  {
+   "type": "section",
+   "number": 4,
+   "title": "Standards: workspaces, models and reports",
+   "kicker": "Written agreements that make the right thing the easy thing",
+   "notes": "Section four turns principles into the one-page standards document you write in the lab. We cover workspace governance, the semantic model and report standard, documentation through TMDL, and the pipeline and roles rules. Each slide here maps to a numbered section of the Meridian-BI-Standards template in the snippets folder, so you can take notes straight into it. Keep asking one question of every rule: could a champion in Finance apply this rule without calling me? If not, the rule is too vague or too clever and needs rewriting before it goes in the document."
+  },
+  {
+   "type": "steps",
+   "title": "Workspace governance rules",
+   "steps": [
+    {
+     "heading": "Naming",
+     "text": "Meridian <Domain> (<Stage>); stage is Dev, Test or Prod. No person's name in a workspace name."
+    },
+    {
+     "heading": "Ownership",
+     "text": "Two Admins minimum, one being a group or service principal. Owner recorded in the workspace description."
+    },
+    {
+     "heading": "Stages",
+     "text": "Dev for building, Test for data checks with a parameter rule, Prod for consumers. Viewers only in Prod."
+    },
+    {
+     "heading": "Pipelines",
+     "text": "Every Prod workspace is the last stage of a deployment pipeline; nothing is published to Prod from Desktop."
+    },
+    {
+     "heading": "Service principal owners",
+     "text": "Prod semantic models are taken over by svc-meridian-bi so refresh survives staff changes."
+    },
+    {
+     "heading": "No personal production",
+     "text": "My workspace content shared with more than two people moves to a team workspace within a month."
+    }
+   ],
+   "notes": "Six workspace rules, each one a line in the standards document. Naming makes stage and domain visible in every picker. Ownership: at least two admins, one of which is a group or service principal, because a workspace with a single human admin who leaves becomes an orphan the Fabric admin must rescue. Stages: Dev, Test and Prod as separate workspaces, exactly as Level 2 Module 11 built them, with a deployment rule in Test. Pipelines: Prod is only ever written by the pipeline, which gives you compare history and a release record. Service principal owners: take over the Prod model with the service principal so refresh credentials do not belong to a person; in the lab's sample scan, six of seven models are owned by individuals. And the My workspace rule, with a grace period so it enables migration rather than punishing sharing."
+  },
+  {
+   "type": "cards",
+   "title": "Semantic model and report standard",
+   "cards": [
+    {
+     "icon": "FaProjectDiagram",
+     "heading": "Star schema",
+     "text": "Facts and dimensions, single-direction filters, hidden keys. BPA rule set clean."
+    },
+    {
+     "icon": "FaCalculator",
+     "heading": "Measure naming",
+     "text": "Title Case business words: Revenue YoY %, Net Revenue. No 'Sum of', no table prefixes."
+    },
+    {
+     "icon": "FaFileAlt",
+     "heading": "Descriptions and folders",
+     "text": "Every visible measure has a one-sentence description and lives in exactly one display folder."
+    },
+    {
+     "icon": "FaPalette",
+     "heading": "Theme and accessibility",
+     "text": "One theme JSON, alt text, tab order, contrast 4.5:1, never colour alone."
+    },
+    {
+     "icon": "FaTachometerAlt",
+     "heading": "Performance budget",
+     "text": "Visuals per page, slowest visual ms, model MB, refresh minutes. Measured, not felt."
+    },
+    {
+     "icon": "FaCode",
+     "heading": "Documentation via TMDL",
+     "text": "Descriptions live in TMDL; the measure dictionary is generated from it on every release."
+    }
+   ],
+   "notes": "The model and report standard has six headings, each of which you already practised somewhere in this course. Star schema from Level 1, enforced by the Best Practice Analyzer rules from Module 5. Measure naming: Title Case, business words, a unit or percent suffix when ambiguous. Descriptions and display folders on every visible measure; Module 5's C# script already generates them. Theme and accessibility from Level 1 Module 10: one theme file, alt text, tab order, contrast. A performance budget with numbers, measured with Performance analyzer, DAX Studio and VertiPaq Analyzer, so arguments about slow reports become comparisons against a budget. And documentation through TMDL: because descriptions are text in the PBIP, the measure dictionary from Level 2 Module 11 can be regenerated by script. The lab template has placeholders for each of these."
+  },
+  {
+   "type": "code",
+   "title": "Documentation lives in the model, not in a wiki",
+   "language": "TMDL",
+   "code": "measure 'Total Revenue' = SUM ( Sales[LineTotal] )\n    formatString: \\$#,0.00;(\\$#,0.00);\\$#,0.00\n    displayFolder: Revenue\n    description: Revenue = SUM of Sales[LineTotal].\n      Grand total $50,613,219.96 (2022-01-01 to 2026-10-31).\n    lineageTag: 3f1c...\n\nmeasure 'Net Revenue' = [Total Revenue] - [Total Refunds]\n    formatString: \\$#,0.00;(\\$#,0.00);\\$#,0.00\n    displayFolder: Revenue\n    description: Total Revenue minus refunds. $47,785,084.45.",
+   "explain": [
+    "description shows as a tooltip in the Data pane and in the catalog",
+    "Reference value in the description makes verification a glance",
+    "displayFolder groups measures for report builders",
+    "measure_dictionary.py (L2 M11) turns these into MEASURES.md"
+   ],
+   "notes": "Here is what the standard looks like in the file. A measure in TMDL carries its format string, display folder and description as indented properties. The description is the governance payload: what the measure means, how it is calculated, and the grand-total reference value from REFERENCE_NUMBERS, so that anyone can check a card in two seconds. Total Revenue is $50,613,219.96; Net Revenue, from Level 2, is $47,785,084.45. Because this is text in Git, a pull request diff shows a description change, the Best Practice Analyzer can fail a build when a description is missing, and the measure dictionary script regenerates documentation on every release. In Part C of the lab you add descriptions in Dev and watch them appear in the catalog and in impact analysis."
+  },
+  {
+   "type": "two_column",
+   "title": "Pipelines and approvals",
+   "left": {
+    "heading": "Deployment pipeline rules",
+    "bullets": [
+     "Three stages mapped to the three workspaces",
+     "Test stage: parameter rule DataFolder → test folder",
+     "Prod stage: data source rule only if sources differ",
+     "Deploy Dev → Test on merge; Test → Prod on release day",
+     "Compare must read Same after every deployment",
+     "Only release managers have pipeline access to Prod"
+    ]
+   },
+   "right": {
+    "heading": "The approval step",
+    "bullets": [
+     "Fabric pipelines have no built-in approval gate",
+     "So: approval is a process plus permissions",
+     "Pull request review before Dev → Test",
+     "Release manager deploys Test → Prod after sign-off",
+     "Record: ticket, approver, date, compare screenshot",
+     "Automate with Azure DevOps approval + deploy API"
+    ]
+   },
+   "notes": "Deployment pipelines from Level 2 Module 11 are the mechanism; here are the rules Meridian wraps around them. Left side: three stages, a parameter rule on DataFolder in Test so Test reads twelve months, data source rules in Prod only when sources actually differ, deploy to Test on merge and to Prod on release day, and the compare indicator must read Same afterwards. Only release managers hold pipeline access to the Prod stage. Right side, the honest part: Fabric deployment pipelines do not have a native approval gate. The approval step is therefore process plus permissions: a reviewed pull request before Test, a release manager who deploys to Prod only after a recorded sign-off, and if you want automation, an Azure DevOps release with an approval that calls the deployment pipelines REST API. In the lab you describe this step and the record it leaves."
+  },
+  {
+   "type": "table",
+   "title": "Workspace roles for the Meridian team",
+   "headers": [
+    "Person",
+    "Dev",
+    "Test",
+    "Prod",
+    "Why"
+   ],
+   "rows": [
+    [
+     "svc-meridian-bi (SPN)",
+     "Admin",
+     "Admin",
+     "Admin",
+     "Pipeline, refresh owner, scripts"
+    ],
+    [
+     "Sam Kowalczyk",
+     "Admin",
+     "Admin",
+     "Admin",
+     "Fabric admin, release manager"
+    ],
+    [
+     "You (analyst)",
+     "Admin",
+     "Member",
+     "Viewer + Build",
+     "Build in Dev; verify in Test; no edits in Prod"
+    ],
+    [
+     "Jordan Lee, Amira Hassan",
+     "Contributor",
+     "Viewer",
+     "Viewer + Build",
+     "Build thin reports, cannot share Prod"
+    ],
+    [
+     "Lena Okafor",
+     "—",
+     "Viewer",
+     "Viewer + Build",
+     "Finance thin reports on the certified model"
+    ],
+    [
+     "Dana, Marcus, Priya, Tomás",
+     "—",
+     "—",
+     "Viewer (via app)",
+     "Consumers; app audience, not workspace"
+    ],
+    [
+     "Regional managers",
+     "—",
+     "—",
+     "Viewer (via app, RLS)",
+     "See own region only"
+    ]
+   ],
+   "caption": "Admin, Member, Contributor, Viewer; Build permission on the semantic model is granted separately or through the app.",
+   "colW": [
+    3.0,
+    1.4,
+    1.4,
+    2.2,
+    4.1
+   ],
+   "notes": "Roles are the enforcement half of the standard. Admin can do everything including delete the workspace and manage access. Member can publish, share and manage permissions of items but not the workspace. Contributor can publish and edit but cannot share or update the app. Viewer can read. Build permission on a semantic model, granted in the model's Manage permissions or through an app, lets someone create a report on it without any workspace role, which is how managed self-service works. The pattern on the slide: humans build in Dev, verify in Test, and nobody except the service principal and the release manager can write to Prod. Consumers get the app, not the workspace, so that sharing is controlled by audiences. This table is Part E of the lab."
+  },
+  {
+   "type": "quiz",
+   "question": "Lena needs to build Finance reports on the certified Meridian Enterprise Model without being able to change it or share it with others. Which combination is right?",
+   "options": [
+    "Member in Prod",
+    "Contributor in Prod",
+    "Viewer in Prod plus Build permission on the model, publishing her reports to a Finance workspace",
+    "Admin in Dev"
+   ],
+   "answer": 2,
+   "explanation": "Viewer plus Build lets her connect Desktop to the model and build thin reports in her own workspace; Member and Contributor would let her edit Prod items.",
+   "notes": "This is the managed self-service pattern expressed as permissions. Lena needs read access plus the Build permission, which is a model-level grant, and she publishes her thin reports to a Finance workspace where she is Admin. Member would let her edit and share Prod items; Contributor could still overwrite the certified model by republishing. Admin in Dev is irrelevant to Prod consumption. Push students to explain why Build is separate from workspace roles: it allows a model to be consumed widely without opening the workspace."
+  },
+  {
+   "type": "section",
+   "number": 5,
+   "title": "Operating it: CoE, protection, residency and cost",
+   "kicker": "The people loop, the protection layer and the bill",
+   "notes": "The last lecture section covers the things that keep governance alive after the launch meeting: a Center of Excellence with champions and office hours, information protection with sensitivity labels and DLP, a short note on data residency, and cost management, because every governance conversation eventually arrives at the capacity invoice. None of this is in the lab as a hands-on step except the labels in Part C, but the standards document in Part D has an ownership section and a review process that assume a CoE exists, and the Part F settings review touches labels, Copilot residency and export protection directly."
+  },
+  {
+   "type": "diagram_flow",
+   "title": "Center of Excellence: hub and spoke",
+   "boxes": [
+    {
+     "icon": "FaUsers",
+     "label": "Intake",
+     "text": "One form or channel for requests; triage weekly"
+    },
+    {
+     "icon": "FaBook",
+     "label": "Enable",
+     "text": "Office hours, training path, templates, standards"
+    },
+    {
+     "icon": "FaProjectDiagram",
+     "label": "Build or coach",
+     "text": "CoE builds enterprise scope; coaches champions on the rest"
+    },
+    {
+     "icon": "FaCheck",
+     "label": "Certify",
+     "text": "Checklist review, endorsement, measure dictionary"
+    },
+    {
+     "icon": "FaChartLine",
+     "label": "Measure",
+     "text": "Adoption metrics, audit findings, feed back to intake"
+    }
+   ],
+   "caption": "Hub: the CoE (Sam, you, one data steward per domain). Spokes: champions in Finance, Retail Ops, E-commerce, Merchandising.",
+   "notes": "A Center of Excellence is a small hub team plus a network of spokes. The hub at Meridian is Sam, you and a data steward per domain; the spokes are champions, one or two per department, who already build reports and now get early access, a private channel and a title. The loop on the slide: intake, a single form or Teams channel where requests arrive, triaged weekly against delivery scope; enablement, weekly office hours, a training path mapped to these three course levels, templates and the standards doc; build or coach, where the hub builds enterprise-scope content and coaches champions to build team and departmental content; certify, the checklist review that produces endorsement; and measure, the adoption and audit metrics from Section 3 that feed the next intake. Office hours are the cheapest, highest-return governance activity you can run."
+  },
+  {
+   "type": "cards",
+   "title": "Information protection, DLP and residency",
+   "cards": [
+    {
+     "icon": "FaLock",
+     "heading": "Sensitivity labels",
+     "text": "Purview labels (General, Confidential, Highly Confidential) applied in Desktop or the service; inherit downstream and into exports."
+    },
+    {
+     "icon": "FaShieldAlt",
+     "heading": "DLP policies",
+     "text": "Purview DLP for Fabric scans semantic models and lakehouses for sensitive info types; policy tips, alerts, restrict access."
+    },
+    {
+     "icon": "FaKey",
+     "heading": "Protection that follows data",
+     "text": "A labelled Excel export is encrypted and watermarked; csv is not. Hence the export settings."
+    },
+    {
+     "icon": "FaGlobe",
+     "heading": "Data residency and multi-geo",
+     "text": "Home region set at tenant creation; Fabric capacities can live in other regions. Check feature parity before moving."
+    }
+   ],
+   "notes": "Information protection is where governance meets compliance. Sensitivity labels come from Microsoft Purview and are applied in Desktop under Home → Sensitivity or in the item's settings in the service; with the three tenant settings from Section 2, labels inherit from sources and flow downstream to reports and exports. A labelled Excel or PDF export carries the label's encryption and watermark; a csv does not, which is why we restricted csv export. DLP policies for Fabric, configured in the Purview portal, scan semantic models and lakehouses for sensitive information types such as credit card numbers or, for Meridian, customer email addresses, and can show a policy tip, raise an alert or restrict access. Data residency, briefly: your tenant has a home region; Fabric multi-geo lets a capacity sit in another region so its data stays there, with some feature limitations. Meridian is US-only today, so a note in the standards is enough."
+  },
+  {
+   "type": "table",
+   "title": "Cost management: what Meridian pays for",
+   "headers": [
+    "Option",
+    "Price (US list, 2026)",
+    "Who needs it",
+    "Governance note"
+   ],
+   "rows": [
+    [
+     "Pro per user",
+     "$14 / user / month",
+     "Authors and viewers on shared capacity",
+     "Minimum for publishing to a shared workspace"
+    ],
+    [
+     "Premium Per User",
+     "$24 / user / month",
+     "Few power users needing XMLA, pipelines, large models",
+     "Content is only viewable by other PPU users"
+    ],
+    [
+     "Fabric F2 pay-as-you-go",
+     "about $263 / month",
+     "Dev and Test workspaces, automation",
+     "Pause when idle; no free viewers"
+    ],
+    [
+     "Fabric F64 reserved",
+     "about $5,000 / month (vs about $8,400 PAYG)",
+     "Prod with free-licence viewers",
+     "Viewers need no Pro; Copilot available"
+    ],
+    [
+     "Pause / resume",
+     "Billed per second while running",
+     "Dev and Test capacities out of hours",
+     "Scripted via Fabric REST API (Module 7)"
+    ],
+    [
+     "Surge protection and autoscale billing",
+     "Caps background CU; Spark autoscale billing",
+     "Noisy workloads",
+     "Prevents one job throttling everyone"
+    ],
+    [
+     "Chargeback",
+     "Capacity Metrics app by workspace or domain",
+     "Finance (Lena) allocates cost",
+     "Domains make the split natural"
+    ]
+   ],
+   "caption": "Prices are list prices to teach the shape of the decision; confirm current pricing before a proposal.",
+   "colW": [
+    2.9,
+    3.0,
+    3.0,
+    3.2
+   ],
+   "notes": "Cost is a governance lever because every decision above has a price. Pro is per user and is still the baseline for publishing to shared workspaces: about fourteen dollars per user per month at 2026 US list price. Premium Per User adds capacity features for a small group, but content in a PPU workspace can only be viewed by PPU users. Fabric capacities are the F SKUs: F2 for a few hundred dollars a month runs Dev, Test and automation and can be paused when idle; F64 is the threshold where viewers need no Pro licence and where Copilot becomes available, roughly eight thousand dollars pay-as-you-go or about five thousand reserved for a year. Pause and resume is billed per second, so scripting Dev and Test capacities off overnight is real money. Surge protection and autoscale billing stop one job from throttling everyone. Chargeback: the Capacity Metrics app reports consumption by workspace, which domains make easy to roll up for Lena."
+  },
+  {
+   "type": "lab",
+   "title": "Lab 8: Meridian governance audit",
+   "summary": "Audit the Meridian tenant (or the sample scan and activity data) and leave behind a governance folder Sam can act on: findings, a lineage map, endorsements and labels, a one-page standards doc, pipeline rules and a tenant settings review.",
+   "tasks": [
+    "A: activity_report.py → top reports, inactive users, exports and publish-to-web",
+    "B: lineage_map.py → duplicates, unendorsed reports, individually owned models",
+    "C: endorse, describe and label in Dev; impact analysis of renaming Total Revenue",
+    "D: write Meridian-BI-Standards.md from the template",
+    "E: pipeline rules, approval step and the workspace roles table",
+    "F: 25-setting tenant review marked compliant / non-compliant"
+   ],
+   "duration": "90 min",
+   "deliverable": "governance/ folder (findings, lineage map, standards, pipeline rules, settings review)",
+   "files": "snippets/ (scripts, sample_activity.json, sample_scan.json, templates)",
+   "notes": "Hand off to the lab. Parts A, B, D, E and F work entirely offline with the sample files; Part C needs the Dev workspace from earlier modules and has an offline alternative using the scan file and the PBIP. The checkpoints quote numbers from the sample data: 198 events, 42 views of Store Performance, 4 inactive users, 2 publish-to-web events, 3 duplicate Sales models, 14 unendorsed reports, 6 individually owned models. Students who run against a live tenant will get different numbers and should record them with the same structure. Remind them that the deliverable is a folder Sam could actually use, not a set of screenshots."
+  },
+  {
+   "type": "summary",
+   "bullets": [
+    "Governance enables: match the effort to the delivery scope, make the right path the easy one",
+    "Ten tenant settings decide most incidents; publish to web, exports, certification and labels first",
+    "Endorsement, lineage, impact analysis and the OneLake catalog are the consumer's trust signals",
+    "Activity events, admin scan and Purview audit are the operator's; archive extracts past 30 days",
+    "Standards: naming, ownership, stages, pipelines, descriptions in TMDL, a measured performance budget",
+    "A CoE with champions and office hours keeps it alive; cost follows every decision"
+   ],
+   "notes": "Six takeaways. Governance is about enabling at the right scope. A handful of tenant settings prevent most incidents. Consumers trust badges, lineage and the catalog; operators trust logs and scans, which must be archived because the API keeps thirty days. Standards are written agreements that a champion can apply alone, with documentation living in the model as TMDL. And the Center of Excellence, especially office hours, is what keeps the standards from becoming a forgotten PDF. Module 9 picks up Copilot, which inherits every governance decision made today: descriptions, endorsement, labels and the Copilot tenant setting."
+  },
+  {
+   "type": "resources",
+   "links": [
+    {
+     "label": "Microsoft Learn: Microsoft Fabric adoption roadmap",
+     "url": "https://learn.microsoft.com/fabric/governance/fabric-adoption-roadmap"
+    },
+    {
+     "label": "Microsoft Learn: Tenant settings index",
+     "url": "https://learn.microsoft.com/fabric/admin/tenant-settings-index"
+    },
+    {
+     "label": "Microsoft Learn: Endorsement",
+     "url": "https://learn.microsoft.com/fabric/governance/endorsement-overview"
+    },
+    {
+     "label": "Microsoft Learn: Track user activities (activity events)",
+     "url": "https://learn.microsoft.com/fabric/admin/track-user-activities"
+    },
+    {
+     "label": "Microsoft Learn: Metadata scanning (admin scan APIs)",
+     "url": "https://learn.microsoft.com/fabric/governance/metadata-scanning-overview"
+    },
+    {
+     "label": "Microsoft Learn: Fabric capacity throttling",
+     "url": "https://learn.microsoft.com/fabric/enterprise/throttling"
+    }
+   ],
+   "notes": "Six references, all on Microsoft Learn so they stay current. The adoption roadmap is the long read for anyone building a CoE. The tenant settings index is the authoritative list of setting names, useful because the labels move. Endorsement overview explains Promoted, Certified and Master data. Track user activities documents the activity events API and its thirty-day retention. Metadata scanning covers the admin scan APIs and the detailed-metadata tenant settings. Throttling documents the overage stages used in Section 2."
+  },
+  {
+   "type": "closing",
+   "title": "Next: Module 9",
+   "text": "Copilot and AI in Power BI — preparing the Meridian model for Copilot, drafting and reviewing DAX, and governing AI features with the settings you reviewed today.",
+   "notes": "Module 9 is Copilot. Everything today feeds it: Copilot reads the descriptions you standardised, respects the endorsement and labels, and is switched on by the tenant setting you reviewed in Part F. Copilot also needs an F2 or larger capacity, which ties back to the cost slide. Bring your governance folder to the next session; the Module 9 lab adds a Copilot readiness section to the standards document and tests Copilot answers against the reference numbers you wrote into your measure descriptions today."
+  }
+ ]
+}

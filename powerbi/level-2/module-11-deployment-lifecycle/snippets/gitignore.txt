@@ -1,0 +1,16 @@
+# Lab 11 Part B: save this as ".gitignore" (no extension) in the root of the project folder.
+# Desktop also writes a .gitignore inside each .Report / .SemanticModel folder; this one is a
+# belt-and-braces copy for the repo root and also keeps stray pbix files out.
+
+# Imported data cache - large, binary, rebuilt on every refresh. Never commit.
+**/.pbi/cache.abf
+
+# Per-machine editor state (window position, last selection). Never commit.
+**/.pbi/localSettings.json
+
+# Binary report files have no place next to a project
+*.pbix
+
+# OS noise
+Thumbs.db
+.DS_Store

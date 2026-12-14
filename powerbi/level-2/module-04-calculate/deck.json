@@ -1,0 +1,499 @@
+{
+  "course": "powerbi",
+  "courseTitle": "Power BI",
+  "level": 2,
+  "module": 4,
+  "title": "DAX III: CALCULATE and filter modifiers",
+  "subtitle": "Filter arguments, ALL and friends, % of total, relationships inside a measure, ranking",
+  "icon": "FaFilter",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 4. Module 3 gave you the two contexts, row context and filter context, and showed how CALCULATE performs context transition. Today we study CALCULATE itself, because it is the only function in DAX that can change the filter context, and almost every non-trivial measure you will ever write is a CALCULATE with the right filter arguments. By the end of this hour you will be able to read a CALCULATE and predict exactly which filters survive, which are replaced and which are added. You will meet the modifier family, ALL, ALLEXCEPT, ALLSELECTED, REMOVEFILTERS, VALUES and KEEPFILTERS, build the three percent-of-total patterns, use the inactive ShipDate relationship from inside a measure, change a relationship's direction on the fly, and rank categories and stores. Marcus Oyelaran, VP Retail Operations, is waiting for a share-and-rank pack, and he wants the percentages to behave sensibly when he clicks a slicer."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "How CALCULATE really works",
+        "Filter modifiers: ALL, ALLEXCEPT, ALLSELECTED, REMOVEFILTERS, VALUES, KEEPFILTERS",
+        "The % of total family",
+        "Relationships inside a measure: USERELATIONSHIP and CROSSFILTER",
+        "Ranking and top N: RANKX and TOPN",
+        "Common mistakes and CALCULATETABLE",
+        "Lab 4: Marcus's share-and-rank pack"
+      ],
+      "notes": "Seven parts, about sixty minutes of lecture. Part one is the precise mechanics of CALCULATE: where filter arguments are evaluated, how they overwrite, and in what order. Get this right and the rest of the module is just vocabulary. Part two is that vocabulary: the six modifiers you will use every week. Part three applies them to the most common business request in reporting, percent of total, in its three flavours. Part four moves relationships into measures with USERELATIONSHIP and CROSSFILTER. Part five is ranking and top N. Part six collects the mistakes we see in every cohort and introduces CALCULATETABLE. Then the lab, where you build Marcus's pack on the Meridian-L2-M03 model. There are five short quizzes; keep the Module 3 file open because we will refer to the matrix you built there."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "How CALCULATE really works",
+      "kicker": "Evaluate the filters, overwrite the context, then run the expression",
+      "notes": "Section one. CALCULATE looks like a small function: an expression and some filter arguments. Its behaviour is small too, but it is easy to describe loosely and then be surprised. We are going to describe it exactly, in four steps, and then we will keep applying the same four steps to every example for the rest of the hour. If you take one thing away from this module, let it be the sentence on this slide: the filter arguments are evaluated first, in the context CALCULATE was called from; they overwrite existing filters on the same columns; and only then is the expression evaluated in the new context. Everything else, every modifier, every pattern, is a consequence of that order."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "The four steps of CALCULATE",
+      "boxes": [
+        {"icon": "FaFilter", "label": "1. Start", "text": "The cell's filter context: rows, columns, slicers, filters pane"},
+        {"icon": "FaCalculator", "label": "2. Evaluate filters", "text": "Each filter argument is evaluated in that original context, independently"},
+        {"icon": "FaExchangeAlt", "label": "3. Context transition", "text": "If there is a row context, the current row becomes filters"},
+        {"icon": "FaLayerGroup", "label": "4. Apply filters", "text": "Same column: replace. New column: add (AND). Modifiers run first"},
+        {"icon": "FaCheck", "label": "5. Evaluate", "text": "The expression runs in the new filter context"}
+      ],
+      "caption": "Filter arguments never see each other, and they never see the filters they are about to replace.",
+      "notes": "Read the boxes left to right. Step one is the context the visual gives you, say Year 2025 on the row and Channel Online on a slicer. Step two: CALCULATE evaluates every filter argument in that original context, independently. This matters: a filter argument cannot see another filter argument, and a FILTER over VALUES sees the original filters, not the new ones. Step three is the context transition you met in Module 3; it only happens when CALCULATE runs in a row context, for example inside SUMX or in a calculated column. Step four: the results are applied. A filter on a column that is already filtered replaces that filter; a filter on a new column is added and combined with AND. Modifiers like ALL, USERELATIONSHIP and CROSSFILTER are applied before the plain filters. Step five, finally, the expression is evaluated. Five boxes, one order, no exceptions."
+    },
+    {
+      "type": "code",
+      "title": "Your first CALCULATE, read with the four steps",
+      "language": "DAX",
+      "code": "Water Sports Revenue =\nCALCULATE (\n    [Total Revenue],\n    Products[Category] = \"Water Sports\"\n)\n\n// Matrix row Category = Camping:\n//   step 2: the filter evaluates to { \"Water Sports\" }\n//   step 4: it REPLACES the Camping filter on Products[Category]\n//   step 5: Total Revenue = 19,838,886.94\n//\n// Matrix row Year = 2025 (no Category filter):\n//   the filter is ADDED: Water Sports in 2025 = 4,634,831.55",
+      "explain": [
+        "Filter on a column that is already filtered: replaced",
+        "Filter on a column that is not filtered: added, AND",
+        "The measure returns 19,838,886.94 on every Category row",
+        "Same number in a card with no filters at all"
+      ],
+      "caption": "Numbers from REFERENCE_NUMBERS.md: Water Sports all years and 2025.",
+      "notes": "Here is the simplest possible CALCULATE and the two situations you will meet. Put this measure in a matrix with Products Category on the rows. On the Camping row the filter context says Category equals Camping. CALCULATE evaluates its filter argument, which is just the set containing Water Sports, and applies it. Same column, so it replaces the Camping filter. Total Revenue runs and returns 19,838,886.94, the Water Sports total, on every single row. Students often expect blank on the Camping row, reasoning that Camping and Water Sports do not overlap. That reasoning describes KEEPFILTERS, which we meet in section two; plain filter arguments overwrite. Now put the same measure in a matrix by Year. There is no Category filter to replace, so the filter is added: on the 2025 row you get Water Sports revenue in 2025, 4,634,831.55. Replace when the column is already filtered, add when it is not. That is the whole rule."
+    },
+    {
+      "type": "compare",
+      "title": "A boolean filter is sugar for FILTER ( ALL ( column ), condition )",
+      "left_heading": "Boolean filter argument",
+      "right_heading": "What the engine actually runs",
+      "rows": [
+        ["Syntax", "Products[Category] = \"Water Sports\"", "FILTER ( ALL ( Products[Category] ), Products[Category] = \"Water Sports\" )"],
+        ["Columns", "Exactly one column, compared with constants", "Any columns; FILTER over a whole table if you need several"],
+        ["Measures", "Not allowed: [Total Revenue] > 1000 is a syntax error", "Allowed: FILTER ( ALL ( Products ), [Total Revenue] > 1000000 )"],
+        ["Existing filters", "Removed on that column (the ALL), then replaced", "You choose: ALL removes, VALUES keeps, raw table keeps"],
+        ["Use when", "A simple condition on one column", "Multi-column, measure-based, or 'keep what is selected' conditions"]
+      ],
+      "notes": "A boolean filter argument like Products Category equals Water Sports is a convenience. Behind the scenes DAX rewrites it as FILTER over ALL of that column with your condition. Once you know that, the restrictions make sense. It can reference exactly one column, because ALL of one column is what the rewrite produces. It cannot reference a measure, because the rewritten FILTER would call a measure for every value of the column and the language designers decided that should be explicit. And it removes any existing filter on that column, because ALL does. When you need two columns, a measure in the condition, or you want to respect what the user has already selected, write the FILTER yourself and pick the table carefully: ALL to start from everything, VALUES to start from what is visible. The lab's Online Revenue measure is a boolean filter; the Top 10 measure in Part D needs a real table filter."
+    },
+    {
+      "type": "table",
+      "title": "Several filter arguments at once",
+      "headers": ["What you write", "Same column?", "What you get"],
+      "rows": [
+        ["Category = \"Water Sports\", Stores[Channel] = \"Online\"", "No", "Both applied, combined with AND; order does not matter"],
+        ["Category = \"Water Sports\", Dates[Year] = 2025", "No", "AND; each argument evaluated independently in the original context"],
+        ["Category = \"Water Sports\", Category = \"Camping\" (one CALCULATE)", "Yes", "Arguments are intersected: no category satisfies both, so BLANK"],
+        ["Outer CALCULATE Category = \"Water Sports\", inner Category = \"Camping\"", "Yes, nested", "The inner CALCULATE overwrites the outer: Camping revenue"],
+        ["ALL ( Products ), Category = \"Camping\"", "Mixed", "Modifier first: all Products filters removed, then Camping applied"],
+        ["KEEPFILTERS ( Category = \"Camping\" ), slicer = Water Sports", "Yes", "Intersect with the outer filter instead of replacing: BLANK"]
+      ],
+      "caption": "Inside one CALCULATE, arguments are ANDed. Nested CALCULATEs overwrite outer ones. Modifiers (ALL, REMOVEFILTERS, USERELATIONSHIP, CROSSFILTER) are applied before plain filters.",
+      "notes": "Most measures use more than one filter argument, so you need the combination rules. Within one CALCULATE, all filter arguments are evaluated in the original context and then intersected. Filters on different columns simply stack: Water Sports and Online gives online Water Sports revenue. Two filters on the same column inside the same CALCULATE are also intersected, which is why asking for Water Sports and Camping at once gives blank: no row has both values. Nesting is different: an inner CALCULATE sees the outer one as its starting context, so its filter on the same column replaces the outer one. Modifiers are special. ALL, REMOVEFILTERS, USERELATIONSHIP and CROSSFILTER are applied before the ordinary filters, whatever position you write them in, so ALL Products followed by Category equals Camping means remove every Products filter, then filter Camping. The last row previews KEEPFILTERS, which turns replace into intersect. Pause on this table; the quiz is next."
+    },
+    {
+      "type": "quiz",
+      "question": "In a matrix row where Products[Category] = \"Camping\", what does CALCULATE ( [Total Revenue], Products[Category] = \"Water Sports\" ) return?",
+      "options": [
+        "BLANK, because Camping and Water Sports do not intersect",
+        "Camping revenue, because the visual's row filter wins over the measure",
+        "Water Sports revenue, $19,838,886.94, because the filter argument replaces the row filter on that column",
+        "Camping plus Water Sports revenue, because filters on the same column are unioned"
+      ],
+      "answer": 2,
+      "explanation": "A plain filter argument on a column that is already filtered replaces the existing filter. The Camping filter is removed and Water Sports applied, so every row shows 19,838,886.94. Option A describes KEEPFILTERS behaviour; options B and D are not how CALCULATE works.",
+      "notes": "Give the room thirty seconds. This is the single most common misconception about CALCULATE, and getting it wrong here is cheap. Ask students to walk through the four steps aloud: the filter argument evaluates to Water Sports; it is on Products Category; the row already filters Products Category to Camping; same column, so replace; evaluate Total Revenue, 19,838,886.94. Then ask what would change if the filter were wrapped in KEEPFILTERS: intersect Camping with Water Sports, empty set, blank. That contrast is the bridge to the next section."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Filter modifiers",
+      "kicker": "ALL, ALLEXCEPT, ALLSELECTED, REMOVEFILTERS, VALUES and KEEPFILTERS",
+      "notes": "Section two is vocabulary, but vocabulary with precise meanings. Each of these six functions changes which filters survive into the expression. Two of them, ALL and VALUES, are also ordinary table functions you can use in iterators and in DAX query view; the others only make sense as CALCULATE arguments. We will go through them on cards, then put them side by side in a table that answers the only question that matters: for a given modifier, which filters survive? Finally we look at KEEPFILTERS, which does not remove anything but changes replace into intersect, and at the difference between filtering a column and filtering a whole table."
+    },
+    {
+      "type": "cards",
+      "title": "The six modifiers",
+      "cards": [
+        {"icon": "FaBroom", "heading": "ALL", "text": "Removes filters from a table or from listed columns. Also a table function: ALL ( Products[Category] ) returns all 7 categories."},
+        {"icon": "FaFilter", "heading": "ALLEXCEPT", "text": "Removes all filters from a table except the listed columns. ALLEXCEPT ( Products, Products[Category] ) keeps the category only."},
+        {"icon": "FaEye", "heading": "ALLSELECTED", "text": "Removes the filters the visual itself added; keeps slicers and page filters. 'Visual total' semantics. Has traps."},
+        {"icon": "FaUndo", "heading": "REMOVEFILTERS", "text": "Same effect as ALL when used as a modifier, but it cannot return a table. Prefer it inside CALCULATE: the name is honest."},
+        {"icon": "FaListOl", "heading": "VALUES", "text": "The visible distinct values of a column, including a blank row if the relationship created one. Keeps the current filter."},
+        {"icon": "FaCompress", "heading": "KEEPFILTERS", "text": "Wraps a filter argument so it intersects the existing filter on that column instead of replacing it."}
+      ],
+      "notes": "Six cards, six jobs. ALL removes filters; given a whole table it removes every filter on every column of that table, given one or more columns it removes only those. ALL is also a table function: ALL of Products Category returns the seven categories regardless of filters, which is what RANKX and the percent-of-parent patterns rely on. ALLEXCEPT is ALL on a table with a short list of columns to keep. ALLSELECTED removes only the filters added by the visual, leaving slicers and page filters in place; it gives you the visual total. REMOVEFILTERS does what ALL does as a modifier and nothing else, which is why Microsoft and the DAX community recommend it inside CALCULATE: a reader never has to wonder whether you meant a table. VALUES returns what is currently visible and so keeps filters; you use it as the table in a FILTER when you want to respect the user's selection. KEEPFILTERS is the odd one out: it changes how a filter is applied."
+    },
+    {
+      "type": "table",
+      "title": "Which filters survive? Matrix by Category, slicer on Channel = Online",
+      "headers": ["Modifier in CALCULATE", "Row filter: Products[Category]", "Slicer: Stores[Channel]", "Usable as a table?"],
+      "rows": [
+        ["(none)", "Kept", "Kept", "n/a"],
+        ["ALL ( Products[Category] )", "Removed", "Kept", "Yes: 7 rows"],
+        ["ALL ( Products )", "Removed, with every other Products column", "Kept", "Yes: 343 rows"],
+        ["ALLEXCEPT ( Products, Products[Brand] )", "Removed; a Brand filter would survive", "Kept", "Yes"],
+        ["REMOVEFILTERS ()", "Removed", "Removed", "No"],
+        ["ALLSELECTED ()", "Removed (added by the visual)", "Kept (outside the visual)", "No"],
+        ["VALUES ( Products[Category] )", "Kept, re-applied", "Kept", "Yes: 1 row here"],
+        ["KEEPFILTERS ( Products[Category] = \"Camping\" )", "Intersected with the row", "Kept", "No"]
+      ],
+      "caption": "Same scenario on every row: a matrix with Products[Category] on rows and a Channel slicer set to Online.",
+      "notes": "This table is the one to screenshot. Fix a scenario: a matrix with Category on the rows and a slicer on Channel set to Online. Now ask of each modifier, does the row's Category filter survive, and does the slicer's Channel filter survive? ALL of the Category column removes the row filter and nothing else. ALL of the Products table removes it too, plus any Brand or Subcategory filters, but Channel is on Stores, so it survives. ALLEXCEPT is ALL Products with named survivors. REMOVEFILTERS with no arguments removes everything in the model, including the slicer, which is what you want for a grand total. ALLSELECTED with no arguments removes what the visual added, the Category row, and keeps what came from outside, the slicer. VALUES keeps everything. KEEPFILTERS intersects. The last column reminds you which of these you can also hand to an iterator or to RANKX: ALL, ALLEXCEPT and VALUES return tables; REMOVEFILTERS and the no-argument ALLSELECTED do not."
+    },
+    {
+      "type": "code",
+      "title": "KEEPFILTERS: intersect instead of overwrite",
+      "language": "DAX",
+      "code": "// Overwrite: ignores any Category slicer\nWater Sports Revenue =\nCALCULATE ( [Total Revenue], Products[Category] = \"Water Sports\" )\n\n// Intersect: respects the Category slicer\nWater Sports Revenue (Keep) =\nCALCULATE (\n    [Total Revenue],\n    KEEPFILTERS ( Products[Category] = \"Water Sports\" )\n)\n\n// Slicer = Camping:            19,838,886.94   vs   BLANK\n// Slicer = Camping + Water Sports: 19,838,886.94   vs   19,838,886.94\n// No slicer:                    19,838,886.94   vs   19,838,886.94",
+      "explain": [
+        "Without KEEPFILTERS the slicer selection is replaced",
+        "With KEEPFILTERS the two filters are intersected",
+        "Camping ∩ Water Sports is empty, so BLANK",
+        "Use it when a fixed filter must still honour the user's choice"
+      ],
+      "notes": "Two measures, one difference. The first is the plain overwrite you already know: whatever the user picks in a Category slicer, the measure returns the Water Sports total. Sometimes that is what you want, a fixed reference number. The second wraps the filter argument in KEEPFILTERS. Now the filter is intersected with whatever is already on Products Category. If the slicer says Camping, the intersection of Camping and Water Sports is empty, and the measure returns blank. If the slicer includes Water Sports, the intersection is Water Sports and both measures agree. With no slicer, both agree too. So KEEPFILTERS only changes the answer when the user has filtered the same column to something that excludes your value. Marcus's lab has exactly this: a Water Sports card that should go blank when he slices to Camping, because a Water Sports number on a Camping page would mislead."
+    },
+    {
+      "type": "compare",
+      "title": "Table filters: FILTER over a table vs over VALUES or ALL of a column",
+      "left_heading": "FILTER over the whole fact table",
+      "right_heading": "FILTER over VALUES ( column ) or ALL ( column )",
+      "rows": [
+        ["Example", "FILTER ( Sales, Sales[Discount] > 0.2 )", "FILTER ( ALL ( Products[Category] ), [Total Revenue] > 5000000 )"],
+        ["Rows evaluated", "169,502 order lines", "7 categories"],
+        ["Columns filtered", "Every column of Sales and, via the expanded table, its dimensions", "Only the column you named"],
+        ["Existing filters", "FILTER ( Sales ) keeps them; FILTER ( ALL ( Sales ) ) drops them all", "VALUES keeps them; ALL removes them on that column"],
+        ["Performance", "Slow: a 169,502-row table becomes the filter", "Fast: a tiny column filter"],
+        ["Rule", "Only when the condition truly needs several fact columns", "Default choice: filter columns, not tables"]
+      ],
+      "notes": "When you write your own FILTER as a CALCULATE argument you choose what table to filter, and that choice has two consequences. First, scope. Filtering the Sales table filters every column of Sales, and because the expanded Sales table includes every related dimension column, it filters those too. A FILTER over one column filters that column only. Second, cost. FILTER over Sales evaluates the condition on 169,502 rows and then hands a 169,502-row table to the engine as a filter; FILTER over ALL of Products Category evaluates seven rows. The guidance is simple: filter columns, not tables, and use VALUES when you want to respect the user's current selection and ALL when you want to start from everything. The genuine exception is a condition that needs two or more columns of the same row, like Quantity times UnitPrice above a threshold; then filter the table, and we will look at the cost of that in Module 9."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus wants a measure that always returns company-wide revenue, whatever the user slices or which row it sits on. Which filter argument states that intention most clearly?",
+      "options": [
+        "ALL ( Sales )",
+        "REMOVEFILTERS ()",
+        "ALLSELECTED ()",
+        "VALUES ( Sales[LineTotal] )"
+      ],
+      "answer": 1,
+      "explanation": "REMOVEFILTERS with no arguments removes every filter in the model and cannot be mistaken for a table. ALL ( Sales ) also works, because the expanded Sales table reaches every dimension, but it reads as a table and hides the intent. ALLSELECTED keeps slicers; VALUES keeps everything.",
+      "notes": "Thirty seconds. Two answers would produce the right number, and that is the teaching point. ALL of Sales removes filters on the expanded Sales table, which includes Products, Stores, Customers and Dates through the relationships, so it does return the grand total. But a reader has to know about expanded tables to see that, and if a second fact table or a disconnected slicer table is added later, the behaviour changes silently. REMOVEFILTERS with no arguments says exactly what it does, every time. ALLSELECTED is wrong because it respects slicers, and VALUES is wrong because it respects everything. In the lab, the percent of grand total measure uses REMOVEFILTERS for exactly this reason."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "The % of total family",
+      "kicker": "Grand total, parent total, visual total: three denominators, three modifiers",
+      "notes": "Section three applies what we have learned to the most frequent request in business reporting: what share is this of the total? The question hides a second one, total of what? Of the whole company, which never moves. Of the parent row, the year or the region, so that each group sums to one hundred percent. Or of whatever is currently on the screen, so that the visible rows add up to one hundred. Each answer is one CALCULATE with one modifier, and once you have seen the three side by side you will never again wonder why a percentage column does not add up. We will use the Meridian year-by-category numbers from the reference file so that you can check every cell."
+    },
+    {
+      "type": "code",
+      "title": "Three denominators, three measures",
+      "language": "DAX",
+      "code": "% of Grand Total =\nDIVIDE ( [Total Revenue],\n    CALCULATE ( [Total Revenue], REMOVEFILTERS () ) )\n\n% of Year (parent) =\nDIVIDE ( [Total Revenue],\n    CALCULATE ( [Total Revenue], ALL ( Products[Category] ) ) )\n\n% of Visual Total =\nDIVIDE ( [Total Revenue],\n    CALCULATE ( [Total Revenue], ALLSELECTED () ) )\n\n// Numerator: the cell. Denominator: same measure, fewer filters.",
+      "explain": [
+        "Grand total: remove every filter, including slicers",
+        "Parent: remove only the child column; the parent filter stays",
+        "Visual total: remove what the visual added, keep slicers",
+        "Always DIVIDE, so an empty denominator gives BLANK, not an error"
+      ],
+      "notes": "Every percent-of-total measure has the same shape: the measure in the current cell, divided by the same measure evaluated with some filters removed. The only design decision is which filters. For the grand total, remove all of them with REMOVEFILTERS and no arguments; the denominator is 50,613,219.96 wherever the measure sits. For percent of parent in a matrix with Year on rows and Category on columns, remove the child, Category, and keep Year, so ALL of Products Category; every year row then sums to one hundred percent. If the hierarchy were Category then Subcategory inside Products, you would use ALLEXCEPT Products, Products Category, which the lab does. For visual total, ALLSELECTED removes what the visual added and respects the slicers, so the visible rows add up to one hundred. Note the DIVIDE: when a slicer leaves nothing, the denominator is blank and DIVIDE returns blank instead of an error."
+    },
+    {
+      "type": "table",
+      "title": "Worked matrix: Year by Category, Year slicer = 2024 and 2025",
+      "headers": ["Year", "Category", "Revenue", "% grand", "% of year", "% visual"],
+      "rows": [
+        ["2024", "Water Sports", "3,977,702.49", "7.86%", "38.01%", "17.85%"],
+        ["2024", "Camping", "1,543,795.22", "3.05%", "14.75%", "6.93%"],
+        ["2024", "Accessories", "602,224.04", "1.19%", "5.75%", "2.70%"],
+        ["2024", "All categories", "10,465,846.94", "20.68%", "100.00%", "46.97%"],
+        ["2025", "Water Sports", "4,634,831.55", "9.16%", "39.23%", "20.80%"],
+        ["2025", "Camping", "1,718,974.56", "3.40%", "14.55%", "7.71%"],
+        ["2025", "Accessories", "678,701.53", "1.34%", "5.74%", "3.05%"],
+        ["2025", "All categories", "11,815,659.61", "23.35%", "100.00%", "53.03%"],
+        ["Both", "All categories", "22,281,506.55", "44.03%", "100.00%", "100.00%"]
+      ],
+      "caption": "Revenue from REFERENCE_NUMBERS.md (year × category). % grand ÷ 50,613,219.96; % of year ÷ the year total; % visual ÷ 22,281,506.55, the two selected years.",
+      "colW": [0.9, 2.3, 2.2, 1.6, 1.6, 1.6],
+      "notes": "Here is the matrix the demo builds, reduced to three categories so it fits. Read Water Sports 2025 across. Revenue 4,634,831.55 straight from the reference table. Percent of grand total divides by the company total, 50,613,219.96, giving 9.16 percent; this never changes whatever is sliced. Percent of year divides by the 2025 total, 11,815,659.61, giving 39.23 percent; the All categories row for each year reads one hundred percent, which is your check that the parent filter survived. Percent of visual total divides by the sum of the two selected years, 22,281,506.55, giving 20.80 percent; the bottom row reads one hundred percent, and the two year subtotals, 46.97 and 53.03, sum to one hundred. Now imagine clearing the Year slicer: the percent grand column does not move, percent of year does not move, and percent visual changes on every row because its denominator becomes the grand total. If a student's percent grand column moves with a slicer, they wrote ALLSELECTED or ALL on one column where they meant REMOVEFILTERS."
+    },
+    {
+      "type": "demo",
+      "title": "Build the share matrix live",
+      "steps": [
+        "Matrix: Dates[Year] on Rows, Products[Category] on Columns, Total Revenue in Values",
+        "Add % of Grand Total; every cell is divided by 50,613,219.96",
+        "Add % of Year (parent); each row's total reads 100.00%",
+        "Add a slicer on Dates[Year]; select 2024 and 2025",
+        "Add % of Visual Total and watch it rescale to the two years",
+        "Edit the measure: swap ALLSELECTED () for ALL () and compare",
+        "Clear the slicer; only % of Visual Total changes"
+      ],
+      "watch_for": [
+        "% of Year total column reads 100.00% on every row",
+        "% of Grand Total ignores the slicer; % of Visual Total follows it",
+        "Water Sports 2025 reads 9.16% / 39.23% / 20.80%",
+        "Percentage format, 2 decimals, or you will see 0.0916"
+      ],
+      "notes": "Do this slowly and narrate the denominator each time. Build the matrix first with only Total Revenue and let the room confirm the 2025 row total of 11,815,659.61. Add percent of grand total and point at a cell: this is the cell divided by the company total. Add percent of year and point at the row totals reading one hundred percent; that is the proof that Year survived and Category did not. Now add the Year slicer, select 2024 and 2025, and add percent of visual total; the year subtotals read 46.97 and 53.03 percent. The instructive moment is step six: edit the visual total measure, replace ALLSELECTED with ALL and no arguments, and the column snaps to the grand total values; the slicer is being ignored. Swap it back. Finally clear the slicer and observe that only the visual total column moves. Students repeat all of this in Lab Part A with Category on rows."
+    },
+    {
+      "type": "bullets",
+      "title": "ALLSELECTED: powerful, and easy to misuse",
+      "bullets": [
+        "Plain meaning: remove the filters this visual added, keep slicers and page filters",
+        "Technical meaning: restore the filters of the outermost iteration (shadow filter context)",
+        "In a calculated column there is no visual and no iteration: it behaves like ALL",
+        "Inside SUMX or RANKX the 'visual' becomes the iterator's row: wrong totals",
+        "Fine at the top level of a measure that goes straight into a visual",
+        "Do not reuse an ALLSELECTED measure as a building block inside other measures"
+      ],
+      "callout": {
+        "heading": "Rule of thumb",
+        "text": "Use ALLSELECTED once, at the top of a measure that is displayed directly. If you find it inside an iterator or a calculated column, rewrite with ALL or ALLEXCEPT.",
+        "icon": "FaExclamationTriangle"
+      },
+      "notes": "ALLSELECTED is the modifier most likely to produce a plausible-looking wrong number. Its everyday meaning is fine: remove the filters the visual itself applied, keep everything the user set from outside. The exact definition is more technical: ALLSELECTED restores the filter context that was active at the outermost iteration, called the shadow filter context. Two consequences follow. In a calculated column there is no visual and no iteration, so ALLSELECTED has nothing to restore and behaves like ALL; students who try to compute a share in a column get the grand-total share and blame the data. Inside an iterator such as SUMX or RANKX, the current iteration becomes the shadow context, so ALLSELECTED restores the iterator's row instead of the visual, and totals double or collapse. The rule: use it once, at the top level of a measure that is placed directly on a visual, and never as a building block that other measures or iterators call."
+    },
+    {
+      "type": "quiz",
+      "question": "A matrix has Products[Category] on rows and a slicer on Stores[Channel] set to Online. Which denominator makes Water Sports read 39.20%, its share of all company revenue, regardless of the slicer?",
+      "options": [
+        "CALCULATE ( [Total Revenue], ALLSELECTED () )",
+        "CALCULATE ( [Total Revenue], ALL ( Products[Category] ) )",
+        "CALCULATE ( [Total Revenue], REMOVEFILTERS () )",
+        "CALCULATE ( [Total Revenue], VALUES ( Products[Category] ) )"
+      ],
+      "answer": 2,
+      "explanation": "39.20% is Water Sports ÷ total company revenue, so every filter must go, including the Channel slicer: REMOVEFILTERS (). ALL ( Products[Category] ) keeps the Online filter and gives Water Sports' share of online revenue (42.74%); ALLSELECTED also keeps the slicer; VALUES keeps everything and returns 100%.",
+      "notes": "Thirty seconds, then discuss. The trap is option B, which many students pick because it removes the row filter. It does, but the Channel slicer survives, so the denominator becomes online revenue, 21,886,208.83, and Water Sports reads 42.74 percent, its share of the online business, not 39.20. That is a perfectly good measure, just not the one asked for. Option A keeps the slicer too. Option D keeps the Category row filter, so numerator and denominator are identical and every row reads one hundred percent. Only REMOVEFILTERS with no arguments clears the slicer and the row and gives 19,838,886.94 divided by 50,613,219.96."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Relationships inside a measure",
+      "kicker": "USERELATIONSHIP picks the path; CROSSFILTER changes the direction",
+      "notes": "Section four. So far every filter argument has changed which values are filtered. Two modifiers change how filters travel instead. USERELATIONSHIP activates an inactive relationship for the duration of one CALCULATE, which is how a single Dates table serves order date, ship date, return date, target date and snapshot date without five copies of the calendar. CROSSFILTER changes the direction of a relationship, or switches it off, again only for that one CALCULATE, which lets you solve a grain or direction problem in one measure instead of changing the model for every report. Both are modifiers, so they are applied before ordinary filter arguments, and both need a relationship that already exists in the model."
+    },
+    {
+      "type": "diagram_star",
+      "title": "One Dates table, five roles",
+      "center": {"label": "Dates", "text": "Marked date table, 1,826 rows"},
+      "satellites": [
+        {"label": "Sales[OrderDate]", "text": "Active: the default path"},
+        {"label": "Sales[ShipDate]", "text": "Inactive, dashed line in Model view"},
+        {"label": "Returns[ReturnDate]", "text": "Active"},
+        {"label": "Targets[TargetDate]", "text": "Active, first of month"},
+        {"label": "Inventory[SnapshotDate]", "text": "Active, month end"}
+      ],
+      "caption": "Only one active path may exist between two tables. Sales has two date columns, so one relationship must be inactive; USERELATIONSHIP switches it on for one measure.",
+      "notes": "This is the Meridian-L2-M03 model you open in the lab. Dates sits in the middle with five relationships. Four are active because each of those facts has a single date column. Sales has two, OrderDate and ShipDate, and Power BI allows only one active relationship between any two tables, so in Module 1 you made ShipDate inactive; it shows as a dashed line in Model view. Every ordinary measure uses OrderDate. When Priya or Marcus asks for revenue by the month goods shipped, you do not add a second Dates table and you do not flip the active relationship; you write one measure with USERELATIONSHIP. The data dictionary tells you what to expect: store sales ship the same day, so for stores the two measures agree exactly; WEB orders ship zero to seven days later, average 2.29 days, so online revenue shifts between months, and some late-October 2026 orders ship into November, a month with no order revenue at all."
+    },
+    {
+      "type": "code",
+      "title": "USERELATIONSHIP: activate the ShipDate path for one measure",
+      "language": "DAX",
+      "code": "Revenue by Ship Date =\nCALCULATE (\n    [Total Revenue],\n    USERELATIONSHIP ( Sales[ShipDate], Dates[Date] )\n)\n\n// Both columns must already be related (inactive is fine).\n// The OrderDate relationship is switched off for this CALCULATE.\n// Store sales: ShipDate = OrderDate, so no difference.\n// WEB: 0-7 day lag, average 2.29 days; every month differs.\n// Largest monthly WEB difference: 46,059.26 (Sep 2026).\n// Nov 2026 shows 34,992.01 of shipped revenue and no orders.",
+      "explain": [
+        "A modifier: applied before any plain filter argument",
+        "Works with a filter on Dates[Year], Dates[YearMonth], a slicer, anything",
+        "The inactive relationship must exist in Model view",
+        "Name the measure so the date role is obvious"
+      ],
+      "notes": "The measure is four lines. USERELATIONSHIP names the two columns of an existing relationship; the relationship may be inactive, and for the duration of this CALCULATE it becomes the active path between Sales and Dates while the OrderDate path is suspended. Whatever filter sits on Dates, a year on a row, a month on a column, a slicer, now reaches Sales through ShipDate. Because it is a modifier it is applied before any ordinary filter argument you add. The comments give the checkpoints: physical stores ship the same day, so Revenue by Ship Date equals Total Revenue for them; the WEB store ships zero to seven days after the order, average 2.29 days, so its monthly numbers differ in every one of the 58 months, with the largest gap, 46,059.26, in September 2026, and 34,992.01 of revenue landing in November 2026 where there are no orders. Name such measures with the role in the name, or a report builder will mix them up."
+    },
+    {
+      "type": "cards",
+      "title": "CROSSFILTER: change a relationship's direction for one measure",
+      "cards": [
+        {"icon": "FaExchangeAlt", "heading": "Both", "text": "Temporarily bidirectional, so Products[Category] on a matrix reaches the Category table and therefore Targets. The model stays untouched."},
+        {"icon": "FaRoute", "heading": "OneWay", "text": "Force single direction from the one side to the many side, even if the model relationship is set to Both."},
+        {"icon": "FaBolt", "heading": "None", "text": "Switch the relationship off. CROSSFILTER ( Sales[ProductID], Products[ProductID], None ) makes Revenue ignore every Products filter."},
+        {"icon": "FaBook", "heading": "Rules", "text": "Only on relationships that exist. A modifier: runs before plain filters. Prefer it over setting Both in the model, which risks ambiguity."}
+      ],
+      "notes": "CROSSFILTER takes the two columns of an existing relationship and a direction: Both, OneWay or None. Both is the one you will use. Remember the Targets problem from Module 1: Targets relates to the small Category table, and Products relates to Category too, one Category to many Products. If a matrix uses Products Category on its rows, the filter sits on Products and cannot travel up to Category, so Target Revenue shows the same grand total on every row. You could set the relationship to bidirectional in the model, with the ambiguity risks we discussed. Or you write Target Revenue via Products with CROSSFILTER Both and leave the model alone. OneWay is the reverse, forcing single direction when a model relationship is bidirectional. None switches a relationship off: revenue with the Sales to Products relationship set to None ignores every Products filter, a quick way to show the company total on a product page without touching anything else."
+    },
+    {
+      "type": "quiz",
+      "question": "Priya needs online revenue by the month goods shipped, and the model already has the inactive Sales[ShipDate] → Dates[Date] relationship. What should you do?",
+      "options": [
+        "Make the ShipDate relationship active and the OrderDate relationship inactive",
+        "Keep ShipDate inactive and write a dedicated measure with USERELATIONSHIP ( Sales[ShipDate], Dates[Date] )",
+        "Add a second active relationship; two active paths are allowed when the columns differ",
+        "Write CALCULATE ( [Total Revenue], CROSSFILTER ( Sales[ShipDate], Dates[Date], Both ) )"
+      ],
+      "answer": 1,
+      "explanation": "USERELATIONSHIP activates the inactive relationship for one CALCULATE, so every other measure keeps using OrderDate. Flipping the active relationship breaks all existing measures; two active paths between two tables are not allowed; CROSSFILTER changes direction, not which relationship is active.",
+      "notes": "Thirty seconds. Option A is tempting to someone who has not heard of USERELATIONSHIP, and it is the real-world mistake: every existing measure silently switches to ship date. Option C is simply not permitted; Power BI refuses a second active relationship between the same two tables, which is why the ShipDate line is dashed in the first place. Option D confuses the two modifiers: CROSSFILTER changes direction on a relationship and cannot activate an inactive one. Option B is the pattern, and it is a PL-300 favourite: role-playing dimension, one physical table, inactive relationships, USERELATIONSHIP in a measure."
+    },
+    {
+      "type": "section",
+      "number": 5,
+      "title": "Ranking and top N",
+      "kicker": "RANKX needs ALL to see the competition; TOPN returns a table you can filter with",
+      "notes": "Section five. Marcus wants to know which category is first and which store leads each region, and he wants a single number for the top ten products. Both needs come back to the same idea: to rank a row you must be able to see the other rows, and in a matrix cell the filter context has hidden them. ALL and ALLEXCEPT bring them back, which is why RANKX almost always has an ALL as its first argument. TOPN works the other way round: it returns the top N rows as a table, and CALCULATE accepts a table as a filter, so revenue of the top ten is one CALCULATE with a TOPN inside."
+    },
+    {
+      "type": "code",
+      "title": "RANKX and TOPN on the Meridian model",
+      "language": "DAX",
+      "code": "Category Rank =\nRANKX ( ALL ( Products[Category] ), [Total Revenue] )\n\nStore Rank in Region =\nRANKX ( ALLEXCEPT ( Stores, Stores[Region] ), [Total Revenue] )\n\nTop 10 Products Revenue =\nCALCULATE (\n    [Total Revenue],\n    TOPN ( 10, ALL ( Products ), [Total Revenue] )\n)\n\n// Water Sports = 1, Camping = 2 ... Accessories = 7\n// Top 10 products = 6,881,731.20, 13.60% of all revenue",
+      "explain": [
+        "RANKX iterates the table, evaluates the measure per row via context transition",
+        "ALL ( column ): rank among all 7 categories, not just the visible one",
+        "ALLEXCEPT keeps Region: rank among the stores of the same region",
+        "TOPN returns a 10-row table; CALCULATE uses it as a filter on Products"
+      ],
+      "notes": "Three measures from the lab. Category Rank: RANKX takes a table and an expression. It iterates the table, evaluates the expression for each row with context transition, so Total Revenue becomes that category's revenue, and then finds where the current cell's value sits in that list. The table must be ALL of the column, otherwise in a Category row the only visible category is the current one and everything ranks first; the quiz revisits this. Water Sports ranks one with 19.8 million and Accessories seven with 2.8 million. Store Rank in Region uses ALLEXCEPT to remove the Store filter but keep Region, so the competition is the stores in the same region; Grand Rapids is first in Central, Colorado Springs in Mountain, Boston in East and Flagstaff in West. Top 10 Products Revenue: TOPN returns the ten highest-revenue product rows out of ALL Products as a table, and CALCULATE applies that table as a filter, giving 6,881,731.20, or 13.6 percent of revenue."
+    },
+    {
+      "type": "bullets",
+      "title": "RANKX and TOPN: the details that bite",
+      "bullets": [
+        "RANKX ( table, expr, [value], [order], [ties] ): default order is DESC, ties Skip",
+        "The table must be ALL or ALLSELECTED of what you rank, or every row ranks 1",
+        "Blank measures rank last: wrap in IF ( NOT ISBLANK ( [Total Revenue] ), RANKX ( ... ) )",
+        "Total row: RANKX returns 1; blank it with IF ( ISINSCOPE ( Products[Category] ), ... )",
+        "TOPN ( n, table, orderBy, [order] ) returns a table; ties can return more than n rows",
+        "Sum the top N: CALCULATE ( [Total Revenue], TOPN ( ... ) ) or SUMX ( TOPN ( ... ), ... )"
+      ],
+      "notes": "A few details save an hour of debugging. RANKX's optional arguments: the third lets you rank a different value than the expression, the fourth is the sort order, descending by default, and the fifth controls ties, Skip by default, meaning two stores tied at second leave third empty, or Dense. Blank measures are ranked as if they were zero, so a store that opened in 2025 ranks last for 2022; usually you want blank, so test with ISBLANK first. At the total row of a matrix the current category is every category, and RANKX happily returns one; ISINSCOPE on the ranking column lets you blank the total. TOPN returns a table, which is why it works as a CALCULATE filter, and it returns all tied rows at the boundary, so eleven rows are possible when the tenth and eleventh are equal. Sum over the top N either with CALCULATE and the TOPN as a filter or with SUMX over the TOPN table; Module 5 goes deeper on the second."
+    },
+    {
+      "type": "two_column",
+      "title": "'Ignore the slicer' patterns",
+      "left": {
+        "heading": "How to ignore a filter",
+        "bullets": [
+          "One column: REMOVEFILTERS ( Stores[Channel] )",
+          "One table: REMOVEFILTERS ( Stores )",
+          "Everything: REMOVEFILTERS ()",
+          "Everything except a grouping: ALLEXCEPT ( Stores, Stores[Region] )",
+          "A relationship: CROSSFILTER ( ..., None )",
+          "The opposite, honour it inside a fixed filter: KEEPFILTERS"
+        ]
+      },
+      "right": {
+        "heading": "Where Meridian needs it",
+        "bullets": [
+          "A target line that stays fixed while actuals follow the slicer",
+          "Grand-total denominators for shares",
+          "A 'company average' reference bar beside each store",
+          "Store Rank in Region: ignore Store, keep Region",
+          "Revenue All Categories on a category page",
+          "A fixed Water Sports card that goes blank off-topic (KEEPFILTERS)"
+        ]
+      },
+      "notes": "Everything in this module can be read as an answer to one request from a stakeholder: make this number ignore that slicer. The left column is the toolbox, from narrow to wide. REMOVEFILTERS on a column ignores just that slicer. On a table it ignores every filter from that dimension. With no arguments it ignores everything, which is what the grand total needs. ALLEXCEPT ignores a table except the grouping you want to keep, the store-within-region pattern. CROSSFILTER None ignores a whole relationship. And KEEPFILTERS is the opposite tool, for when a fixed filter must still respect the user. The right column lists where Marcus's pack uses each: fixed target lines, share denominators, company averages, in-region ranks, a Revenue All Categories measure that stays put on a category page, and the Water Sports card. When you get a request, find it on the right, then pick the tool on the left."
+    },
+    {
+      "type": "quiz",
+      "question": "Category Rank = RANKX ( VALUES ( Products[Category] ), [Total Revenue] ) shows 1 on every row of a matrix by Category. Why?",
+      "options": [
+        "RANKX ranks descending by default, so the first row is always 1",
+        "VALUES returns only the current row's category, so each category is ranked against itself; use ALL ( Products[Category] )",
+        "Total Revenue is blank in that context, and blanks rank first",
+        "RANKX requires the optional third argument to compare across rows"
+      ],
+      "answer": 1,
+      "explanation": "In a Category row the filter context contains one category, so VALUES ( Products[Category] ) is a one-row table and that row is rank 1. ALL ( Products[Category] ) restores all seven categories so the current one can be placed among them.",
+      "notes": "Thirty seconds. This is the mistake every cohort makes once, and it is useful because the fix forces you to think about what the first argument of RANKX is for: it is the competition. VALUES respects the filter context, so in a Camping row the competition is Camping alone, and Camping is first. ALL removes the row filter and brings back all seven categories, then context transition evaluates Total Revenue for each and Camping lands second. Option C is wrong because Total Revenue is not blank here; option D is wrong because the third argument changes what value is looked up, not the table."
+    },
+    {
+      "type": "section",
+      "number": 6,
+      "title": "Common mistakes and CALCULATETABLE",
+      "kicker": "The five errors we see every cohort, and CALCULATE's table-shaped twin",
+      "notes": "Section six is short and practical. We collect the mistakes that appear in nearly every set of lab files: ALL on the wrong table, ALLSELECTED in a calculated column, a measure inside a boolean filter, forgetting the context transition that CALCULATE performs inside iterators, and ranks that misbehave at the total row. Then we compare the CALCULATE you met in Module 3, where it had no filter arguments and only performed context transition, with the CALCULATE of today, and show that both behaviours are one mechanism in the four-step order. Finally CALCULATETABLE: identical semantics, but it returns a table, which makes it the tool for calculated tables and for DAX query view."
+    },
+    {
+      "type": "cards",
+      "title": "Five common mistakes",
+      "cards": [
+        {"icon": "FaExclamationTriangle", "heading": "ALL on the wrong table", "text": "ALL ( Sales ) for a category share removes Year, Channel, everything via the expanded table. Name the column: ALL ( Products[Category] )."},
+        {"icon": "FaEye", "heading": "ALLSELECTED in a calculated column", "text": "No visual, no iteration: it acts as ALL and the column stores grand-total shares. Shares belong in measures."},
+        {"icon": "FaCode", "heading": "Measure in a boolean filter", "text": "CALCULATE ( x, [Total Revenue] > 1000 ) is an error. Write FILTER ( VALUES ( Products[ProductID] ), [Total Revenue] > 1000 )."},
+        {"icon": "FaSyncAlt", "heading": "CALCULATE inside an iterator", "text": "SUMX ( Sales, CALCULATE ( ... ) ) transitions on 169,502 rows and your filter args apply on top. Know you asked for it."},
+        {"icon": "FaListOl", "heading": "Ranks and shares at the total", "text": "RANKX returns 1 and shares read 100% on the total row. Guard with ISINSCOPE or HASONEVALUE."}
+      ],
+      "notes": "Five cards, five habits to check before you save a file. First, ALL on the wrong table: a share of category written with ALL of Sales removes every filter that reaches Sales through its expanded table, including Year and Channel, so the share silently becomes a share of the whole company. Name the column. Second, ALLSELECTED in a calculated column: there is no visual, so it behaves like ALL, and worse, the column is frozen at refresh. Third, a measure inside a boolean filter argument is a syntax error; rewrite as a FILTER over VALUES or ALL of the key column. Fourth, CALCULATE inside an iterator performs context transition on every row before your filter arguments apply; sometimes that is exactly what you want, as in Module 3, but on 169,502 Sales rows it is slow and the results surprise people who forgot it happens. Fifth, totals: RANKX at the total returns one and a share reads one hundred percent; use ISINSCOPE or HASONEVALUE to blank them."
+    },
+    {
+      "type": "compare",
+      "title": "CALCULATE in Module 3 vs Module 4: one mechanism",
+      "left_heading": "Module 3: context transition",
+      "right_heading": "Module 4: filter arguments",
+      "rows": [
+        ["What you wrote", "SUMX ( Products, CALCULATE ( [Total Revenue] ) )", "CALCULATE ( [Total Revenue], ALL ( Products ) )"],
+        ["Where it runs", "Inside a row context (iterator or calculated column)", "In a filter context (a visual cell)"],
+        ["What changes", "The current Products row becomes filters on every Products column", "Filters on the named columns are removed, replaced or added"],
+        ["Existing filters", "Kept and intersected with the row", "Overwritten on the named columns; others kept"],
+        ["Cost", "One transition per iterated row", "One filter operation"],
+        ["Both at once", "SUMX ( VALUES ( Products[Category] ), CALCULATE ( [Total Revenue], ALL ( Dates ) ) )", "Step 3 transition first, then step 4 applies ALL ( Dates ) on top"]
+      ],
+      "notes": "Students sometimes feel they have met two different CALCULATEs: the Module 3 one that turned a row into filters and the Module 4 one that takes filter arguments. It is one function, and the four-step diagram holds both. In Module 3 you wrote CALCULATE with no filter arguments inside an iterator, so steps two and four did nothing and step three, context transition, did all the work. Today you write CALCULATE in a visual cell with filter arguments, so there is no row context, step three does nothing, and steps two and four do the work. The last row shows both at once: inside SUMX over categories, each iteration's category becomes a filter by transition, and then ALL Dates removes the year filter on top of it, giving each category's all-time revenue regardless of the year on the row. Order matters: transition first, then your filter arguments, which is why a filter argument can overwrite the transitioned row."
+    },
+    {
+      "type": "bullets",
+      "title": "CALCULATETABLE: the same semantics, returning a table",
+      "bullets": [
+        "CALCULATETABLE ( table expression, filters... ): CALCULATE that returns a table",
+        "Same four steps, same overwrite rule, same modifiers (ALL, USERELATIONSHIP, CROSSFILTER)",
+        "Calculated table: CALCULATETABLE ( Products, Products[Status] = \"Active\" )",
+        "DAX query view: EVALUATE CALCULATETABLE ( VALUES ( Products[Category] ), <filters> )",
+        "Often clearer than FILTER when the condition is a plain column filter",
+        "Module 7 builds on it for virtual tables and SUMMARIZECOLUMNS patterns"
+      ],
+      "icon": "FaTable",
+      "notes": "CALCULATE returns a scalar value. Its twin CALCULATETABLE takes a table expression as its first argument and returns a table, with exactly the same filter semantics: filter arguments evaluated in the original context, modifiers first, overwrite on the same column, add on new columns. You will use it in two places. First, calculated tables in the model, for example an Active Products table or a Category table filtered to what is sold online; the filter argument reads more naturally than a FILTER with the condition inside. Second, DAX query view, where you can wrap any table expression in CALCULATETABLE to test a measure's filter arguments before you put them in a measure: evaluate CALCULATETABLE of VALUES of Products Category with Stores Channel equals Online and see which categories appear. The lab's stretch goal asks for one CALCULATETABLE, and Module 7 leans on it heavily for virtual tables."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 4: Marcus's share-and-rank pack",
+      "summary": "Open Meridian-L2-M03.pbix and build the share, boolean-filter, ship-date, ranking and attainment measures Marcus asked for, verifying each against the reference numbers.",
+      "tasks": [
+        "Part A: % of Total, % of Category (parent), % of Visual Total; Water Sports = 39.20%",
+        "Part B: Online Revenue = $21,886,208.83, Online Share % by year, Water Sports with and without KEEPFILTERS",
+        "Part C: Revenue by Ship Date (USERELATIONSHIP); Target Revenue via Products (CROSSFILTER)",
+        "Part D: Category Rank, Store Rank in Region, Top 10 Products Revenue = $6,881,731.20",
+        "Part E: Attainment % (Stores only) = 85.51%",
+        "Save as Meridian-L2-M04.pbix"
+      ],
+      "duration": "85 min",
+      "deliverable": "Meridian-L2-M04.pbix",
+      "files": "No new data; starts from Meridian-L2-M03.pbix. Snippets in snippets/measures.dax",
+      "notes": "Hand-off to the lab. Students open the Module 3 file and add about eighteen measures in five parts, in the order the deck taught them. Part A is the percent-of-total family on a Category and Subcategory matrix, with the Water Sports share of 39.20 percent as the first checkpoint. Part B is boolean filters: Online Revenue, Store Revenue, Online Share by year, which should match the channel table in the reference numbers from 36.04 to 49.00 percent, and the KEEPFILTERS comparison. Part C is USERELATIONSHIP on ShipDate with the WEB monthly comparison, and CROSSFILTER to make Targets respond to Products Category. Part D is ranking and top N; Part E is target attainment for physical stores only. Every checkpoint has a number computed from the data, and the method is stated. Encourage students to type the measures rather than paste from the snippets file; the mistakes they make are the lesson."
+    },
+    {
+      "type": "summary",
+      "title": "What to remember",
+      "bullets": [
+        "CALCULATE: evaluate filter arguments in the original context, transition, apply (overwrite same column), evaluate",
+        "A boolean filter is FILTER ( ALL ( column ), condition ): one column, no measures",
+        "ALL removes, ALLEXCEPT removes-but-keeps, ALLSELECTED keeps slicers, REMOVEFILTERS is the honest modifier, KEEPFILTERS intersects",
+        "% of total = cell ÷ the same measure with fewer filters; pick the denominator deliberately",
+        "USERELATIONSHIP activates an inactive path; CROSSFILTER changes direction or switches a path off",
+        "RANKX needs ALL to see the competition; TOPN returns a table CALCULATE can filter with"
+      ],
+      "notes": "Six takeaways. First, the four steps of CALCULATE; if a measure surprises you, walk the steps. Second, a boolean filter is a shorthand for FILTER over ALL of one column, which explains both its convenience and its restrictions. Third, the modifier family: ALL removes, ALLEXCEPT removes but keeps named columns, ALLSELECTED keeps what came from outside the visual, REMOVEFILTERS says what it does, VALUES keeps the current selection, and KEEPFILTERS changes replace into intersect. Fourth, every percent-of-total measure is the cell divided by the same measure with some filters removed, and the only decision is which. Fifth, two modifiers act on relationships rather than values. Sixth, ranking needs to see the competition. Module 5 picks up where RANKX and TOPN left off, with iterators and variables, and opens the Meridian-L2-M04 file you save today."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {"label": "Microsoft Learn: CALCULATE function", "url": "https://learn.microsoft.com/dax/calculate-function-dax"},
+        {"label": "Microsoft Learn: Filter functions (ALL, ALLEXCEPT, ALLSELECTED, REMOVEFILTERS, KEEPFILTERS)", "url": "https://learn.microsoft.com/dax/filter-functions-dax"},
+        {"label": "Microsoft Learn: USERELATIONSHIP and CROSSFILTER", "url": "https://learn.microsoft.com/dax/userelationship-function-dax"},
+        {"label": "Microsoft Learn: RANKX and TOPN", "url": "https://learn.microsoft.com/dax/rankx-function-dax"},
+        {"label": "SQLBI: Introducing CALCULATE in DAX", "url": "https://www.sqlbi.com/articles/introducing-calculate-in-dax/"},
+        {"label": "DAX Guide (searchable function reference)", "url": "https://dax.guide/"}
+      ],
+      "notes": "Optional reading. The Microsoft Learn pages are the reference for syntax and the exact list of restrictions on boolean filter arguments; the filter-functions page covers the whole modifier family in one place. SQLBI's articles on CALCULATE, ALLSELECTED and shadow filter contexts are the deepest free explanations available and are where the four-step description in this module comes from. DAX Guide is the quickest way to check an argument order or whether a function is a modifier. For PL-300 preparation, the exam objective Create model calculations by using DAX names CALCULATE, filter functions, USERELATIONSHIP and ranking explicitly; the quiz in this module marks five questions in that style."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 5",
+      "text": "DAX IV: iterators and variables. SUMX, AVERAGEX and friends, VAR/RETURN, context transition inside iterators, and basket analysis basics. Opens Meridian-L2-M04.pbix.",
+      "notes": "That is Module 4. Save Meridian-L2-M04.pbix at the end of the lab; Module 5 opens it and adds iterators and variables, starting from the TOPN and SUMX ideas we touched today. Before next session, re-read the four-step slide and try to predict, for each measure you wrote in the lab, which filters survive in a matrix by Year with a Channel slicer; then check your predictions in Power BI. If a prediction is wrong, the explanation is almost always in the overwrite rule or in which table ALL was given. Thank you, and see you in Module 5."
+    }
+  ]
+}

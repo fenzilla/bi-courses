@@ -1,0 +1,209 @@
+{
+  "page": 5,
+  "page_size": 20,
+  "total_pages": 5,
+  "total_records": 100,
+  "next": null,
+  "data": [
+    {
+      "EventID": "EV-1081",
+      "StoreID": "S004",
+      "StoreName": "Meridian San Francisco",
+      "EventDate": "2026-06-13",
+      "EventType": "Trail Cleanup",
+      "Attendees": 56,
+      "Cost": 1396.37,
+      "Sponsor": "Meridian"
+    },
+    {
+      "EventID": "EV-1082",
+      "StoreID": "S001",
+      "StoreName": "Meridian Seattle",
+      "EventDate": "2026-06-15",
+      "EventType": "Launch Party",
+      "Attendees": 8,
+      "Cost": 360.72,
+      "Sponsor": "NorthForge"
+    },
+    {
+      "EventID": "EV-1083",
+      "StoreID": "S036",
+      "StoreName": "Meridian Orlando",
+      "EventDate": "2026-06-17",
+      "EventType": "Guided Hike",
+      "Attendees": 26,
+      "Cost": 1504.86,
+      "Sponsor": "Meridian"
+    },
+    {
+      "EventID": "EV-1084",
+      "StoreID": "S027",
+      "StoreName": "Meridian New York",
+      "EventDate": "2026-06-19",
+      "EventType": "Demo Day",
+      "Attendees": 32,
+      "Cost": 1342.63,
+      "Sponsor": "Cascadia Gear"
+    },
+    {
+      "EventID": "EV-1085",
+      "StoreID": "S001",
+      "StoreName": "Meridian Seattle",
+      "EventDate": "2026-06-21",
+      "EventType": "Trail Cleanup",
+      "Attendees": 113,
+      "Cost": 1695.99,
+      "Sponsor": "NorthForge"
+    },
+    {
+      "EventID": "EV-1086",
+      "StoreID": "S019",
+      "StoreName": "Meridian Austin",
+      "EventDate": "2026-06-23",
+      "EventType": "Clinic",
+      "Attendees": 111,
+      "Cost": 1008.93,
+      "Sponsor": "NorthForge"
+    },
+    {
+      "EventID": "EV-1087",
+      "StoreID": "S037",
+      "StoreName": "Meridian Burlington",
+      "EventDate": "2026-06-25",
+      "EventType": "Clinic",
+      "Attendees": 65,
+      "Cost": 2138.5,
+      "Sponsor": "NorthForge"
+    },
+    {
+      "EventID": "EV-1088",
+      "StoreID": "S034",
+      "StoreName": "Meridian Charlotte",
+      "EventDate": "2026-06-26",
+      "EventType": "Trail Cleanup",
+      "Attendees": 105,
+      "Cost": 2446.21,
+      "Sponsor": "NorthForge"
+    },
+    {
+      "EventID": "EV-1089",
+      "StoreID": "S001",
+      "StoreName": "Meridian Seattle",
+      "EventDate": "2026-06-28",
+      "EventType": "Launch Party",
+      "Attendees": 83,
+      "Cost": 2421.42,
+      "Sponsor": "Summit Ridge"
+    },
+    {
+      "EventID": "EV-1090",
+      "StoreID": "S019",
+      "StoreName": "Meridian Austin",
+      "EventDate": "2026-07-01",
+      "EventType": "Demo Day",
+      "Attendees": 66,
+      "Cost": 1219.05,
+      "Sponsor": "NorthForge"
+    },
+    {
+      "EventID": "EV-1091",
+      "StoreID": "S039",
+      "StoreName": "Meridian Tampa",
+      "EventDate": "2026-07-03",
+      "EventType": "Trail Cleanup",
+      "Attendees": 117,
+      "Cost": 552.33,
+      "Sponsor": "Cascadia Gear"
+    },
+    {
+      "EventID": "EV-1092",
+      "StoreID": "S007",
+      "StoreName": "Meridian San Diego",
+      "EventDate": "2026-07-04",
+      "EventType": "Demo Day",
+      "Attendees": 110,
+      "Cost": 624.71,
+      "Sponsor": "NorthForge"
+    },
+    {
+      "EventID": "EV-1093",
+      "StoreID": "S001",
+      "StoreName": "Meridian Seattle",
+      "EventDate": "2026-07-07",
+      "EventType": "Guided Hike",
+      "Attendees": 73,
+      "Cost": 913.33,
+      "Sponsor": "Cascadia Gear"
+    },
+    {
+      "EventID": "EV-1094",
+      "StoreID": "S020",
+      "StoreName": "Meridian Dallas",
+      "EventDate": "2026-07-09",
+      "EventType": "Guided Hike",
+      "Attendees": 85,
+      "Cost": 1674.18,
+      "Sponsor": "Summit Ridge"
+    },
+    {
+      "EventID": "EV-1095",
+      "StoreID": "S018",
+      "StoreName": "Meridian Santa Fe",
+      "EventDate": "2026-07-11",
+      "EventType": "Clinic",
+      "Attendees": 75,
+      "Cost": 853.51,
+      "Sponsor": "Cascadia Gear"
+    },
+    {
+      "EventID": "EV-1096",
+      "StoreID": "S008",
+      "StoreName": "Meridian Reno",
+      "EventDate": "2026-07-12",
+      "EventType": "Clinic",
+      "Attendees": 39,
+      "Cost": 711.44,
+      "Sponsor": "Meridian"
+    },
+    {
+      "EventID": "EV-1097",
+      "StoreID": "S010",
+      "StoreName": "Meridian Salt Lake City",
+      "EventDate": "2026-07-15",
+      "EventType": "Launch Party",
+      "Attendees": 109,
+      "Cost": 2115.36,
+      "Sponsor": "Meridian"
+    },
+    {
+      "EventID": "EV-1098",
+      "StoreID": "S012",
+      "StoreName": "Meridian Tucson",
+      "EventDate": "2026-07-16",
+      "EventType": "Guided Hike",
+      "Attendees": 97,
+      "Cost": 2088.05,
+      "Sponsor": "Summit Ridge"
+    },
+    {
+      "EventID": "EV-1099",
+      "StoreID": "S029",
+      "StoreName": "Meridian Boston",
+      "EventDate": "2026-07-19",
+      "EventType": "Guided Hike",
+      "Attendees": 87,
+      "Cost": 1893.73,
+      "Sponsor": "NorthForge"
+    },
+    {
+      "EventID": "EV-1100",
+      "StoreID": "S024",
+      "StoreName": "Meridian Madison",
+      "EventDate": "2026-07-20",
+      "EventType": "Trail Cleanup",
+      "Attendees": 101,
+      "Cost": 2076.56,
+      "Sponsor": "Meridian"
+    }
+  ]
+}

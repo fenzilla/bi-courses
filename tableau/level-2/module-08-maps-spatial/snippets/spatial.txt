@@ -1,0 +1,83 @@
+Module 08 — Maps and spatial analysis: every calculated field used in the lab
+============================================================================
+Field names assume the Level 2 renames: [Line Total], [Order Date], [Store ID],
+[Store Name], [Channel], [Region], [State], [Latitude], [Longitude], [Category].
+If your workbook still has the raw CSV names use [LineTotal], [OrderDate], [StoreID]...
+Spatial functions need an extract (Hyper) or a supported live source; they do not run
+on a live SQLite connection. All of them work in Tableau Public.
+
+-- Part A ------------------------------------------------------------------
+// Store Point   (null for WEB, which shares Denver's coordinates, and for any
+//                non-store row such as the trailhead events added in Part G)
+IF [Channel] = "Store" THEN MAKEPOINT([Latitude], [Longitude]) END
+
+// Catchment 50 km   (polygon; null where Store Point is null)
+BUFFER([Store Point], 50, "km")
+
+-- Part C ------------------------------------------------------------------
+// HQ Point   (Meridian head office, Denver)
+MAKEPOINT(39.7392, -104.9903)
+
+// Km to HQ
+DISTANCE(MAKEPOINT([Latitude], [Longitude]), MAKEPOINT(39.7392, -104.9903), "km")
+
+-- Part D ------------------------------------------------------------------
+// HQ to Store   (great-circle line; zero length for the Denver store S013)
+MAKELINE(MAKEPOINT(39.7392, -104.9903), MAKEPOINT([Latitude], [Longitude]))
+
+// Route Length km   (check: equals Km to HQ)
+LENGTH([HQ to Store], "km")
+
+-- Part E ------------------------------------------------------------------
+// Revenue 2024
+SUM(IF YEAR([Order Date]) = 2024 THEN [Line Total] END)
+
+// Revenue 2025
+SUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)
+
+// YoY % 2025 vs 2024   (null where 2024 is null, e.g. Maine)
+[Revenue 2025] / [Revenue 2024] - 1
+
+-- Part G (data source "Meridian Spatial": Stores unioned with trailhead_events.csv) --
+// Event Point
+IF [Table Name] = "trailhead_events.csv" THEN MAKEPOINT([Latitude], [Longitude]) END
+
+-- Stretch 1: spatial join (new data source stores.geojson + trailhead_events.csv) --
+// Join calculation, left side (stores.geojson):
+BUFFER([Geometry], 50, "km")
+// Join calculation, right side (trailhead_events.csv):
+MAKEPOINT([Latitude], [Longitude])
+// Operator: Intersects
+
+// Fallback if your release refuses BUFFER in a join calculation: cross join
+// with join calculation  1  =  1  on both sides, then
+// Within 50 km
+DISTANCE([Geometry], MAKEPOINT([Latitude], [Longitude]), "km") <= 50
+
+// Diagnostics
+SHAPETYPE([Geometry])
+AREA([Catchment 50 km], "km")
+
+-- Stretch 3: parameter-driven radius --
+// Parameter [Radius km]: integer, range 10–500, step 10, current 50
+// Catchment (param)
+BUFFER([Store Point], [Radius km], "km")
+
+Expected values (computed in Python with pandas; distances by the haversine
+formula with Earth radius 6,371.0088 km — Tableau's geodesic result differs by
+well under 1%):
+  Physical-store revenue (Channel = Store)            $28,727,011.13   (39 stores)
+  Largest store: Meridian Grand Rapids                $823,480.17
+  Smallest store: Meridian Portland (ME)              $242,526.19
+  Nearest store to HQ (excl. Denver): Boulder         38.89 km
+  Farthest store from HQ: Portland, ME                2,894.88 km   (Boston 2,841.28)
+  Average distance of the 38 non-Denver stores        1,574.41 km
+  States with stores: 27.  CA $3,095,628.83; CO $2,318,657.84; PA $1,561,465.17
+  YoY 2025 vs 2024: CA −2.27%, CO −1.41%, PA −4.72%, NC +6.99%, AZ +10.04%
+                    min OH −16.99%, max VT +53.09%, ME null (opened 2025)
+  Events within 50 km of a store: Rocky Mountain Trail Fest (Boulder, 45.58 km),
+      Blue Ridge Paddle Weekend (Asheville, 36.51 km). Sierra Alpine Clinic is
+      51.67 km from Reno (just outside); Cascade Summit Run 94.29 km from Seattle;
+      Moab Desert Trek 315.13 km from Salt Lake City.
+  Denver store category mix: Water Sports 39.58%, Camping 14.72%, Climbing 11.78%,
+      Apparel 9.67%, Footwear 9.67%, Hiking 8.75%, Accessories 5.83%

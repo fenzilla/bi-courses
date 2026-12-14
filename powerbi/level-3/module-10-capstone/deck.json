@@ -1,0 +1,541 @@
+{
+  "course": "powerbi",
+  "courseTitle": "Power BI",
+  "level": 3,
+  "module": 10,
+  "title": "Level 3 capstone: Meridian Enterprise Analytics Platform",
+  "subtitle": "Design it, build it, cost it, defend it",
+  "icon": "FaSitemap",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to the last module of Level 3 and of the Power BI course. There is no new feature today. You get a brief from Sam Kowalczyk, Meridian's IT and Data Platform lead, and from Dana Whitfield, the CEO; a rubric that tells you exactly how the work is scored; and about forty minutes of advice on how to approach an architecture project, which is a different animal from the report projects you did in Levels 1 and 2. Then you decide, build and defend. You arrive with Meridian-L3-M09.pbip: a composite model with the web-sessions aggregation, incremental refresh on Sales, the Module 4 patterns, the Module 5 time variants and OLS, a clean BPA run and a Copilot-prepared model, plus your lakehouse, paginated P&L and automation scripts from Modules 2, 6 and 7. Budget ten to twelve hours self-paced; in class we work three sessions of three hours and finish with a fifteen-minute presentation to a panel. Open project-brief.md and rubric.md alongside this deck."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Why this capstone is about architecture, not a report",
+        "Sam's and Dana's brief",
+        "The six deliverables",
+        "The rubric in one table",
+        "The reference shape and the storage decision",
+        "A build order for three sessions",
+        "The architecture review protocol",
+        "Presenting an architecture in fifteen minutes",
+        "Common failure modes",
+        "What comes after: DP-600, PL-300, community"
+      ],
+      "notes": "Ten short parts. The longest are the deliverables and the rubric, because they decide your grade, and the review protocol, because it is new: in Levels 1 and 2 a peer opened your file and clicked around; here a panel asks you about cost, security, reliability, performance and maintainability, and the rubric scores how you answer. The build order is there to stop you building the model before you have decided what the model should be; students who skip the options table and write it afterwards produce a document that justifies whatever they happened to build, and graders can tell. The failure modes come from previous cohorts. The last section maps what you did to the DP-600 and PL-300 objectives so you know what to book next."
+    },
+    {
+      "type": "bullets",
+      "title": "Why an architecture capstone",
+      "bullets": [
+        "Levels 1–2 graded pages and measures; here reports are 10 points of 100",
+        "The other 90: the document, the platform, security, automation, your reasoning",
+        "Decide before you build: options compared with evidence, one chosen, written down",
+        "Build what you decided: lakehouse or dataflows, certified composite model, thin reports",
+        "Make it run itself: refresh, export, scan, schedule, failure handling, pipeline",
+        "Explain it to people who pay for it and get paged when it breaks"
+      ],
+      "callout": {
+        "heading": "The test",
+        "text": "Could Sam redeploy your platform from the repository alone, run it from the runbook, and explain its cost to the finance committee from your document? If yes, you have passed.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "The point of this capstone is the difference between a report and a platform. A report answers a question; a platform is the thing that makes every future report answer the same question the same way. Sam's complaint in the brief is thirty pbix files on four disagreeing copies of the sales model in personal workspaces, a refresh that fails monthly and a security incident. None of that is fixed by a better report. It is fixed by one path for data, one certified model, thin reports, automation that reports its own failures, and a document someone can read. That is why reports are ten points and the rest is ninety. Read the callout as the test you apply to your own work before submitting: redeployable from Git, operable from the runbook, explainable from the document. Everything in the rubric is one of those three."
+    },
+    {
+      "type": "big_idea",
+      "text": "Build the platform, not another report: one place data lands, one certified model, automated and documented so others can run it.",
+      "attribution": "Sam Kowalczyk, IT / Data Platform lead",
+      "notes": "This is Sam's brief in one sentence, and it is the sentence to test every deliverable against. One governed place data lands is the lakehouse medallion, or the dataflow fallback if you have no capacity. One certified model is the composite semantic model with the aggregation, incremental refresh, the calculation group, the patterns, RLS and OLS, clean BPA and descriptions, certified in Prod. Automated is the refresh, export and scan scripts with a nightly schedule that fails loudly. Documented well enough that someone who is not you can run it is the architecture document, the governance pack and the runbook. Sam also set three constraints, which the brief turns into hard rules: no personal workspaces, everything in Git as PBIP and TMDL, no credentials in code. The last one has teeth: a secret in a script caps the security area at Developing, whatever else you did."
+    },
+    {
+      "type": "bullets",
+      "title": "What Sam and Dana are asking for",
+      "bullets": [
+        "Sam: one lakehouse path, one certified model, thin reports, security in the model",
+        "Sam: refresh runs itself and tells us when it fails; everything redeployable from Git",
+        "Sam: the smallest Fabric SKU that works, on today's Pro licences; say when it changes",
+        "Dana: the Monday numbers agree whoever opens them",
+        "Dana: the store P&L as a PDF in every store manager's inbox on the 1st, untouched by hand",
+        "Dana: Copilot answers she can trust; fifteen minutes on cost and risk, no clicking around"
+      ],
+      "notes": "Sam and Dana are asking from opposite ends. Sam wants operability and cost: a platform he can redeploy, run and pay for. Dana wants trust and delivery: identical numbers, PDFs that arrive by themselves, Copilot that does not make things up. Lena, Marcus, Priya and Tomás are consulted rather than driving; their Level 2 and Level 3 requests are the measures the certified model has to carry, so net revenue, attainment to date, online share, cohorts, ABC, EUR reporting and the store hierarchy all have to be present and correct. Notice the three things Dana rules out of the presentation: no demo, no clicking around, fifteen minutes. Notice what Sam rules in: tell me when we would need a bigger SKU. That sentence is the cost section of your document, and it is worth five points on its own."
+    },
+    {
+      "type": "cards",
+      "title": "Deliverables 1–3: document, build, reports",
+      "cards": [
+        {
+          "icon": "FaFileAlt",
+          "heading": "1. Architecture document",
+          "text": "Context, ≥3 options compared with evidence, diagram, data flow, security model, refresh targets, cost in CUs and licences, ≥6 risks."
+        },
+        {
+          "icon": "FaLayerGroup",
+          "heading": "2. Working build",
+          "text": "Bronze/silver/gold (or dataflows) → certified composite model: aggregation, incremental Sales, patterns, RLS + OLS, BPA 0, Copilot-ready."
+        },
+        {
+          "icon": "FaChartBar",
+          "heading": "3. Reports",
+          "text": "A thin executive report (live connection, 3 pages) and the paginated store P&L with cascading parameters and two subscriptions."
+        }
+      ],
+      "notes": "Three of the six deliverables. The architecture document is written for Sam and the finance committee, four to eight pages, in the order the brief lists: context with numbers, options, diagram, data flow, security, refresh, cost, risks. Write the context and options first, before you build; that is the single most important piece of advice in this deck. The working build is your Module 9 model repointed to the gold layer, with everything the brief's table in section 2.2 lists and a verification column you can tick: 300,000 sessions in under a second from the aggregation, partitions over XMLA, a cohort of 164 customers, ABC classes of 130, 96 and 117, 2025 revenue in euros of 11,309,440.71, Catherine King's subtree at 9,223,765.26. Reports are deliberately thin: a live connection with no local tables, and the Module 6 paginated P&L published with subscriptions for Marcus and one store manager."
+    },
+    {
+      "type": "cards",
+      "title": "Deliverables 4–6: automation, governance, presentation",
+      "cards": [
+        {
+          "icon": "FaCogs",
+          "heading": "4. Automation",
+          "text": "refresh, export and scan scripts as a service principal, each with a dry run; a nightly pipeline or GitHub Action; inventory.csv."
+        },
+        {
+          "icon": "FaShieldAlt",
+          "heading": "5. Governance pack",
+          "text": "Standards doc, certification checklist, tenant-settings review (10–12 settings), deployment pipeline Dev → Test → Prod with rules."
+        },
+        {
+          "icon": "FaUsers",
+          "heading": "6. Presentation and runbook",
+          "text": "15 minutes to Dana and Sam, ≤12 slides, no demo; a one-page runbook: refresh fails, a measure is wrong, a user cannot see data."
+        }
+      ],
+      "notes": "The other three deliverables are the ones Level 2 students have never produced, so budget for them. Automation reuses Module 7: the scripts authenticate as a service principal whose secret lives in an environment variable or Key Vault, trigger an enhanced refresh and poll it, export the executive report to PDF, and run the admin scanner API into a CSV inventory. Each has a dry-run switch that prints the calls without making them, which is also how you submit if you have no tenant. The nightly schedule can be a Fabric data pipeline or a GitHub Actions workflow; either way it has to fail loudly. The governance pack is Module 8 applied to your own platform; the tenant-settings review is a table, not an essay. The presentation and runbook are fifteen points together. The runbook is one page with three scenarios written as symptom, first check, fix, who to tell, naming real objects in your build."
+    },
+    {
+      "type": "table",
+      "title": "The rubric in one table (100 points)",
+      "headers": [
+        "Area",
+        "Points",
+        "What earns full marks"
+      ],
+      "rows": [
+        [
+          "Architecture document",
+          "20",
+          "≥3 options with evidence, diagram matches the build, cost arithmetic with a price date, ≥6 risks with mitigations"
+        ],
+        [
+          "Data platform & model",
+          "25",
+          "Gold counts match, aggregation hit proven in DAX Studio, partitions verified, four patterns and the calc group return reference values"
+        ],
+        [
+          "Security & governance",
+          "15",
+          "Dynamic RLS + OLS with an 8-user matrix, BPA 0 errors, descriptions and Copilot prep, specific governance pack"
+        ],
+        [
+          "Automation & lifecycle",
+          "15",
+          "Scripts with dry run and exit codes, schedule with failure path, scanner inventory, pipeline with rules, clean Git"
+        ],
+        [
+          "Reports",
+          "10",
+          "Thin report with correct Monday numbers, paginated P&L with cascading parameters and subscriptions"
+        ],
+        [
+          "Presentation & runbook",
+          "15",
+          "14–16 minutes, every choice as a trade-off with evidence, cost and risk from memory, a usable runbook"
+        ]
+      ],
+      "caption": "Each criterion has four levels in rubric.md: Exemplary, Proficient, Developing, Missing. Passing 70, distinction 85.",
+      "notes": "Read the weights. The model area is the biggest at twenty-five, but the architecture document and the presentation together are thirty-five points, more than a third of the grade, and they are the areas Level 2 students have never been graded on. The rubric file breaks each area into criteria with four concrete levels; for example, the cost criterion says Exemplary is an F SKU chosen with arithmetic, a price date, licence counts and the F64 break-even, and Developing is a SKU named without arithmetic. Use the self-check at the bottom of the rubric before you submit; it is required and it is where you discover the evidence you forgot to attach. The panel review scorecard is also in the rubric file, so you can see the exact twelve questions the panel will ask. Reference values come from REFERENCE_NUMBERS.md and its appendices; the grader uses the same file."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "The reference shape",
+      "boxes": [
+        {
+          "icon": "FaFolderOpen",
+          "label": "Sources",
+          "text": "CSV extracts, meridian.db"
+        },
+        {
+          "icon": "FaLayerGroup",
+          "label": "Lakehouse",
+          "text": "Bronze → silver → gold Delta; SQL endpoint"
+        },
+        {
+          "icon": "FaProjectDiagram",
+          "label": "Certified model",
+          "text": "Import star + DQ web sessions + aggregation; RLS/OLS"
+        },
+        {
+          "icon": "FaChartBar",
+          "label": "Thin consumers",
+          "text": "Executive report, paginated P&L, Copilot, Excel"
+        },
+        {
+          "icon": "FaCogs",
+          "label": "Operations",
+          "text": "Git, pipeline Dev→Test→Prod, nightly refresh/export/scan"
+        }
+      ],
+      "caption": "Your diagram must match your build: a grader compares the boxes to Model view.",
+      "notes": "This is the shape the solution walkthrough builds, and it is one good answer, not the only one. Data lands once in bronze as untouched files; a Dataflow Gen2 and a notebook make typed silver Delta tables, including the cleaned products export; a second notebook builds the gold star. The certified model reads only gold: the core star in Import for full DAX, web sessions in DirectQuery against the SQL endpoint with an Import aggregation at day, device and channel grain, shared dimensions in Dual. Everything downstream is thin. Operations is the part students forget to draw: Git holding PBIP, TMDL, the rdl, notebooks and scripts; the deployment pipeline moving Dev to Test to Prod with rules; the nightly pipeline. If you take the dataflow fallback because you have no capacity, the second box becomes Dataflows Gen1 feeding Import and web sessions stay in DirectQuery over meridian.db through a gateway; the shape is otherwise the same, and the rubric does not deduct for it."
+    },
+    {
+      "type": "compare",
+      "title": "The storage decision you must defend",
+      "left_heading": "Composite: Import star + DQ sessions + aggregation",
+      "right_heading": "Direct Lake on gold",
+      "rows": [
+        [
+          "Freshness",
+          "Star nightly; sessions live at session grain",
+          "Minutes after each gold write, every table"
+        ],
+        [
+          "DAX features",
+          "Everything: calc groups, calculated columns (PATH, ABC, cohort)",
+          "No calculated columns or tables; move them to gold"
+        ],
+        [
+          "Performance",
+          "Milliseconds on hits; misses go to the endpoint",
+          "Import-like when warm; cold after reframing; falls back to DQ at guardrails"
+        ],
+        [
+          "Failure mode",
+          "Endpoint down: only session-level visuals break",
+          "Endpoint or OneLake issue: everything is affected"
+        ],
+        [
+          "Cost",
+          "Any F SKU; Pro per viewer below F64",
+          "F SKU required; memory guardrail per SKU"
+        ],
+        [
+          "Choose when",
+          "Mixed needs today; team new to Fabric operations",
+          "Gold is stable; team monitors fallback; no calculated columns"
+        ]
+      ],
+      "notes": "Your options table needs at least three rows: all Import, the composite with aggregation, and Direct Lake, and the walkthrough's version has five. This slide shows the two that students actually argue about. The composite keeps the full DAX feature set your Module 4 patterns depend on: PATH columns, the ABC column, the cohort column are calculated columns, which Direct Lake does not allow unless you materialise them in gold. Direct Lake gives near-live freshness on every table and no refresh to schedule, but it is cold after each reframe and it silently falls back to DirectQuery when a guardrail is hit unless you set Direct Lake only. Neither is wrong. The grader scores whether every cell is filled with evidence rather than ticks, and whether your build matches your choice. The best submissions publish a Direct Lake model on gold as an experiment, measure cold versus warm, and report it in the options table even though the certified model is composite."
+    },
+    {
+      "type": "steps",
+      "title": "A build order for three sessions",
+      "steps": [
+        {
+          "heading": "1. Decide (session 1)",
+          "text": "Read the brief and rubric; git init; write the document's Context and Options before touching the model."
+        },
+        {
+          "heading": "2. Land (session 1)",
+          "text": "Bronze, silver, gold with verified counts (or dataflows). Save as Meridian-L3-Capstone.pbip; repoint to gold."
+        },
+        {
+          "heading": "3. Model (session 2)",
+          "text": "Composite + aggregation hit in DAX Studio; incremental refresh; partitions over XMLA; patterns and calc group verified."
+        },
+        {
+          "heading": "4. Secure and clean (session 2)",
+          "text": "OLS in Tabular Editor; descriptions; BPA to zero errors; Copilot prep; fill tests/expected-values.md and the RLS/OLS matrix."
+        },
+        {
+          "heading": "5. Reports (session 3)",
+          "text": "Thin executive report, three pages; paginated P&L published with two subscriptions."
+        },
+        {
+          "heading": "6. Automate (session 3)",
+          "text": "Scripts with dry run; nightly pipeline or workflow run once; inventory.csv; pipeline Dev → Test → Prod with rules; certify."
+        },
+        {
+          "heading": "7. Govern and document (homework)",
+          "text": "Standards, checklist, tenant review; finish the document: diagram, security, refresh, cost, risks; runbook."
+        },
+        {
+          "heading": "8. Rehearse and submit",
+          "text": "≤12 slides, rehearse to 15 minutes against the panel scorecard; Self-check.md; git-log.txt; commit; present."
+        }
+      ],
+      "notes": "Eight steps across three sessions and homework. Step one is the one students skip and regret: write the context and the options table before you build, because deciding afterwards produces a document that rationalises what you happened to do, and because the options table tells you what to measure while you still have the model open in DAX Studio. Steps two to four are the twenty-five-point model area plus the security half of governance; after step four you should be able to tick every value in the brief's verification column. Session three is the three deliverables Level 2 never asked for, so protect that time. Step seven is homework because documents are better written away from the keyboard that built the thing. Commit after every step; the rubric wants at least ten commits that follow this order, and a git log that reads like this slide is itself evidence of maintainability."
+    },
+    {
+      "type": "stat",
+      "title": "Numbers the grader will check first",
+      "stats": [
+        {
+          "value": "300,000",
+          "label": "sessions, answered from the aggregation in milliseconds"
+        },
+        {
+          "value": "$47.79M",
+          "label": "Net Revenue $47,785,084.45, unfiltered, in Prod and in the thin report"
+        },
+        {
+          "value": "130 / 96 / 117",
+          "label": "ABC classes, static column and dynamic measure agreeing"
+        },
+        {
+          "value": "0",
+          "label": "BPA errors, bidirectional relationships, secrets in Git"
+        }
+      ],
+      "caption": "Full list in project-brief.md section 7 and solution-walkthrough.md Part 4.",
+      "notes": "The grading walkthrough opens the model and checks six unfiltered cards in two minutes: Total Revenue 50,613,219.96, Net Revenue 47,785,084.45, Sessions 300,000, Conversion Rate 6.38 percent, Web Revenue Attributed 4,042,829.24, Units On Hand 134,219. Then it checks the patterns: the January 2024 cohort of 164 customers with 15 retained at month three, the ABC classes, 2025 revenue in euros at daily rates of 11,309,440.71, Catherine King's West subtree at 9,223,765.26. Then the zeros: zero BPA errors, zero bidirectional relationships, and a git grep for secrets that returns only variable names. Put all of these in tests/expected-values.md with the filter context for each, verify them yourself on a scratch page, and you have removed most of the ways to lose model points. The paginated report has its own check: Meridian Denver, 2025, revenue 182,726.87 against a 201,923 target, 90.49 percent, with Footwear the only green cell."
+    },
+    {
+      "type": "cards",
+      "title": "The architecture review protocol: five questions a panel asks",
+      "cards": [
+        {
+          "icon": "FaBalanceScale",
+          "heading": "Cost",
+          "text": "What does it cost per month, how did you get the number, when does the SKU change, how many Pro licences remain and for whom?"
+        },
+        {
+          "icon": "FaUserShield",
+          "heading": "Security",
+          "text": "Who can see another region's data and how do you know? What about a workspace Member? Where is the secret and when does it expire?"
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Reliability",
+          "text": "It is 06:45 on the 1st and the refresh failed: what happens to the 07:00 PDF? The SQL endpoint is down: which visuals still work?"
+        },
+        {
+          "icon": "FaTachometerAlt",
+          "heading": "Performance",
+          "text": "Why not Direct Lake (or why Direct Lake)? Show the measurement. Which query is slowest and why is that acceptable?"
+        },
+        {
+          "icon": "FaTools",
+          "heading": "Maintainability",
+          "text": "An analyst changes Net Revenue: how does it reach Prod, how do you roll back? What would the next person not understand?"
+        }
+      ],
+      "notes": "This is how an architecture is reviewed in practice, and it is how your panel will review yours. Five dimensions, two questions each, printed on the panel scorecard in rubric.md so there are no surprises. Each answer is scored zero to three: not addressed, mentioned, explained, or explained with evidence and the alternative you rejected. The evidence is the key word. A cost answer that says an F4 reserved at about 310 dollars a month priced on a date, four author licences and fifty-six viewer licences, moving to F8 when the Capacity Metrics app shows sustained interactive utilisation over seventy percent, scores three. A cost answer that says a small SKU scores one. The same pattern applies to every dimension: name the number, name the mechanism, name what you rejected. Saying I do not know, and I would find out by doing X is scored higher than a confident guess; there is a tie-breaker line on the scorecard for exactly that."
+    },
+    {
+      "type": "two_column",
+      "title": "Running the panel review",
+      "left": {
+        "heading": "As a reviewer",
+        "bullets": [
+          "Read the architecture document before the talk; do not read it during",
+          "Ask the scorecard questions the presenter did not cover, in order",
+          "Score each 0–3 as you hear it; evidence and a rejected alternative earn the 3",
+          "Push once on one weak answer; then move on",
+          "Write the one question they should prepare for next time",
+          "Hand the card to the instructor, who reconciles into F1–F3"
+        ]
+      },
+      "right": {
+        "heading": "As the presenter",
+        "bullets": [
+          "Bring the diagram and the cost table on one slide each; expect to return to them",
+          "Answer the question asked, with a number or an object name, in under a minute",
+          "When you do not know, say so and say how you would find out",
+          "Do not open a report; if asked for proof, show the test file or the DAX Studio trace",
+          "Note every question you could not answer; they go in the risks section",
+          "Thank the panel; do not argue with a score during the session"
+        ]
+      },
+      "notes": "Cohorts run the review as a panel of three: the instructor and two peers, each with a scorecard, fifteen minutes of talk and five of questions. Reviewers read the document in advance so the questions are about the design, not about what a slide says. Scoring happens live; the instructor reconciles the three cards into the presentation criteria afterwards. Presenters: the two slides you will be sent back to are the diagram and the cost table, so make both legible from the back of the room. Every answer should contain a number or an object name: a partition name, a role name, a price, a test file. Not knowing is fine once; the scorecard rewards an honest I do not know with a plan over a confident guess, and the question you could not answer belongs in the risks section of your document, which you may update before final submission. Self-paced students record the talk and answer the twelve scorecard questions in writing; the instructor scores both."
+    },
+    {
+      "type": "steps",
+      "title": "Presenting an architecture in fifteen minutes",
+      "steps": [
+        {
+          "heading": "0:00 The problem (2 min)",
+          "text": "Sam's and Dana's words: four disagreeing models, a monthly refresh failure, a security incident, PDFs by hand. No tool names yet."
+        },
+        {
+          "heading": "2:00 Options and the choice (3 min)",
+          "text": "The options table on one slide. The two sentences that justify the choice and the measurement behind them."
+        },
+        {
+          "heading": "5:00 The diagram (3 min)",
+          "text": "Walk the data left to right once; name the workspaces, the gateway if any, Git. Stop. Do not open anything."
+        },
+        {
+          "heading": "8:00 Security and reliability (3 min)",
+          "text": "Who sees what and how you proved it; what happens at 02:30 when refresh fails and at 07:00 on the 1st."
+        },
+        {
+          "heading": "11:00 Cost and risks (3 min)",
+          "text": "Monthly cost with arithmetic and the price date; the F64 break-even; the top three risks and what you built against each."
+        },
+        {
+          "heading": "14:00 The decision (1 min)",
+          "text": "What the committee must decide: approve the SKU, approve the standards, assign the on-call. Then questions."
+        }
+      ],
+      "notes": "Fifteen minutes is enough for one problem, one choice, one diagram, one security story, one cost table and one decision, and no more. The most common failure is spending the first five minutes on the tool stack; Dana does not care what a lakehouse is until she knows what problem it solves, so open with the four disagreeing models and the regional manager who saw the wrong numbers. The options slide is where you earn the reasoning points: say what you rejected and why, with the measurement. Walk the diagram once, left to right, and resist clicking into anything; the rubric deducts for a report demo. Security and reliability are told as stories with times in them, because that is how Sam will experience them. Cost ends with the F64 break-even, which shows you understand licensing rather than just pricing. Close by asking for a decision; an architecture presentation that ends without one has not finished. Rehearse to fourteen to sixteen minutes, twice, with a timer."
+    },
+    {
+      "type": "cards",
+      "title": "Common failure modes",
+      "cards": [
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Document written last",
+          "text": "Options table justifies whatever got built; cells are ticks. Write Context and Options first; fill cells with measurements."
+        },
+        {
+          "icon": "FaKey",
+          "heading": "A secret in a script",
+          "text": "Caps Security & governance at Developing. Environment variables or Key Vault, referenced by name; git grep before you commit."
+        },
+        {
+          "icon": "FaExchangeAlt",
+          "heading": "Aggregation never hits",
+          "text": "Dates left in Import makes the relationship limited. Dual on Dates, Device, Channel; prove the hit in DAX Studio server timings."
+        },
+        {
+          "icon": "FaClock",
+          "heading": "Refresh and the 07:00 PDF",
+          "text": "A failed 02:30 refresh sends last month's P&L. Add the on-failure branch and the Run-now recovery to the runbook."
+        },
+        {
+          "icon": "FaUserShield",
+          "heading": "Web sessions unsecured",
+          "text": "Stores does not reach WebSessions. Secure by the Online region or document the gap; silence costs a point."
+        },
+        {
+          "icon": "FaCloud",
+          "heading": "Direct Lake dismissed in a line",
+          "text": "\"Not needed\" is Developing. Name the guardrails, the fallback behaviour, and ideally a cold-versus-warm measurement."
+        }
+      ],
+      "notes": "Six from grading previous cohorts. The document written last is the most expensive, because it costs points in the architecture area and again in the presentation when the panel notices the choice was not really a choice. The secret in a script is rarer but brutal: a client secret as a string literal caps the whole security and governance area, and rotating it afterwards does not restore the points. The aggregation that never hits is a Module 1 lesson that resurfaces when students rebuild from the starter and forget Dual mode; the fix is one property change and one DAX Studio screenshot. The refresh-to-subscription dependency is a reliability question the panel always asks, so build the failure branch and write the recovery down. Web sessions unsecured is the documented-limitation trap: Stores filters every fact except WebSessions, and the honest answers are to secure it by the Online region or to say in writing that it is company-level marketing data. Direct Lake dismissed in one line is the mirror image of choosing it blindly; both lose the same points."
+    },
+    {
+      "type": "code",
+      "title": "A refresh script the grader can read in a minute",
+      "language": "PowerShell",
+      "code": "param([switch]$WhatIf)\n$ws = $env:MERIDIAN_WS_ID; $ds = $env:MERIDIAN_DS_ID\n$body = '{\"type\":\"full\",\"commitMode\":\"transactional\",' +\n        '\"applyRefreshPolicy\":true,\"retryCount\":2}'\n$url  = \"groups/$ws/datasets/$ds/refreshes\"\nif ($WhatIf) { \"POST $url`n$body\"; exit 0 }\nConnect-PowerBIServiceAccount -ServicePrincipal `\n  -Tenant $env:MERIDIAN_TENANT_ID -Credential $cred\nInvoke-PowerBIRestMethod -Method Post -Url $url -Body $body\ndo { Start-Sleep 30\n     $r = (Invoke-PowerBIRestMethod -Method Get `\n           -Url \"$url?`$top=1\" | ConvertFrom-Json).value[0]\n} while ($r.status -in 'Unknown','InProgress')\nif ($r.status -ne 'Completed') { exit 1 }",
+      "explain": [
+        "Ids and the tenant come from environment variables; $cred is built from MERIDIAN_CLIENT_ID and MERIDIAN_CLIENT_SECRET, never from a literal",
+        "-WhatIf prints the call and exits 0: the dry run the brief requires",
+        "Enhanced refresh: transactional commit, policy applied, two retries",
+        "Poll until Completed or Failed; non-zero exit so the pipeline's failure branch fires"
+      ],
+      "caption": "Skeleton only; add logging and the export and scan scripts on the same pattern.",
+      "notes": "The automation criteria are scored on structure, because we cannot run your tenant. This skeleton shows every structural element the rubric looks for in fourteen lines. The ids and the tenant come from environment variables set by the runner, and the credential object is built from two more variables, so a git grep for secrets finds only names. The WhatIf switch prints the exact POST and body and exits zero, which is the dry run; your submitted log for a tenant you do not have is that output. The body asks for an enhanced refresh with a transactional commit, so users never see a half-refreshed model, applies the incremental policy, and retries transient failures twice. The loop polls the latest refresh until it leaves the in-progress states, and the final line exits non-zero on anything but Completed so the Fabric pipeline or GitHub Action goes red and the failure branch runs. Export and scan follow the same shape with different endpoints; the walkthrough lists them."
+    },
+    {
+      "type": "quiz",
+      "question": "A workspace Member who is also in the Region Manager RLS role opens the certified model directly and sees all regions. Why?",
+      "options": [
+        "The Security table has an 'All' row for them",
+        "Workspace Admin, Member and Contributor roles bypass RLS and OLS on models in that workspace",
+        "Dual-mode tables ignore RLS",
+        "RLS only applies to paginated reports"
+      ],
+      "answer": 1,
+      "explanation": "Write roles in a workspace are not filtered by RLS or OLS; only Viewers and app consumers are. That is why Prod has no human Members and consumers reach reports through an app.",
+      "notes": "Give them thirty seconds. This is the single most common cause of the incident Sam described in the brief, and it is on the panel scorecard as the security question about a workspace Member. The answer shapes your workspace design: Prod has the pipeline's service principal as its only Member, humans are Viewers or app consumers, and the architecture document says so in the security section. It also explains why a copy of the pbix in a personal workspace leaked: the person who published it was its Admin. Students who get this wrong usually confuse RLS with workspace permissions; the fix is to test as a Viewer, not as yourself, in the Service, which is the carry-over criterion in the reports area."
+    },
+    {
+      "type": "table",
+      "title": "What comes after",
+      "headers": [
+        "Path",
+        "What it is",
+        "What you already have",
+        "Next step"
+      ],
+      "rows": [
+        [
+          "DP-600: Fabric Analytics Engineer Associate",
+          "Microsoft's Fabric certification: lakehouses, Direct Lake, semantic model optimisation, XMLA, pipelines, security",
+          "Modules 1–3, 5, 7, 8 and this capstone; the practice exam",
+          "Book it within two months; do the Learn path's two lakehouse and Direct Lake modules you did not build"
+        ],
+        [
+          "PL-300: Power BI Data Analyst",
+          "The analyst certification: prepare, model, visualise, analyse, deploy",
+          "Levels 1–2 and Modules 4, 6, 9 cover every objective",
+          "If not yet taken, sit it before DP-600; it is the easier of the two"
+        ],
+        [
+          "Community",
+          "Fabric Community forums, SQLBI articles, monthly release notes, user groups",
+          "The habit of verifying numbers against a reference",
+          "Read the release notes monthly; answer one forum question a week; present this capstone at a user group"
+        ]
+      ],
+      "caption": "practice-exam.md maps each of its 20 questions to a DP-600 or PL-300 objective.",
+      "notes": "Three paths, and they are not exclusive. DP-600 is the natural next certification: it tests lakehouse design, Direct Lake, semantic model optimisation with XMLA and Tabular Editor, deployment pipelines and security, which is most of what Level 3 did. The practice exam in this module is twenty scenario questions in its style with explanations; fourteen is passing, seventeen means book the exam. PL-300 is the analyst certification; Levels 1 and 2 plus the DAX, paginated and Copilot modules cover every objective, and if you have not sat it, do it first because it is easier and because DP-600 assumes it. Community is the path people underrate. The habit this course tried hardest to build is verifying a number against a reference before believing it; that habit, applied to release notes and forum answers, is how you stay current after the course ends. Presenting your capstone architecture at a user group is the best possible rehearsal for presenting it at work."
+    },
+    {
+      "type": "lab",
+      "title": "Capstone: Meridian Enterprise Analytics Platform",
+      "summary": "Decide, build, automate, govern and defend an enterprise analytics platform for Meridian, scored against a 100-point rubric and a panel review.",
+      "tasks": [
+        "Write the architecture document's Context and Options; land bronze/silver/gold (or dataflows)",
+        "Build and verify the certified composite model: aggregation hit, partitions, patterns, RLS + OLS, BPA 0",
+        "Thin executive report and paginated P&L with subscriptions",
+        "Scripts with dry run, nightly schedule with failure path, scanner inventory, pipeline Dev → Test → Prod",
+        "Governance pack, finished document with cost and risks, one-page runbook",
+        "Rehearse the 15-minute presentation; Self-check.md; commit; present"
+      ],
+      "duration": "10–12 h",
+      "deliverable": "Meridian-L3-Capstone/ in Git + presentation",
+      "files": "shared-data/data (all levels), meridian.db",
+      "notes": "Hand-off to the project. Everything you need is in the module folder: the brief has the deliverables, constraints, build order, folder structure and submission checklist; the rubric has the four-level descriptors, the panel scorecard and the self-check; the practice exam is for the week after. If you do not have Meridian-L3-M09.pbip, section 6 of the brief rebuilds the minimum in about two hours from the Level 3 starter and the module snippets. If you have no Fabric capacity, take the dataflow fallback and the offline alternatives; they earn the same points when they are chosen and justified in the document. Work in Git from the first minute, commit after every step, keep secrets out of files, and verify every number on a scratch page before it goes into a document. The solution walkthrough stays closed until you have submitted."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "An architecture capstone: reports are 10 points; the document, platform, security, automation and your reasoning are 90",
+        "Decide before you build: ≥3 options with evidence, one chosen in two sentences, diagram matching the build",
+        "One certified composite model: aggregation hit proven, partitions verified, patterns and calc group at reference values, RLS + OLS, BPA 0",
+        "Automation fails loudly: service principal from the environment, dry runs, nightly schedule with a failure path, scanner inventory",
+        "No personal workspaces, everything in Git as PBIP/TMDL, no credentials in code",
+        "Fifteen minutes: problem, options, diagram, security, cost with arithmetic, risks, a decision; answer the panel with evidence"
+      ],
+      "notes": "Six takeaways. The first reframes the grade: this is about the platform and the reasoning, not the pages. The second is the build order's one rule: decide first, with evidence, and make the diagram match what you built. The third is the model checklist in one line; every item has a reference value in the brief and the walkthrough. The fourth is Sam's operability requirement turned into four concrete artefacts. The fifth is the three constraints, one of which has a cap attached. The sixth is the presentation structure and the one habit the panel rewards: evidence and the rejected alternative, or an honest I do not know with a plan. Open the brief, start the repository, write the context section tonight."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Microsoft Learn: Direct Lake overview (framing, fallback, guardrails)",
+          "url": "https://learn.microsoft.com/fabric/fundamentals/direct-lake-overview"
+        },
+        {
+          "label": "Microsoft Learn: User-defined aggregations and composite models",
+          "url": "https://learn.microsoft.com/power-bi/transform-model/aggregations-advanced"
+        },
+        {
+          "label": "Microsoft Learn: Incremental refresh and real-time data for semantic models",
+          "url": "https://learn.microsoft.com/power-bi/connect-data/incremental-refresh-overview"
+        },
+        {
+          "label": "Microsoft Learn: Deployment pipelines in Fabric",
+          "url": "https://learn.microsoft.com/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines"
+        },
+        {
+          "label": "Microsoft Learn: Fabric licences and capacity SKUs",
+          "url": "https://learn.microsoft.com/fabric/enterprise/licenses"
+        },
+        {
+          "label": "Microsoft Learn: DP-600 Fabric Analytics Engineer Associate",
+          "url": "https://learn.microsoft.com/credentials/certifications/fabric-analytics-engineer-associate/"
+        }
+      ],
+      "notes": "Six links, all Microsoft Learn, chosen because each backs one deliverable. The Direct Lake overview is the page to cite in your options table for framing, fallback and the per-SKU guardrails; read the guardrail table before you write a cost section. The aggregations page explains the Dual-mode requirement that trips up the aggregation hit. The incremental refresh page is where the partition naming scheme and the detect-data-changes behaviour are documented, which is what the panel's reliability question is really about. The deployment pipelines page covers rules and stage permissions. The licences page is where you take your price date from, together with the public pricing page; quote the date. The DP-600 page lists the current objectives; map your capstone to them before you book. Prices and SKU features change; what you cite should be dated in your document."
+    },
+    {
+      "type": "closing",
+      "title": "Submit, present, compare",
+      "text": "Then read solution-walkthrough.md, compare your architecture with the reference, sit practice-exam.md, and book DP-600. This is the end of the Power BI course; the platform you built is the portfolio piece.",
+      "notes": "End of the deck and of the course. The submission is the repository and the presentation; the walkthrough opens only after both are in. When you compare your architecture with the reference, look first at the options table and the cost section, because that is where the reasoning points live, and then at the three things most cohorts miss: web sessions and RLS, the refresh-to-subscription dependency, and the failure branch of the nightly schedule. Sit the practice exam a week later, not the same day, so you find out what stuck. Then book DP-600. The platform you built is a portfolio piece: a repository someone else could deploy, a document someone else could cost, a runbook someone else could follow. That was the point. Thank you for building Meridian with us."
+    }
+  ]
+}

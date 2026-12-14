@@ -1,0 +1,792 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 2,
+  "module": 9,
+  "title": "Analytics pane and statistics",
+  "subtitle": "Reference lines, trend lines, forecasts, clusters and predictive functions, and what they can honestly tell you",
+  "icon": "TbChartDots",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 9. So far in Level 2 you have modelled multi-fact data, written LOD expressions and advanced table calculations, built advanced charts and maps. Every one of those techniques describes what happened. Today we add Tableau's statistical tools, which make claims about what is typical, what is related, what is likely to come next and what belongs together. The Analytics pane gives you reference lines, distributions, box plots, trend lines, forecasts and clusters by drag and drop. Explain Data and the MODEL_QUANTILE and MODEL_PERCENTILE functions go one step further. The tools are easy; the hard part is reading the output responsibly. By the end you will be able to add each one, read its Describe dialog, and explain to Lena Okafor or Marcus Oyelaran what the number means and, just as importantly, what it does not."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "The Analytics pane: reference lines, bands, distributions, box plots",
+        "Trend lines: models, options and Describe Trend Model",
+        "Forecasting: exponential smoothing, seasonality, prediction intervals",
+        "Clustering with k-means and Explain Data",
+        "Predictive modeling functions: MODEL_QUANTILE and MODEL_PERCENTILE",
+        "Responsible interpretation",
+        "Lab 9"
+      ],
+      "notes": "Five topics and a lab, about 65 minutes of lecture. We start with the Analytics pane itself, because every tool in this module begins there. Section two covers trend lines in depth, including the Describe Trend Model dialog and what a p-value really tells you. Section three is forecasting with exponential smoothing. Section four pairs clustering with Explain Data, two tools that find structure you did not ask for. Section five introduces the predictive modeling functions and ends with a frank discussion of correlation, overfitting, small samples and extrapolation. Each section has a quiz. The lab then has you do every one of these on Meridian data, with Python-computed values to compare against where an exact match is possible, and qualitative expectations where Tableau's own algorithm cannot be reproduced outside Tableau."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "The Analytics pane",
+      "kicker": "Reference lines, bands, distributions and box plots by drag and drop",
+      "notes": "The Analytics pane is the second tab at the top of the Data pane, next to Data. It lists objects you drag onto a view, and when you drag, Tableau shows drop targets for the scope: Table, Pane or Cell. Everything in it is computed by Tableau on the aggregated marks already in the view, not in the data source. That matters: a reference line at the average is the average of the marks, not of the rows. If your bar chart shows seven categories, the average line is the mean of seven numbers, not of 169,502 order lines. Keep that in mind every time you read one of these objects. We start with the inventory, then look closely at distributions and box plots because they are the most misread."
+    },
+    {
+      "type": "cards",
+      "title": "What the Analytics pane offers",
+      "cards": [
+        {
+          "icon": "FaChartLine",
+          "heading": "Reference line",
+          "text": "Constant, Average, Median, Min, Max, Sum or Total of a measure. Value can come from a parameter or any measure in the view."
+        },
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Reference band",
+          "text": "Shaded area between two reference values, e.g. from Min to Max or from a parameter to the Average."
+        },
+        {
+          "icon": "FaBalanceScale",
+          "heading": "Reference distribution",
+          "text": "Bands at Percentages, Percentiles, Quantiles, Standard Deviation or Confidence Interval around the marks."
+        },
+        {
+          "icon": "FaBoxes",
+          "heading": "Box plot",
+          "text": "Median, quartile hinges and whiskers (1.5 IQR or data extent). Needs disaggregated marks or a dimension on Detail."
+        },
+        {
+          "icon": "FaCalculator",
+          "heading": "Totals",
+          "text": "Grand totals and subtotals; by default they re-query the source, so SUM of AVG issues do not arise."
+        },
+        {
+          "icon": "FaBrain",
+          "heading": "Model objects",
+          "text": "Trend Line, Forecast and Cluster, plus Average and Median with 95% CI. Sections 2 to 4 of today."
+        }
+      ],
+      "notes": "The pane is organised into three groups. Summarize holds Constant Line, Average Line, Median with Quartiles, Box Plot and Totals. Model holds Average with 95% CI, Median with 95% CI, Trend Line, Forecast and Cluster. Custom holds Reference Line, Reference Band, Distribution Band and Box Plot, which open the full Edit Reference Line dialog so you choose every option. In that dialog the Value drop-down lists every measure in the view and every parameter in the workbook. That is how you build a target line Marcus can move: create a parameter, drag Reference Line onto the view and select the parameter as the value. Also note Scope: Table computes one line across everything, Pane one per pane and Cell one per cell. In the lab you will add a 25th to 75th percentile band and a parameter-driven target line to the category bar chart."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "How a distribution band or box plot is built",
+      "boxes": [
+        {
+          "icon": "FaDatabase",
+          "label": "Marks in the view",
+          "text": "One value per mark at the view's level of detail"
+        },
+        {
+          "icon": "FaFilter",
+          "label": "Scope",
+          "text": "Table, Pane or Cell decides which marks are pooled"
+        },
+        {
+          "icon": "FaCalculator",
+          "label": "Statistic",
+          "text": "Sort values; find percentiles, mean and standard deviation"
+        },
+        {
+          "icon": "FaLayerGroup",
+          "label": "Draw",
+          "text": "Band edges at the chosen values; box at Q1, median, Q3"
+        },
+        {
+          "icon": "FaExpand",
+          "label": "Whiskers",
+          "text": "To 1.5 x IQR inside the fences, or to the data extent"
+        }
+      ],
+      "caption": "A box plot of 7 category bars describes 7 numbers. To describe orders, put Order ID on Detail so each order is a mark.",
+      "notes": "Follow the flow. First, the marks in the view are the population. A bar chart with Category on Columns has seven marks, so any percentile is a percentile of seven numbers. Second, scope decides pooling: with Scope set to Pane and Year on Columns, each year gets its own band. Third, Tableau sorts the values and computes the statistic you chose. Fourth, it draws it: a distribution band shades between two values; a box plot draws a box from the 25th to 75th percentile, the hinges, with a line at the median. Fifth, whiskers extend either to the furthest point within 1.5 times the interquartile range beyond the hinges, Tableau's default, or to the maximum extent of the data; the dialog lets you choose. The caption is the key teaching point: to see the spread of order values by category, you must bring Order ID onto Detail so every order becomes a mark. The lab does this with the FIXED Order Value field from Module 3."
+    },
+    {
+      "type": "table",
+      "title": "Distribution computations in the Edit Reference Line dialog",
+      "headers": [
+        "Computation",
+        "You enter",
+        "Tableau draws",
+        "Use it for"
+      ],
+      "rows": [
+        [
+          "Percentages",
+          "e.g. 60%, 80%",
+          "Lines at that % of the Average (or other anchor)",
+          "Bullet graphs, target attainment"
+        ],
+        [
+          "Percentiles",
+          "e.g. 25, 75",
+          "Lines at the values below which that % of marks fall",
+          "Typical range, outliers"
+        ],
+        [
+          "Quantiles",
+          "e.g. 4",
+          "Equal-count bins: quartiles, quintiles, deciles",
+          "Rank bands"
+        ],
+        [
+          "Standard Deviation",
+          "e.g. -1, 1",
+          "Mean plus or minus that many SDs",
+          "Control-chart style limits"
+        ],
+        [
+          "Confidence Interval",
+          "e.g. 95",
+          "Range likely to contain the true mean",
+          "Average with 95% CI"
+        ]
+      ],
+      "caption": "All of these are computed on the marks in scope, not on the underlying rows.",
+      "notes": "Read the table row by row; students confuse the first three constantly. Percentages are relative to an anchor, usually the average: 60% and 80% of the average revenue, the classic bullet graph from Module 6. Percentiles are positions in the sorted marks: the 25th percentile is the value below which a quarter of the marks fall. Quantiles ask for a count of bins and draw the boundaries; 4 gives quartiles, 10 gives deciles. Standard deviation draws the mean plus or minus a multiple of the sample standard deviation; minus one and one gives a band containing roughly two thirds of the marks if they are roughly normal, which revenue rarely is. Confidence interval is about the mean itself, not the marks: a 95% interval says, under assumptions, where the true average probably sits. In the lab the seven category totals have a 25th percentile of $4,873,482.15 and a 75th percentile of $6,524,675.19, so Water Sports sits far above the band."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: band, box plot and a parameter target on one chart",
+      "steps": [
+        "Bar chart: Category on Columns, SUM(Line Total) on Rows",
+        "Analytics pane: drag Distribution Band to Table; Percentiles 25, 75",
+        "Create parameter Revenue Target (float, $6,000,000)",
+        "Drag Reference Line to Table; Value = Revenue Target, label Value",
+        "Show Parameter; move the target and watch the line follow",
+        "New sheet: Category on Columns, Order Value on Rows, Order ID on Detail",
+        "Drag Box Plot onto the Cell target; read a median from the tooltip"
+      ],
+      "watch_for": [
+        "The band covers Apparel, Climbing and the Hiking/Footwear pair; Water Sports is far above",
+        "Only Water Sports and Camping exceed a $6,000,000 target",
+        "Without Order ID on Detail the box plot collapses to one mark per category",
+        "Water Sports median order value is about $1,005; Accessories about $230"
+      ],
+      "notes": "Build the category bar chart from Module 5 and drag Distribution Band from the Custom group onto the Table drop target. In the dialog choose Percentiles and type 25, 75. The band spans roughly $4.87M to $6.52M. Now the parameter: create Revenue Target as a float with a current value of 6,000,000, drag Reference Line from Custom onto Table, and pick the parameter in the Value list. Show the parameter control and slide it; the line moves immediately, no recalculation needed. That is how every target line in the Level 2 capstone works. Then the box plot: on a new sheet, Category on Columns and the Module 3 field Order Value, which is FIXED Order ID SUM of Line Total, on Rows with Order ID on Detail. Drag Box Plot onto the Cell target. Hover a box: Water Sports orders have a median near $1,005 and an upper hinge near $1,450, which is why its bar dominates everything."
+    },
+    {
+      "type": "quiz",
+      "question": "A bar chart shows SUM(Line Total) by Category (7 bars). You add an Average reference line with Scope = Table. What is the average of?",
+      "options": [
+        "All 169,502 order lines",
+        "The 7 category totals shown as marks",
+        "All 108,695 orders",
+        "The 35 subcategories, even though they are not in the view"
+      ],
+      "answer": 1,
+      "explanation": "Analytics pane objects are computed on the aggregated marks in the view. Seven bars means the mean of seven totals, $7,230,459.99, not the mean order line.",
+      "notes": "Give students thirty seconds. The right answer is B. The average line is the mean of the seven category totals, $7,230,459.99, which is $50,613,219.96 divided by 7. It is not the average order line, which would be about $299, nor the average order value of $465.64. This is the single most common misreading of a reference line and it carries through to box plots, percentiles and standard deviation bands: the level of detail of the view defines the population. If a stakeholder asks for the average order value as a line, you need a calculated field, SUM of Line Total divided by COUNTD of Order ID, and a reference line whose Value is that field with the aggregation set to Total, or a constant line fed by a parameter."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Trend lines",
+      "kicker": "Five models, a Describe dialog, and a p-value people misuse",
+      "notes": "Trend lines fit a model through the marks in the view and draw it. Tableau needs a continuous axis on at least one side, usually a date or a numeric measure, and the trend is fitted to the marks, again at the view's level of detail. Drag Trend Line from the Analytics pane and pick a model, or right-click the view and choose Trend Lines, Show Trend Lines. The fit is honest statistics: ordinary least squares for the linear model, transformations for the others. What goes wrong is interpretation. We will look at the five model types, the per-colour and per-pane options, the Describe Trend Model dialog, and then spend one full slide on what a p-value below 0.05 does and does not mean, because the Meridian example in the lab produces a p-value of 0.59 and students need to know why that is a useful result."
+    },
+    {
+      "type": "table",
+      "title": "Trend model types",
+      "headers": [
+        "Model",
+        "Form",
+        "Fits well when",
+        "Caution"
+      ],
+      "rows": [
+        [
+          "Linear",
+          "y = a + b x",
+          "Steady change per unit of x",
+          "Extrapolates forever in a straight line"
+        ],
+        [
+          "Logarithmic",
+          "y = a + b ln(x)",
+          "Rapid rise that levels off",
+          "x must be positive"
+        ],
+        [
+          "Exponential",
+          "ln(y) = a + b x",
+          "Constant % growth, e.g. 12% a year",
+          "y must be positive; explodes on extrapolation"
+        ],
+        [
+          "Polynomial (degree 2-8)",
+          "y = a + b x + c x^2 ...",
+          "Curves with one or more bends",
+          "Higher degree = overfitting; degree 8 wiggles"
+        ],
+        [
+          "Power",
+          "ln(y) = a + b ln(x)",
+          "Scale relationships",
+          "Both x and y must be positive"
+        ]
+      ],
+      "caption": "Choose from the Analytics pane drop targets or Trend Lines > Edit Trend Lines.",
+      "notes": "Linear is the default and the right first choice for a scatter of two measures. Logarithmic flattens: good for diminishing returns such as revenue against store square feet, if there were a relationship. Exponential is a straight line on a log scale, so it suits constant percentage growth; Meridian's roughly 12% annual revenue growth would show as an exponential trend across years. Polynomial lets you pick a degree from 2 to 8 in the Edit Trend Lines dialog; degree 2 captures one bend, degree 3 two bends, and anything above 4 is almost always fitting noise. Power fits relationships of the form y proportional to x to some power. Tableau fits the log and exponential models by transforming the data and running least squares, so marks with zero or negative values are excluded and the dialog tells you how many were filtered. The stretch goal in the lab tries a polynomial on daily revenue and watches R-squared barely move from degree 2 to degree 6."
+    },
+    {
+      "type": "bullets",
+      "title": "Trend line options that change the answer",
+      "bullets": [
+        "Allow a trend line per color: one fit per colour group instead of one for all marks",
+        "Factors: dimensions in the view that split the fit into one line per pane or member",
+        "Show confidence bands: shaded 95% band for the fitted line, not for individual points",
+        "Force y-intercept to zero: only when zero x must mean zero y; it distorts R-squared",
+        "Show recalculated line for highlighted or selected points: fits only the selection",
+        "Right-click a line: Describe Trend Line (that line) or Describe Trend Model (all lines)"
+      ],
+      "callout": {
+        "heading": "Level of detail again",
+        "text": "A trend through 35 subcategory marks and a trend through 169,502 order lines are different models with different R-squared values.",
+        "icon": "FaExclamationTriangle"
+      },
+      "notes": "Open Trend Lines, Edit Trend Lines to see these. Allow a trend line per color is the big one: with Region on Colour and the box ticked, you get one fitted line per region; untick it and you get one line through everything, which can even point the opposite way, the classic Simpson's paradox. Factors list the dimensions in the view; ticking one treats it as a factor in the model so each member gets its own fit. Confidence bands show uncertainty about the line, not a prediction range for new points; students often read them as the latter. Force y-intercept to zero should be rare. The recalculated line option is handy in demos: select a few marks and the line refits live. Finally, there are two describe commands. Describe Trend Line gives the equation and statistics for one line; Describe Trend Model gives the whole model including the ANOVA table and every coefficient. The callout repeats the module's theme: the fit depends on the marks you chose to show."
+    },
+    {
+      "type": "two_column",
+      "title": "Reading Describe Trend Model",
+      "left": {
+        "heading": "Model section",
+        "bullets": [
+          "Model formula, e.g. Margin % = (Discount Rate + intercept)",
+          "Number of modeled and filtered observations",
+          "Model and residual degrees of freedom",
+          "SSE and MSE: unexplained variation",
+          "R-Squared: share of variance explained (0 to 1)",
+          "Standard error and the model p-value"
+        ]
+      },
+      "right": {
+        "heading": "Individual trend lines section",
+        "bullets": [
+          "One row per line (per colour, pane or factor)",
+          "p-value for that line's slope",
+          "DF, Term, Value: the coefficients",
+          "StdErr and t-value for each coefficient",
+          "Also 'Describe Trend Line' for a single line's equation",
+          "Copy the text: it is plain text you can paste into notes"
+        ]
+      },
+      "notes": "Right-click any trend line and choose Describe Trend Model. The top section describes the model as a whole. Observations tells you how many marks were used; filtered observations is how many were dropped, for example zeros in a logarithmic fit. R-squared is the fraction of the variance in y explained by the model; 0.9 is strong, 0.01 means the line explains essentially nothing. SSE is the sum of squared errors, the quantity least squares minimises. The p-value here tests whether the model as a whole does better than a flat line. The lower section lists each fitted line with its own p-value and a table of coefficients: the Value column gives the slope and intercept, so you can write the equation yourself, and StdErr and t-value say how precisely each was estimated. In the lab you will compare Tableau's slope, intercept and R-squared against the same figures computed in Python with ordinary least squares; for a linear model they match to rounding."
+    },
+    {
+      "type": "table",
+      "title": "What p < 0.05 does and does not mean",
+      "headers": [
+        "It does mean",
+        "It does not mean"
+      ],
+      "rows": [
+        [
+          "If there were truly no relationship, a slope this large would appear by chance less than 5% of the time",
+          "There is a 95% chance the relationship is real"
+        ],
+        [
+          "The sample is large enough, and the pattern clear enough, to be unlikely to be noise",
+          "The relationship is large or important: a tiny slope can be significant with many marks"
+        ],
+        [
+          "The linear model fits better than a flat line, under its assumptions",
+          "x causes y; a third variable may drive both"
+        ],
+        [
+          "Reporting it alongside R-squared and n is reasonable",
+          "The model will hold outside the range of x you fitted"
+        ],
+        [
+          "p = 0.59 (the lab's scatter): no evidence of a linear relationship",
+          "p = 0.59 proves there is no relationship at all"
+        ]
+      ],
+      "caption": "Tableau labels a model 'significant' at p < 0.05. Read R-squared, n and the slope before you repeat that word.",
+      "notes": "This slide is the heart of the section. The p-value answers a narrow question: if the true slope were zero, how often would random sampling produce a slope at least this far from zero? Below 0.05 Tableau marks the model significant. Students, and executives, then hear 'the relationship is real and important', which is not what was tested. Walk through the right column. Significance says nothing about size: with 169,502 order lines almost any slope is significant, and R-squared may still be near zero. It says nothing about causation. It says nothing about the range outside your data. And a large p-value is absence of evidence, not evidence of absence; with 35 subcategory marks a weak relationship could hide. The lab's scatter of discount rate against margin percent by subcategory has r of minus 0.09, R-squared of 0.009 and p of 0.59. The right reading for Lena: 'across subcategories, discount rate does not predict margin; both vary in a narrow band and other factors dominate.'"
+    },
+    {
+      "type": "stat",
+      "title": "The Meridian subcategory scatter, by the numbers",
+      "stats": [
+        {
+          "value": "35",
+          "label": "subcategory marks (discount rate vs margin %)"
+        },
+        {
+          "value": "r = -0.09",
+          "label": "Pearson correlation"
+        },
+        {
+          "value": "0.009",
+          "label": "R-squared"
+        },
+        {
+          "value": "p = 0.59",
+          "label": "no evidence of a linear relationship"
+        }
+      ],
+      "caption": "Computed with ordinary least squares in Python on sales_all.csv; Tableau's linear trend line reports the same values to rounding.",
+      "notes": "Here are the figures students will see in the lab. Discount rate is SUM of Discount Amount over SUM of Gross, where Gross is Quantity times Unit Price; margin percent is SUM of Line Total minus SUM of Line Cost over SUM of Line Total. Across the 35 subcategories the discount rate only ranges from 6.94% to 7.61%, because the generator applies promotions evenly, and margin percent ranges from 42.12% for Winter Boots to 49.06% for Carabiners and Hardware. With so little spread in x there is nothing for the slope to explain: the fitted slope is minus 1.14, meaning a one percentage point rise in discount rate predicts a 1.1 point fall in margin, but the standard error swamps it. This is a deliberately boring result. Real analysts meet far more boring results than exciting ones, and the skill is reporting them clearly rather than squeezing a story out of noise."
+    },
+    {
+      "type": "quiz",
+      "question": "A linear trend line on a scatter of 169,502 order lines reports p < 0.0001 and R-squared = 0.02. What is the best summary?",
+      "options": [
+        "A strong relationship that explains most of the variation",
+        "A statistically detectable but very weak relationship; the line explains 2% of the variation",
+        "No relationship, because R-squared is low",
+        "The relationship is causal because p is so small"
+      ],
+      "answer": 1,
+      "explanation": "Large n makes almost any slope significant. R-squared of 0.02 means the line explains 2% of the variance: detectable, not useful for prediction, and significance says nothing about causation.",
+      "notes": "The answer is B. With 169,502 marks the standard error of the slope is tiny, so the p-value is tiny even for a weak effect. R-squared of 0.02 tells you the practical story: knowing x barely helps you predict y. Option A confuses significance with strength. Option C goes too far the other way; there is a relationship, it is just small. Option D is the causation error. When you report a trend, give three numbers together: n, R-squared and p, plus the slope in business units, for example 'each extra percentage point of discount is associated with 1.1 points less margin'. That sentence lets a reader judge both reality and importance. Take questions here before moving to forecasting."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Forecasting",
+      "kicker": "Exponential smoothing with automatic model selection",
+      "notes": "Tableau's Forecast is a time-series tool built on exponential smoothing. You need a date on the view, aggregated to a regular grain such as month, and one or more measures; drag Forecast from the Analytics pane or right-click and choose Forecast, Show Forecast. Tableau extends the axis, draws the forecast and shades a prediction interval. Under the hood it tries up to eight exponential smoothing models, with or without trend and with additive or multiplicative seasonality, and keeps the one with the best AIC. You cannot change the algorithm, but you can control seasonality, length, which periods to ignore and the interval. The key thing to understand is what the model sees: the aggregated marks, so a monthly chart forecasts months, and a daily chart forecasts days with weekly seasonality. We walk through the mechanism, requirements, options, and the Describe Forecast dialog."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "How Tableau builds a forecast",
+      "boxes": [
+        {
+          "icon": "FaCalendarAlt",
+          "label": "Regular series",
+          "text": "Aggregate to a date grain: month, week, day"
+        },
+        {
+          "icon": "FaSearch",
+          "label": "Detect season",
+          "text": "Auto: test candidate lengths; monthly data usually 12"
+        },
+        {
+          "icon": "FaCogs",
+          "label": "Fit 8 candidates",
+          "text": "Level, trend (none/additive/damped), season (none/add/mult)"
+        },
+        {
+          "icon": "FaBalanceScale",
+          "label": "Select by AIC",
+          "text": "Penalises extra smoothing parameters"
+        },
+        {
+          "icon": "FaChartLine",
+          "label": "Project",
+          "text": "Point forecast plus 90/95/99% prediction interval"
+        }
+      ],
+      "caption": "Exponential smoothing weights recent periods more; the alpha, beta and gamma coefficients say how much.",
+      "notes": "Step one: Tableau takes the marks on the date axis as a series. Gaps break it, so Show Missing Values must be on if some months are empty; Meridian has no gaps. Step two: with Seasonality set to Automatic, Tableau looks for a seasonal cycle. For monthly data it usually finds 12; for daily data it tests 7 and others. Step three: it fits candidate exponential smoothing models. Exponential smoothing estimates a level, optionally a trend, and optionally a seasonal pattern, updating each with a weight between 0 and 1 as new periods arrive; a weight near 1 means the forecast reacts strongly to the latest period, near 0 means it barely changes. Step four: it keeps the candidate with the lowest AIC, which rewards fit but penalises complexity. Step five: it projects forward and draws a prediction interval, which widens as you go further out. The Describe Forecast dialog shows which model won and its coefficients."
+    },
+    {
+      "type": "bullets",
+      "title": "Requirements and options",
+      "bullets": [
+        "Regular date axis, no gaps (Show Missing Values on); ideally 3+ seasons of history",
+        "Seasonality needs at least two full cycles of data; 58 months covers 12-month seasonality",
+        "Forecast Length: Automatic, Exactly N periods, or Until a date",
+        "Ignore Last defaults to 1 period; set 0 when the last period is complete (Oct 2026)",
+        "Seasonality: Automatic, None, or a fixed length; Automatic without seasons is also possible",
+        "Prediction Intervals: 90%, 95% or 99%; fill the whole region or draw lines"
+      ],
+      "notes": "Open Forecast Options from the Forecast menu. The series must be regular: Tableau will refuse or silently produce nonsense if dates are irregular or if some periods are missing, so for sparse data switch on Show Missing Values first. For seasonality Tableau needs at least two complete cycles, and more history gives a more stable estimate; Meridian's 58 months hold almost five full years. Forecast Length offers Automatic, where Tableau picks a horizon it considers reasonable, Exactly N periods, or Until a given date. Ignore Last is the option everyone forgets: by default Tableau ignores the final period because it is often incomplete. Our data ends on 31 October 2026, so October is a complete month and Ignore Last should be 0; leave it at 1 and the forecast begins at October, treating a real month as unknown. Seasonality can be forced to None or to a specific length such as 12. Prediction intervals come in 90, 95 and 99 percent."
+    },
+    {
+      "type": "compare",
+      "title": "Seasonality on or off for Meridian monthly revenue",
+      "left_heading": "Seasonality Automatic or 12",
+      "right_heading": "Seasonality None",
+      "rows": [
+        [
+          "Shape",
+          "Nov to Dec lift, Jan to Feb trough, summer peak",
+          "Smooth line from the last level"
+        ],
+        [
+          "Dec 2026 point forecast",
+          "Around $1.7M, like Dec 2025 x 1.12",
+          "Near the recent average, about $0.8M"
+        ],
+        [
+          "Fit on 2026 history",
+          "Seasonal naive MAPE about 6%",
+          "Flat average MAPE about 39%"
+        ],
+        [
+          "Prediction interval",
+          "Narrower where the season is regular",
+          "Wide, because the model calls seasonality noise"
+        ],
+        [
+          "When to use",
+          "Any series with a known cycle",
+          "Irregular or very short series"
+        ]
+      ],
+      "notes": "This comparison previews the lab and its stretch goal. Meridian's revenue is strongly seasonal: the seasonal index built from 2023 to 2025 runs from 0.41 in February to 1.55 in July, with December at 1.54. A model that knows about the cycle will forecast December 2026 somewhere near December 2025 times the roughly 12% growth, about $1.7M, and show the Nov to Dec lift straight after the October 2026 last actual. A model forced to ignore seasonality cannot: it projects a smooth level, around the recent average of about $0.8M, and has to widen its interval to cover what it treats as noise. The MAPE figures come from the lab's Python script on 2026 January to October: the seasonal naive method, same month last year times 1.12, is off by about 6% on average; a flat 2025 mean is off by about 39%. Tableau's own exponential smoothing will differ in detail, but the ordering is what matters."
+    },
+    {
+      "type": "steps",
+      "title": "Reading Describe Forecast",
+      "steps": [
+        {
+          "heading": "Options",
+          "text": "Confirms grain, length, ignored periods and seasonality used"
+        },
+        {
+          "heading": "Summary tab",
+          "text": "Initial value, change from initial, seasonal effect high/low, contribution of trend and season"
+        },
+        {
+          "heading": "Quality",
+          "text": "Rated Ok, Good or Poor from MASE; also MAPE, MAE, RMSE, AIC"
+        },
+        {
+          "heading": "Models tab",
+          "text": "Winning model (e.g. Multiplicative season, Additive trend) with alpha, beta, gamma"
+        },
+        {
+          "heading": "Act",
+          "text": "Copy to the clipboard for notes; re-check after each option change"
+        }
+      ],
+      "notes": "Right-click the forecast area and choose Forecast, Describe Forecast. The Summary tab starts by restating your options, which is the fastest way to catch an Ignore Last of 1 you did not intend. It then lists the initial forecast value, the change from initial to the end of the horizon, the seasonal effect from its lowest to highest month, and the contribution of trend and season to the forecast. Quality is a word, Ok, Good or Poor, derived from MASE, the mean absolute scaled error relative to a naive forecast; below 1 beats naive. MAPE is the mean absolute percentage error you can quote to Lena. The Models tab names the chosen model, for example additive trend with multiplicative season, and shows the smoothing coefficients: alpha for level, beta for trend, gamma for season. Expect gamma to be low on Meridian data because the seasonal pattern is stable year to year. Copy the text into the dashboard notes so readers know what produced the line."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: six-month revenue forecast",
+      "steps": [
+        "Order Date (continuous Month) on Columns, SUM(Line Total) on Rows",
+        "Analytics pane: drag Forecast onto the view",
+        "Forecast Options: Exactly 6 months, Ignore Last 0, Seasonality Automatic",
+        "Read the chart: Nov and Dec 2026 rise, Jan and Feb 2027 fall",
+        "Describe Forecast: note model, seasonal effect, MAPE",
+        "Change Seasonality to None; compare the shape; change back"
+      ],
+      "watch_for": [
+        "Last actual month is Oct 2026 at $786,398.48",
+        "Dec 2026 forecast should be far above Oct; naive estimate Dec 2025 x 1.12 = $1,709,722.81",
+        "Prediction interval widens toward Apr 2027",
+        "With seasonality None the December lift disappears"
+      ],
+      "notes": "Start from the monthly revenue line students know from Module 5 and Level 1. Drag Forecast from the Analytics pane; Tableau extends the axis and shades the interval. Immediately open Forecast Options and set Exactly 6 months, because Automatic may choose a different horizon; set Ignore Last to 0 because October 2026 is a complete month; leave Seasonality Automatic and confirm later that it chose 12. The line should dip from October into November only slightly, then jump for December, then fall into the January and February trough. Compare with the naive check: November 2025 times 1.12 is $878,851.20 and December 2025 times 1.12 is $1,709,722.81. Tableau's figures will not match exactly, it uses a different method, but they should be in the same neighbourhood, and the shape must agree. Then switch Seasonality to None and show how the forecast loses the December lift and the interval balloons. Switch it back before saving."
+    },
+    {
+      "type": "quiz",
+      "question": "Your data ends on 31 October 2026 and October is a complete month. With default Forecast Options the forecast starts at October rather than November. Why?",
+      "options": [
+        "The date axis has a gap in October",
+        "Ignore Last defaults to 1 period, so Tableau treats October as incomplete",
+        "Seasonality was set to None",
+        "The forecast length is Automatic"
+      ],
+      "answer": 1,
+      "explanation": "Tableau ignores the final period by default because it is usually partial. Set Ignore Last to 0 when you know the last period is complete.",
+      "notes": "The answer is B. Ignore Last is a sensible default for live data where the current month is half finished, but it quietly discards a real month of history when the data is complete, and it shifts the whole forecast one period earlier, so your 'six months' are October to March instead of November to April. Students will meet this in the lab within the first five minutes. Option A would break the forecast rather than shift it. Option C changes the shape, not the start. Option D changes the horizon, not the start. Habit to build: open Forecast Options every time, and read the Options line at the top of Describe Forecast before quoting a number."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Clustering and Explain Data",
+      "kicker": "Finding structure you did not ask for",
+      "notes": "The last two Analytics tools both discover rather than describe. Clustering groups marks that are similar across several measures using k-means, and lets you save the result as a group field you can reuse. Explain Data looks at one mark you select and proposes statistical explanations for its value: extreme records, dimensions whose members are over-represented, measures that move with it. Both are quick, both are useful for exploration, and both produce output that sounds more certain than it is. We cover the k-means steps and the Describe Clusters dialog, then what Explain Data analyses and the conditions it needs, and the lab applies clustering to Meridian's 39 physical stores and Explain Data to the biggest Water Sports month."
+    },
+    {
+      "type": "steps",
+      "title": "Clustering in six steps",
+      "steps": [
+        {
+          "heading": "Build",
+          "text": "A view whose marks are the things to cluster: Store Name on Detail of a scatter"
+        },
+        {
+          "heading": "Drag Cluster",
+          "text": "From the Analytics pane; Tableau adds a Clusters pill to Color"
+        },
+        {
+          "heading": "Variables",
+          "text": "Add or remove measures; each is rescaled so no variable dominates distance"
+        },
+        {
+          "heading": "Choose k",
+          "text": "Automatic or a fixed Number of Clusters; k-means minimises within-cluster distance"
+        },
+        {
+          "heading": "Describe",
+          "text": "Right-click the pill: centers per variable and an ANOVA table per variable"
+        },
+        {
+          "heading": "Save",
+          "text": "Drag the Clusters pill into the Data pane to make a static group field"
+        }
+      ],
+      "notes": "Build a view where each mark is one object you want to group: a scatter of revenue against average order value with Store Name on Detail gives 39 marks for the physical stores once WEB is filtered out. Drag Cluster from the Analytics pane onto the view. Tableau drops a Clusters pill on Colour and opens a small dialog listing the variables, by default the measures in the view; you can drag more in, such as SUM of Quantity, or remove some. Each variable is rescaled before distances are measured, otherwise revenue in millions would swamp average order value in hundreds. Choose Automatic, where Tableau picks k by a statistical criterion, or type a number. The algorithm is k-means: start with k centres, assign each mark to the nearest, move each centre to the mean of its marks, repeat until stable. Right-click the pill for Describe Clusters. Finally, drag the pill into the Data pane to save it as a group named Clusters, which you should rename."
+    },
+    {
+      "type": "two_column",
+      "title": "Describe Clusters and the limits of saved clusters",
+      "left": {
+        "heading": "Describe Clusters shows",
+        "bullets": [
+          "Inputs: variables, level of detail, scaling",
+          "Summary: number of clusters and marks, within and between sum of squares",
+          "Centers: the mean of each variable in each cluster",
+          "Models: ANOVA per variable with F-statistic and p-value",
+          "A high F means that variable separates the clusters well"
+        ]
+      },
+      "right": {
+        "heading": "Limitations to remember",
+        "bullets": [
+          "Clusters depend on the marks: filter a store and they can reshuffle",
+          "k-means assumes round, similar-sized groups; it cannot find rings or chains",
+          "Different starting centres can give different answers for borderline marks",
+          "A saved group is a frozen snapshot; it does not update with new data",
+          "Table calcs, groups, sets, bins, parameters cannot be variables"
+        ]
+      },
+      "notes": "Describe Clusters has two tabs. Summary lists the inputs and the sums of squares: between-group sum of squares relative to total tells you how much of the variation the clusters capture. Below it, the cluster centres table gives each cluster's mean for each variable, which is how you name the clusters: in the lab one cluster has mean revenue around $358K and about 1,470 units, clearly the three stores opened in 2024 and 2025, while the others sit near $750K to $780K and differ mainly in average order value. The Models tab shows an ANOVA per variable: F and p for whether the variable differs across clusters. Now the right column. k-means is sensitive: it assumes compact groups of similar spread, the result can depend on initialisation, and it is re-run when the view changes unless you save it. A saved cluster is just a group field, a static list of members, so Marcus's 'Store Cluster' group from today will not reclassify a store that grows next year. Say that in the dashboard caption."
+    },
+    {
+      "type": "cards",
+      "title": "Explain Data: what it analyses",
+      "cards": [
+        {
+          "icon": "FaSearch",
+          "heading": "Extreme values",
+          "text": "Single records far from the rest that pull the mark's value; offers to view them or exclude them from the view."
+        },
+        {
+          "icon": "FaSitemap",
+          "heading": "Contributing dimensions",
+          "text": "Dimensions not in the view whose members are unusually concentrated in this mark, e.g. Subcategory or Store."
+        },
+        {
+          "icon": "FaChartBar",
+          "heading": "Contributing measures",
+          "text": "Other measures whose values in this mark are unusual relative to the view, such as units or discount."
+        },
+        {
+          "icon": "FaQuestionCircle",
+          "heading": "Number of records",
+          "text": "Checks whether the mark is high simply because it aggregates more rows than its neighbours."
+        },
+        {
+          "icon": "FaCogs",
+          "heading": "What it needs",
+          "text": "One selected mark; an aggregated measure such as SUM, AVG, COUNT; a data source with row-level access; no table calcs."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "What it is not",
+          "text": "Not causal. Each explanation is a statistical pattern in the rows behind the mark, ranked by how well it predicts the value."
+        }
+      ],
+      "notes": "Select a mark and click the lightbulb icon in the tooltip, or right-click and choose Explain Data. Tableau runs a set of statistical checks on the rows behind that mark and the marks around it, then shows explanations ranked by how much of the difference they account for. Extreme values finds individual records, for example one $7,000 kayak order, and lets you view or exclude them. Contributing dimensions looks for fields not in the view whose breakdown in this mark differs from the others: a July Water Sports mark will show Kayaks, Dry Bags and PFDs over-represented. Contributing measures finds other measures that are unusual in the mark; Number of records is the simplest explanation, more rows. The requirements matter: it needs one mark, an aggregated measure, the ability to query row-level data, and it does not work on table calculations or on some blended or multi-fact setups; authors can control which fields it may use via Explain Data Settings. And it is descriptive, never causal."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus wants the three store clusters you found today to stay the same on his dashboard as new sales arrive. What should you do?",
+      "options": [
+        "Leave the Clusters pill on Color; Tableau keeps the assignments",
+        "Drag the Clusters pill into the Data pane to save it as a group, and name it",
+        "Set the number of clusters to exactly 3 so the result cannot change",
+        "Add a context filter on Store"
+      ],
+      "answer": 1,
+      "explanation": "A Clusters pill is recomputed whenever the view changes. Saving it as a group freezes the membership so it stays stable, at the cost of never updating.",
+      "notes": "The answer is B. A live Clusters pill is recomputed on every change, including new rows arriving in an extract refresh, so a store can silently change colour. Dragging the pill into the Data pane creates a group, a static list of which store belongs where, that behaves like any other dimension and can be used on other sheets. Option C fixes k but not the membership. Option D is unrelated. Make sure students also hear the downside: a saved group is frozen, so Marcus's dashboard should say when the clustering was run and on what variables, and someone should plan to redo it. In the lab the group is named Store Cluster and renamed by cluster: Established higher AOV, Established lower AOV, and New stores."
+    },
+    {
+      "type": "section",
+      "number": 5,
+      "title": "Predictive modeling functions and responsible interpretation",
+      "kicker": "MODEL_QUANTILE, MODEL_PERCENTILE, and the four ways to fool yourself",
+      "notes": "The final section moves from drag-and-drop objects to two functions you write in the calculation editor: MODEL_QUANTILE and MODEL_PERCENTILE. Introduced in Tableau 2020.3, they fit a model to the marks in a partition, predicting a target from one or more predictors, and return either a predicted value at a chosen quantile or the percentile of the observed value under the model. They let you build residuals, flag over and under-performers, and use models beyond linear regression. They are table calculations, which means everything you learned in Module 5 about Compute Using applies. We close with the four interpretation traps that every tool in this module can fall into: correlation read as causation, overfitting, small samples, and extrapolation."
+    },
+    {
+      "type": "code",
+      "title": "MODEL_QUANTILE and MODEL_PERCENTILE",
+      "language": "Tableau",
+      "code": "// Predicted store revenue (median) from square feet, linear model\nMODEL_QUANTILE(0.5, SUM([Line Total]), ATTR([Square Feet]))\n\n// Same prediction with a random forest\nMODEL_QUANTILE(\"model=rf\", 0.5, SUM([Line Total]),\n    ATTR([Square Feet]))\n\n// Residual: actual minus predicted\nSUM([Line Total]) - [Predicted Revenue]\n\n// Where does the actual sit under the model? 0 to 1\nMODEL_PERCENTILE(SUM([Line Total]), ATTR([Square Feet]))",
+      "explain": [
+        "First argument (optional) is a model string: \"model=linear\" (default), \"model=rf\", \"model=gp\"",
+        "Then the quantile 0 to 1, the aggregated target, then one or more aggregated predictors (0.9 gives an upper band)",
+        "Predictors must be aggregated: wrap dimension attributes in ATTR, measures in SUM/AVG",
+        "MODEL_PERCENTILE returns the probability the modelled value is at or below the observed one"
+      ],
+      "notes": "Read the signature slowly. MODEL_QUANTILE takes an optional model specification string, a quantile between 0 and 1, the target expression, and one or more predictor expressions. Quantile 0.5 asks for the median prediction; for a linear model with symmetric errors that is the ordinary regression line. Quantiles 0.1 and 0.9 give you a band. Every expression must be aggregated, because the function works on marks: ATTR of Square Feet returns the single square-feet value of the store in that mark, SUM of Quantity sums its units. The residual calculation is the gap between actual and predicted, which is what you plot to find over and under-performers. MODEL_PERCENTILE flips the question: given the model, what fraction of plausible values fall at or below what we actually observed? A store at 0.05 is doing far worse than its predictors suggest; one at 0.95 far better. In the lab you fit revenue against square feet across the 39 physical stores and discover a nearly flat line, then explain why."
+    },
+    {
+      "type": "compare",
+      "title": "Linear vs random forest vs Gaussian process",
+      "left_heading": "model=linear (default)",
+      "right_heading": "model=rf and model=gp",
+      "rows": [
+        [
+          "How it predicts",
+          "Straight-line (hyperplane) fit by least squares",
+          "rf: averages many decision trees; gp: smooth curve with uncertainty"
+        ],
+        [
+          "Shape it can learn",
+          "Linear only; add predictors for more",
+          "Curves, steps and interactions"
+        ],
+        [
+          "Predictor types",
+          "Numeric and categorical (ATTR of a dimension) predictors",
+          "rf: numeric and categorical; gp: numeric, ordered predictors"
+        ],
+        [
+          "Small partitions",
+          "Works with few marks",
+          "rf needs more marks; gp is slow on many"
+        ],
+        [
+          "Readability",
+          "Slope and intercept you can explain",
+          "Black box; show residuals instead"
+        ],
+        [
+          "Extrapolation",
+          "Keeps going in a straight line",
+          "rf flattens outside the data; gp reverts to the mean with wide error"
+        ]
+      ],
+      "notes": "Linear regression is the default and should be your default: one slope per predictor, explainable, and stable with few marks. Random forest, model=rf, builds many decision trees on random subsets and averages them; it can learn bends and interactions without being told, handles categorical predictors, but needs enough marks to be meaningful and cannot be summarised as an equation. Gaussian process regression, model=gp, fits a smooth curve with a built-in sense of uncertainty, which makes it attractive for time-ordered data, but it needs ordered numeric predictors and gets slow as marks grow. Note the extrapolation row: a linear model will cheerfully predict revenue for a 100,000 square foot store; a random forest will flatten out at the biggest store it has seen; a Gaussian process will drift back toward the average with a huge interval. None of those is 'right'; the honest answer is that there is no data there. With 39 stores, stick to linear."
+    },
+    {
+      "type": "bullets",
+      "title": "They are table calculations: Compute Using decides the model",
+      "bullets": [
+        "The model is fitted to the marks in each partition; the partition is set by Compute Using",
+        "Default Table (across) usually means one model across the whole view; check the Δ tooltip",
+        "Partition by Region and you get four separate fits, one per region, with fewer marks each",
+        "A partition with one mark cannot fit anything: expect null",
+        "Filters that remove marks change the fit; LOD filters that pre-aggregate do not",
+        "Predictors are aggregated per mark, so the level of detail (Store on Detail) is the sample"
+      ],
+      "callout": {
+        "heading": "Habit",
+        "text": "After writing a MODEL_ calc, right-click the pill, Edit Table Calculation, and set Specific Dimensions explicitly.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "This is where Module 5 pays off. MODEL_QUANTILE and MODEL_PERCENTILE carry the Δ triangle: they run after the query, on the marks, within the partitions defined by Compute Using. With Store Name on Detail and nothing else, Table (across) gives one model fitted to 39 stores. Add Region to Rows and leave the default, and you may get one model per region pane of nine or ten stores without realising it. Always set Specific Dimensions and tick the dimension that identifies the sample members, here Store Name, so the pill reads 'computed along Store Name'. A single-mark partition returns null because there is nothing to fit. Dimension filters remove marks and therefore change the model; that is sometimes what you want, for example excluding the three new stores, and sometimes a surprise. In the lab you will filter out WEB first, because an online store with zero square feet and $21.9M revenue would wreck the fit, and you will set Compute Using deliberately."
+    },
+    {
+      "type": "big_idea",
+      "text": "Every line Tableau fits is a claim about the marks you chose to show. Report n, the fit, and the range before you report the trend.",
+      "attribution": "Module 9 principle",
+      "notes": "Pause here and let the sentence settle. Every object in this module, reference line, trend, forecast, cluster, Explain Data explanation and MODEL_ prediction, is computed on the marks in the view, and the marks are a choice: which dimension, which filter, which date grain. Change the choice and the statistics change. That is not a flaw; it is how the tool is designed, but it means the analyst owns the claim. The second sentence is the practical rule. Before you tell Dana that revenue trends up or that discounting hurts margin, state how many marks the model saw, how well it fitted them, R-squared or MAPE, and over what range of x and what period. Those three facts let a reader judge the claim. Without them a trend line is decoration with an equation attached."
+    },
+    {
+      "type": "table",
+      "title": "Four ways a fitted line fools you",
+      "headers": [
+        "Trap",
+        "What it looks like",
+        "Meridian example",
+        "Defence"
+      ],
+      "rows": [
+        [
+          "Correlation read as causation",
+          "'Discounts drive margin down'",
+          "Both move with category mix; promotions are not randomised",
+          "Say 'associated with'; look for the third variable"
+        ],
+        [
+          "Overfitting",
+          "Degree 8 polynomial hugging every bump",
+          "Daily revenue R-squared rises from 0.15 to 0.18 by degree 6: noise",
+          "Prefer the simplest model; judge on held-out periods"
+        ],
+        [
+          "Small n",
+          "A confident line through 7 category bars",
+          "Trend of revenue vs return rate across 7 categories",
+          "Report n; with n < 10 describe, do not model"
+        ],
+        [
+          "Extrapolation",
+          "Forecast or trend outside the fitted range",
+          "Predicting a 40,000 sq ft store; forecasting 24 months from 58",
+          "Stay inside the data range; widen the horizon only with intervals"
+        ]
+      ],
+      "caption": "Every row applies to trend lines, forecasts, clusters and MODEL_ functions alike.",
+      "notes": "Walk the table with the Meridian examples. Causation: the lab's scatter happens to show no relationship, but if it had, the story 'discounting erodes margin' would still be unproven, because Meridian's promo codes are applied by season and category, not at random; a seasonal mix effect could produce the same pattern. Overfitting: the stretch goal fits polynomials to 1,765 daily revenue points and watches R-squared crawl from 0.15 at degree 1 to 0.18 at degree 6, every extra bend fitting noise; the honest model there is a seasonal forecast, not a polynomial. Small n: seven categories is a bar chart, not a dataset, and a trend line across them has five residual degrees of freedom; describe the bars instead. Extrapolation: the square-feet model was fitted on stores from 2,727 to 21,842 square feet; it has no knowledge of 40,000, and a forecast 24 months out from a model that has seen fewer than five seasons is a guess with a shaded area. The defence column is what goes into your dashboard captions."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 9: Statistics for Lena and Marcus",
+      "summary": "Forecast revenue, test the discount-margin story, cluster the stores, box-plot order values, predict revenue from square feet, explain the biggest Water Sports month, and add a percentile band with a parameter target.",
+      "tasks": [
+        "A: 6-month revenue forecast with seasonality; read Describe Forecast; compare with the naive x1.12 estimate",
+        "B: Discount rate vs Margin % by Subcategory with a linear trend; compare slope, R-squared, p with Python",
+        "C: Cluster 39 physical stores (k = 3) on revenue, AOV, units; save as group Store Cluster",
+        "D: Box plot of Order Value by Category; verify medians and hinges",
+        "E: MODEL_QUANTILE / MODEL_PERCENTILE of store revenue from Square Feet; residuals",
+        "F and G: Explain Data on the top Water Sports month; 25th to 75th percentile band and a target line"
+      ],
+      "duration": "85 min",
+      "deliverable": "Meridian-L2-M09.twbx",
+      "files": "Meridian-L2-M08.twbx (or L1-core CSVs to rejoin); snippets/analytics.txt; snippets/stats_check.py",
+      "notes": "Hand off to the lab. It follows the deck order with one change: forecasting comes first because it is the quickest win and the Ignore Last trap is best met early. Every checkpoint that can be reproduced exactly outside Tableau, the trend-line statistics, percentiles, OLS slopes, has a Python-computed value in the lab and in snippets/stats_check.py, which students may run themselves. Forecasts and clusters cannot be reproduced exactly because Tableau's algorithms are its own, so the lab gives the inputs, a reference computation and the qualitative shape to expect, and says so plainly. Remind students to filter out WEB before clustering or modelling stores, to set Ignore Last to 0, and to set Compute Using explicitly on the MODEL_ calcs. The saved workbook carries forward to Module 10, where the Performance Recorder will show what these objects cost."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Analytics pane objects are computed on the marks in the view at its level of detail and scope",
+        "Trend lines: pick the model deliberately; read n, R-squared and the slope before the p-value",
+        "Forecasts use exponential smoothing with automatic model choice; check Ignore Last and seasonality",
+        "Clusters are k-means on rescaled variables; save as a group to freeze them, and say when",
+        "MODEL_QUANTILE / MODEL_PERCENTILE are table calcs: Compute Using defines the sample",
+        "Correlation, overfitting, small n and extrapolation are the four traps; captions are the defence"
+      ],
+      "notes": "Six takeaways. First, the level of detail of the view is the population for every statistic Tableau draws, from an average line to a cluster. Second, trend lines are honest least squares, but you choose the model and you owe the reader n, R-squared and the slope in business units, not just the word significant. Third, Tableau's forecast is exponential smoothing with automatic selection; your job is the options, especially Ignore Last and seasonality, and reading Describe Forecast. Fourth, clustering is k-means and a saved cluster is a frozen group. Fifth, the predictive modeling functions are table calculations and inherit everything about partitions and addressing. Sixth, the four traps. If students remember one slide, make it the big idea: report n, the fit and the range before the trend."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau Help: Add trend lines and Describe Trend Model",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/trendlines_add.htm"
+        },
+        {
+          "label": "Tableau Help: Forecasting and how it works",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/forecast_how_it_works.htm"
+        },
+        {
+          "label": "Tableau Help: Find clusters in data",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/clustering.htm"
+        },
+        {
+          "label": "Tableau Help: Predictive modeling functions",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/predictions_overview.htm"
+        },
+        {
+          "label": "Tableau Help: Get started with Explain Data",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/explain_data.htm"
+        },
+        {
+          "label": "Tableau Help: Reference lines, bands, distributions and boxes",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/reference_lines.htm"
+        }
+      ],
+      "notes": "Six help pages, one per topic. The trend lines page documents the five models and every field in Describe Trend Model. The forecasting page explains the eight candidate exponential smoothing models, AIC selection and the quality metrics; read it before quoting MASE or MAPE to a stakeholder. The clustering page describes the scaling, the k-means variant and the Describe Clusters dialog, including which field types cannot be variables. The predictive modeling page has the exact syntax of MODEL_QUANTILE and MODEL_PERCENTILE and the model strings. The Explain Data page lists what is analysed and the requirements, and how authors restrict it. The reference lines page covers the dialog options in this module's first section. These are optional reading for the self-paced student and required reading before the Certified Data Analyst exam."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 10, Performance",
+      "text": "Module 10 opens Meridian-L2-M09.twbx, records a performance session on everything you have built, and shows what each analytics object, LOD and quick filter costs. You will apply eight optimisations and measure the gain.",
+      "notes": "Save Meridian-L2-M09.twbx with every sheet from the lab: the forecast, the trend scatter, the cluster scatter with the saved Store Cluster group, the box plot, the MODEL_ sheets, and the category bar with its band and target. Module 10 opens exactly that file. The Performance Recorder will show that a forecast or a clustering re-runs on every interaction, and a MODEL_ calc with many marks takes time, which is the point: today's tools are powerful and they are not free. Thank you, and see you in the lab."
+    }
+  ]
+}

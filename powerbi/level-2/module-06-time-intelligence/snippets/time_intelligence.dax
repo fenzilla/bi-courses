@@ -1,0 +1,151 @@
+// Module 06: DAX V - time intelligence
+// Lena Okafor's time-intelligence pack. Create every measure in the _Measures table.
+// Expected values are from shared-data/REFERENCE_NUMBERS.md or computed from sales_all.csv /
+// inventory_snapshots.csv with pandas (SUM of LineTotal / UnitsOnHand over the stated dates).
+
+// ---------------------------------------------------------------- Rejoining only
+// Date table (Module 5 built this already). Mark as date table on [Date] afterwards.
+Dates =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2022, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" & QUARTER ( [Date] ),
+    "MonthNumber", MONTH ( [Date] ),
+    "MonthName", FORMAT ( [Date], "MMM" ),
+    "YearMonth", FORMAT ( [Date], "YYYY-MM" ),
+    "FiscalYear", IF ( MONTH ( [Date] ) >= 10, YEAR ( [Date] ) + 1, YEAR ( [Date] ) ),
+    "FiscalQuarter", "FQ" & ( ( MOD ( MONTH ( [Date] ) + 2, 12 ) ) \ 3 + 1 )
+)
+
+Total Revenue = SUM ( Sales[LineTotal] )           // $50,613,219.96
+
+// ---------------------------------------------------------------- Part B: shifting periods
+// Year rows: 2023 14.13 %, 2024 11.73 %, 2025 12.90 %, 2026 -8.96 % (misleading, see Part D)
+Revenue PY =
+CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+
+Revenue YoY =
+[Total Revenue] - [Revenue PY]
+
+Revenue YoY % =
+DIVIDE ( [Revenue YoY], [Revenue PY] )
+
+// Oct 2026: Prev Month = $1,152,825.72 (Sep 2026); MoM % = -31.79 %
+Revenue Prev Month =
+CALCULATE ( [Total Revenue], PREVIOUSMONTH ( Dates[Date] ) )
+
+Revenue MoM % =
+VAR Prev = [Revenue Prev Month]
+RETURN
+    DIVIDE ( [Total Revenue] - Prev, Prev )
+
+// ---------------------------------------------------------------- Part C: accumulating
+// Jun 2025: YTD $4,921,695.53; YTD PY $4,503,952.28; YTD YoY % 9.28 %
+Revenue YTD =
+TOTALYTD ( [Total Revenue], Dates[Date] )
+
+Revenue YTD PY =
+CALCULATE ( [Revenue YTD], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+
+Revenue YTD YoY % =
+VAR PY = [Revenue YTD PY]
+RETURN
+    DIVIDE ( [Revenue YTD] - PY, PY )
+
+// Fiscal year starts 1 Oct, so it ENDS 30 Sep -> "9/30". Sep 2026 = $12,961,664.15 (FY2026)
+Revenue FYTD =
+TOTALYTD ( [Total Revenue], Dates[Date], "9/30" )
+
+// Dec 2025 QTD = $2,990,922.43 (Q4 2025)
+Revenue QTD =
+TOTALQTD ( [Total Revenue], Dates[Date] )
+
+// Equals the month at month level; 1-15 Oct 2026 = $378,240.93
+Revenue MTD =
+TOTALMTD ( [Total Revenue], Dates[Date] )
+
+// Oct 2026 = $13,068,366.99; Dec 2025 = $11,815,659.61 (= calendar 2025)
+Revenue Rolling 12M =
+CALCULATE (
+    [Total Revenue],
+    DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH )
+)
+
+// Alternative with explicit boundaries (same results)
+Revenue Rolling 12M (BETWEEN) =
+VAR LastDate = MAX ( Dates[Date] )
+VAR FirstDate = EDATE ( LastDate, -12 ) + 1
+RETURN
+    CALCULATE (
+        [Total Revenue],
+        DATESBETWEEN ( Dates[Date], FirstDate, LastDate )
+    )
+
+// ---------------------------------------------------------------- Part D: partial-year fix
+// 2026 row: PY (to date) = $9,504,432.82 (Jan-Oct 2025); YoY % (to date) = 13.18 %
+Revenue PY (to date) =
+VAR LastSalesDate = MAX ( Sales[OrderDate] )
+VAR LastDateLY = EDATE ( LastSalesDate, -12 )
+RETURN
+    CALCULATE (
+        [Total Revenue],
+        SAMEPERIODLASTYEAR ( Dates[Date] ),
+        Dates[Date] <= LastDateLY
+    )
+
+Revenue YoY % (to date) =
+VAR PY = [Revenue PY (to date)]
+RETURN
+    DIVIDE ( [Total Revenue] - PY, PY )
+
+// Variant: cap every row at the model-wide last sales date (2026-10-31 -> 2025-10-31)
+Revenue PY (to model date) =
+VAR LastSalesDate = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS () )
+VAR LastDateLY = EDATE ( LastSalesDate, -12 )
+RETURN
+    CALCULATE (
+        [Total Revenue],
+        SAMEPERIODLASTYEAR ( Dates[Date] ),
+        Dates[Date] <= LastDateLY
+    )
+
+// ---------------------------------------------------------------- Part E: semi-additive inventory
+// Total and Year 2026 = 134,219 (2026-10-31); Jan 2026 = 109,641; Year 2025 = 100,816
+// Naive SUM ( Inventory[UnitsOnHand] ) over all snapshots = 9,892,629 (wrong)
+Units On Hand =
+CALCULATE (
+    SUM ( Inventory[UnitsOnHand] ),
+    LASTNONBLANK ( Dates[Date], CALCULATE ( SUM ( Inventory[UnitsOnHand] ) ) )
+)
+
+// Blank at Year 2026 and Total: last date in context is 2026-12-31, no snapshot there
+Units On Hand (LASTDATE) =
+CALCULATE ( SUM ( Inventory[UnitsOnHand] ), LASTDATE ( Dates[Date] ) )
+
+// Compact form of Units On Hand
+Units On Hand (LNBV) =
+LASTNONBLANKVALUE ( Dates[Date], SUM ( Inventory[UnitsOnHand] ) )
+
+// Opening balance = closing balance of the previous month
+Units On Hand Opening =
+CALCULATE ( [Units On Hand], PREVIOUSMONTH ( Dates[Date] ) )
+
+// ---------------------------------------------------------------- Part F: averages over time
+// Total $872,641.72 (58 months); 2025 $984,638.30; 2026 $1,075,714.02
+Avg Monthly Revenue =
+AVERAGEX ( VALUES ( Dates[YearMonth] ), [Total Revenue] )
+
+// ---------------------------------------------------------------- Stretch goals
+// 2026 row = $9,515,393.19 (2025-01-02 .. 2025-11-01); growth 13.05 %
+Revenue Same Weekday LY =
+CALCULATE ( [Total Revenue], DATEADD ( Dates[Date], -364, DAY ) )
+
+Revenue FYTD Online =
+CALCULATE (
+    [Total Revenue],
+    DATESYTD ( Dates[Date], "9/30" ),
+    Stores[Channel] = "Online"
+)
+
+Revenue YoY % (safe) =
+IF ( HASONEVALUE ( Dates[Year] ), [Revenue YoY %] )

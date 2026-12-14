@@ -1,0 +1,68 @@
+Lab 6 expressions for Meridian-Store-PnL.rdl (Report Builder expression language = Visual Basic)
+Paste each into Properties → <property> → Expression, or into the text box. Every expression starts with "=".
+
+--- Matrix cells (dataset PnL) ---------------------------------------------------------
+Category row header:            =Fields!Category.Value
+Revenue cell:                   =Fields!Revenue.Value
+Cost cell:                      =Fields!Cost.Value
+Margin cell:                    =Fields!Margin.Value
+Target cell:                    =Fields!Target.Value
+Attainment cell:                =Fields!Attainment.Value
+
+Format property (not an expression; type the string in Properties → Number → Format):
+  Revenue, Cost, Margin, Target:   $#,##0
+  Attainment:                      0.0%
+
+--- Total row (Right-click Category group → Add Total → After) ---------------------------
+Revenue total:                  =Sum(Fields!Revenue.Value)
+Cost total:                     =Sum(Fields!Cost.Value)
+Margin total:                   =Sum(Fields!Margin.Value)
+Target total:                   =Sum(Fields!Target.Value)
+Attainment total (ratio of sums, NOT Sum of the ratio):
+                                =IIF(Sum(Fields!Target.Value) = 0, 0, Sum(Fields!Revenue.Value) / Sum(Fields!Target.Value))
+
+--- Conditional formatting: Attainment cell → Properties → Fill → BackgroundColor → Expression
+=IIF(Fields!Attainment.Value >= 0.95, "LightGreen", IIF(Fields!Attainment.Value >= 0.85, "Khaki", "LightCoral"))
+
+Same expression for the total row's Attainment cell, with Sum():
+=IIF(Sum(Fields!Revenue.Value) / Sum(Fields!Target.Value) >= 0.95, "LightGreen", IIF(Sum(Fields!Revenue.Value) / Sum(Fields!Target.Value) >= 0.85, "Khaki", "LightCoral"))
+
+Optional: show the shortfall in red text (Font → Color):
+=IIF(Fields!Revenue.Value < Fields!Target.Value, "Firebrick", "Black")
+
+--- Page header text boxes --------------------------------------------------------------
+Title (store name via Lookup into the StoreList dataset):
+="Meridian Outfitters - Store P&L: " & Lookup(Parameters!Store.Value, Fields!StoreID.Value, Fields!StoreName.Value, "StoreList")
+
+Alternative when the parameter has labels (Label = StoreName):
+="Meridian Outfitters - Store P&L: " & Parameters!Store.Label
+
+Subtitle (month and store id):
+="Month: " & Parameters!YearMonth.Value & "   Store: " & Parameters!Store.Value
+
+Region (second Lookup):
+="Region: " & Lookup(Parameters!Store.Value, Fields!StoreID.Value, Fields!Region.Value, "StoreList")
+
+Printed timestamp:
+="Printed " & Format(Now(), "yyyy-MM-dd HH:mm")
+
+Alternative using the report's execution time (same value for every page of one render):
+="Rendered " & Format(Globals!ExecutionTime, "yyyy-MM-dd HH:mm")
+
+--- Page footer text boxes --------------------------------------------------------------
+Page numbers:                   ="Page " & Globals!PageNumber & " of " & Globals!TotalPages
+Report name:                    =Globals!ReportName
+Who ran it:                     ="Run by " & User!UserID
+Source line:                    ="Source: Meridian Enterprise Model (certified). Figures match the executive report."
+
+--- Stretch 2: one page per store --------------------------------------------------------
+Multi-value parameter passed to the DAX query (Dataset Properties → Parameters → Stores):
+=Join(Parameters!Stores.Value, "|")
+
+List group on StoreID → Group Properties → Page Breaks → Between each instance of a group; tick "Reset page number".
+Store title inside the list:    =Fields!StoreName.Value & " (" & Fields!StoreID.Value & ")"
+
+--- Notes ---------------------------------------------------------------------------------
+* IIF evaluates both branches. Guard divisions: =IIF(x = 0, 0, y / x).
+* Page header/footer cannot use Fields! directly; use Parameters!, Globals!, Lookup(..., "DatasetName") or ReportItems!TextBoxName.Value.
+* Colours: any .NET named colour ("LightGreen") or hex ("#C8E6C9").

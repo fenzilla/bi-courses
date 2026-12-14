@@ -1,0 +1,707 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 1,
+  "module": 1,
+  "title": "The Tableau ecosystem",
+  "subtitle": "Products, licences, the analytics workflow and a tour of the workspace",
+  "icon": "TbChartDots",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to the first module of the Tableau course. Over the next hour you will learn what Tableau is, which products carry the name, who gets which licence, and how a piece of analysis moves from a raw file to a dashboard someone can click on. Then we take a tour of the Tableau window so that nothing looks strange when you open it in the lab. You do not need to have installed anything yet. If you are following this self-paced, read the speaker notes on every slide; they are the lecture. Everything in this course uses data from one fictional company, Meridian Outfitters, so you will also meet the people whose requests drive each lab. By the end of today you will have built your first chart for Meridian's CEO and saved your first workbook."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Welcome: the course and Meridian Outfitters",
+        "What Tableau is and the product family",
+        "Licensing: Creator, Explorer, Viewer",
+        "The analytics workflow and the anatomy of a workbook",
+        "A tour of the Tableau workspace",
+        "Lab 01: Dana's first look"
+      ],
+      "notes": "Here is the plan for the hour. We start with orientation: how the three levels of this course fit together, and who Meridian Outfitters are, because every example and every lab comes from their data. Second, we look at Tableau as a company and as a family of products, so you know the difference between Desktop, Public, Prep Builder, Cloud, Server, Pulse and Mobile. Third, licensing roles; you will be asked about these in the Desktop Specialist exam and, more importantly, by your IT department. Fourth, the end-to-end workflow and what is inside a workbook file. Fifth, the longest section: a tour of the Start page, the Data Source page and the worksheet. We finish by handing off to Lab 01, where you install the software and build a yearly revenue chart."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Welcome",
+      "kicker": "The course, the three levels, and the company you now work for",
+      "notes": "Before any Tableau, some context. This section answers three questions: what will I be able to do at the end of this level, what does the whole course look like, and whose data am I working with. Give the Meridian story some weight. Students remember a chart they built for a named person far better than one built for 'the business', and the lab requests in this course always come from one of six named stakeholders. If you are teaching live, ask the room what reporting tool they use today; almost everyone says Excel, and that is exactly the audience this level is written for. Tell them nothing in this module is hard; it is about knowing where things are."
+    },
+    {
+      "type": "cards",
+      "title": "Three levels, one dataset",
+      "cards": [
+        {
+          "icon": "FaRocket",
+          "heading": "Level 1: Foundations",
+          "text": "Connect, shape, analyze, build and publish an interactive dashboard. Maps to the Tableau Desktop Specialist exam. 12 modules."
+        },
+        {
+          "icon": "FaChartLine",
+          "heading": "Level 2: Analyst",
+          "text": "Level of Detail expressions, advanced calculations, sets, Prep Builder flows, performance. Maps to Certified Data Analyst."
+        },
+        {
+          "icon": "FaServer",
+          "heading": "Level 3: Enterprise",
+          "text": "Cloud and Server administration, governance, embedding, APIs, large-scale extracts, security."
+        }
+      ],
+      "notes": "The course has three levels and you are at the start of Level 1. Level 1 assumes you are comfortable in Excel and have never opened Tableau. When you finish it you will be able to connect to data, clean it, build the core chart types, add filters, parameters and calculations, assemble a dashboard and publish it, and you will have covered the four domains of the Tableau Desktop Specialist exam. Level 2 assumes Level 1 and goes deeper into calculations, especially Level of Detail expressions, and into Tableau Prep Builder. Level 3 is for people who will run Tableau for an organisation. All three levels use the same Meridian Outfitters dataset, so a number you learn today, like total revenue, stays true for the whole course."
+    },
+    {
+      "type": "stat",
+      "title": "Meet Meridian Outfitters",
+      "stats": [
+        {
+          "value": "$50.6M",
+          "label": "revenue, Jan 2022 to Oct 2026"
+        },
+        {
+          "value": "40",
+          "label": "stores: 39 physical + meridianoutfitters.com"
+        },
+        {
+          "value": "343",
+          "label": "products in 7 categories"
+        },
+        {
+          "value": "24,000",
+          "label": "loyalty customers"
+        }
+      ],
+      "caption": "All data is synthetic and generated from a fixed seed, so your numbers match the answer keys exactly.",
+      "notes": "Meridian Outfitters is a fictional US outdoor-gear retailer. It sells camping, hiking, climbing, water sports, apparel, footwear and accessories through 39 physical stores in four regions, West, Mountain, Central and East, plus an online store whose StoreID is WEB. The data runs from 1 January 2022 to 31 October 2026, 58 months, with 169,502 order lines totalling exactly 50,613,219 dollars and 96 cents. Memorise that number; you will check your work against it today and many more times. The data is synthetic, generated by a script with a fixed seed, which means every student has identical data and every lab's checkpoint value is exact. Patterns are built in for you to find: a summer peak in camping and water sports, a holiday peak in apparel, about twelve percent annual growth, and an online share that grows from roughly 37 to 49 percent."
+    },
+    {
+      "type": "cards",
+      "title": "Your stakeholders",
+      "cards": [
+        {
+          "icon": "FaUserShield",
+          "heading": "Dana Whitfield, CEO",
+          "text": "Wants the executive view. Today's lab is her request."
+        },
+        {
+          "icon": "FaStore",
+          "heading": "Marcus Oyelaran, VP Retail Ops",
+          "text": "Store performance, targets, inventory."
+        },
+        {
+          "icon": "FaShoppingCart",
+          "heading": "Priya Natarajan, Head of E-commerce",
+          "text": "Online channel, web sessions, promo codes."
+        },
+        {
+          "icon": "FaBoxes",
+          "heading": "Tomás Reyes, Merchandising",
+          "text": "Products, categories, brands, returns."
+        },
+        {
+          "icon": "FaBalanceScale",
+          "heading": "Lena Okafor, Finance Controller",
+          "text": "Margin, fiscal year (starts 1 October), targets."
+        },
+        {
+          "icon": "FaCogs",
+          "heading": "Sam Kowalczyk, IT / Data Platform",
+          "text": "Refresh, extracts, security, governance."
+        }
+      ],
+      "notes": "You are a new analyst on Meridian's analytics team, and these six people send you work. Each lab in the course is a request from one of them, phrased the way a real stakeholder phrases things: vaguely, and with a deadline. Dana, the CEO, wants the executive view and today she wants a first look at total sales. Marcus runs the stores and cares about store performance and targets. Priya runs the website. Tomás owns the product range and will hand you a messy export in Module 3. Lena is the Finance Controller; remember that Meridian's fiscal year starts on 1 October, because she will insist on it. Sam runs the data platform and is the person who hands you the extracts in Module 2 and asks hard questions about refresh and security later. Keep these names in mind; the quiz uses them in scenario questions."
+    },
+    {
+      "type": "table",
+      "title": "The Level 1 data: shared-data/data/L1-core",
+      "headers": [
+        "File",
+        "Rows",
+        "What it is",
+        "First used"
+      ],
+      "rows": [
+        [
+          "sales_all.csv",
+          "169,502",
+          "One row per order line: date, customer, product, store, quantity, LineTotal",
+          "Today"
+        ],
+        [
+          "sales_monthly/ (58 files)",
+          "169,502",
+          "The same sales, one CSV per month, for the union lab",
+          "Module 2"
+        ],
+        [
+          "products.csv",
+          "343",
+          "Category, subcategory, brand, cost, list price",
+          "Module 2"
+        ],
+        [
+          "stores.csv",
+          "40",
+          "City, state, region, format, latitude/longitude",
+          "Module 2"
+        ],
+        [
+          "customers.csv",
+          "24,000",
+          "Segment, loyalty tier, region, join date",
+          "Module 2"
+        ],
+        [
+          "dates.csv",
+          "1,826",
+          "A ready-made date table with fiscal year and quarter",
+          "Module 2"
+        ],
+        [
+          "messy/",
+          "varies",
+          "Deliberately broken files for the data-prep module",
+          "Module 3"
+        ]
+      ],
+      "caption": "Revenue is always SUM of LineTotal. Cost is SUM of LineCost. Margin is the difference.",
+      "notes": "This is the data you will touch in Level 1. Today you use exactly one file, sales_all.csv, which has every order line Meridian has recorded since 2022. The important columns are OrderDate, StoreID, ProductID, CustomerID, Quantity, UnitPrice, Discount and LineTotal. LineTotal is quantity times unit price less the discount, and when the course says revenue it always means the sum of LineTotal. From Module 2 you add the dimension tables: products, stores, customers and a date table, and you replace the single sales file with 58 monthly files combined by a wildcard union. Module 3 introduces the messy folder, where Tomás's product export has junk header rows and inconsistent casing. Point students to the data dictionary in shared-data for the full column list; they do not need to memorise it."
+    },
+    {
+      "type": "two_column",
+      "title": "The Level 1 roadmap",
+      "left": {
+        "heading": "Modules 1 to 6: get data in and look at it",
+        "bullets": [
+          "01 The Tableau ecosystem (today)",
+          "02 Connecting to data: unions, relationships, extracts",
+          "03 Data preparation in Desktop",
+          "04 The grammar of Tableau: dimensions, measures, Marks",
+          "05 Core chart types",
+          "06 Filters, sorting and parameters"
+        ]
+      },
+      "right": {
+        "heading": "Modules 7 to 12: calculate, assemble, share",
+        "bullets": [
+          "07 Calculated fields",
+          "08 Table calculations",
+          "09 Dashboards and actions",
+          "10 Formatting and visual best practices",
+          "11 Stories, publishing and sharing",
+          "12 Capstone: Meridian Sales Performance dashboard"
+        ]
+      },
+      "notes": "Twelve modules, each with a lecture, a lab and a quiz. The labs are cumulative: every lab ends by saving a packaged workbook named Meridian-L1-M and the module number, and the next lab opens it. If you miss a module, each lab has a 'rejoining' section telling you what to load to start cold. Today you save Meridian-L1-M01.twbx; Module 2 opens it. The first half of the course is about getting data into Tableau in the right shape and learning the grammar of how Tableau draws a view. The second half adds calculations, dashboards, formatting and publishing, and ends in a capstone where Dana gets three dashboards and a story. The quizzes carry twenty percent of the grade, labs forty, and the capstone forty."
+    },
+    {
+      "type": "quiz",
+      "question": "Lena asks you for 'last fiscal year's margin'. Which two facts from the Meridian scenario do you need before you start?",
+      "options": [
+        "Margin = SUM(LineTotal) − SUM(LineCost); fiscal year starts 1 October",
+        "Margin = SUM(LineTotal) × Discount; fiscal year starts 1 January",
+        "Margin = SUM(Quantity); fiscal year starts 1 April",
+        "Margin = SUM(LineTotal); fiscal year is the calendar year"
+      ],
+      "answer": 0,
+      "explanation": "Revenue is SUM(LineTotal), cost is SUM(LineCost), margin is the difference, and Meridian's fiscal year starts 1 October (FY2026 = Oct 2025 to Sep 2026).",
+      "notes": "A quick check that the scenario landed. Give the room thirty seconds. The point is not the arithmetic; it is that two facts about Meridian will matter in almost every module. First, revenue is always the sum of LineTotal and cost is the sum of LineCost, so margin is one minus the other and the all-time margin percentage is 46.02 percent. Second, Lena's fiscal year starts on 1 October, so FY2026 runs from October 2025 to September 2026. Students who assume a calendar year will get different numbers from the answer key in Modules 7 and 8. If anyone picks option D, point out that it is the calendar-year trap exactly."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "What Tableau is",
+      "kicker": "One idea, seven products, three licence roles",
+      "notes": "Now the product itself. Tableau started in 2003 as a spin-out from a Stanford research project on visual query languages, and since 2019 it has been part of Salesforce. The core idea has not changed: you drag fields onto shelves and Tableau writes the query and draws the picture. Around that core there is now a family of products, and new users are often confused about which one they have, which one they need, and what the licence they were given lets them do. This section sorts that out. We cover the seven products, the three licence roles, and then a direct comparison of the two products you can install today: Tableau Public, which is free, and Tableau Desktop, which has a fourteen-day trial."
+    },
+    {
+      "type": "big_idea",
+      "text": "You drag a field onto a shelf. Tableau writes the query and draws the picture. That is the whole product.",
+      "attribution": "VizQL, the language under every Tableau view",
+      "notes": "Hold this idea for the whole course. In Excel you pick the cells, then pick a chart type, then wire them together. In Tableau you describe what you want to see by placing fields on shelves, and the engine, called VizQL, translates each placement into a database query and a visual encoding. Put OrderDate on Columns and LineTotal on Rows and you have asked 'sum revenue by year, and show it as position along two axes'. Change your mind, drag the field somewhere else, and Tableau re-queries and redraws. Everything else, the product family, the licences, the server, exists to let you do this on more data, share the result and keep it refreshed. When a view surprises you later in the course, the question to ask is always 'what did I put on which shelf?'"
+    },
+    {
+      "type": "cards",
+      "title": "The product family: authoring tools",
+      "cards": [
+        {
+          "icon": "FaChartBar",
+          "heading": "Tableau Desktop",
+          "text": "Full authoring app for Windows and macOS. Connects to files and databases, saves locally. Creator licence or 14-day trial."
+        },
+        {
+          "icon": "FaGlobe",
+          "heading": "Tableau Public",
+          "text": "Free version of Desktop. File-based data only, saves only to your public profile at public.tableau.com. Our course's free option."
+        },
+        {
+          "icon": "FaBroom",
+          "heading": "Tableau Prep Builder",
+          "text": "Visual data-preparation tool: clean, union, join, pivot, aggregate, then output to an extract. Included with Creator. Level 2."
+        }
+      ],
+      "notes": "Three products are for making things. Tableau Desktop is the application this course is written for: it runs on Windows and macOS, connects to files, databases and cloud services, and saves workbooks to your computer. It comes with the Creator licence and has a fourteen-day free trial. Tableau Public is the same application with two things removed: database connectors and local saving. It is completely free and is the recommended option for students who do not have a licence; everything in Level 1 can be done in it. Tableau Prep Builder is a separate application for cleaning and reshaping data before analysis, with a visual flow of steps; it is also included with Creator and we return to it in Level 2. In Level 1 we do our data preparation inside Desktop itself."
+    },
+    {
+      "type": "cards",
+      "title": "The product family: sharing and consuming",
+      "cards": [
+        {
+          "icon": "FaCloud",
+          "heading": "Tableau Cloud",
+          "text": "Salesforce-hosted sharing platform. Publish workbooks and data sources, schedule refreshes, set permissions. Was 'Tableau Online'."
+        },
+        {
+          "icon": "FaServer",
+          "heading": "Tableau Server",
+          "text": "The same platform installed and run on your own servers. Chosen when data must stay inside the company network."
+        },
+        {
+          "icon": "FaBolt",
+          "heading": "Tableau Pulse",
+          "text": "Metric-first experience on Tableau Cloud: follow a metric, get plain-language insights and digests in Slack or email."
+        },
+        {
+          "icon": "FaMobileAlt",
+          "heading": "Tableau Mobile",
+          "text": "iOS and Android app for viewing and interacting with content published to Cloud or Server."
+        }
+      ],
+      "notes": "Four products are for sharing what Creators build. Tableau Cloud is the hosted platform, run by Salesforce: you publish a workbook to a site, set who can see it, and schedule the data to refresh. It used to be called Tableau Online, and older documentation still uses that name. Tableau Server is functionally the same platform but installed on hardware your company controls; organisations choose it when data cannot leave their network. Tableau Pulse, launched in 2024 on Tableau Cloud only, is a different way of consuming data: instead of opening a dashboard you follow a metric, and Pulse sends you plain-language summaries of what changed, including through Slack and email. Tableau Mobile is the phone and tablet app for content on Cloud or Server. Meridian, in our story, uses Tableau Cloud; Sam administers it. Mention that Salesforce also markets a newer 'Tableau Next' platform built on its Data Cloud; it is outside this course."
+    },
+    {
+      "type": "table",
+      "title": "Licensing roles: who can do what",
+      "headers": [
+        "Role",
+        "Install Desktop and Prep Builder",
+        "Connect to new data",
+        "Create and edit on the web",
+        "Interact with published content"
+      ],
+      "rows": [
+        [
+          "Creator",
+          "Yes",
+          "Yes: files, databases, cloud services",
+          "Yes: full web authoring and publishing",
+          "Yes"
+        ],
+        [
+          "Explorer",
+          "No",
+          "Only published data sources",
+          "Yes: build and edit workbooks from published data",
+          "Yes"
+        ],
+        [
+          "Viewer",
+          "No",
+          "No",
+          "No",
+          "Yes: filter, highlight, subscribe, set alerts, comment, download"
+        ]
+      ],
+      "caption": "Roles are per user on a Cloud or Server site. Pulse metrics can be followed by every role on Tableau Cloud.",
+      "notes": "Tableau sells three role-based licences and your IT team assigns one to each person. A Creator can do everything: install Tableau Desktop and Prep Builder, connect to any data source, publish workbooks and data sources, and author in the browser. In our story the analytics team, including you, are Creators. An Explorer works in the browser only. They cannot connect to a new database, but they can build and edit workbooks on top of data sources a Creator has published, which is how Marcus's regional managers will make their own views. A Viewer opens dashboards, filters and highlights, subscribes to a scheduled email, sets a data-driven alert, comments and downloads an image or PDF, but does not build. Dana is a Viewer. Prices change; at the time of writing a Creator costs roughly ten times a Viewer, which is why roles matter. Tableau Public needs no licence at all."
+    },
+    {
+      "type": "compare",
+      "title": "Tableau Public vs Tableau Desktop",
+      "left_heading": "Tableau Public (free)",
+      "right_heading": "Tableau Desktop (Creator licence or 14-day trial)",
+      "rows": [
+        [
+          "Database connections",
+          "No. Files only: Excel, text/CSV, JSON, PDF, spatial, plus Google Sheets and a few web sources",
+          "Yes: 90+ connectors to files, databases and cloud services"
+        ],
+        [
+          "Saving",
+          "Only to your profile at public.tableau.com (data becomes an extract)",
+          "Locally as .twb or .twbx, or publish to Cloud/Server"
+        ],
+        [
+          "Row limit",
+          "15 million rows per data source, 10 GB per account",
+          "Limited only by your source and your machine"
+        ],
+        [
+          "Privacy",
+          "Everything saved is on the public internet; you can hide a viz from your profile",
+          "Private until you choose to publish"
+        ],
+        [
+          "Live connections",
+          "No: Public creates an extract when you save",
+          "Live or extract, your choice"
+        ],
+        [
+          "Cost",
+          "Free",
+          "Creator licence; trial for 14 days"
+        ]
+      ],
+      "notes": "You will install one of these in the lab, so here is the honest comparison. Tableau Public is Desktop with the server connectors removed and local saving disabled. For this course that is fine: all Level 1 data is in CSV and Excel files, and the biggest file is 169,502 rows, far below Public's fifteen-million-row limit. The one real consequence is privacy. Saving to Public means the workbook and its data are uploaded to public.tableau.com. Meridian's data is synthetic so there is no harm, but you should still hide each lab viz from your profile, and you must never put real company data in Tableau Public. Tableau Desktop saves to your hard drive, connects to databases and lets you choose between a live connection and an extract. If your employer gives you a Creator licence, use Desktop. Otherwise start the fourteen-day trial for the first two weeks or use Public throughout."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus wants his five regional managers to build their own store views in the browser from a data source your team publishes, but IT will not install software on their laptops. Which licence role fits?",
+      "options": [
+        "Creator",
+        "Explorer",
+        "Viewer",
+        "Tableau Public account"
+      ],
+      "answer": 1,
+      "explanation": "Explorers author in the browser on published data sources without Desktop. Viewers cannot build; Creators are more than needed; Tableau Public is not a licence and is public.",
+      "notes": "A scenario question in the style of the Desktop Specialist exam. Walk through the elimination. Viewer is out because Viewers do not build anything. Creator would work, but it costs far more and includes Desktop, which IT will not install, so it is not the fit. Tableau Public is a distractor: it is a free product, not a licence role, and it would put Meridian's store data on the public internet. Explorer is the role designed for exactly this: build and edit workbooks in the browser using a published data source, without installing anything. Note for later: the Explorer role has a variant called 'Explorer (can publish)' that lets the user save their work back to the site; the plain Explorer can only save a customised view."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "The analytics workflow",
+      "kicker": "Where each module sits, and what is inside a workbook file",
+      "notes": "This short section gives you the map you will use for the rest of the course. Every Tableau project, whether it is a one-chart answer for Dana or the capstone dashboard, goes through the same five stages, and the Level 1 modules are organised along them. Then we look inside a workbook: what a worksheet, a dashboard, a story and a data source are, and how they nest. Finally we settle the question students always ask in the first lab: what is the difference between a .twb file and a .twbx file, and which one should I save?"
+    },
+    {
+      "type": "diagram_flow",
+      "title": "From a file to a dashboard: the Tableau workflow",
+      "boxes": [
+        {
+          "icon": "FaPlug",
+          "label": "Connect",
+          "text": "Files, databases, cloud. Live or extract. Modules 1–2"
+        },
+        {
+          "icon": "FaBroom",
+          "label": "Prepare",
+          "text": "Types, splits, unions, joins, relationships. Modules 2–3"
+        },
+        {
+          "icon": "FaSearch",
+          "label": "Explore",
+          "text": "Worksheets, Marks, filters, calculations. Modules 4–8"
+        },
+        {
+          "icon": "MdDashboard",
+          "label": "Build",
+          "text": "Dashboards, actions, formatting, stories. Modules 9–11"
+        },
+        {
+          "icon": "FaShareAlt",
+          "label": "Share",
+          "text": "Publish to Cloud, Server or Public; subscribe, alert. Module 11"
+        }
+      ],
+      "caption": "Today's lab is a tiny version of the whole loop: connect to one CSV, explore with one chart, save.",
+      "notes": "Five stages. Connect: point Tableau at the data, decide whether to query it live or take an extract. Prepare: fix data types, split a combined column, union the monthly files, relate tables to each other. Explore: this is the worksheet, where you drag fields to shelves and ask questions; most of Level 1 lives here. Build: combine worksheets into a dashboard, add filters and actions, format it, perhaps tell a story. Share: publish to Tableau Cloud or Server, or to Tableau Public, and let people subscribe or set alerts. It is a loop rather than a line; a question raised by a dashboard sends you back to connect more data. Today's lab is the smallest possible trip around it: connect to sales_all.csv, explore with one text table and one bar chart, and save. Modules 2 and 3 slow down on the first two stages because getting the data right is where most real-world time goes."
+    },
+    {
+      "type": "diagram_layers",
+      "title": "Anatomy of a Tableau workbook",
+      "layers": [
+        {
+          "label": "Story",
+          "items": [
+            "Story points",
+            "Each point shows a dashboard or sheet with a caption"
+          ]
+        },
+        {
+          "label": "Dashboards",
+          "items": [
+            "Several worksheets arranged together",
+            "Filters, legends, actions, text, images"
+          ]
+        },
+        {
+          "label": "Worksheets",
+          "items": [
+            "One view each",
+            "Fields on shelves and the Marks card"
+          ]
+        },
+        {
+          "label": "Data sources",
+          "items": [
+            "One or more per workbook",
+            "Tables, relationships, field renames, calculations"
+          ]
+        },
+        {
+          "label": "Connections",
+          "items": [
+            "The actual file, database or service",
+            "Live or extract (.hyper)"
+          ]
+        }
+      ],
+      "notes": "Read this bottom up. At the base is a connection: a path to sales_all.csv, or credentials for a database. On top of that sits a data source, which is the connection plus everything you have told Tableau about it: which tables, how they relate, renamed fields, calculated fields. A workbook can hold several data sources. Worksheets are where you build a single view; each sheet draws from one data source at a time. Dashboards arrange several worksheets on one canvas with shared filters and interactive actions. A story is a sequence of dashboards or sheets with captions, used to walk someone through a finding. All of this is saved in one workbook file. Today you create one connection, one data source and two or three worksheets. By Module 9 you add dashboards and by Module 11 a story. In the Tableau window the layers map onto the tabs at the bottom: worksheet tabs, dashboard tabs and story tabs."
+    },
+    {
+      "type": "two_column",
+      "title": ".twb or .twbx? Always know which you saved",
+      "left": {
+        "heading": ".twb: Tableau Workbook",
+        "bullets": [
+          "An XML text file describing the workbook",
+          "Points to the data by path or connection; data is not inside",
+          "Tiny, but useless on another machine unless the data path exists",
+          "Default save type in Tableau Desktop"
+        ]
+      },
+      "right": {
+        "heading": ".twbx: Tableau Packaged Workbook",
+        "bullets": [
+          "A zip containing the .twb plus local files, extracts and images",
+          "Self-contained: open it anywhere",
+          "Larger (sales_all.csv adds roughly 15 MB)",
+          "What this course asks you to save; what Tableau Public stores"
+        ]
+      },
+      "notes": "This catches people out in the first week, so we settle it now. A .twb is just the description of the workbook: which sheets exist, which fields are on which shelves, and where the data lives. It is an XML file you could open in a text editor. If the data is a CSV on your C drive, the .twb records that path; move the workbook to a colleague's laptop and it opens with an error asking where the file went. A .twbx packages the .twb together with any file-based data, extracts and custom images into one zip-style file. It is bigger but travels. In this course every lab ends by saving a .twbx so the next lab, and the instructor, can open it without hunting for files. In Tableau Desktop you choose the type in the Save As dialog's file-type dropdown. Tableau Public always stores a packaged workbook with an extract, and when you download your own viz from Public you get a .twbx."
+    },
+    {
+      "type": "quiz",
+      "question": "You email Sam a 40 KB Meridian-L1-M01.twb. He opens it and Tableau asks him to locate sales_all.csv. Why?",
+      "options": [
+        "The file was corrupted in transit",
+        "A .twb stores only the path to file-based data, not the data itself; a .twbx would have included it",
+        "Sam has a Viewer licence and cannot open workbooks",
+        "CSV connections always need to be re-created on a new machine"
+      ],
+      "answer": 1,
+      "explanation": "A .twb is XML pointing at the data by path. Packaging as .twbx bundles the CSV inside, so it opens anywhere.",
+      "notes": "The forty-kilobyte file size is the clue: a workbook that small cannot contain fifteen megabytes of sales data. The .twb recorded the path to sales_all.csv on your machine, and that path does not exist on Sam's. The fix is to save as a Tableau Packaged Workbook, .twbx, which bundles the CSV. Option C is a distractor: licence roles govern Tableau Cloud and Server, not whether a file opens in Desktop, and Sam, as the data platform lead, is a Creator anyway. Option D is false; a packaged workbook carries its file connections with it. Remind students that this is why every lab in the course ends with 'save as .twbx'."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "A tour of the workspace",
+      "kicker": "Start page, Data Source page, and the worksheet",
+      "notes": "This is the longest section and the one the lab depends on most. Tableau Desktop shows you three different screens: the Start page when you open the application, the Data Source page once you connect to something, and the worksheet where you build views. Each has its own layout and vocabulary, and the vocabulary matters because the help documentation, the exam and this course all use the official names. We walk through each screen in turn, then look closely at the Marks card and at the colour of a field pill, blue or green, which is the single most important visual cue in Tableau. If you are teaching live, open Tableau alongside these slides and point at each element as it is named; the image slides are placeholders for your own screenshots."
+    },
+    {
+      "type": "bullets",
+      "title": "The Start page",
+      "bullets": [
+        "Connect pane (left): To a File, To a Server, Saved Data Sources, Search for Data",
+        "Open (centre): recent workbooks, plus sample workbooks like Superstore",
+        "Discover (right): training videos, viz of the day, forum links",
+        "Tableau Public shows file and web connectors only; no To a Server list",
+        "Tableau logo at top left toggles between Start page and your workbook",
+        "Text file is the connector for .csv; Microsoft Excel for .xlsx"
+      ],
+      "icon": "FaFolderOpen",
+      "notes": "When Tableau Desktop opens you see the Start page, divided into three areas. On the left is the Connect pane. Under 'To a File' are the file connectors: Microsoft Excel, Text file, JSON file, PDF file, Spatial file and more. A CSV is a text file, so for today's lab you click Text file. Under 'To a Server' are database and cloud connectors, Tableau Server and Cloud among them; this list does not exist in Tableau Public. 'Saved Data Sources' holds the sample data Tableau ships with, including Sample - Superstore, which many tutorials use. In the centre, 'Open' lists your recent workbooks. On the right, 'Discover' links to training and the community. Once you are in a workbook, clicking the Tableau logo in the top-left corner takes you back to the Start page and clicking it again returns you to your work."
+    },
+    {
+      "type": "image",
+      "title": "The Data Source page",
+      "image": "Tableau Desktop Data Source page after connecting to sales_all.csv: left pane with the connection and file list, canvas with the single sales_all.csv table, Live/Extract radio buttons and Filters at the top right, and the data grid below showing the 13 columns with their data-type icons",
+      "bullets": [
+        "Left pane: Connections (Add), then the files or tables available",
+        "Canvas: drag tables here; relationships and joins are built here",
+        "Top right: Live or Extract, and data source Filters",
+        "Data grid: preview rows; click a type icon (Abc, #, calendar) to change a type",
+        "Metadata grid button: one row per field for fast renaming and hiding",
+        "Use Data Interpreter checkbox appears for Excel and text files with junk headers"
+      ],
+      "notes": "As soon as you pick a file, Tableau takes you to the Data Source page. Think of it as the workshop where you tell Tableau about your data before you analyse it. The left pane shows your connections and, for a text file, the other files in the same folder, which is how the Module 2 union works. The canvas at the top is where you drag tables; with one CSV you see a single table. In Module 2 you drag more tables here and connect them with relationships. At the top right you choose Live or Extract and can add data source filters. Below is the data grid, a preview of your rows. Each column header shows a data-type icon: Abc for text, a hash for numbers, a calendar for dates, a globe for geographic fields. Check that OrderDate shows a calendar icon and LineTotal a hash; if your computer's regional settings confuse Tableau, click the icon to fix the type. The sheet tabs at the bottom take you to a worksheet."
+    },
+    {
+      "type": "image",
+      "title": "The worksheet: where you build a view",
+      "image": "Tableau Desktop worksheet with sales_all.csv loaded and nothing yet on the shelves, with every region of the window labelled",
+      "bullets": [
+        "Data pane (left): dimensions above the line, measures below; Analytics pane tab beside it",
+        "Columns and Rows shelves: drag fields here to define axes or headers",
+        "Pages and Filters shelves: step through a dimension; restrict the data",
+        "Marks card: mark type, then Color, Size, Label (Text), Detail, Tooltip, Shape or Path",
+        "Show Me (top right): suggests chart types for the fields you have selected",
+        "Toolbar (top); sheet tabs (bottom) with New Worksheet / Dashboard / Story; status bar"
+      ],
+      "notes": "This is the screen you spend most of the course on. On the left is the Data pane, listing every field in the data source; since version 2020.2 fields are grouped by table with dimensions above a thin line and measures below it. Next to the Data tab is the Analytics tab, which holds drag-on reference lines, trend lines and forecasts. Across the top of the view are the Columns and Rows shelves; whatever you drop there defines the horizontal and vertical structure. To their left sit the Pages shelf and the Filters shelf. Below those is the Marks card, which controls how each mark is drawn. The toolbar runs along the top with undo, save, swap rows and columns, sort, show mark labels, fit, and presentation mode. At the bottom are the sheet tabs with buttons for a new worksheet, dashboard or story, and the status bar, which reports how many marks are in the view and the sum of the measure, a quick way to check your total."
+    },
+    {
+      "type": "cards",
+      "title": "The Marks card controls how each mark looks",
+      "cards": [
+        {
+          "icon": "FaChartBar",
+          "heading": "Mark type",
+          "text": "Automatic, Bar, Line, Area, Square, Circle, Shape, Text, Map, Pie, Gantt, Polygon, Density. Automatic picks from what is on the shelves."
+        },
+        {
+          "icon": "FaPalette",
+          "heading": "Color and Size",
+          "text": "Drop a field to encode it as hue or as mark size. Click the button to change the palette or a fixed size."
+        },
+        {
+          "icon": "FaFileAlt",
+          "heading": "Label / Text",
+          "text": "Shows a value on the mark. For Text marks the button is called Text; this is how you build a text table."
+        },
+        {
+          "icon": "FaEye",
+          "heading": "Detail and Tooltip",
+          "text": "Detail adds a field to the level of detail without drawing it. Tooltip adds it to the hover text."
+        }
+      ],
+      "notes": "The Marks card is the part of the worksheet that newcomers skip and then wonder why their chart will not do what they want. Every mark in the view, each bar or dot or number, gets its appearance from here. The dropdown at the top sets the mark type; 'Automatic' means Tableau chooses from what is on Columns and Rows, which is why a discrete year against a measure gives bars and a continuous year gives a line. Dropping a field on Color colours marks by it; on Size scales them; on Label writes a value on them. When the mark type is Text, Label is called Text, and dropping a measure there produces a text table, which is the first thing you build in the lab. Detail is subtle: it splits the marks by a field without drawing anything for it. Tooltip adds fields to the hover box. Module 4 spends a whole section on this card; today you just need to recognise it."
+    },
+    {
+      "type": "compare",
+      "title": "Blue or green: the colour of a pill tells you what Tableau will draw",
+      "left_heading": "Discrete (blue pill)",
+      "right_heading": "Continuous (green pill)",
+      "rows": [
+        [
+          "What it is",
+          "A finite set of distinct values: a category, a year as a label",
+          "An unbroken range of numbers or time"
+        ],
+        [
+          "On Columns or Rows",
+          "Creates headers (one per value)",
+          "Creates an axis"
+        ],
+        [
+          "Default for a date on a shelf",
+          "YEAR(OrderDate) as discrete year headers: 2022, 2023, ...",
+          "Right-click the pill to switch to continuous Year"
+        ],
+        [
+          "Mark type Automatic gives",
+          "Bars (with a measure on the other shelf)",
+          "A line, because the axis is continuous time"
+        ],
+        [
+          "Typical use",
+          "Comparing categories side by side",
+          "Showing a trend over time"
+        ]
+      ],
+      "notes": "Every field you drag onto a shelf becomes a pill, and the pill is blue or green. Blue means discrete: Tableau treats the values as separate labels and builds headers. Green means continuous: Tableau builds an axis. This is independent of whether a field is a dimension or a measure, although dimensions are usually blue and measures usually green. Dates are where you feel the difference. Drop OrderDate on Columns and Tableau gives you a blue YEAR(OrderDate) pill with five headers, 2022 to 2026; with SUM(LineTotal) on Rows, Automatic draws bars. Right-click that pill and choose the second Year, listed in the lower, continuous group, and the pill turns green, the headers become an axis, and Automatic switches to a line. Same data, same fields, different view. The lab has you do this switch yourself so you see it. Module 4 makes it rigorous."
+    },
+    {
+      "type": "bullets",
+      "title": "Show Me, the toolbar and the status bar",
+      "bullets": [
+        "Show Me: Ctrl/Cmd-click fields; the chart types that fit light up; click one to build it",
+        "Hover a Show Me chart: 'try 0 or more dimensions, 1 or more measures'",
+        "Toolbar: Undo, Swap Rows and Columns, Sort, Show Mark Labels, Fit, Presentation mode",
+        "Status bar reads e.g. '5 marks 1 row by 5 columns SUM(LineTotal): 50,613,220'",
+        "Window → Show Status Bar if it is hidden; Window → Show Toolbar likewise"
+      ],
+      "callout": {
+        "heading": "Undo is your friend",
+        "text": "Nothing you do on a worksheet touches the data. Drag, look, undo. Tableau remembers every step back to when you opened the workbook.",
+        "icon": "FaUndo"
+      },
+      "notes": "Three smaller features finish the tour. Show Me is the panel at the top right. Select one or more fields in the Data pane and open it; the chart types that work with that combination light up, and hovering tells you what each needs. Beginners use it a lot, and it is a good way to learn which fields a chart type expects, but in this course we mostly drag fields directly so you understand what is happening. The toolbar has the everyday buttons; the ones you will use today are Undo, Show Mark Labels and the Fit dropdown, which stretches the view to the window. The status bar in the bottom-left corner is underrated. After you build the yearly bar it should read five marks, and the SUM(LineTotal) shown there is a quick sanity check against the reference total. The Automatic number format rounds to whole numbers there, so you will set a currency format on the field to see the cents."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: Dana's first look, in five minutes",
+      "steps": [
+        "Start page → Connect → To a File → Text file → sales_all.csv; check OrderDate is a date and LineTotal a number",
+        "Click Sheet 1. Drag LineTotal onto Text on the Marks card: one number appears",
+        "Right-click LineTotal in the Data pane → Default Properties → Number Format → Currency (Standard): $50,613,219.96",
+        "New worksheet. Drag OrderDate to Columns, LineTotal to Rows: five bars, 2022 to 2026",
+        "Toolbar → Show Mark Labels. Read the status bar: 5 marks",
+        "Right-click YEAR(OrderDate) → the continuous Year: pill turns green, bars become a line. Undo",
+        "Rename the sheet, then File → Save As → Tableau Packaged Workbook (.twbx)"
+      ],
+      "watch_for": [
+        "The pill turns blue to green when switching to continuous; mark type Automatic changes from Bar to Line",
+        "Status bar SUM(LineTotal) matches $50,613,220 before formatting",
+        "2026 bar is lower than 2025 because the data ends in October",
+        "Tableau Public users: Save goes to the profile, not to disk"
+      ],
+      "notes": "Perform this live, slowly, naming each element as you touch it; the lab then has students repeat every step with checkpoints. Start on the Start page, choose Text file, pick sales_all.csv and pause on the Data Source page to show the type icons. On Sheet 1 drag LineTotal to Text and point out that Automatic number format shows a rounded whole number; set Currency (Standard) as the default property so every sheet inherits it, and read the full 50,613,219 dollars and 96 cents. On a new sheet build the yearly bars and turn on mark labels. Ask the room why 2026 is lower than 2025 before telling them the data stops at 31 October. Then do the discrete-to-continuous switch and let them see the line appear. Undo. Rename the sheet by double-clicking its tab. Finally save as a packaged workbook, and if anyone is on Tableau Public show File → Save to Tableau Public As instead."
+    },
+    {
+      "type": "quiz",
+      "question": "You drop OrderDate on Columns and SUM(LineTotal) on Rows and get a line chart instead of the bars you expected. What most likely happened?",
+      "options": [
+        "The Marks card type was set to Bar",
+        "OrderDate was placed as a continuous (green) date, so Automatic drew a line along an axis",
+        "LineTotal is a dimension",
+        "Show Me was closed"
+      ],
+      "answer": 1,
+      "explanation": "A continuous date builds an axis and Automatic mark type chooses Line. Switch the pill to discrete Year (blue) to get headers and bars.",
+      "notes": "The classic first-day surprise. If the pill is green, Tableau built a time axis, and the Automatic mark type draws a line because that is the sensible default for continuous time. Option A is backwards: if the type were set to Bar you would get bars regardless. Option C is false, LineTotal is a numeric measure. Option D is irrelevant; Show Me only suggests, it does not control the view. The fix is to right-click the pill and choose the discrete Year from the upper group, or to set the mark type to Bar explicitly. Point out that the default when you drag a date onto a shelf is discrete YEAR, so a student who sees a line probably picked the lower Year from the right-click menu, or double-clicked the field, which can place it differently."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 01: Dana's first look",
+      "summary": "Install Tableau Public or the Desktop trial, connect to sales_all.csv, show total revenue in a text table, build a yearly bar chart, see discrete vs continuous dates, rename the sheet and save a packaged workbook.",
+      "tasks": [
+        "Install Tableau Public (Windows/Mac) or start the Tableau Desktop 14-day trial",
+        "Connect: Text file → sales_all.csv; check field types on the Data Source page",
+        "Text table: SUM(LineTotal) = $50,613,219.96 with Currency (Standard) format",
+        "Yearly bars: YEAR(OrderDate) on Columns, SUM(LineTotal) on Rows, labels on; five values match the key",
+        "Switch the date pill to continuous and back; rename sheets",
+        "Save as Meridian-L1-M01.twbx (Public: save to profile as 'Meridian L1 M01', hide it)"
+      ],
+      "duration": "60–75 min",
+      "deliverable": "Meridian-L1-M01.twbx",
+      "files": "shared-data/data/L1-core/sales_all.csv",
+      "notes": "Hand off to the lab. Everything in it was shown in the demo, in the same order, with a checkpoint after each part so students can verify their number before moving on. Part A is installation, which takes the longest and is where most problems happen, so in a live class ask students to install before the session if they can. Part B connects and checks types. Part C builds the text table and formats it to show the exact total. Part D builds the yearly bars and lists all five yearly values from the reference numbers. Part E is the discrete-versus-continuous exercise. Part F renames sheets and saves. Tableau Public users follow the marked alternative steps and save to their profile with the viz hidden. The lab ends with stretch goals for fast finishers and a troubleshooting table; the most common issue is a regional-settings mismatch that imports LineTotal as text."
+    },
+    {
+      "type": "summary",
+      "title": "What to remember from Module 1",
+      "bullets": [
+        "Tableau: drag fields to shelves, VizQL writes the query and draws the view",
+        "Desktop/Public author; Prep Builder cleans; Cloud/Server share; Pulse/Mobile consume",
+        "Creator builds anything; Explorer builds on published data in the browser; Viewer views",
+        "Public: free, files only, saves to the public web. Desktop: local saves, databases",
+        "Know the names: Data/Analytics panes, shelves, Marks card, Show Me, toolbar, status bar",
+        "Blue pill = discrete = headers; green pill = continuous = axis. Save as .twbx"
+      ],
+      "notes": "Six things to carry forward. One: the core of Tableau is placing fields on shelves and letting VizQL do the query and the drawing. Two: the product family divides into authoring tools, Desktop, Public and Prep Builder; sharing platforms, Cloud and Server; and consumption, Pulse and Mobile. Three: the three licence roles, which you should be able to recite with one capability each. Four: Tableau Public is a fine choice for this course but never for real company data, because everything saved goes to the public web. Five: the workspace vocabulary; you will see these names in every lab and in the exam. Six: blue pills make headers, green pills make axes, and the colour of the OrderDate pill is why you got bars or a line. And always save a packaged workbook. Module 2 opens Meridian-L1-M01.twbx and replaces the single CSV with Sam's 58 monthly files."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau Help: The Tableau workspace",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/environment_workspace.htm"
+        },
+        {
+          "label": "Tableau Help: Save your work (.twb vs .twbx)",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/save_savework.htm"
+        },
+        {
+          "label": "Download Tableau Public (free)",
+          "url": "https://public.tableau.com/app/discover"
+        },
+        {
+          "label": "Tableau Desktop 14-day trial",
+          "url": "https://www.tableau.com/products/trial"
+        },
+        {
+          "label": "Tableau pricing and licence roles",
+          "url": "https://www.tableau.com/pricing/teams-orgs"
+        },
+        {
+          "label": "Tableau Desktop Specialist exam guide",
+          "url": "https://www.tableau.com/learn/certification/desktop-specialist"
+        }
+      ],
+      "notes": "Optional reading. The first link is the official description of the workspace and uses exactly the names we used today, so it is the page to check if you forget what something is called. The second explains saving, including the difference between .twb and .twbx and what gets packaged. The third and fourth are the downloads you need for the lab; Tableau Public requires a free account and the Desktop trial requires an email address. The pricing page lists what each role can do and is kept current as the licences change. The last link is the exam guide for the Tableau Desktop Specialist certification, which Level 1 is mapped to; the 'Understanding Tableau concepts' domain, worth fifteen percent of the exam, is largely what we covered today."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 2, Connecting to data",
+      "text": "Sam hands over 58 monthly sales files. You will union them, relate Sales to Products, Stores, Customers and Dates, and create your first extract.",
+      "notes": "That is Module 1. Before Module 2, make sure you have Tableau installed and Meridian-L1-M01.twbx saved, or your Tableau Public viz hidden on your profile, because the next lab opens that file. Module 2 is where the real data work begins: Sam, the data platform lead, hands over the sales data as 58 monthly CSV files instead of one, and you combine them with a wildcard union, then add the Products, Stores, Customers and Dates tables and connect them with relationships on the Data Source page. You will also decide between a live connection and an extract and learn why an extract is almost always the right answer for file data. Finish the quiz for this module first; three of its questions are in Desktop Specialist exam style."
+    }
+  ]
+}

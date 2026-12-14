@@ -1,0 +1,677 @@
+{
+  "course": "powerbi",
+  "courseTitle": "Power BI",
+  "level": 2,
+  "module": 5,
+  "title": "DAX IV: iterators and variables",
+  "subtitle": "The X functions, row context inside measures, and VAR/RETURN",
+  "icon": "FaSyncAlt",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 5. In Module 3 you learned that a calculated column runs in a row context and a measure runs in a filter context. In Module 4 you learned that CALCULATE changes the filter context. Today we put those two ideas together: iterators are measures that create their own row context, walk a table one row at a time, and then aggregate. Once you can read an iterator, you can write almost any business calculation without a calculated column. The second half of the session introduces variables, VAR and RETURN, which make DAX readable, faster and far easier to debug. By the end you will rebuild Lena's discount and order-value measures the way a professional modeler would, and you will understand exactly why Average Order Value equals $465.64."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "What an iterator is, and the X family",
+        "Row context and context transition inside iterators",
+        "VAR and RETURN",
+        "Patterns: weighted averages, avoiding columns, safe division",
+        "Style and performance",
+        "Lab 5: Lena's and Priya's measure pack"
+      ],
+      "notes": "Six parts, about 60 minutes of lecture. Part one defines iterators and surveys the X family: SUMX, AVERAGEX, MINX, MAXX, COUNTX, COUNTAX, PRODUCTX, CONCATENATEX and RANKX. Part two is the heart of the module: what happens when a measure is referenced inside an iterator, and why iterating VALUES of a column gives you a different grain than iterating the fact table. Part three introduces variables. Part four turns everything into reusable patterns: weighted averages, replacing calculated columns, and error-proof division with DIVIDE, IFERROR, ISBLANK and COALESCE. Part five covers formatting conventions and the performance habits that keep iterators fast. Then the lab, where you build fourteen measures for Lena Okafor and Priya Natarajan and save Meridian-L2-M05.pbix."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "What an iterator is",
+      "kicker": "A table, an expression, a row context, an aggregation",
+      "notes": "We start with the definition. Every function whose name ends in X takes a table as its first argument and an expression as its second. It evaluates the expression once per row of the table, in a row context for that row, and then aggregates the results. The aggregation is what the name says: SUMX sums, AVERAGEX averages, MAXX takes the maximum. If you understood how a calculated column sees one row at a time in Module 3, you already understand the inside of an iterator. The difference is that the iterator lives inside a measure, so it respects the filter context of the visual and nothing is stored in the model."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "How an iterator evaluates",
+      "boxes": [
+        {
+          "icon": "FaTable",
+          "label": "Table argument",
+          "text": "Filtered by the current filter context"
+        },
+        {
+          "icon": "FaListOl",
+          "label": "Row context",
+          "text": "One row at a time"
+        },
+        {
+          "icon": "FaCalculator",
+          "label": "Row expression",
+          "text": "Evaluated for that row"
+        },
+        {
+          "icon": "FaLayerGroup",
+          "label": "Aggregate",
+          "text": "SUM, AVERAGE, MAX, ..."
+        },
+        {
+          "icon": "FaCheck",
+          "label": "Result",
+          "text": "One scalar value"
+        }
+      ],
+      "caption": "SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] ) walks every visible Sales row, multiplies, then sums.",
+      "notes": "Read the flow left to right. First the table argument is evaluated in the current filter context. If a visual shows 2025 and Camping, Sales is already filtered to those 22,893 lines before the iteration starts. Second, the engine creates a row context and visits each row. Third, the row expression is evaluated for that row; here Quantity times UnitPrice. Column references with no aggregation are legal here precisely because there is a row context. Fourth, the per-row results are aggregated. Fifth, the measure returns one number to the visual. Notice there is nothing stored: the iteration happens at query time, and if the user changes a slicer the whole thing runs again on a different set of rows. Compare this with the Line Margin calculated column you built in Level 1, which was computed once at refresh and stored for every one of the 169,502 rows."
+    },
+    {
+      "type": "table",
+      "title": "The X family",
+      "headers": [
+        "Function",
+        "Returns",
+        "Meridian example"
+      ],
+      "rows": [
+        [
+          "SUMX",
+          "Sum of the row results",
+          "Discount Amount = SUMX ( Sales, Qty * Price * Discount )"
+        ],
+        [
+          "AVERAGEX",
+          "Mean of non-blank results",
+          "Average revenue per order"
+        ],
+        [
+          "MINX / MAXX",
+          "Smallest / largest result",
+          "Largest single order value"
+        ],
+        [
+          "COUNTX",
+          "Rows where result is a number or date",
+          "Orders above a threshold"
+        ],
+        [
+          "COUNTAX",
+          "Rows where result is not blank",
+          "Products with any revenue"
+        ],
+        [
+          "PRODUCTX",
+          "Product of the results",
+          "Compound growth across years"
+        ],
+        [
+          "CONCATENATEX",
+          "Text joined with a delimiter",
+          "\"Water Sports, Camping, Climbing\""
+        ],
+        [
+          "RANKX",
+          "Rank of the current row in a table",
+          "Category rank by revenue"
+        ]
+      ],
+      "caption": "All take ( table, expression ); CONCATENATEX and RANKX add delimiter / ordering arguments.",
+      "notes": "Here is the family you will use. SUMX is the workhorse. AVERAGEX averages the non-blank results, which matters later when we iterate products that have no sales. MINX and MAXX return extremes. COUNTX counts rows whose expression returns a number or date; COUNTAX counts any non-blank result, including text. PRODUCTX multiplies, which is how you chain growth factors. CONCATENATEX builds a text string, with an optional delimiter and sort order; it is how you produce a dynamic title such as the top three categories. RANKX ranks the current row against every row of a table you pass; you met it in Module 4 for Category Rank. Every one of these shares the same two first arguments: a table and an expression evaluated per row. MEDIANX, GEOMEANX and VARX.S exist too and follow the same shape."
+    },
+    {
+      "type": "code",
+      "title": "SUM is just SUMX in disguise",
+      "language": "DAX",
+      "code": "// What you wrote in Level 1\nTotal Revenue =\nSUM ( Sales[LineTotal] )\n\n// What the engine actually runs\nTotal Revenue (X) =\nSUMX ( Sales, Sales[LineTotal] )\n\n// Which is why you can do this but not SUM ( a * b )\nDiscount Amount =\nSUMX (\n    Sales,\n    Sales[Quantity] * Sales[UnitPrice] * Sales[Discount]\n)",
+      "explain": [
+        "SUM ( column ) is internal shorthand for SUMX ( table, column )",
+        "SUM cannot take an expression; SUMX can",
+        "Discount Amount returns $3,982,066.65 on the whole model",
+        "Same result as a calculated column, with nothing stored"
+      ],
+      "caption": "Every plain aggregator (SUM, AVERAGE, MIN, MAX, COUNT) is syntax sugar for its X version over one column.",
+      "notes": "This slide removes the mystery. SUM of a column is literally SUMX over the column's table, returning the column for each row. The engine rewrites it for you. That explains an error you have all seen: SUM ( Sales[Quantity] * Sales[UnitPrice] ) fails, because SUM only accepts a column reference. SUMX accepts any expression, because it supplies the row context in which Quantity and UnitPrice mean something. Discount Amount is the first lab measure: it walks Sales and multiplies quantity, price and the discount fraction. On the whole model it returns $3,982,066.65. Some of you built this as a Level 1 stretch goal as a calculated column plus a SUM; the iterator gives the same figure with zero storage. One subtlety for the lab: Gross Revenue minus Total Revenue gives $3,982,188.11, about $121 more, because LineTotal was rounded to cents per line in the source. Both are defensible; Lena wants the SUMX figure."
+    },
+    {
+      "type": "bullets",
+      "title": "Which table do you iterate?",
+      "bullets": [
+        "Iterate the fact table when the expression needs line-level columns",
+        "Iterate VALUES ( column ) to work at a coarser grain: orders, products, stores",
+        "DISTINCT ( column ) is like VALUES but never returns the blank row",
+        "ALL ( column ) ignores filters: iterate every category even when one is selected",
+        "The grain of the table decides what 'average' means",
+        {
+          "text": "AVERAGE ( Sales[LineTotal] ) is per line; AVERAGEX over VALUES ( OrderID ) is per order",
+          "level": 1
+        }
+      ],
+      "callout": {
+        "heading": "Ask first",
+        "text": "Average of what? Per line, per order, per product or per store? The answer picks the table argument.",
+        "icon": "FaQuestionCircle"
+      },
+      "notes": "The most important design decision in an iterator is the table you pass. Iterate Sales itself when the expression needs columns that exist only at line grain: quantity, unit price, discount. Iterate VALUES of a column when the business question is about a coarser thing. Lena's average order value is an average per order, not per line, so the table must have one row per order: VALUES ( Sales[OrderID] ) has 108,695 rows. VALUES respects the current filter context and may include the blank row that an invalid relationship creates; DISTINCT behaves the same but never returns that blank. ALL removes filters, so iterating ALL ( Products[Category] ) visits all seven categories even when the visual shows one, which is how you compute a share of all categories inside one cell. When a stakeholder says average, always ask: average of what? That question chooses the table."
+    },
+    {
+      "type": "quiz",
+      "question": "Which expression fails with an error?",
+      "options": [
+        "SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )",
+        "SUM ( Sales[Quantity] * Sales[UnitPrice] )",
+        "SUMX ( Sales, Sales[LineTotal] )",
+        "MAXX ( Sales, Sales[Quantity] )"
+      ],
+      "answer": 1,
+      "explanation": "SUM accepts only a single column reference. The product of two columns is an expression, and expressions need the row context an iterator provides.",
+      "notes": "Give students thirty seconds and ask for a show of hands. Option B fails because SUM takes exactly one column reference and nothing else; the product of two columns is an expression, and an expression can only be evaluated where a row context exists, which is what SUMX supplies. Options A, C and D are all valid iterators. Point out that C is exactly what SUM ( Sales[LineTotal] ) becomes internally, so anyone who answered C has learned the lesson of the previous slide too well. If several students chose D, remind them that MAXX follows the same table-plus-expression shape as SUMX."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Row context and context transition inside iterators",
+      "kicker": "What happens when a measure is referenced in a row",
+      "notes": "Now the part that separates people who copy DAX from people who write it. Inside an iterator you have a row context. Module 3 taught that a row context does not filter; it only identifies the current row. So what does a measure like Total Revenue return when you reference it inside AVERAGEX over orders? The answer is context transition: because every measure is implicitly wrapped in CALCULATE, referencing it in a row context converts the current row into an equivalent filter context. The measure then sees only the rows that match the current row's values. This is the mechanism behind Average Order Value, Max Order Value and every basket-analysis measure."
+    },
+    {
+      "type": "steps",
+      "title": "AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] ), step by step",
+      "steps": [
+        {
+          "heading": "1. Table",
+          "text": "VALUES ( Sales[OrderID] ) returns the distinct orders visible in the filter context: 108,695 on the whole model."
+        },
+        {
+          "heading": "2. Row context",
+          "text": "AVERAGEX visits each OrderID, one at a time. No filter is applied yet."
+        },
+        {
+          "heading": "3. Transition",
+          "text": "[Total Revenue] is a measure, so it carries an implicit CALCULATE. The current OrderID becomes a filter."
+        },
+        {
+          "heading": "4. Evaluate",
+          "text": "SUM ( Sales[LineTotal] ) now sees only that order's lines, for example 2 lines totalling $165.71."
+        },
+        {
+          "heading": "5. Aggregate",
+          "text": "AVERAGEX averages the 108,695 order totals: $465.64."
+        }
+      ],
+      "notes": "Walk through this slowly; it is the single most tested idea in the module. Step one: VALUES of OrderID gives one row per order that survives the current filters. Step two: the iterator creates a row context on that one-column table. Step three is the magic. Total Revenue is a measure. Every measure reference is implicitly wrapped in CALCULATE, and CALCULATE in a row context performs context transition: the current row's column values become filters. Here that means Sales[OrderID] equals the current order. Step four: inside that filter, SUM of LineTotal sees only that order's lines. Step five: AVERAGEX averages the per-order totals, giving $465.64, exactly Total Revenue divided by Order Count, because every order has revenue. If you had written Sales[LineTotal] instead of the measure, you would get an error: there is no LineTotal column in a table of OrderIDs. If you wrote SUM ( Sales[LineTotal] ) without CALCULATE, there would be no transition and every row would return the grand total."
+    },
+    {
+      "type": "compare",
+      "title": "Inside the row expression: column vs measure",
+      "left_heading": "Column reference",
+      "right_heading": "Measure reference",
+      "rows": [
+        [
+          "Needs",
+          "The column to exist in the iterated table",
+          "Nothing; measures can be referenced anywhere"
+        ],
+        [
+          "Sees",
+          "The current row only",
+          "The current row turned into a filter"
+        ],
+        [
+          "Mechanism",
+          "Row context",
+          "Context transition (implicit CALCULATE)"
+        ],
+        [
+          "Example",
+          "SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )",
+          "MAXX ( VALUES ( Sales[OrderID] ), [Total Revenue] )"
+        ],
+        [
+          "Cost",
+          "Cheap: storage engine does most of the work",
+          "One mini-query per row; fine for thousands, slow for millions"
+        ]
+      ],
+      "notes": "This table is your decision guide. When the iterated table has the columns you need, reference columns directly: it is cheap and clear. When you iterate a coarse table such as VALUES of OrderID or the Products table and need a figure that lives in another table, reference a measure and let context transition do the lookup. Be aware of the cost difference. A column reference is pushed to the storage engine as a bulk scan. A measure reference means the engine effectively runs a small query per row. Over 108,695 orders that is fast. Over 169,502 fact rows it is noticeably slower, and over tens of millions it is a performance bug. Rule: transition over dimension or key tables, not over the fact table. Also remember from Module 3 that CALCULATE ( SUM ( Sales[LineTotal] ) ) inside the row expression does the same as a measure reference; the measure is simply the tidier way to write it."
+    },
+    {
+      "type": "bullets",
+      "title": "Filtering the iterated table: the FILTER-over-VALUES pattern",
+      "bullets": [
+        "FILTER ( VALUES ( Sales[OrderID] ), [Total Revenue] > 1000 ) keeps orders over $1,000",
+        "The measure inside FILTER also goes through context transition, per order",
+        "COUNTROWS ( that table ) = 12,367 large orders",
+        "SUMX ( that table, [Total Revenue] ) = $19,792,052.45, 39.1% of revenue",
+        "Change the threshold, the table or the measure and the pattern still works",
+        "This is basket analysis in two lines of DAX"
+      ],
+      "callout": {
+        "heading": "Why not FILTER ( Sales, ... )?",
+        "text": "A line filter asks 'is this line over $1,000?'. Priya asks about orders. The grain of the table you filter must match the question.",
+        "icon": "FaShoppingCart"
+      },
+      "notes": "FILTER is itself an iterator: it walks a table and keeps rows where its boolean expression is true. Combined with VALUES it becomes the most reusable pattern in the module. FILTER ( VALUES ( Sales[OrderID] ), [Total Revenue] > 1000 ) iterates each order, transitions into that order, and keeps it if the order's revenue exceeds $1,000. Wrap the result in COUNTROWS to count the orders: 12,367 of 108,695. Wrap it in SUMX with Total Revenue to get their revenue: $19,792,052.45, which is 39.1% of all revenue. The callout anticipates the usual mistake. FILTER ( Sales, Sales[LineTotal] > 1000 ) tests individual lines; an order of three $400 lines would be excluded even though the order is $1,200. Always filter at the grain the question is asked at. Priya will ask you for exactly this in the lab, and the same shape later gives you customers with more than N orders."
+    },
+    {
+      "type": "cards",
+      "title": "Nested iterators and what they cost",
+      "cards": [
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Nesting is legal",
+          "text": "SUMX ( VALUES ( Products[Category] ), MAXX ( RELATEDTABLE ( Sales ), Sales[LineTotal] ) ) : outer rows x inner rows."
+        },
+        {
+          "icon": "FaTachometerAlt",
+          "heading": "Cost multiplies",
+          "text": "7 categories x their lines is fine. 108,695 orders x 169,502 lines is 18 billion evaluations."
+        },
+        {
+          "icon": "FaBolt",
+          "heading": "Push work to the storage engine",
+          "text": "A plain column expression over the fact table is one scan. Measures or IF inside the row make it a callback."
+        },
+        {
+          "icon": "FaRoute",
+          "heading": "Iterate the small table",
+          "text": "Outer loop over a dimension or VALUES of a key; inner work over the related fact rows."
+        }
+      ],
+      "notes": "Iterators nest. The inner iterator runs once for every row of the outer one, so the work is the product of the two row counts. Seven categories times their lines is trivial. But nesting an iteration over all orders inside an iteration over all lines is 108,695 times 169,502, roughly 18 billion evaluations, and Power BI will time out. Two habits keep you safe. First, make the outer loop the small table: a dimension, or VALUES of a key column. Second, keep the inner expression as simple as possible so the storage engine can execute it as a single scan. A measure reference, an IF, or a text function inside the row expression forces the formula engine to step in row by row; you will see that in Module 9 as CallbackDataID in DAX Studio. For now, when you see a nested iterator, ask what the two row counts are and multiply them."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: building Average Order Value with AVERAGEX",
+      "steps": [
+        "Open Meridian-L2-M04.pbix and select the _Measures table",
+        "Create Average Order Value (X) = AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] )",
+        "Drop it on a card: $465.64, same as DIVIDE ( [Total Revenue], [Order Count] )",
+        "Replace [Total Revenue] with SUM ( Sales[LineTotal] ) and show the grand total appears",
+        "Wrap it in CALCULATE and show the transition is restored",
+        "Swap AVERAGEX for MAXX: the largest order, $7,229.94"
+      ],
+      "watch_for": [
+        "The error when you try Sales[LineTotal] directly: no such column in VALUES ( OrderID )",
+        "SUM without CALCULATE returns $50,613,219.96 on every row, so the average equals the total",
+        "Changing the Year slicer changes the table being iterated"
+      ],
+      "notes": "Perform this live and slowly; students repeat it in Lab Part B. Start with the correct measure and confirm $465.64 against the Level 1 Average Order Value, which divides revenue by distinct orders. Then break it on purpose. Replace the measure reference with SUM ( Sales[LineTotal] ): there is no CALCULATE, so no context transition, so every one of the 108,695 rows returns the grand total, and the average of identical numbers is $50,613,219.96. Wrap the SUM in CALCULATE and the correct result returns, proving that context transition comes from CALCULATE, not from the iterator. Finally change the aggregator to MAXX and read the largest order, $7,229.94, order SO-168464 in 2025. Add a Year slicer and show the numbers move: AVERAGEX for 2026 alone is $490.16 because the table argument is filtered before iteration."
+    },
+    {
+      "type": "quiz",
+      "question": "Inside AVERAGEX ( VALUES ( Sales[OrderID] ), <expr> ), which expression returns the revenue of the current order?",
+      "options": [
+        "SUM ( Sales[LineTotal] )",
+        "Sales[LineTotal]",
+        "[Total Revenue]",
+        "SUMX ( Sales, Sales[LineTotal] )"
+      ],
+      "answer": 2,
+      "explanation": "A measure reference carries an implicit CALCULATE, so the current OrderID becomes a filter. A plain SUM or SUMX has no CALCULATE and returns the grand total; Sales[LineTotal] errors because the iterated table has only OrderID.",
+      "notes": "Option C is correct because measures are implicitly wrapped in CALCULATE, and CALCULATE evaluated in a row context performs context transition: the current OrderID becomes a filter on Sales, so Total Revenue returns that order's revenue. Options A and D have no CALCULATE, so no transition happens and both return the grand total of $50,613,219.96 for every row of the iteration. Option B errors because the iterated table has a single column, OrderID, and there is no LineTotal column to reference. If students hesitate between A and C, replay the demo where replacing the measure with a bare SUM made the average equal the total."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "VAR and RETURN",
+      "kicker": "Name a value once, use it as often as you like",
+      "notes": "Variables are the biggest readability improvement DAX ever received. VAR gives a name to the result of an expression; RETURN says what the measure finally outputs. You can declare as many variables as you like, they can reference earlier ones, and they can hold scalars or tables. Three benefits follow. Readability: a long formula becomes a list of named steps. Performance: an expression used three times is evaluated once. Debugging: you can return any intermediate variable to see its value in a visual. There is one rule that trips everyone, and we spend a whole slide on it: a variable is evaluated where it is defined, in that context, and never again."
+    },
+    {
+      "type": "code",
+      "title": "VAR / RETURN syntax: refactoring Margin %",
+      "language": "DAX",
+      "code": "// Before\nMargin % =\nDIVIDE ( [Total Revenue] - [Total Cost], [Total Revenue] )\n\n// After\nMargin % =\nVAR Revenue = [Total Revenue]\nVAR Cost = [Total Cost]\nVAR Margin = Revenue - Cost\nRETURN\n    DIVIDE ( Margin, Revenue )",
+      "explain": [
+        "VAR name = expression; no commas, no semicolons",
+        "Later variables may use earlier ones",
+        "RETURN introduces the final expression",
+        "Variables can hold tables as well as numbers",
+        "Result is unchanged: 46.02%"
+      ],
+      "caption": "Variable names cannot contain spaces or clash with table names; PascalCase or camelCase are both common.",
+      "notes": "The syntax is three keywords. VAR followed by a name, an equals sign and any expression. You may stack as many VAR lines as you want, and each may reference the ones above it. RETURN introduces the single expression that the measure outputs. Names cannot contain spaces, cannot be the name of an existing table, and are not case sensitive. The before and after versions return the same 46.02 percent, but the after version reads like a sentence: take revenue, take cost, margin is the difference, return margin over revenue. Notice Total Revenue is evaluated once instead of twice; the engine would often optimise that anyway, but with complex expressions the saving is real. In the lab you refactor three measures this way, and from Module 6 onward every new measure in this course uses variables. A variable can also hold a table, for example VAR LargeOrders = FILTER ( VALUES ( Sales[OrderID] ), [Total Revenue] > 1000 )."
+    },
+    {
+      "type": "bullets",
+      "title": "Scoping: variables are evaluated once, where they are defined",
+      "bullets": [
+        "A VAR is evaluated in the context of the place it is declared, not where it is used",
+        "After evaluation it is a constant: later CALCULATE cannot change it",
+        "You cannot reassign a variable; declare a new one instead",
+        "VAR declared inside an iterator is re-evaluated per row and sees that row",
+        "Variables are lazy: a VAR that RETURN never uses is never computed",
+        "Scope is the VAR...RETURN block; a VAR inside CALCULATE is not visible outside"
+      ],
+      "callout": {
+        "heading": "Mental model",
+        "text": "Think of a VAR as a snapshot taken at the line where it is written. Moving the line moves the snapshot.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "Here is the rule that matters. A variable is evaluated in the evaluation context that exists at the line where it is declared. From then on it is a constant inside the block. That has two consequences. First, if you declare a variable at the top of a measure and then use it inside CALCULATE with a filter argument, the filter has no effect on the variable, because it was already computed before CALCULATE ran. Second, if you declare a variable inside an iterator's row expression, it is evaluated once per row, in that row's context, so it does see the current row. Variables are also lazy: if RETURN never references a variable, the engine skips it, so debugging variables cost nothing in production. Finally, scope: a variable declared inside a CALCULATE argument or inside an iterator is visible only there. The callout gives the picture to keep in your head: a snapshot taken at the line where it is written."
+    },
+    {
+      "type": "code",
+      "title": "The trap: a VAR outside CALCULATE does not respond to the filter",
+      "language": "DAX",
+      "code": "// WRONG: returns $50,613,219.96, the grand total\nStore Revenue (wrong) =\nVAR Revenue = [Total Revenue]\nRETURN\n    CALCULATE ( Revenue, Stores[Channel] = \"Store\" )\n\n// RIGHT: returns $28,727,011.13\nStore Revenue =\nCALCULATE ( [Total Revenue], Stores[Channel] = \"Store\" )\n\n// ALSO RIGHT: the VAR is declared inside the new context\nStore Revenue (var) =\nCALCULATE ( VAR Revenue = [Total Revenue] RETURN Revenue,\n            Stores[Channel] = \"Store\" )",
+      "explain": [
+        "Revenue was snapshotted before CALCULATE applied Channel = Store",
+        "CALCULATE then returns a constant: the filter is ignored",
+        "Declare the VAR inside CALCULATE, or pass the measure directly"
+      ],
+      "notes": "This is the debugging exercise in the lab, so make sure everyone sees it. The wrong version looks reasonable: store the revenue in a variable, then ask CALCULATE to filter it to physical stores. But the variable was evaluated on line two, in the visual's filter context, before CALCULATE existed. By the time CALCULATE adds Channel equals Store, Revenue is already a number, $50,613,219.96, and CALCULATE of a constant is that constant. The filter is silently ignored; there is no error, which is why this bug survives into production. The right version passes the measure into CALCULATE so the measure is evaluated inside the modified context: $28,727,011.13. The third version shows that a VAR declared inside the CALCULATE expression works, because it is declared after the filter is applied. Same applies to iterators: a VAR above SUMX cannot see the current row; a VAR inside the row expression can."
+    },
+    {
+      "type": "two_column",
+      "title": "Variables vs measures: when to use which",
+      "left": {
+        "heading": "Use a VAR when",
+        "bullets": [
+          "The value is a step inside one formula",
+          "You need the same intermediate result twice in that formula",
+          "You want to freeze a value before changing context (deliberately)",
+          "You are debugging and want to return a step",
+          "The name helps the reader of this measure only"
+        ]
+      },
+      "right": {
+        "heading": "Use a measure when",
+        "bullets": [
+          "Other measures or visuals need the value",
+          "The value should respond to the context where it is used",
+          "It has a business name Lena would recognise",
+          "It needs its own format string",
+          "You want it to appear in the Data pane"
+        ]
+      },
+      "notes": "Students often ask whether to create a helper measure or a variable. Both have a place. Variables are private to the formula: nobody else can see them, they have no format, and they are frozen in the context where they are defined. That makes them ideal for intermediate steps, repeated sub-expressions and, used deliberately, for capturing a value before you change context, such as the current year's revenue before computing last year's. Measures are public: they appear in the Data pane, carry a format string and a description, can be used in any visual, and respond to whatever context they are placed in. Total Revenue, Total Cost and Gross Revenue are measures because every report needs them. The margin difference inside Margin % is a variable because only that formula cares. A good test: would Lena ask for this number by name? If yes, it is a measure."
+    },
+    {
+      "type": "code",
+      "title": "Debugging by returning an intermediate VAR",
+      "language": "DAX",
+      "code": "Weighted Avg Discount =\nVAR DiscountDollars =\n    SUMX (\n        Sales,\n        Sales[Discount] * Sales[Quantity] * Sales[UnitPrice]\n    )\nVAR GrossDollars =\n    SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )\nVAR Result =\n    DIVIDE ( DiscountDollars, GrossDollars )\nRETURN\n    Result\n    -- swap Result for DiscountDollars or GrossDollars to inspect",
+      "explain": [
+        "Change only the RETURN line to see each step in the visual",
+        "DiscountDollars = $3,982,066.65; GrossDollars = $54,595,408.07",
+        "Result = 7.29%; then switch back and reformat as percent",
+        "No separate test measures to clean up afterwards"
+      ],
+      "notes": "Variables turn debugging from guesswork into inspection. Write the measure as a sequence of named steps and return the final one. When a number looks wrong, change only the RETURN line to one of the intermediate variables and put the measure in a table by Year or Category. You immediately see whether the numerator, the denominator or the division is at fault. Here DiscountDollars should read $3,982,066.65 and GrossDollars $54,595,408.07 on the whole model, and the ratio is 7.29 percent. Once satisfied, switch RETURN back to Result and set the format to percent. Because unused variables are never evaluated, leaving the extra VAR lines in costs nothing. This habit also pairs with DAX query view from Module 3: paste the measure body into an EVALUATE with ROW and return several variables as separate columns at once."
+    },
+    {
+      "type": "quiz",
+      "question": "A measure declares VAR Rev = [Total Revenue] at the top and then RETURNs CALCULATE ( Rev, Dates[Year] = 2025 ). On a card with no filters it shows $50,613,219.96. Why?",
+      "options": [
+        "CALCULATE cannot filter the Dates table",
+        "Rev was evaluated before CALCULATE, so it is already a constant",
+        "Variables ignore boolean filter arguments",
+        "The measure needs ALL ( Dates ) to work"
+      ],
+      "answer": 1,
+      "explanation": "A variable is evaluated once, in the context where it is declared. Rev was computed on the unfiltered card, so CALCULATE receives a constant and the Year filter changes nothing. Pass [Total Revenue] into CALCULATE, or declare the VAR inside it.",
+      "notes": "Option B. The variable was snapshotted in the outer, unfiltered context before CALCULATE applied the Year filter, so CALCULATE is handed a constant and has nothing to recompute. The fix is CALCULATE ( [Total Revenue], Dates[Year] = 2025 ), which should show $11,815,659.61, or declaring the variable inside the CALCULATE expression. Option A is false: CALCULATE filters any table in the model. Option C is false: variables have no special rule about boolean filters; the filter simply arrives too late. Option D is a distractor: ALL removes filters and would make the number larger, not smaller. Ask students to state the rule in their own words: a VAR is evaluated once, where it is written."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Patterns: weighted averages, avoiding columns, safe division",
+      "kicker": "Three shapes you will reuse for years",
+      "notes": "With iterators and variables in hand we can write the patterns that appear in almost every production model. A weighted average is a SUMX over value times weight divided by the SUM of the weight. Any calculated column that only exists to be summed can be replaced by a SUMX, saving memory and refresh time. And every division goes through DIVIDE, with ISBLANK, COALESCE and IFERROR for the cases DIVIDE does not cover. We also look at AVERAGEX skipping blanks, which quietly changes what an average means when some rows have no data."
+    },
+    {
+      "type": "code",
+      "title": "Weighted average: SUMX ( value x weight ) / SUM ( weight )",
+      "language": "DAX",
+      "code": "// Simple average of the Discount column: every line counts equally\nAverage Discount =\nAVERAGE ( Sales[Discount] )     -- 7.2868%\n\n// Weighted by the dollars each line was worth before discount\nWeighted Avg Discount =\nDIVIDE (\n    SUMX (\n        Sales,\n        Sales[Discount] * Sales[Quantity] * Sales[UnitPrice]\n    ),\n    [Gross Revenue]\n)                               -- 7.2938%",
+      "explain": [
+        "Both round to 7.29% on the whole model; the gap shows at four decimals",
+        "By year they diverge: 2022 simple 7.33% vs weighted 7.43%",
+        "The weight is whatever the business cares about: dollars, units, hours",
+        "Same shape gives weighted average unit price: SUMX ( Qty x Price ) / SUM ( Qty )"
+      ],
+      "notes": "Lena's question is: what share of our list-price dollars do we give away as discount? AVERAGE of the Discount column answers a different question: what is the typical discount on a line, with a $10 carabiner counting as much as a $900 kayak. The weighted version multiplies each line's discount by the dollars it applied to, sums, and divides by total gross dollars. On the whole Meridian model both round to 7.29 percent, which is itself a lesson: discounts are not correlated with line value overall, so the two agree. Drop the measures into a matrix by Year and they separate: 2022 shows 7.33 simple versus 7.43 weighted. The pattern generalises. Weighted average unit price is SUMX of quantity times price over SUM of quantity: $259.70 against a simple AVERAGE of UnitPrice of $259.42. Whenever a stakeholder says average, ask what the weight should be."
+    },
+    {
+      "type": "compare",
+      "title": "Calculated column vs SUMX for Discount Amount",
+      "left_heading": "Calculated column + SUM",
+      "right_heading": "SUMX measure",
+      "rows": [
+        [
+          "Formula",
+          "Column: Qty * Price * Discount; measure: SUM ( column )",
+          "SUMX ( Sales, Qty * Price * Discount )"
+        ],
+        [
+          "Computed",
+          "Once at refresh, 169,502 values stored",
+          "At query time, nothing stored"
+        ],
+        [
+          "Model size",
+          "Adds a high-cardinality decimal column",
+          "Zero bytes"
+        ],
+        [
+          "Result",
+          "$3,982,066.65",
+          "$3,982,066.65"
+        ],
+        [
+          "Flexibility",
+          "Fixed formula; needs refresh to change",
+          "Edit the measure, see the result instantly"
+        ],
+        [
+          "When it wins",
+          "Value needed on an axis, slicer or in RLS",
+          "Almost every aggregated number"
+        ]
+      ],
+      "notes": "Level 1 taught you to create Line Margin as a calculated column and sum it. That works, but every calculated column is stored, compressed poorly when it is a high-cardinality decimal, and refreshed with the table. An iterator gives the identical total, $3,982,066.65, at query time with no storage. The right-hand column should be your default for anything you only ever aggregate. Calculated columns still have a place: when you need the value as a slicer or axis, such as a price band on Products, or when row-level security must filter on it. A rule you can take to any model: if a column is only ever summed, averaged or counted, it should be a measure. In Module 9 you will measure the memory a column like this costs with VertiPaq Analyzer; the number is often surprising."
+    },
+    {
+      "type": "table",
+      "title": "Safe division and error handling",
+      "headers": [
+        "Function",
+        "What it does",
+        "Use it for"
+      ],
+      "rows": [
+        [
+          "DIVIDE ( a, b, alt )",
+          "Returns alt (default BLANK) when b is 0 or BLANK",
+          "Every ratio; 'alt' 0 when a chart must show zero"
+        ],
+        [
+          "ISBLANK ( x )",
+          "TRUE when x is BLANK",
+          "Tests before arithmetic; new-store months"
+        ],
+        [
+          "COALESCE ( a, b, ... )",
+          "First non-blank argument",
+          "Fallback values: COALESCE ( [Target], 0 )"
+        ],
+        [
+          "IFERROR ( x, alt )",
+          "alt when x errors",
+          "Type conversions, VALUE ( text ); slow inside iterators"
+        ],
+        [
+          "BLANK ()",
+          "Returns a blank",
+          "Explicitly suppress a result"
+        ],
+        [
+          "IF ( ISBLANK (...) )",
+          "Branch on blank",
+          "Rare; prefer DIVIDE or COALESCE"
+        ]
+      ],
+      "caption": "DIVIDE first, COALESCE for fallbacks, IFERROR only at the edges and never per row over a large fact table.",
+      "notes": "You met DIVIDE in Level 1. Here is the full toolkit. DIVIDE handles the division-by-zero and division-by-blank cases and is a storage-engine operation, so it is fast; its optional third argument is the alternate result. ISBLANK tests whether a value is blank; remember that in DAX blank plus a number is the number, and blank in a comparison behaves like zero. COALESCE walks its arguments and returns the first non-blank, which is the cleanest way to substitute a default, for example a target of zero for months without targets. IFERROR catches evaluation errors such as converting text to a number; it is powerful but it forces the formula engine to evaluate row by row, so never put it inside an iterator over Sales. The rule in the caption: reach for DIVIDE first, COALESCE for fallbacks, IFERROR only where a real error can occur. A measure that returns blank for an empty cell is usually right; blanks keep visuals compact."
+    },
+    {
+      "type": "big_idea",
+      "text": "AVERAGEX skips blanks. An average over Products counts only products that sold; decide whether that is the average you want.",
+      "attribution": "Lab Part C",
+      "notes": "A quiet but important behaviour. AVERAGEX, like AVERAGE, ignores rows whose expression returns BLANK. Average Product Revenue, written as AVERAGEX ( VALUES ( Products[ProductID] ), [Total Revenue] ), iterates all 343 products, but a product with no sales in the current context returns blank and is dropped from the denominator. On the whole model every product has sold, so the answer is $147,560.41 either way. Filter to the Portland store, S038, and the two definitions part: 308 of 343 products sold there, so AVERAGEX gives $787.42 while revenue divided by COUNTROWS ( Products ) gives $707.07. Neither is wrong; they answer different questions. Tomás's question about typical product performance wants the first; a question about the whole assortment wants the second. Write the definition down in the measure description so the next analyst knows which one they inherited."
+    },
+    {
+      "type": "section",
+      "number": 5,
+      "title": "Style and performance",
+      "kicker": "Code that your future self can read and the engine can run fast",
+      "notes": "Two short topics close the lecture. First, formatting. DAX has a widely accepted style, popularised by the free DAX Formatter tool and built into Power BI Desktop's formula bar via the Format DAX option. Following it makes code review possible and makes bugs visible. Second, performance. Iterators are not slow in themselves; what makes them slow is forcing the formula engine to do per-row work that the storage engine could have done in bulk. We preview the two symptoms you will diagnose properly in Module 9."
+    },
+    {
+      "type": "bullets",
+      "title": "Formatting conventions: the DAX Formatter long style",
+      "bullets": [
+        "Measure name, equals sign, then the formula starting on a new line",
+        "One argument per line when a call does not fit on one line; closing paren on its own line",
+        "Space inside parentheses: SUM ( Sales[LineTotal] ), not SUM(Sales[LineTotal])",
+        "Measures as [Measure], columns always as Table[Column]; never a bare [Column]",
+        "Functions UPPERCASE; VAR names PascalCase; four-space indent",
+        "Comments with -- or // for the why, not the what"
+      ],
+      "callout": {
+        "heading": "In Power BI Desktop",
+        "text": "Right-click the formula bar or use the Format DAX button in the formula bar; DAX query view has Format query. Online: daxformatter.com.",
+        "icon": "FaCode"
+      },
+      "notes": "Every snippet in this course follows the long style produced by DAX Formatter, which is the de facto standard in the Power BI community. The rules are mechanical. Put the formula on a new line after the equals sign. Put a space inside parentheses. If a function call fits on one line, leave it; otherwise one argument per line with the closing parenthesis aligned under the function. Reference measures as [Measure] without a table name and columns as Table[Column] always with one, so a reader can tell them apart at a glance; this is the single most useful habit in the list. Uppercase function names, PascalCase variables, four spaces of indentation. Power BI Desktop can format for you: the formula bar has a Format DAX option and DAX query view has a Format query button. Format before you ask a colleague to review a measure, and before you paste one into a support ticket."
+    },
+    {
+      "type": "cards",
+      "title": "Performance notes for iterators",
+      "cards": [
+        {
+          "icon": "FaFilter",
+          "heading": "Filter, do not IF",
+          "text": "SUMX ( Sales, IF ( Sales[Discount] > 0, Sales[LineTotal] ) ) tests each row. CALCULATE ( [Total Revenue], Sales[Discount] > 0 ) is one scan."
+        },
+        {
+          "icon": "FaMicrochip",
+          "heading": "CallbackDataID preview",
+          "text": "When the storage engine cannot evaluate a row expression it calls back to the formula engine per row. Module 9 shows it in DAX Studio."
+        },
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Nest with care",
+          "text": "Outer loop over a dimension or key, inner work over related fact rows. Multiply the row counts before you ship."
+        },
+        {
+          "icon": "FaMemory",
+          "heading": "Reuse with VAR",
+          "text": "Store a filtered table or a measure result in a variable once rather than evaluating it in three branches."
+        }
+      ],
+      "notes": "Four habits. First, if the row expression contains an IF that only decides whether to include the row, replace it with a filter: CALCULATE with Sales[Discount] greater than zero returns $25,574,280.16 as a single storage-engine scan, where the IF version evaluates a branch on all 169,502 rows. Second, know the symptom. Pure arithmetic over columns is executed by the storage engine; anything it cannot do, such as IF, IFERROR, text functions or a nested measure, triggers a callback to the formula engine for every row. In DAX Studio's server timings this appears as CallbackDataID, and it is the first thing you will look for in Module 9. Third, when nesting, keep the outer loop small and estimate the product of the row counts. Fourth, use variables to evaluate an expensive table or value once. None of these matter at Meridian's 169,502 rows; all of them matter at 50 million."
+    },
+    {
+      "type": "stat",
+      "title": "Lab 5 by the numbers",
+      "stats": [
+        {
+          "value": "$3,982,066.65",
+          "label": "Discount Amount via SUMX over Sales"
+        },
+        {
+          "value": "$465.64",
+          "label": "Average Order Value via AVERAGEX over orders"
+        },
+        {
+          "value": "12,367",
+          "label": "orders over $1,000, holding 39.1% of revenue"
+        },
+        {
+          "value": "1.56",
+          "label": "average lines per order"
+        }
+      ],
+      "caption": "Every value computed from sales_all.csv with pandas; the method is stated in the lab answer key.",
+      "notes": "These are the four checkpoints you will hit in the lab, so write them down. Discount Amount, SUMX over Sales of quantity times price times discount, is $3,982,066.65. Average Order Value via AVERAGEX over VALUES of OrderID is $465.64 and matches the Level 1 DIVIDE version exactly. Orders over $1,000 number 12,367 and account for $19,792,052.45, 39.1 percent of revenue; Priya will be interested in that concentration. Average basket lines is 1.56. All of these were computed independently in Python from sales_all.csv, grouping by OrderID where the measure iterates orders, and the lab's answer key states the method for each so you can reproduce them. If one of your numbers differs, the usual causes are a filter left on the page, Sales not loading all 169,502 rows, or a VAR declared in the wrong place."
+    },
+    {
+      "type": "quiz",
+      "question": "Priya wants revenue from discounted lines only. Which measure gives the right answer with the least work for the engine?",
+      "options": [
+        "SUMX ( Sales, IF ( Sales[Discount] > 0, Sales[LineTotal], 0 ) )",
+        "CALCULATE ( [Total Revenue], Sales[Discount] > 0 )",
+        "SUMX ( FILTER ( Sales, Sales[Discount] > 0 ), [Total Revenue] )",
+        "IFERROR ( SUMX ( Sales, Sales[LineTotal] / Sales[Discount] ), 0 )"
+      ],
+      "answer": 1,
+      "explanation": "All of A, B and C return $25,574,280.16, but B is a single storage-engine scan with a filter. A evaluates an IF on every row; C triggers context transition per line. D computes something else entirely and divides by zero on 77,875 lines.",
+      "notes": "Option B. A boolean filter argument in CALCULATE is applied by the storage engine in one pass, which is the cheapest way to restrict the rows. Option A gives the same $25,574,280.16 but forces a per-row IF, the pattern the previous slide told you to avoid. Option C also gives the right number but is the worst of the three: a measure reference inside an iterator over the fact table means context transition for each of the 169,502 lines. Option D is a trap: it divides by Discount, which is zero on 77,875 lines, and IFERROR then hides the problem by returning zero. Use this question to reinforce that correct and fast are different properties, and that IFERROR is for genuine errors, not for papering over logic mistakes."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 5: Lena's and Priya's measure pack",
+      "summary": "Open Meridian-L2-M04.pbix. Build fourteen iterator and variable measures for Finance and E-commerce, debug the VAR-outside-CALCULATE trap, and refactor three existing measures with VAR/RETURN.",
+      "tasks": [
+        "Part A: Discount Amount, Gross Revenue, Discount % with SUMX and DIVIDE",
+        "Part B: Average, Median, Max Order Value and Average Basket Lines via AVERAGEX/MEDIANX/MAXX over orders",
+        "Part C: Weighted Avg Discount, Revenue and count of Orders over $1,000, Average Product Revenue, Top 3 Categories",
+        "Part D: refactor Margin %, Discount % and Average Order Value with VAR/RETURN",
+        "Part E: fix Store Revenue (wrong) and explain why the VAR ignored the filter",
+        "Stretch: Revenue per Square Foot with SUMX over stores"
+      ],
+      "duration": "90 min",
+      "deliverable": "Meridian-L2-M05.pbix",
+      "files": "powerbi/level-2/module-05-iterators-variables/snippets/measures.dax",
+      "notes": "Hand off to the lab. Students open the Module 4 file; the rejoining section in lab.md tells anyone without it how to rebuild the model in fifteen minutes. The lab runs in the same order as the lecture: SUMX measures first, then the context-transition family over orders, then the patterns, then variables, then the debugging exercise where Store Revenue (wrong) returns the grand total and they must explain why. Every formula is in snippets/measures.dax so nobody loses time to typing. Checkpoints use the numbers from the previous slide plus the per-year matrix in the answer key. Remind students to save as Meridian-L2-M05.pbix: Module 6 on time intelligence opens that file and builds Revenue PY on top of the Total Revenue and VAR habits learned today."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "An iterator takes a table and a row expression, evaluates per row in a row context, then aggregates",
+        "SUM ( col ) is SUMX ( table, col ); SUMX accepts any expression",
+        "A measure referenced inside an iterator triggers context transition: the row becomes a filter",
+        "Iterate VALUES ( key ) to work per order, product or store; iterate the fact for line-level math",
+        "VARs are evaluated once where declared; declare them inside CALCULATE or the iterator if they must see it",
+        "DIVIDE first, COALESCE for fallbacks; format DAX in the long style"
+      ],
+      "notes": "Six takeaways. One: the definition of an iterator, table plus row expression plus aggregation. Two: the plain aggregators are iterators in disguise, which is why SUM cannot take an expression and SUMX can. Three: a measure referenced in a row context goes through context transition, which is the mechanism behind every per-order and per-product calculation you wrote today. Four: the table you iterate decides the grain of the answer, so always ask average of what. Five: variables are snapshots taken where they are declared; the VAR-outside-CALCULATE trap produces silent wrong numbers, so declare variables where they need to see the context. Six: DIVIDE for every ratio, COALESCE for defaults, IFERROR only at the edges, and format everything in the DAX Formatter long style so the next analyst, who may be you, can read it."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Microsoft Learn: SUMX function",
+          "url": "https://learn.microsoft.com/dax/sumx-function-dax"
+        },
+        {
+          "label": "Microsoft Learn: VAR keyword",
+          "url": "https://learn.microsoft.com/dax/var-dax"
+        },
+        {
+          "label": "Microsoft Learn: DIVIDE function",
+          "url": "https://learn.microsoft.com/dax/divide-function-dax"
+        },
+        {
+          "label": "Microsoft Learn: Use variables to improve your DAX formulas",
+          "url": "https://learn.microsoft.com/power-bi/guidance/dax-variables"
+        },
+        {
+          "label": "DAX Guide: CONCATENATEX",
+          "url": "https://dax.guide/concatenatex/"
+        },
+        {
+          "label": "DAX Formatter",
+          "url": "https://www.daxformatter.com/"
+        }
+      ],
+      "notes": "Optional reading. The Microsoft Learn pages for SUMX, VAR and DIVIDE are the reference definitions and worth bookmarking; the guidance article on variables explains the readability and performance benefits in Microsoft's own words and includes the context-freezing example we discussed. DAX Guide, maintained by SQLBI, documents every function with examples and notes on behaviour such as blank handling in AVERAGEX. DAX Formatter is the online version of the formatting rules in this module; paste any measure in and compare it with your own layout. If you want to go deeper on context transition, search for the SQLBI articles on row context and filter context; they are long but definitive."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 6",
+      "text": "Time intelligence: DATEADD, SAMEPERIODLASTYEAR, YTD with Meridian's 30 September fiscal year end, rolling 12 months and semi-additive inventory. Opens Meridian-L2-M05.pbix.",
+      "notes": "Thank you. Save your lab file as Meridian-L2-M05.pbix; Module 6 opens it and adds the time-intelligence pack Lena has been waiting for: revenue prior year, year-over-year percent, year to date on both calendar and fiscal years, rolling twelve months and a closing inventory balance. Every one of those measures will use VAR and RETURN, and several of them iterate a date table with the techniques from today, so review the context-transition slides before the next session if anything is still hazy. Finish the quiz in quiz.md and compare your Store Revenue explanation with the model answer in the lab answer key."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+// Lab 5, Part F: DAX Studio queries. Connect to the open Desktop instance first.
+// Turn on Home > Server Timings (and Query Plan) before running F1/F2.
+// Use Run > Clear Cache then Run so every measurement starts cold.
+
+// ---------- F1. Define a measure inside the query (no change to the model) ----------
+// Expected, no filter: 1,265,330.50 (40 stores incl. WEB)
+DEFINE
+    MEASURE _Measures[Revenue per Store] =
+        DIVIDE ( [Total Revenue], DISTINCTCOUNT ( Sales[StoreID] ) )
+EVALUATE
+SUMMARIZECOLUMNS (
+    Stores[Region],
+    "Revenue",           [Total Revenue],
+    "Revenue per Store", [Revenue per Store]
+)
+ORDER BY [Revenue] DESC
+
+// ---------- F2a. Slow: iterate the fact table with RELATED ----------
+// Expected total: 21,886,208.83
+DEFINE
+    MEASURE _Measures[Online Revenue (FILTER)] =
+        SUMX (
+            FILTER ( Sales, RELATED ( Stores[Channel] ) = "Online" ),
+            Sales[LineTotal]
+        )
+EVALUATE
+SUMMARIZECOLUMNS (
+    Dates[Year],
+    "Online Revenue", [Online Revenue (FILTER)]
+)
+ORDER BY Dates[Year]
+
+// ---------- F2b. Fast: boolean filter on the dimension column ----------
+// Same numbers as F2a; compare SE queries and duration in Server Timings.
+DEFINE
+    MEASURE _Measures[Online Revenue (Boolean)] =
+        CALCULATE ( [Total Revenue], Stores[Channel] = "Online" )
+EVALUATE
+SUMMARIZECOLUMNS (
+    Dates[Year],
+    "Online Revenue", [Online Revenue (Boolean)]
+)
+ORDER BY Dates[Year]
+
+// ---------- F3. Verify the generated time variants (Part B) ----------
+// 2025 row: Total Revenue 11,815,659.61 | PY 10,465,846.94 | YoY % 0.1290
+//           Units Sold YoY % 0.1164
+EVALUATE
+SUMMARIZECOLUMNS (
+    Dates[Year],
+    "Revenue",      [Total Revenue],
+    "Revenue PY",   [Total Revenue PY],
+    "Revenue YoY",  [Total Revenue YoY %],
+    "Units YoY",    [Units Sold YoY %]
+)
+ORDER BY Dates[Year]
+
+// ---------- F4. Benchmark candidate (Advanced > Run Benchmark) ----------
+// Paste F2a alone in the editor, run the benchmark with 5 cold / 5 warm runs,
+// then do the same with F2b and compare the averages.

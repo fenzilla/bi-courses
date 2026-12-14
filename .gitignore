@@ -1,0 +1,6 @@
+tools/node_modules/
+tools/package-lock.json
+**/build/
+*.pdf
+__pycache__/
+**/deck.pptx

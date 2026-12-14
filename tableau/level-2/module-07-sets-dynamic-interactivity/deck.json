@@ -1,0 +1,717 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 2,
+  "module": 7,
+  "title": "Sets, groups and dynamic interactivity",
+  "subtitle": "Set actions, parameter actions and dynamic zone visibility for Meridian",
+  "icon": "FaLayerGroup",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 7. In Level 1 you learned the three everyday dashboard actions: filter, highlight and go to URL. They all share one limitation: they filter or emphasise, and that is all. Today you learn the tools that let a dashboard change its own logic when the user clicks. Sets become containers the user fills by clicking marks. Parameters become values the user sets by clicking a tile instead of picking from a dropdown. Containers appear and disappear based on a true or false field. Marcus Oyelaran, VP Retail Operations, has asked for a dashboard where he can click two regions and see how those regions behave against the whole company, switch the trend from revenue to orders to margin by clicking a KPI tile, and flip between a map and a table without leaving the page. That is the lab. By the end you will be able to build all of it and explain honestly what Tableau can and cannot reset with one click."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Sets deep dive: fixed, computed, combined, set controls",
+        "Set actions: brushing, drill-in, selected vs rest",
+        "Parameter actions: click a mark, set a value",
+        "Dynamic zone visibility and sheet swapping",
+        "Reset patterns, legends, navigation, filters vs actions",
+        "Lab 7: the Drill-into-set dashboard"
+      ],
+      "notes": "Five lecture parts and a lab, about sixty minutes of talking. Part one revisits sets properly: we used a Top N set in Level 1 but never looked at the General, Condition and Top tabs, combined sets or the set control. Part two introduces set actions, the feature that turns a set into something the user edits by clicking, with the three canonical patterns: proportional brushing, drilling into a set, and selected-versus-rest. Part three covers parameter actions, which do the same for parameters. Part four is dynamic zone visibility, the modern way to show and hide parts of a dashboard, compared honestly with the older sheet-swapping trick. Part five collects the practical questions: how do I reset everything, how do legends drive highlighting, how do I carry a selection to another dashboard, when should I use a filter card instead of an action, and what does all this cost in performance. Four quizzes, one per section, except that section five runs straight into the lab hand-off."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Sets deep dive",
+      "kicker": "A set is a yes/no question asked of every member of a dimension",
+      "notes": "Let us define the term properly. A set is a custom field that splits the members of a dimension into two groups: those in the set and those out of it. Every product is either in the Top 10 Products set or it is not; every region is either in Selected Regions or it is not. That two-way split is what makes sets so useful: you can filter on it, colour by it, put it on a shelf as In and Out, and use it inside a calculation as a true or false value. Compare this with a group, which you also met in Level 1: a group merges members into a new label, such as folding five states into Northeast, and is a static re-labelling. A set is a membership test, and membership can be computed from data or changed by a user action. We will spend this section on the three ways to define membership and the two ways to expose it on a dashboard."
+    },
+    {
+      "type": "cards",
+      "title": "Three ways to define who is in the set",
+      "cards": [
+        {
+          "icon": "FaCheck",
+          "heading": "Fixed (General tab)",
+          "text": "You tick members, or select marks and choose Create Set. Static until someone changes it: by hand, a set control or a set action."
+        },
+        {
+          "icon": "FaCalculator",
+          "heading": "Condition tab",
+          "text": "By field or by formula: Return Rate > 0.05. Re-evaluated at every query, so membership follows the data."
+        },
+        {
+          "icon": "FaListOl",
+          "heading": "Top tab",
+          "text": "Top or bottom N by an aggregate, optionally driven by a parameter: Top 10 products by SUM(Line Total)."
+        },
+        {
+          "icon": "BiGitMerge",
+          "heading": "Combined set",
+          "text": "Right-click a set, Create Combined Set: union, intersection, or one minus the other. Both sets must be on the same dimension."
+        }
+      ],
+      "notes": "Right-click any dimension in the Data pane and choose Create, then Set. The dialog has three tabs and you use exactly one of them. The General tab is a fixed set: you tick members from a list, or you arrive here by selecting marks on a view and choosing Create Set from the tooltip menu. Fixed sets do not change when the data refreshes. The Condition tab makes a computed set: by field, for example SUM of Line Total greater than 500,000, or by formula, which can be any aggregate boolean expression. The Top tab is also computed: top or bottom N by an aggregate, and the N can be a parameter, which is how the Level 1 Top N Products set worked. Combined sets are built after the fact from two existing sets on the same dimension. The choices are all members in either set, shared members in both, or members of one except the other. In the lab you intersect Top 10 Products with High-Return Products and discover the answer is empty, which is itself an insight about Meridian's water sports range."
+    },
+    {
+      "type": "bullets",
+      "title": "Using a set once it exists",
+      "bullets": [
+        "On Filters: keeps only In members (right-click the set for In/Out options)",
+        "On Rows, Color or Detail: shows two members, In and Out, that you can rename",
+        "Right-click the pill: Show Members in Set switches from In/Out to the actual names",
+        "Right-click the set in the Data pane: Show Set adds a set control to the view",
+        "Set control: a list or dropdown where the viewer ticks members of a fixed set",
+        "Edit Set and Add to / Remove from: right-click any mark on a view"
+      ],
+      "callout": {
+        "heading": "Set control, 2020.2+",
+        "text": "Show Set gives viewers a quick-filter-like card that edits a fixed set directly. It works on Tableau Public, Cloud and Server.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "A set behaves differently depending on where you drop it. On the Filters shelf it keeps only the In members, which is what you did with Top N Products in Level 1. On Rows, Columns, Color or Detail it becomes a two-member dimension called In and Out, and you can rename those aliases to something meaningful such as Selected and Other. If you would rather see the member names than In and Out, right-click the pill and choose Show Members in Set. The set control is newer and often overlooked: right-click a set in the Data pane and choose Show Set, and a card appears, looking like a quick filter, through which a viewer adds or removes members of a fixed set. It only works for fixed sets, because computed sets decide their own membership. We will use the set control as a visible fallback in the lab so that Marcus can see and edit which regions are selected even if he never clicks a bar."
+    },
+    {
+      "type": "code",
+      "title": "Sets inside calculations: a set is a boolean",
+      "language": "text",
+      "code": "// Selected Regions is a set on Region. Inside a calc it is TRUE/FALSE\n// for every row, so you can use it like any condition.\n\nSelected Revenue =\nSUM(IF [Selected Regions] THEN [Line Total] END)\n\nSelected Share =\nSUM(IF [Selected Regions] THEN [Line Total] END) / SUM([Line Total])\n\nSelected Label =\nIF [Selected Regions] THEN \"Selected\" ELSE \"Rest of Meridian\" END\n\n// Condition-tab formula for a High-Return Products set:\nCOUNT([Return ID]) / COUNT([Order Line ID]) > 0.05",
+      "explain": [
+        "Reference the set by name; no IN operator or lookup needed",
+        "Rows outside the set return NULL inside the IF, so SUM ignores them",
+        "Selected Share works without filtering the view, so the total stays visible",
+        "Condition formulas must be aggregate booleans; Returns counts come via the M01 relationship to Products"
+      ],
+      "notes": "This slide is the heart of the module. Since Tableau 10 a set can be referenced in a calculated field as a boolean: for each row, Selected Regions is TRUE if the row's region is in the set and FALSE otherwise. That means you can write conditional aggregates that respect the selection without filtering the view. Selected Revenue sums Line Total only for rows in the set; the IF without an ELSE returns NULL for the others and SUM skips NULLs. Divide by the plain SUM and you get the share of the selection against the whole, with the whole still on screen. The last formula is what you type into the Condition tab's By formula box for the High-Return Products set: a return rate per product above five percent. It only works because Module 1 related Returns to Products (and the other dimensions) as a second base table, so COUNT of Return ID is counted at the product's level of detail alongside COUNT of Order Line ID from Sales. We will compute the expected answers with Python so you can verify them."
+    },
+    {
+      "type": "compare",
+      "title": "Group vs set: pick the right tool",
+      "left_heading": "Group",
+      "right_heading": "Set",
+      "rows": [
+        [
+          "What it does",
+          "Merges members into a new label",
+          "Splits members into In and Out"
+        ],
+        [
+          "Changes with data?",
+          "No: a static mapping",
+          "Computed sets yes; fixed sets via control or action"
+        ],
+        [
+          "In calculations",
+          "Behaves as a dimension with new values",
+          "Behaves as TRUE/FALSE"
+        ],
+        [
+          "User can edit on a dashboard?",
+          "No",
+          "Yes: set control or set action"
+        ],
+        [
+          "Can combine two of them?",
+          "No",
+          "Yes: union, intersection, difference"
+        ],
+        [
+          "Meridian example",
+          "States into sales territories",
+          "Regions Marcus clicked; Top 10 products"
+        ]
+      ],
+      "notes": "Students often ask whether to use a group or a set, so here is the rule in one table. Use a group when you need new labels that stay put: folding states into territories, or tidying misspelt brands into clean names, as you did with Prep in Module 2. Use a set when the question is membership: which products are in the top ten, which regions did the user pick, which customers bought in 2025. Groups cannot change on a dashboard; sets can, through the set control or through set actions, which is the next section. Groups cannot be combined; sets can. And in a calculation a group is just another dimension whose values are the group names, while a set is a boolean. One more practical difference: a group on a high-cardinality field such as Product Name is written into the query as a long CASE statement, which can be slow, whereas a computed set is a subquery. Keep that in mind for Module 10."
+    },
+    {
+      "type": "quiz",
+      "question": "Tomás wants a field that is TRUE for products whose return rate is above 5% and updates automatically when next month's returns arrive. Which set type?",
+      "options": [
+        "A fixed set built from the General tab",
+        "A computed set from the Condition tab, by formula",
+        "A Top N set with N = 5",
+        "A combined set of two fixed sets"
+      ],
+      "answer": 1,
+      "explanation": "A Condition-tab set is re-evaluated at every query, so membership follows the data. Fixed sets are static; Top N ranks rather than tests a threshold.",
+      "notes": "Give the room thirty seconds. The trap options are A, because a fixed set is what you get when you select marks and choose Create Set, which feels natural but freezes membership, and C, because students confuse the five percent threshold with Top 5. The correct answer is the Condition tab with the formula from the previous slide. Ask a follow-up: what happens to the set if a product has no returns at all? COUNT of Return ID is zero, the ratio is zero, the product is Out. And what if a product had no sales lines in the current filter context? The denominator is zero, the division returns NULL, and NULL is not greater than 0.05, so the product is Out as well. Tableau sets never produce a third state."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Set actions",
+      "kicker": "Click a mark, change the set, and every calc that uses it follows",
+      "notes": "Set actions arrived in Tableau 2018.3 and quietly changed what a dashboard can do. Before them, a click on a mark could only filter or highlight. A set action instead changes the membership of a fixed set, and because sets live inside calculations, a single click can change colours, sorts, reference lines, LOD results, anything you can write a formula for, without filtering the view. In this section we set up the action dialog, then walk through the three patterns you will build again and again: proportional brushing, where a selection is shown as a share of the whole; drill into set, where only the selected members expand to a lower level while the rest stay collapsed; and selected versus rest, where the view compares the selection to everything else. The lab builds the first one for Marcus and sets up the machinery for the other two."
+    },
+    {
+      "type": "cards",
+      "title": "The Change Set Values dialog",
+      "cards": [
+        {
+          "icon": "FaTable",
+          "heading": "Source sheets",
+          "text": "Dashboard, Actions, Add Action, Change Set Values. Tick the sheets whose marks drive the set. Run on Hover, Select or Menu."
+        },
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Target set",
+          "text": "Pick the data source and a fixed set on a field the source sheet has. Computed sets are not offered."
+        },
+        {
+          "icon": "FaExchangeAlt",
+          "heading": "Running the action will",
+          "text": "Assign values (replace membership), Add values (accumulate), or Remove values (2020.2+)."
+        },
+        {
+          "icon": "FaUndo",
+          "heading": "Clearing the selection will",
+          "text": "Keep set values, Add all values to set, or Remove all values from set. Choose this on purpose; it defines your reset."
+        }
+      ],
+      "notes": "Open Dashboard, Actions, Add Action, Change Set Values. Four decisions. First, source sheets: which views' marks fire the action, and the trigger, hover, select or menu. Select is the usual choice; hover fires constantly and is best reserved for highlights. Second, the target: a data source and one of its fixed sets. The set's field must exist on the source sheet; Tableau matches on the field, so a set on Region needs Region somewhere on the source view, on an axis, Color or Detail. Third, what running the action does: Assign replaces the whole membership with the selected marks, Add appends them, Remove takes them out. Add and Remove arrived in 2020.2 and make multi-click accumulation possible without holding Ctrl. Fourth, clearing behaviour: what happens when the user deselects. Keep set values leaves the set alone, which is what you want for accumulation; Remove all values empties it, which is a reset; Add all values fills it, useful when the set is used as a filter and an empty set would show nothing. Decide this consciously; it is the difference between a dashboard that feels sticky and one that feels broken."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "Pattern 1: proportional brushing",
+      "boxes": [
+        {
+          "icon": "FaChartBar",
+          "label": "Click",
+          "text": "Marcus clicks West, then Online, on the Region bar"
+        },
+        {
+          "icon": "FaLayerGroup",
+          "label": "Set updates",
+          "text": "Selected Regions = {West, Online}"
+        },
+        {
+          "icon": "FaCalculator",
+          "label": "Calc re-evaluates",
+          "text": "SUM(IF [Selected Regions] THEN [Line Total] END)"
+        },
+        {
+          "icon": "FaChartBar",
+          "label": "Overlay redraws",
+          "text": "Coloured bar on top of the grey total bar"
+        },
+        {
+          "icon": "FaEye",
+          "label": "Read the share",
+          "text": "Water Sports: $12.0M of $19.8M"
+        }
+      ],
+      "caption": "Nothing is filtered: the grey total bar never moves, so the selection is always read against the whole.",
+      "notes": "Proportional brushing is the oldest and most useful set-action pattern. A filter action would make the Category bar show only the selected regions' revenue, and the context of the whole company would vanish. Brushing keeps both. Build a bar of Category with two measures: the plain SUM of Line Total in grey, and the conditional Selected Revenue in colour, drawn on top as a dual axis with synchronised axes or, more simply, as a Measure Values bar with the two measures side by side. When Marcus clicks West on the Region bar, the set becomes West only; the overlay shrinks to West's share. Ctrl-click or click again with an Add action and Online joins the set. Our Python check says Water Sports for Online plus West is 12,044,536.64 against a company total of 19,838,886.94, about sixty-one percent, while Camping is 4,635,498.10 of 7,476,682.82, about sixty-two percent. Those two numbers are Checkpoint A2 in the lab. The reading is immediate: the two regions carry roughly the same share of every category, so there is no category that West and Online specialise in."
+    },
+    {
+      "type": "steps",
+      "title": "Pattern 2: drill into set (asymmetric drill-down)",
+      "steps": [
+        {
+          "heading": "Set on the parent",
+          "text": "A fixed set on Category, initially empty. Set action: Assign values, clearing Remove all."
+        },
+        {
+          "heading": "Child field as a calc",
+          "text": "Drill Subcategory = IF [Selected Categories] THEN [Subcategory] ELSE \"\" END"
+        },
+        {
+          "heading": "Both on Rows",
+          "text": "Category then Drill Subcategory. Non-selected categories show one blank child row."
+        },
+        {
+          "heading": "Click to expand",
+          "text": "Clicking Camping assigns it to the set; only Camping shows its five subcategories."
+        },
+        {
+          "heading": "Click again to collapse",
+          "text": "Deselecting clears the set (Remove all values), and the view collapses."
+        }
+      ],
+      "notes": "Tableau's built-in hierarchy drill-down is symmetric: expand Category and every category shows its subcategories, thirty-five rows at once. Marcus wants to open one. The trick is a calculated child field that only returns a value for members of a set. Create a fixed set on Category and a set action that assigns the clicked category to it. Then a calculation, Drill Subcategory, returns Subcategory inside the set and an empty string outside. Put Category and Drill Subcategory on Rows. Every non-selected category collapses to a single row with a blank child; the selected one fans out. Set the clearing behaviour to Remove all values from set so that deselecting collapses everything again. Hide the header of the blank value by right-clicking it and choosing Hide, or format it with a light colour. You can nest this two levels deep with a second set on Subcategory and a Drill Product calc. We will not build this one in the main lab but it is the first stretch goal, and the formula is in the snippets file."
+    },
+    {
+      "type": "two_column",
+      "title": "Pattern 3: selected vs rest",
+      "left": {
+        "heading": "How it works",
+        "bullets": [
+          "Put the set on Color or Rows: two members, In and Out",
+          "Alias them Selected and Rest of Meridian",
+          "Same measure, two bars or two lines, honest comparison",
+          "Add a difference calc: Selected minus Rest, or a ratio",
+          "Works with any chart type, including the trend line"
+        ]
+      },
+      "right": {
+        "heading": "Meridian reading",
+        "bullets": [
+          "Set = {Online, West}: Selected $31,109,974.09",
+          "Rest (East, Central, Mountain): $19,503,245.87",
+          "Selected margin 45.97% vs company 46.02%",
+          "Same chart, click Mountain: the picture flips",
+          "No filter, so both halves always sum to $50.6M"
+        ]
+      },
+      "notes": "The third pattern uses the In and Out members directly. Drop Selected Regions on Color of the trend line and you get two lines: one for the regions Marcus clicked, one for everyone else. Rename the aliases to Selected and Rest of Meridian so the legend is readable. Because nothing is filtered, the two halves always add up to the company total, which makes the comparison honest. With Online and West in the set, the selected half is 31,109,974.09 and the rest is 19,503,245.87, computed with Python by summing Line Total where Region is in the set and where it is not. Margin for the selected half is 45.97 percent against the company's 46.02, so Online and West are fractionally less profitable than the store regions in the East, Central and Mountain. A single click on Mountain replaces the comparison. This is the pattern Dana will want for the executive view in the capstone: pick anything, see it against everything else."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: brushing the Category bar from the Region bar",
+      "steps": [
+        "Right-click Region, Create, Set: General tab, tick West; name it Selected Regions",
+        "Calc: Selected Revenue = SUM(IF [Selected Regions] THEN [Line Total] END)",
+        "Category bar: Measure Values with SUM(Line Total) grey and Selected Revenue colour",
+        "Dashboard: Region bar + Category bar side by side",
+        "Actions, Add Action, Change Set Values: source Region bar, Select, Add values, Keep set values",
+        "Click Online: Water Sports overlay reads $12.0M against $19.8M",
+        "Right-click the set, Show Set: untick West and watch the overlay shrink"
+      ],
+      "watch_for": [
+        "The grey total bar never changes: that is the point",
+        "Keep set values means clicks accumulate; Esc does not clear",
+        "The set control and the action edit the same membership",
+        "Region must be on the source sheet or the set is greyed out in the dialog"
+      ],
+      "notes": "Perform this live and slowly; the lab asks students to repeat it. Create the set with West already ticked so there is something to see before the first click. Build the calc, then the Category bar. The quickest honest version uses Measure Values and Measure Names on Color so both bars are visible side by side; the prettier version overlays them with a dual axis, which you can show if time allows. On the dashboard add the action, and here spend a minute on the clearing behaviour dropdown: read the three options aloud. Choose Keep set values and then click Online. The overlay jumps and the Water Sports selected revenue reads 12,044,536.64. Then click a blank area of the Region bar: nothing changes, because we chose Keep. Finally open the set control with Show Set and untick West, so students see that the control and the action are two doors into the same room."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus clicks West, then Online, and both should stay selected. Afterwards clicking empty space should leave the set alone. Which settings?",
+      "options": [
+        "Assign values to set; clearing: Remove all values from set",
+        "Add values to set; clearing: Keep set values",
+        "Assign values to set; clearing: Add all values to set",
+        "Remove values from set; clearing: Keep set values"
+      ],
+      "answer": 1,
+      "explanation": "Add values accumulates each click; Keep set values makes deselection a no-op. Assign would replace West with Online on the second click.",
+      "notes": "The distinction between Assign and Add is the one students get wrong in the exam and in real life. Assign replaces membership with the current selection; a second plain click on another mark replaces the first unless the user holds Ctrl. Add appends, so each click grows the set. The clearing behaviour then decides what deselection means. Keep set values makes it harmless; Remove all values makes it a reset; Add all values makes it select everything. Option A is actually the right configuration for the drill-into-set pattern from two slides ago, where you want one category at a time and collapse on deselect. Ask the room which pattern each of the four options would suit, so they see the dialog as a set of design choices rather than one right answer."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Parameter actions",
+      "kicker": "Click a mark to set a parameter, then let your calcs do the rest",
+      "notes": "Parameters have been in Tableau since the beginning, and until 2019.2 the only way a viewer could change one was the parameter control: a dropdown, slider or type-in box. A parameter action lets a click on a mark set the parameter's value instead. That sounds small but it means any mark can become a button. A KPI tile that sets the trend's measure, a year label that sets a reference date, a bar whose value becomes a threshold. Combine this with the Level 1 idea of calculations that read a parameter, and a dashboard becomes a small application. This section walks through the dialog, the measure-swap pattern you will build in the lab, and the aggregation choice that trips people up."
+    },
+    {
+      "type": "steps",
+      "title": "Setting up a parameter action",
+      "steps": [
+        {
+          "heading": "Create the parameter",
+          "text": "Selected KPI: String, list of Revenue, Orders, Margin %. Current value Revenue."
+        },
+        {
+          "heading": "Put the value on the source sheet",
+          "text": "A calc KPI Name = \"Revenue\" on Detail of the Revenue tile. The mark carries its own label."
+        },
+        {
+          "heading": "Add the action",
+          "text": "Dashboard, Actions, Add Action, Change Parameter. Source: the tile sheet. Run on Select."
+        },
+        {
+          "heading": "Map field to parameter",
+          "text": "Target parameter Selected KPI; source field KPI Name; aggregation None for a dimension."
+        },
+        {
+          "heading": "Clearing behaviour",
+          "text": "Keep current value is safest. Newer versions also offer Set value to, a built-in reset."
+        },
+        {
+          "heading": "Consume it",
+          "text": "The trend's CASE on [Selected KPI] and a title that inserts the parameter update at once."
+        }
+      ],
+      "notes": "Six steps. The parameter itself is ordinary; make it a string with an explicit list so that typos are impossible. The subtle step is the second: the source mark has to carry the value you want to send. A KPI tile has nothing on it but a number, so you add a tiny calculated field that returns a constant string and drop it on Detail. It does not change the view, but it gives the action a field to read. Then the Change Parameter dialog: source sheet, trigger, target parameter, source field and an aggregation. For a dimension the aggregation is None. The clearing behaviour has two options in current releases: Keep current value, which leaves the parameter as it is when the user deselects, and Set value to, which returns it to a value you choose when the selection clears. If your version only shows Keep current value, the Reset sheet pattern in section five does the same job. Finally consume the parameter in a CASE calculation and in a dynamic title."
+    },
+    {
+      "type": "code",
+      "title": "Swapping the measure with CASE",
+      "language": "text",
+      "code": "// Parameter: Selected KPI (String; list: Revenue, Orders, Margin %)\n\nTrend Measure =\nCASE [Selected KPI]\n  WHEN \"Revenue\" THEN SUM([Line Total])\n  WHEN \"Orders\"  THEN COUNTD([Order ID])\n  ELSE [Margin %]\nEND\n\n// Sheet title (Insert > Parameters):\n// Trend: <Parameters.Selected KPI>\n\n// Swapping a date instead:\n// DATETRUNC([Date Grain], [Order Date])  with Date Grain = year|month",
+      "explain": [
+        "Every branch must be an aggregate: SUM, COUNTD and the aggregate Margin %",
+        "Mixed number formats: format the pill as Automatic, or build three formatted calcs",
+        "Revenue 2025 = $11,815,659.61; Orders 2025 = 25,485; Margin % 2025 = 46.09%",
+        "The same CASE idea swaps date grain or dimension with a string parameter"
+      ],
+      "notes": "Here is the measure-swap calculation. CASE on the parameter, one branch per KPI, every branch an aggregate so Tableau can mix them. Margin % is already an aggregate calc from Level 1, so it slots in. One snag: a single field has a single number format, and Revenue wants currency while Margin % wants a percentage. The pragmatic fix is a label calc that formats each branch as a string for the tooltip and leaves the axis at Automatic, or you accept a plain number axis. For the lab we accept the plain axis and give the title the job of saying which KPI it is. Use the reference numbers to verify: with Revenue selected the 2025 point is 11,815,659.61; with Orders it is 25,485; with Margin % it is 46.09 percent. The same construction swaps a date grain, year or month, via DATETRUNC with a string parameter, or swaps a dimension on an axis with a CASE that returns Region or Category."
+    },
+    {
+      "type": "table",
+      "title": "The aggregation choice in the Change Parameter dialog",
+      "headers": [
+        "Source field type",
+        "Aggregation to pick",
+        "What the parameter receives",
+        "Meridian example"
+      ],
+      "rows": [
+        [
+          "Dimension (string)",
+          "None",
+          "The clicked mark's value",
+          "KPI Name sets Selected KPI"
+        ],
+        [
+          "Date",
+          "None",
+          "The clicked date",
+          "Click a year label to set Reference Year"
+        ],
+        [
+          "Measure, one mark",
+          "Sum, Avg, Min, Max",
+          "The aggregate for that mark",
+          "Click a store bar to set a revenue threshold"
+        ],
+        [
+          "Measure, many marks",
+          "Sum or Avg across selection",
+          "One value for all selected marks",
+          "Ctrl-click 3 stores: Avg sets the target line"
+        ],
+        [
+          "Dimension, many marks",
+          "None",
+          "Only the last clicked value",
+          "Avoid: use a set action instead"
+        ]
+      ],
+      "caption": "A parameter holds exactly one value, so multi-select only makes sense with an aggregating choice on a measure.",
+      "notes": "The dialog asks for an aggregation and students wonder why. A parameter holds one value. When the source field is a dimension and the user clicks one mark, there is one value and the aggregation is None. When the source is a measure, Tableau needs to know what to do with the mark's rows, so you pick Sum, Average, Minimum or Maximum, and the same choice tells it what to do when several marks are selected: an average of three stores becomes a target line, for example. The row to remember is the last one: a dimension with multi-select cannot be collapsed into one value, so the parameter takes the last clicked mark and the others are ignored. If the user needs to pick several members, that is a set, not a parameter. This is the clean dividing line between the two features: parameters carry one value, sets carry membership."
+    },
+    {
+      "type": "quiz",
+      "question": "A KPI tile shows SUM(Line Total) and nothing else. You add a Change Parameter action from it but the Source Field list offers only Line Total. What is missing?",
+      "options": [
+        "The parameter must be numeric to match Line Total",
+        "A field holding the value to send, such as KPI Name = \"Revenue\", on the tile's Detail",
+        "The action must run on Hover, not Select",
+        "Parameter actions only work from bar charts"
+      ],
+      "answer": 1,
+      "explanation": "The dialog can only send fields that are on the source sheet. A constant string calc on Detail gives the mark a value to pass without changing the view.",
+      "notes": "This is the error every student hits in the lab, so it deserves a quiz slot. The Source Field dropdown lists only fields present on the source worksheet. A KPI tile has one pill, the measure, so that is all you see. The fix is the small constant calculation on Detail. Point out that Detail is the right shelf because it adds the field to the mark without altering the view: Color would recolour it, Text would print the word on the tile, which is sometimes what you want but not here. Option A is a distractor: the parameter type does matter, but a string parameter is correct here. Option C is wrong because the trigger does not affect which fields are available."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Dynamic zone visibility and sheet swapping",
+      "kicker": "Show a map or a table, a filter panel or nothing, on a true/false value",
+      "notes": "The fourth section is about making parts of a dashboard appear and disappear. For a decade the only way was a trick called sheet swapping: two sheets in a container, each filtered so that only one has data, and Tableau collapses the empty one. It works, it is fragile, and it only swaps sheets. Tableau 2022.3 introduced dynamic zone visibility, which hides or shows any zone, a sheet, a container, a text object, a filter card, based on a boolean field or parameter. It is the modern answer and the one you should reach for first. We will set it up, state its three requirements precisely, and compare it honestly with sheet swapping and with the show/hide button, which remains the right tool for a collapsible filter panel."
+    },
+    {
+      "type": "steps",
+      "title": "Dynamic zone visibility in five steps (2022.3+)",
+      "steps": [
+        {
+          "heading": "Make the switch",
+          "text": "Parameter View Mode: String, list Map and Table. Or any boolean field that is independent of the view."
+        },
+        {
+          "heading": "One boolean calc per zone",
+          "text": "Show Map = [View Mode] = \"Map\" and Show Table = [View Mode] = \"Table\"."
+        },
+        {
+          "heading": "Select the zone",
+          "text": "On the dashboard, select the container holding the map. Open the Layout tab."
+        },
+        {
+          "heading": "Control visibility using value",
+          "text": "Tick the box, pick Show Map from the list. Repeat for the table container with Show Table."
+        },
+        {
+          "heading": "Drive it",
+          "text": "Show the parameter control, or add a parameter action from two small tab sheets."
+        }
+      ],
+      "notes": "The mechanics are short. Build the thing that decides, usually a parameter but any field that meets the requirements on the next slide. Write one boolean calculated field per zone that returns TRUE when that zone should be visible. On the dashboard, select the zone, open the Layout tab in the Dashboard pane, and tick Control visibility using value; a dropdown lists every eligible field and parameter. Pick the matching boolean. The zone disappears the moment the value is false, and the tiled layout reflows to fill the space, which is why you should wrap the swapped sheets in containers and apply visibility to the containers rather than the raw sheets. For driving the switch you have two choices: show the parameter control as a dropdown or radio buttons, or build two tiny worksheets that look like tabs, Map and Table, each with a constant string on Detail, and attach parameter actions to them. The lab does the tab version because it looks like a real application."
+    },
+    {
+      "type": "bullets",
+      "title": "Three requirements for a visibility field",
+      "bullets": [
+        "Boolean: the field or parameter must be TRUE/FALSE (a boolean parameter also works)",
+        "Single value: one value for the whole dashboard, not one per row of a sheet",
+        "Independent of the viz: a parameter, a FIXED LOD or a constant, not a view aggregate",
+        "A sheet-dependent calc such as SUM([Line Total]) > 1,000,000 is not offered in the list",
+        "Pattern: Show Panel = {FIXED : MAX([Flag])} or Show Map = [View Mode] = \"Map\"",
+        "Hidden zones are not rendered and do not run queries: a performance win over swapping"
+      ],
+      "callout": {
+        "heading": "Why independent?",
+        "text": "The dashboard has no row context of its own. Tableau can only evaluate a field that returns one value without a worksheet.",
+        "icon": "FaExclamationTriangle"
+      },
+      "notes": "Dynamic zone visibility is strict about what it accepts, and the dropdown simply omits fields that do not qualify, which confuses people who expected their calculation to appear. Three rules. The field must be boolean. It must be single-valued, meaning it returns one value for the dashboard, not one per mark. And it must be independent of the visualisation: Tableau is evaluating it on the dashboard, where there are no shelves and no level of detail, so the field cannot depend on a worksheet's aggregation. Parameters qualify because they are single values by nature. A FIXED LOD with no dimensions, such as FIXED : MAX of some flag, qualifies because it computes one value across the data source. A calc that compares a plain SUM to a threshold does not, because its result depends on which sheet it sits on. Finally the performance point: a zone that is hidden is not drawn and its worksheet does not query, which is a real advantage over sheet swapping, where both sheets still query and one just happens to be empty."
+    },
+    {
+      "type": "compare",
+      "title": "Dynamic zone visibility vs sheet swapping",
+      "left_heading": "Dynamic zone visibility (2022.3+)",
+      "right_heading": "Sheet swapping with a parameter (legacy)",
+      "rows": [
+        [
+          "How it hides",
+          "Zone is removed from the layout",
+          "Sheet is filtered to no rows; container collapses it"
+        ],
+        [
+          "What it can hide",
+          "Any zone: sheets, containers, text, filters, legends",
+          "Worksheets only"
+        ],
+        [
+          "Setup",
+          "One boolean calc per zone, one checkbox",
+          "Filter calc on every sheet; hide titles; fit Entire View"
+        ],
+        [
+          "Queries while hidden",
+          "None",
+          "Still runs (returns nothing)"
+        ],
+        [
+          "Fragility",
+          "Low: no dependence on titles or fit",
+          "High: a shown title or a legend breaks the collapse"
+        ],
+        [
+          "Use it when",
+          "Tableau 2022.3 or newer (Public included)",
+          "Older Server versions; or to learn the history"
+        ]
+      ],
+      "notes": "Here is the honest comparison. Sheet swapping works like this: both sheets sit in a vertical container with titles hidden and fit set to Entire View. Each sheet has a filter on a calculation such as Sheet Selector = Parameter View Mode, kept only when it matches that sheet's name. The sheet whose filter fails returns no rows and shrinks to nothing, so the other fills the container. Every step is a dependency: show a title and the empty sheet keeps its header; add a legend and the layout breaks; a fixed-height sheet refuses to collapse. Dynamic zone visibility removes all of that, hides any zone type, and skips the hidden sheet's query. Since Tableau Public, Cloud and current Server all support it, the only reason to swap sheets today is a Server older than 2022.3. You should still recognise the pattern, because you will inherit workbooks that use it and the Certified Data Analyst exam may describe it."
+    },
+    {
+      "type": "cards",
+      "title": "Collapsible panels and the show/hide button",
+      "cards": [
+        {
+          "icon": "FaFilter",
+          "heading": "Collapsible filter panel",
+          "text": "A floating vertical container holding filter cards. Container menu: Add Show/Hide Button. Viewer toggles it."
+        },
+        {
+          "icon": "FaCompress",
+          "heading": "Button states",
+          "text": "Edit Button: image or text for shown and hidden states, tooltip. Desktop needs Alt+click; Cloud and Public click."
+        },
+        {
+          "icon": "FaExpand",
+          "heading": "Visibility vs show/hide",
+          "text": "Show/hide is a manual toggle on one container. Zone visibility follows data or a parameter and can hide many zones at once."
+        },
+        {
+          "icon": "FaMobileAlt",
+          "heading": "Good defaults",
+          "text": "Start the panel hidden, give the button a filter icon, and place it at the top right where viewers expect it."
+        }
+      ],
+      "notes": "A collapsible filter panel is the one case where the older show/hide button, introduced in 2019.2, remains the right tool. It is a manual toggle: the viewer clicks, the container appears; clicks again, it hides. Dynamic zone visibility could do the same with a boolean parameter and a parameter action, but that is three objects to achieve what one button does. Build it by floating a vertical container, dropping filter cards and parameter controls into it, then choosing Add Show/Hide Button from the container's menu. Edit Button lets you set an image or text for each state. In Tableau Desktop the button, like navigation buttons, responds to Alt plus click outside presentation mode; on Tableau Cloud, Server and Public a plain click works. The two features compose nicely: a panel the user toggles manually, whose contents change with dynamic zone visibility depending on which view mode is active. The lab builds the panel in Part D."
+    },
+    {
+      "type": "quiz",
+      "question": "You create Show Big Sales = SUM([Line Total]) > 1000000 and expect to use it to hide a container, but it does not appear in the Control visibility using value list. Why?",
+      "options": [
+        "Dynamic zone visibility only accepts parameters",
+        "The calc depends on the view's level of detail; it must be single-valued and independent, e.g. a FIXED LOD or a parameter",
+        "The container must be floating",
+        "Boolean calcs must be named starting with Show"
+      ],
+      "answer": 1,
+      "explanation": "A plain aggregate changes meaning per sheet. Wrap it as {FIXED : SUM([Line Total])} > 1000000, or drive visibility from a parameter.",
+      "notes": "The requirements slide becomes a quiz. A SUM compared to a threshold is a perfectly good boolean, but its value depends on what dimensions it is sliced by, so the dashboard cannot evaluate it. Wrapping it in a FIXED LOD with no dimensions makes it a single value for the whole data source, and now it qualifies. Option A is false; fields qualify too. Option C is false; tiled and floating zones both work. Option D is a naming convention, not a rule, though the convention helps when you have eight visibility fields. If a student asks whether a boolean depends on filters: a FIXED LOD ignores dimension filters unless they are context filters, exactly as in Module 3, so a data-driven visibility flag will not respond to a quick filter unless you make the filter context."
+    },
+    {
+      "type": "section",
+      "number": 5,
+      "title": "Reset, legends, navigation and the tradeoffs",
+      "kicker": "The practical questions every stakeholder asks in the first five minutes",
+      "notes": "The final section answers the questions Marcus will ask the moment he opens the dashboard. How do I get back to where I started? Why does clicking the legend sometimes highlight and sometimes not? Can I take this selection with me to the Products page? Should that be a dropdown or a click? And will all this clicking be slow? We will be honest about the reset question in particular, because Tableau does not have a single reset-everything button in Desktop, and dashboards that pretend otherwise frustrate users. Then a table of filter cards versus actions, and a short list of performance habits that keep set and parameter actions snappy on the full Meridian data."
+    },
+    {
+      "type": "cards",
+      "title": "Reset patterns, honestly",
+      "cards": [
+        {
+          "icon": "FaUndo",
+          "heading": "Parameter reset",
+          "text": "A Reset sheet with a constant on Detail. Change Parameter action on Select sets Selected KPI back to Revenue. Reliable."
+        },
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Set reset",
+          "text": "Clearing behaviour Remove all values from set: deselecting empties the set. Or a Menu action with Remove values."
+        },
+        {
+          "icon": "FaFilter",
+          "heading": "Action filters",
+          "text": "Clearing behaviour Show all values resets what that action filtered. Manual filter cards are not touched."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "No reset bookmark",
+          "text": "Tableau has no bookmark navigation. The Revert button on Cloud/Server/Public toolbars resets everything; Desktop has none."
+        }
+      ],
+      "notes": "Power BI users expect a bookmark that returns the page to its starting state. Tableau does not have that. What it has are four partial answers. For parameters, a Reset sheet works perfectly: a tiny worksheet showing the word Reset, with a constant string on Detail, and a Change Parameter action that sets the parameter to that constant on Select. One Reset sheet can host several parameter actions, one per parameter. For sets, the clearing behaviour Remove all values from set turns deselection into a reset, or a second set action on Menu with Remove values gives a right-click option. For filter actions, the clearing behaviour Show all values is the reset. What none of these reach is a manual filter card: a dropdown the user changed stays changed. On Tableau Cloud, Server and Public the toolbar has a Revert button that returns the whole view to its published state, and that is the only true reset-everything. In Desktop there is none. Say this to stakeholders up front rather than promising a button you cannot build."
+    },
+    {
+      "type": "bullets",
+      "title": "Legend highlighting and navigation with context",
+      "bullets": [
+        "Legend highlighting: the highlighter icon on a colour legend; click one, others fade",
+        "It is per-legend and per-worksheet unless the field is on every sheet's Detail",
+        "For control, build a tiny legend sheet and a Highlight action on Selected Fields Category",
+        "Highlight actions need the field on target sheets: put Category on Detail of the trend",
+        "A Navigation object jumps to a dashboard but carries no selection",
+        "A Filter action targeting another dashboard's sheets navigates and filters: run on Menu"
+      ],
+      "callout": {
+        "heading": "Carry the region",
+        "text": "Region bar, Menu, Filter action to the Products dashboard sheets, Selected Fields Region to Region. The menu link reads like a hyperlink.",
+        "icon": "FaRoute"
+      },
+      "notes": "Two housekeeping features. Legend highlighting is the small highlighter icon at the top of a colour legend. Switch it on and clicking a legend item highlights matching marks and fades the rest, in the sheets that use that legend. It only reaches other sheets if the field is on their Detail, and viewers cannot always tell when it is on. For a dashboard where highlighting is part of the design, build a one-column worksheet of Category with Category on Color, use it as the legend, and add an explicit Highlight action from it with Selected Fields set to Category. Then put Category on Detail of the trend and any other sheet that should respond. Navigation: the Navigation object from Level 1 jumps between dashboards but carries nothing with it. To take the clicked region to the Products dashboard, create a Filter action whose source is the Region bar, trigger Menu, and whose target sheets live on the Products dashboard, mapping Region to Region under Selected Fields. Tableau switches dashboards and applies the filter in one gesture, and the Menu trigger shows the action as a link in the tooltip."
+    },
+    {
+      "type": "table",
+      "title": "Dashboard filter cards vs actions",
+      "headers": [
+        "",
+        "Filter card (quick filter)",
+        "Filter action",
+        "Set or parameter action"
+      ],
+      "rows": [
+        [
+          "Discoverability",
+          "Obvious: a dropdown",
+          "Hidden until the user clicks",
+          "Hidden; needs an instruction text"
+        ],
+        [
+          "Multi-select",
+          "Yes, built in",
+          "Ctrl-click",
+          "Set: yes. Parameter: one value"
+        ],
+        [
+          "Shows context",
+          "No: everything filters",
+          "No",
+          "Yes: brushing keeps the whole"
+        ],
+        [
+          "Reset",
+          "Manual, or Revert on the web",
+          "Clearing behaviour",
+          "Clearing behaviour or Reset sheet"
+        ],
+        [
+          "Query cost",
+          "One query per card for its domain",
+          "None until clicked",
+          "Set actions re-run calcs using the set"
+        ],
+        [
+          "Best for",
+          "Known, named choices (Year, Region)",
+          "Drill from summary to detail",
+          "Compare, brush, swap measures"
+        ]
+      ],
+      "caption": "Most good dashboards use one or two cards for the obvious choices and actions for everything exploratory.",
+      "notes": "When should a choice be a filter card and when a click? Cards are discoverable: nobody needs to be told that a dropdown is a dropdown. They also cost a query each for their domain of values, and a dashboard with twelve of them is slow and cluttered, as Module 10 will measure. Actions are free until used and feel natural once a user knows the chart is clickable, but someone has to tell them; a one-line text object such as Click a region to add it does the job. Filter actions remove context, which is right for drilling from a summary to a detail page. Set actions keep context, which is right for comparison. Parameter actions carry one value and are right for swapping what the view shows. For reset, cards are the weak point: only the viewer, or the web toolbar's Revert, puts them back. The practical recipe at the bottom is what we recommend: one or two cards for year and region, actions for the rest."
+    },
+    {
+      "type": "bullets",
+      "title": "Performance considerations for set and parameter actions",
+      "bullets": [
+        "A set action re-runs every calc that uses the set: each click re-queries those sheets",
+        "Keep set fields low-cardinality: Region (5) or Category (7), not Customer ID (24,000)",
+        "Prefer Add/Remove to Assign on big selections; the IN list grows with the selection",
+        "Parameter changes invalidate the cache for every sheet that reads the parameter",
+        "Dynamic zone visibility skips hidden sheets' queries; sheet swapping does not",
+        "Test with the Performance Recorder (Module 10) after each new action, not at the end"
+      ],
+      "notes": "Interactivity is not free. A set lives inside a query as a list of members, and changing it means every worksheet whose calculations reference the set must re-query. On the Meridian extract with 169,502 rows that is instant; on a live connection to a warehouse with millions of rows it is a round trip per click. Keep the set's field small: five regions or seven categories make a short IN list, while a set on Customer ID or Order Line ID can produce lists thousands of members long that some databases handle badly. Parameters are similar: every sheet that reads the parameter re-queries when it changes, so a parameter used in twenty calculations across eight sheets is eight queries per click. Dynamic zone visibility helps here, because a hidden sheet does not query at all. Module 10 teaches the Performance Recorder; the habit to form now is to record a session each time you add an action, so you catch the slow one when there is only one suspect."
+    },
+    {
+      "type": "big_idea",
+      "text": "Filters remove. Sets, parameters and visibility change what the dashboard means, without removing the whole.",
+      "attribution": "Module 7 in one line",
+      "notes": "Pause on this. Level 1 interactivity was subtractive: every click removed data from view. Everything in this module is additive or transformative. A set action adds a region to a comparison while the total stays on screen. A parameter action changes which measure a line plots. Dynamic zone visibility changes what is on the page. The user ends up with more understanding per click, not less data. When you design the capstone dashboards, ask of every interaction: does this click remove context the reader still needs? If yes, consider a set action and a brushing bar instead of a filter. Marcus's request, two regions against the company, is exactly the case where a filter would have answered the wrong question."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 7: The Drill-into-set dashboard",
+      "summary": "Build Marcus's interactive dashboard: a Selected Regions set driven by clicks with a proportional-brushing Category bar, KPI tiles that set the trend measure, a map/table toggle with dynamic zone visibility, a collapsible filter panel, a reset pattern, legend highlighting, navigation with context, and a combined set of top products and high-return products.",
+      "tasks": [
+        "A: Selected Regions set, Add-to-set action, brushing bar (Online + West: Water Sports $12,044,536.64)",
+        "B: Selected KPI parameter action from three tiles; CASE trend and dynamic title",
+        "C: View Mode tabs, Show Map / Show Table booleans, dynamic zone visibility",
+        "D: Collapsible filter panel; Reset sheet; set clearing behaviour; document the limitation",
+        "E: Highlight action from a Category legend; Menu filter action to the Products dashboard",
+        "F: Top 10 Products and High-Return Products, combined set (intersection = 0 products)"
+      ],
+      "duration": "85 min",
+      "deliverable": "Meridian-L2-M07.twbx",
+      "files": "Meridian-L2-M06.twbx; shared-data/data/L1-core and L2-analyst for rejoining",
+      "notes": "Hand off to the lab. Six parts in roughly eighty-five minutes, mirroring the lecture order: sets and set actions, parameter actions, dynamic zone visibility, the panel and reset, legends and navigation, and the combined set. Every part ends with a checkpoint computed in Python by the same method the view uses, so students can verify. The surprise is in Part F: the intersection of the top ten products and the high-return products is empty, because the top ten are all water sports gear, a category with a 3.83 percent return rate. Encourage students to read that as a finding for Tomás rather than a failed step; the stretch goal widens it to the top fifty, where five products qualify. Tableau Public users can do everything in this lab; dynamic zone visibility needs 2022.3 or newer, which Public has."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Sets split a dimension into In and Out; computed sets follow data, fixed sets follow users",
+        "A set is a boolean in calcs: SUM(IF [Set] THEN [Line Total] END) is brushing",
+        "Set actions: Assign/Add/Remove and the clearing behaviour define the interaction",
+        "Parameter actions make any mark a button; a constant on Detail supplies the value",
+        "Dynamic zone visibility needs a boolean, single-valued, view-independent field",
+        "There is no reset-everything in Desktop; design resets per parameter, set and action"
+      ],
+      "notes": "Six takeaways. Sets are membership tests; groups are relabels. Inside a calculation a set is TRUE or FALSE, which is what makes proportional brushing a one-line formula. Set actions have two design decisions, what running does and what clearing does, and the pairs map to the three patterns: Add plus Keep for accumulation, Assign plus Remove all for drill-into-set. Parameter actions need a field to send; a constant on Detail is the standard trick. Dynamic zone visibility accepts only booleans that are single-valued and independent of the view, so reach for parameters and FIXED LODs. And be honest about reset: parameters and sets can be reset by actions, manual filter cards only by the web toolbar's Revert. Module 8 opens the file you save today and builds a new layered map, Store Catchment, with spatial joins; your Map/Table toggle stays as it is."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau Help: Create Sets",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/sortgroup_sets_create.htm"
+        },
+        {
+          "label": "Tableau Help: Set Actions",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/actions_sets.htm"
+        },
+        {
+          "label": "Tableau Help: Parameter Actions",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/actions_parameters.htm"
+        },
+        {
+          "label": "Tableau Help: Dynamic Zone Visibility",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/dashboards_create_dynamic_zone_visibility.htm"
+        },
+        {
+          "label": "Tableau Help: Show and hide dashboard objects (show/hide button)",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/dashboards_create.htm"
+        }
+      ],
+      "notes": "Five Tableau Help pages, one per feature. The Set Actions page has the dialog options with their exact wording, including the clearing behaviours, and is worth bookmarking because the wording appears in exam questions. The Dynamic Zone Visibility page states the three field requirements in Tableau's own words and lists which zones support it. If your organisation runs Tableau Server, check its version against each page's version note before promising a feature; dynamic zone visibility in particular is missing on servers older than 2022.3, and Remove values from set is missing before 2020.2. The Help site's URLs occasionally move; search the feature name on help.tableau.com if a link fails."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 8",
+      "text": "Maps and spatial analysis: geocoding, map layers, spatial files and joins, BUFFER and DISTANCE around Meridian's stores. Opens Meridian-L2-M07.twbx.",
+      "notes": "Next week the store network you toggled on and off today becomes the subject. Module 8 covers geographic roles and custom geocoding, map layers with several marks layers on one map, spatial files such as the stores GeoJSON and spatial joins, the spatial functions MAKEPOINT, MAKELINE, DISTANCE and BUFFER, and when a map is the wrong chart. Bring Meridian-L2-M07.twbx; Module 8 builds a new layered sheet, Store Catchment, and leaves your Map/Table toggle untouched. If you finished early today, try the first stretch goal, the asymmetric drill into Category."
+    }
+  ]
+}

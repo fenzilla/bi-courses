@@ -1,0 +1,677 @@
+{
+ "course": "powerbi",
+ "courseTitle": "Power BI",
+ "level": 3,
+ "module": 9,
+ "title": "Copilot and AI in Power BI",
+ "subtitle": "What the AI features do, how to prepare a model for them, and how to review everything they produce",
+ "icon": "FaRobot",
+ "slides": [
+  {
+   "type": "title",
+   "notes": "Welcome to Module 9. Dana saw a Copilot demo and wants it on the Meridian model. Sam wants to know what it costs, where the data goes and who can switch it on. Tomás wants a returns page and a way to read fifty complaints without reading fifty complaints. Today we cover all three. The headline is simple: Copilot and the Fabric AI features are fast, confident and often right. They are also sometimes wrong in ways that look right. So the skill we practise is not prompting, it is reviewing. Every AI-generated number gets compared to a number we trust before anyone else sees it. One warning before we start: this area changes monthly. Where I name a button, it is correct as of late 2026; if your screen differs, look for the same idea under a new label."
+  },
+  {
+   "type": "agenda",
+   "items": [
+    "The AI feature map and what it needs to run",
+    "Preparing a semantic model for Copilot",
+    "Copilot writes DAX; you review it",
+    "Report pages, narratives, AI functions and data agents",
+    "Limits, hallucination and governance of AI",
+    "Lab 9"
+   ],
+   "notes": "Six parts in about sixty-five minutes. Part one is a map: which feature answers which question, and the capacity and tenant settings each one needs, because most Copilot failures in the field are not AI failures, they are a missing tenant switch. Part two is preparation, which is the single biggest lever on answer quality. Part three is the heart of the module: DAX from Copilot and how to review it. Part four tours report generation, the narrative visual, AI functions in notebooks and Fabric data agents. Part five is limits and governance. Then the lab, which works with or without Copilot capacity because we provide Copilot outputs to review, some of them deliberately wrong."
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "The AI feature map",
+   "kicker": "Six features, one question each, and the settings that have to be on before any of them work",
+   "notes": "Students arrive with one word, Copilot, and expect one feature. There are at least six, and they live in different places with different requirements. Spend this section building a map so that when Dana says the AI thing, you can ask which one. The second half of the section is unglamorous but essential: capacity SKUs, tenant switches, geographic processing settings and who is allowed to use it. In most organisations the first week of a Copilot rollout is spent on these settings, not on prompts. Keep the Meridian framing: Sam has a Fabric trial capacity, which behaves like an F64, and he is the tenant admin for the course tenant, so everything here is something he can actually do."
+  },
+  {
+   "type": "cards",
+   "title": "The AI feature map (2026)",
+   "cards": [
+    {
+     "icon": "FaCode",
+     "heading": "Copilot in Desktop",
+     "text": "DAX query view: write and explain queries, save as measures. Report page generation and visual suggestions from the Copilot pane."
+    },
+    {
+     "icon": "FaCloud",
+     "heading": "Copilot in the Service",
+     "text": "Report summaries, chat-style questions over a report or model, the narrative visual, verified answers."
+    },
+    {
+     "icon": "FaRobot",
+     "heading": "Standalone Copilot in Fabric",
+     "text": "A chat surface over items you can access, not tied to one report. Finds a model, answers, drafts visuals."
+    },
+    {
+     "icon": "FaBrain",
+     "heading": "Fabric data agents",
+     "text": "You configure the data sources, instructions and examples; users ask questions in natural language. Formerly AI skills."
+    },
+    {
+     "icon": "FaTerminal",
+     "heading": "AI functions",
+     "text": "classify, analyze_sentiment, translate, summarize, generate_response on text columns in notebooks and Dataflow Gen2."
+    },
+    {
+     "icon": "FaChartLine",
+     "heading": "The older AI visuals",
+     "text": "Key influencers, Decomposition tree, Anomaly detection, Q&A, Smart narrative. No Copilot capacity needed."
+    }
+   ],
+   "notes": "Six cards, six features. Copilot in Desktop is what you use while building: it writes DAX in the DAX query view, explains existing measures, and from the Copilot pane it can generate a whole report page or suggest visuals. Copilot in the Service is what consumers use: summarise this report, answer a question in chat, and the narrative visual that writes text on a page. Standalone Copilot in Fabric is a chat page that is not tied to a report; it searches the items you can access. Fabric data agents are something you build: you point them at a semantic model or a lakehouse, write instructions, and other people ask questions. AI functions are code: a classify or sentiment call on a text column. Finally the older AI visuals, Key influencers and friends, which run on Pro with no capacity. The lab touches every card except the standalone Copilot."
+  },
+  {
+   "type": "table",
+   "title": "What has to be true before Copilot works",
+   "headers": [
+    "Requirement",
+    "Setting",
+    "Who does it",
+    "Meridian status"
+   ],
+   "rows": [
+    [
+     "Capacity",
+     "Fabric F2 or higher, or Premium P1+; not Pro, not PPU",
+     "Capacity admin",
+     "Trial (F64-equivalent)"
+    ],
+    [
+     "Workspace",
+     "Model and report in a workspace on that capacity",
+     "Workspace admin",
+     "Meridian Prod on trial"
+    ],
+    [
+     "Tenant switch",
+     "Users can use Copilot and other features powered by Azure OpenAI",
+     "Fabric admin",
+     "Sam turns on"
+    ],
+    [
+     "Geo processing",
+     "Data sent to Azure OpenAI can be processed outside your capacity's region",
+     "Fabric admin",
+     "Needed in most regions"
+    ],
+    [
+     "Copilot capacity",
+     "Optional: designate one capacity to bill all Copilot use",
+     "Capacity admin",
+     "Not used"
+    ],
+    [
+     "Who",
+     "Security group scope on each switch; Desktop users must sign in",
+     "Fabric admin",
+     "BI team group"
+    ],
+    [
+     "Model readiness",
+     "Descriptions, synonyms, AI data schema (section 2)",
+     "Model author (you)",
+     "Lab Part A"
+    ]
+   ],
+   "caption": "Labels are correct as of late 2026; the admin portal regroups them occasionally. Look under Tenant settings → Copilot and Azure OpenAI.",
+   "notes": "Read this table as a checklist, top to bottom, because that is the order things fail in. First, capacity: Copilot needs Fabric capacity F2 or above, or Premium P1 and above, and it does not work on Pro or Premium Per User. The F2 minimum came down from F64 in 2025; small SKUs may queue or throttle under load, and Premium P SKUs are being retired, so check the current page. Second, the workspace that holds the model must be on that capacity. Third, the tenant switch, which lives in the admin portal under Copilot and Azure OpenAI. Fourth, the geographic processing switch: Azure OpenAI is not available in every region, so for most tenants data must be allowed to leave the region, and that is a decision for Sam and legal, not for you. There is also an optional Fabric Copilot capacity setting that routes all Copilot billing to one capacity. Every switch can be scoped to a security group, so who can use it is a real question. Last row is yours: an unprepared model gives poor answers whatever the settings."
+  },
+  {
+   "type": "diagram_flow",
+   "title": "Where a Copilot prompt goes",
+   "boxes": [
+    {
+     "icon": "FaUsers",
+     "label": "You",
+     "text": "Prompt in Desktop or Service"
+    },
+    {
+     "icon": "FaDatabase",
+     "label": "Model metadata",
+     "text": "Names, descriptions, synonyms, schema"
+    },
+    {
+     "icon": "FaBrain",
+     "label": "Azure OpenAI",
+     "text": "Runs in Microsoft's tenant, no training on your data"
+    },
+    {
+     "icon": "FaCode",
+     "label": "DAX or visual",
+     "text": "Generated, then executed on your model"
+    },
+    {
+     "icon": "FaCheck",
+     "label": "You again",
+     "text": "Review against a trusted number"
+    }
+   ],
+   "caption": "Copilot reasons over metadata, not your rows. It then runs the DAX it wrote on your data. The last box is the one people skip.",
+   "notes": "This flow explains most of the behaviour you will see. Copilot does not read your 169,502 sales rows. It reads the metadata: table and column names, measure names and their DAX, descriptions, synonyms, relationships. From that it drafts a DAX query or a visual definition, which is then executed against your model in the normal way, with your permissions and your row-level security. Two consequences. One, quality depends almost entirely on metadata, which is why section two exists. A column called Col7 with no description is invisible to Copilot in any useful sense. Two, the data itself goes to Azure OpenAI only when a feature needs it, for example summarising visual values in a narrative, and Microsoft's terms say it is not used to train models and is not retained. The last box is the discipline of this module: a human compares the output to a reference before it ships."
+  },
+  {
+   "type": "quiz",
+   "question": "Lena's team has Power BI Pro licences and a Premium Per User workspace. She asks why the Copilot button is greyed out in Desktop. What is the most likely reason?",
+   "options": [
+    "Her Desktop build is too old",
+    "Copilot requires the model to be in a workspace on Fabric F2+ or Premium P1+ capacity; PPU does not qualify",
+    "Copilot only works in the Service, never in Desktop",
+    "She has not added descriptions to her measures"
+   ],
+   "answer": 1,
+   "explanation": "Copilot is capacity-gated: Fabric F2 and above or P1 and above. Pro and PPU workspaces cannot use it. Descriptions improve answers but do not unlock the button.",
+   "notes": "Give thirty seconds. The trap is option D: preparing the model matters for quality, but it is not what greys out the button. Option B is the answer and it is the single most common support ticket in a Copilot rollout. Point out that the Desktop button also requires signing in and choosing a workspace on a qualifying capacity, even for a local pbip that has never been published, because the Copilot request is billed to that capacity. If a student asks about the trial: a Fabric trial behaves like an F64 for this purpose and does qualify, which is why the lab works on it."
+  },
+  {
+   "type": "section",
+   "number": 2,
+   "title": "Preparing a semantic model for Copilot",
+   "kicker": "Metadata is the prompt you wrote before the user typed anything",
+   "notes": "If section one was about switching Copilot on, this one is about making it worth switching on. Copilot reasons over metadata, so the quality of names, descriptions and synonyms is the quality of the answers. Microsoft bundles most of this under a Desktop feature called Prep data for AI, with three parts: simplify the data schema, add verified answers, add AI instructions. We walk through the preparation steps in the order the lab does them, then look at what a good description looks like compared to a bad one, then see the TMDL that Tabular Editor writes so you can do it at scale with a script, which is the Module 5 skill reused."
+  },
+  {
+   "type": "steps",
+   "title": "Prep data for AI: the eight steps",
+   "steps": [
+    {
+     "heading": "Describe",
+     "text": "Description on every table, visible column and measure: what it is, grain, unit, how it is calculated"
+    },
+    {
+     "heading": "Name",
+     "text": "Business names, no abbreviations; measures named for what they return (Return Rate %, not RR)"
+    },
+    {
+     "heading": "Hide",
+     "text": "Hide keys, helper columns, sort columns and the Security table; hidden objects are excluded from the AI schema"
+    },
+    {
+     "heading": "Synonyms",
+     "text": "Model view → Properties → Synonyms: revenue = sales, turnover; orders = transactions; stores = shops, locations"
+    },
+    {
+     "heading": "AI data schema",
+     "text": "Home → Prep data for AI → Simplify the data schema: untick tables and columns Copilot should ignore"
+    },
+    {
+     "heading": "Verified answers",
+     "text": "In the Service, select a visual → Set up a verified answer; add trigger phrases. Fixed answers to the five KPI questions"
+    },
+    {
+     "heading": "AI instructions",
+     "text": "Prep data for AI → AI instructions: fiscal year starts 1 October; revenue means Total Revenue; dates mean OrderDate"
+    },
+    {
+     "heading": "Linguistic schema",
+     "text": "Q&A setup → export the YAML, add phrasings such as 'stores sell products'; import. Optional, heavy"
+    }
+   ],
+   "notes": "Eight steps, in the order you do them in the lab. Describe first because everything else builds on it; the description is where you tell Copilot that Total Revenue is the sum of LineTotal, net of discount, in US dollars, at order-line grain. Name second: Copilot matches words in the prompt to words in the model. Hide third, because hidden objects drop out of the AI data schema automatically, which is the cheapest way to remove noise. Synonyms live in Model view under Properties for the selected object. The AI data schema is the Simplify the data schema tab in Prep data for AI, where you untick what Copilot should not see; a model with forty tables gets much better when it sees twelve. Verified answers are created in the Service from an existing visual and give fixed, author-approved responses to specific questions, which is exactly what you want for the five KPIs. AI instructions are free text that applies to every prompt. The linguistic schema is the Q&A YAML file; it is powerful and tedious, so we treat it as a stretch goal."
+  },
+  {
+   "type": "two_column",
+   "title": "A description Copilot can use",
+   "left": {
+    "heading": "Weak",
+    "bullets": [
+     "Revenue",
+     "Total Revenue (_Measures). DAX: SUM(Sales[LineTotal])",
+     "Rate",
+     "Calculated column",
+     "No description at all (the default for 95% of models)"
+    ]
+   },
+   "right": {
+    "heading": "Strong",
+    "bullets": [
+     "Net revenue in USD: sum of Sales[LineTotal], which is Quantity × UnitPrice × (1 − Discount). Excludes returns.",
+     "Return Rate %: returns ÷ order lines. Returns filtered by ReturnDate, lines by OrderDate, so a month is not an exact match.",
+     "Fiscal year label; FY starts 1 October (FY2026 = Oct 2025 to Sep 2026). Use for finance questions.",
+     "State what it is, the grain, the unit, what it excludes, and the trap"
+    ]
+   },
+   "notes": "Left column is what Module 5's draft script produced when it copied the DAX into the description. That is better than nothing, because Copilot can read DAX, but it does not say what the number means or what it excludes. Right column is what we write in the lab. Notice the four ingredients: what it is in business words, the grain or the filter rule, the unit, and the trap. The Return Rate description explicitly says that returns are filtered by ReturnDate and lines by OrderDate, which is the kind of thing Copilot will otherwise get wrong when asked for a monthly return rate. The fiscal year description settles a question Copilot cannot guess. Keep descriptions under about three hundred characters; they are included in the prompt context and very long ones get truncated. Ask the class to draft a description for Online Revenue % before you show the snippet script."
+  },
+  {
+   "type": "code",
+   "title": "What Tabular Editor writes: TMDL for a prepared measure",
+   "language": "TMDL",
+   "code": "measure 'Total Revenue' = SUM ( Sales[LineTotal] )\n    formatString: \\$#,0.00;(\\$#,0.00);\\$#,0.00\n    displayFolder: Core\n    description: Net revenue in USD. Sum of Sales[LineTotal]\n        (Quantity x UnitPrice x (1 - Discount)). Excludes returns.\n\n    annotation PBI_FormatHint = {\"currencyCulture\":\"en-US\"}\n\n    /// Synonyms are stored in the linguistic schema, not here:\n    /// Model view -> select the measure -> Properties -> Synonyms\n    /// Total Revenue: sales, turnover, income\n    /// Order Count:   transactions, number of orders\n    /// Stores:        shops, locations, branches",
+   "explain": [
+    "description is a plain TMDL property; a C# script sets m.Description",
+    "Synonyms live in the linguistic schema (Q&A), edited in Model view",
+    "Hidden objects need no description; they are excluded anyway",
+    "snippets/add_descriptions.csx does the 12 core measures in one run"
+   ],
+   "caption": "Open the .SemanticModel/definition/tables/_Measures.tmdl file in your pbip folder after saving to see this.",
+   "notes": "This is what a prepared measure looks like in the TMDL file inside your pbip folder. The description is just a property, which means Module 5's trick applies: a C# script in Tabular Editor 2 can set descriptions for every measure in one run, and the snippet add_descriptions.csx does exactly that for the twelve core measures with real descriptions, not DAX copies. Synonyms are different. They are part of the linguistic schema, the Q&A vocabulary, which Desktop stores separately; you set them in Model view by selecting a measure or column and expanding Properties, where a Synonyms box appears. Copilot and Q&A both read them. Three synonyms per object is plenty; pick the words your stakeholders actually say. Lena says turnover, Marcus says shops. Note the comment about hidden objects: hiding a column removes it from the AI schema, so you do not need to describe keys."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: Prep data for AI on the Meridian model",
+   "steps": [
+    "Open Meridian-L3-M05.pbip (save as M09); Home → Prep data for AI",
+    "Simplify the data schema: untick Security, Inventory, Targets; keep Sales, Returns, dimensions, _Measures",
+    "AI instructions: 'Revenue means Total Revenue. Fiscal year starts 1 October. Dates refer to OrderDate unless asked for ship date.'",
+    "Model view → Total Revenue → Properties → Synonyms: sales, turnover",
+    "Publish; in the Service open the executive report, select the Total Revenue card → Set up a verified answer",
+    "Ask Copilot 'what was our turnover in 2025' and show the verified answer appears"
+   ],
+   "watch_for": [
+    "The schema tab lists only visible objects; hidden ones are already excluded",
+    "Verified answers are created in the Service, then appear in Desktop's Prep data for AI",
+    "The answer for 2025 must read $11,815,659.61",
+    "Button labels may differ by release; look for the same three tabs"
+   ],
+   "notes": "Do this live if you have capacity; otherwise walk the screenshots you took earlier. The Prep data for AI dialog opens from the Home ribbon in Desktop and has three tabs. In the first, untick tables Copilot should ignore; for Meridian that is the Security table, which is hidden anyway, plus Inventory and Targets, which are legitimate but generate confusing answers to revenue questions. In the AI instructions tab type two or three sentences that settle recurring ambiguity. Then show synonyms in Model view. Then publish and switch to the Service for the verified answer, because that is where they are created: select the card, choose Set up a verified answer, add trigger phrases like total revenue 2025 and turnover last year. Finally ask Copilot the question and watch for the verified-answer badge and the correct figure from the reference numbers. If the label in your build differs, say so out loud; the students will meet the same drift."
+  },
+  {
+   "type": "section",
+   "number": 3,
+   "title": "Copilot writes DAX; you review it",
+   "kicker": "A fast, confident junior analyst who never checks their totals",
+   "notes": "This is the heart of the module. Copilot in the DAX query view will write a query for almost any question you phrase, and the DAX is usually syntactically valid and often correct. The failures are the interesting part because they are quiet: a measure that returns a plausible number that is wrong. We look at the three failure modes we see most, hallucinated columns, wrong filter context and wrong totals, with a real Meridian example of each. Then prompting patterns that reduce the failures, and a demo in the DAX query view. The lab gives students eight Copilot measures, three deliberately wrong, and asks them to find the three. Nobody should leave this section believing a measure because the AI wrote it."
+  },
+  {
+   "type": "compare",
+   "title": "Two Copilot answers to 'year over year revenue growth'",
+   "left_heading": "Flawed (looks right in a card)",
+   "right_heading": "Correct",
+   "rows": [
+    [
+     "Prompt",
+     "\"Add a measure for YoY revenue growth\"",
+     "\"Add Revenue YoY % = (revenue − same period last year) ÷ same period last year, using Dates[Date]\""
+    ],
+    [
+     "DAX",
+     "DIVIDE ( [Total Revenue] − CALCULATE ( [Total Revenue], DATEADD ( Dates[Date], −1, YEAR ) ), CALCULATE ( [Total Revenue], ALL ( Dates ) ) )",
+     "VAR py = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) ) RETURN DIVIDE ( [Total Revenue] − py, py )"
+    ],
+    [
+     "2025 result",
+     "2.67%",
+     "12.90%"
+    ],
+    [
+     "Why",
+     "Denominator is the grand total over ALL dates, not the prior year",
+     "Denominator is the prior-year value in the same filter context"
+    ],
+    [
+     "How you catch it",
+     "REFERENCE_NUMBERS: 2025 YoY % = 12.90",
+     "Matches; also check 2024 = 11.73 and a month, Jul 2025 = 21.06"
+    ]
+   ],
+   "notes": "Walk the left column slowly. The flawed measure is real Copilot output style: valid DAX, uses DATEADD correctly in the numerator, and then divides by the revenue over all dates, which turns a growth rate into a share of the five-year total. In a card filtered to 2025 it shows 2.67 percent, a believable number for a retailer. Nothing in Desktop flags it. The only way you catch it is the right column's last row: you know from the reference numbers that 2025 grew 12.90 percent over 2024. Then notice the prompt difference. The flawed prompt said YoY growth; the good prompt defined the ratio and named the date column. Copilot still might get it wrong, but the odds improve enormously when the prompt is a specification rather than a wish. This is the pattern for the whole section: specify, generate, verify against a reference, then save."
+  },
+  {
+   "type": "code",
+   "title": "Prompting patterns that get reviewable DAX",
+   "language": "text",
+   "code": "-- 1. Name the grain and the date column\nWrite a DAX query: revenue by Products[Category] for 2025 using\nDates[Year], with each category's share of 2025 total. Use the\nexisting measure [Total Revenue]; do not re-sum LineTotal.\n-- 2. Name the measure and define the ratio\nCreate a measure 'Return Rate %' = COUNTROWS(Returns) divided by\nCOUNTROWS(Sales). Returns relate to Dates via ReturnDate.\n\n-- 3. Ask for the explanation and the test\nExplain the measure line by line, then give a DAX query that\nevaluates it for 2025 so I can compare to 7.51%.\n\n-- 4. Say what to avoid\nDo not create calculated columns. Do not use TODAY().",
+   "explain": [
+    "Grain + date column removes the biggest ambiguity",
+    "Naming existing measures stops Copilot re-deriving them wrongly",
+    "Asking for a test query turns review into a copy-paste",
+    "Negative instructions work; Copilot defaults to TODAY() and columns"
+   ],
+   "caption": "Prompts are plain text in the Copilot box of the DAX query view (Home → DAX query view → Copilot).",
+   "notes": "Four patterns, and they are the ones the lab uses verbatim. Pattern one names the grain, the date column and the existing measure. Left to itself Copilot often writes SUM(Sales[LineTotal]) again instead of using [Total Revenue], which is harmless until someone changes the base measure. Pattern two names the new measure and spells out the ratio, including the relationship that matters, because Returns relate to Dates on ReturnDate and to Sales on OrderLineID and Copilot does not know which you mean. Pattern three is the review trick: ask for the explanation and for a query that evaluates the measure for a period you can check. In the DAX query view that query runs immediately, so verification becomes a copy-paste against the reference numbers. Pattern four is negative instructions. Copilot likes TODAY(), which makes a measure change meaning every day, and likes calculated columns, which bloat the model. Say no explicitly."
+  },
+  {
+   "type": "bullets",
+   "title": "The three quiet failure modes",
+   "bullets": [
+    "Hallucinated objects: Sales[Revenue], Customers[FirstOrderDate], a 'Calendar' table",
+    "Wrong filter context: cohort counted by order year, not first-order year (15,233 vs 1,892)",
+    "Wrong totals: right per row, 700% in the total; or YoY divided by the grand total",
+    "Wrong constant: ABC at 80/95 instead of 70/90 gives 171 A products, not 130",
+    "Hard-coded time: TODAY(), YEAR(NOW()) or a literal 2025 inside the measure",
+    "Re-deriving instead of reusing: SUM(Sales[LineTotal]) where [Total Revenue] exists"
+   ],
+   "callout": {
+    "heading": "Review in this order",
+    "text": "1. Does every column exist? 2. Evaluate for one period you know. 3. Evaluate the total row. 4. Evaluate one month. 5. Read the DAX.",
+    "icon": "FaCheck"
+   },
+   "notes": "These are the six things to look for, and the first three are the ones the lab plants. Hallucinated objects are the easiest: the DAX fails to run, or Copilot invents a column name in its explanation. Wrong filter context is the hardest, because the DAX runs and the number is plausible. The cohort example is from Module 4: asked for customers by first-order year, Copilot wrote a distinct count of customers by order year, which gives 15,233 for 2025 where the true 2025 cohort is 1,892 new customers. Wrong totals show up only when you look at the total row, which is why the callout says to evaluate the total explicitly. Wrong constants need domain knowledge: ABC is 70 and 90 at Meridian, which the model does not know unless a description says so. Hard-coded time makes measures rot. Re-deriving is a maintenance problem, not a correctness one. Follow the callout order: existence, one known period, total, one month, then read the code."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: Copilot in the DAX query view",
+   "steps": [
+    "Open the pbip; View → DAX query view; click Copilot",
+    "Prompt pattern 1: revenue by category for 2025 with share of total",
+    "Run; compare Water Sports 4,634,831.55 and 39.23% to REFERENCE_NUMBERS",
+    "Prompt: 'customer cohort retention by first-order year'; run; the first draft counts by order year",
+    "Re-prompt naming Customers[First Order Year]; verify 2025 cohort = 1,892, retained in 2026 = 1,141",
+    "Select the good measures → Update model with changes"
+   ],
+   "watch_for": [
+    "Copilot writes DEFINE MEASURE blocks you can run before saving",
+    "The explanation can describe columns that do not exist; check the Data pane",
+    "Update model with changes saves only the measures you select",
+    "2025 category share must sum to 100% in the total row"
+   ],
+   "notes": "Run this live if you can. The DAX query view has a Copilot button that opens a prompt box; what comes back is a query with a DEFINE block of measures, which you run with the normal Run button before anything touches the model. First prompt is the category share question; the result should show Water Sports at 4,634,831.55 and 39.23 percent of 2025, straight from the reference numbers. Second prompt is the cohort question, and the first draft usually counts distinct customers by Dates[Year], which is not a cohort at all; show the 15,233 and explain why it is wrong. Re-prompt naming the first-order-year column from Module 4 and verify the 2025 cohort of 1,892 and 1,141 of them buying again in 2026, numbers computed from the shared data by the same method. Then show Update model with changes, which promotes selected DEFINE measures to real measures. The watch-for about explanations is important: Copilot's prose can describe a column that is not in the model."
+  },
+  {
+   "type": "quiz",
+   "question": "Copilot generates a measure that shows 39.2% for Water Sports and sensible values for every category, but the total row shows 100% in 2025 and 700% when you add Dates[Year] to the rows. What is the most likely cause?",
+   "options": [
+    "A hallucinated column",
+    "The denominator removes the Category filter but not the Year filter, so each year is 100% and the total sums seven categories",
+    "The measure uses TODAY()",
+    "Copilot used SUM instead of SUMX"
+   ],
+   "answer": 1,
+   "explanation": "A share measure whose denominator uses ALL(Products[Category]) is right per category and per year; adding Year rows without a matching ALL(Dates) produces a total that behaves unexpectedly. Always evaluate the total row and a second dimension.",
+   "notes": "This one needs the full forty-five seconds. The symptom, correct per row and wrong in a total, is the signature of a filter-context problem in a ratio, and the fix depends on what the business means: share of the year, or share of all time. Copilot cannot know. The lesson is procedural: the review order says evaluate the total and then add a second dimension, because a share that is right in one visual can be wrong in the next. Options A, C and D produce different symptoms: a hallucinated column fails to run, TODAY() produces numbers that change tomorrow, and SUM versus SUMX changes row values not totals. If students argue about whether 700 percent is a bug, agree that it depends on intent, and that the measure's description must say which intent."
+  },
+  {
+   "type": "section",
+   "number": 4,
+   "title": "Reports, narratives, AI functions and data agents",
+   "kicker": "Generation is cheap; the critique is the job",
+   "notes": "Section four is a tour of the generation features beyond DAX. Copilot can build a report page from a sentence, write a narrative paragraph on a page, classify fifty complaint texts in a notebook and answer questions through a data agent you configure. Each is useful and each needs the same discipline from section three: generate, then critique against a standard. For report pages the standard is the design checklist from Level 1 Module 10. For narratives it is whether every number in the paragraph matches the visual it describes. For AI functions it is accuracy against known labels. For data agents it is a set of test questions with expected answers. The lab does all four, and the complaints exercise gives students a real accuracy number."
+  },
+  {
+   "type": "bullets",
+   "title": "Report page generation and how to critique it",
+   "bullets": [
+    "Copilot pane: 'Create a page about returns by category, reason and month' → 6–8 visuals",
+    "It picks from visible fields and measures; a prepared model gets better pages",
+    "Module 10 checklist: one message, ≤8 visuals, no 6-slice pie, axes start at zero",
+    "Titles are generic ('Count of ReturnID by Reason'), not insights ('Wrong size = 34.8%')",
+    "Check every number against a visual you built yourself before trusting the page",
+    "Treat the page as a wireframe: keep the layout idea, rebuild the visuals you would defend"
+   ],
+   "notes": "Report generation is the demo everyone has seen. In the Copilot pane you describe a page and Copilot produces one, typically six to eight visuals with reasonable field choices drawn from what is visible in the model, which is another reason to hide technical columns. The output is a first draft, and the critique is the same one you learned in Level 1 Module 10: does the page make one point, are there too many visuals, is there a pie chart with six slices for six return reasons, do bar axes start at zero, are the titles insights rather than field names. In practice Copilot pages fail the title test every time and the visual-count test often. The last two bullets are the method: verify the numbers against your own visual, then keep the layout as a wireframe and rebuild what you would be willing to defend in front of Tomás. The lab does exactly this for a Returns overview page."
+  },
+  {
+   "type": "two_column",
+   "title": "The narrative visual: generated text with custom values",
+   "left": {
+    "heading": "Narrative with Copilot",
+    "bullets": [
+     "Visualizations pane → Narrative; choose Copilot",
+     "Summarise the page, the report, or selected visuals",
+     "Custom prompt: 'Two sentences for the CEO on 2025 revenue and the top category'",
+     "Refreshes when filters change; text is regenerated",
+     "Needs Copilot capacity; falls back to the classic visual without it"
+    ]
+   },
+   "right": {
+    "heading": "Smart narrative (classic) with custom values",
+    "bullets": [
+     "Same visual, Copilot off; rule-based text",
+     "+ Value: add a measure as a named value, e.g. YoY = [Revenue YoY %]",
+     "Type a sentence and insert the value; it updates with the filter context",
+     "Deterministic: it shows exactly the measure you verified",
+     "Works on Pro; no AI, no hallucination, no surprise adjectives"
+    ]
+   },
+   "notes": "Two flavours of the same visual. With Copilot on, the Narrative visual writes prose about the page or selected visuals and can take a custom prompt, so you can ask for two sentences for Dana about 2025 revenue and the top category. It is regenerated when filters change, which also means the wording can change between refreshes and the adjectives can be stronger than the data supports. With Copilot off you get the classic Smart narrative: rule-based sentences plus custom values, where you add a measure under a name and insert it into text you write yourself. That version is deterministic and shows exactly the verified measure. In the lab you build the Copilot version on the executive page, then add the YoY and top category as custom values so that the two headline numbers are yours even if the prose is Copilot's. That hybrid is a sensible production pattern: AI for the words, verified measures for the numbers."
+  },
+  {
+   "type": "code",
+   "title": "AI functions on return reasons (Fabric notebook, pandas)",
+   "language": "Python",
+   "code": "# Fabric runtime 1.3+; names as of 2026 — check the current docs.\n# import synapse.ml.aifunc as aifunc   # loads the .ai accessor\nimport pandas as pd\ndf = pd.read_csv(\"/lakehouse/default/Files/complaints.csv\")\nreasons = [\"Wrong size\", \"Changed mind\", \"Defective\",\n           \"Not as described\", \"Arrived late\", \"Duplicate order\"]\ndf[\"AI_Reason\"] = df[\"ComplaintText\"].ai.classify(*reasons)\ndf[\"Sentiment\"] = df[\"ComplaintText\"].ai.analyze_sentiment()\ndf[\"Text_ES\"] = df[\"ComplaintText\"].ai.translate(\"spanish\")\ndf[\"Reply\"] = df[\"ComplaintText\"].ai.generate_response(\n    \"Write a one-sentence apology naming the product\")\nacc = (df[\"AI_Reason\"] == df[\"KnownReason\"]).mean()\nprint(f\"accuracy {acc:.1%} on {len(df)} complaints\")",
+   "explain": [
+    "One call per column; each row is a model request billed in CUs",
+    "classify takes the label list; unknown labels never appear",
+    "Compare to KnownReason: the lab expects roughly 80–95%",
+    "PySpark has the same functions with input_col/output_col arguments"
+   ],
+   "caption": "Dataflow Gen2 exposes the same AI transforms from the ribbon on Fabric capacity; the notebook version is easier to measure.",
+   "notes": "AI functions are the quiet workhorse of this module. In a Fabric notebook the pandas accessor dot ai gives you classify, analyze sentiment, translate, summarise, extract, fix grammar, similarity and generate response, each applied to a text column and each row costing a model call that is billed to your capacity in capacity units. The code shows the four we use. Classify takes the list of allowed labels, which matters: the function can only return one of your six reasons, so it never invents a seventh. The accuracy line is the point of the lab: fifty complaint texts with the reason we know, so you get a real percentage rather than a feeling. Expect roughly eighty to ninety-five percent; some complaints genuinely fit two reasons. The function names and the import line are correct as of 2026 but this library moves; the lab tells students to check the current documentation if an import fails. Dataflow Gen2 has the same transforms under an AI group on the ribbon, which is the no-code path."
+  },
+  {
+   "type": "table",
+   "title": "Configuring a Fabric data agent over the Meridian model",
+   "headers": [
+    "Setting",
+    "What you enter",
+    "Meridian example"
+   ],
+   "rows": [
+    [
+     "Data sources",
+     "Up to several lakehouses, warehouses, KQL databases or semantic models",
+     "Meridian Enterprise Model (semantic model)"
+    ],
+    [
+     "Selected tables",
+     "Only the tables the agent may query",
+     "Sales, Returns, Products, Stores, Customers, Dates, _Measures"
+    ],
+    [
+     "Agent instructions",
+     "Business rules and vocabulary, in plain text",
+     "Revenue = Total Revenue. FY starts 1 Oct. Default to OrderDate."
+    ],
+    [
+     "Data source instructions",
+     "Rules for one source",
+     "Return rate = Return Count ÷ Line Count, never ÷ Order Count"
+    ],
+    [
+     "Example queries",
+     "Question + the DAX/SQL that answers it (per source type; check which support them)",
+     "'2025 revenue by category' → the verified DEFINE query"
+    ],
+    [
+     "Test and publish",
+     "Ask the five test questions; publish; share with the BI team group",
+     "snippets/data_agent_questions.md"
+    ]
+   ],
+   "caption": "Data agents were called AI skills until 2025. Creation: workspace → New item → Data agent. Requires F2+ capacity and the Copilot tenant switch.",
+   "notes": "A data agent is Copilot you configure rather than Copilot you use. You create one as a workspace item, attach data sources, which can be lakehouses, warehouses, KQL databases and semantic models, and then do the three things in the middle rows. Selected tables narrows what it may touch. Agent instructions are plain-text business rules that apply across sources, the same sentences you wrote in Prep data for AI. Data source instructions apply to one source, which is where you put the return-rate definition. Example queries pair a question with the query that answers it, which teaches the agent your patterns; which source types accept them has changed between releases, so the lab says to check. Then you test with questions whose answers you know and publish to a group. The lab's five questions and expected answers are in the snippet, and the deliverable includes a failure log, because the failures teach you what instruction to add next."
+  },
+  {
+   "type": "quiz",
+   "question": "Tomás wants the six return reasons as a chart on a Copilot-generated Returns page. Copilot produced a pie chart with six slices and the title 'Count of ReturnID by Reason'. Which critique is correct according to the Level 1 Module 10 checklist?",
+   "options": [
+    "Accept it; six slices is within the pie chart limit",
+    "Replace with a sorted horizontal bar chart and an insight title such as 'Wrong size causes 34.8% of returns'",
+    "Replace with a donut chart to show the total in the middle",
+    "Keep the pie but add data labels for every slice"
+   ],
+   "answer": 1,
+   "explanation": "Pies with more than three or four slices are hard to compare; the checklist says sorted bars with an axis from zero and a title that states the finding. Wrong size is 4,499 of 12,937 returns, 34.8%.",
+   "notes": "Thirty seconds. The number in option B is computed from returns.csv: 4,499 Wrong size returns out of 12,937, which is 34.8 percent, and it also appears in REFERENCE_NUMBERS as the most common reason. The point of the question is that generated pages consistently fail two checklist items, chart choice for many categories and insight titles, and that the fix is mechanical once you know the checklist. Donut charts, option C, inherit every weakness of the pie. Data labels, option D, make a six-slice pie readable but not comparable. If someone defends the pie because Copilot chose it, that is the exact reflex this module is trying to retire."
+  },
+  {
+   "type": "section",
+   "number": 5,
+   "title": "Limits, hallucination and governance of AI",
+   "kicker": "Sam's questions: where does the data go, who can use it, what does it cost, how do we know what it said",
+   "notes": "The last content section is Sam's. Governance of AI features has four parts in Fabric: the tenant settings that control who can use what and where data may be processed; information protection, because sensitivity labels and row-level security still apply to what Copilot can see and say; auditing, because Copilot interactions appear in the activity log; and cost, because every Copilot call and every AI function row consumes capacity units. We also state the limits plainly: Copilot is non-deterministic, it reasons over metadata, it can hallucinate, and it does not know Meridian's business rules unless you wrote them down. Then the big idea, which is the module in one sentence."
+  },
+  {
+   "type": "diagram_layers",
+   "title": "Four layers of AI governance in Fabric",
+   "layers": [
+    {
+     "label": "Tenant settings",
+     "items": [
+      "Copilot switch",
+      "Geo processing",
+      "Security-group scope",
+      "Per-workload switches"
+     ]
+    },
+    {
+     "label": "Information protection",
+     "items": [
+      "Sensitivity labels inherited",
+      "RLS and OLS still apply",
+      "DLP policies",
+      "Labelled data stays labelled"
+     ]
+    },
+    {
+     "label": "Auditing",
+     "items": [
+      "Activity log: Copilot events",
+      "Admin scan API",
+      "Who asked what, when",
+      "Retain per policy"
+     ]
+    },
+    {
+     "label": "Cost and capacity",
+     "items": [
+      "CUs per request",
+      "Capacity metrics app",
+      "Fabric Copilot capacity",
+      "Throttling on small SKUs"
+     ]
+    }
+   ],
+   "notes": "Top layer is the one you met in section one: tenant switches, geographic processing, and scoping each switch to a security group, so that the BI team can pilot before the whole company gets a Copilot button. Second layer is information protection, and the message is reassuring: Copilot runs as the user, so row-level security and object-level security apply to everything it retrieves, and sensitivity labels on the model flow to anything it produces. What it cannot do is protect against a user asking it to summarise data they are already allowed to see. Third layer is auditing: Copilot interactions are recorded in the unified audit log and surface through the activity events API from Module 7, so Sam can report who used it and how much. Fourth layer is cost. Every Copilot request and every AI function row consumes capacity units, visible in the capacity metrics app from Module 8; on a small SKU heavy use throttles everything else on that capacity, which is why some tenants route all Copilot use to a dedicated Fabric Copilot capacity."
+  },
+  {
+   "type": "table",
+   "title": "Limits you should say out loud to stakeholders",
+   "headers": [
+    "Limit",
+    "What it means for Meridian",
+    "Mitigation"
+   ],
+   "rows": [
+    [
+     "Non-deterministic",
+     "The same prompt can give different DAX on Tuesday",
+     "Save reviewed measures; never regenerate in production"
+    ],
+    [
+     "Metadata-bound",
+     "Unnamed, undescribed objects are invisible or misused",
+     "Prep data for AI; descriptions; AI schema"
+    ],
+    [
+     "Hallucination",
+     "Invented columns, wrong filter context, plausible wrong totals",
+     "Review order; compare to REFERENCE_NUMBERS"
+    ],
+    [
+     "No business rules",
+     "Does not know FY starts 1 Oct or ABC is 70/90",
+     "AI instructions; descriptions; data agent instructions"
+    ],
+    [
+     "Language and region",
+     "Best in English; data may leave the region",
+     "Geo setting decided by legal, not by BI"
+    ],
+    [
+     "Capacity cost",
+     "CUs per call; small SKUs throttle",
+     "Pilot group; monitor; Copilot capacity"
+    ],
+    [
+     "Preview churn",
+     "Names and buttons change monthly",
+     "Teach the idea, not the label; check docs"
+    ]
+   ],
+   "notes": "This table is what you say to Dana before the rollout, so that nobody is surprised later. Non-determinism: ask twice and you may get two different measures, which is why the rule is to review once, save, and never let production depend on live regeneration. Metadata-bound: Copilot knows what you told it. Hallucination: covered in section three. No business rules: the fiscal year and the ABC thresholds are Meridian facts, and the only way the AI knows them is if you wrote them in AI instructions or descriptions. Language and region: English works best, and whether data may be processed in another region is a legal decision that Sam makes with the privacy team. Cost: a pilot group and monitoring before a wide rollout. Preview churn: this module itself will be partly out of date within a year, and that is fine as long as you teach the idea rather than the button."
+  },
+  {
+   "type": "big_idea",
+   "text": "Every AI-generated number is a hypothesis. It becomes a fact when it matches a number you can defend.",
+   "attribution": "Meridian BI standards, section 9 (Module 8)",
+   "notes": "Pause on this slide. It is the module in one sentence, and it is written into the BI standards document the students drafted in Module 8. The practical form is the testing discipline the lab enforces: before any Copilot measure is saved, evaluate it for one period, one total and one month and compare to REFERENCE_NUMBERS or to a measure you built by hand; before any generated page is published, check every number against a visual of your own; before any AI classification is used, compute accuracy on labelled rows; before any data agent is shared, run its test questions. None of this is slower than writing the DAX yourself when the AI gets it right, and all of it is faster than explaining to Lena why the board saw a growth rate of 2.67 percent."
+  },
+  {
+   "type": "quiz",
+   "question": "[DP-600 style] Sam wants Copilot available only to the BI team during a pilot, with usage visible in audit logs and billing isolated from the Prod capacity. Which combination achieves this?",
+   "options": [
+    "Give the BI team Pro licences and turn off export",
+    "Scope the Copilot tenant setting to the BI team security group, review Copilot events in the activity log, and designate a separate Fabric Copilot capacity",
+    "Publish the model to a PPU workspace and enable Copilot there",
+    "Add a sensitivity label 'Pilot' to the semantic model"
+   ],
+   "answer": 1,
+   "explanation": "Tenant settings can be scoped to security groups; Copilot interactions are logged as activity events; the Fabric Copilot capacity setting routes Copilot consumption to one designated capacity.",
+   "notes": "Forty-five seconds. This is written in the style of DP-600's administer and govern domain. Option B is the only one that addresses all three requirements: the security-group scope on the tenant setting limits who, the activity log provides the audit trail through the same API students used in Module 7, and the Fabric Copilot capacity designation isolates billing. Option A has nothing to do with Copilot. Option C fails because PPU does not support Copilot at all. Option D is a label, which governs information protection, not feature access. If time allows, ask what the pilot's exit criteria should be; a good answer mentions the accuracy and review metrics from the lab rather than a count of prompts."
+  },
+  {
+   "type": "lab",
+   "title": "Lab 9: Prepare, generate, review",
+   "summary": "Prepare the Meridian model for Copilot, draft measures and a report page with Copilot (or review the provided outputs), find the three planted errors, build a narrative, classify 50 complaints with an AI function, and configure a data agent.",
+   "tasks": [
+    "A: descriptions (script), synonyms, 5 verified answers, AI data schema",
+    "B: Copilot DAX for category share and cohort retention; review and fix; find 3 planted errors in 8 measures",
+    "C: generate a Returns overview page; critique with the Module 10 checklist; rebuild",
+    "D: narrative visual on the executive page with YoY and top category as custom values",
+    "E: notebook or Dataflow Gen2: classify complaints.csv into 6 reasons; compute accuracy",
+    "F: data agent with 5 test questions; document failures"
+   ],
+   "duration": "90 min",
+   "deliverable": "Meridian-L3-M09.pbip + notebook + data agent",
+   "files": "snippets/ (copilot_outputs.md, add_descriptions.csx, complaints.csv, data_agent_questions.md)",
+   "notes": "Hand off to the lab. Say clearly that every part has a fallback for students without Copilot capacity: the snippets folder has eight Copilot-generated measures and a generated page description, and three of the measures are wrong in the ways we discussed. Students with capacity generate their own and also review the provided ones, because the review is the skill. Checkpoint numbers come from REFERENCE_NUMBERS and from values computed from the shared CSVs by the same method, stated at each checkpoint. Part E needs a Fabric notebook or Dataflow Gen2; without capacity, students classify ten complaints by hand and compute accuracy the same way, which is a surprisingly good discussion. The deliverable is the pbip plus the notebook and the data agent definition; the capstone in Module 10 requires the prepared model."
+  },
+  {
+   "type": "summary",
+   "bullets": [
+    "Six AI features, one question each; Copilot needs F2+/P1+ capacity and the tenant switches",
+    "Copilot reasons over metadata: descriptions, synonyms, AI data schema and verified answers",
+    "Prompt as a specification: grain, date column, existing measure names, the ratio, a test query",
+    "Review in order: objects exist, one known period, the total row, one month, then read the DAX",
+    "Generated pages and narratives are drafts; critique with the Module 10 checklist, verify numbers",
+    "Governance: scoped tenant settings, labels and RLS still apply, activity log, CUs on the metrics app"
+   ],
+   "notes": "Six takeaways. The feature map and its requirements, so you can answer which AI thing and whether it will run. Metadata as the lever, so you spend an hour on descriptions before you spend a minute prompting. Prompts as specifications, with the four patterns from section three. The review order, which is the habit we most want to survive this course. Generated pages as drafts, critiqued with a checklist you already own. And governance with Sam's four layers. If a student remembers only one thing, make it the big idea: an AI number is a hypothesis until it matches a number you can defend."
+  },
+  {
+   "type": "resources",
+   "links": [
+    {
+     "label": "Microsoft Learn: Copilot for Power BI overview and requirements",
+     "url": "https://learn.microsoft.com/power-bi/create-reports/copilot-introduction"
+    },
+    {
+     "label": "Microsoft Learn: Prepare your data for AI (Prep data for AI)",
+     "url": "https://learn.microsoft.com/power-bi/create-reports/copilot-prepare-data-ai"
+    },
+    {
+     "label": "Microsoft Learn: Copilot in the DAX query view",
+     "url": "https://learn.microsoft.com/power-bi/transform-model/dax-query-view"
+    },
+    {
+     "label": "Microsoft Learn: AI functions in Fabric",
+     "url": "https://learn.microsoft.com/fabric/data-science/ai-functions/overview"
+    },
+    {
+     "label": "Microsoft Learn: Fabric data agents",
+     "url": "https://learn.microsoft.com/fabric/data-science/concept-data-agent"
+    },
+    {
+     "label": "Microsoft Learn: Copilot tenant settings and privacy",
+     "url": "https://learn.microsoft.com/fabric/fundamentals/copilot-fabric-overview"
+    }
+   ],
+   "notes": "Six links, all on Microsoft Learn, because that is the only source that keeps up with monthly changes. The first two cover requirements and the Prep data for AI feature. The DAX query view page documents the Copilot integration and the Update model with changes workflow. The AI functions overview lists the current function names and the import required by the runtime you are on; check it before running the Part E notebook. The data agent page covers supported sources and which accept example queries. The last link is the Fabric Copilot overview with the tenant settings and the privacy and data processing statements that Sam will want to read. If a URL has moved, search Learn for the page title; the titles are more stable than the paths."
+  },
+  {
+   "type": "closing",
+   "title": "Next: Module 10, the Level 3 capstone",
+   "text": "Bring the prepared model. The capstone requires descriptions, synonyms and verified answers on the certified Meridian model, and a review log for every AI-generated artefact you kept.",
+   "notes": "That is Module 9. Save the pbip at the end of the lab as Meridian-L3-M09 because the capstone opens it. The capstone brief grades the Copilot-prepared model as one of its items and asks for a review log, which is simply the checkpoint table from this lab extended to anything else the AI drafted. Before next session, read the capstone brief and rubric so you can plan the architecture document. Thank you; stay for the lab."
+  }
+ ]
+}

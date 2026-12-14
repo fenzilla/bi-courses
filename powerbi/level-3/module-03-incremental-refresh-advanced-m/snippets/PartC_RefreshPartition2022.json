@@ -1,0 +1,13 @@
+{
+  "refresh": {
+    "type": "full",
+    "applyRefreshPolicy": false,
+    "objects": [
+      {
+        "database": "Meridian-L3-M03",
+        "table": "Sales",
+        "partition": "2022"
+      }
+    ]
+  }
+}

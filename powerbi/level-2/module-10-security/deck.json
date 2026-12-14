@@ -1,0 +1,751 @@
+{
+  "course": "powerbi",
+  "courseTitle": "Power BI",
+  "level": 2,
+  "module": 10,
+  "title": "Security",
+  "subtitle": "Row-level security, object-level security, labels and the workspace bypass",
+  "icon": "FaUserShield",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 10. Last week you made the Meridian model fast; this week you make it safe to share. Sam Kowalczyk has a simple-sounding requirement: regional managers see their region, store managers see their store and their team, and the executives see everything. Nobody should be able to get around that by exporting, by opening the file, or by being added to the workspace for convenience. Power BI gives us several layers to meet that requirement, and most of the lecture is about the one you will build yourself: row-level security. We finish with the layers around it, object-level security, sensitivity labels and auditing, and with an honest list of what row-level security does not do. Everything we cover is tested heavily in PL-300."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "The security layers",
+        "Row-level security fundamentals",
+        "Advanced RLS patterns: hierarchies and many-to-many",
+        "Publishing: roles, members and the workspace bypass",
+        "Beyond rows: OLS, masking, labels and audit",
+        "Lab 10"
+      ],
+      "notes": "Six parts in about sixty-five minutes. We start with the map: six layers of security, so you can place every later topic. Part two is row-level security proper: roles, DAX filters, how they travel through relationships, and static versus dynamic roles. Part three handles the harder patterns Meridian actually needs, a manager hierarchy with PATHCONTAINS and users who belong to several regions. Part four moves to the service: assigning members, testing as a role, and the bypass rule that catches most teams out. Part five covers object-level security, column masking, sensitivity labels and auditing. Then the lab, where you build three roles and publish them."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "The security layers",
+      "kicker": "Six places a Meridian number can be protected, from the tenant down to the credential",
+      "notes": "Security in Power BI is not one feature. It is a stack. When Sam says 'lock it down', the first question is which layer does the job. Who can enter the workspace is one layer; who may see which rows is another; whether an exported file stays protected is a third. Students often reach for row-level security for everything and then wonder why a workspace member sees all data. Keep this map in mind through the whole module: every later slide belongs to one of these six layers, and the lab exercises three of them."
+    },
+    {
+      "type": "diagram_layers",
+      "title": "Six layers, top to bottom",
+      "layers": [
+        {
+          "label": "Tenant and workspace roles",
+          "items": [
+            "Fabric admin settings",
+            "Admin / Member / Contributor / Viewer"
+          ]
+        },
+        {
+          "label": "App audiences and sharing",
+          "items": [
+            "Who can open which report",
+            "Build permission"
+          ]
+        },
+        {
+          "label": "Row-level security (RLS)",
+          "items": [
+            "Which rows a user sees",
+            "DAX filters per role"
+          ]
+        },
+        {
+          "label": "Object-level security (OLS)",
+          "items": [
+            "Which tables and columns exist for a role"
+          ]
+        },
+        {
+          "label": "Sensitivity labels and DLP",
+          "items": [
+            "Purview classification",
+            "Export protection"
+          ]
+        },
+        {
+          "label": "Data source credentials",
+          "items": [
+            "Gateway, stored credentials, SSO"
+          ]
+        }
+      ],
+      "notes": "Read the stack from the top. Tenant settings and workspace roles decide who can get into the room at all, and in which capacity. App audiences and sharing decide which reports a person can open, and Build permission decides whether they can create their own content on the model. Row-level security, our main topic, filters rows inside a semantic model per user. Object-level security removes whole tables or columns for a role. Sensitivity labels classify an item and, with Purview, keep protection attached when data leaves Power BI as an Excel file. At the bottom, data source credentials decide what the semantic model itself is allowed to read. For Meridian: Sam controls layers one, five and six; you build layers three and four; Marcus's team manages app audiences."
+    },
+    {
+      "type": "cards",
+      "title": "Workspace roles decide more than access",
+      "cards": [
+        {
+          "icon": "FaUserShield",
+          "heading": "Admin",
+          "text": "Everything, including deleting the workspace and managing roles. Not subject to RLS."
+        },
+        {
+          "icon": "FaUsers",
+          "heading": "Member",
+          "text": "Publish, edit, share, add Contributors and Viewers. Not subject to RLS."
+        },
+        {
+          "icon": "FaCogs",
+          "heading": "Contributor",
+          "text": "Publish and edit content, no sharing by default. Not subject to RLS."
+        },
+        {
+          "icon": "FaEye",
+          "heading": "Viewer",
+          "text": "Read and interact only. RLS and OLS apply. This is where consumers belong."
+        }
+      ],
+      "notes": "Four workspace roles, and three of them share a property that matters enormously for this module: Admins, Members and Contributors have edit permission on every semantic model in the workspace, and anyone who can edit a model can see all of its data. Row-level security does not apply to them. Only Viewers, and people who reach the content through an app, are filtered. We will come back to this in Part four with a warning slide, but hear it now, because it shapes how you design the Meridian workspace: analysts who build are Members; the regional and store managers who consume must be Viewers or app audience members, never Members."
+    },
+    {
+      "type": "bullets",
+      "title": "What row-level security is, and is not",
+      "bullets": [
+        "A set of named roles stored in the semantic model",
+        "Each role holds DAX filter expressions on one or more tables",
+        "Users and groups are assigned to roles in the service after publishing",
+        "Filters run inside every query for role members, like an invisible slicer",
+        "RLS protects data for readers of the published model only",
+        "It does not protect the .pbix file, and it does not hide columns"
+      ],
+      "callout": {
+        "heading": "Meridian requirement",
+        "text": "Catherine King (Regional Manager, West) must see $9,223,765.26, never the $50,613,219.96 total. That is a row problem, so RLS is the layer.",
+        "icon": "FaLock"
+      },
+      "notes": "A precise definition before we build anything. Row-level security is metadata in the semantic model: one or more roles, each with DAX expressions that return TRUE or FALSE for each row of a table. When a member of a role queries the model, the engine adds those filters to every query, so the user cannot see or aggregate rows that fail the filter. Membership is assigned in the service, not in Desktop. The definition also says what RLS is not. It does not protect the file itself, because Desktop only simulates roles. It does not remove columns, which is object-level security. And it does nothing for people with edit rights. In the callout, the Meridian requirement is about rows, so RLS is correct."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Row-level security fundamentals",
+      "kicker": "Roles, filter expressions and how they travel through the model",
+      "notes": "Now the mechanics. We will define a role, write a filter, watch it propagate through relationships, and compare the two ways to decide who sees what: hard-coded static roles and dynamic roles that read the signed-in user. By the end of this section you can explain exactly why a filter on Stores also filters Sales and Employees, and why a filter on Employees does not filter Stores. That single idea, filter direction, is the source of most RLS bugs you will ever debug."
+    },
+    {
+      "type": "bullets",
+      "title": "Roles and filter expressions",
+      "bullets": [
+        "Modeling → Manage roles creates a role and picks the tables to filter",
+        "A filter is a DAX boolean expression evaluated per row of that table",
+        "Simple: [Region] = \"West\"   Complex: VAR ... RETURN ... with IN",
+        "A table with no filter in a role is unrestricted for that role",
+        "A role with no filters at all grants every row",
+        "Users in several roles see the union (OR) of their roles"
+      ],
+      "notes": "In Desktop, Modeling, Manage roles. You create a role, select a table and enter a DAX expression that must return TRUE or FALSE for each row of that table. Recent releases open a point-and-click filter builder first; for anything beyond a single equality you switch to the DAX editor. Three rules to memorise. One: a table that has no filter in a role is completely visible to that role, so filter the dimension that matters and let relationships do the rest. Two: a role with no filters at all is legitimate; it is how you grant full access explicitly, and the lab builds one called Executive. Three: if a user belongs to several roles, the filters combine with OR, never AND. A member of a restrictive role and an unrestricted role sees everything."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "A filter on Stores travels to the many side",
+      "boxes": [
+        {
+          "icon": "FaStore",
+          "label": "Stores",
+          "text": "Role filter: [Region] = \"West\" (12 of 40 rows)"
+        },
+        {
+          "icon": "FaShoppingCart",
+          "label": "Sales",
+          "text": "Filtered: only West order lines"
+        },
+        {
+          "icon": "FaUndo",
+          "label": "Returns and Targets",
+          "text": "Filtered: related to Stores one-to-many"
+        },
+        {
+          "icon": "FaUsers",
+          "label": "Employees",
+          "text": "Filtered: Stores → Employees is one-to-many too"
+        }
+      ],
+      "caption": "Security filters follow relationships exactly like slicers: from the one side to the many side, single direction by default.",
+      "notes": "Think of a role filter as a permanent slicer that the user cannot remove. It follows the same propagation rules as any other filter. Stores is on the one side of four relationships in the Meridian model: to Sales, Returns, Targets and Employees. A filter on Stores reaches all four, so the West role filters revenue, refunds, targets and staff lists with a single expression. That is the design pattern: put RLS on a small dimension table and let it flow to the facts. What does not happen is the reverse. A filter on Employees, the many side, never travels back up to Stores unless you change the relationship. Hold that thought for Part three."
+    },
+    {
+      "type": "two_column",
+      "title": "Single direction vs both directions",
+      "left": {
+        "heading": "Default: single direction",
+        "bullets": [
+          "Filter flows one side → many side",
+          "Stores filter reaches Sales, Returns, Targets, Employees",
+          "A filter on a fact or on the many side goes nowhere upstream",
+          "Predictable, fast, recommended"
+        ]
+      },
+      "right": {
+        "heading": "Bidirectional security",
+        "bullets": [
+          "Set Cross filter direction = Both on the relationship",
+          "Then tick Apply security filter in both directions",
+          "Without the tick, bidirectional applies to slicers but NOT to RLS",
+          "Adds ambiguity risk and cost (Module 09)"
+        ]
+      },
+      "notes": "Two settings live on a relationship, and students confuse them. Cross filter direction Both makes ordinary filters, slicers and visuals, travel in both directions. On its own it does not change row-level security at all; security filters still only go one side to many side. To make RLS travel backwards you must also tick Apply security filter in both directions, a checkbox that only appears once the direction is Both. Microsoft keeps them separate on purpose, because bidirectional security can create ambiguous paths and slows every query. Our rule for Meridian: avoid it, and when a filter needs to reach a table it cannot, write a second filter directly on that table instead. The lab shows both options so you can judge."
+    },
+    {
+      "type": "compare",
+      "title": "Static vs dynamic roles",
+      "left_heading": "Static role",
+      "right_heading": "Dynamic role",
+      "rows": [
+        [
+          "Who sees what",
+          "Hard-coded in the filter: [Region] = \"West\"",
+          "Decided at query time from the signed-in user"
+        ],
+        [
+          "Number of roles",
+          "One per audience: five regions, five roles",
+          "One role for everyone, plus a security table"
+        ],
+        [
+          "Change of manager",
+          "Edit the model and republish",
+          "Edit a row in the security table and refresh"
+        ],
+        [
+          "Key function",
+          "None",
+          "USERPRINCIPALNAME(), rarely USERNAME()"
+        ],
+        [
+          "Testing",
+          "View as role",
+          "View as role + Other user (type the email)"
+        ],
+        [
+          "Best for",
+          "Fixed external audiences, few slices",
+          "Managers, sales teams, anything per person"
+        ]
+      ],
+      "notes": "A static role writes the answer into the filter. West Only means Region equals West, full stop. It is simple, obvious when you read it, and perfectly right for a fixed audience such as an auditor who only ever sees one region. It does not scale: five regions means five roles, and when Catherine King moves from West to East, someone edits the model and republishes. A dynamic role flips this around. One filter asks who is signed in, with USERPRINCIPALNAME, looks that person up in a security table, and returns their rows. Changing access is a data change, not a model change. Use USERPRINCIPALNAME, which returns the email-style user principal name in both Desktop and the service; USERNAME returns DOMAIN backslash user in Desktop, which breaks local testing."
+    },
+    {
+      "type": "code",
+      "title": "The security table pattern, with an All value",
+      "language": "dax",
+      "code": "// Role: Region Manager, table: Stores\n// 'Security Region Access' (Email, Region) is loaded\n// and left DISCONNECTED from the model.\nVAR userRegions =\n    CALCULATETABLE (\n        VALUES ( 'Security Region Access'[Region] ),\n        'Security Region Access'[Email] = USERPRINCIPALNAME ()\n    )\nRETURN\n    IF (\n        \"All\" IN userRegions,\n        TRUE (),\n        Stores[Region] IN userRegions\n    )",
+      "explain": [
+        "userRegions = the Region values on this user's rows",
+        "Marcus and Dana have the row Region = All",
+        "IN handles a user with several regions (many-to-many)",
+        "Unknown email: empty set, so FALSE: fails closed",
+        "No relationship needed, no bidirectional filtering"
+      ],
+      "notes": "This is the exact expression you write in the lab. The security table has seven rows: five regional managers mapped to their region, and Marcus and Dana mapped to the literal value All. It is loaded but related to nothing. The filter is evaluated per Stores row. CALCULATETABLE with the equality on Email returns the set of regions for the signed-in user. If that set contains All, every store passes. Otherwise a store passes when its Region is in the set, which also handles a manager with two regions. A user who is not in the table gets an empty set, both tests are false, and they see nothing: fail closed, which is what security should do. The OR we promised is the IF: All, or the match. Why not a LOOKUPVALUE? It errors when a user has more than one row."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: a static role and View as",
+      "steps": [
+        "Modeling → Manage roles → New, name it West Only",
+        "Select Stores, switch to the DAX editor, enter [Region] = \"West\"",
+        "Validate with the check mark, Save",
+        "Modeling → View as, tick West Only, OK",
+        "Read the Total Revenue card and the Employees table",
+        "Stop viewing from the yellow banner",
+        "Repeat with Other user ticked to simulate an email"
+      ],
+      "watch_for": [
+        "Revenue drops from $50,613,219.96 to $9,223,765.26",
+        "Employees list shrinks to West staff without any filter on Employees",
+        "The banner says exactly which role and user you are simulating",
+        "View as is a simulation: the file still contains all rows"
+      ],
+      "notes": "Perform this live and slowly. Create the role, then the filter, then View as. The two numbers on the watch list come straight from the reference numbers: total revenue is 50,613,219.96 and West is 9,223,765.26. Point at the Employees table when it shrinks: nobody filtered Employees, the Stores filter travelled there through the relationship. Then show Other user: type catherine.king at meridianoutfitters.example and explain that USERPRINCIPALNAME now returns that string, which is how you test dynamic roles without five test accounts. End by stopping the simulation and saying out loud that the file still holds every row; View as changes what you see, not what is stored. Students repeat all of this in Lab Parts A and B."
+    },
+    {
+      "type": "quiz",
+      "question": "A role filters Stores with [Region] = \"West\". Stores → Sales is one-to-many, single direction. Employees → Stores is many-to-one (Employees is the many side). For a role member, which tables are filtered?",
+      "options": [
+        "Stores only",
+        "Stores and Sales only",
+        "Stores, Sales and Employees",
+        "Every table in the model"
+      ],
+      "answer": 2,
+      "explanation": "Filters flow from the one side to the many side. Stores is the one side of both relationships, so Sales and Employees are filtered. Products, Customers and Dates are untouched.",
+      "notes": "This is the propagation question, and it appears on PL-300 in several disguises. Walk through it: Stores is filtered directly. Sales sits on the many side of Stores, so it is filtered. Employees also sits on the many side of its relationship with Stores, so it is filtered too. Products, Customers and Dates have no path from Stores, so they are not filtered at all; a member of the role still sees all 343 products in a slicer, but with West-only revenue beside them. If a student answers B they have forgotten that Employees is the many side; if they answer D they think RLS filters everything, which it never does."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Advanced RLS patterns",
+      "kicker": "Manager hierarchies, the direction problem, and many-to-many security tables",
+      "notes": "Meridian's second requirement is harder: a store manager sees their own store and their team, and if a regional manager is given the same role, they should see every store beneath them. That is a parent-child hierarchy problem, and DAX has PATH functions for it. We will build the filter on Employees, discover that it does not reach Stores or Sales, understand exactly why, and then fix it the recommended way. We close with security tables where one person maps to several things."
+    },
+    {
+      "type": "code",
+      "title": "Hierarchy RLS: a manager sees their subtree",
+      "language": "dax",
+      "code": "// Module 01 calculated column on Employees:\nPath = PATH ( Employees[EmployeeID], Employees[ManagerID] )\n// e.g. Heidi Lee (S001) = \"E0001|E0002|E0003|E0008\"\n\n// Role: Store Manager, table: Employees\nPATHCONTAINS (\n    Employees[Path],\n    LOOKUPVALUE (\n        Employees[EmployeeID],\n        Employees[Email], USERPRINCIPALNAME ()\n    )\n)",
+      "explain": [
+        "PATH builds the pipe-separated chain of managers",
+        "LOOKUPVALUE turns the signed-in email into an EmployeeID",
+        "PATHCONTAINS is TRUE for every row whose chain includes me",
+        "Heidi sees 6 rows: herself and her five S001 staff",
+        "Catherine King (E0003) sees all 12 West store teams"
+      ],
+      "notes": "The Employees table has a self-referencing ManagerID. In Module 01 you added a Path column with PATH, which writes the chain from the CEO down to each person as pipe-separated IDs. Heidi Lee, who manages store S001, has the path E0001, E0002, E0003, E0008: Dana, Marcus, Catherine, Heidi. The role filter looks up the signed-in user's EmployeeID from their email and keeps every Employees row whose Path contains that ID. For Heidi that is herself and her five staff, six rows. For Catherine King it is every employee in the twelve West stores, and for Marcus it is the whole company below him. Use PATHCONTAINS rather than CONTAINSSTRING, which would match E001 inside E0012. This expression is correct, and, as the next slide shows, insufficient."
+    },
+    {
+      "type": "bullets",
+      "title": "The direction problem",
+      "bullets": [
+        "Employees[StoreID] → Stores[StoreID] is many-to-one: Employees is the many side",
+        "A filter on Employees does not flow upstream to Stores",
+        "So Sales, Returns and Targets stay unfiltered: Heidi still sees $50,613,219.96",
+        "Fix 1: Cross filter Both + Apply security filter in both directions",
+        "Fix 2 (preferred): write a second filter directly on Stores",
+        "Rule: always filter the table that the facts hang off"
+      ],
+      "callout": {
+        "heading": "Why not just go bidirectional?",
+        "text": "It works, but it couples security to a relationship setting anyone can change later, and Module 09 showed the ambiguity and cost of bi-di paths.",
+        "icon": "FaExclamationTriangle"
+      },
+      "notes": "Switch to View as with Heidi's email and the Employees table shows six rows, which feels like success until you look at the revenue card: still the full fifty million. The relationship from Employees to Stores runs many-to-one with Employees on the many side, and security filters only travel from one to many. So Stores is untouched, and therefore so is every fact table that hangs off Stores. Two fixes. The first is to make the relationship bidirectional and tick Apply security filter in both directions; it works and you should know it exists. The second, which we prefer, is to filter Stores directly with an expression that computes the manager's set of stores. Keep the model single-direction and make the security self-contained."
+    },
+    {
+      "type": "code",
+      "title": "Filter Stores directly from the subtree",
+      "language": "dax",
+      "code": "// Role: Store Manager, table: Stores\nVAR me =\n    LOOKUPVALUE (\n        Employees[EmployeeID],\n        Employees[Email], USERPRINCIPALNAME ()\n    )\nRETURN\n    Stores[StoreID]\n        IN CALCULATETABLE (\n            VALUES ( Employees[StoreID] ),\n            FILTER ( ALL ( Employees ),\n                PATHCONTAINS ( Employees[Path], me ) )\n        )",
+      "explain": [
+        "me = the signed-in user's EmployeeID",
+        "FILTER(ALL(Employees), ...) = my whole subtree",
+        "VALUES(Employees[StoreID]) = the distinct stores in it",
+        "A Stores row passes if its StoreID is in that set",
+        "Stores → Sales/Returns/Targets then filter normally"
+      ],
+      "caption": "Heidi Lee: S001 only, revenue $772,687.47. Catherine King: 12 West stores, $9,223,765.26. Marcus: all 40 stores.",
+      "notes": "Same role, second table. The variable me is the user's EmployeeID. FILTER over ALL Employees with PATHCONTAINS gives the subtree; we use ALL so the expression does not depend on whether the role's own Employees filter has already been applied. VALUES collapses the subtree to its distinct StoreIDs, and the Stores row passes if its StoreID is in that set. Now Stores is filtered on the one side, and Sales, Returns and Targets follow. The caption values are the lab checkpoints: Heidi's store S001 is 772,687.47, computed as the sum of LineTotal for that StoreID. Catherine's subtree contains the managers of all twelve West stores, so her total equals the West region figure exactly, a nice internal consistency check. Marcus's subtree covers all forty stores, WEB included."
+    },
+    {
+      "type": "cards",
+      "title": "Many-to-many security tables",
+      "cards": [
+        {
+          "icon": "FaUsers",
+          "heading": "One user, many rows",
+          "text": "Kari Anderson covers Mountain and, temporarily, Central: two rows with her email."
+        },
+        {
+          "icon": "FaExchangeAlt",
+          "heading": "Use IN, not LOOKUPVALUE",
+          "text": "LOOKUPVALUE errors on multiple results. CALCULATETABLE(VALUES(...)) + IN handles any count."
+        },
+        {
+          "icon": "FaProjectDiagram",
+          "heading": "Disconnected beats related",
+          "text": "A related security table needs bi-di security through a bridge. Disconnected needs nothing."
+        },
+        {
+          "icon": "FaKey",
+          "heading": "Groups scale better",
+          "text": "Prefer mapping Entra security groups to roles; use a per-user table only when access is truly individual."
+        }
+      ],
+      "notes": "The security table is many-to-many by nature: one person can have several regions, and one region has several people. If you relate such a table to the model you need a bridge table and bidirectional security filtering, which brings back everything we warned about. Keeping it disconnected and reading it with CALCULATETABLE inside the filter avoids all of that, and the IN operator handles any number of rows per user. LOOKUPVALUE would raise an error the moment Kari gets a second row. One governance note: where the audience is a stable team rather than individuals, assign a Microsoft Entra security group to a role and let the group own membership. Per-user security tables are for genuinely individual access such as managers."
+    },
+    {
+      "type": "steps",
+      "title": "Testing a role properly",
+      "steps": [
+        {
+          "heading": "1. Build a test page",
+          "text": "Card with Total Revenue, a Region table, an Employees table and a Who Am I = USERPRINCIPALNAME() card."
+        },
+        {
+          "heading": "2. View as role",
+          "text": "Modeling → View as, tick the role. Static roles need nothing else."
+        },
+        {
+          "heading": "3. View as Other user",
+          "text": "Tick Other user and type an email from the security table; USERPRINCIPALNAME returns it."
+        },
+        {
+          "heading": "4. Test the edges",
+          "text": "An email with All, an email in two rows, an email not in the table (expect blank), two roles at once (expect union)."
+        },
+        {
+          "heading": "5. Test in the service",
+          "text": "After publishing, Security → role → Test as role. Remember your own account probably has no rows."
+        }
+      ],
+      "notes": "Testing is where RLS projects succeed or fail, so make it systematic. Build one page with the numbers you expect and a card that shows USERPRINCIPALNAME, so you always know who you are simulating. View as with the role alone tests static roles. Ticking Other user lets you type any email; the engine then returns that string from USERPRINCIPALNAME, which is how one analyst can test five regional managers in two minutes. Always test the edge cases: the All users, a user with several rows, a user who does not exist, and two roles together to confirm the union. Finally, after publishing, use Test as role in the service, and do not panic when it shows blank visuals for you: your own email is probably not in the security table."
+    },
+    {
+      "type": "quiz",
+      "question": "You add a Store Manager role with a PATHCONTAINS filter on Employees. In View as, Heidi sees 6 employees but Total Revenue is still $50,613,219.96. Why?",
+      "options": [
+        "PATHCONTAINS does not work inside RLS filters",
+        "Employees is the many side of Employees → Stores, so the filter never reaches Stores or Sales",
+        "USERPRINCIPALNAME() is not available in Desktop",
+        "The Sales table needs its own role filter on every column"
+      ],
+      "answer": 1,
+      "explanation": "Security filters flow one side → many side. Filtering the many side (Employees) leaves Stores and therefore Sales unfiltered. Filter Stores directly or apply security in both directions.",
+      "notes": "This is the lab's Part C moment turned into a question, and it is the single most common RLS bug in the field. Option A is false: PATH functions are ordinary DAX and work in role filters. Option C is false: USERPRINCIPALNAME works in Desktop and returns your Windows or Power BI sign-in, and View as Other user overrides it. Option D is a misunderstanding: you never filter column by column, and you should filter the smallest dimension, not the fact. The correct answer is B, and the fix is either the Stores-side filter we just wrote or bidirectional security filtering."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Publishing and the service",
+      "kicker": "Assigning members, testing as a role, and the bypass that surprises everyone",
+      "notes": "A role with no members does nothing. Once the model is published, membership is managed in the service, on the semantic model's Security page, ideally with security groups. This section also carries the most important warning of the module: workspace Admins, Members and Contributors are not subject to row-level security. We then cover how RLS behaves with DirectQuery and single sign-on, and finish with a clear table of what RLS does and does not protect."
+    },
+    {
+      "type": "steps",
+      "title": "Assigning members in the service",
+      "steps": [
+        {
+          "heading": "1. Publish",
+          "text": "Home → Publish to the Dev workspace. Roles travel with the semantic model."
+        },
+        {
+          "heading": "2. Open Security",
+          "text": "In the workspace, hover the semantic model → More options (…) → Security."
+        },
+        {
+          "heading": "3. Pick the role",
+          "text": "Region Manager, Store Manager and Executive appear on the left; select one."
+        },
+        {
+          "heading": "4. Add members",
+          "text": "Type a user or, better, a Microsoft Entra security group → Add → Save."
+        },
+        {
+          "heading": "5. Test as role",
+          "text": "More options on the role → Test as role. Switch roles from the banner dropdown."
+        },
+        {
+          "heading": "6. Re-publish safely",
+          "text": "Republishing from Desktop keeps role memberships; renaming a role drops them."
+        }
+      ],
+      "notes": "The roles are metadata, so they publish with the model. Membership, however, is set only in the service. In the workspace, hover the semantic model, open More options, then Security. Each role lists its members. Type a user or a Microsoft Entra security group, click Add, then Save. Groups are strongly preferred: when a new regional manager joins, IT adds them to the group and nobody touches Power BI. Test as role opens the report as a member of the role, filtered to your own identity. Two practical notes. Republishing the pbix keeps existing memberships as long as the role names are unchanged. Rename a role in Desktop and its members are gone, which is why Module 11 depends on these exact names."
+    },
+    {
+      "type": "cards",
+      "title": "Warning: who RLS does NOT apply to",
+      "cards": [
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Admin, Member, Contributor",
+          "text": "Edit permission on the model means they see every row, whatever roles they are in."
+        },
+        {
+          "icon": "FaEye",
+          "heading": "Viewers and app consumers",
+          "text": "RLS and OLS apply. Consumers must be Viewers or app audience members."
+        },
+        {
+          "icon": "FaKey",
+          "heading": "Build permission alone",
+          "text": "A Viewer with Build can create reports and use Analyze in Excel, still filtered by RLS."
+        },
+        {
+          "icon": "FaShieldAlt",
+          "heading": "Design consequence",
+          "text": "Separate build workspaces from consumption: publish an app, keep managers out of the workspace."
+        }
+      ],
+      "notes": "This is the slide to photograph. In the service, row-level security applies to users with read access only: Viewers, and people who consume through an app. Admins, Members and Contributors have edit permission on the semantic model, and the engine does not filter anyone who could simply open the model and remove the filter. It does not matter that you also put them in a role; the role is ignored. So the request you will hear, 'just make the managers Members so they can see it', silently disables your security. The design consequence is a separation of concerns: analysts build in the workspace as Members; consumers get an app or Viewer access. Build permission is different: a Viewer with Build can create their own reports and use Analyze in Excel, and RLS still applies to them."
+    },
+    {
+      "type": "bullets",
+      "title": "RLS with DirectQuery and single sign-on",
+      "bullets": [
+        "RLS works on Import, DirectQuery and composite models alike",
+        "In DirectQuery the role filter becomes part of the query sent to the source",
+        "USERPRINCIPALNAME() still works; the lookup may hit the source each time",
+        "SSO (Kerberos, or Microsoft Entra ID for cloud sources) passes the user to the database",
+        "With SSO the source can apply its own row security too: two layers",
+        "Configure SSO on the gateway data source or the cloud connection settings"
+      ],
+      "notes": "Nothing about row-level security requires Import mode. On a DirectQuery table the role filter is translated into a WHERE clause on the generated source query, so the warehouse only ever returns the rows the user may see. Dynamic filters with USERPRINCIPALNAME work too, although a security table in DirectQuery means an extra round trip per query, which is a reason to keep small security tables in Import mode even in a composite model. Single sign-on is a separate mechanism: the gateway, or the cloud connection, forwards the signed-in user's identity to the source, so the database can enforce its own row security, for example SQL Server row-level security policies. You can combine both. Sam owns the gateway configuration; you own the DAX."
+    },
+    {
+      "type": "table",
+      "title": "What RLS does and does not protect",
+      "headers": [
+        "Situation",
+        "RLS applied?",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Viewer opens the report in the service or an app",
+          "Yes",
+          "The normal case"
+        ],
+        [
+          "Viewer exports data from a visual (Excel, CSV)",
+          "Yes",
+          "Only their rows are exported"
+        ],
+        [
+          "Analyze in Excel / Excel Get data from Power BI",
+          "Yes",
+          "Requires Build; still filtered"
+        ],
+        [
+          "Live connection or thin report from Desktop",
+          "Yes",
+          "Filtered as the signed-in user"
+        ],
+        [
+          "Admin, Member or Contributor of the workspace",
+          "No",
+          "Edit permission bypasses roles"
+        ],
+        [
+          "Someone opens the .pbix file in Desktop",
+          "No",
+          "File holders see everything"
+        ],
+        [
+          "Paginated reports on the model",
+          "Yes",
+          "As the viewing user"
+        ]
+      ],
+      "caption": "Rule of thumb: RLS protects every read path through the published model, and nothing outside it.",
+      "notes": "Read this table as two groups. The first group is every path that reads the published semantic model as a specific user: the report itself, export from a visual, Analyze in Excel, Excel's Get data from Power BI, a live-connected thin report, a paginated report. All of them respect RLS, because they all run queries through the engine as that user. The second group is everyone who is not merely reading: workspace roles with edit permission, and anyone who has the physical pbix file. Desktop only simulates roles; the file carries every row. So never email a pbix as a way of sharing a filtered view, and never grant Member to a consumer. If a requirement cannot be met inside these rules, you need a different layer, such as separate models per audience."
+    },
+    {
+      "type": "quiz",
+      "question": "Sam adds the East regional manager to the Region Manager role and also makes him a workspace Member so he can open the report. What does he see?",
+      "options": [
+        "Only East, because the role filter applies",
+        "Everything, because Members bypass RLS",
+        "Nothing, because role and workspace permissions conflict",
+        "East in the report, but everything in Analyze in Excel"
+      ],
+      "answer": 1,
+      "explanation": "Workspace Admins, Members and Contributors have edit permission and are never filtered by RLS. He must be a Viewer or an app audience member for the role to apply.",
+      "notes": "A scenario question of the kind PL-300 loves. The role membership is correct, the workspace role undoes it. As a Member he has edit permission on the semantic model, and the engine does not apply role filters to anyone who could edit the model. He sees all five regions, in the report and in Excel alike, so option D is wrong as well. There is no conflict error; it fails silently in the direction of showing more data, which is the worst way for security to fail. The fix is to remove his Member role and give him Viewer access or an app audience, leaving him in the Region Manager role."
+    },
+    {
+      "type": "section",
+      "number": 5,
+      "title": "Beyond rows",
+      "kicker": "Object-level security, column masking, sensitivity labels, performance and audit",
+      "notes": "Rows are one dimension of access. Sam also wants certain columns, customer email addresses, invisible to regional managers; wants exported files to carry a classification; and wants to know who looked at what. These are object-level security, sensitivity labels and auditing. We also look at what dynamic RLS costs in query time, because a filter that runs in every query is a performance feature as much as a security one."
+    },
+    {
+      "type": "compare",
+      "title": "Object-level security vs row-level security",
+      "left_heading": "RLS",
+      "right_heading": "OLS",
+      "rows": [
+        [
+          "What it hides",
+          "Rows of a table",
+          "Whole tables or columns"
+        ],
+        [
+          "Where you author it",
+          "Desktop: Manage roles",
+          "Tabular Editor or TMDL (not the Manage roles dialog)"
+        ],
+        [
+          "Effect for a restricted user",
+          "Fewer rows; visuals keep working",
+          "The field does not exist; visuals that use it show an error"
+        ],
+        [
+          "Who it applies to",
+          "Viewers and app consumers",
+          "Viewers and app consumers (same bypass rules)"
+        ],
+        [
+          "Meridian use",
+          "Region Manager, Store Manager",
+          "Hide Customers[Email] from Region Manager"
+        ],
+        [
+          "Testing",
+          "View as",
+          "View as: the field disappears from the Data pane"
+        ]
+      ],
+      "notes": "Object-level security is defined on the same roles as RLS but at the metadata level: for members of this role, this table or this column does not exist. It is not visible in the Data pane, cannot be exported, and cannot be reached through Analyze in Excel. Desktop's Manage roles dialog cannot author it; you set it in Tabular Editor, the free version 2 is enough, or in the TMDL definition of the role, which Module 11 will show you inside the project format. The important trade-off is the third row: a visual that references a secured column fails with an error for restricted users rather than quietly going blank. So OLS forces you to design pages per audience, or to keep secured columns off shared pages. The bypass rules are the same: Members see everything."
+    },
+    {
+      "type": "code",
+      "title": "Column masking with a measure: the poor man's OLS",
+      "language": "dax",
+      "code": "Customer Email (masked) =\nVAR isExec =\n    \"All\"\n        IN CALCULATETABLE (\n            VALUES ( 'Security Region Access'[Region] ),\n            'Security Region Access'[Email]\n                = USERPRINCIPALNAME ()\n        )\nVAR email = SELECTEDVALUE ( Customers[Email] )\nRETURN\n    IF ( isExec, email,\n        LEFT ( email, 2 ) & \"*****@\" & \"masked\" )",
+      "explain": [
+        "Reuses the security table: All means executive",
+        "Shows the real value only to executives",
+        "Everyone else sees an*****@masked",
+        "Visuals keep working, unlike OLS",
+        "NOT security: the raw column is still in the model"
+      ],
+      "caption": "Use masking for user experience; use OLS when the column must genuinely be inaccessible.",
+      "notes": "When Tabular Editor is not an option, or when you want a visual to keep working, a measure can mask a value instead of removing the column. This one reads the same security table as the Region Manager role: if the signed-in user has an All row they are an executive and see the real email; otherwise they see the first two characters and a mask. Be clear with stakeholders about what this is. It is a presentation trick. The Customers Email column is still in the model, still visible in the Data pane, still exportable by anyone with Build permission, and a report author can simply drag the real column onto the page. Masking improves the experience for people who should not be staring at personal data; object-level security is what makes the data inaccessible."
+    },
+    {
+      "type": "cards",
+      "title": "Sensitivity labels and endorsement",
+      "cards": [
+        {
+          "icon": "FaShieldAlt",
+          "heading": "Labels come from Purview",
+          "text": "Microsoft Purview Information Protection labels (Public, Internal, Confidential…) applied in Desktop or the service."
+        },
+        {
+          "icon": "FaSitemap",
+          "heading": "Inheritance",
+          "text": "A label on the semantic model flows to reports and dashboards built on it, downstream."
+        },
+        {
+          "icon": "FaFileAlt",
+          "heading": "Export protection",
+          "text": "Excel, PowerPoint and PDF exports carry the label and its encryption; DLP policies can alert or block."
+        },
+        {
+          "icon": "FaCheck",
+          "heading": "Endorsement is not security",
+          "text": "Promoted and Certified tell users which model to trust. They grant no access at all."
+        }
+      ],
+      "notes": "Sensitivity labels are the classification layer. They are defined in Microsoft Purview by your compliance team, licensed through Microsoft 365, and switched on for Power BI by a tenant setting; if the Home ribbon has no Sensitivity button, one of those is missing, and the lab asks you to note it rather than skip silently. A label on the semantic model is inherited by reports built on it, and when someone exports to Excel, PowerPoint or PDF the file carries the label and whatever protection the label defines, such as encryption to the organisation. Data loss prevention policies can detect labelled or sensitive content in semantic models and alert Sam. Finally, endorsement, Promoted and Certified, is often mentioned in the same breath but is about trust and discoverability, not access."
+    },
+    {
+      "type": "bullets",
+      "title": "The performance cost of RLS",
+      "bullets": [
+        "A role filter is injected into every query a member runs: dozens per page",
+        "Simple filters on small dimensions are nearly free",
+        "Iterators over the whole Employees table and string functions run each time",
+        "Cache benefits shrink: results differ per user, so fewer shared hits",
+        "Measure with Performance Analyzer while in View as, then DAX Studio",
+        "Pre-compute mappings (user → StoreID table) so the filter is a plain IN"
+      ],
+      "callout": {
+        "heading": "Meridian example",
+        "text": "The Store Manager filter iterates 255 employees with PATHCONTAINS per query. Fine here; at 25,000 employees, materialise a user-to-store table instead.",
+        "icon": "FaTachometerAlt"
+      },
+      "notes": "Everything Module 09 taught about query cost applies to role filters, multiplied by the number of visuals. A filter on a forty-row Stores table that compares a column to a value costs nothing measurable. A filter that iterates a table with FILTER and ALL and evaluates a string function on every row costs something on every visual for every user in the role. On Meridian's 255 employees you will not notice, and correctness beats elegance here. On an enterprise hierarchy you would pre-compute the mapping in Power Query or at the source: a table of user email to StoreID, refreshed nightly, so the filter becomes a plain IN. Measure it the way you learned last week: Performance Analyzer with View as active, then DAX Studio server timings."
+    },
+    {
+      "type": "two_column",
+      "title": "Auditing: proving who saw what",
+      "left": {
+        "heading": "What you can see",
+        "bullets": [
+          "Fabric admin portal: audit logs via Microsoft Purview",
+          "Activity events: ViewReport, ExportReport, AnalyzeInExcel with the user",
+          "Semantic model Security page: role memberships, now",
+          "Usage metrics report per workspace",
+          "Lineage view: which reports read the secured model"
+        ]
+      },
+      "right": {
+        "heading": "What you cannot see",
+        "bullets": [
+          "Which rows a user actually saw (RLS is not logged row by row)",
+          "History of role membership changes, unless captured by the audit log",
+          "Anything about users who hold the .pbix file",
+          "Query text per user, without XMLA tracing on Premium/Fabric"
+        ]
+      },
+      "notes": "Sam's last question is always 'can we prove it?'. Partly. The Microsoft Purview audit log, reachable from the Fabric admin portal or via PowerShell, records activity events such as viewing a report, exporting, or using Analyze in Excel, with the user and timestamp. Role memberships are visible now on the Security page, and admin APIs can snapshot them for history. Usage metrics show who uses what; lineage shows what depends on the secured model. What you do not get is a row-level log: Power BI records that Catherine viewed the report, not which rows she saw, so the proof of RLS is your role definition plus your tests. And nothing is logged about a pbix file that was emailed around, which is one more reason never to distribute it."
+    },
+    {
+      "type": "quiz",
+      "question": "Sam wants regional managers unable to see or export customer email addresses, while executives keep using the column. Which approach meets the requirement?",
+      "options": [
+        "Hide Customers[Email] in Report view",
+        "A masking measure that shows asterisks for non-executives",
+        "Object-level security on Customers[Email] for the Region Manager role",
+        "A Confidential sensitivity label on the semantic model"
+      ],
+      "answer": 2,
+      "explanation": "Only OLS removes the column from the model for the role, so it cannot be seen, dragged onto a visual, or exported. Hiding and masking are cosmetic; a label classifies but does not filter.",
+      "notes": "Each distractor is a real technique with a real but different purpose. Hiding a column in Report view changes the Data pane for report authors only; Build users and Analyze in Excel see it. A masking measure improves what consumers see on the page but leaves the column in the model and exportable. A sensitivity label classifies the whole item and protects exported files, but every exported row still contains the email. Object-level security is the only one that removes the column for members of the role, meeting both halves of the requirement: cannot see, cannot export. Remember the trade-off: any visual that uses the column errors for restricted users."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 10: Secure the Meridian model",
+      "summary": "Build a static role to learn propagation, then the dynamic Region Manager role on a disconnected security table, the hierarchy Store Manager role that filters Employees and Stores, an unfiltered Executive role, optional OLS on Customers[Email], and publish with members to the Dev workspace.",
+      "tasks": [
+        "Part A: static West Only role; View as shows $9,223,765.26",
+        "Part B: load security_region_access.csv disconnected; Region Manager role; test all seven emails",
+        "Part C: Store Manager role with PATHCONTAINS on Employees, then the Stores-side filter; Heidi Lee = $772,687.47",
+        "Part D: Executive role with no filters; test role union",
+        "Part E: OLS on Customers[Email] in Tabular Editor 2, or the masking measure",
+        "Part F: publish, assign members, Test as role; observe the Member bypass"
+      ],
+      "duration": "80–90 min",
+      "deliverable": "Meridian-L2-M10.pbix",
+      "files": "shared-data/data/L2-analyst",
+      "notes": "Hand off to the lab. Parts A to D are the core and take about fifty-five minutes; everyone must finish them because Module 11 expects the three role names exactly: Region Manager, Store Manager, Executive. Part E depends on Tabular Editor being installed; students without it do the masking measure instead and understand the difference. Part F needs a workspace; students without one read it and answer the three questions at its end. The checkpoints are all tied to reference numbers or to a stated pandas computation, so students can self-verify. Remind them to delete the West Only role and the Who Am I diagnostic measure before saving, and to save as Meridian-L2-M10.pbix."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Security is six layers; RLS filters rows, OLS removes objects, labels classify, workspace roles decide who can edit",
+        "Role filters flow one side → many side; filter the dimension the facts hang off",
+        "Dynamic RLS = USERPRINCIPALNAME() + a disconnected security table + IN; handle All with an OR",
+        "Hierarchies: PATHCONTAINS on Employees, then filter Stores directly instead of going bidirectional",
+        "Admins, Members and Contributors bypass RLS; consumers must be Viewers or app users",
+        "RLS protects every read path through the published model, and nothing outside it: not the .pbix"
+      ],
+      "notes": "Six takeaways. Place every requirement in one of the six layers before you build. Remember that security filters propagate exactly like slicers, so you filter the small dimension and let the facts follow, and a filter on the many side goes nowhere. Dynamic security is one role plus a security table plus the IN operator, with an explicit OR for the All case, and it fails closed for unknown users. Hierarchies use PATH and PATHCONTAINS, and the direction problem is solved by filtering Stores directly. The bypass rule for edit permissions is the one that will bite a real project. And RLS secures the published model's read paths, including export and Excel, but never the file. Next week we take this secured model through a deployment pipeline."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Microsoft Learn: Row-level security (RLS) with Power BI",
+          "url": "https://learn.microsoft.com/power-bi/enterprise/service-admin-rls"
+        },
+        {
+          "label": "Microsoft Learn: RLS guidance for semantic models",
+          "url": "https://learn.microsoft.com/power-bi/guidance/rls-guidance"
+        },
+        {
+          "label": "Microsoft Learn: Object-level security",
+          "url": "https://learn.microsoft.com/analysis-services/tabular-models/object-level-security"
+        },
+        {
+          "label": "Microsoft Learn: Roles in workspaces",
+          "url": "https://learn.microsoft.com/power-bi/collaborate-share/service-roles-new-workspaces"
+        },
+        {
+          "label": "Microsoft Learn: Sensitivity labels in Power BI",
+          "url": "https://learn.microsoft.com/power-bi/enterprise/service-security-sensitivity-label-overview"
+        },
+        {
+          "label": "DAX Guide: PATHCONTAINS and USERPRINCIPALNAME",
+          "url": "https://dax.guide/pathcontains/"
+        }
+      ],
+      "notes": "The first two links are the ones to read before PL-300: the RLS overview covers roles, membership and Test as role, and the guidance article covers dynamic security patterns, the Apply security filter in both directions setting and performance advice that matches what we said today. The object-level security article is written for Analysis Services but applies to Power BI semantic models unchanged. The workspace roles article is where the bypass rule is documented, so quote it when a stakeholder asks for Member access for consumers. The sensitivity label overview explains licensing and tenant settings. DAX Guide is the quickest reference for the PATH family and the user functions."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 11",
+      "text": "Deployment and lifecycle: PBIP and TMDL, Git integration, deployment pipelines from Dev to Prod, and assigning security groups to the roles you built today.",
+      "notes": "Save your file as Meridian-L2-M10.pbix with the three roles in place. Module 11 opens it, saves it as a Power BI Project, and shows you the roles as TMDL text under version control, then promotes the model through Dev, Test and Prod with deployment rules. The security groups for Region Manager, Store Manager and Executive are assigned per stage, which is why the names must not change. Before next week, if you have a workspace, finish Part F and try Test as role for each role. If anything in today's lab did not match a checkpoint, bring the file; the direction problem in Part C is the most common place to get stuck."
+    }
+  ]
+}

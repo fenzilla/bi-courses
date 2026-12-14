@@ -1,0 +1,703 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 2,
+  "module": 2,
+  "title": "Tableau Prep Builder",
+  "subtitle": "Repeatable cleaning, reshaping and output with flows",
+  "icon": "FaBroom",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 2 of Level 2. In Level 1 Module 3 you cleaned Tomás's raw product export inside Tableau Desktop, one workbook at a time. Today you learn the tool Tableau built for that job: Tableau Prep Builder. A Prep flow is a saved, visual recipe that reads data, cleans and reshapes it, and writes a clean output that every workbook can share. By the end of the lecture you will know what each step type does, how to read the profile pane, how to join and union with confidence, how to publish and schedule a flow, and what to do if you only have Desktop. The lab builds one flow that fixes Tomás's product file, unifies Priya's three regional customer files, joins a lookup and aggregates sales to store and month. If you do not have a Creator license, the lab has a Desktop-only path that reaches the same tables."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Where Prep fits and how a flow thinks",
+        "Input and clean steps",
+        "Reshaping: aggregate, pivot, join, union",
+        "Output, parameters, incremental refresh and Conductor",
+        "Prep vs Power Query, and the Desktop-only alternative",
+        "Lab 02: the meridian_clean flow"
+      ],
+      "notes": "Five topics, about sixty minutes, then the lab. We start with the big picture: what Prep Builder is, how it relates to the cleaning you already do on the Data Source page in Desktop, and what Prep Conductor adds on Tableau Cloud or Server. Then we walk the flow from left to right: input steps, clean steps, the reshaping steps, and finally outputs. Along the way we compare Prep to Power Query, because many of you know that tool from the Power BI course, and we end with the Desktop-only alternative for anyone without a Creator license. There are four short quizzes. Keep the lab brief open; the lecture follows the same order as the lab parts."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Where Prep fits",
+      "kicker": "A flow is a saved recipe, not a one-off fix",
+      "notes": "Section one. Before clicking anything, we need the mental model. Data preparation in Tableau can happen in three places: on the Data Source page of Desktop, in a Prep Builder flow, or on a schedule in Prep Conductor. They overlap, and choosing well saves hours. The theme of this section is repeatability: Desktop fixes live inside one workbook; a flow lives outside any workbook and can feed many."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "Where Prep fits in the Tableau pipeline",
+      "boxes": [
+        {
+          "icon": "FaFolderOpen",
+          "label": "Sources",
+          "text": "CSV, Excel, databases, published sources"
+        },
+        {
+          "icon": "FaBroom",
+          "label": "Prep Builder",
+          "text": "Design the flow: clean, reshape, join"
+        },
+        {
+          "icon": "FaDatabase",
+          "label": "Output",
+          "text": ".hyper, .csv, .xlsx, database, published source"
+        },
+        {
+          "icon": "FaClock",
+          "label": "Prep Conductor",
+          "text": "Run on a schedule on Cloud/Server"
+        },
+        {
+          "icon": "FaChartBar",
+          "label": "Desktop / Cloud",
+          "text": "Analyse the clean data"
+        }
+      ],
+      "caption": "Desktop's Data Source page covers quick, single-workbook fixes; Prep Builder covers shared, repeatable ones.",
+      "notes": "Read this left to right. Sources are whatever Meridian has: the ERP export, three regional customer CSVs, the SQLite database. Prep Builder is the desktop application, part of the Creator license, where you design a flow. The flow writes an output: a Hyper extract, a CSV, an Excel file, a database table, or a published data source on Tableau Cloud. Prep Conductor, part of the Data Management add-on, runs that flow on a schedule so the output stays fresh without anyone opening Prep. Finally Desktop or web authoring consumes the clean data. Where does the Data Source page fit? Think of it as a smaller version of the second box that lives inside one workbook. Splits, pivots, unions and the Data Interpreter all exist there. The difference is reuse: a Desktop fix helps one workbook; a flow helps everyone who connects to its output."
+    },
+    {
+      "type": "image",
+      "title": "The Prep Builder window",
+      "image": "Tableau Prep Builder with a four-step flow open: the flow pane across the top showing Input, Clean, Join and Output steps; the profile pane in the middle with one card per field showing value distributions; the data grid at the bottom; the Changes pane expanded on the left listing numbered changes",
+      "bullets": [
+        "Flow pane (top): the steps, left to right, each with a + to add the next",
+        "Profile pane (middle): one card per field with a histogram of its values",
+        "Data grid (bottom): the actual rows after this step",
+        "Changes pane (left): every edit, in order, editable and removable",
+        "Connections pane: files and servers you have added"
+      ],
+      "notes": "This is the window you will live in. The flow pane across the top shows your steps as connected shapes; click a step and everything below describes the data as it leaves that step. The profile pane is Prep's signature feature: every field gets a card with a bar chart of its values. Click a bar to highlight those rows in the data grid; select two values and click Group to merge them. Data types sit on each card header as an icon you can click to change. The data grid at the bottom is the raw rows, like the Data Source page in Desktop. The Changes pane on the left is your audit trail: every rename, filter and calculation appears as a numbered line, and you can edit, reorder or delete any of them later. Instructors: take your own screenshot; there is no image bundled with this deck."
+    },
+    {
+      "type": "bullets",
+      "title": "How a flow thinks",
+      "bullets": [
+        "Each step receives all rows from the previous step and passes on its result",
+        "The Changes pane records every action; a flow is a script you built by clicking",
+        "Prep profiles a sample while you design; Run Flow processes every row",
+        "Field cards show a sample distribution, so sample counts can differ from final counts",
+        "Edit any change later: the flow replays from that point",
+        "Save as .tfl (flow only) or .tflx (flow plus packaged file inputs)"
+      ],
+      "callout": {
+        "heading": "Meridian example",
+        "text": "Tomás's export has 361 rows. Prep's default sample shows them all, but a 169,502-row sales file is sampled until you run the flow.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "Three ideas carry you through today. First, a flow is a pipeline: rows go in at the left and each step transforms what it receives. Second, Prep is recording. Every click becomes a line in the Changes pane, so a flow is really a script written by pointing. You can revisit any line, which is why mistakes are cheap. Third, sampling. While you design, Prep loads a sample of large inputs so the profile pane stays fast. The Data Sample tab on the input step controls this: the default amount, a fixed number of rows, or all data. Counts you read in the profile pane during design are therefore sample counts for big files; the real counts appear when you click Run Flow and open the output. Tomás's export is small enough that the sample is everything, but the sales file is not, and the lab reminds you at the right moment. File formats: .tfl is the flow alone; .tflx packages the flow with its local file inputs so a colleague can open it."
+    },
+    {
+      "type": "compare",
+      "title": "Prep Builder vs Power Query",
+      "left_heading": "Tableau Prep Builder",
+      "right_heading": "Power Query (Power BI)",
+      "rows": [
+        [
+          "Shape",
+          "Visual flow diagram of steps, branching and merging",
+          "Linear Applied Steps list per query"
+        ],
+        [
+          "Profiling",
+          "Profile pane always on: one card per field",
+          "Column quality / distribution / profile, switched on"
+        ],
+        [
+          "Formulas",
+          "Tableau calculation syntax (same as Desktop)",
+          "M language"
+        ],
+        [
+          "Fuzzy matching",
+          "Group Values: pronunciation, common characters, spelling",
+          "Fuzzy merge and fuzzy grouping"
+        ],
+        [
+          "Output",
+          ".hyper, .csv, .xlsx, database, published source",
+          "Loads into the semantic model, or a dataflow"
+        ],
+        [
+          "Scheduling",
+          "Prep Conductor (Data Management add-on)",
+          "Service refresh / dataflows, included"
+        ]
+      ],
+      "notes": "Many of you took the Power BI course, so this comparison anchors the new tool. Power Query is a list of applied steps inside a query; branching means duplicating or referencing a query. Prep draws the whole pipeline as a diagram, so a join or union is a visible merge of two lines. Profiling is Prep's strong suit: the profile pane is always there, while Power Query asks you to turn on column quality and distribution. Formulas use the Tableau calculation language you already know, so FLOAT, REPLACE, DATEPARSE and CASE behave as in Desktop; Power Query uses M. Both have fuzzy grouping; Prep's Group Values offers four algorithms. Outputs differ most: Power Query loads into the model of one report or a dataflow; Prep writes files, databases or a published data source that any workbook can use. Scheduling is included in the Power BI service but requires the Data Management add-on in Tableau."
+    },
+    {
+      "type": "quiz",
+      "question": "A Prep flow and a Desktop Data Source page can both split a column and union files. What is the main reason to choose the flow?",
+      "options": [
+        "The flow runs faster on small files",
+        "The flow's output can be reused by many workbooks and run on a schedule",
+        "Desktop cannot split columns with a custom separator",
+        "Flows are required for CSV files"
+      ],
+      "answer": 1,
+      "explanation": "Both tools can do the operations; the flow lives outside any workbook, writes a shared output and can be scheduled with Prep Conductor.",
+      "notes": "Give students thirty seconds. The trap options claim capability gaps that do not exist: Desktop can custom split and union, and speed is not the point on small files. The real answer is reuse and automation. Ask a follow-up: when would you still prefer the Data Source page? Reasonable answers: a quick one-off fix, no Creator license, or a workbook that will never be shared. Remind students that the Level 1 Module 3 lab did exactly that for the same product file, and today's lab moves that work into a flow."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Input and clean steps",
+      "kicker": "Get the rows in, then fix them one field at a time",
+      "notes": "Section two covers the first two step types, which do most of the work in most flows. The input step decides what comes in: which files or tables, which fields, how many rows are sampled while you design. The clean step is where you rename, retype, filter, split, group and calculate, one field at a time, reading the profile pane as you go. We finish with a demo on Tomás's product export so you see the profile pane in action before the lab asks you to repeat it."
+    },
+    {
+      "type": "steps",
+      "title": "The input step",
+      "steps": [
+        {
+          "heading": "Connect",
+          "text": "Connections pane + → Text file, Excel, database or server. Each becomes an input step."
+        },
+        {
+          "heading": "Settings",
+          "text": "Separator, text qualifier, headers; tick Use Data Interpreter for junk header rows."
+        },
+        {
+          "heading": "Multiple files",
+          "text": "Tables tab → Multiple Files → Wildcard union with a pattern such as sales_*.csv."
+        },
+        {
+          "heading": "Fields and filters",
+          "text": "Untick fields you will never use; set types early; add input filters to drop rows."
+        },
+        {
+          "heading": "Data sample",
+          "text": "Default sample, fixed row count or all data; quick select or random."
+        }
+      ],
+      "notes": "Every flow starts with an input step. Click the plus beside Connections and choose a connector; a text file or Excel sheet becomes one input step, a database table becomes one too. The Settings tab handles file details: field separator, text qualifier, whether the first row is headers, and for text and Excel files the Use Data Interpreter checkbox that removes junk header rows exactly as Desktop does. The Tables tab is where a single file becomes many: choose Multiple Files, Wildcard union, and a matching pattern, and Prep appends every matching file in the folder, adding a File Paths field so you know where each row came from. On the field list you can untick columns you do not need, change types, and in recent versions add filters at the input so excluded rows never enter the flow. Finally the Data Sample tab controls how much Prep loads while you design. For a database, a Custom SQL option is available as well."
+    },
+    {
+      "type": "cards",
+      "title": "Clean step operations",
+      "cards": [
+        {
+          "icon": "FaFileAlt",
+          "heading": "Rename and retype",
+          "text": "Double-click a card title to rename; click the type icon to change string, number, date, boolean."
+        },
+        {
+          "icon": "FaFilter",
+          "heading": "Filter",
+          "text": "Selected values, range, wildcard, null values or a calculation. Keep Only / Exclude on a value."
+        },
+        {
+          "icon": "FaExchangeAlt",
+          "heading": "Split",
+          "text": "Automatic split guesses the separator; Custom Split sets separator and number of fields."
+        },
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Group values",
+          "text": "Merge members manually or by pronunciation, common characters or spelling."
+        },
+        {
+          "icon": "FaUndo",
+          "heading": "Replace and clean",
+          "text": "Double-click a value to edit it; Replace with Null; Trim Spaces, Make Uppercase, Remove Punctuation."
+        },
+        {
+          "icon": "FaCalculator",
+          "heading": "Calculate, remove, keep",
+          "text": "Create Calculated Field with Tableau syntax; Remove a field; Keep Only Field for the few you need."
+        }
+      ],
+      "notes": "A clean step is a toolbox applied to one field at a time, from the card's menu or the toolbar. Rename by double-clicking a card title; retype by clicking the icon in the card corner. Filtering comes in several forms: pick values, set a range, match a wildcard, keep or exclude nulls, or write a calculation that returns true for rows to keep. Split is the same idea as Desktop's custom split; Automatic split guesses the separator and Custom Split lets you set it and how many fields to produce. Group Values merges members and is the subject of the next slide. Replace covers editing a value in place, replacing selected values with null, and the quick cleaning operations under the Clean menu: trim spaces, change case, remove letters, numbers or punctuation. Calculated fields use the Tableau language. Remove deletes a field; Keep Only Field is the inverse and is handy when you need three of forty columns. In the lab, Tomás's file needs almost every one of these."
+    },
+    {
+      "type": "cards",
+      "title": "Group Values: four ways to merge members",
+      "cards": [
+        {
+          "icon": "FaUsers",
+          "heading": "Manual selection",
+          "text": "Select values, click Group. Rename the group. Full control; no surprises."
+        },
+        {
+          "icon": "FaBrain",
+          "heading": "Pronunciation",
+          "text": "Groups values that sound alike (e.g. Jon / John). Best for names."
+        },
+        {
+          "icon": "FaSearch",
+          "heading": "Common characters",
+          "text": "Ignores case, spaces and punctuation: CAMPING, camping and Camping become one."
+        },
+        {
+          "icon": "FaCheck",
+          "heading": "Spelling",
+          "text": "Groups values a few edits apart (Climbng / Climbing). Adjustable sensitivity slider."
+        }
+      ],
+      "notes": "Group Values is the fuzzy-matching feature and the one students remember. Manual selection is the safe default: pick the values that belong together and press Group; Prep names the group after the most frequent member and you can rename it. The three automatic modes find candidates for you. Pronunciation uses a phonetic algorithm and suits personal names. Common characters strips case, spaces and punctuation before comparing, which is exactly what Tomás's Category column needs: CAMPING, camping, Camping with trailing spaces all collapse to one member. Spelling uses edit distance and catches typos; a slider sets how aggressive it is. The rule: run an automatic mode, then read the result in the profile pane before trusting it. Automatic grouping can also merge values that should stay apart, such as two subcategories that differ by one letter. Groups show a paper-clip icon on the value so you can see what was merged and undo it."
+    },
+    {
+      "type": "code",
+      "title": "Calculated fields in a flow use Tableau syntax",
+      "language": "Tableau",
+      "code": "// List Price arrives as text: \"$34.99\" and \"79.99\"\nFLOAT( REPLACE( [List Price], \"$\", \"\" ) )\n\n// Central file: 12/21/2013\nDATEPARSE( \"MM/dd/yyyy\", [Joined] )\n\n// East file: 09-Aug-2015\nDATEPARSE( \"dd-MMM-yyyy\", [join_date] )\n\n// East tier codes to names\nCASE [loyalty_tier_code]\n  WHEN 0 THEN \"None\"   WHEN 1 THEN \"Bronze\"\n  WHEN 2 THEN \"Silver\" WHEN 3 THEN \"Gold\" END",
+      "explain": [
+        "REPLACE then FLOAT: strip the symbol before converting",
+        "DATEPARSE takes a format pattern, then the string field",
+        "Patterns are case sensitive: MM is month, mm is minutes",
+        "CASE maps codes to the names the West file already uses"
+      ],
+      "caption": "These four calculations appear verbatim in Lab 02.",
+      "notes": "Calculated fields in Prep use the same language as Desktop, with a few differences: no aggregations across rows inside a clean step, no table calculations, and no LODs until the newer FIXED-style row-level LOD support that recent versions added. Everything shown here is row-level and works everywhere. The first line fixes Tomás's List Price: some values carry a dollar sign, so changing the type directly would turn those into nulls; REPLACE the symbol first, then FLOAT. DATEPARSE converts a string to a date given a pattern. The Central file writes 12/21/2013, so the pattern is MM/dd/yyyy; the East file writes 09-Aug-2015, so dd-MMM-yyyy, where three Ms mean the abbreviated month name. The patterns are case sensitive, and the classic bug is lowercase mm, which means minutes. The CASE translates East's numeric tier codes to the names the West file already uses, so the union lines up."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: cleaning Tomás's product export",
+      "steps": [
+        "Connect to messy/products_export_raw.csv; tick Use Data Interpreter (361 rows)",
+        "Add a Clean step; read the Category card: 24 raw spellings",
+        "Group Values → Common characters on Category; confirm 7 members",
+        "Clean → Trim Spaces on Product Name",
+        "Edit Unit Cost ($): replace N/A with null, change type to Number (decimal)",
+        "Add FLOAT(REPLACE([List Price], \"$\", \"\")); remove the old field",
+        "Custom Split Color/Size on \" / \" into Color and Size"
+      ],
+      "watch_for": [
+        "Each action appears in the Changes pane in order",
+        "Category card drops from 24 bars to 7",
+        "Unit Cost shows 13 nulls after the type change",
+        "Row count stays 361 until we deduplicate"
+      ],
+      "notes": "Perform this live; the lab repeats it. Connect to the raw export and show the F1-style headers before ticking Use Data Interpreter, then the 12 proper headers and 361 rows after. Add a clean step and point at the Category card: twenty-four distinct spellings of seven categories. Choose Group Values, Common characters, and watch the card collapse to seven bars; click a grouped value to show the paper clip and the merged members. Trim Product Name and show that twenty-six values changed. On Unit Cost, double-click the N/A value and replace it with null, or use Replace with Null, then change the type to a decimal; thirteen nulls appear and that is correct, Tomás's ERP has no cost for twelve products. For List Price, explain why REPLACE must come before the type change, add the calculation, remove the original. Finish with the custom split. Row count remains 361; deduplication is next section."
+    },
+    {
+      "type": "quiz",
+      "question": "The raw Category field holds CAMPING, camping and 'Camping  ' (trailing spaces). Which Group Values option merges them with the least manual work?",
+      "options": [
+        "Pronunciation",
+        "Common characters",
+        "Spelling",
+        "Manual selection"
+      ],
+      "answer": 1,
+      "explanation": "Common characters ignores case, spaces and punctuation, so all three become one member. Spelling would also work but is tuned for typos; pronunciation is for names.",
+      "notes": "Thirty seconds. Students often pick Spelling because it sounds general. Explain that spelling compares edit distance, and CAMPING versus camping differ in every character by case, so it depends on whether the algorithm normalises case first; common characters is designed precisely for case, spacing and punctuation noise. Manual selection works too but means clicking twenty-four values. Point out that after any automatic grouping the profile pane is your verification: seven bars, with the expected counts, or you look again."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Reshaping steps",
+      "kicker": "Aggregate, pivot, join, union, new rows",
+      "notes": "Section three is about changing the shape of the data rather than fixing values. Aggregate changes the grain, for example order lines to store and month. Pivot swaps columns and rows in either direction. Join and union combine inputs, adding columns or adding rows. New rows fills gaps in a sequence. These are the steps where the flow diagram starts to branch and merge, and where Prep's built-in diagnostics, the join result bars and the Mismatched Fields pane, earn their keep. The lab uses all of them except pivot."
+    },
+    {
+      "type": "bullets",
+      "title": "The aggregate step",
+      "bullets": [
+        "Two drop zones: Grouped Fields (the new grain) and Aggregated Fields (the measures)",
+        "Aggregations: SUM, AVG, MEDIAN, COUNT, COUNT DISTINCT, MIN, MAX, STDEV, VAR and more",
+        "Fields you leave out disappear: the output has only grouped and aggregated fields",
+        "Use it to pre-aggregate large facts: sales to store × month is 169,502 → 2,214 rows",
+        "Also the classic way to remove duplicates: group by every field, no aggregates",
+        "Add a calculated field before the step if you need DATETRUNC or a derived key"
+      ],
+      "notes": "The aggregate step is Prep's GROUP BY. Drag fields into Grouped Fields to define the new grain, and drag measures into Aggregated Fields, choosing the aggregation on each. Anything you do not drag in is dropped from the output, which surprises people the first time. The lab uses it twice. First, to summarise sales: group by Store ID and a month field built with DATETRUNC in a clean step beforehand, then SUM of Line Total and COUNT DISTINCT of Order ID, giving 2,214 store-month rows from 169,502 order lines. Second, to remove exact duplicate rows in Tomás's file: group by every field with no aggregates, and the 18 duplicates collapse, 361 becomes 343. Newer Prep versions also have a direct remove-duplicates option on the clean step; both are fine and the lab describes both. Remember aggregation changes meaning: the output has no order lines any more, so later steps cannot ask line-level questions."
+    },
+    {
+      "type": "compare",
+      "title": "The pivot step: two directions",
+      "left_heading": "Columns to Rows (wide → tall)",
+      "right_heading": "Rows to Columns (tall → wide)",
+      "rows": [
+        [
+          "Starting shape",
+          "One column per month: Budget Jan … Budget Dec",
+          "One row per store and month"
+        ],
+        [
+          "Result",
+          "One row per store and month: Pivot1 Names, Pivot1 Values",
+          "One column per month value"
+        ],
+        [
+          "Setup",
+          "Drag the twelve fields into the pivot area",
+          "Pick the field whose values become headers and the field to aggregate"
+        ],
+        [
+          "Wildcard",
+          "Use wildcard search to pivot: pattern Budget* catches new months",
+          "Not applicable"
+        ],
+        [
+          "Meridian use",
+          "store_budget_2026_wide.csv → 480 rows",
+          "Returns per reason as a comparison table"
+        ],
+        [
+          "Desktop equivalent",
+          "Pivot on the Data Source page",
+          "None built in; needs calculations"
+        ]
+      ],
+      "notes": "Pivot changes orientation. Columns to rows is the common case, the same operation as the pivot on Desktop's Data Source page: Lena's budget file has one column per month, and you want one row per store and month so you can plot a line. Drag the twelve Budget fields into the pivoted fields area and Prep produces Pivot1 Names holding the old headers and Pivot1 Values holding the numbers, which you rename. The wildcard option matters for maintenance: instead of listing fields, give a pattern such as Budget asterisk, so when a Budget 2027 column arrives the flow still works. Rows to columns is the reverse and has no Desktop equivalent: choose the field whose members become new headers and the measure to aggregate into them, useful for a comparison table of return reasons across categories. Change the direction with the dropdown at the top of the pivot step. The lab does not pivot; Lena's budget pivot was Level 1, so it is a stretch goal here."
+    },
+    {
+      "type": "two_column",
+      "title": "Join step vs union step",
+      "left": {
+        "heading": "Join: add columns",
+        "bullets": [
+          "Drag one step onto another and choose Join",
+          "Join clauses: pick the matching fields; add more with +",
+          "Join type: inner, left, right, left only, right only, full outer, notInner",
+          "Summary of Join Results shows rows kept and dropped per side",
+          "Mismatched values show in red; click one to edit and fix",
+          "Meridian: Products ⟕ category manager lookup on Category"
+        ]
+      },
+      "right": {
+        "heading": "Union: add rows",
+        "bullets": [
+          "Drag one step onto another and choose Union; add more inputs",
+          "Fields match by name; same name, same type, same column",
+          "Mismatched Fields pane lists fields present in only some inputs",
+          "Drag a mismatched field onto another to merge them",
+          "A Table Names field records the source of each row",
+          "Meridian: West + Central + East customers → 24,000 rows"
+        ]
+      },
+      "notes": "Join and union both combine two or more steps, but in different directions. A join adds columns: each row on the left looks for a matching row on the right. Drag a step onto another in the flow pane and choose Join, then set the join clauses, the field pairs that must match, and the join type by clicking the Venn diagram. Prep's join step has a diagnostic you will not find in Desktop: the Summary of Join Results, with bars showing how many rows from each side made it into the result and how many were excluded, and the join clause lists highlight unmatched values in red. You can click a red value and edit it to repair a mismatch on the spot. A union adds rows: it stacks inputs with the same columns. Fields pair up by name, and the Mismatched Fields pane on the left lists any field that exists in only some inputs, colour-coded by input. You drag one onto another to merge, or rename upstream so names agree. That is the check the lab uses after conforming the three customer files."
+    },
+    {
+      "type": "image",
+      "title": "Reading the join result profile",
+      "image": "Prep join step with Applied Join Clauses showing Category = Category, the join type Venn diagram set to left, and the Summary of Join Results with bars for Products (all 343 rows included) and the lookup; one value in the lookup field list shown in red as unmatched",
+      "bullets": [
+        "Green bars: rows included from each input; grey: excluded",
+        "Red values in a join clause column have no partner on the other side",
+        "Left join keeps every product even if the lookup misses a category",
+        "Inner join silently drops the unmatched rows: check the counts",
+        "Fix mismatches upstream (group, trim) or by editing the red value"
+      ],
+      "notes": "This screenshot, which instructors take themselves, is the single most useful diagnostic in Prep. The Summary of Join Results draws one bar per input. The coloured portion is rows that found a match, the grey portion rows excluded by the join type. Below, the join clause field lists show every value on each side; a value in red exists only on one side. In the lab, Products joins a seven-row lookup of category managers; if the lookup spelled one category differently, that value would be red and the products in that category would carry a null manager under a left join or vanish under an inner join. The habit to teach: after every join, read the bars and the row count before moving on. A left join that shows 343 included rows on the left and no red values on the left side is what the lab expects. If you see red, fix the cause upstream, usually with Group Values or Trim Spaces, rather than hand-editing values in the join."
+    },
+    {
+      "type": "bullets",
+      "title": "Two more steps worth knowing",
+      "bullets": [
+        "New Rows: generate missing rows in a sequence, e.g. a month with no sales for a new store",
+        "Set the range field, the increment, and whether other fields copy or stay null",
+        "Script: run Python (TabPy) or R (Rserve) on the rows as a data frame",
+        "Python scripts need a get_output_schema() function describing the returned columns",
+        "Both appear in the + menu after any step; both are optional in this course",
+        "Prediction step uses Einstein Discovery models (license-gated)"
+      ],
+      "notes": "Two steps you should recognise even if you rarely use them. New Rows, added in 2021, fills gaps in sequential data. Our store-month aggregate has no row for a month in which a store sold nothing; a new store might also have no row before it opened. New Rows generates the missing months between the minimum and maximum of a date or number field, with a chosen increment, and lets you decide whether other fields copy the previous value or stay null. That makes charts and running totals behave. The Script step hands the rows to Python through TabPy or to R through Rserve as a data frame and takes back whatever your function returns; for Python, a get_output_schema function must declare the output columns. It is the escape hatch for anything Prep cannot express, such as a machine-learning model or a complex parser. The Prediction step applies an Einstein Discovery model and needs that license. None of these is in the lab."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: unioning the three customer files",
+      "steps": [
+        "Add inputs for customers_west, customers_central and customers_east (10,465 / 5,483 / 8,052 rows)",
+        "Clean Central: Custom Split Full Name on space; DATEPARSE Joined; CASE on Tier; [Opt In] = \"Y\"",
+        "Clean East: split customer_name on \", \" (last, first); DATEPARSE join_date; CASE codes; = 1",
+        "Rename every field in all three to the West names",
+        "Drag Central onto West → Union; drag East onto the union step",
+        "Open Mismatched Fields: it should be empty, 24,000 rows"
+      ],
+      "watch_for": [
+        "The Mismatched Fields pane before renaming shows 20+ orphan fields",
+        "After renaming it is empty and the union has 12 fields plus Table Names",
+        "LoyaltyTier shows exactly four members",
+        "JoinDate has 0 nulls if both DATEPARSE patterns are right"
+      ],
+      "notes": "This demo previews lab Part B and shows why conforming before the union matters. Add the three inputs and point at their headers: three naming conventions, three date formats, two encodings of the loyalty tier and three of the opt-in flag. Clean Central and East so each matches the West layout: split names, parse dates, map tiers with CASE, convert flags to boolean. Then rename the fields to the exact West names. Now union: drag Central onto West and choose Union, then drag East onto the resulting union step. Open the Mismatched Fields pane. If you union before renaming, it fills with orphan fields, each colour-coded by input, and the result has far more than twelve columns with nulls everywhere. After renaming it is empty. Check the LoyaltyTier card for four members, JoinDate for zero nulls, and the row count: 24,000, exactly the customers.csv total, which is how students verify the work."
+    },
+    {
+      "type": "quiz",
+      "question": "After a union of three customer files, the Mismatched Fields pane lists Email, E-mail and email. What does this tell you?",
+      "options": [
+        "The three files have different numbers of rows",
+        "The field exists under three names and will become three sparse columns unless merged",
+        "Prep found duplicate customers across the files",
+        "The data types of the three fields differ"
+      ],
+      "answer": 1,
+      "explanation": "Union matches fields by name. Three spellings produce three columns, each null for two of the three inputs. Merge them in the pane or rename upstream.",
+      "notes": "Thirty seconds. The pane is about names, not rows or duplicates. Explain the consequence concretely: a Tableau workbook on this output would show an Email field that is null for Central and East customers, and two other fields null for West. The fix is either dragging the orphan fields onto one another in the Mismatched Fields pane, which merges them, or renaming in each branch before the union so they align by themselves. The lab takes the second route because it also documents the mapping in the Changes pane. Type differences are a real but separate issue: Prep will union a string field with a number field of the same name and convert, and you should retype upstream to avoid surprises."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Output and operations",
+      "kicker": "Write it, parameterise it, refresh it, schedule it",
+      "notes": "Section four finishes the flow and then takes it into production. We look at the output options, which decide where the clean data lands; at flow parameters, which make a flow portable between folders and servers; at incremental refresh, which keeps nightly runs fast; and at Prep Conductor, which schedules everything on Tableau Cloud or Server. We close with the Desktop-only alternative for anyone without a Creator license, and a quiz ends the section before the lab hand-off."
+    },
+    {
+      "type": "cards",
+      "title": "The output step",
+      "cards": [
+        {
+          "icon": "FaFileAlt",
+          "heading": "Save to file",
+          "text": "Hyper extract (.hyper), CSV or Excel (.xlsx). One table per output step."
+        },
+        {
+          "icon": "FaCloud",
+          "heading": "Publish as data source",
+          "text": "To Tableau Cloud or Server, into a project; workbooks connect to it like any published source."
+        },
+        {
+          "icon": "FaDatabase",
+          "heading": "Write to database",
+          "text": "Create, append or replace a table in a supported database. Useful for a warehouse staging table."
+        },
+        {
+          "icon": "FaCodeBranch",
+          "heading": "Several outputs",
+          "text": "One flow can have many output steps, each writing a different table. Run Flow runs them all."
+        },
+        {
+          "icon": "FaSyncAlt",
+          "heading": "Write options",
+          "text": "Create table (full replace), Append to table, or Replace data; paired with incremental refresh."
+        },
+        {
+          "icon": "FaCheck",
+          "heading": "Run Flow",
+          "text": "Processes every row, not the sample. Open the output in Desktop and verify counts."
+        }
+      ],
+      "notes": "An output step ends a branch. The simplest choice is a file: a Hyper extract that Desktop opens directly, a CSV, or an Excel workbook. Each output step writes one table, so our flow has three output steps producing three files, one each for products, customers and store-month. The second choice publishes the result as a data source on Tableau Cloud or Server, which is how a team shares a certified clean table; the publish dialog asks for the project and name, and you can embed or prompt for credentials. The third writes into a database table, creating, appending or replacing, which fits a warehouse staging pattern. Write options also govern incremental refresh, coming up in two slides. Run Flow at the top of the window or the run button on an output step executes the whole flow against all rows, not the design-time sample. The lab ends every part by opening the output in Desktop and checking a count, because the flow is only right when the output is."
+    },
+    {
+      "type": "bullets",
+      "title": "Flow parameters",
+      "bullets": [
+        "Parameters button on the toolbar: name, type (string, number, boolean), current value",
+        "Allowable values: all, or a list the person running the flow picks from",
+        "Use in file paths and names of input and output steps, in filters and in calculations",
+        "Prompt for the value at run time, or set it in the scheduled task on Cloud/Server",
+        "Meridian: a Source Folder parameter so the same flow runs on dev and prod folders",
+        "Newer versions add date parameters and system values such as the flow run date"
+      ],
+      "callout": {
+        "heading": "Why it matters",
+        "text": "Without parameters, moving the flow from your laptop to the shared drive means editing every input path by hand.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "Flow parameters, introduced in 2021.4, make a flow portable. Click the Parameters icon on the toolbar, create one, give it a type and a current value, and optionally restrict it to a list. Then reference it wherever a text box offers the parameter icon: the file path of an input step, the file name of an output, a filter value, or inside a calculated field. When you run the flow, Prep prompts for the parameter values, and on Cloud or Server the scheduled task stores the value to use. The Meridian use is concrete: the lab's optional Part E creates a Source Folder parameter that holds the path to the data folder, so the flow runs unchanged from a laptop, a shared drive, or a server where the data lives somewhere else entirely. Later versions added date parameters and system parameters such as the flow run date and time, which are handy for stamping output file names. Check your version's release notes for exactly which types you have."
+    },
+    {
+      "type": "steps",
+      "title": "Incremental refresh in a flow",
+      "steps": [
+        {
+          "heading": "Pick the input",
+          "text": "Input step → Settings → Set up Incremental Refresh; enable it."
+        },
+        {
+          "heading": "Choose the field",
+          "text": "An increasing field such as Order Date or a sequential ID identifies new rows."
+        },
+        {
+          "heading": "Point at the output",
+          "text": "Name the output field to compare against so Prep knows what already exists."
+        },
+        {
+          "heading": "Set write option",
+          "text": "Output step → Append to table (or Replace data for a changed partition)."
+        },
+        {
+          "heading": "Run",
+          "text": "Run Flow offers Full refresh or Incremental refresh; Conductor can schedule either."
+        }
+      ],
+      "notes": "A full refresh reprocesses every row every time. For Meridian's sales history that is 169,502 lines and growing, so a nightly full refresh wastes time. Incremental refresh, available since 2020.2, processes only new rows. Set it up on the input step: enable incremental refresh, choose the field that identifies new data, usually a date or an ever-increasing ID, and tell Prep which field in the output to compare against. Prep then reads the maximum value present in the existing output and pulls only rows beyond it. On the output step, choose Append to table so the new rows are added rather than the table recreated. When you run the flow, the Run button offers Full refresh or Incremental refresh, and a scheduled task on Cloud or Server can use either. Two cautions: certain step combinations, such as aggregates that need the full history, limit what can be incremental, and the Settings tab warns when a configuration is not supported; and a changed historical row is not picked up, so schedule an occasional full refresh."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "Prep Conductor: scheduling and linked tasks",
+      "boxes": [
+        {
+          "icon": "FaCloud",
+          "label": "Publish flow",
+          "text": "Prep Builder → Server → Publish Flow, into a project"
+        },
+        {
+          "icon": "FaKey",
+          "label": "Credentials",
+          "text": "Embed credentials; file inputs must be reachable from the server"
+        },
+        {
+          "icon": "FaCalendarAlt",
+          "label": "Schedule",
+          "text": "New Task: pick a schedule, full or incremental"
+        },
+        {
+          "icon": "FaListOl",
+          "label": "Linked tasks",
+          "text": "Run flows in sequence; stop or continue on failure"
+        },
+        {
+          "icon": "FaEye",
+          "label": "Monitor",
+          "text": "Run history, alerts, Run Now"
+        }
+      ],
+      "caption": "Scheduling requires the Data Management add-on. Without it you can still publish a flow and run it manually on Cloud/Server.",
+      "notes": "Prep Conductor is the server side of Prep and comes with the Data Management add-on for Tableau Cloud and Server. Publish a flow from Prep Builder through the Server menu into a project. Any file inputs must be somewhere the server can read, which on Tableau Cloud means a published data source, a cloud connector or a database rather than a laptop path; database credentials are embedded or prompted. Then on the flow's page create a task: pick a schedule, choose full or incremental refresh, and set parameter values. Linked tasks chain several flows in order, so the customers flow can run before a sales flow that joins to it, with an option to continue or stop the chain when a step fails. The flow page shows run history and lets you run now; alerts can email on failure. Without Data Management you can still publish flows and run them manually in the browser, and with a Creator license you can author flows in the browser too. The lab's Part E is optional for this reason."
+    },
+    {
+      "type": "table",
+      "title": "No Creator license? The Desktop-only alternative",
+      "headers": [
+        "Prep step",
+        "Tableau Desktop equivalent",
+        "Where"
+      ],
+      "rows": [
+        [
+          "Input + Data Interpreter",
+          "Connect to the text file; tick Use Data Interpreter",
+          "Data Source page, left panel"
+        ],
+        [
+          "Split",
+          "Custom Split on the column header",
+          "Data Source page"
+        ],
+        [
+          "Group values",
+          "Group on the Data Source page, or a CASE calculation",
+          "Data Source page / Data pane"
+        ],
+        [
+          "Retype / replace",
+          "Change type icon; calculated field with REPLACE, DATEPARSE",
+          "Data Source page"
+        ],
+        [
+          "Union",
+          "Drag the second file under the first; Wildcard union",
+          "Data Source page canvas"
+        ],
+        [
+          "Join",
+          "Open the table (physical layer) and drag the lookup beside it",
+          "Data Source page canvas"
+        ],
+        [
+          "Pivot (columns to rows)",
+          "Select columns → Pivot",
+          "Data Source page"
+        ],
+        [
+          "Aggregate / dedupe",
+          "Custom SQL (GROUP BY, SELECT DISTINCT) on database/meridian.db",
+          "Connection → New Custom SQL"
+        ],
+        [
+          "Output",
+          "Data → Extract Data to a .hyper; keep the workbook as the source",
+          "Desktop"
+        ]
+      ],
+      "caption": "Everything in the lab can be reached this way; the flow is simply reusable and schedulable.",
+      "notes": "Tableau Prep Builder requires a Creator license, and Tableau Public has no Prep at all. If that is you, you can still complete this module's lab through the Desktop-only path. Most steps map one to one onto the Data Source page you learned in Level 1 Module 3: Data Interpreter, custom split, group, type changes and pivot are all there, and union and join happen on the canvas by dragging files. Two things Desktop cannot do declaratively are aggregate to a new grain and remove duplicate rows. For those the alternative is a database and custom SQL: connect to the SQLite file database slash meridian dot db through the ODBC or JDBC connector set up in Level 1 Module 2, open New Custom SQL and write a GROUP BY for store and month and a SELECT DISTINCT for products. The output of the Desktop path is an extract: Data, Extract Data, saved as a Hyper file. The lab gives this path in full with the same checkpoints, so Prep and Desktop students arrive at the same numbers."
+    },
+    {
+      "type": "big_idea",
+      "text": "Fix the data once, upstream, in a flow everyone can rerun; fix it in a workbook only when nobody else will ever need it.",
+      "attribution": "Course mantra for Module 2",
+      "notes": "Pause here. This sentence is the decision rule for the whole module. Every cleaning operation we covered exists in two places, and the question is never whether Tableau can do it but where the fix should live. If Tomás's categories are wrong, every analyst who connects to the raw export will repeat the same fourteen clicks and some will get it slightly different. A flow fixes it once, writes a clean table, and Prep Conductor keeps that table fresh. The Data Source page is still right for a quick exploration or a workbook that is genuinely private. Ask students for a Meridian example of each; the three regional customer files are a clear flow case, and a one-off pivot of a budget file for a single chart is a reasonable Desktop case."
+    },
+    {
+      "type": "quiz",
+      "question": "Sam wants the customers flow to run every night on Tableau Cloud without anyone opening Prep Builder. What does Meridian need?",
+      "options": [
+        "A Creator license only; scheduling is built in",
+        "The Data Management add-on, which includes Prep Conductor",
+        "Tableau Public with a scheduled extract",
+        "A Python script step in the flow"
+      ],
+      "answer": 1,
+      "explanation": "Scheduled flow runs and linked tasks are Prep Conductor features, part of the Data Management add-on. Without it, published flows can only be run manually.",
+      "notes": "Thirty seconds. This is a licensing question and a frequent exam item. A Creator license covers Prep Builder and manual runs of a published flow; scheduling, linked tasks and run alerts are Conductor, which is Data Management. Tableau Public has no Prep and no scheduling. The script step is a transformation feature and has nothing to do with scheduling. Ask: what could Sam do without the add-on? Run the flow manually in the browser each morning, or run Prep Builder from the command line with a task scheduler on a workstation, which is a legitimate if less governed workaround that the resources slide links to."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 02: The meridian_clean flow",
+      "summary": "Build one Prep flow that cleans Tomás's product export, unifies Priya's three regional customer files, joins a category-manager lookup, aggregates sales to store × month, and writes Hyper and CSV outputs you verify in Desktop.",
+      "tasks": [
+        "Part A: Data Interpreter, Group Values, trim, replace, FLOAT(REPLACE), split, dedupe → 343 products",
+        "Part B: three inputs, conform (split, DATEPARSE, CASE, boolean), union → 24,000 customers",
+        "Part C: left join to the 7-row lookup; aggregate sales to 2,214 store-month rows",
+        "Part D: three output steps (.hyper + .csv); Run Flow; verify counts in Desktop",
+        "Part E (optional, Cloud): publish, schedule with Conductor, add a Source Folder parameter",
+        "Desktop-only path: same tables via Data Source page + custom SQL on meridian.db"
+      ],
+      "duration": "75–90 min",
+      "deliverable": "Meridian-L2-M02.tfl + outputs; Meridian-L2-M02.twbx",
+      "files": "shared-data/data/L1-core (messy/, customers_regional/, sales_all.csv)",
+      "notes": "Hand off to the lab. Parts A to D are the core and take about seventy-five minutes; Part E needs a Tableau Cloud site with Data Management and is optional. Students without a Creator license follow the Desktop-only section at the end of the lab, which reaches the same three tables and the same checkpoint numbers. Emphasise the checkpoints: 361 then 343 products, 24,000 customers with zero null join dates, 2,214 store-month rows summing to the grand total revenue of 50,613,219.96. The lab saves the flow as Meridian-L2-M02.tfl, then opens Meridian-L2-M01.twbx, adds the three Hyper outputs as extra data sources and saves it as Meridian-L2-M02.twbx, which Module 3 opens for LOD expressions on the Meridian Sales source."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "A flow is a saved, visual recipe: input → clean → reshape → output, recorded in the Changes pane",
+        "Prep profiles a sample while you design; Run Flow processes every row",
+        "Group Values, split, replace and Tableau-syntax calculations fix values; aggregate, pivot, join, union fix shape",
+        "Read the join result bars and the Mismatched Fields pane before trusting a combine",
+        "Outputs: .hyper, .csv, .xlsx, database or published source; parameters and incremental refresh make flows portable and fast",
+        "Prep Conductor (Data Management) schedules flows; Desktop's Data Source page plus custom SQL is the fallback"
+      ],
+      "notes": "Six takeaways. A flow is a pipeline you built by clicking, fully recorded and editable. Design happens on a sample; truth comes from Run Flow. Value fixes and shape fixes are different step families, and the lab exercises both. The two combine steps carry their own diagnostics, and reading them is a habit, not an option. Outputs are flexible, and parameters plus incremental refresh are what turn a working flow into a production one. Finally, scheduling is a Data Management feature, and anyone without Prep can still reach the same clean tables in Desktop, just without the reuse. Next module opens the Hyper output you produce today and starts Level of Detail expressions."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau Help: Tableau Prep Builder",
+          "url": "https://help.tableau.com/current/prep/en-us/prep_get_started.htm"
+        },
+        {
+          "label": "Tableau Help: Clean and shape data",
+          "url": "https://help.tableau.com/current/prep/en-us/prep_clean.htm"
+        },
+        {
+          "label": "Tableau Help: Join and union your data",
+          "url": "https://help.tableau.com/current/prep/en-us/prep_combine.htm"
+        },
+        {
+          "label": "Tableau Help: Refresh flow data using incremental refresh",
+          "url": "https://help.tableau.com/current/prep/en-us/prep_incremental_refresh.htm"
+        },
+        {
+          "label": "Tableau Help: Create and use parameters in flows",
+          "url": "https://help.tableau.com/current/prep/en-us/prep_parameters.htm"
+        },
+        {
+          "label": "Tableau Help: Run flows from the command line",
+          "url": "https://help.tableau.com/current/prep/en-us/prep_save_share.htm"
+        }
+      ],
+      "notes": "Six links into the Tableau Help for Prep Builder. The first is the getting-started tour of the interface. The second covers every clean step operation including the four Group Values modes. The third is the join and union reference, with the diagrams of the join result summary. The fourth and fifth cover incremental refresh and parameters, the two features most likely to differ by version, so check them against your release. The last documents running a flow from the command line, which is the workaround for scheduling without Data Management mentioned in the quiz. URLs point at the current documentation; if a page has moved, search the Help for the title."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 3",
+      "text": "Level of Detail expressions I: FIXED, INCLUDE and EXCLUDE, on the Meridian Sales model, with today's clean Hyper outputs beside it. Bring Meridian-L2-M02.twbx.",
+      "notes": "Thank you. Save the flow as Meridian-L2-M02.tfl, keep the three Hyper outputs beside it, and save the Module 1 workbook with the three outputs added as data sources as Meridian-L2-M02.twbx. Module 3 opens that workbook and works in the Meridian Sales source; the Products Clean, Customers Clean and Store Month sources stay in the workbook as reference tables, and Module 10 rebuilds the same store-month aggregate as an aggregated extract. If you did the Desktop-only path, your three extracts serve the same purpose. See you next session."
+    }
+  ]
+}

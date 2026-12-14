@@ -1,0 +1,506 @@
+{
+  "course": "powerbi",
+  "courseTitle": "Power BI",
+  "level": 1,
+  "module": 4,
+  "title": "Power Query intermediate",
+  "subtitle": "Append, merge, custom columns, parameters and the art of tidy queries",
+  "icon": "BiGitMerge",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 4. In Module 3 you cleaned one messy table. Today you learn to combine tables. Meridian's customer list arrives as three regional extracts, each in a different layout, and Priya Natarajan in E-commerce needs one clean list of all 24,000 customers. That is the problem we solve. Along the way you will meet append and merge, the six join kinds, conditional and custom columns with a little M code, Group By, parameters, the Query Dependencies view, reference versus duplicate, staging queries with load disabled, and the concept of query folding. We finish with a classic real-world trap: one file in a folder that does not look like the others. Everything you learn today you will repeat yourself in the lab, so take notes on the menu paths."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Combining tables: append and merge",
+        "Join kinds and expanding columns",
+        "Conditional and custom columns with M",
+        "Group By",
+        "Parameters, dependencies, reference vs duplicate, staging",
+        "Query folding (concept only)",
+        "The one odd file in the folder",
+        "Lab 4: one customer list for Priya"
+      ],
+      "notes": "Here is the plan for the hour. The first half is about combining tables: stacking them with Append and looking things up with Merge, including the six join kinds. The middle covers shaping columns with conditional logic and custom M expressions, then summarising with Group By. The last part is about managing a growing set of queries: parameters so file paths are not hard-coded, the Query Dependencies view, when to Reference versus Duplicate, and why staging queries should not load into the model. We close with two concepts rather than clicks: query folding, and what happens when one file in a folder breaks the pattern. The lab then takes about 75 minutes and produces Meridian-L1-M04.pbix, which Module 5 opens."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Combining tables",
+      "kicker": "Append stacks rows. Merge looks up columns. Knowing which one you need is half the job.",
+      "notes": "Section one. Almost every real data project involves more than one table that must become one. There are exactly two ways to combine tables in Power Query, and they answer different questions. Append answers: I have the same kind of rows in several places, give me one tall table. Merge answers: I have a table and I want to bring in extra columns from another table by matching a key. Meridian gives us both today. The three regional customer files are an Append problem. Adding a category manager's name to each product is a Merge problem. Keep asking yourself which of the two you are facing, because choosing wrong produces either duplicated rows or missing columns."
+    },
+    {
+      "type": "compare",
+      "title": "Append vs Merge",
+      "left_heading": "Append",
+      "right_heading": "Merge",
+      "rows": [
+        ["Direction", "Stacks rows vertically", "Adds columns side by side"],
+        ["Matching", "By column name (same schema)", "By key values (a join)"],
+        ["Row count", "Sum of the inputs", "Depends on the join kind"],
+        ["Excel analogy", "Copy-paste under the last row", "VLOOKUP / XLOOKUP"],
+        ["Meridian", "West + Central + East customers", "Products plus category manager"],
+        ["Menu", "Home → Append Queries", "Home → Merge Queries"]
+      ],
+      "notes": "Read this slide left to right. Append stacks rows; Merge adds columns. Append matches columns by name, which is why the three regional files must have identical column names before you stack them. If one file calls the column E-mail and another Email, Append will keep both as separate columns and fill the gaps with nulls. Merge matches on key values, like VLOOKUP in Excel, but with one big difference: a Merge can return more than one match, and you choose how unmatched rows are handled through the join kind. Row counts are the quick sanity check. After an Append of 10,465, 5,483 and 8,052 rows you expect exactly 24,000. After a Left Outer Merge of Products you expect the same 343 rows you started with. Both menus live on the Home tab, each with an 'as New' variant that creates a new query instead of modifying the current one."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "The Meridian append: three layouts, one schema, one table",
+      "boxes": [
+        {"icon": "FaFileAlt", "label": "West", "text": "10,465 rows, already clean"},
+        {"icon": "FaBroom", "label": "Conform", "text": "Rename, split, parse, map"},
+        {"icon": "FaFileAlt", "label": "Central + East", "text": "5,483 + 8,052 rows"},
+        {"icon": "FaLayerGroup", "label": "Append", "text": "Match by column name"},
+        {"icon": "FaUsers", "label": "Customers", "text": "24,000 rows"}
+      ],
+      "caption": "Conform first, append second. Appending before the columns agree creates a wide, null-filled mess.",
+      "notes": "This is the shape of Lab 4 Part B. The West extract already uses Meridian's standard column names and ISO dates, so it becomes our reference schema. Central combines first and last name into one Full Name column, uses US-style MM/DD/YYYY dates, renames several headers, writes the tier in lowercase and encodes marketing opt-in as Y or N. East uses snake_case headers, writes names as 'Last, First', dates as dd-Mon-yyyy, tier as a code from 0 to 3, and opt-in as 1 or 0. The rule is: conform each file to the reference schema first, then append. If you append first you get a table with 30-odd columns, most of them half empty, and untangling it is far harder than fixing each file on its own. The final table must have 24,000 rows, which is the same count as the original customers.csv, so students can verify their work."
+    },
+    {
+      "type": "cards",
+      "title": "The six join kinds",
+      "cards": [
+        {"icon": "FaCheck", "heading": "Left Outer", "text": "All rows from the first table, matching rows from the second. The default, and the one you want 90% of the time."},
+        {"icon": "FaCheck", "heading": "Right Outer", "text": "All rows from the second table, matching rows from the first. Rarely needed; swap the tables instead."},
+        {"icon": "FaExpand", "heading": "Full Outer", "text": "Every row from both tables. Unmatched rows on either side get nulls."},
+        {"icon": "FaCompress", "heading": "Inner", "text": "Only rows that match in both tables. Drops anything without a partner."},
+        {"icon": "FaFilter", "heading": "Left Anti", "text": "Rows in the first table with NO match in the second. The best way to find orphans."},
+        {"icon": "FaFilter", "heading": "Right Anti", "text": "Rows in the second table with no match in the first. Finds lookup values nobody uses."}
+      ],
+      "notes": "The Merge dialog has a Join Kind dropdown with these six options. Left Outer keeps every row of your main table and brings in matches from the lookup; where there is no match you get null. That is what we want for Products plus manager: never lose a product just because a manager is missing. Inner keeps only matched rows, which silently drops data, so use it deliberately. Full Outer keeps everything from both sides and is the right tool when neither table is the master. The two Anti joins return only the non-matches. Left Anti is a wonderful diagnostic: merge Sales with Products using Left Anti and any rows returned are sales lines whose ProductID does not exist in Products. In the lab you will briefly switch a merge to Left Anti and confirm it returns zero rows, which proves every product has a manager."
+    },
+    {
+      "type": "table",
+      "title": "Join kinds on Meridian data (Products ↔ CategoryManager)",
+      "headers": ["Join kind", "Keeps", "Products (343) → CategoryManager (7)", "Rows out"],
+      "rows": [
+        ["Left Outer", "All left + matches", "Every product, manager added", "343"],
+        ["Right Outer", "All right + matches", "Every manager, with their products", "343"],
+        ["Full Outer", "Everything", "Same here, since all 7 categories are used", "343"],
+        ["Inner", "Matches only", "Products whose category has a manager", "343"],
+        ["Left Anti", "Left non-matches", "Products with no manager", "0"],
+        ["Right Anti", "Right non-matches", "Managers with no products", "0"]
+      ],
+      "caption": "Because every one of the 7 categories appears in Products, most kinds give 343. Change one category name and watch the numbers diverge.",
+      "notes": "Here is the same idea with Meridian numbers. Products has 343 rows across seven categories. CategoryManager, the small table you will type in with Enter Data, has one row per category. Because the two tables match perfectly, Left Outer, Right Outer, Full Outer and Inner all return 343 rows, and both Anti joins return zero. That sounds boring, but it is exactly how you prove a lookup is complete. Now imagine you misspelled 'Water Sports' as 'Watersports' in the lookup. Left Outer still returns 343 rows but 49 of them have a null manager. Inner drops to 294. Left Anti returns those 49 products and Right Anti returns the one orphan manager row. Memorise this pattern: when a merge gives unexpected nulls, flip it to Left Anti to see exactly which keys failed to match. Note that Right Outer here counts rows from the perspective of the merged result; in Power Query a Right Outer merge with a one-to-many lookup repeats each manager once per product."
+    },
+    {
+      "type": "steps",
+      "title": "Merge, then expand",
+      "steps": [
+        {"heading": "Select", "text": "Open the main query. Home → Merge Queries."},
+        {"heading": "Match", "text": "Click the key column in each table. Watch the 'matches' message at the bottom."},
+        {"heading": "Choose kind", "text": "Left Outer unless you have a reason. Leave fuzzy matching off."},
+        {"heading": "Expand", "text": "Click the double-arrow icon on the new table column. Tick only the columns you need."},
+        {"heading": "Tidy", "text": "Untick 'Use original column name as prefix'. Set data types. Check the row count."}
+      ],
+      "notes": "A merge is two actions, not one. First the Merge itself adds a single new column whose cells each contain a nested table of matching rows. That column is useless until you expand it. The expand icon is the small double arrow at the right of the column header. Tick only the columns you want; leaving them all ticked drags in duplicates of your key. Untick 'Use original column name as prefix' or every column arrives as CategoryManager.Manager. Two things to watch. The Merge dialog shows a message like 'The selection matches 343 of 343 rows from the first table', which is an early warning if your keys disagree on casing or whitespace. And always check the row count after expanding: a Left Outer merge against a lookup with duplicate keys will multiply your rows, which is the most common cause of inflated revenue totals later in the course."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: give every product a category manager",
+      "steps": [
+        "Home → Enter data. Type Category and Manager for the 7 categories; name it CategoryManager",
+        "Select Products. Home → Merge Queries. Click Category in both tables",
+        "Join Kind: Left Outer. Read the match message. OK",
+        "Expand the CategoryManager column; tick Manager only; no prefix",
+        "Change the join to Left Anti in the step's gear icon; observe 0 rows; change it back",
+        "Confirm 343 rows in the status bar"
+      ],
+      "watch_for": [
+        "The message '343 of 343 rows' before you click OK",
+        "A nested 'Table' value in each cell before expanding",
+        "Row count unchanged at 343 after expanding",
+        "Nulls in Manager mean a spelling or whitespace mismatch"
+      ],
+      "notes": "Watch me do this once; you will do it yourself in Part C of the lab. Enter Data is the quickest way to create a small lookup table that lives inside the file. It is fine for seven rows of reference data that rarely changes; it is not fine for anything you expect to maintain, which belongs in a file or database. After the merge, I expand only the Manager column. Then I show you a trick: click the gear icon next to the Merged Queries step, change the Join Kind to Left Anti and the preview shows zero rows, which proves every product category found a manager. I change it back to Left Outer. Finally I confirm the status bar still says 343 rows. If you see 343 rows but some Manager values are null, go back to the lookup and compare spelling, casing and trailing spaces with the Category column; Module 3 taught you Trim and Clean for exactly this."
+    },
+    {
+      "type": "quiz",
+      "question": "Priya wants one list of all customers from the West, Central and East extracts. Each file has the same kind of rows but different column names. What should you do?",
+      "options": [
+        "Merge the three queries on CustomerID using Full Outer",
+        "Rename the columns so they match, then Append the three queries",
+        "Append the three queries first, then rename the resulting columns",
+        "Load all three and relate them in Model view"
+      ],
+      "answer": 1,
+      "explanation": "Same kind of rows means Append. Append matches by column name, so conform the names first; appending first produces a wide table full of nulls.",
+      "notes": "Give them thirty seconds. The trap is option A: students who come from Excel think of everything as a lookup. But the three files do not share any customers; each customer is in exactly one regional file. Merging them on CustomerID with Full Outer would technically produce 24,000 rows, but with three sets of columns, each two-thirds empty. Option C is the second trap: Append does not care about column position, only names, so appending before renaming gives you Email, E-mail and email as three separate columns. Option D is wrong because relationships connect different kinds of tables, they do not stack rows. The answer is B: conform, then append. This is exactly the order of Part B in the lab."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Shaping columns",
+      "kicker": "Conditional columns, custom columns with a little M, and Group By",
+      "notes": "Section two. The regional files cannot be appended until each one looks like the West file, and that requires three kinds of column work you have not done yet. First, conditional columns: if-then-else logic through a dialog, which is how we will map East's tier codes 0 to 3 into None, Bronze, Silver and Gold. Second, custom columns: a formula box where you write a single M expression, which is how we will parse text dates with a culture, split names and fix casing. Third, Group By, which collapses many rows into one summary row per key, the Power Query equivalent of a pivot table's row grouping. You already saw the M formula bar in Module 3 as a read-only curiosity; today you write a few lines yourself. Nobody expects you to memorise M. You need to recognise the shape of an expression and know where to look up a function."
+    },
+    {
+      "type": "bullets",
+      "title": "Conditional columns: if-then-else without typing code",
+      "bullets": [
+        "Add Column → Conditional Column opens a dialog of rules read top to bottom",
+        "Each rule: column, operator, value, output. First match wins",
+        "The Else at the bottom catches everything that did not match",
+        "Output values are text until you set the type afterwards",
+        "Meridian: loyalty_tier_code 0→None, 1→Bronze, 2→Silver, 3→Gold, else null",
+        "For more than ~6 rules, a lookup table and a Merge is cleaner"
+      ],
+      "callout": {
+        "heading": "Watch the type",
+        "text": "Compare a number column to a number (0), not to text (\"0\"). A mismatched type means every rule fails and everything falls to Else.",
+        "icon": "FaExclamationTriangle"
+      },
+      "notes": "The Conditional Column dialog is a friendly wrapper around an M if-then-else expression. You add clauses with the Add Clause button; each clause names a column, an operator such as equals or greater than, a value to compare and the output. Rules are evaluated top to bottom and the first match wins, so order matters for ranges. The Else value catches whatever remains and is the perfect place to put null so that unexpected codes stand out. Two practical warnings. The dialog produces a column of type Any, so you must set the data type afterwards, usually Text. And the comparison must agree on type: East's loyalty_tier_code arrives as a whole number, so compare to 0, not to the text '0', otherwise every row falls through to Else. When the mapping grows beyond six or so rules, stop using the dialog and build a small lookup table with Enter Data, then Merge. Both approaches appear in the lab so you can choose."
+    },
+    {
+      "type": "code",
+      "title": "Custom columns: three M functions you will use constantly",
+      "language": "M",
+      "code": "// Add Column → Custom Column. One expression per column.\n\n// 1. Fix casing: \"silver\" -> \"Silver\", \"none\" -> \"None\"\n= Text.Proper([Tier])\n\n// 2. Take the part before a delimiter: \"Deborah Palmer\" -> \"Deborah\"\n= Text.BeforeDelimiter([Full Name], \" \")\n\n// 3. Parse a text date, telling M which culture wrote it\n= Date.FromText([Joined], [Format = \"MM/dd/yyyy\", Culture = \"en-US\"])\n\n// 4. A true/false column from Y/N\n= [Opt In] = \"Y\"",
+      "explain": [
+        "Column names go in square brackets; text in double quotes",
+        "M is case-sensitive: Text.Proper works, text.proper does not",
+        "Date.FromText with a record of options is the explicit, safe form",
+        "A comparison such as [Opt In] = \"Y\" returns a logical value directly"
+      ],
+      "notes": "Add Column, Custom Column opens a dialog with a formula box. You type one expression; it runs for each row and becomes a new column. Here are the four shapes you need today. Text.Proper capitalises each word, turning Central's lowercase tiers into Meridian's standard casing. Text.BeforeDelimiter and its partner Text.AfterDelimiter pull text from either side of a separator; the Split Column button does the same thing through a dialog, and in the lab you may use either. Date.FromText converts text to a real date; passing an options record with Format and Culture removes all guesswork about whether 03/02/2012 is the second of March or the third of February. Finally, a plain comparison returns true or false, so [Opt In] = \"Y\" is the shortest way to build a logical column. Two things trip beginners: M is case-sensitive, and the dialog's bottom-left corner tells you whether the syntax is valid before you click OK."
+    },
+    {
+      "type": "code",
+      "title": "Parsing text dates: tell M the culture and the pattern",
+      "language": "M",
+      "code": "// Central: \"12/21/2013\" is month/day/year (US)\n= Date.FromText([Joined], [Format = \"MM/dd/yyyy\", Culture = \"en-US\"])\n\n// East: \"08-Oct-1985\" is day-MonthAbbrev-year\n= Date.FromText([birth_date],\n    [Format = \"dd-MMM-yyyy\", Culture = \"en-US\"])\n\n// Shorter form: culture only, M infers the pattern\n= Date.FromText([Joined], \"en-US\")\n\n// Pattern letters: dd day, MM month number, MMM month name,\n// yyyy year. Capital M is month; lowercase m is minute.",
+      "explain": [
+        "Culture decides whether 03/02 means 2 March or 3 February",
+        "Format makes the pattern explicit and refuses anything else",
+        "MMM needs a culture whose month names match (Oct, not Okt)",
+        "The UI equivalent: right-click column → Change Type → Using Locale"
+      ],
+      "notes": "Dates are the number one reason appends go wrong, so here is the full picture. The Central file writes 12/21/2013, which only makes sense as month-day-year. The East file writes 08-Oct-1985 with a three-letter English month abbreviation. If your Windows regional settings are US English, a plain Change Type to Date will probably work on both. If your machine is set to UK English or German, the Central dates will error for every day above 12, and East's month names might not be recognised. The fix is to be explicit. Date.FromText takes a second argument: either a culture string like en-US, or a record with Format and Culture. The Format uses the standard .NET pattern letters: dd for day, MM for month number, MMM for the abbreviated month name, yyyy for year. Capital M is month and lowercase m is minute, a classic slip. The point-and-click equivalent is Change Type, Using Locale, which writes the culture into the step for you."
+    },
+    {
+      "type": "code",
+      "title": "Splitting \"Last, First\" into two columns",
+      "language": "M",
+      "code": "// East: customer_name = \"Evans, Andrew\"\n\n// LastName: everything before the comma\n= Text.BeforeDelimiter([customer_name], \",\")\n\n// FirstName: everything after the comma, with the space trimmed\n= Text.Trim(Text.AfterDelimiter([customer_name], \",\"))\n\n// Central: Full Name = \"Deborah Palmer\" (First then Last)\n= Text.BeforeDelimiter([Full Name], \" \")\n= Text.AfterDelimiter([Full Name], \" \")\n\n// UI alternative: Transform → Split Column → By Delimiter",
+      "explain": [
+        "The comma leaves a leading space on the first name; Text.Trim removes it",
+        "Order matters: East is Last, First; Central is First Last",
+        "Split Column does the same via a dialog and names the parts .1 and .2",
+        "Check a few rows with a middle name or a suffix before trusting the split"
+      ],
+      "notes": "East stores names as 'Evans, Andrew', last name first. Everything before the comma is the last name; everything after it is the first name, but with a leading space, so wrap it in Text.Trim. Central stores 'Deborah Palmer', first name first, separated by a space. Same two functions, opposite order, different delimiter. The Split Column button on the Transform tab does this through a dialog and names the results customer_name.1 and customer_name.2; you then rename them. Either path is fine in the lab; the M version is shown so that you can read what the dialog generates. One honest caveat: in Meridian's synthetic data every name has exactly two parts, which I verified by counting. Real customer data has middle names, double-barrelled surnames and suffixes like Jr., and a naive split on the first space will mangle them. Always scan the Column Distribution for the split columns and look at a handful of odd rows before you trust the result."
+    },
+    {
+      "type": "two_column",
+      "title": "Two ways to fix a locale problem",
+      "left": {
+        "heading": "Change Type → Using Locale (UI)",
+        "bullets": [
+          "Right-click the column header",
+          "Pick Data Type: Date and Locale: English (United States)",
+          "Writes Table.TransformColumnTypes with a culture argument",
+          "Best when a whole column shares one format",
+          "No typing, easy to explain to a colleague"
+        ]
+      },
+      "right": {
+        "heading": "Date.FromText in a custom column (M)",
+        "bullets": [
+          "Explicit Format pattern plus Culture",
+          "Works for unusual patterns like dd-MMM-yyyy",
+          "Can be combined with other logic in one expression",
+          "Produces a new column; remove the old one after",
+          "Reads clearly in the Advanced Editor later"
+        ]
+      },
+      "notes": "You have two tools for the same job and the lab lets you use either. Change Type Using Locale is the point-and-click route. Right-click the header, choose the data type and the locale, and Power Query converts the column in place, recording the culture in the step so the query behaves identically on a colleague's machine with different regional settings. That portability is the real reason to prefer it over a plain Change Type. The custom column route with Date.FromText gives you an explicit pattern, which matters for East's dd-MMM-yyyy format, and lets you combine the parse with other logic. It produces a new column, so you remove the original afterwards and rename. My recommendation for Level 1: use Using Locale for Central's plain US dates and a custom column for East's month-name dates, so you have practised both. Whichever you choose, finish by checking the Column Quality bar shows zero errors."
+    },
+    {
+      "type": "bullets",
+      "title": "Group By: many rows in, one row per key out",
+      "bullets": [
+        "Home → Group By (also on the Transform tab)",
+        "Basic: one grouping column, one aggregation. Advanced: several of each",
+        "Aggregations: Count Rows, Sum, Average, Min, Max, Count Distinct, All Rows",
+        "Every column not grouped or aggregated disappears",
+        "Meridian: group Sales by StoreID, Count Rows → how busy is each store?",
+        "Do it on a Reference of the fact table so the original stays at line grain"
+      ],
+      "callout": {
+        "heading": "Group By or a DAX measure?",
+        "text": "Group By changes the data before it loads. A measure (Module 7) summarises at report time and responds to slicers. Use Group By for staging and checks, not for report numbers.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "Group By collapses a table to one row per distinct value of the grouping columns, with aggregations alongside. The Basic mode handles one grouping column and one aggregation; Advanced lets you add more of each. All Rows is a special aggregation that keeps the detail as a nested table, useful for advanced patterns later. The cost of Group By is that every column you did not mention disappears, so never run it on your main Sales query. Instead, right-click Sales, choose Reference, and group the reference. In the lab you group Sales by StoreID and count rows, which immediately reveals that three stores have far fewer sales lines than the rest. Merging that summary with Stores shows why: S037, S038 and S039 opened in 2024 and 2025. An important framing for later: Group By pre-aggregates data before it loads. Once you learn measures in Module 7 you will summarise at report time instead, because measures respond to slicers and filters. Group By is for staging, checks and reducing very large tables."
+    },
+    {
+      "type": "stat",
+      "title": "Sales lines by store: what Group By reveals",
+      "stats": [
+        {"value": "73,590", "label": "lines for WEB, the online store"},
+        {"value": "2,252", "label": "lowest of the 36 long-established stores (S024 Madison)"},
+        {"value": "814", "label": "S038 Portland, opened June 2025"},
+        {"value": "3", "label": "stores opened in 2024–2025: S037, S038, S039"}
+      ],
+      "caption": "Counts computed from sales_all.csv by grouping on StoreID (169,502 lines in total). Your lab numbers must match.",
+      "notes": "These are the numbers your Group By will produce in Lab 4 Part D, computed directly from sales_all.csv by counting order lines per StoreID; the 58 monthly files combine to the same 169,502 lines. The online store WEB dominates with 73,590 lines, roughly 43 percent of all order lines. Among physical stores, the long-established ones sit between about 2,250 and 2,720 lines. Then there is a clear gap down to three stores: S037 Burlington with 1,394 lines, S039 Tampa with 1,345 and S038 Portland with only 814. When you merge the grouped table with Stores and expand OpenDate, the reason jumps out: these three opened on 2 June 2024, 19 July 2024 and 19 June 2025 respectively. This is the pattern Marcus Oyelaran will care about in later modules on store performance: comparing a new store's totals with a mature store's is unfair without adjusting for time open. Today the point is simply that Group By plus Merge gets you to the insight in two steps."
+    },
+    {
+      "type": "quiz",
+      "question": "Central's Joined column contains text like 03/02/2012. On a laptop set to UK English, Change Type → Date turns many values into errors. What is the best fix?",
+      "options": [
+        "Change Windows regional settings to US, then refresh",
+        "Right-click the column → Change Type → Using Locale → Date, English (United States)",
+        "Replace all slashes with hyphens first",
+        "Set the column type to Text and sort out dates in DAX later"
+      ],
+      "answer": 1,
+      "explanation": "Using Locale records the culture inside the query step, so it works on every machine. Changing Windows settings fixes only your laptop.",
+      "notes": "This is a question about portability as much as about dates. Option A seems to work, but the moment a colleague with UK settings opens the file, or the report refreshes in the Power BI Service, the errors return. Option C does nothing about the ambiguity of 03/02. Option D defers the problem and loses the ability to use the column as a date in the model. Option B is right: Change Type Using Locale bakes the culture into the step, equivalent to Date.FromText with Culture equals en-US in a custom column. Point out that the same dialog also fixes decimal separators, for example European files that use a comma as the decimal point. Any time a source was written by someone with different regional settings than yours, reach for Using Locale."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Managing queries",
+      "kicker": "Parameters, the dependencies view, reference vs duplicate, and staging queries that do not load",
+      "notes": "Section three. By the end of the lab your file will have about a dozen queries, and Module 5 adds more. This section is about keeping that manageable. Parameters replace hard-coded file paths with a single value you change in one place. The Query Dependencies view draws the whole chain so you can see what feeds what. Reference and Duplicate both make a new query from an existing one but behave very differently when the original changes. And Enable Load lets you keep staging queries in the editor without cluttering the data model with intermediate tables. None of this changes your data; all of it changes how pleasant the file is to maintain in six months, which is when it matters."
+    },
+    {
+      "type": "steps",
+      "title": "Parameters: one place to change the folder path",
+      "steps": [
+        {"heading": "Create", "text": "Home → Manage Parameters → New Parameter. Name DataFolder, Type Text, Required."},
+        {"heading": "Set value", "text": "Current Value = the full path to your L1-core folder, no trailing backslash."},
+        {"heading": "Use it", "text": "Select a query's Source step. In the formula bar replace the literal path with DataFolder & \"\\products.csv\"."},
+        {"heading": "Repeat", "text": "Do the same for every file query. Folder queries use DataFolder & \"\\sales_monthly\"."},
+        {"heading": "Test", "text": "Change the parameter's Current Value and refresh. Every query follows."}
+      ],
+      "notes": "A parameter is a named value that other queries can refer to. The most common use by far is a file path. Today every query in your Meridian file contains a hard-coded path such as C:\\Users\\you\\Documents\\bi-courses\\shared-data\\data\\L1-core\\products.csv. If you move the folder or hand the file to a colleague, every query breaks and must be edited one by one. With a DataFolder parameter you fix the path once. Creating one is Home, Manage Parameters, New Parameter; choose Type Text and tick Required. Then select a query, click its Source step and in the formula bar replace the literal string with DataFolder & \"\\products.csv\". The ampersand joins text in M. Note that the Source step's gear icon also lets you pick a parameter directly for the whole file path, but because our parameter holds only the folder we edit the formula instead. In the lab you parameterise Products and the three regional files; parameterising the Sales folder query is a stretch goal because the Folder connector has helper queries."
+    },
+    {
+      "type": "code",
+      "title": "Before and after: the Source step with a parameter",
+      "language": "M",
+      "code": "// Before: a hard-coded path that breaks when the folder moves\nSource = Csv.Document(\n  File.Contents(\"C:\\Data\\L1-core\\products.csv\"),\n  [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv])\n\n// After: the parameter supplies the folder; & joins text\nSource = Csv.Document(\n  File.Contents(DataFolder & \"\\products.csv\"),\n  [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv])\n\n// A folder query\nSource = Folder.Files(DataFolder & \"\\sales_monthly\")",
+      "explain": [
+        "Edit only the string inside File.Contents; leave the options record alone",
+        "DataFolder has no trailing backslash, so the file part starts with one",
+        "Power BI Desktop runs on Windows, so paths use backslashes",
+        "The Columns argument may also appear in your Source step; keep it"
+      ],
+      "notes": "Here is exactly what you will see in the formula bar. The Source step of a CSV query calls Csv.Document on File.Contents of a path, with an options record for delimiter, encoding and quote style; your generated step may also include a Columns count, which you leave in place. The only thing you change is the string inside File.Contents. Replace the whole literal path with the expression DataFolder & \"\\products.csv\". The ampersand is M's text concatenation operator. Because the parameter's value has no trailing backslash, the file part begins with one. Folder queries are the same idea with Folder.Files. If you get an error after editing, the usual causes are a missing quote, a missing ampersand or a parameter name with a different casing; M treats DataFolder and datafolder as different names. Press Enter and the preview should refresh unchanged, which is the proof that the parameter works."
+    },
+    {
+      "type": "compare",
+      "title": "Reference vs Duplicate",
+      "left_heading": "Reference",
+      "right_heading": "Duplicate",
+      "rows": [
+        ["What you get", "A new query whose Source is the original query", "An independent copy of all the steps"],
+        ["When the original changes", "The reference sees the change", "The copy is unaffected"],
+        ["Steps shown", "Only the new steps you add", "Every step, editable"],
+        ["Use it for", "Summaries, filtered views, staging → final", "Trying a different cleaning path"],
+        ["Meridian", "SalesByStore = Reference of Sales, then Group By", "Experimenting with Products cleaning"],
+        ["Dependencies view", "Draws an arrow from original to reference", "No arrow; two separate chains"]
+      ],
+      "notes": "Right-click any query and you see both Reference and Duplicate. They look similar and students confuse them for months, so here is the rule. Reference creates a new query that starts from the output of the original. Its first step is literally the name of the original query. Any change you make upstream flows down. Use it when you want a different view of the same clean data: a Group By summary, a filtered subset, or a final query built on top of staging queries. Duplicate copies every step into a new, independent query. Changes to the original do not propagate. Use it to try an alternative cleaning approach without risking the working version. In the lab, SalesByStore is a Reference of Sales followed by Group By, so if Sales later gains a filter the summary updates too. The Query Dependencies view makes the difference visible: a Reference draws an arrow from the original, a Duplicate stands alone."
+    },
+    {
+      "type": "cards",
+      "title": "Three housekeeping tools",
+      "cards": [
+        {"icon": "FaSitemap", "heading": "Query Dependencies", "text": "View → Query Dependencies. A diagram from data sources through every query to the model. Spot what feeds what."},
+        {"icon": "FaEye", "heading": "Enable load", "text": "Right-click a query → untick Enable load. It stays in the editor (name in italics) but does not become a table in the model."},
+        {"icon": "FaFolderOpen", "heading": "Groups", "text": "Right-click → Move To Group → New Group. Folders in the Queries pane: Parameters, Staging, Model."}
+      ],
+      "notes": "Three small features that keep a growing file sane. The Query Dependencies view, on the View tab, draws a diagram from each source at the top, through every query, to the tables that load into the model. It is the fastest way to answer 'if I change this, what else moves?' and it visibly distinguishes References from Duplicates. Enable Load is a checkbox on each query's right-click menu. Untick it and the query still exists and still runs when something depends on it, but it does not create a table in the model. The name turns italic in the Queries pane. Use it for every staging query: the three regional extracts, the SalesByStore check, anything intermediate. The model then contains only what report builders need, which also means less memory and faster refresh. Finally, groups are folders in the Queries pane. A simple convention of Parameters, Staging and Model works for most files and costs nothing."
+    },
+    {
+      "type": "diagram_layers",
+      "title": "A tidy query architecture for Meridian",
+      "layers": [
+        {"label": "Model (loads)", "items": ["Customers (24,000)", "Products + Manager", "Stores", "Dates", "Sales", "StoreBudget2026"]},
+        {"label": "Staging (load disabled)", "items": ["Customers_West", "Customers_Central", "Customers_East", "SalesByStore", "CategoryManager"]},
+        {"label": "Parameters", "items": ["DataFolder"]},
+        {"label": "Sources", "items": ["L1-core CSV files", "sales_monthly folder", "Enter Data tables"]}
+      ],
+      "notes": "This is what your Queries pane should look like at the end of the lab, read bottom to top. Sources at the bottom: the CSV files, the sales_monthly folder and the small tables you typed in with Enter Data. The DataFolder parameter sits above them because every file query refers to it. Staging queries in the middle do the dirty work of conforming each regional extract; they have load disabled, so they exist only to feed the layer above. CategoryManager also lives here since once it is merged into Products nobody needs it as a separate table; you may leave it loaded if you prefer, it is only seven rows. The Model layer is what actually loads: the six tables Module 5 will relate in a star schema. Keeping this discipline from the start pays off when you add Returns and Targets in Level 2."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: dependencies, disable load, groups",
+      "steps": [
+        "View → Query Dependencies. Trace Customers_West → CustomersAll",
+        "Close. Right-click Customers_West → untick Enable load. Note the italic name",
+        "Repeat for Customers_Central and Customers_East",
+        "Select all three → right-click → Move To Group → New Group 'Staging'",
+        "Home → Close & Apply. Confirm no Customers_West table appears in the Data pane"
+      ],
+      "watch_for": [
+        "A warning about possible data loss when disabling load on a loaded query",
+        "Italic names in the Queries pane",
+        "The appended query still works after its inputs stop loading",
+        "Groups are cosmetic; they change nothing about the data"
+      ],
+      "notes": "A quick demonstration of the housekeeping. First the dependencies view, where the three regional queries point at CustomersAll and CustomersAll points at the model. Then I disable load on each staging query. If a query was already loaded into the model, Power Query warns that disabling load will remove the table and anything built on it; for a brand new staging query there is no warning. The names turn italic. Notice that CustomersAll still previews perfectly: a query with load disabled still evaluates whenever another query references it. Finally I select the three, right-click, Move To Group, New Group and call it Staging. Groups are purely visual folders. After Close and Apply, the Data pane on the right of the report canvas shows Customers but none of the regional tables, which is exactly what we want Module 5's model to look like."
+    },
+    {
+      "type": "quiz",
+      "question": "You made SalesByStore as a Duplicate of Sales and then added Group By. Next week you add a filter to Sales to remove test orders. What happens to SalesByStore?",
+      "options": [
+        "It also loses the test orders, because it depends on Sales",
+        "Nothing; a Duplicate is independent, so it still counts the test orders",
+        "It shows an error until you refresh",
+        "Power Query asks whether to apply the filter to both"
+      ],
+      "answer": 1,
+      "explanation": "A Duplicate copies the steps and never looks at the original again. A Reference would have picked up the filter automatically.",
+      "notes": "Most students get this one right once they have seen the compare slide, but it is worth cementing. A Duplicate is a snapshot of the steps at the moment you made it. The two queries then live separate lives; the filter added to Sales never reaches the duplicate, and the summary quietly keeps counting rows the main table has dropped. That is a data-quality bug waiting to happen. Had you used Reference, the summary's first step would be the Sales query itself and the filter would flow through automatically. Option C and D describe behaviour that does not exist. The lesson: use Reference whenever the new query is logically derived from the original and should stay in sync; use Duplicate only for experiments you intend to delete or that must stay frozen."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Two concepts to carry forward",
+      "kicker": "Query folding, and the one file in the folder that is not like the others",
+      "notes": "Section four covers two ideas you will not fully exercise today but must recognise. Query folding is about where the work happens: Power Query can often translate your steps into the source system's own language and let a database do the heavy lifting. Our CSV files cannot fold, but Level 2 connects to a SQLite database and Level 3 to larger sources where folding decides whether refresh takes seconds or hours. The second idea is very practical: the Folder connector you used in Module 2 assumes every file has the same layout. Meridian keeps a July 2024 extract in a legacy format that breaks that assumption. We will look at what happens, why, and the two sensible fixes. The stretch goal in the lab lets you try it safely on a copy of the folder."
+    },
+    {
+      "type": "bullets",
+      "title": "Query folding: let the source do the work",
+      "bullets": [
+        "Folding = Power Query translates your steps into the source's native query (SQL)",
+        "The source filters, joins and aggregates; only the result crosses the network",
+        "Without folding, every row is pulled to your PC and transformed in memory",
+        "Files (CSV, Excel) never fold; databases (SQL Server, SQLite via ODBC) can",
+        "Matters for refresh time, DirectQuery and incremental refresh (Level 3)",
+        "Order matters: put foldable steps (filter, remove columns) first"
+      ],
+      "callout": {
+        "heading": "Why you care at Level 1",
+        "text": "Nothing today folds, because CSVs cannot. But the habit of filtering early and avoiding odd steps before a filter is worth forming now.",
+        "icon": "FaBolt"
+      },
+      "notes": "Query folding is the single most important performance concept in Power Query, so we introduce it early even though today's files cannot use it. When you connect to a database and remove columns, filter rows or group, Power Query tries to rewrite those steps as a single native query, usually SQL, and sends it to the database. The database does the work and returns only the result. That is folding. When a step cannot be translated, folding stops at that step, every row from the source is pulled across to your machine, and all remaining steps run in memory. For a 300,000-row web sessions table in Level 3, that difference is minutes versus seconds. File sources never fold because there is no engine on the other end to send a query to. Still, the habit you form now matters: do your filters and column removals first, and keep custom M expressions, which rarely fold, towards the end of the step list."
+    },
+    {
+      "type": "table",
+      "title": "What folds, what does not, and how to check",
+      "headers": ["Step", "Folds against a database?", "Note"],
+      "rows": [
+        ["Remove columns, filter rows", "Yes", "Becomes SELECT / WHERE"],
+        ["Rename, change type", "Usually", "Simple casts fold"],
+        ["Group By", "Yes", "Becomes GROUP BY"],
+        ["Merge (same source)", "Yes", "Becomes a JOIN; two sources do not"],
+        ["Custom column with Text.Proper", "Often not", "Many M functions have no SQL equivalent"],
+        ["Add index column", "No", "Folding stops here"],
+        ["Any step on a CSV or Excel file", "No", "No engine to fold to"]
+      ],
+      "caption": "To check: right-click a step in Applied Steps. If 'View Native Query' is enabled, everything up to that step folds. Greyed out means it does not.",
+      "notes": "Here is a practical reference. Filtering, removing columns and grouping translate directly to SQL, so they fold. Renames and simple type changes usually fold. A Merge folds if both tables come from the same database; a merge between a database table and an Excel file cannot. Custom columns are the usual folding breakers: functions like Text.Proper have no reliable SQL equivalent, and adding an index column never folds. Once folding breaks at a step, nothing after it folds either, which is why step order matters. How do you know? Right-click a step in the Applied Steps pane. If View Native Query is clickable, Power Query can show you the SQL it generated for everything up to that step. If it is greyed out, that step does not fold. Try it in Level 2 when you connect to SQLite. Power Query Online in Fabric also shows small folding indicator icons next to each step; Desktop may show them too in recent releases, but View Native Query is the long-standing check."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "How Combine Files works, and where it breaks",
+      "boxes": [
+        {"icon": "FaFolderOpen", "label": "Folder.Files", "text": "Lists every file"},
+        {"icon": "FaFileAlt", "label": "Sample File", "text": "The first file, by default"},
+        {"icon": "FaCogs", "label": "Transform Sample File", "text": "Steps built on that one file"},
+        {"icon": "FaSyncAlt", "label": "Transform File", "text": "The same steps as a function, applied to each file"},
+        {"icon": "FaTable", "label": "Expand", "text": "Columns taken from the sample"}
+      ],
+      "caption": "Every file is assumed to look like the sample. A file with different headers gets its data pushed into the wrong, or missing, columns.",
+      "notes": "In Module 2 you clicked Combine Files on the sales_monthly folder and Power Query created a small cluster of helper queries. It is worth understanding them now. Folder.Files lists every file. Sample File picks one, by default the first, as the template. Transform Sample File holds the steps you edit, such as promoting headers and setting types, built against that one file. Transform File is the same logic wrapped as a function, which the main query invokes once per file. Finally the main query expands the resulting tables, using the column list from the sample. That last part is the weak point. If one file has different headers, its columns do not match the sample's list. Columns under new names are dropped, and the sample's columns that the odd file lacks become null for its rows. Nothing errors; the data just silently goes missing, which is worse."
+    },
+    {
+      "type": "two_column",
+      "title": "The odd file: sales_2024-07_legacy_format.csv",
+      "left": {
+        "heading": "What is different",
+        "bullets": [
+          "Order No instead of OrderID; Qty instead of Quantity",
+          "Net Amount instead of LineTotal, as text like \"$1,147.47\"",
+          "Dates as 07/01/2024 (US) instead of 2024-07-01",
+          "Same 3,593 rows as sales_2024-07.csv: a duplicate month",
+          "Dropped into sales_monthly, it adds rows with null OrderID and LineTotal"
+        ]
+      },
+      "right": {
+        "heading": "How to handle it",
+        "bullets": [
+          "Detect: Group By Source.Name and look for odd counts or nulls",
+          "Exclude: filter the file list on Name before Combine",
+          "Or conform: a separate query that renames, parses and appends",
+          "Never 'fix' it inside Transform Sample File: that runs on every file",
+          "Here, exclude it: July 2024 is already present in the standard file"
+        ]
+      },
+      "notes": "Meridian keeps a July 2024 extract in the old ERP format in the messy folder. Three columns are renamed, Net Amount is currency-formatted text with a dollar sign and thousands separator, and dates are US style. If someone copies this file into sales_monthly, Combine Files does not fail. It produces 3,593 extra rows with null OrderID, null Quantity and null LineTotal, because those columns do not exist under the expected names, and if the Changed Type step runs under a non-US locale the dates error too. Your revenue total barely moves and the problem hides until someone counts orders. Two fixes. The clean one is to filter the file list on Name, excluding anything containing 'legacy', in the step before Combine. The thorough one, when the odd file holds data you actually need, is a separate query that conforms it to the standard layout and is then appended. Do not edit Transform Sample File to handle it, because those steps run on every file. In Meridian's case the legacy file duplicates a month that already exists, so excluding it is correct. The stretch goal walks through this on a copy of the folder."
+    },
+    {
+      "type": "quiz",
+      "question": "After someone drops sales_2024-07_legacy_format.csv into the sales_monthly folder, the Sales query refreshes without errors but OrderID is null for 3,593 rows. Why?",
+      "options": [
+        "The file is corrupt and Power Query skipped it",
+        "Combine Files expands only the columns found in the sample file; 'Order No' is not one of them",
+        "The dates failed to parse and nulled the whole row",
+        "Power Query cannot combine more than 58 files"
+      ],
+      "answer": 1,
+      "explanation": "Combine Files applies the sample file's structure to every file. Columns with unexpected names are dropped and the expected ones come back null.",
+      "notes": "This question tests whether students understood the mechanics of Combine Files. Option A is wrong because the file was read successfully; it simply did not match. Option C confuses a date parsing error, which would show as Error cells in the date column, with missing columns. Option D is invented; there is no such limit. The answer is B: the expansion step takes the sample file's column list, so Order No, Qty and Net Amount are discarded and the expected OrderID, Quantity and LineTotal are null for every row from the legacy file. The deeper lesson is that silent failures are the dangerous kind. A row count check against a known total, 169,502 lines here, or a quick Group By on Source.Name, catches this in seconds."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 4: One customer list for Priya",
+      "summary": "Open Meridian-L1-M03.pbix. Create a DataFolder parameter, conform and append the three regional customer extracts into a 24,000-row Customers table, give every product a category manager, and use Group By to find the three newest stores.",
+      "tasks": [
+        "Part A: DataFolder parameter; rewrite the Products and Sales Source steps to use it",
+        "Part B: three staging queries (load off), conform to the West schema, append to 24,000 rows",
+        "Part B: replace the original Customers query; check 4 tiers and no null JoinDate",
+        "Part C: Enter Data → CategoryManager (7 rows); Left Outer merge into Products; expand Manager",
+        "Part D: Reference Sales → Group By StoreID → merge with Stores; find S037–S039",
+        "Stretch: the legacy July 2024 file on a copy of sales_monthly"
+      ],
+      "duration": "75–90 min",
+      "deliverable": "Meridian-L1-M04.pbix",
+      "files": "shared-data/data/L1-core (customers_regional/, products.csv, stores.csv, messy/)",
+      "notes": "Over to you. The lab is in four parts plus a stretch. Part A is quick: create the DataFolder parameter and point the Products and Sales queries at it; Module 11 relies on the Sales folder being parameterized when it moves the data to SharePoint. Part B is the heart of the lab and takes the longest: load the three regional files as staging queries with load disabled, make each one look exactly like the West file, append them into one table of 24,000 rows, and swap it in for the old Customers query. Checkpoints along the way give you the row counts for each file, the four distinct loyalty tiers and a zero-null check on JoinDate. Part C is the Enter Data lookup and the Left Outer merge into Products. Part D uses Reference, Group By and a merge with Stores to find the three stores that opened in 2024 and 2025. Save as Meridian-L1-M04.pbix; Module 5 opens it and expects the appended Customers table and the DataFolder parameter."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Append stacks same-shaped rows by column name; Merge adds columns by matching keys",
+        "Left Outer is the default join; Left Anti is your diagnostic for unmatched keys",
+        "Conditional columns map values; custom columns run one M expression per row",
+        "Always parse text dates with an explicit culture: Using Locale or Date.FromText",
+        "Parameters, Reference, disabled load and groups keep a growing file maintainable",
+        "Folding and the odd-file problem are about trust: check row counts after every combine"
+      ],
+      "notes": "Six takeaways. Append and Merge are different operations for different questions, and conforming column names before an append is non-negotiable. Left Outer is the join you want almost always, and Left Anti is how you find out why a merge produced nulls. Conditional columns handle small mappings through a dialog; custom columns let you write a single M expression, and the three you need most are Text.Proper, Text.BeforeDelimiter with its partner AfterDelimiter, and Date.FromText with a culture. Dates in text form must always be parsed with an explicit culture, either through Change Type Using Locale or in M, or your query works on your laptop and nowhere else. Parameters, Reference versus Duplicate, Enable Load and groups are the maintenance habits. And both query folding and the odd-file scenario come back to one discipline: know the row count you expect and check it after every combine."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {"label": "Microsoft Learn: Append queries", "url": "https://learn.microsoft.com/power-query/append-queries"},
+        {"label": "Microsoft Learn: Merge queries overview and join kinds", "url": "https://learn.microsoft.com/power-query/merge-queries-overview"},
+        {"label": "Microsoft Learn: Using parameters", "url": "https://learn.microsoft.com/power-query/power-query-query-parameters"},
+        {"label": "Microsoft Learn: Query folding overview", "url": "https://learn.microsoft.com/power-query/query-folding-basics"},
+        {"label": "Microsoft Learn: Combine files overview", "url": "https://learn.microsoft.com/power-query/combine-files-overview"},
+        {"label": "Power Query M function reference: Date.FromText", "url": "https://learn.microsoft.com/powerquery-m/date-fromtext"}
+      ],
+      "notes": "Optional reading, all on Microsoft Learn, which is the authoritative and free source for Power Query. The Append and Merge pages include diagrams of every join kind and are worth ten minutes before the lab. The parameters page covers the Manage Parameters dialog and also shows how parameters can drive the Service later. The query folding overview is the one to read if you want to understand performance ahead of Level 2. The Combine Files overview explains the helper queries you saw today. The M function reference for Date.FromText documents the options record with Format and Culture; bookmark the M reference generally, because searching for a function name there is how experienced authors work. Nobody memorises the M library."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 5",
+      "text": "Data modeling fundamentals: facts, dimensions, relationships and the Meridian star schema, built from the clean tables you now have.",
+      "notes": "That is Module 4. You now have every table Meridian's Level 1 model needs: a 343-row Products table with managers, Stores, a 24,000-row Customers table assembled from three regional extracts, Dates, the 169,502-line Sales table and the budget. Module 5 stops transforming and starts modeling: you will learn why one flat table fails, what facts and dimensions are, and how to connect these tables in a star schema with the right cardinality and filter direction. Bring Meridian-L1-M04.pbix with you; the first step of Lab 5 opens it. Before then, make sure your Customers table shows 24,000 rows in Table view and that the DataFolder parameter appears in the Queries pane, because Lab 5 relies on both."
+    }
+  ]
+}

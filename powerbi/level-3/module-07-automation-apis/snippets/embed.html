@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian Executive (secure embed)</title>
+  <!--
+    Lab 7 Part E, step 1: SECURE EMBED ("Embed for your organisation", no code).
+
+    1. In the Fabric portal open the Meridian Executive report.
+    2. File → Embed report → Website or portal.
+    3. Copy the <iframe ...> Microsoft shows, and replace the <iframe> below with it.
+       The src looks like:
+       https://app.powerbi.com/reportEmbed?reportId=<guid>&autoAuth=true&ctid=<tenant guid>
+    4. Open this file in a browser. You are asked to sign in (or are signed in already);
+       you see the report only if you have access to it in the workspace, and RLS applies.
+
+    Nothing in this page is secret: the report ID and tenant ID are not credentials.
+    Whoever opens it must still sign in and have access. That is the point of secure embed,
+    and the difference from Publish to web.
+  -->
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; font-family: system-ui, Segoe UI, sans-serif; background: #f3f4f6; color: #111827; }
+    header { padding: 12px 20px; background: #1f3a5f; color: #fff; }
+    header h1 { font-size: 18px; margin: 0; }
+    main { padding: 16px 20px; }
+    .frame { width: 100%; max-width: 1280px; aspect-ratio: 16 / 9; border: 0; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+    .note { font-size: 13px; color: #4b5563; margin-top: 8px; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #111827; color: #e5e7eb; }
+      .note { color: #9ca3af; }
+    }
+  </style>
+</head>
+<body>
+  <header><h1>Meridian Outfitters · Executive report (intranet)</h1></header>
+  <main>
+    <!-- Replace this whole <iframe> with the one from File → Embed report → Website or portal -->
+    <iframe class="frame" title="Meridian Executive"
+            src="https://app.powerbi.com/reportEmbed?reportId=REPLACE-WITH-REPORT-ID&autoAuth=true&ctid=REPLACE-WITH-TENANT-ID"
+            allowfullscreen="true"></iframe>
+    <p class="note">Secure embed: viewers sign in with their Meridian account and see only what their workspace access and RLS allow.
+      If the frame shows "This content isn't available", the report ID or tenant ID is still the placeholder, or you do not have access to the report.</p>
+  </main>
+</body>
+</html>

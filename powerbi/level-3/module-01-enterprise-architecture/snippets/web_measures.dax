@@ -1,0 +1,26 @@
+-- Part B measures. All written against the DETAIL table (WebSessions), never
+-- against WebSessions_Agg. The engine redirects them to the aggregation table
+-- when the query can be answered there (an "aggregation hit").
+-- Put them in _Measures, display folder "Web".
+
+Sessions = COUNTROWS ( WebSessions )
+
+Conversions = SUM ( WebSessions[Converted] )
+
+Conversion Rate = DIVIDE ( [Conversions], [Sessions] )
+
+Web Revenue Attributed = SUM ( WebSessions[RevenueAttributed] )
+
+Revenue per Session = DIVIDE ( [Web Revenue Attributed], [Sessions] )
+
+-- Diagnostic only (Part B step 30): reads the aggregation table directly.
+-- Hidden tables can still be referenced by measures. Delete it after the lab
+-- or keep it in a "Diagnostics" folder; never use it in a report.
+Sessions (Agg direct) = SUM ( WebSessions_Agg[Sessions] )
+
+-- Part C: measure on the composite (thin + local) model, written in the
+-- thin report after "Make changes to this model".
+Plan Revenue 2027 = SUM ( WebPlans2027[PlannedRevenue] )
+
+Plan vs 2026 Actual % =
+    DIVIDE ( [Plan Revenue 2027] - [Total Revenue], [Total Revenue] )

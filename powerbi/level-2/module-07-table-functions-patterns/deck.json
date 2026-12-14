@@ -1,0 +1,676 @@
+{
+  "course": "powerbi",
+  "courseTitle": "Power BI",
+  "level": 2,
+  "module": 7,
+  "title": "DAX VI: table functions, calculation groups and field parameters",
+  "subtitle": "Build tables in DAX, then let one definition drive many calculations",
+  "icon": "FaLayerGroup",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 7, the last of the pure DAX modules in Level 2. In Modules 3 to 6 you wrote measures that return one number. Today the result of a DAX expression is often a whole table: a list of categories, a grid of category by year, the top ten products. Tables are the building blocks of filters, iterators, calculated tables and queries. Then we use that idea to stop writing the same measure fifteen times. Calculation groups transform any measure into its prior-year, year-to-date or rolling version. Field parameters let a report reader swap the measure or the dimension on a chart. What-if parameters put a slider on a scenario. By the end of the lab, Lena's Module 6 pack of fifteen time-intelligence measures collapses into one calculation group with six items, and Dana gets a page where she picks what she wants to see."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Table functions as building blocks",
+        "Calculated tables and virtual relationships (TREATAS)",
+        "Calculation groups",
+        "Field parameters, what-if parameters, dynamic formats and UDFs",
+        "Choosing the right technique",
+        "Lab 7: Lena's time calculations, Dana's selectors"
+      ],
+      "notes": "Four lecture sections, a decision guide, then the lab. Section 1 is a tour of the table functions you will use for the rest of your Power BI career: FILTER, ALL, VALUES, SUMMARIZE, SUMMARIZECOLUMNS, ADDCOLUMNS, TOPN and friends. Section 2 applies them to build small dimension tables in DAX and to filter through a table that has no relationship at all, using TREATAS. Section 3 is calculation groups, which many people consider the single biggest productivity feature in DAX since CALCULATE. Section 4 covers the report-side features that make a page dynamic: field parameters, what-if parameters, dynamic format strings and a mention of user-defined functions. We finish with a comparison of when to use which, because these features overlap and the wrong choice creates maintenance pain. About sixty minutes of lecture, then ninety minutes of lab."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Table functions as building blocks",
+      "kicker": "A DAX expression can return a table, and most of the clever DAX you will ever read does",
+      "notes": "Transition into section one. Ask the room: in Module 4 you wrote CALCULATE with FILTER inside it. What did FILTER return? A table. In Module 5 you wrote SUMX over VALUES of OrderID. What did VALUES return? A table. You have been using table functions since Module 4 without naming them as a family. This section gives them names, shows the ones you have not met yet, and teaches you to read them in the DAX query view, where a table expression can be evaluated and inspected on its own. That skill, being able to look at the intermediate table, is what separates people who guess at DAX from people who debug it."
+    },
+    {
+      "type": "bullets",
+      "title": "Where a table expression can live",
+      "bullets": [
+        "As a filter argument of CALCULATE or CALCULATETABLE",
+        "As the first argument of an iterator: SUMX, AVERAGEX, CONCATENATEX, RANKX",
+        "As a calculated table in the model (Modeling → New table)",
+        "After EVALUATE in DAX query view",
+        "Inside another table function: ADDCOLUMNS ( VALUES ( ... ), ... )",
+        "A measure cannot return a table; wrap it in COUNTROWS, SUMX or CONCATENATEX"
+      ],
+      "callout": {
+        "heading": "Mental model",
+        "text": "A table function takes the current filter context, builds a table, and hands it on. Nothing is stored unless you make it a calculated table.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "Five homes for a table expression. The first two you know from Modules 4 and 5. The third, calculated tables, we have used once: the Category dimension in Module 1 was DISTINCT of Products[Category]. The fourth, DAX query view, is where we will test everything today, because you can see the table instead of inferring it from a number. The fifth is composition: table functions nest. The last bullet answers the question students always ask: can a measure return a list? No. A measure returns a scalar. If you want to show a list, either put the table into a visual, or collapse it with CONCATENATEX into a text value, as in Module 5's top three categories string. The callout sets the mental model for the whole section: a table function reads the filter context the way a measure does, so VALUES ( Products[Category] ) in a Water Sports row returns one row."
+    },
+    {
+      "type": "cards",
+      "title": "The four you already know",
+      "cards": [
+        {
+          "icon": "FaFilter",
+          "heading": "FILTER ( table, condition )",
+          "text": "Iterates a table and keeps rows where the condition is true. Row context inside. Expensive on the fact table."
+        },
+        {
+          "icon": "FaExpand",
+          "heading": "ALL ( table or columns )",
+          "text": "Removes filters and returns every row or every distinct value. As a filter argument it clears the filter."
+        },
+        {
+          "icon": "FaEye",
+          "heading": "VALUES ( column or table )",
+          "text": "Distinct values visible in the current filter context. May include the blank row from a broken relationship."
+        },
+        {
+          "icon": "FaCheck",
+          "heading": "DISTINCT ( column or table )",
+          "text": "Same as VALUES but never adds the relationship blank row. Prefer it for building dimension tables."
+        }
+      ],
+      "notes": "These four are review from Module 4, with one new nuance. FILTER iterates: it creates a row context, so inside it you can read columns of the table you are filtering, and measures invoked there go through context transition as Module 3 taught. ALL on a table returns the whole table ignoring filters; ALL on one or more columns returns the distinct combinations. VALUES versus DISTINCT is the nuance. When a Sales row has a ProductID that does not exist in Products, the engine adds an invisible blank row to Products so that the sale is not lost. VALUES ( Products[Category] ) includes that blank; DISTINCT ( Products[Category] ) does not. For a calculated dimension table you usually want DISTINCT. For a filter argument that must respect what the visual shows, VALUES is right, and the blank is a signal that your data has a referential integrity problem worth fixing in Power Query."
+    },
+    {
+      "type": "code",
+      "title": "SUMMARIZE groups; ADDCOLUMNS adds",
+      "language": "DAX",
+      "code": "// Grouping only: one row per Category and Year that has sales\nEVALUATE\nSUMMARIZE ( Sales, Products[Category], Dates[Year] )\n\n// Add a measure column to a table of categories\nEVALUATE\nADDCOLUMNS (\n    VALUES ( Products[Category] ),\n    \"Rev\",   [Total Revenue],\n    \"Share\", DIVIDE ( [Total Revenue],\n                 CALCULATE ( [Total Revenue], ALL ( Products ) ) )\n)",
+      "explain": [
+        "SUMMARIZE walks relationships from the fact table to group by dimension columns",
+        "Do not add columns inside SUMMARIZE; its extra-column semantics are a known trap",
+        "ADDCOLUMNS runs the expression in a row context; measures get context transition",
+        "Water Sports share must read 39.20 %; this is Module 4's number re-derived as a table"
+      ],
+      "notes": "Two functions, two jobs. SUMMARIZE is for grouping. You give it a table, usually the fact table, and the columns to group by, which can come from related dimensions because the engine follows relationships from the many side to the one side. The result here is the set of Category and Year combinations that actually have sales, about thirty-five rows. SUMMARIZE can also accept name and expression pairs to add columns, but do not use that form: the context it creates for those expressions has surprising rules, and SQLBI and Microsoft both recommend ADDCOLUMNS around SUMMARIZE instead. ADDCOLUMNS is for adding. It iterates the table you give it, so there is a row context, and a measure reference like Total Revenue goes through context transition: in the Water Sports row the measure is filtered to Water Sports. The Share column divides by revenue with ALL on Products, giving 39.20 percent for Water Sports, the number you verified in Module 4."
+    },
+    {
+      "type": "code",
+      "title": "SUMMARIZECOLUMNS: the query engine's workhorse",
+      "language": "DAX",
+      "code": "EVALUATE\nSUMMARIZECOLUMNS (\n    Products[Category],\n    Dates[Year],\n    TREATAS ( { 2024, 2025 }, Dates[Year] ),   // optional filter\n    \"Revenue\",  [Total Revenue],\n    \"Margin %\", [Margin %]\n)\nORDER BY Products[Category], Dates[Year]",
+      "explain": [
+        "Group-by columns first, then optional filter tables, then name/expression pairs",
+        "Rows where every expression is blank are removed automatically",
+        "Every visual you have ever built is one of these; see it with Performance Analyzer → Copy query",
+        "Not allowed inside a measure; use it in queries and calculated tables"
+      ],
+      "notes": "Open Performance Analyzer in any report, refresh a visual, and click Copy query. What you get is almost always SUMMARIZECOLUMNS. It is the function Power BI itself uses to turn a visual into a query, which makes it the fastest way to produce a grouped table with measures. The argument order matters: first the columns to group by, which may come from different tables; then any number of filter tables, which here is a TREATAS that keeps only 2024 and 2025; then name and expression pairs for the measures. It automatically removes rows where all measures are blank, which is why a matrix does not show categories with no sales. The limitation: SUMMARIZECOLUMNS cannot be used inside a measure, because measures are already running inside a filter context and this function does not accept an outer context transition. Use it in DAX query view and in calculated tables. In the lab you build the Category by Year grid with it and compare to the reference table."
+    },
+    {
+      "type": "table",
+      "title": "The rest of the toolbox",
+      "headers": [
+        "Function",
+        "What it returns",
+        "Meridian example"
+      ],
+      "rows": [
+        [
+          "SELECTCOLUMNS",
+          "Chosen columns, renamed, from any table",
+          "Product name and list price only"
+        ],
+        [
+          "GROUPBY + CURRENTGROUP",
+          "Groups a table expression; aggregates with an X function over CURRENTGROUP ( )",
+          "Group an ADDCOLUMNS result by Category"
+        ],
+        [
+          "CROSSJOIN",
+          "Every combination of two or more tables",
+          "All Category x Year pairs, even with no sales"
+        ],
+        [
+          "GENERATE / GENERATEALL",
+          "For each row of table 1, evaluate table 2 in that row's context",
+          "Top 3 products per Category"
+        ],
+        [
+          "UNION / INTERSECT / EXCEPT",
+          "Set operations on tables with matching column counts",
+          "Customers who bought in 2024 but not 2025"
+        ],
+        [
+          "TOPN",
+          "The first N rows by an expression; ties are all kept",
+          "Top 10 products by revenue"
+        ]
+      ],
+      "caption": "All of these can be tested in DAX query view before you use them in a model.",
+      "notes": "A reference slide; students will come back to it. SELECTCOLUMNS projects: pick and rename columns, with a row context so RELATED works. GROUPBY is the general-purpose grouper for a table expression that is not a model table; inside it you aggregate with SUMX or similar over CURRENTGROUP, which is the set of rows in the current group. Use it when SUMMARIZE cannot help because the table only exists in your expression. CROSSJOIN gives every combination, which is how you make a grid that shows categories with zero sales in a year. GENERATE is a correlated join: for each row of the first table it evaluates the second table in that row's filter context, so TOPN inside GENERATE gives the top three products in each category. UNION, INTERSECT and EXCEPT are set operations and need the same number of columns; they match by position, not by name. TOPN keeps ties, so asking for ten may return eleven; the lab's Top 10 has no ties."
+    },
+    {
+      "type": "code",
+      "title": "CALCULATETABLE and TOPN together",
+      "language": "DAX",
+      "code": "// Water Sports sales lines only\nEVALUATE\nCALCULATETABLE ( Sales, Products[Category] = \"Water Sports\" )\n\n// Calculated table: Modeling → New table\nTop 10 Products =\nTOPN (\n    10,\n    ADDCOLUMNS ( VALUES ( Products[ProductName] ),\n                 \"Rev\", [Total Revenue] ),\n    [Rev], DESC\n)",
+      "explain": [
+        "CALCULATETABLE is CALCULATE for tables: same filter arguments, same modifiers",
+        "TOPN ranks on the column you built with ADDCOLUMNS, not on the measure directly",
+        "Calculated tables refresh with the model; they are not dynamic to slicers",
+        "Expected first row: Expedition Paddle 330 at $803,626.14"
+      ],
+      "notes": "CALCULATETABLE is the table twin of CALCULATE. Everything you learned in Module 4 applies: filter arguments overwrite, you can pass ALL, KEEPFILTERS and USERELATIONSHIP, and the first argument is a table instead of a scalar. It is how you build a filtered calculated table, and it is also how you apply a filter to a table expression inside a measure. The second example is a calculated table you create from Modeling, New table. It combines three functions: VALUES for the list of product names, ADDCOLUMNS to attach revenue, TOPN to keep ten. Note that TOPN orders by the Rev column we just added, with DESC as the direction. The important caveat is in the third explanation: a calculated table is computed at refresh, in no filter context, so it will not react to a slicer. If you want a dynamic top ten in a visual, use the Top N filter in the Filters pane or a RANKX measure from Module 4. The first row should be Expedition Paddle 330 at 803,626 dollars, matching the reference list."
+    },
+    {
+      "type": "demo",
+      "title": "Reading tables in DAX query view",
+      "steps": [
+        "Open DAX query view from the left rail",
+        "Type EVALUATE VALUES ( Products[Category] ) and run; count 7 rows",
+        "Replace with the ADDCOLUMNS share query; find Water Sports at 39.20 %",
+        "Run the SUMMARIZECOLUMNS Category by Year query; check 2025 Water Sports = 4,634,831.55",
+        "Swap SUMMARIZECOLUMNS for CROSSJOIN of the two VALUES; count rows and spot the difference",
+        "Add a TOPN around the ADDCOLUMNS query and confirm the top product"
+      ],
+      "watch_for": [
+        "The result grid shows row count at the bottom; use it to validate",
+        "Blank measures disappear in SUMMARIZECOLUMNS but not in CROSSJOIN or ADDCOLUMNS",
+        "A column name in quotes is a new column; one in brackets is a measure",
+        "Query view does not alter the model; nothing you run here is saved"
+      ],
+      "notes": "Live demo, about eight minutes. The point is to make the intermediate table visible. Start with the simplest query to show that EVALUATE needs a table and that VALUES on a dimension column gives seven categories. Build up to the share query, and pause on the 39.20 for Water Sports because it connects to Module 4. Then the SUMMARIZECOLUMNS grid: point at the 2025 Water Sports cell and read the reference number aloud. The CROSSJOIN comparison is the teaching moment: CROSSJOIN of VALUES of Category and VALUES of Year gives thirty-five rows, every combination, while SUMMARIZECOLUMNS gives the same number here because every category sold in every year, but with a measure column CROSSJOIN would show blanks where SUMMARIZECOLUMNS removes rows. Finish with TOPN so students see the top product before they build it as a calculated table in the lab. Remind them that query view is a sandbox: nothing changes in the model until they click Update model, and we are not doing that."
+    },
+    {
+      "type": "quiz",
+      "question": "Tomás wants a calculated table listing each Category with its total revenue. Which expression is the recommended pattern?",
+      "options": [
+        "SUMMARIZE ( Sales, Products[Category], \"Rev\", [Total Revenue] )",
+        "ADDCOLUMNS ( VALUES ( Products[Category] ), \"Rev\", [Total Revenue] )",
+        "FILTER ( Products, [Total Revenue] > 0 )",
+        "SELECTCOLUMNS ( Sales, \"Category\", RELATED ( Products[Category] ) )"
+      ],
+      "answer": 1,
+      "explanation": "ADDCOLUMNS over the distinct categories evaluates the measure once per category through context transition. Adding columns inside SUMMARIZE has surprising context rules and is discouraged; FILTER returns products, not categories; SELECTCOLUMNS over Sales returns one row per sales line.",
+      "notes": "Give students a minute. Option A is the trap: it works in simple cases, which is exactly why people keep using it until it produces a wrong total in a more complex expression. Reinforce the pattern: group with SUMMARIZE or VALUES, then add with ADDCOLUMNS. Option C returns 343 product rows and option D returns 169,502 rows with duplicates, so neither is a category table. If someone asks whether SUMMARIZECOLUMNS would also work, yes, SUMMARIZECOLUMNS ( Products[Category], \"Rev\", [Total Revenue] ) is a fine calculated table too, and it would drop any category with blank revenue."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Calculated tables and virtual relationships",
+      "kicker": "Small tables you build in DAX, and how to filter through a table that is not connected",
+      "notes": "Section two applies the toolbox. First, small dimension tables that exist only in the model: a Category table derived from Products, a Measure Selector table of labels, a Scenario table. Some are related to the model, some deliberately are not. Then the trick that makes disconnected tables useful: TREATAS, which applies the values of one column as a filter on another column without a relationship. We call this a virtual relationship. It is the basis for the Region Selector in the lab and for many advanced patterns, including comparing a selected period against an arbitrary other period."
+    },
+    {
+      "type": "cards",
+      "title": "Three calculated tables for Meridian",
+      "cards": [
+        {
+          "icon": "FaBoxes",
+          "heading": "Category",
+          "text": "DISTINCT ( Products[Category] ). Related to Products and Targets. Fixes the grain mismatch from Module 1."
+        },
+        {
+          "icon": "FaListOl",
+          "heading": "Measure Selector",
+          "text": "A hand-typed table of labels. Disconnected. A SWITCH measure or a field parameter reads the selection."
+        },
+        {
+          "icon": "FaBalanceScale",
+          "heading": "Scenario",
+          "text": "GENERATESERIES ( 0, 0.3, 0.01 ). Disconnected. A slicer picks a discount; SELECTEDVALUE reads it."
+        }
+      ],
+      "notes": "Three shapes of calculated table. The Category table you built in Module 1 so that Targets, which are at category grain, could relate to Products, which are at product grain. It is a proper dimension with relationships. The other two are disconnected: they have no relationship to anything, and that is intentional. A slicer on a disconnected table filters nothing by itself; a measure has to read the selection with SELECTEDVALUE and decide what to do. The Measure Selector pattern was the classic way to let a user swap measures before field parameters existed, and it still matters because field parameters cannot do everything, for example a measure that changes its own format string based on the selection. The Scenario table is the what-if pattern, and Power BI generates it for you from Modeling, New parameter. We cover both in section four. For now the lesson is: a table in DAX can be a dimension, a list of labels, or a list of numbers, and relationships are optional."
+    },
+    {
+      "type": "code",
+      "title": "Dimension tables from DAX",
+      "language": "DAX",
+      "code": "// A proper dimension, related to Products and Targets\nCategory = DISTINCT ( Products[Category] )\n\n// A disconnected selector: do NOT relate this to Stores\nRegion Selector = VALUES ( Stores[Region] )\n\n// Hand-typed labels with a sort column\nMeasure Selector =\nDATATABLE (\n    \"Measure\", STRING, \"Sort\", INTEGER,\n    { { \"Revenue\", 1 }, { \"Margin\", 2 }, { \"Units\", 3 } }\n)",
+      "explain": [
+        "Calculated tables are recomputed at every refresh, so they track the source",
+        "A disconnected table has no relationship line in Model view; that is deliberate",
+        "DATATABLE types the columns; the curly-brace constructor { } is the short form",
+        "Give selector tables a Sort column and set Sort by column on the label"
+      ],
+      "notes": "Three formulas, each typed in Modeling, New table. The first is the Module 1 Category table; it is here because students should recognise it as a table function at work. The second is new: Region Selector copies the five distinct regions from Stores, including Online. In Model view it will sit alone with no relationship line. If Desktop auto-detects a relationship when you create it, delete the relationship; the lab checks this. The third shows DATATABLE, which declares column names and types and then lists rows. It is more verbose than the curly-brace table constructor but makes the data types explicit, which avoids a text column being inferred as a number. Whatever selector you build, add a Sort column and set Sort by column on the label in Column tools, or the slicer will order items alphabetically and Revenue will sit below Margin."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "TREATAS: a virtual relationship",
+      "boxes": [
+        {
+          "icon": "FaFilter",
+          "label": "Slicer",
+          "text": "User picks West and East in Region Selector"
+        },
+        {
+          "icon": "FaTable",
+          "label": "VALUES",
+          "text": "VALUES ( 'Region Selector'[Region] ) returns 2 rows"
+        },
+        {
+          "icon": "FaExchangeAlt",
+          "label": "TREATAS",
+          "text": "Treats those values as a filter on Stores[Region]"
+        },
+        {
+          "icon": "FaStore",
+          "label": "Stores",
+          "text": "Filtered to stores in West and East"
+        },
+        {
+          "icon": "FaCalculator",
+          "label": "Measure",
+          "text": "Total Revenue follows the relationship to Sales"
+        }
+      ],
+      "caption": "No relationship line exists between Region Selector and Stores; TREATAS supplies it for the duration of one CALCULATE.",
+      "notes": "Walk the boxes left to right. The user selects two regions in a slicer built on the disconnected Region Selector table. On its own that filters nothing, because no relationship carries the filter. Inside our measure, VALUES of Region Selector Region returns a two-row table, West and East. TREATAS takes that table and says: treat these values as if they were a filter on Stores Region. The data lineage of the column changes; the engine now believes these two values belong to Stores. Stores is filtered to the stores in those regions, and from there the real relationship Stores to Sales does its normal job, so Total Revenue is 9,223,765 plus 8,720,854, which is 17,944,619.84. Why would you ever do this instead of a relationship? Because sometimes you want the selection to affect one measure and not the rest of the page, or because the two tables are at different grains, or because the relationship would be ambiguous. Module 10 uses the same idea for many-to-many security tables."
+    },
+    {
+      "type": "code",
+      "title": "TREATAS in a measure",
+      "language": "DAX",
+      "code": "Revenue for Selected Regions =\nCALCULATE (\n    [Total Revenue],\n    TREATAS (\n        VALUES ( 'Region Selector'[Region] ),\n        Stores[Region]\n    )\n)\n\n// Also useful: a literal table as a filter\nRevenue 2024-25 =\nCALCULATE ( [Total Revenue], TREATAS ( { 2024, 2025 }, Dates[Year] ) )",
+      "explain": [
+        "First argument: any table whose columns line up with the target columns",
+        "Second argument onward: the model columns to filter, one per source column",
+        "With no slicer selection VALUES returns all five regions, so the measure equals Total Revenue",
+        "TREATAS is faster than FILTER ( ALL ( Stores ), Stores[Region] IN ... ) on large tables"
+      ],
+      "notes": "This is the measure from the lab. CALCULATE with a single filter argument, and that argument is TREATAS. The first argument to TREATAS is a table; here VALUES of the selector column, but it could be any table expression, including the literal table in the second example, which is the cleanest way to filter to a fixed set of years. The remaining arguments are the model columns to filter, matched by position to the columns of the source table. If the source table has two columns, say Region and Year, you pass two target columns. When no slicer selection is made, VALUES returns all five regions and the measure equals Total Revenue, which is what you want: no selection means no restriction. Compare this with the alternative many people write, FILTER of ALL Stores with an IN condition. TREATAS produces a direct filter on the column and is cheaper, so prefer it. The lab has you place this measure next to a card driven by a normal Stores Region slicer, select the same regions in both, and see identical values."
+    },
+    {
+      "type": "compare",
+      "title": "Physical relationship or TREATAS?",
+      "left_heading": "Physical relationship",
+      "right_heading": "TREATAS (virtual)",
+      "rows": [
+        [
+          "Scope",
+          "Filters every measure on the page",
+          "Filters only the measures that use it"
+        ],
+        [
+          "Setup",
+          "Model view, drag and drop",
+          "A CALCULATE in each affected measure"
+        ],
+        [
+          "Performance",
+          "Fastest; uses relationship indexes",
+          "Good; slower than a relationship on huge columns"
+        ],
+        [
+          "Grain",
+          "Needs a one side with unique keys",
+          "Works on any matching values, any grain"
+        ],
+        [
+          "Ambiguity",
+          "Second path to Dates must be inactive",
+          "No path exists, so no ambiguity"
+        ],
+        [
+          "Use at Meridian",
+          "Sales to Products, Stores, Customers, Dates",
+          "Region Selector, comparison periods, security bridges"
+        ]
+      ],
+      "notes": "Students should leave this slide knowing that a physical relationship is the default and TREATAS is the exception you reach for deliberately. The scope row is the key difference: a relationship filters everything, which is normally what you want; TREATAS lets the user's selection influence one measure, which is exactly right for a comparison, for example Revenue for Selected Regions sitting next to Total Revenue for all regions. The grain row explains why TREATAS appears in many-to-many scenarios: it does not need a unique key on either side. The ambiguity row connects to Module 1: you could not have two active relationships from Sales to Dates, so you used USERELATIONSHIP; a virtual relationship through TREATAS is another way out, because it does not exist in the model graph at all. Performance is good but not free; on a column with millions of distinct values prefer a real relationship."
+    },
+    {
+      "type": "quiz",
+      "question": "A slicer on the disconnected Region Selector table shows West selected, but Total Revenue on the same page still shows $50,613,219.96. Why?",
+      "options": [
+        "The slicer is broken and needs Edit interactions",
+        "No relationship carries the filter; only measures that use TREATAS on the selector respond",
+        "TREATAS requires bidirectional filtering to be enabled",
+        "Region Selector must be marked as a date table"
+      ],
+      "answer": 1,
+      "explanation": "A disconnected table filters nothing by itself. Total Revenue has no TREATAS, so it ignores the selector; Revenue for Selected Regions, which does, shows $9,223,765.26 for West.",
+      "notes": "This is the behaviour students will see in the lab and it confuses them the first time, so settle it now. The slicer works fine; it is filtering Region Selector, a table nothing depends on. Only a measure that explicitly reads the selection, through TREATAS or SELECTEDVALUE, reacts. Options C and D are nonsense distractors, but say why: bidirectional filtering is a property of a relationship, and there is none here; marking as a date table is for time intelligence. Then ask the follow-up: is this behaviour a bug or a feature? It is a feature. It lets one visual compare a user-chosen subset against the unfiltered total."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Calculation groups",
+      "kicker": "Write prior year once, apply it to every measure",
+      "notes": "Section three is the headline feature. In Module 6 Lena's pack had Revenue PY, Revenue YoY percent, Revenue YTD, Revenue FYTD and Revenue Rolling 12 months. Then Marcus asked for the same five variants of Units Sold, and Tomás for Return Count, and you were looking at fifteen, twenty, thirty near-identical measures. Calculation groups solve this. You define the transformation once, prior year is CALCULATE of whatever measure is selected with SAMEPERIODLASTYEAR, and the user applies it to any measure by putting the calculation group on an axis or in a slicer. Calculation groups were introduced for Analysis Services and Premium models in 2020 and needed Tabular Editor to author. Since late 2024 Power BI Desktop can author them natively in Model view, which is what we use."
+    },
+    {
+      "type": "bullets",
+      "title": "What a calculation group is",
+      "bullets": [
+        "A special table with one column; each row is a calculation item",
+        "Each item is a DAX expression that uses SELECTEDMEASURE ( ) as a placeholder",
+        "Put the column on a visual axis or slicer and it transforms every measure in the visual",
+        "Items can carry a format string expression, so YoY % shows as a percentage",
+        "Ordinal controls item order; precedence controls which group applies first",
+        "Meridian: Time Calculations with Current, PY, YoY %, YTD, Rolling 12M, FYTD"
+      ],
+      "callout": {
+        "heading": "One line to remember",
+        "text": "SELECTEDMEASURE ( ) means 'whatever measure the visual asked for'. The item wraps it.",
+        "icon": "FaBolt"
+      },
+      "notes": "Define it precisely. A calculation group is a table with a single column, the calculation group column, here called Time Calculation. Each row of that column is a calculation item, and each item has a DAX expression. The expression uses SELECTEDMEASURE as a placeholder for the measure in the visual. When a matrix has Total Revenue in values and Time Calculation on columns, the PY column evaluates CALCULATE of Total Revenue with SAMEPERIODLASTYEAR, because SELECTEDMEASURE is replaced by Total Revenue. Drag Units Sold into the same matrix and the PY column now shows prior-year units. Format string expressions solve the obvious problem that YoY percent should be a percentage even though revenue is currency. Ordinal is the sort order of items in a slicer or on an axis; precedence matters only when two groups meet, and we come back to it in pitfalls. The callout is the sentence to repeat until it sticks."
+    },
+    {
+      "type": "steps",
+      "title": "Authoring in Power BI Desktop",
+      "steps": [
+        {
+          "heading": "Create",
+          "text": "Model view → Model explorer in the Data pane → right-click Calculation groups → New calculation group. Accept the prompt to discourage implicit measures."
+        },
+        {
+          "heading": "Name",
+          "text": "Rename the table Time Calculations and its column Time Calculation in the Properties pane."
+        },
+        {
+          "heading": "Add items",
+          "text": "Right-click Calculation items → New calculation item. Type the DAX in the formula bar, for example CALCULATE ( SELECTEDMEASURE ( ), SAMEPERIODLASTYEAR ( Dates[Date] ) )."
+        },
+        {
+          "heading": "Format and order",
+          "text": "Select an item; set its Dynamic format string and Ordinal in the Properties pane. Current gets ordinal 0."
+        },
+        {
+          "heading": "Precedence",
+          "text": "On the calculation group itself, set Precedence. Only matters with two or more groups."
+        },
+        {
+          "heading": "Use",
+          "text": "Report view: drop Time Calculation on matrix columns or a slicer; add any measure to values."
+        }
+      ],
+      "notes": "The Desktop authoring experience, which arrived in preview in late 2024 and is now on by default; if a student does not see Calculation groups in Model explorer, check Options, Preview features. The exact labels in the Model explorer may move between monthly releases, so describe the location, the Model explorer pane within the Data pane in Model view, rather than relying on a single menu name. Step one has an important side effect: Desktop asks to set the Discourage implicit measures property to true. Say yes. Implicit measures, dragging a bare numeric column into a visual, cannot be transformed by a calculation item, so the engine refuses to mix them; after this, dragging Sales LineTotal into a visual gives an error and students must use explicit measures, which is the discipline we have taught since Level 1 anyway. Format strings and ordinals live in the Properties pane for each item. Items are typed in the same formula bar as measures, with the same IntelliSense."
+    },
+    {
+      "type": "code",
+      "title": "The Time Calculations group",
+      "language": "DAX",
+      "code": "-- Current (ordinal 0)\nSELECTEDMEASURE ()\n-- PY (ordinal 1)\nCALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( Dates[Date] ) )\n-- YoY % (ordinal 2), format string expression \"0.0%\"\nVAR Cur  = SELECTEDMEASURE ()\nVAR Prev = CALCULATE ( SELECTEDMEASURE (),\n                       SAMEPERIODLASTYEAR ( Dates[Date] ) )\nRETURN DIVIDE ( Cur - Prev, Prev )\n-- YTD (3): CALCULATE ( SELECTEDMEASURE (), DATESYTD ( Dates[Date] ) )\n-- FYTD (5): same with DATESYTD ( Dates[Date], \"9/30\" )\n-- Rolling 12M (4): DATESINPERIOD ( Dates[Date],\n--                      MAX ( Dates[Date] ), -12, MONTH )",
+      "explain": [
+        "Every item is a Module 6 measure with the measure name replaced by SELECTEDMEASURE ( )",
+        "Current is essential: without it a slicer selection of nothing shows all items",
+        "YoY % needs its own format string; the others inherit the measure's format",
+        "2025 revenue with YoY % selected must read 12.9 %; 2025 FYTD reads Q4 2025 = $2,990,922.43"
+      ],
+      "notes": "The canonical example, and deliberately almost line for line Lena's Module 6 measures. Point at each one and say what changed: Revenue PY was CALCULATE of Total Revenue with SAMEPERIODLASTYEAR; the item is the same with SELECTEDMEASURE in place of Total Revenue. The YoY percent item uses variables exactly as Module 5 taught, and carries a format string expression of 0.0 percent so that the result is not shown as dollars. The Current item looks pointless, it just returns the measure unchanged, but it is essential: when a user clears the slicer, every item is in context and the engine shows all of them; with Current present, a page can default to it. The ordinals put Current first and the two year-to-date variants together. In the lab, students verify 2025 YoY at 12.90 percent against the reference table and, after adding a date filter to June 30 2025, YTD at 4,921,695.53. Because the Dates table runs to December 2026, at the 2026 year level YTD and Rolling 12M both equal the whole of 2026; the true rolling figure of 13,068,366.99 appears when you filter to October 2026."
+    },
+    {
+      "type": "code",
+      "title": "Format string expressions",
+      "language": "DAX",
+      "code": "-- Format string expression on the YoY % item\n\"0.0%\"\n\n-- Format string expression on every other item:\n-- keep whatever the underlying measure uses\nSELECTEDMEASUREFORMATSTRING ( )\n\n-- Stretch: a Currency group item 'K' (thousands)\n-- expression:      SELECTEDMEASURE ( ) / 1000\n-- format string:   \"#,0.0 \\K\"\n-- Total Revenue in K = 50,613.2 K",
+      "explain": [
+        "A format string expression is DAX that returns a format string, not a value",
+        "SELECTEDMEASUREFORMATSTRING ( ) passes the measure's own format through",
+        "Leaving the format string empty on an item also inherits the measure format",
+        "The K item is the lab's stretch goal and sets up the precedence discussion"
+      ],
+      "notes": "The format string on a calculation item is itself a DAX expression, evaluated per cell, that must return a text format string. The simplest is a literal: 0.0 percent for YoY. For items that should not change the format, either leave the property empty or return SELECTEDMEASUREFORMATSTRING, which is the format string of whatever measure is selected, so a currency measure stays currency and Units Sold stays a whole number. Because it is an expression, it can branch: IF the selected measure name is Margin percent THEN one format ELSE another, using SELECTEDMEASURENAME. The Currency group in the stretch goal is a second calculation group with two items, USD which is SELECTEDMEASURE unchanged, and K which divides by a thousand and formats with a K suffix. The backslash before K escapes it so it prints literally. Total Revenue in K is 50,613.2 K. Two groups in one matrix is where precedence stops being theoretical."
+    },
+    {
+      "type": "cards",
+      "title": "Pitfalls",
+      "cards": [
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Implicit measures disabled",
+          "text": "Adding a group sets Discourage implicit measures. Dragging a bare column into Values errors. Write explicit measures."
+        },
+        {
+          "icon": "FaListOl",
+          "heading": "Item names in slicers",
+          "text": "Users see item names exactly as typed. Name them for the business: YoY %, not vs_py_pct. Ordinal sets the order."
+        },
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Precedence with two groups",
+          "text": "The group with the higher precedence is applied first (innermost). Put unit scaling above time calcs or YoY % gets divided by 1000."
+        },
+        {
+          "icon": "FaCalculator",
+          "heading": "Measures that are already ratios",
+          "text": "YoY % of Margin % is a relative change of a percentage. Mathematically fine, often misread. Label carefully."
+        },
+        {
+          "icon": "FaCode",
+          "heading": "Referencing an item in DAX",
+          "text": "CALCULATE ( [Total Revenue], 'Time Calculations'[Time Calculation] = \"PY\" ) works, but it hides logic from the visual."
+        }
+      ],
+      "notes": "Five pitfalls, each of which someone in the lab will hit. First, implicit measures: the moment the group exists, visuals can no longer aggregate a raw column. This breaks old report pages that used Sum of LineTotal; fix them by swapping in the explicit measure. Second, item names are user-facing labels, so write them like column headers. Third, precedence. When a visual has two calculation groups, the engine applies them in order of precedence, with the higher value applied first, which makes it the inner transformation. For Time Calculations and Currency you want the K scaling applied first, inside, and YoY percent computed on the scaled values, so Currency needs the higher precedence. Get it backwards and YoY percent is divided by a thousand. If you ever doubt the direction, test both and read the result; the lab stretch asks you to do exactly that. Fourth, applying YoY percent to Margin percent is valid, but a relative change in a ratio needs careful labelling. Fifth, you can address an item from a measure, which is useful for a KPI card but means the logic is now in two places."
+    },
+    {
+      "type": "demo",
+      "title": "Building the group live",
+      "steps": [
+        "Model view → Model explorer → Calculation groups → New calculation group; accept the implicit measures prompt",
+        "Rename to Time Calculations / Time Calculation",
+        "Add items Current and PY; type the DAX",
+        "Add YoY %; set format string expression to \"0.0%\"",
+        "Set ordinals 0, 1, 2",
+        "Report view: matrix with Dates[Year] rows, Time Calculation columns, Total Revenue values",
+        "Drag Units Sold into values and watch PY and YoY % recompute"
+      ],
+      "watch_for": [
+        "2025 YoY % reads 12.9 % for revenue and 11.6 % for units",
+        "2022 PY is blank; there is no 2021 data",
+        "The YoY % column shows a percentage while PY shows currency",
+        "A visual that used Sum of LineTotal now shows an error"
+      ],
+      "notes": "Build three items live, then let the lab complete the other three. Narrate every click because the Model explorer is new to most students. After the matrix exists, the moment that lands the whole feature is dragging Units Sold into values: without writing any DAX, the PY and YoY percent columns compute for units. Read the 2025 row: revenue 11,815,659.61, PY 10,465,846.94, YoY 12.9 percent; units 49,357, PY 44,211, YoY 11.6 percent. Point at the blank 2022 PY and ask why: no 2021 data, and the Dates table starts in 2022. Point at the 2026 row and remind them 2026 is January to October, so its YoY percent of minus 9 percent against a full 2025 is the partial-period problem from Module 6; the fix there, comparing like for like through October, applies here too. If an older page in the file breaks because it used an implicit sum, show the fix: replace with the explicit measure."
+    },
+    {
+      "type": "quiz",
+      "question": "After creating a calculation group, a colleague drags Sales[LineTotal] into a card and gets an error. What happened?",
+      "options": [
+        "Calculation groups require a marked date table",
+        "The model now discourages implicit measures; use the explicit Total Revenue measure",
+        "The card visual does not support calculation groups",
+        "LineTotal must be a whole number"
+      ],
+      "answer": 1,
+      "explanation": "Creating a calculation group sets Discourage implicit measures to true because items can only transform explicit measures. Replace Sum of LineTotal with [Total Revenue].",
+      "notes": "The most common support question after someone adds their first calculation group. The property is called Discourage implicit measures and Desktop sets it when you create the group, after asking. The reasoning is simple once stated: a calculation item wraps SELECTEDMEASURE, and an implicit aggregation of a column is not a measure, so there is nothing to wrap, and mixing the two in one visual would give inconsistent results. Options A, C and D are plausible-sounding but wrong: the date table requirement belongs to time intelligence functions, cards do support calculation groups via a slicer, and data type is irrelevant. If the room is quick, ask what happens to existing report pages built with implicit measures: they show errors until fixed, which is a good reason to introduce calculation groups early in a model's life."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Field parameters, what-if parameters, dynamic formats and UDFs",
+      "kicker": "Let the reader choose the measure, the dimension and the scenario",
+      "notes": "Section four moves from the model to the report reader's experience. Dana wants one chart where she can switch between revenue and margin and switch the axis between category and region without ten visuals. Field parameters do that. Lena wants a slider that models a discount scenario; what-if parameters do that. We also cover dynamic format strings for ordinary measures, the same idea as calculation item format strings but on a single measure, and finish with a one-slide mention of DAX user-defined functions, which are new and in preview. These features overlap with calculation groups and with the SWITCH-on-a-selector pattern, so the final section compares them."
+    },
+    {
+      "type": "steps",
+      "title": "Field parameters, step by step",
+      "steps": [
+        {
+          "heading": "Create",
+          "text": "Modeling → New parameter → Fields."
+        },
+        {
+          "heading": "Pick fields",
+          "text": "Name it Measure Selector; tick Total Revenue, Gross Margin, Units Sold, Order Count, Return Count from the field list. Keep Add slicer to this page ticked."
+        },
+        {
+          "heading": "Rename and group",
+          "text": "Double-click a field in the list to rename it for the reader; drag to reorder. Groups are added later in the DAX by a fourth column."
+        },
+        {
+          "heading": "Use",
+          "text": "Drop the parameter field onto the Y-axis of a chart; the slicer now swaps the measure. Repeat with a Dimension Selector on the X-axis."
+        },
+        {
+          "heading": "Inspect",
+          "text": "Select the new table in the Data pane and read its DAX: a calculated table built with NAMEOF."
+        }
+      ],
+      "notes": "Field parameters, generally available since 2023, are a report feature with a model implementation. The dialog on Modeling, New parameter, Fields lists every field in the model; you tick the ones the reader may choose, name the parameter, and Desktop creates both a calculated table and a slicer. Dropping the parameter field, which is really a column of that table, onto a chart axis makes the visual read the slicer selection and bind the chosen field. Multiple selections work too: pick Revenue and Margin and the chart shows both series. Step three: renaming in the dialog changes the label the reader sees; the underlying NAMEOF reference stays correct even if you later rename the measure. Groups, which let a slicer show measures under headings like Sales and Returns, are done by adding a column to the generated DAX, which the next slide shows. The dimension version is identical: tick Products Category, Stores Region, Products Brand, Customers Segment, and put it on the X-axis. Two field parameters on one chart gives Dana her flexible visual."
+    },
+    {
+      "type": "code",
+      "title": "How a field parameter is stored",
+      "language": "DAX",
+      "code": "Measure Selector = {\n    ( \"Total Revenue\", NAMEOF ( [Total Revenue] ), 0, \"Sales\" ),\n    ( \"Gross Margin\",  NAMEOF ( [Gross Margin] ),  1, \"Sales\" ),\n    ( \"Units Sold\",    NAMEOF ( [Units Sold] ),    2, \"Sales\" ),\n    ( \"Order Count\",   NAMEOF ( [Order Count] ),   3, \"Sales\" ),\n    ( \"Return Count\",  NAMEOF ( [Return Count] ),  4, \"Returns\" )\n}\n-- Columns: Measure Selector, Measure Selector Fields (hidden),\n--          Measure Selector Order (sort), + your 4th column 'Group'\n-- Dimension Selector uses NAMEOF ( 'Products'[Category] ) etc.",
+      "explain": [
+        "Desktop generates the first three columns; you may edit the DAX afterwards",
+        "NAMEOF returns the fully qualified field reference; renaming the measure later still works",
+        "The Fields column has a special extended property; do not delete or retype it by hand",
+        "Add a fourth column, then put it above the label in the slicer to get groups"
+      ],
+      "notes": "Select the Measure Selector table in the Data pane and the formula bar shows this. It is an ordinary calculated table written with the curly-brace constructor, one tuple per field. The first value is the label the reader sees, the second is NAMEOF of the field, the third is the sort order. Desktop also sets a property on the Fields column that tells visuals to bind to the referenced field instead of displaying the text; that property is why you should edit the DAX rather than recreate the column. To add groups, append a fourth value to each tuple, as shown with Sales and Returns, and the table gains a fourth column; rename it Group in the Data pane. In the slicer, put Group above Measure Selector to get a hierarchy slicer with expandable headings. The Dimension Selector is the same shape with column references instead of measure references. One limitation worth saying: a field parameter changes which field a visual uses, not how a measure calculates, so it cannot do what a calculation group or a SWITCH measure does."
+    },
+    {
+      "type": "code",
+      "title": "What-if parameters",
+      "language": "DAX",
+      "code": "-- Modeling → New parameter → Numeric range\n-- Name: Discount Scenario; Data type: Decimal number;\n-- Minimum 0; Maximum 0.3; Increment 0.01; Default 0.1\n\nDiscount Scenario = GENERATESERIES ( 0, 0.3, 0.01 )\n\nDiscount Scenario Value =\nSELECTEDVALUE ( 'Discount Scenario'[Discount Scenario], 0.1 )\n\nProjected Revenue =\nSUMX ( Sales,\n       Sales[Quantity] * Sales[UnitPrice]\n           * ( 1 - [Discount Scenario Value] ) )",
+      "explain": [
+        "Desktop writes the first two objects; you write Projected Revenue",
+        "GENERATESERIES builds a one-column table of 31 numbers; the slicer becomes a slider",
+        "SELECTEDVALUE returns the single selected number or the default when none or many",
+        "At 10 %: 54,595,408.07 gross × 0.9 = 49,135,867.26; actual revenue is 50,613,219.96"
+      ],
+      "notes": "A what-if parameter is a disconnected calculated table plus a measure, both generated by the dialog on Modeling, New parameter, Numeric range. GENERATESERIES produces the numbers from zero to 0.3 in steps of 0.01, thirty-one rows, and the slicer Desktop adds is set to the slider style. The Value measure uses SELECTEDVALUE, which returns the selected number when exactly one is selected and the default of 0.1 otherwise. Set the column format to percentage so the slider reads 0 to 30 percent. Then your own measure uses the value. Projected Revenue iterates Sales and applies the scenario discount to the undiscounted amount, quantity times unit price, which totals 54,595,408.07 across all years. At 10 percent that gives 49,135,867.26, which is 1,477,352.70 below actual revenue, because the actual average line discount is 7.29 percent, less than ten. Students compute these with Python in the lab so the method is explicit. Point out that what-if is just the disconnected table pattern from section two with a dialog around it."
+    },
+    {
+      "type": "two_column",
+      "title": "Dynamic format strings and user-defined functions",
+      "left": {
+        "heading": "Dynamic format string (measure)",
+        "bullets": [
+          "Select the measure; Measure tools → Format → Dynamic",
+          "A second formula bar appears for the format string",
+          "Example: IF ( [Total Revenue] > 1e6, \"$#,0,.0M\", \"$#,0\" )",
+          "Reads the current filter context, so each cell can differ",
+          "Also how a Currency selector shows € or $"
+        ]
+      },
+      "right": {
+        "heading": "DAX user-defined functions (preview)",
+        "bullets": [
+          "Reusable DAX with typed parameters, stored in the model",
+          "Model explorer → Functions, or DEFINE FUNCTION in query view",
+          "FUNCTION PctChange = ( c : SCALAR, p : SCALAR ) => DIVIDE ( c - p, p )",
+          "Call as PctChange ( [Total Revenue], [Revenue PY] )",
+          "Preview in 2025–26 Desktop releases; syntax may change. Not in the lab."
+        ]
+      },
+      "notes": "Two smaller features. Dynamic format strings for measures have been generally available since 2023. In Measure tools, the Format dropdown has a Dynamic option; choosing it opens a second formula bar where you write DAX that returns a format string, evaluated per cell. The classic uses are scaling, millions for big numbers and plain for small, and currency symbols driven by a selector table, which is the Level 3 exchange-rate lab. It is the same mechanism as the format string expression on a calculation item, applied to one measure. On the right, DAX user-defined functions. These let you define a named function with typed parameters once and call it from any measure, which removes copy-paste logic such as a percent change calculation. They are authored in Model explorer under Functions, or defined inline in DAX query view with DEFINE FUNCTION. As of this writing they are a preview feature; the exact syntax and the Desktop experience are still evolving, so we show one line for awareness and do not use them in the lab. Check the Power BI release notes before relying on them in a production model."
+    },
+    {
+      "type": "quiz",
+      "question": "Dana wants one bar chart where she can switch between Revenue and Gross Margin and switch the axis between Category and Region. Which feature fits best?",
+      "options": [
+        "Two calculation groups",
+        "Two field parameters: one for measures, one for dimensions",
+        "A what-if parameter with SWITCH",
+        "Dynamic format strings"
+      ],
+      "answer": 1,
+      "explanation": "Field parameters swap which field a visual binds to, for both measures and columns. Calculation groups transform how a measure calculates, not which dimension is on the axis; what-if parameters are numeric; format strings change display only.",
+      "notes": "A classic exam-style discrimination question. The cue is switching the dimension: only field parameters can change which column sits on an axis. Calculation groups could swap measures in a roundabout way but cannot touch the axis. A what-if parameter is a number, and while people did build measure switchers with a disconnected table and SWITCH before field parameters existed, that is more work and does not change dimensions. Follow up by asking which feature you would combine with the field parameters if Dana then asked for the chart to show prior year: the calculation group, in a slicer, alongside. The three features compose."
+    },
+    {
+      "type": "compare",
+      "title": "Which technique when?",
+      "left_heading": "Need",
+      "right_heading": "Use",
+      "rows": [
+        [
+          "Same transformation on many measures (PY, YTD, rolling)",
+          "Calculation group with SELECTEDMEASURE ( )"
+        ],
+        [
+          "Reader swaps the measure or the axis field",
+          "Field parameter"
+        ],
+        [
+          "Reader sets a number for a scenario",
+          "What-if parameter + SELECTEDVALUE"
+        ],
+        [
+          "Selection should affect one measure only, no relationship",
+          "Disconnected table + TREATAS or SELECTEDVALUE"
+        ],
+        [
+          "A grouped table for a visual, a check or a dimension",
+          "SUMMARIZECOLUMNS or ADDCOLUMNS ( VALUES ( ) ) as calculated table or query"
+        ],
+        [
+          "Display changes with context (units, currency, scale)",
+          "Dynamic format string, on the measure or on the item"
+        ]
+      ],
+      "notes": "The decision guide students should screenshot. Read each row as a question the stakeholder asks. Lena: I want PY and YTD for everything; calculation group. Dana: let me pick what the chart shows; field parameter. Lena again: show me revenue if discounts were ten percent; what-if. Marcus: compare my selected regions against the total; disconnected table with TREATAS. Tomás: I want the top ten products as a table; TOPN over ADDCOLUMNS as a calculated table, or a RANKX measure if it must react to slicers. Anyone: show thousands with a K; dynamic format string. The techniques overlap, and that is when a wrong choice costs maintenance: a calculation group used as a measure switcher works but confuses readers, because the group column shows item names, not measure names. Field parameters used for time variants require a measure per variant, which is what we are trying to avoid. Match the tool to the shape of the request."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 7: Lena's time calculations, Dana's selectors",
+      "summary": "Replace the Module 6 time-intelligence pack with one calculation group, build measure and dimension field parameters, a discount what-if, a TREATAS region selector, and table-function queries.",
+      "tasks": [
+        "Part A: calculation group Time Calculations with 6 items and a YoY % format string; verify 2025 YoY 12.90 %",
+        "Part B: field parameters Measure Selector and Dimension Selector driving one chart",
+        "Part C: what-if Discount Scenario, Projected Revenue and Revenue Delta vs Actual",
+        "Part D: Region Selector table and Revenue for Selected Regions with TREATAS",
+        "Part E: SUMMARIZECOLUMNS, ADDCOLUMNS share and Top 10 Products in DAX query view",
+        "Stretch: Currency group with precedence; GROUPBY with CURRENTGROUP"
+      ],
+      "duration": "90 min",
+      "deliverable": "Meridian-L2-M07.pbix",
+      "files": "Meridian-L2-M06.pbix; shared-data/data/L1-core and L2-analyst to rejoin",
+      "notes": "Hand off to the lab. Five parts in the order of the lecture plus two stretch goals. Part A is the longest and the most important; the checkpoint numbers come straight from the reference table, so students can self-verify. Remind them to open Meridian-L2-M06.pbix, because the group needs the marked Dates table and Total Revenue, Units Sold and Margin percent from previous modules; the lab has a rejoining section for anyone missing the file. Encourage them to type the first calculation item rather than paste, so they meet the formula bar in Model view, then paste the rest from the snippets folder. The what-if part asks them to compute the expected value with a short Python snippet; the method is stated in the lab, and the point is that a number you can only get from Power BI is a number you cannot verify."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Table functions return tables; test them in DAX query view before trusting them in a model",
+        "Group with SUMMARIZE or VALUES, add with ADDCOLUMNS; SUMMARIZECOLUMNS for queries and calculated tables",
+        "TREATAS applies one column's values as a filter on another: a relationship for one measure",
+        "A calculation group transforms any measure through SELECTEDMEASURE ( ); mind implicit measures and precedence",
+        "Field parameters swap fields; what-if parameters supply a number; dynamic format strings change display",
+        "Pick by the shape of the request, not by novelty"
+      ],
+      "notes": "Six takeaways. First, the mental shift of the module: DAX expressions can be tables, and you can see them. Second, the grouping and adding division of labour, with the SUMMARIZE warning. Third, TREATAS as a scoped relationship. Fourth, calculation groups, the productivity win, with the two things that bite: implicit measures disabled and precedence between groups. Fifth, the three report-side features and what each changes: the field, the number, the display. Sixth, the decision guide. Looking ahead: Module 8 moves to visual calculations, which compute on the visual's own result grid rather than on the model, and to the advanced visuals; the Module 7 file, with its calculation group and field parameters, is the starting point. Module 12's capstone rubric requires at least one calculation group, so what you built today is already part of your final project."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Microsoft Learn: Calculation groups in Power BI Desktop",
+          "url": "https://learn.microsoft.com/power-bi/transform-model/calculation-groups"
+        },
+        {
+          "label": "Microsoft Learn: Field parameters",
+          "url": "https://learn.microsoft.com/power-bi/create-reports/power-bi-field-parameters"
+        },
+        {
+          "label": "Microsoft Learn: What-if parameters",
+          "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-what-if"
+        },
+        {
+          "label": "Microsoft Learn: Dynamic format strings",
+          "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-dynamic-format-strings"
+        },
+        {
+          "label": "DAX reference: Table manipulation functions",
+          "url": "https://learn.microsoft.com/dax/table-manipulation-functions-dax"
+        },
+        {
+          "label": "SQLBI: Introducing calculation groups",
+          "url": "https://www.sqlbi.com/articles/introducing-calculation-groups/"
+        }
+      ],
+      "notes": "Six links. The Microsoft Learn pages are the authoritative source for the Desktop authoring experience, which changes with monthly releases, so point students there if a menu label in this deck has moved. The DAX reference page for table manipulation functions lists every function from this module's toolbox table with examples. SQLBI's calculation groups series is the deepest treatment of precedence and of the edge cases; recommend it to anyone who will author groups in production. For user-defined functions, search the Power BI blog for the latest release notes rather than relying on a fixed link, since the feature is in preview and documentation is moving."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 8",
+      "text": "Visual calculations and advanced visuals: RUNNINGSUM and RANK on the visual grid, decomposition trees, key influencers, anomaly detection and forecasting. Bring Meridian-L2-M07.pbix.",
+      "notes": "Close by connecting forward. Module 8 opens the file saved today and uses the calculation group and field parameters on Marcus's analytics page. Visual calculations will look like a competitor to some of what we did today, running totals and ranks without model measures, and the first slide of Module 8 explains when each belongs. Remind students to save Meridian-L2-M07.pbix and to complete the quiz before the next session. If anyone finished the stretch goals, ask them to be ready to show the precedence result for the Currency group, because seeing YoY percent divided by a thousand is the fastest way for the rest of the room to understand precedence."
+    }
+  ]
+}

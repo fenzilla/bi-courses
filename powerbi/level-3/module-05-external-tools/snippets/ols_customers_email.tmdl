@@ -1,0 +1,19 @@
+/// Part D, what Tabular Editor writes into the model definition for the OLS rule.
+/// File: <project>.SemanticModel/definition/roles/Region Manager.tmdl (abridged).
+/// You do not type this; it is here so you can recognise it in a Git diff.
+
+role 'Region Manager'
+	modelPermission: read
+
+	tablePermission Stores =
+			VAR userRegions =
+			    CALCULATETABLE (
+			        VALUES ( 'Security Region Access'[Region] ),
+			        'Security Region Access'[Email] = USERPRINCIPALNAME ()
+			    )
+			RETURN
+			    "All" IN userRegions || Stores[Region] IN userRegions
+
+	tablePermission Customers
+
+		columnPermission Email = none

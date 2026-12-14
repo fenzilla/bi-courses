@@ -1,0 +1,68 @@
+// =====================================================================
+// Power BI Level 2 - Module 03: DAX II - evaluation context
+// Measures for Lab 3 Parts A (helper), B and C and stretch goal 3.
+// All measures live in _Measures: select it, Table tools -> New measure.
+// Expected values are for the whole model with no filters applied.
+// =====================================================================
+
+// ---------- Part A helper ----------
+
+// Expected: 24,000 unfiltered. Use with visual-level filters on
+// Customers[First Order Date] (2025 -> 1,892; blank -> 1,274) and
+// Customers[Order Count] >= 2 (-> 20,959).
+Customer Rows =
+COUNTROWS ( Customers )
+
+// ---------- Part B: the context inspector ----------
+// Camping x 2025 cell -> 5,277 | 1 | True | 2025
+// Grand total          -> 169,502 | 7 | False | Multiple
+
+Rows In Context =
+COUNTROWS ( Sales )
+
+Categories In Context =
+COUNTROWS ( VALUES ( Products[Category] ) )
+
+Is Category Filtered =
+ISFILTERED ( Products[Category] )
+
+Selected Year =
+SELECTEDVALUE ( Dates[Year], "Multiple" )
+
+// ---------- Part C: context transition inside iterators ----------
+
+// Expected: 298.60. The measure reference transitions each Sales row into
+// a filter on all its columns; OrderLineID is unique so exactly one row
+// matches and the result equals that row's LineTotal. Slower, not wrong.
+Avg Line Revenue Wrong =
+AVERAGEX ( Sales, [Total Revenue] )
+
+// Expected: 298.60 (50,613,219.96 / 169,502 lines)
+Avg Line Revenue =
+AVERAGEX ( Sales, Sales[LineTotal] )
+
+// Expected: 147,560.41 = 50,613,219.96 / 343.
+// Valid because all 343 products have at least one sale; AVERAGEX skips
+// blanks, so the divisor would shrink if any product had no sales.
+Avg Product Revenue =
+AVERAGEX ( Products, [Total Revenue] )
+
+// Expected: 50,613,219.96. No CALCULATE, no transition: every iteration
+// returns the grand total. DELETE in Part E.
+Avg Product Revenue No Transition =
+AVERAGEX ( Products, SUM ( Sales[LineTotal] ) )
+
+// Expected: 2,227.11 = 50,613,219.96 / 22,726 buyers (not / 24,000).
+// The 1,274 customers with no orders return BLANK and are skipped.
+Avg Customer Revenue =
+AVERAGEX ( Customers, [Total Revenue] )
+
+// ---------- Stretch 3: prove the hidden CALCULATE ----------
+
+// Expected: 50,613,219.96
+Sum Of Product Revenue =
+SUMX ( Products, [Total Revenue] )
+
+// Expected: 17,360,334,446.28 = 343 x 50,613,219.96. Delete afterwards.
+Sum Of Product Revenue No Transition =
+SUMX ( Products, SUM ( Sales[LineTotal] ) )

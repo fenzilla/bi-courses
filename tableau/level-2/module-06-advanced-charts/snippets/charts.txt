@@ -1,0 +1,176 @@
+Module 06: Advanced chart types — snippets
+Copy from here into the calculation editor. Field names assume the Level 1 renames:
+[Line Total], [Line Cost], [Order Date], [Order ID], [Store Name], [Open Date],
+[Product Name], [Promo Code], [Target Revenue], [Target Date]. Each block gives the
+business question, the recipe and the Compute Using setting where a table calc is involved.
+
+---------------------------------------------------------------------------
+Part A — Bump chart: "How did category ranks move across years?"
+Columns: YEAR(Order Date) discrete | Rows: Category Rank (twice, Dual Axis, synchronized)
+Color: Category | Marks: Line + Circle | Edit Axis → Scale → Reversed (both axes)
+Compute Using → Specific Dimensions: tick Category only
+---------------------------------------------------------------------------
+RANK_DENSE(SUM([Line Total]))
+
+// Variants
+RANK(SUM([Line Total]))            // ties share a rank, gap after
+RANK_UNIQUE(SUM([Line Total]))     // no ties
+
+---------------------------------------------------------------------------
+Part B — Slope chart: "How did region revenue move 2024 → 2025?"
+Columns: YEAR(Order Date) discrete, filtered to 2024, 2025 | Rows: SUM(Line Total)
+Color: Region | Marks: Line | Label: Region + SUM(Line Total), Marks to Label → Line Ends
+---------------------------------------------------------------------------
+// Optional growth tooltip (Table across)
+(ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1))
+  / ABS(LOOKUP(ZN(SUM([Line Total])), -1))
+
+---------------------------------------------------------------------------
+Part C — Waterfall: "How did 2025 build up month by month?"
+Columns: MONTH(Order Date) discrete, filter Year 2025 | Rows: Running Total of SUM(Line Total)
+Marks: Gantt Bar | Size: the NEGATIVE of the step | Analysis → Totals → Show Row Grand Totals
+All table calcs: Table (across)
+---------------------------------------------------------------------------
+// Rows (Quick Table Calculation → Running Total)
+RUNNING_SUM(SUM([Line Total]))
+
+// C1 contribution waterfall — Size
+-SUM([Line Total])
+
+// C2 change waterfall — Change (Quick Table Calculation → Difference)
+ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1)
+
+// C2 — Size
+-[Change]
+
+// C2 — Color
+IF [Change] >= 0 THEN "Up" ELSE "Down" END
+
+---------------------------------------------------------------------------
+Part D — Pareto: "How many products make 80% of revenue?"
+Columns: Product ID sorted desc by SUM(Line Total), Product Name on Detail → Product ID later moved to Detail (343 bars; 172 reach 80%)
+Rows: SUM(Line Total) [Bar] and cumulative % [Line], Dual Axis, NOT synchronized
+Analytics → Reference Line: Constant 0.8 on the % axis; Constant 0.2 on the Pct of Products axis
+Compute Using for both table calcs: Product ID (+ Product Name)
+---------------------------------------------------------------------------
+// Running Total + Add Secondary Calculation → Percent of Total
+RUNNING_SUM(SUM([Line Total])) / TOTAL(SUM([Line Total]))
+
+// Pct of Products (continuous, on Columns)
+INDEX() / SIZE()
+
+---------------------------------------------------------------------------
+Part E — Gantt: "When did each promo code run? How long has each new store traded?"
+Rows: Promo Code (exclude Null) | Columns: Promo Start as Exact Date | Marks: Gantt Bar
+Size: Promo Days with aggregation MIN
+---------------------------------------------------------------------------
+// Promo Start
+{FIXED [Promo Code] : MIN([Order Date])}
+
+// Promo End
+{FIXED [Promo Code] : MAX([Order Date])}
+
+// Promo Days  (Size; set aggregation to Minimum)
+DATEDIFF('day', [Promo Start], [Promo End])
+
+// Per code × year versions
+{FIXED [Promo Code], YEAR([Order Date]) : MIN([Order Date])}
+{FIXED [Promo Code], YEAR([Order Date]) : MAX([Order Date])}
+DATEDIFF('day', [Promo Start (Year)], [Promo End (Year)])
+
+// Simpler aggregate variant when Promo Code is the only dimension in the view
+//   Columns: MIN([Order Date])      Size: DATEDIFF('day', MIN([Order Date]), MAX([Order Date]))
+
+// Store openings (Rows: Store Name; Columns: Open Date exact; filter Open Date >= 2024-01-01)
+DATEDIFF('day', [Open Date], #2026-10-31#)
+
+---------------------------------------------------------------------------
+Part F — Bullet graph: "Where is each store against its 2025 target?"
+Rows: Store Name | Columns: SUM(Line Total) | Detail: SUM(Target Revenue)
+Filter: Dates table Year = 2025 (reaches Sales AND Targets)
+Analytics → Reference Line → Per Cell → SUM(Target Revenue)
+Analytics → Distribution Band → Per Cell → Percentages 60,80,100 of SUM(Target Revenue), Fill Below
+Show Me alternative: Store Name + Line Total + Target Revenue → bullet graph;
+  right-click axis → Swap Reference Line Fields if the roles are reversed
+---------------------------------------------------------------------------
+// Attainment (Tooltip and sort)
+SUM([Line Total]) / SUM([Target Revenue])
+
+---------------------------------------------------------------------------
+Part G — Calendar heat map: "What does daily revenue look like across 2025?"
+Columns: WEEKDAY(Order Date) discrete | Rows: MONTH(Order Date), WEEK(Order Date) discrete
+Marks: Square | Color: SUM(Line Total), single-hue sequential | Label: DAY(Order Date)
+Hide the WEEK header. No calculated fields required.
+---------------------------------------------------------------------------
+
+---------------------------------------------------------------------------
+Part H — KPI tiles: "Three headline numbers with ▲▼ arrows, 2025 vs 2024"
+Marks: Text, nothing on Rows/Columns | Label: CY, Arrow, YoY | Color: Sign field
+---------------------------------------------------------------------------
+// Revenue
+SUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)          // Revenue CY
+SUM(IF YEAR([Order Date]) = 2024 THEN [Line Total] END)          // Revenue PY
+[Revenue CY] / [Revenue PY] - 1                                   // Revenue YoY
+IF [Revenue YoY] >= 0 THEN UNICHAR(9650) ELSE UNICHAR(9660) END   // Revenue Arrow  ▲ / ▼
+IF [Revenue YoY] >= 0 THEN "Up" ELSE "Down" END                   // Revenue Sign (Color)
+
+// Orders
+COUNTD(IF YEAR([Order Date]) = 2025 THEN [Order ID] END)          // Orders CY
+COUNTD(IF YEAR([Order Date]) = 2024 THEN [Order ID] END)          // Orders PY
+[Orders CY] / [Orders PY] - 1                                     // Orders YoY
+
+// Margin % (a difference in percentage POINTS, not a growth ratio)
+(SUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)
+ - SUM(IF YEAR([Order Date]) = 2025 THEN [Line Cost] END))
+ / SUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)        // Margin % CY (PY: 2024)
+[Margin % CY] - [Margin % PY]                                     // Margin Change
+
+---------------------------------------------------------------------------
+Stretch — Donut: "Share of revenue by channel" (a TRICK: MIN(0) invents an axis)
+Rows: MIN(0) twice → Dual Axis → Synchronize, hide headers
+Card 1: Pie, Color Channel, Angle SUM(Line Total), large | Card 2: Pie, white, smaller, Label total
+---------------------------------------------------------------------------
+MIN(0)
+
+---------------------------------------------------------------------------
+Stretch — Lollipop: "Subcategories ranked, lighter than bars"
+Rows: Subcategory sorted desc | Columns: SUM(Line Total) twice → Dual Axis → Synchronize
+Card 1: Bar, minimum Size | Card 2: Circle
+---------------------------------------------------------------------------
+SUM([Line Total])
+
+---------------------------------------------------------------------------
+Stretch — Trellis 2 × 4: "The same monthly trend for every category"
+Both fields Discrete; Compute Using → Specific Dimensions: Category only
+Columns: Trellis Col, MONTH(Order Date) continuous | Rows: Trellis Row, SUM(Line Total)
+Detail + Label: Category | Marks: Line | Hide Col/Row headers
+---------------------------------------------------------------------------
+// Trellis Col (0..3)
+(INDEX() - 1) % 4
+
+// Trellis Row (0..1)
+INT((INDEX() - 1) / 4)
+
+// Deck version with 3 columns
+(INDEX() - 1) % 3
+INT((INDEX() - 1) / 3)
+
+---------------------------------------------------------------------------
+Reference only (taught in the deck, not built in the lab)
+---------------------------------------------------------------------------
+// Barbell / DNA: two measures through Measure Values, Measure Names on Color (Circle card);
+//   duplicate axis → Line card with Measure Names on Path
+SUM(IF YEAR([Order Date]) = 2024 THEN [Line Total] END)          // Revenue 2024
+SUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)          // Revenue 2025
+
+// Sparkline last-point marker (Module 5 pattern), on a Circle dual axis, filter to True
+LAST() = 0
+
+// Histogram: right-click Order Value → Create → Bins; Order Value from Module 3
+{FIXED [Order ID] : SUM([Line Total])}
+
+// Sankey (simplified two-step, Level 3 goes further)
+//   Step 1 densify: helper table Path = 1, 49 related on a constant; bins of size 1; Show Missing Values
+//   Step 2 draw:
+(INDEX() - 25) / 4                                                // T
+1 / (1 + EXP(-[T]))                                               // Curve (sigmoid)

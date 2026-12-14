@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian partner portal (app owns data)</title>
+  <!--
+    Lab 7 Part E, step 2: EMBED FOR YOUR CUSTOMERS (app owns data) with the JavaScript SDK.
+
+    The browser never talks to Entra ID. Your backend (embed_token.py) authenticates as the
+    service principal, calls GenerateToken, and hands this page an EMBED token scoped to one
+    report. Paste the JSON that embed_token.py prints into EMBED_CONFIG below, or serve it
+    from an endpoint and fetch it (see fetchFreshToken).
+
+    DRY-RUN BEHAVIOUR: while embedToken is the placeholder from `embed_token.py --dry-run`,
+    the page does not call Power BI. It prints the embed configuration it would pass to
+    powerbi.embed() so you can check it. Replace the token with a real one and it embeds.
+
+    SDK: powerbi-client 2.23.1 from jsDelivr (pinned version). In a real app, bundle it.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/dist/powerbi.min.js"></script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; font-family: system-ui, Segoe UI, sans-serif; background: #f3f4f6; color: #111827; }
+    header { padding: 12px 20px; background: #1f3a5f; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 18px; margin: 0; }
+    header span { font-size: 13px; opacity: .85; }
+    main { padding: 16px 20px; }
+    #reportContainer { width: 100%; max-width: 1280px; aspect-ratio: 16 / 9; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+    #log { font: 12px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; background: #fff; padding: 12px; margin-top: 12px; border-left: 4px solid #1f3a5f; max-width: 1280px; box-sizing: border-box; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #111827; color: #e5e7eb; }
+      #reportContainer, #log { background: #1f2937; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Meridian Outfitters · Partner portal</h1>
+    <span id="who">signed in to the portal as partner@example.com (not a Power BI user)</span>
+  </header>
+  <main>
+    <div id="reportContainer"></div>
+    <div id="log"></div>
+  </main>
+
+  <script>
+    // ---- paste the output of embed_token.py here (or fetch it, see below) ----
+    const EMBED_CONFIG = {
+      "reportId": "e9f0a1b2-0000-4000-8000-00000000000e",
+      "embedUrl": "https://app.powerbi.com/reportEmbed?reportId=e9f0a1b2-0000-4000-8000-00000000000e&groupId=a1b2c3d4-0000-4000-8000-000000000007",
+      "embedToken": "H4sIAAAAAAAEAC2WxQ...dry-run-embed-token",
+      "expiration": "2026-11-19T10:00:00Z"
+    };
+    // ---------------------------------------------------------------------------
+
+    const log = (...parts) => { document.getElementById('log').textContent += parts.join(' ') + '\n'; };
+    const isPlaceholder = (cfg) => /dry-run/.test(cfg.embedToken) || cfg.embedToken === 'PASTE-EMBED-TOKEN';
+
+    // In a real app this calls YOUR backend, which runs embed_token.py's logic and returns
+    // the JSON above. The browser never sees the service principal secret or its Entra token.
+    async function fetchFreshToken() {
+      // const r = await fetch('/api/embed-token?report=executive', { credentials: 'include' });
+      // return await r.json();
+      return EMBED_CONFIG; // lab: static
+    }
+
+    function buildConfig(cfg) {
+      const models = window['powerbi-client'].models;
+      return {
+        type: 'report',
+        tokenType: models.TokenType.Embed,      // Embed = token from GenerateToken; Aad = user's own Entra token
+        accessToken: cfg.embedToken,
+        embedUrl: cfg.embedUrl,
+        id: cfg.reportId,
+        permissions: models.Permissions.Read,
+        settings: {
+          panes: { filters: { visible: false }, pageNavigation: { visible: true } },
+          background: models.BackgroundType.Transparent
+        }
+      };
+    }
+
+    // Embed tokens expire (see cfg.expiration). Refresh a couple of minutes before, or the
+    // SDK shows an error overlay. One token per page load, never one per visual.
+    function scheduleTokenRefresh(report, cfg) {
+      const msLeft = new Date(cfg.expiration) - Date.now() - 2 * 60 * 1000;
+      if (!(msLeft > 0)) return;
+      setTimeout(async () => {
+        const fresh = await fetchFreshToken();
+        await report.setAccessToken(fresh.embedToken);
+        log('token refreshed; next expiry', fresh.expiration);
+        scheduleTokenRefresh(report, fresh);
+      }, msLeft);
+    }
+
+    (async () => {
+      const cfg = await fetchFreshToken();
+      const config = buildConfig(cfg);
+      if (isPlaceholder(cfg)) {
+        log('DRY RUN: embedToken is a placeholder, so powerbi.embed() was not called.');
+        log('Config that would be passed to powerbi.embed(container, config):');
+        log(JSON.stringify({ ...config, accessToken: '<embed token, ' + cfg.embedToken.length + ' chars>' }, null, 2));
+        log('Replace EMBED_CONFIG with the output of embed_token.py (full mode) to embed for real.');
+        return;
+      }
+      const container = document.getElementById('reportContainer');
+      const report = powerbi.embed(container, config);
+      report.on('loaded', () => log('loaded', new Date().toISOString()));
+      report.on('rendered', () => log('rendered'));
+      report.on('error', (e) => log('error', JSON.stringify(e.detail)));
+      scheduleTokenRefresh(report, cfg);
+    })();
+  </script>
+</body>
+</html>

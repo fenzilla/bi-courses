@@ -1,0 +1,12 @@
+// Module 8: measures the lab assumes exist from Level 1 and Modules 1-7, under the names those labs gave them.
+// Create any that are missing (Modeling -> New measure) before starting.
+
+Total Revenue = SUM ( Sales[LineTotal] )
+Total Cost = SUM ( Sales[LineCost] )
+Gross Margin = [Total Revenue] - [Total Cost]
+Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
+Units Sold = SUM ( Sales[Quantity] )
+Target Revenue = SUM ( Targets[TargetRevenue] )
+Attainment % = DIVIDE ( [Total Revenue], [Target Revenue] )
+Revenue PY = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+Revenue YoY % = DIVIDE ( [Total Revenue] - [Revenue PY], [Revenue PY] )

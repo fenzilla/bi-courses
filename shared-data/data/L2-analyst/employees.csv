@@ -1,0 +1,256 @@
+EmployeeID,FullName,Email,Title,Department,StoreID,Region,ManagerID,HireDate
+E0001,Dana Whitfield,dana.whitfield@meridianoutfitters.example,Chief Executive Officer,Executive,,All,,2008-02-11
+E0002,Marcus Oyelaran,marcus.oyelaran@meridianoutfitters.example,VP Retail Operations,Operations,,All,E0001,2010-06-01
+E0003,Catherine King,catherine.king@meridianoutfitters.example,Regional Manager - West,Operations,,West,E0002,2015-06-25
+E0004,Kari Anderson,kari.anderson@meridianoutfitters.example,Regional Manager - Mountain,Operations,,Mountain,E0002,2018-08-20
+E0005,Stacie Ross,stacie.ross@meridianoutfitters.example,Regional Manager - Central,Operations,,Central,E0002,2018-06-05
+E0006,Luis Brown,luis.brown@meridianoutfitters.example,Regional Manager - East,Operations,,East,E0002,2012-08-15
+E0007,Benjamin Garcia,benjamin.garcia@meridianoutfitters.example,Regional Manager - Online,Operations,,Online,E0002,2012-06-07
+E0008,Heidi Lee,heidi.lee@meridianoutfitters.example,Store Manager,Retail,S001,West,E0003,2016-12-31
+E0009,Jordan Edwards,jordan.edwards@meridianoutfitters.example,Assistant Manager,Retail,S001,West,E0008,2023-09-07
+E0010,Joshua Shaw,joshua.shaw@meridianoutfitters.example,Gear Specialist,Retail,S001,West,E0008,2024-02-18
+E0011,Danny Medina,danny.medina@meridianoutfitters.example,Senior Sales Associate,Retail,S001,West,E0008,2016-04-30
+E0012,Jerry Jimenez,jerry.jimenez@meridianoutfitters.example,Sales Associate,Retail,S001,West,E0008,2016-07-12
+E0013,Emily Osborne,emily.osborne@meridianoutfitters.example,Sales Associate,Retail,S001,West,E0008,2025-11-29
+E0014,David Clark,david.clark@meridianoutfitters.example,Store Manager,Retail,S002,West,E0003,2018-06-12
+E0015,Matthew Perry,matthew.perry@meridianoutfitters.example,Assistant Manager,Retail,S002,West,E0014,2019-07-20
+E0016,Danielle Proctor,danielle.proctor@meridianoutfitters.example,Gear Specialist,Retail,S002,West,E0014,2019-02-24
+E0017,Sara Hall,sara.hall@meridianoutfitters.example,Sales Associate,Retail,S002,West,E0014,2022-09-29
+E0018,Christine Hicks,christine.hicks@meridianoutfitters.example,Store Manager,Retail,S003,West,E0003,2011-12-10
+E0019,Brent Meyer,brent.meyer@meridianoutfitters.example,Gear Specialist,Retail,S003,West,E0018,2018-08-26
+E0020,Michael Perry,michael.perry@meridianoutfitters.example,Sales Associate,Retail,S003,West,E0018,2021-03-30
+E0021,Christopher Owens,christopher.owens@meridianoutfitters.example,Gear Specialist,Retail,S003,West,E0018,2025-08-21
+E0022,Troy Sanchez,troy.sanchez@meridianoutfitters.example,Store Manager,Retail,S004,West,E0003,2015-03-30
+E0023,David Glenn,david.glenn@meridianoutfitters.example,Gear Specialist,Retail,S004,West,E0022,2023-10-27
+E0024,Carla King,carla.king@meridianoutfitters.example,Sales Associate,Retail,S004,West,E0022,2019-05-09
+E0025,Michael Duarte,michael.duarte@meridianoutfitters.example,Sales Associate,Retail,S004,West,E0022,2018-06-14
+E0026,Michael Herrera,michael.herrera@meridianoutfitters.example,Gear Specialist,Retail,S004,West,E0022,2021-06-25
+E0027,Jesus Roberts,jesus.roberts@meridianoutfitters.example,Senior Sales Associate,Retail,S004,West,E0022,2019-11-27
+E0028,Michael Nguyen,michael.nguyen@meridianoutfitters.example,Store Manager,Retail,S005,West,E0003,2011-04-06
+E0029,Kara Oneal,kara.oneal@meridianoutfitters.example,Assistant Manager,Retail,S005,West,E0028,2017-12-28
+E0030,Peter Jackson,peter.jackson@meridianoutfitters.example,Sales Associate,Retail,S005,West,E0028,2019-08-10
+E0031,Jennifer Brown,jennifer.brown@meridianoutfitters.example,Sales Associate,Retail,S005,West,E0028,2017-07-08
+E0032,Krystal Edwards,krystal.edwards@meridianoutfitters.example,Sales Associate,Retail,S005,West,E0028,2021-11-25
+E0033,Austin Harrison,austin.harrison@meridianoutfitters.example,Sales Associate,Retail,S005,West,E0028,2020-02-28
+E0034,Beverly Jimenez,beverly.jimenez@meridianoutfitters.example,Store Manager,Retail,S006,West,E0003,2019-01-21
+E0035,Lori Simmons,lori.simmons@meridianoutfitters.example,Senior Sales Associate,Retail,S006,West,E0034,2016-05-14
+E0036,Maurice Ibarra,maurice.ibarra@meridianoutfitters.example,Sales Associate,Retail,S006,West,E0034,2021-04-09
+E0037,Emily Long,emily.long@meridianoutfitters.example,Gear Specialist,Retail,S006,West,E0034,2025-09-30
+E0038,Benjamin Lucero,benjamin.lucero@meridianoutfitters.example,Store Manager,Retail,S007,West,E0003,2018-03-08
+E0039,Charlotte Jones,charlotte.jones@meridianoutfitters.example,Gear Specialist,Retail,S007,West,E0038,2025-08-10
+E0040,Travis Gray,travis.gray@meridianoutfitters.example,Sales Associate,Retail,S007,West,E0038,2017-06-20
+E0041,Brooke Cruz,brooke.cruz@meridianoutfitters.example,Sales Associate,Retail,S007,West,E0038,2019-03-01
+E0042,Joseph Harris,joseph.harris@meridianoutfitters.example,Senior Sales Associate,Retail,S007,West,E0038,2015-04-13
+E0043,Angela Harvey,angela.harvey@meridianoutfitters.example,Sales Associate,Retail,S007,West,E0038,2016-06-19
+E0044,Victoria Clark,victoria.clark@meridianoutfitters.example,Assistant Manager,Retail,S007,West,E0038,2017-11-07
+E0045,Kevin Cook,kevin.cook@meridianoutfitters.example,Store Manager,Retail,S008,West,E0003,2014-04-02
+E0046,Melissa Morris,melissa.morris@meridianoutfitters.example,Sales Associate,Retail,S008,West,E0045,2019-12-09
+E0047,Sarah Rivera,sarah.rivera@meridianoutfitters.example,Gear Specialist,Retail,S008,West,E0045,2025-05-07
+E0048,Michael Gonzalez,michael.gonzalez@meridianoutfitters.example,Sales Associate,Retail,S008,West,E0045,2017-06-19
+E0049,Whitney Ochoa,whitney.ochoa@meridianoutfitters.example,Store Manager,Retail,S009,West,E0003,2019-11-17
+E0050,Samantha Graham,samantha.graham@meridianoutfitters.example,Senior Sales Associate,Retail,S009,West,E0049,2015-07-29
+E0051,Mr. Bryan Sullivan,mr..bryan.sullivan@meridianoutfitters.example,Sales Associate,Retail,S009,West,E0049,2019-06-16
+E0052,Katherine Stephens,katherine.stephens@meridianoutfitters.example,Senior Sales Associate,Retail,S009,West,E0049,2016-02-14
+E0053,Audrey Robinson,audrey.robinson@meridianoutfitters.example,Senior Sales Associate,Retail,S009,West,E0049,2018-04-24
+E0054,Mark Goodwin,mark.goodwin@meridianoutfitters.example,Assistant Manager,Retail,S009,West,E0049,2021-08-14
+E0055,Tammy Willis,tammy.willis@meridianoutfitters.example,Senior Sales Associate,Retail,S009,West,E0049,2025-12-03
+E0056,Janet Green,janet.green@meridianoutfitters.example,Store Manager,Retail,S010,West,E0003,2019-09-23
+E0057,Tina Martin,tina.martin@meridianoutfitters.example,Assistant Manager,Retail,S010,West,E0056,2020-12-24
+E0058,Brenda Warner,brenda.warner@meridianoutfitters.example,Sales Associate,Retail,S010,West,E0056,2019-07-01
+E0059,Karen Lang,karen.lang@meridianoutfitters.example,Gear Specialist,Retail,S010,West,E0056,2019-06-09
+E0060,Carlos Peterson,carlos.peterson@meridianoutfitters.example,Sales Associate,Retail,S010,West,E0056,2024-03-27
+E0061,Alicia Perez,alicia.perez@meridianoutfitters.example,Sales Associate,Retail,S010,West,E0056,2017-08-02
+E0062,Edward Macias,edward.macias@meridianoutfitters.example,Store Manager,Retail,S011,West,E0003,2019-07-04
+E0063,Sherri Byrd,sherri.byrd@meridianoutfitters.example,Gear Specialist,Retail,S011,West,E0062,2020-10-07
+E0064,Jose Baker,jose.baker@meridianoutfitters.example,Sales Associate,Retail,S011,West,E0062,2025-06-05
+E0065,Lauren Stone,lauren.stone@meridianoutfitters.example,Gear Specialist,Retail,S011,West,E0062,2021-12-29
+E0066,Nicole Alexander,nicole.alexander@meridianoutfitters.example,Sales Associate,Retail,S011,West,E0062,2024-03-24
+E0067,Brenda Bolton,brenda.bolton@meridianoutfitters.example,Senior Sales Associate,Retail,S011,West,E0062,2019-01-31
+E0068,Sara Fisher,sara.fisher@meridianoutfitters.example,Gear Specialist,Retail,S011,West,E0062,2022-10-02
+E0069,Steven Hawkins,steven.hawkins@meridianoutfitters.example,Gear Specialist,Retail,S011,West,E0062,2018-02-13
+E0070,Kyle Holmes,kyle.holmes@meridianoutfitters.example,Store Manager,Retail,S012,West,E0003,2017-05-21
+E0071,Allison Thompson,allison.thompson@meridianoutfitters.example,Senior Sales Associate,Retail,S012,West,E0070,2023-10-14
+E0072,Marisa Smith,marisa.smith@meridianoutfitters.example,Sales Associate,Retail,S012,West,E0070,2023-12-20
+E0073,Haley Johnson,haley.johnson@meridianoutfitters.example,Gear Specialist,Retail,S012,West,E0070,2025-01-12
+E0074,Adam Wheeler,adam.wheeler@meridianoutfitters.example,Store Manager,Retail,S013,Mountain,E0004,2019-04-18
+E0075,Carolyn Rivera,carolyn.rivera@meridianoutfitters.example,Senior Sales Associate,Retail,S013,Mountain,E0074,2023-11-28
+E0076,Barbara Hardin,barbara.hardin@meridianoutfitters.example,Gear Specialist,Retail,S013,Mountain,E0074,2015-10-17
+E0077,David Hampton,david.hampton@meridianoutfitters.example,Sales Associate,Retail,S013,Mountain,E0074,2017-09-22
+E0078,Ricky Schneider,ricky.schneider@meridianoutfitters.example,Sales Associate,Retail,S013,Mountain,E0074,2023-06-16
+E0079,Angelica Marsh,angelica.marsh@meridianoutfitters.example,Sales Associate,Retail,S013,Mountain,E0074,2021-07-30
+E0080,Ashley Moon,ashley.moon@meridianoutfitters.example,Sales Associate,Retail,S013,Mountain,E0074,2019-10-22
+E0081,Rebecca Stout,rebecca.stout@meridianoutfitters.example,Gear Specialist,Retail,S013,Mountain,E0074,2017-11-12
+E0082,Jonathan Gilmore,jonathan.gilmore@meridianoutfitters.example,Senior Sales Associate,Retail,S013,Mountain,E0074,2020-12-15
+E0083,Anthony Waters,anthony.waters@meridianoutfitters.example,Store Manager,Retail,S014,Mountain,E0004,2020-12-30
+E0084,Mark Lee,mark.lee@meridianoutfitters.example,Sales Associate,Retail,S014,Mountain,E0083,2016-06-03
+E0085,Robin Gilbert,robin.gilbert@meridianoutfitters.example,Senior Sales Associate,Retail,S014,Mountain,E0083,2024-01-15
+E0086,Erin Sullivan,erin.sullivan@meridianoutfitters.example,Assistant Manager,Retail,S014,Mountain,E0083,2023-02-19
+E0087,Neil Nichols,neil.nichols@meridianoutfitters.example,Assistant Manager,Retail,S014,Mountain,E0083,2025-06-09
+E0088,Daniel Edwards,daniel.edwards@meridianoutfitters.example,Sales Associate,Retail,S014,Mountain,E0083,2025-10-09
+E0089,Jennifer Forbes,jennifer.forbes@meridianoutfitters.example,Store Manager,Retail,S015,Mountain,E0004,2014-07-12
+E0090,Leslie Yu,leslie.yu@meridianoutfitters.example,Assistant Manager,Retail,S015,Mountain,E0089,2019-10-25
+E0091,Drew Hammond,drew.hammond@meridianoutfitters.example,Sales Associate,Retail,S015,Mountain,E0089,2017-08-27
+E0092,Gregory Schneider,gregory.schneider@meridianoutfitters.example,Assistant Manager,Retail,S015,Mountain,E0089,2020-08-24
+E0093,Gavin Lambert,gavin.lambert@meridianoutfitters.example,Senior Sales Associate,Retail,S015,Mountain,E0089,2015-12-21
+E0094,Sonya Howard,sonya.howard@meridianoutfitters.example,Assistant Manager,Retail,S015,Mountain,E0089,2016-05-01
+E0095,Jack Wallace,jack.wallace@meridianoutfitters.example,Assistant Manager,Retail,S015,Mountain,E0089,2022-08-14
+E0096,Christopher Phillips,christopher.phillips@meridianoutfitters.example,Sales Associate,Retail,S015,Mountain,E0089,2023-04-23
+E0097,Heather Raymond,heather.raymond@meridianoutfitters.example,Store Manager,Retail,S016,Mountain,E0004,2015-12-29
+E0098,Kerry Wise,kerry.wise@meridianoutfitters.example,Senior Sales Associate,Retail,S016,Mountain,E0097,2020-02-22
+E0099,Joseph Meyer,joseph.meyer@meridianoutfitters.example,Sales Associate,Retail,S016,Mountain,E0097,2023-06-09
+E0100,Melissa Barnes,melissa.barnes@meridianoutfitters.example,Sales Associate,Retail,S016,Mountain,E0097,2022-03-05
+E0101,Joanne Mitchell,joanne.mitchell@meridianoutfitters.example,Sales Associate,Retail,S016,Mountain,E0097,2021-04-14
+E0102,Laura Hammond,laura.hammond@meridianoutfitters.example,Store Manager,Retail,S017,Mountain,E0004,2018-04-15
+E0103,Cody Harris,cody.harris@meridianoutfitters.example,Sales Associate,Retail,S017,Mountain,E0102,2019-09-24
+E0104,Aaron Scott,aaron.scott@meridianoutfitters.example,Sales Associate,Retail,S017,Mountain,E0102,2022-06-26
+E0105,Tommy Adams,tommy.adams@meridianoutfitters.example,Sales Associate,Retail,S017,Mountain,E0102,2019-02-12
+E0106,Robin Deleon,robin.deleon@meridianoutfitters.example,Senior Sales Associate,Retail,S017,Mountain,E0102,2019-05-06
+E0107,Angela Rivera,angela.rivera@meridianoutfitters.example,Sales Associate,Retail,S017,Mountain,E0102,2020-07-06
+E0108,Nathan Hale,nathan.hale@meridianoutfitters.example,Gear Specialist,Retail,S017,Mountain,E0102,2023-03-28
+E0109,Jordan Moore,jordan.moore@meridianoutfitters.example,Sales Associate,Retail,S017,Mountain,E0102,2015-07-14
+E0110,Jonathan Lewis,jonathan.lewis@meridianoutfitters.example,Gear Specialist,Retail,S017,Mountain,E0102,2018-08-06
+E0111,Keith Valdez,keith.valdez@meridianoutfitters.example,Store Manager,Retail,S018,Mountain,E0004,2014-10-30
+E0112,Michael Cameron,michael.cameron@meridianoutfitters.example,Sales Associate,Retail,S018,Mountain,E0111,2017-11-14
+E0113,Victor Lucas,victor.lucas@meridianoutfitters.example,Sales Associate,Retail,S018,Mountain,E0111,2021-05-01
+E0114,Julia Cummings,julia.cummings@meridianoutfitters.example,Sales Associate,Retail,S018,Mountain,E0111,2021-07-25
+E0115,Colleen Sims,colleen.sims@meridianoutfitters.example,Sales Associate,Retail,S018,Mountain,E0111,2024-05-21
+E0116,Thomas Miller,thomas.miller@meridianoutfitters.example,Senior Sales Associate,Retail,S018,Mountain,E0111,2016-04-18
+E0117,George Ramirez,george.ramirez@meridianoutfitters.example,Store Manager,Retail,S019,Central,E0005,2013-01-17
+E0118,Sherry Spence,sherry.spence@meridianoutfitters.example,Gear Specialist,Retail,S019,Central,E0117,2019-08-27
+E0119,Kurt Campbell,kurt.campbell@meridianoutfitters.example,Senior Sales Associate,Retail,S019,Central,E0117,2022-03-27
+E0120,Barbara Peters,barbara.peters@meridianoutfitters.example,Sales Associate,Retail,S019,Central,E0117,2022-07-06
+E0121,Beverly Warren,beverly.warren@meridianoutfitters.example,Sales Associate,Retail,S019,Central,E0117,2016-07-23
+E0122,Jacob Schwartz,jacob.schwartz@meridianoutfitters.example,Store Manager,Retail,S020,Central,E0005,2016-01-17
+E0123,Nicole Bond,nicole.bond@meridianoutfitters.example,Senior Sales Associate,Retail,S020,Central,E0122,2016-02-02
+E0124,Hunter Riley,hunter.riley@meridianoutfitters.example,Assistant Manager,Retail,S020,Central,E0122,2015-01-13
+E0125,Michele Kelley,michele.kelley@meridianoutfitters.example,Sales Associate,Retail,S020,Central,E0122,2016-01-07
+E0126,Dominique Bailey,dominique.bailey@meridianoutfitters.example,Senior Sales Associate,Retail,S020,Central,E0122,2017-03-15
+E0127,Anthony Adams,anthony.adams@meridianoutfitters.example,Sales Associate,Retail,S020,Central,E0122,2023-05-20
+E0128,Kathryn Hooper,kathryn.hooper@meridianoutfitters.example,Store Manager,Retail,S021,Central,E0005,2010-12-24
+E0129,Tyler Greene,tyler.greene@meridianoutfitters.example,Gear Specialist,Retail,S021,Central,E0128,2021-07-30
+E0130,Raymond Baker,raymond.baker@meridianoutfitters.example,Sales Associate,Retail,S021,Central,E0128,2020-09-12
+E0131,Angelica Brown,angelica.brown@meridianoutfitters.example,Sales Associate,Retail,S021,Central,E0128,2021-04-30
+E0132,Joe Edwards,joe.edwards@meridianoutfitters.example,Store Manager,Retail,S022,Central,E0005,2010-06-06
+E0133,Nicholas Marsh,nicholas.marsh@meridianoutfitters.example,Sales Associate,Retail,S022,Central,E0132,2025-08-19
+E0134,Emily Baker,emily.baker@meridianoutfitters.example,Sales Associate,Retail,S022,Central,E0132,2024-01-08
+E0135,Christine Everett,christine.everett@meridianoutfitters.example,Gear Specialist,Retail,S022,Central,E0132,2023-10-10
+E0136,Juan Thompson,juan.thompson@meridianoutfitters.example,Sales Associate,Retail,S022,Central,E0132,2024-08-24
+E0137,Douglas Tran,douglas.tran@meridianoutfitters.example,Store Manager,Retail,S023,Central,E0005,2013-09-03
+E0138,Nichole Juarez,nichole.juarez@meridianoutfitters.example,Assistant Manager,Retail,S023,Central,E0137,2017-07-29
+E0139,Troy Garcia,troy.garcia@meridianoutfitters.example,Gear Specialist,Retail,S023,Central,E0137,2016-05-04
+E0140,James Taylor,james.taylor@meridianoutfitters.example,Sales Associate,Retail,S023,Central,E0137,2015-03-22
+E0141,Megan Hale,megan.hale@meridianoutfitters.example,Sales Associate,Retail,S023,Central,E0137,2018-11-26
+E0142,Megan Vargas,megan.vargas@meridianoutfitters.example,Gear Specialist,Retail,S023,Central,E0137,2020-08-23
+E0143,Paula Meyer,paula.meyer@meridianoutfitters.example,Store Manager,Retail,S024,Central,E0005,2023-01-09
+E0144,Dustin Smith,dustin.smith@meridianoutfitters.example,Senior Sales Associate,Retail,S024,Central,E0143,2021-04-15
+E0145,Tina Simpson,tina.simpson@meridianoutfitters.example,Sales Associate,Retail,S024,Central,E0143,2015-12-01
+E0146,Casey Webster,casey.webster@meridianoutfitters.example,Senior Sales Associate,Retail,S024,Central,E0143,2017-01-16
+E0147,Vanessa Davis,vanessa.davis@meridianoutfitters.example,Senior Sales Associate,Retail,S024,Central,E0143,2024-10-29
+E0148,Kimberly Carpenter,kimberly.carpenter@meridianoutfitters.example,Store Manager,Retail,S025,Central,E0005,2014-08-22
+E0149,Steven Harris,steven.harris@meridianoutfitters.example,Sales Associate,Retail,S025,Central,E0148,2019-07-05
+E0150,Chase Combs,chase.combs@meridianoutfitters.example,Sales Associate,Retail,S025,Central,E0148,2019-10-20
+E0151,Kerri Boyd,kerri.boyd@meridianoutfitters.example,Sales Associate,Retail,S025,Central,E0148,2024-01-07
+E0152,Karen Jenkins,karen.jenkins@meridianoutfitters.example,Sales Associate,Retail,S025,Central,E0148,2015-05-21
+E0153,Patrick Bray,patrick.bray@meridianoutfitters.example,Store Manager,Retail,S026,Central,E0005,2020-12-06
+E0154,Theresa Bowman,theresa.bowman@meridianoutfitters.example,Sales Associate,Retail,S026,Central,E0153,2025-10-17
+E0155,Kiara Wolfe,kiara.wolfe@meridianoutfitters.example,Sales Associate,Retail,S026,Central,E0153,2018-02-11
+E0156,Theresa Martinez,theresa.martinez@meridianoutfitters.example,Sales Associate,Retail,S026,Central,E0153,2016-04-07
+E0157,Haley Gordon,haley.gordon@meridianoutfitters.example,Store Manager,Retail,S027,East,E0006,2016-07-28
+E0158,Brian Wilson,brian.wilson@meridianoutfitters.example,Sales Associate,Retail,S027,East,E0157,2023-09-11
+E0159,Kathleen Hernandez,kathleen.hernandez@meridianoutfitters.example,Gear Specialist,Retail,S027,East,E0157,2016-03-13
+E0160,Matthew Smith,matthew.smith@meridianoutfitters.example,Sales Associate,Retail,S027,East,E0157,2022-04-09
+E0161,Richard Cameron,richard.cameron@meridianoutfitters.example,Sales Associate,Retail,S027,East,E0157,2020-12-30
+E0162,Cynthia Simpson,cynthia.simpson@meridianoutfitters.example,Sales Associate,Retail,S027,East,E0157,2020-05-25
+E0163,Karla Oliver,karla.oliver@meridianoutfitters.example,Sales Associate,Retail,S027,East,E0157,2021-07-01
+E0164,Jennifer Ramos,jennifer.ramos@meridianoutfitters.example,Sales Associate,Retail,S027,East,E0157,2019-03-08
+E0165,Daniel Fuller,daniel.fuller@meridianoutfitters.example,Sales Associate,Retail,S027,East,E0157,2023-02-11
+E0166,Kimberly Burns,kimberly.burns@meridianoutfitters.example,Store Manager,Retail,S028,East,E0006,2013-12-18
+E0167,Manuel Morris,manuel.morris@meridianoutfitters.example,Sales Associate,Retail,S028,East,E0166,2019-06-28
+E0168,Timothy Griffith,timothy.griffith@meridianoutfitters.example,Senior Sales Associate,Retail,S028,East,E0166,2025-07-25
+E0169,Nicole Cameron,nicole.cameron@meridianoutfitters.example,Sales Associate,Retail,S028,East,E0166,2016-10-06
+E0170,John Mendez,john.mendez@meridianoutfitters.example,Sales Associate,Retail,S028,East,E0166,2016-01-04
+E0171,Rachel Hernandez,rachel.hernandez@meridianoutfitters.example,Sales Associate,Retail,S028,East,E0166,2023-08-07
+E0172,Mary Dean,mary.dean@meridianoutfitters.example,Sales Associate,Retail,S028,East,E0166,2016-01-17
+E0173,Dr. James Herman,dr..james.herman@meridianoutfitters.example,Sales Associate,Retail,S028,East,E0166,2021-02-04
+E0174,Patrick Garcia,patrick.garcia@meridianoutfitters.example,Assistant Manager,Retail,S028,East,E0166,2015-11-01
+E0175,Jason Yu,jason.yu@meridianoutfitters.example,Store Manager,Retail,S029,East,E0006,2021-12-21
+E0176,Miranda Webb,miranda.webb@meridianoutfitters.example,Gear Specialist,Retail,S029,East,E0175,2019-01-19
+E0177,Meredith Howard,meredith.howard@meridianoutfitters.example,Gear Specialist,Retail,S029,East,E0175,2019-03-25
+E0178,Thomas Bailey,thomas.bailey@meridianoutfitters.example,Sales Associate,Retail,S029,East,E0175,2020-03-17
+E0179,Philip Greene,philip.greene@meridianoutfitters.example,Gear Specialist,Retail,S029,East,E0175,2024-03-15
+E0180,Michael Marks,michael.marks@meridianoutfitters.example,Store Manager,Retail,S030,East,E0006,2014-04-16
+E0181,John Mitchell,john.mitchell@meridianoutfitters.example,Sales Associate,Retail,S030,East,E0180,2022-07-18
+E0182,Francisco Quinn,francisco.quinn@meridianoutfitters.example,Senior Sales Associate,Retail,S030,East,E0180,2015-01-29
+E0183,Emily Cruz,emily.cruz@meridianoutfitters.example,Assistant Manager,Retail,S030,East,E0180,2018-02-14
+E0184,Corey Mitchell,corey.mitchell@meridianoutfitters.example,Senior Sales Associate,Retail,S030,East,E0180,2019-10-12
+E0185,Derek Winters,derek.winters@meridianoutfitters.example,Senior Sales Associate,Retail,S030,East,E0180,2016-09-07
+E0186,Todd Conner,todd.conner@meridianoutfitters.example,Store Manager,Retail,S031,East,E0006,2016-05-13
+E0187,Stephanie Lambert,stephanie.lambert@meridianoutfitters.example,Sales Associate,Retail,S031,East,E0186,2025-09-28
+E0188,Bryan Edwards,bryan.edwards@meridianoutfitters.example,Senior Sales Associate,Retail,S031,East,E0186,2022-11-26
+E0189,Nicole Miller,nicole.miller@meridianoutfitters.example,Sales Associate,Retail,S031,East,E0186,2019-12-06
+E0190,David Robinson,david.robinson@meridianoutfitters.example,Sales Associate,Retail,S031,East,E0186,2022-09-19
+E0191,Denise Duncan,denise.duncan@meridianoutfitters.example,Sales Associate,Retail,S031,East,E0186,2025-09-24
+E0192,Becky Vaughn,becky.vaughn@meridianoutfitters.example,Sales Associate,Retail,S031,East,E0186,2016-04-25
+E0193,Michael Scott,michael.scott@meridianoutfitters.example,Senior Sales Associate,Retail,S031,East,E0186,2019-09-02
+E0194,Caitlin Walters,caitlin.walters@meridianoutfitters.example,Sales Associate,Retail,S031,East,E0186,2022-01-10
+E0195,Wendy Smith,wendy.smith@meridianoutfitters.example,Store Manager,Retail,S032,East,E0006,2023-01-18
+E0196,Patrick Brown,patrick.brown@meridianoutfitters.example,Assistant Manager,Retail,S032,East,E0195,2015-08-11
+E0197,Donald Collins,donald.collins@meridianoutfitters.example,Sales Associate,Retail,S032,East,E0195,2016-10-12
+E0198,Richard Rodriguez,richard.rodriguez@meridianoutfitters.example,Sales Associate,Retail,S032,East,E0195,2018-06-08
+E0199,Andrew Berger,andrew.berger@meridianoutfitters.example,Sales Associate,Retail,S032,East,E0195,2018-05-21
+E0200,Rachel Young,rachel.young@meridianoutfitters.example,Assistant Manager,Retail,S032,East,E0195,2018-02-13
+E0201,Scott Rivera,scott.rivera@meridianoutfitters.example,Sales Associate,Retail,S032,East,E0195,2018-01-21
+E0202,James Lamb,james.lamb@meridianoutfitters.example,Sales Associate,Retail,S032,East,E0195,2018-06-02
+E0203,Michael Quinn,michael.quinn@meridianoutfitters.example,Store Manager,Retail,S033,East,E0006,2018-01-17
+E0204,Kendra Pace,kendra.pace@meridianoutfitters.example,Assistant Manager,Retail,S033,East,E0203,2020-07-30
+E0205,Jean Mayer,jean.mayer@meridianoutfitters.example,Sales Associate,Retail,S033,East,E0203,2022-06-14
+E0206,Michael Smith,michael.smith@meridianoutfitters.example,Senior Sales Associate,Retail,S033,East,E0203,2015-04-28
+E0207,Charlotte Evans,charlotte.evans@meridianoutfitters.example,Gear Specialist,Retail,S033,East,E0203,2015-10-15
+E0208,Theresa Olsen,theresa.olsen@meridianoutfitters.example,Sales Associate,Retail,S033,East,E0203,2017-05-05
+E0209,Richard Jones,richard.jones@meridianoutfitters.example,Store Manager,Retail,S034,East,E0006,2017-06-14
+E0210,Shirley Flores,shirley.flores@meridianoutfitters.example,Sales Associate,Retail,S034,East,E0209,2024-08-01
+E0211,Mary Hunt,mary.hunt@meridianoutfitters.example,Sales Associate,Retail,S034,East,E0209,2021-10-20
+E0212,Sheila Marshall,sheila.marshall@meridianoutfitters.example,Sales Associate,Retail,S034,East,E0209,2017-05-23
+E0213,Sherri Jackson,sherri.jackson@meridianoutfitters.example,Sales Associate,Retail,S034,East,E0209,2023-03-03
+E0214,Anthony Rice,anthony.rice@meridianoutfitters.example,Sales Associate,Retail,S034,East,E0209,2021-04-06
+E0215,Katherine Smith,katherine.smith@meridianoutfitters.example,Store Manager,Retail,S035,East,E0006,2010-09-30
+E0216,Lindsay Kim DVM,lindsay.kim.dvm@meridianoutfitters.example,Senior Sales Associate,Retail,S035,East,E0215,2024-09-10
+E0217,Dustin Buchanan,dustin.buchanan@meridianoutfitters.example,Assistant Manager,Retail,S035,East,E0215,2025-05-20
+E0218,Troy Thomas,troy.thomas@meridianoutfitters.example,Sales Associate,Retail,S035,East,E0215,2018-01-31
+E0219,Emily Perez,emily.perez@meridianoutfitters.example,Senior Sales Associate,Retail,S035,East,E0215,2016-08-06
+E0220,Dr. Bruce Liu,dr..bruce.liu@meridianoutfitters.example,Store Manager,Retail,S036,East,E0006,2023-01-08
+E0221,Mark Forbes,mark.forbes@meridianoutfitters.example,Sales Associate,Retail,S036,East,E0220,2022-10-09
+E0222,Melanie Moss,melanie.moss@meridianoutfitters.example,Sales Associate,Retail,S036,East,E0220,2016-11-26
+E0223,Kayla Edwards,kayla.edwards@meridianoutfitters.example,Sales Associate,Retail,S036,East,E0220,2019-02-18
+E0224,Taylor Ochoa,taylor.ochoa@meridianoutfitters.example,Sales Associate,Retail,S036,East,E0220,2019-07-04
+E0225,Richard Moreno,richard.moreno@meridianoutfitters.example,Sales Associate,Retail,S036,East,E0220,2024-08-26
+E0226,Laura Roberts,laura.roberts@meridianoutfitters.example,Store Manager,Retail,S037,East,E0006,2025-03-08
+E0227,Mr. Christopher Dickerson,mr..christopher.dickerson@meridianoutfitters.example,Sales Associate,Retail,S037,East,E0226,2019-01-10
+E0228,Charles Cooper,charles.cooper@meridianoutfitters.example,Sales Associate,Retail,S037,East,E0226,2021-08-11
+E0229,Alexandra Carter,alexandra.carter@meridianoutfitters.example,Assistant Manager,Retail,S037,East,E0226,2020-06-04
+E0230,Kenneth Ellison,kenneth.ellison@meridianoutfitters.example,Assistant Manager,Retail,S037,East,E0226,2017-03-20
+E0231,Jeremy Conley,jeremy.conley@meridianoutfitters.example,Sales Associate,Retail,S037,East,E0226,2024-10-06
+E0232,Mike Dean,mike.dean@meridianoutfitters.example,Senior Sales Associate,Retail,S037,East,E0226,2016-11-21
+E0233,Eric Sullivan,eric.sullivan@meridianoutfitters.example,Senior Sales Associate,Retail,S037,East,E0226,2023-04-04
+E0234,Rodney Higgins,rodney.higgins@meridianoutfitters.example,Senior Sales Associate,Retail,S037,East,E0226,2023-05-25
+E0235,Steven Hall,steven.hall@meridianoutfitters.example,Store Manager,Retail,S038,East,E0006,2026-01-13
+E0236,Patty Scott,patty.scott@meridianoutfitters.example,Sales Associate,Retail,S038,East,E0235,2024-08-07
+E0237,Dr. Claire Holt,dr..claire.holt@meridianoutfitters.example,Sales Associate,Retail,S038,East,E0235,2025-03-25
+E0238,Crystal Davis,crystal.davis@meridianoutfitters.example,Sales Associate,Retail,S038,East,E0235,2025-11-28
+E0239,William Lopez,william.lopez@meridianoutfitters.example,Store Manager,Retail,S039,East,E0006,2025-01-30
+E0240,Robert Lewis,robert.lewis@meridianoutfitters.example,Sales Associate,Retail,S039,East,E0239,2024-03-19
+E0241,Jeffery Stephens,jeffery.stephens@meridianoutfitters.example,Senior Sales Associate,Retail,S039,East,E0239,2025-07-13
+E0242,Kimberly Riley,kimberly.riley@meridianoutfitters.example,Sales Associate,Retail,S039,East,E0239,2018-08-22
+E0243,Cynthia Fernandez PhD,cynthia.fernandez.phd@meridianoutfitters.example,Sales Associate,Retail,S039,East,E0239,2017-09-08
+E0244,Maria Perez,maria.perez@meridianoutfitters.example,Sales Associate,Retail,S039,East,E0239,2022-06-18
+E0245,Michael Hernandez,michael.hernandez@meridianoutfitters.example,Gear Specialist,Retail,S039,East,E0239,2018-09-08
+E0246,Sarah Colon,sarah.colon@meridianoutfitters.example,Senior Sales Associate,Retail,S039,East,E0239,2015-05-07
+E0247,Jessica White,jessica.white@meridianoutfitters.example,Gear Specialist,Retail,S039,East,E0239,2022-07-31
+E0248,Alyssa Melendez,alyssa.melendez@meridianoutfitters.example,E-commerce Manager,Retail,WEB,Online,E0007,2012-10-10
+E0249,Danielle Hays,danielle.hays@meridianoutfitters.example,Sales Associate,Retail,WEB,Online,E0248,2016-08-02
+E0250,Christian Morgan,christian.morgan@meridianoutfitters.example,Sales Associate,Retail,WEB,Online,E0248,2020-07-12
+E0251,Tracie Watson,tracie.watson@meridianoutfitters.example,Sales Associate,Retail,WEB,Online,E0248,2025-01-10
+E0252,Dana Lopez,dana.lopez@meridianoutfitters.example,Sales Associate,Retail,WEB,Online,E0248,2023-09-22
+E0253,Amanda Goodman,amanda.goodman@meridianoutfitters.example,Senior Sales Associate,Retail,WEB,Online,E0248,2017-11-23
+E0254,Barbara Harrison,barbara.harrison@meridianoutfitters.example,Senior Sales Associate,Retail,WEB,Online,E0248,2016-05-02
+E0255,Michael Castillo,michael.castillo@meridianoutfitters.example,Sales Associate,Retail,WEB,Online,E0248,2022-06-20

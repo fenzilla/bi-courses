@@ -1,0 +1,724 @@
+{
+  "course": "powerbi",
+  "courseTitle": "Power BI",
+  "level": 2,
+  "module": 8,
+  "title": "Visual calculations and advanced visuals",
+  "subtitle": "Calculate on the visual, let the AI visuals explain, and format with measures",
+  "icon": "FaBrain",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 8. For seven modules we have written DAX that lives in the model: measures, calculated columns, calculation groups. Today we move up one layer, to the visual itself. Visual calculations let you write DAX against the numbers already sitting in a matrix or chart, which makes running totals, ranks and percent-of-parent almost trivial. Then we tour the visuals that do analysis for you: decomposition tree, key influencers, smart narrative, anomaly detection, forecasting and Q&A. We finish with the presentation layer: small multiples, the new card and slicer visuals, conditional formatting driven by measures, sparklines, error bars, custom visuals and dynamic titles. Marcus Oyelaran, VP Retail Operations, has asked for an Analytics page that answers 'what is driving the numbers' rather than just reporting them. That page is your lab."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Visual calculations: DAX on the visual matrix",
+        "AI visuals: decomposition tree, key influencers, narrative, anomalies, forecast, Q&A",
+        "Clustering, play axis, small multiples, new card and slicer",
+        "Formatting with measures: conditional formatting, sparklines, error bars, custom visuals, dynamic titles",
+        "Lab 8: Marcus's Analytics page"
+      ],
+      "notes": "Four lecture sections and a lab, about 65 minutes of lecture. Section one is the most conceptual: you need to understand that a visual calculation is evaluated on the visual's result, not on the model, before the functions make sense. Section two is a guided tour of the AI visuals; each one has requirements and limits you must know for PL-300. Section three covers visuals that changed shape in the last two years: the new card and new slicer. Section four is where most real report polish happens: conditional formatting with measures and dynamic titles. Each section ends with a quick quiz. The lab then rebuilds everything on Meridian data, in the same order."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Visual calculations",
+      "kicker": "DAX that runs on the visual, not on the model",
+      "notes": "Section one. Visual calculations became generally available in Power BI Desktop in 2024 after a preview year, and they are now a standard tool. The pitch is simple: some calculations are easier to express in terms of 'the row above me in this matrix' than in terms of the whole model. A running total is the classic case. In model DAX you need CALCULATE, a date filter, ALL on the date table, and a check for blank rows. As a visual calculation it is one function call: RUNNINGSUM. We will look at what a visual calculation is, how you add one, the functions available, the templates, and crucially, when you should still write a measure instead."
+    },
+    {
+      "type": "bullets",
+      "title": "What a visual calculation is",
+      "bullets": [
+        "A DAX expression stored on one visual, evaluated after the visual's query returns",
+        "Operates on the visual matrix: the rows and columns you see, not the model tables",
+        "Can reference other fields and measures on the same visual by name: [Total Revenue]",
+        "Cannot reference model tables or columns that are not on the visual",
+        "Result behaves like any other field: format it, sort by it, hide it",
+        "Generally available since 2024; the formula bar lives in a dedicated edit mode"
+      ],
+      "callout": {
+        "heading": "Mental model",
+        "text": "A measure asks the model a question. A visual calculation does arithmetic on the answer.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "Start with the definition. A visual calculation is DAX attached to a single visual. When the visual runs its query, the model returns a result table, the visual matrix. The visual calculation is then evaluated over that result. This has three consequences. First, it can only see what is on the visual; if Category is not in the matrix you cannot reference Products[Category]. Second, it is fast, because the heavy lifting already happened in the storage engine. Third, it is not reusable: it belongs to this visual and nowhere else. The callout is the sentence to remember. Students who grasp 'arithmetic on the answer' will immediately understand why RUNNINGSUM needs no date logic: the rows are already in order on the visual."
+    },
+    {
+      "type": "diagram_layers",
+      "title": "The visual matrix and its axes",
+      "layers": [
+        {
+          "label": "Visual calculation",
+          "items": [
+            "RUNNINGSUM",
+            "PREVIOUS",
+            "RANK",
+            "COLLAPSE"
+          ]
+        },
+        {
+          "label": "Visual matrix",
+          "items": [
+            "ROWS axis: Year > Month",
+            "COLUMNS axis: Category",
+            "Cells: Total Revenue"
+          ]
+        },
+        {
+          "label": "Semantic model",
+          "items": [
+            "Sales, Dates, Products",
+            "Measures",
+            "Relationships"
+          ]
+        }
+      ],
+      "notes": "Picture the three layers. At the bottom is the semantic model you have built since Module 1. In the middle is the visual matrix: the result of the visual's query, laid out exactly as the visual shows it, with a ROWS axis and a COLUMNS axis. For a Meridian matrix of Total Revenue by Year and Month on rows and Category on columns, the ROWS axis is the Year-Month hierarchy and the COLUMNS axis is the seven categories. On top sit the visual calculations, which walk along an axis. Most functions take an axis argument: ROWS is the default. RUNNINGSUM along ROWS accumulates down the months; along COLUMNS it accumulates across categories. Hierarchies matter: Year and Month on rows form levels, and the reset argument controls whether a calculation restarts at a parent level, which we will use for a per-year rank."
+    },
+    {
+      "type": "steps",
+      "title": "Adding a visual calculation",
+      "steps": [
+        {
+          "heading": "Select",
+          "text": "Click the matrix or chart that holds the fields you need"
+        },
+        {
+          "heading": "New visual calculation",
+          "text": "Home ribbon → New visual calculation (also on the visual's ... menu)"
+        },
+        {
+          "heading": "Edit mode",
+          "text": "A dedicated view opens: the visual on top, a formula bar and a data grid below"
+        },
+        {
+          "heading": "Write",
+          "text": "Type Running Total = RUNNINGSUM([Total Revenue]) and press Enter"
+        },
+        {
+          "heading": "Back to report",
+          "text": "Click Back to report; the new field sits in the visual's Data pane list"
+        }
+      ],
+      "notes": "Here is the exact path. Select the visual, then on the Home ribbon click New visual calculation. Power BI opens visual calculations edit mode: the visual sits at the top, below it a formula bar, and below that a grid showing the visual matrix with every field, including hidden ones. You write the calculation in the formula bar exactly like a measure: name, equals sign, expression. IntelliSense offers only the fields on the visual plus the visual-calculation functions. Press Enter and the new column appears in the grid and in the visual. Click Back to report to return. To edit later, select the visual and use Home → Edit visual calculation, or the field's own menu. Demonstrate this live before the code slides so the syntax has a home."
+    },
+    {
+      "type": "code",
+      "title": "Running totals and previous values",
+      "language": "DAX",
+      "code": "-- Visual calculations on a matrix: Year > Month on rows\nRunning Total = RUNNINGSUM ( [Total Revenue] )\n\n-- Restart at the top of each year (HIGHESTPARENT level)\nRunning Total YTD = RUNNINGSUM ( [Total Revenue], HIGHESTPARENT )\n\n-- Row above me on the ROWS axis\nMoM Change % =\nDIVIDE (\n    [Total Revenue] - PREVIOUS ( [Total Revenue] ),\n    PREVIOUS ( [Total Revenue] )\n)\n\n3M Moving Avg = MOVINGAVERAGE ( [Total Revenue], 3 )",
+      "explain": [
+        "RUNNINGSUM walks the axis and accumulates",
+        "The reset argument restarts at a parent level: NONE, HIGHESTPARENT, LOWESTPARENT or a level number",
+        "PREVIOUS and NEXT read a neighbouring row; FIRST and LAST read the ends",
+        "MOVINGAVERAGE takes a window size in rows, not months"
+      ],
+      "caption": "Meridian check: the grand running total ends at $50,613,219.96.",
+      "notes": "Our first code slide. RUNNINGSUM with no other argument accumulates down the ROWS axis across the entire visual. For a 58-month Meridian matrix the last row equals total revenue, $50,613,219.96. Add the reset argument HIGHESTPARENT and the sum restarts at every Year, so the December 2025 row reads $11,815,659.61: a year-to-date without a single date function. PREVIOUS returns the value from the previous row on the axis, so month-over-month change is a DIVIDE of the difference. Note that PREVIOUS crosses year boundaries unless you reset it. MOVINGAVERAGE takes a window size counted in rows of the axis, so 3 means this month and the two above it. The first two rows have a shorter window and are averaged over fewer points. Compare these eleven lines with the module 6 time-intelligence versions and the appeal is obvious."
+    },
+    {
+      "type": "code",
+      "title": "Rank, percent of parent, and the hierarchy",
+      "language": "DAX",
+      "code": "-- Rank months by revenue along the rows axis\nRank in Year =\nRANK ( DENSE, ROWS, ORDERBY ( [Total Revenue], DESC ) )\n\n-- Share of the parent (Year) total\n% of Year =\nDIVIDE ( [Total Revenue], COLLAPSE ( [Total Revenue], ROWS ) )\n\n-- Share of the grand total on this axis\n% of Grand Total =\nDIVIDE ( [Total Revenue], COLLAPSEALL ( [Total Revenue], ROWS ) )\n\n-- Look down a level: sum of the child rows\nChildren Total = EXPAND ( [Total Revenue], ROWS, SUM )",
+      "explain": [
+        "RANK takes ties (DENSE or SKIP), an axis, and ORDERBY; add a reset to restart per parent",
+        "COLLAPSE evaluates the expression one level up the hierarchy",
+        "COLLAPSEALL goes to the top of the axis: the grand total",
+        "EXPAND / EXPANDALL go down a level and need an aggregation"
+      ],
+      "caption": "July 2025 is rank 1 in 2025 and 13.46 % of the year.",
+      "notes": "Second code slide. RANK in a visual calculation takes the tie rule, the axis, and an ORDERBY. On a Year-Month matrix the rank by default runs over the whole axis; a reset argument restarts it at each Year, which is what Marcus wants: 'which month was best within its year'. July 2025 ranks first in 2025, December second. COLLAPSE is the function that replaces the module 4 'percent of parent' pattern. It re-evaluates the expression one level up the hierarchy on the given axis, so for a Month row it returns the Year total. July 2025 is 13.46 percent of 2025. COLLAPSEALL goes to the top of the axis, giving the grand total. EXPAND and EXPANDALL go the other way, evaluating at child level and aggregating; they are rarer but useful for 'how many children does this parent have'. Note how little DAX is involved compared with ALLSELECTED and ALLEXCEPT."
+    },
+    {
+      "type": "code",
+      "title": "Lookups and the templates",
+      "language": "DAX",
+      "code": "-- Fetch the value from a specific position on an axis\nvs 2025 =\n[Total Revenue]\n    - LOOKUP ( [Total Revenue], ROWS, 2025 )\n\n-- Same, but also reaches subtotal and total rows\nvs Total Row =\nLOOKUPWITHTOTALS ( [Total Revenue], ROWS, Dates[Year], 2025 )\n\n-- Templates (New visual calculation drop-down) write these for you:\n--   Running sum       -> RUNNINGSUM([Field])\n--   Moving average    -> MOVINGAVERAGE([Field], n)\n--   Percent of parent -> DIVIDE([Field], COLLAPSE([Field], ROWS))\n--   Versus previous   -> [Field] - PREVIOUS([Field])",
+      "explain": [
+        "LOOKUP finds a row on the axis by its field values",
+        "LOOKUPWITHTOTALS can also target total and subtotal rows",
+        "Templates are starting points: edit the generated DAX freely",
+        "Other templates: Percent of grand total, Rank, Versus next, Versus first, Versus last"
+      ],
+      "caption": "Templates give the correct syntax; you still name the result and set the format.",
+      "notes": "Third code slide. LOOKUP is the visual-calculation cousin of LOOKUPVALUE: it returns the expression's value at the row on the axis where the given field equals the value you pass. Compare every year against 2025 in two lines. LOOKUPWITHTOTALS extends it so you can also target subtotal and total rows, which plain LOOKUP cannot see. Then the templates. The New visual calculation button has a drop-down with templates: Running sum, Moving average, Percent of parent, Percent of grand total, Rank, Versus previous, Versus next, Versus first, Versus last. Each inserts the correct skeleton; you replace the field, rename it and pick a format in the Format pane. Tell students to use templates for syntax and then read what was generated, because PL-300 asks about the functions, not the buttons."
+    },
+    {
+      "type": "compare",
+      "title": "Visual calculation or model measure?",
+      "left_heading": "Visual calculation",
+      "right_heading": "Model measure",
+      "rows": [
+        [
+          "Reuse",
+          "Lives on one visual only; copy and paste the visual to reuse",
+          "Available to every visual, report and thin report"
+        ],
+        [
+          "Context",
+          "Sees only fields on the visual",
+          "Sees the whole model and any filter"
+        ],
+        [
+          "Running totals, rank, % of parent",
+          "Short, readable, fast",
+          "Longer DAX with ALL / ALLSELECTED"
+        ],
+        [
+          "Tooling",
+          "No DAX Studio, Performance Analyzer shows it inside the visual query",
+          "Full tooling, DAX query view, unit testable"
+        ],
+        [
+          "Hidden fields",
+          "Can use fields hidden from the visual as inputs",
+          "Not applicable"
+        ],
+        [
+          "Governance",
+          "Easy to lose track of; not in the model documentation",
+          "Documented in the model, covered by lineage"
+        ]
+      ],
+      "notes": "This is the slide students need for judgment, and for the exam. Use a visual calculation when the logic is about the visual's own layout: running totals, moving averages, ranks within what is shown, percent of parent, difference from the previous row. Use a measure when the number must mean the same thing everywhere: Total Revenue, Margin %, Attainment %. Three practical limits. One, a visual calculation is not reusable; if Lena wants the same running total on her page you copy the visual, and now you maintain two copies. Two, there is no DAX Studio or query view support; you cannot EVALUATE a visual calculation outside the visual. Three, they can read fields you have hidden from the visual, which is powerful but makes the visual harder to understand for the next person. Rule: if you would want it in a second report, write a measure."
+    },
+    {
+      "type": "demo",
+      "title": "Running total and rank on the Meridian matrix",
+      "steps": [
+        "Build a matrix: Dates[Year] and Dates[MonthName] on rows, Total Revenue in values",
+        "Home → New visual calculation; type Running Total = RUNNINGSUM([Total Revenue])",
+        "Scroll to October 2026: the running total reads $50,613,219.96",
+        "Add Rank in Year = RANK(DENSE, ROWS, ORDERBY([Total Revenue], DESC)); add the reset so it restarts per year",
+        "Add % of Year with COLLAPSE and format it as a percentage",
+        "Back to report; hide the Running Total field from the visual and show that Rank still works"
+      ],
+      "watch_for": [
+        "Month sort: MonthName must be sorted by MonthNumber or PREVIOUS reads the wrong row",
+        "The reset argument changes the rank, not the axis argument",
+        "Grid in edit mode shows hidden fields in grey"
+      ],
+      "notes": "Do this live, slowly. The matrix first: Year and MonthName on rows, Total Revenue in values. Expand all levels. Then Home → New visual calculation, and type the running total. Point at October 2026: $50,613,219.96, the grand total we have verified since Module 1. Then the rank. First show it without a reset: July 2026 is rank 1 of all 58 months, July 2025 is 2. Then add the reset and show July 2025 become rank 1 for 2025 and December 2 (as a whole month of all 12). Then % of Year with COLLAPSE: July 2025 is 13.46 percent. Finally hide Running Total from the visual via the field's eye icon and show that the rank still calculates, demonstrating hidden fields. The sort trap in watch-for is the single most common lab failure: MonthName sorted alphabetically makes PREVIOUS compare April with August."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus wants 'percent of the year total' next to each month in a matrix of Year > Month. Which visual calculation is correct?",
+      "options": [
+        "DIVIDE([Total Revenue], COLLAPSEALL([Total Revenue], ROWS))",
+        "DIVIDE([Total Revenue], COLLAPSE([Total Revenue], ROWS))",
+        "DIVIDE([Total Revenue], EXPAND([Total Revenue], ROWS, SUM))",
+        "DIVIDE([Total Revenue], PREVIOUS([Total Revenue]))"
+      ],
+      "answer": 1,
+      "explanation": "COLLAPSE evaluates one level up the hierarchy, so for a Month row it returns the Year total. COLLAPSEALL would give the grand total, EXPAND goes down a level, and PREVIOUS reads the prior month.",
+      "notes": "Give students 30 seconds. The distinction between COLLAPSE and COLLAPSEALL is exactly the module 4 distinction between percent of parent and percent of grand total, which they already know. Ask someone to explain why option A gives a much smaller number: every month's share of all five years. Mention that the templates would have written option B for them under the name Percent of parent."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "AI visuals",
+      "kicker": "Visuals that explain, not just display",
+      "notes": "Section two. Power BI ships a family of visuals that run analysis for you: the decomposition tree finds the biggest contributor at every step, key influencers runs a statistical model to find what drives an outcome, smart narrative writes the paragraph, anomaly detection and forecasting live in the Analytics pane of a line chart, and the Q&A visual answers typed questions. Each is quick to add and each has requirements and limits that catch people out: the data types the target must have, the minimum number of observations, the fields that cannot be used. We go through them in the order you will build them in the lab, and we keep returning to the question Marcus actually asked: why did the number move?"
+    },
+    {
+      "type": "cards",
+      "title": "Decomposition tree",
+      "cards": [
+        {
+          "icon": "FaSitemap",
+          "heading": "Analyze",
+          "text": "One measure or aggregated field to break down. Meridian: Total Revenue."
+        },
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Explain by",
+          "text": "Fields you may split by, in any order: Region, StoreName, Category, Brand. The user chooses the path."
+        },
+        {
+          "icon": "FaBrain",
+          "heading": "AI splits",
+          "text": "The light-bulb icons High value and Low value pick the field with the biggest or smallest contributor automatically."
+        },
+        {
+          "icon": "FaLock",
+          "heading": "Lock levels",
+          "text": "Report authors can lock a level so consumers cannot change it; the lock icon appears on hover over the header."
+        },
+        {
+          "icon": "FaFilter",
+          "heading": "Interacts",
+          "text": "Selecting a node cross-filters other visuals. Slicers filter the tree, so the AI split respects the selection."
+        }
+      ],
+      "notes": "The decomposition tree is drill-down without a fixed hierarchy. You drop one measure in Analyze and as many categorical fields as you like in Explain by. The consumer clicks the plus sign on any node and chooses which field to split by next; or picks High value or Low value, the AI splits, which choose the field whose top node is largest or smallest. For Meridian, Total Revenue split by High value chooses Region first, Online at $21,886,208.83, then the only online store, then Category: Water Sports leads the online channel, then Brand: Meridian. Locks let you fix the first level if you want a consistent story. Limits: Analyze accepts one measure, the tree shows at most 50 levels, and the AI splits need a measure, not a plain column aggregate, to behave predictably."
+    },
+    {
+      "type": "steps",
+      "title": "Key influencers",
+      "steps": [
+        {
+          "heading": "Analyze",
+          "text": "The outcome. Categorical (a flag like Was Returned = True) or continuous (a numeric measure like Margin %)"
+        },
+        {
+          "heading": "Explain by",
+          "text": "Candidate drivers: columns such as Category, Brand, Channel, Discount Band. Measures allowed only for continuous targets"
+        },
+        {
+          "heading": "Read the ranking",
+          "text": "Left: each influencer with 'increases the likelihood by 2.0x'. Click one to see the distribution on the right"
+        },
+        {
+          "heading": "Top segments",
+          "text": "The second tab groups several influencers into segments with the highest rate and shows population size"
+        },
+        {
+          "heading": "Check requirements",
+          "text": "Needs enough rows per group (dozens, ideally hundreds), the target at the right grain, and no RLS-blocked fields"
+        }
+      ],
+      "notes": "Key influencers fits a model, logistic regression for a categorical target and linear regression for a continuous one, and ranks the Explain by fields. For a categorical target you pick the value of interest in the drop-down, for example Was Returned equals True. Each influencer is phrased as 'when Category is Footwear, the likelihood of a return increases by about 2 times'. For Meridian, returns run at 7.63 percent of order lines overall but 15.49 percent for Footwear and 13.65 percent for Apparel, so Category dominates; Brand, Channel and Discount barely move it, and the visual will say so by leaving them off. Two requirements matter. The target must be at the grain of the Explain by fields; our flag lives on Sales, the same table as the discount. And a continuous target can use measures in Explain by; a categorical target cannot. Top segments then combines influencers into groups: 'Footwear sold in Store, 17 percent returned'."
+    },
+    {
+      "type": "cards",
+      "title": "Smart narrative and anomaly detection",
+      "cards": [
+        {
+          "icon": "FaFileAlt",
+          "heading": "Smart narrative",
+          "text": "Insert → Smart narrative. Writes a paragraph about the page or a selected visual; updates with filters."
+        },
+        {
+          "icon": "FaCode",
+          "heading": "Custom values",
+          "text": "Select text → + Value. Type a question like 'YoY % for 2025' or pick a measure; the value becomes dynamic text."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Find anomalies",
+          "text": "Line chart → Analytics pane → Find anomalies → Add. Flags points outside the expected band."
+        },
+        {
+          "icon": "FaSearch",
+          "heading": "Sensitivity and explanations",
+          "text": "Higher sensitivity (80 %) flags more points. Add Explain by fields to see which category drove the spike."
+        }
+      ],
+      "notes": "Smart narrative is a text box that writes itself. Insert it from the Insert ribbon and it summarises the visuals on the page: trends, top values, totals. Right-click a visual and choose Summarize to narrate just that one. The trick is custom values: select some text, click plus Value, and either pick a measure or type a natural-language question. The result is a dynamic value that re-evaluates with slicers, so 'revenue fell 8.96 percent versus 2025' will update when 2026 closes. Anomaly detection lives in the Analytics pane of a line chart with a date axis and a single series. Click Add under Find anomalies; the chart shows an expected band and marks outliers. Sensitivity defaults to 70 percent; 80 flags more. Add Explain by fields, such as Category, and clicking an anomaly opens a pane that ranks which category explains it. It needs at least a few dozen points; Meridian's 58 months qualifies. Not available with a legend field or on DirectQuery."
+    },
+    {
+      "type": "steps",
+      "title": "Forecasting in the Analytics pane",
+      "steps": [
+        {
+          "heading": "Line chart with a date axis",
+          "text": "Continuous date on X, one measure on Y, no legend. Meridian: Total Revenue by month"
+        },
+        {
+          "heading": "Analytics → Forecast → Add",
+          "text": "The forecast only appears for a single series with a regularly spaced date axis"
+        },
+        {
+          "heading": "Forecast length",
+          "text": "6 points; the unit matches the axis granularity, so 6 months"
+        },
+        {
+          "heading": "Seasonality",
+          "text": "Auto, or set 12 points when you know the cycle is yearly. Meridian peaks every summer and December"
+        },
+        {
+          "heading": "Confidence interval",
+          "text": "95 % by default; the shaded band widens as you forecast further out"
+        },
+        {
+          "heading": "Ignore last",
+          "text": "Exclude incomplete periods, or hide the last n points to back-test the model"
+        }
+      ],
+      "notes": "Forecasting uses exponential smoothing, which handles trend and seasonality. The requirements are strict: a line chart with a continuous date axis, a single series and evenly spaced points. Our monthly revenue line is ideal. Set the forecast length to 6 and the unit follows the axis, so six months. Seasonality: leave it on Auto and the algorithm guesses the cycle; set it to 12 and you tell it the pattern repeats yearly, which for Meridian is obviously right: Camping and Water Sports peak in summer, Apparel and Accessories in November and December. The confidence interval shades the uncertainty; 95 percent means the band should contain the true value nineteen times in twenty. Ignore last is a back-test tool: hide the last six months, forecast them, and compare with the real line. Remind students the forecast is a statistical extrapolation, not a target; Lena's budget still comes from Targets."
+    },
+    {
+      "type": "cards",
+      "title": "Setting up the Q&A visual",
+      "cards": [
+        {
+          "icon": "FaQuestionCircle",
+          "heading": "Q&A visual",
+          "text": "Insert → Q&A. Users type questions; Power BI picks a visual. Double-click the canvas to add one quickly."
+        },
+        {
+          "icon": "FaBook",
+          "heading": "Synonyms",
+          "text": "Model view → select a table or column → Properties → Synonyms. 'sales, turnover' for Total Revenue."
+        },
+        {
+          "icon": "FaUsers",
+          "heading": "Teach Q&A",
+          "text": "Q&A setup (gear) → Teach Q&A. Map words like 'big stores' to a condition such as Format = Flagship."
+        },
+        {
+          "icon": "FaLightbulb",
+          "heading": "Suggested questions",
+          "text": "Q&A setup → Suggested questions. Seed 3–5 questions so consumers see what the model can answer."
+        },
+        {
+          "icon": "FaEye",
+          "heading": "Review questions",
+          "text": "Service: Q&A setup → Review questions shows what people asked and where Q&A struggled."
+        }
+      ],
+      "notes": "Q&A turns the model into a natural-language interface. The Q&A visual, or a double-click on an empty canvas, opens a box where users type 'total revenue by region 2025' and Power BI builds the matching visual; you can convert it to a standard visual with the icon in the corner. Quality depends on three setup tasks. Synonyms: in Model view, select a field and add alternative names in the Properties pane, so 'sales' and 'turnover' both resolve to Total Revenue. Teach Q&A, from the gear icon in the visual: when a term is not understood, define it, for example 'big stores' means Stores[Format] equals Flagship. Suggested questions: pre-written prompts shown in the empty box. In the Service you can later review real questions and fix the gaps. Hide technical columns and give fields friendly names; Q&A reads the model as users see it. PL-300 lists Q&A configuration under 'Enhance reports for usability'."
+    },
+    {
+      "type": "quiz",
+      "question": "Tomás wants to know which product attributes make a return more likely. The Was Returned flag is True or False. Which visual and configuration?",
+      "options": [
+        "Decomposition tree; Analyze = count of returns, Explain by Category and Brand",
+        "Key influencers; Analyze = Was Returned (True), Explain by Category, Brand, Channel",
+        "Smart narrative with a custom value for return rate",
+        "Forecast on a line chart of returns by month"
+      ],
+      "answer": 1,
+      "explanation": "A categorical outcome with candidate drivers is exactly the key influencers use case. The decomposition tree shows where returns are, not what statistically drives them.",
+      "notes": "The trap is option A. A decomposition tree of return counts will indeed show Footwear and Apparel at the top, but only because they also sell many units; it does not compare rates or control for other fields. Key influencers compares the rate for each attribute value with the rest and ranks by effect. Mention that for Meridian the answer will be Footwear and Apparel, about twice the overall 7.63 percent return rate, which matches the reference numbers from Module 1."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Clustering, play axis, small multiples, new card and slicer",
+      "kicker": "Visuals that changed shape recently",
+      "notes": "Section three is a tour of visuals that either do a little analysis, like clustering and the play axis on a scatter chart, or that Microsoft rebuilt from scratch: the new card visual with reference labels and the new slicer. Small multiples sit in between: a layout feature that turns one chart into a grid of comparable panels. These are not hard, but the exam and real projects expect you to know where each option lives and what it cannot do. In the lab you build each one on Marcus's page, and the new card is where Revenue PY finally gets displayed properly."
+    },
+    {
+      "type": "two_column",
+      "title": "Scatter chart: clustering and the play axis",
+      "left": {
+        "heading": "Automatic clustering",
+        "bullets": [
+          "Scatter chart → ... menu → Automatically find clusters",
+          "Choose the number of clusters or let Power BI decide",
+          "Creates a cluster field in the table (e.g. StoreID (clusters))",
+          "Cluster field lands in Legend; edit or delete it from the Data pane",
+          "Needs a Details field: one bubble per store, not aggregated"
+        ]
+      },
+      "right": {
+        "heading": "Play axis",
+        "bullets": [
+          "Drop a field in the Play axis well, usually Dates[Year]",
+          "Press play: bubbles move frame by frame",
+          "Click a bubble to trace its path across frames",
+          "Works with Details, Legend, Size and clusters",
+          "Pause on a frame to compare stores in one year"
+        ]
+      },
+      "notes": "A scatter chart with a Details field shows one bubble per entity: here, one per physical store with units sold on X and margin percent on Y. From the visual's more-options menu choose Automatically find clusters. Power BI runs k-means and asks how many clusters you want; we choose three. It writes a new column into the Details table, for example StoreID (clusters), and puts it in the Legend so each cluster has a colour. You can rename the clusters by editing that column. Clustering is computed on the current data, so if you change the measures you must re-run it. The play axis is the second feature: drop Dates[Year] in the Play axis well and the chart animates year by year. Click a bubble while paused to trace its path through the years. For Meridian all stores have margins between 45 and 47 percent, so clusters separate mainly on units, which is itself a useful finding about how little margin varies by store."
+    },
+    {
+      "type": "bullets",
+      "title": "Small multiples",
+      "bullets": [
+        "Drop a category field into the Small multiples well on a bar, column, line or area chart",
+        "One panel per value, shared axes by default; 7 panels for Meridian's categories",
+        "Format → Small multiples: grid rows and columns, title position, border",
+        "Format → Y-axis: Shared or independent scale; independent hides size differences",
+        "Sorting and conditional formatting apply to every panel",
+        "Not available on scatter, pie or card visuals"
+      ],
+      "callout": {
+        "heading": "Reading tip",
+        "text": "Shared Y-axis shows that Water Sports dwarfs everything; independent axes show that each category has its own seasonality.",
+        "icon": "FaChartLine"
+      },
+      "notes": "Small multiples turn one chart into a grid of identical charts, one per value of a field. Add a line chart of Total Revenue by month, drop Products[Category] in the Small multiples well, and you get seven panels. The grid defaults to two by two with paging; in the Format pane under Small multiples set rows and columns, for example two rows by four columns so all seven show. The Y-axis option Shared versus Independent is the design decision: shared keeps the panels comparable and shows that Water Sports at $19.8 million dwarfs Accessories at $2.8 million; independent scales each panel to its own range so you can see that Apparel peaks in December while Camping peaks in July. Sorting, data labels and conditional formatting apply across all panels. Small multiples are not available on scatter or pie charts; for scatters use a play axis or a slicer instead."
+    },
+    {
+      "type": "cards",
+      "title": "The new card and the new slicer",
+      "cards": [
+        {
+          "icon": "FaTachometerAlt",
+          "heading": "Card (new)",
+          "text": "Several values in one visual, each a callout. Format → Callout values controls size, colour and label."
+        },
+        {
+          "icon": "FaBullseye",
+          "heading": "Reference labels",
+          "text": "A small comparison row under the value: Title, Value, Detail. Bind Value to Revenue PY and Detail to YoY %."
+        },
+        {
+          "icon": "FaPalette",
+          "heading": "Card formatting",
+          "text": "Layout (rows, columns), image or accent bar, conditional formatting on the callout colour via fx."
+        },
+        {
+          "icon": "FaFilter",
+          "heading": "Slicer (new): button",
+          "text": "Tiles in a grid; set rows, columns, images, and a shape. Replaces the old chiclet custom visual."
+        },
+        {
+          "icon": "FaListOl",
+          "heading": "Slicer (new): list",
+          "text": "Vertical list with search, select-all and single-select options in Format → Slicer settings."
+        },
+        {
+          "icon": "FaCogs",
+          "heading": "Enable it",
+          "text": "File → Options → Preview features if the new slicer is missing; the new card is on by default since 2024."
+        }
+      ],
+      "notes": "The card visual was rebuilt. Card (new) holds several measures as callouts, each with its own label, and lets you format every element. The feature that matters for analysts is reference labels: a compact row underneath each callout with a Title, a Value and a Detail, each bound to a field or measure. The lab puts Total Revenue in the callout and Revenue PY in the reference label with YoY percent as detail, so with the 2026 slicer the card reads $10,757,140.20 with a reference of $11,815,659.61 and minus 8.96 percent. Conditional formatting via fx can colour the callout. The new slicer comes in two styles: a button slicer, tiles in a grid, which replaces most third-party chiclet visuals, and a list slicer with search and single-select. Both are configured in the Format pane under Slicer settings. If your Desktop does not show the new slicer, enable it under File → Options → Preview features; versions differ, so check."
+    },
+    {
+      "type": "quiz",
+      "question": "Which visual supports the Small multiples field well?",
+      "options": [
+        "Scatter chart",
+        "Line chart",
+        "Pie chart",
+        "Card (new)"
+      ],
+      "answer": 1,
+      "explanation": "Small multiples are available on bar, column, line and area charts. Scatter, pie and card visuals do not have the well; use a play axis or a slicer instead.",
+      "notes": "Quick one. Students often expect small multiples everywhere. The honest answer is that the feature covers the cartesian family only. If someone asks about the scatter, remind them the play axis is the scatter's equivalent of 'one chart per year'. The new card visual has its own small-multiples-like layout through multiple callouts, which is a different thing. If a student proposes the matrix with conditional formatting as an alternative, agree that it works but point out that it hides the seasonality a line shows."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Formatting with measures",
+      "kicker": "Conditional formatting, sparklines, error bars, custom visuals, dynamic titles",
+      "notes": "Section four is about making a report respond to the data. Conditional formatting driven by measures means colours, icons and links change as the numbers change. Sparklines put a trend inside a table cell. Error bars show uncertainty on a chart. Custom visuals from AppSource fill gaps, but bring a governance question Sam Kowalczyk will ask about. And dynamic titles, bound to a measure, make a page read correctly whatever the slicer says. All of these are PL-300 'format and configure visualizations' items and they are the difference between a report that is correct and a report people actually read."
+    },
+    {
+      "type": "steps",
+      "title": "Conditional formatting with the fx dialog",
+      "steps": [
+        {
+          "heading": "Open fx",
+          "text": "Format pane → Cell elements (table/matrix) or the visual's Colors; pick the series, click fx"
+        },
+        {
+          "heading": "Format style",
+          "text": "Gradient, Rules, or Field value. Field value lets a measure return the colour or icon"
+        },
+        {
+          "heading": "What field",
+          "text": "Choose the measure to evaluate, e.g. Attainment %, and whether to base it on a different field"
+        },
+        {
+          "heading": "Rules",
+          "text": "Ranges in order: ≥ 1 green, 0.9 to 1 amber, < 0.9 red; percentages are entered as numbers or percent of range"
+        },
+        {
+          "heading": "Apply to",
+          "text": "Values only, or Values and totals; icons can sit left or right of the number"
+        }
+      ],
+      "notes": "Every conditional-formatting option in Power BI goes through the same fx dialog. In a table or matrix open Format → Cell elements, pick the measure, and switch on Background color, Font color, Data bars, Icons or Web URL; each has an fx button. Inside, Format style offers Gradient, Rules and Field value. Rules let you type ranges, and the lab uses three: attainment at or above 100 percent gets a green icon, 90 to 100 amber, below 90 red. Field value is the powerful one: a measure returns a hex colour string such as #2E7D32 or an icon name, so the logic lives in DAX and can be reused. Web URL turns a text column into a link. The same dialog appears when you click fx next to a bar chart's colour, a card's callout colour or a title. For Meridian 2025 the icon rule yields zero green stores, 35 amber and 5 red, because no store reached its target, which is exactly the point Marcus wants to make."
+    },
+    {
+      "type": "table",
+      "title": "Conditional formatting options and where they apply",
+      "headers": [
+        "Option",
+        "Visuals",
+        "Driven by",
+        "Meridian example"
+      ],
+      "rows": [
+        [
+          "Background color",
+          "Table, matrix",
+          "Gradient, rules, measure returning a colour",
+          "Heat map of Attainment % by store and month"
+        ],
+        [
+          "Font color",
+          "Table, matrix",
+          "Same",
+          "Red text for negative YoY %"
+        ],
+        [
+          "Data bars",
+          "Table, matrix",
+          "Min / max of the measure",
+          "Revenue bars inside the store table"
+        ],
+        [
+          "Icons",
+          "Table, matrix, card (new)",
+          "Rules or a measure returning an icon",
+          "Traffic light on Attainment %"
+        ],
+        [
+          "Web URL",
+          "Table, matrix",
+          "A column holding URLs",
+          "Link each store to its intranet page"
+        ],
+        [
+          "Series / data colours",
+          "Bar, column, line, scatter, card",
+          "Rules or measure",
+          "Highlight the selected region's bar"
+        ]
+      ],
+      "caption": "A measure can return a colour string such as \"#2E7D32\" and drive any of these.",
+      "notes": "A reference table. Tables and matrices have the full set: background, font, data bars, icons and web URL. Charts expose colour through the Colors card with fx. The 'Driven by' column is the exam content: gradient uses the measure's range, rules use fixed thresholds, field value reads a colour or icon from a measure. Write the colour measure once, for example Attainment Colour returning #2E7D32, #F9A825 or #C62828, and use it on the matrix background, the bar chart colour and the card callout; change the thresholds in one place. Point out Web URL: it needs a text column containing full URLs and turns the cell into a hyperlink, which is how store names link to the store's SharePoint page. Data bars are often the best choice in a dense table because they add no colour noise."
+    },
+    {
+      "type": "bullets",
+      "title": "Sparklines and error bars",
+      "bullets": [
+        "Sparkline: in a table or matrix, open the measure's drop-down → Add a sparkline",
+        "Choose Y-axis (the measure) and X-axis (Dates[Month]); line or column, markers for min/max",
+        "Max 5 sparklines per visual; they ignore the row's filter only in the time dimension",
+        "Error bars: Analytics pane → Error bars on line, column, bar, scatter charts",
+        "Bounds by percentage, standard deviation, percentile, or By field (upper/lower measures)",
+        "Show the error band as bars or a shaded area; add an error range to the tooltip"
+      ],
+      "callout": {
+        "heading": "Meridian use",
+        "text": "A sparkline of monthly revenue per store makes the summer peak visible in a 40-row table.",
+        "icon": "FaChartLine"
+      },
+      "notes": "Sparklines are miniature charts inside a table or matrix cell. Add one from the measure's drop-down in the Values well: choose Add a sparkline, set the Y-axis to the measure and the X-axis to a date or month field. A sparkline of Total Revenue by month on each store row shows forty tiny seasonal curves at a glance. Format them under Sparklines in the Format pane: line or column, colour, markers for highest and lowest. Limit: five per visual, and a date table is strongly recommended for the X-axis. Error bars live in the Analytics pane of line, column, bar and scatter charts. Enable them, then choose how the bounds are computed: a percentage, standard deviations, percentiles, or By field, where two measures supply the upper and lower bounds. That last mode is how you show a target range around actual revenue, or a forecast band you computed yourself. Error bars render as bars or a shaded area and can add to tooltips."
+    },
+    {
+      "type": "compare",
+      "title": "Custom visuals: certified, uncertified, organizational",
+      "left_heading": "Certified AppSource visual",
+      "right_heading": "Uncertified or organizational",
+      "rows": [
+        [
+          "Source",
+          "AppSource, blue 'Certified' badge, code reviewed by Microsoft",
+          "AppSource without badge, or a .pbiviz uploaded by your admin"
+        ],
+        [
+          "Network",
+          "No external service calls; data stays in Power BI",
+          "May call external services; read the privacy statement"
+        ],
+        [
+          "Where it renders",
+          "Service, export to PowerPoint/PDF, email subscriptions, Report Server",
+          "Not in exported PDF/PowerPoint or subscriptions"
+        ],
+        [
+          "Admin control",
+          "Allowed by the tenant setting 'certified visuals only'",
+          "Blocked when the admin allows only certified visuals"
+        ],
+        [
+          "Organizational store",
+          "Admin can pin certified visuals to the org store too",
+          "Admin portal → Organizational visuals: approved list for the tenant"
+        ],
+        [
+          "Example",
+          "Bullet Chart (Microsoft)",
+          "Internal visuals built with pbiviz tools"
+        ]
+      ],
+      "notes": "Insert → More visuals → From AppSource opens the marketplace. Hundreds of visuals exist; a blue check mark means Certified: Microsoft has reviewed the code and confirmed it makes no calls to external services and meets quality rules. Certification matters for three reasons. Certified visuals render in exports to PDF and PowerPoint and in email subscriptions; uncertified ones do not. Tenant admins can restrict the organisation to certified visuals only. And certified visuals pass most security reviews. The organizational visuals store is the governance answer: Sam, as admin, approves a list of visuals in the Admin portal, and report authors see them under Insert → More visuals → From my organization. That list can include certified AppSource visuals and internally built ones. Always ask: does this visual send data anywhere? The lab's stretch goal uses Microsoft's own certified Bullet Chart for attainment against target."
+    },
+    {
+      "type": "code",
+      "title": "Dynamic titles and subtitles bound to measures",
+      "language": "DAX",
+      "code": "Analytics Title =\n\"Monthly revenue — \"\n    & SELECTEDVALUE ( Dates[Year], \"all years\" )\n\nAnalytics Subtitle =\nVAR _yoy = [Revenue YoY %]\nRETURN\n    IF (\n        ISBLANK ( _yoy ),\n        \"No prior year for comparison\",\n        FORMAT ( _yoy, \"+0.0%;-0.0%\" ) & \" versus prior year\"\n    )\n\n-- Bind: Format → General → Title → Text → fx → Field value",
+      "explain": [
+        "SELECTEDVALUE returns the slicer value or a default when several are selected",
+        "A text measure can drive Title, Subtitle, tooltip text and even the visual's URL",
+        "FORMAT controls the number display inside the string",
+        "Bind in Format → General → Title → fx; same for Subtitle"
+      ],
+      "caption": "With the 2026 slicer: 'Monthly revenue — 2026' and '-9.0% versus prior year'.",
+      "notes": "The last technique is the cheapest polish in Power BI. Any text property with an fx button, title, subtitle, tooltip header, even the visual's background colour, can be bound to a measure. Write a text measure using SELECTEDVALUE for the slicer context, with a default such as 'all years' for when several years are selected. For the subtitle, compute YoY percent and format it with a plus or minus sign. Bind them under Format → General → Title → Text → fx → Field value, choose the measure, and repeat for Subtitle. With Marcus's Year slicer on 2026 the title reads 'Monthly revenue — 2026' and the subtitle '-9.0% versus prior year', which matches the reference YoY of minus 8.96 percent. The same measures can drive the smart narrative's custom values and a dynamic page title. Keep these measures in a display folder called Titles so they do not clutter the measure list."
+    },
+    {
+      "type": "quiz",
+      "question": "Sam wants every report exported to PDF to render completely, and no visual may send data outside the tenant. What should he require?",
+      "options": [
+        "Only visuals from the default visualization pane",
+        "Only certified AppSource visuals, enforced by the tenant setting",
+        "Any AppSource visual with a privacy statement",
+        "Only visuals uploaded as .pbiviz files"
+      ],
+      "answer": 1,
+      "explanation": "Certified visuals are reviewed by Microsoft, make no external calls and render in PDF/PowerPoint exports and subscriptions. The tenant setting can enforce this; uncertified and uploaded visuals do not meet both requirements.",
+      "notes": "Option A is too strict and loses useful certified visuals; option D is wrong because uploaded .pbiviz files are not certified by default and may not export. The exam phrasing usually hinges on the two certification benefits: no external service calls and support for export and subscriptions. Mention that the organizational visuals store is where Sam would publish the approved list."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 8: Marcus's Analytics page",
+      "summary": "Open Meridian-L2-M07.pbix and build an Analytics page: visual calculations on the monthly matrix, a decomposition tree, key influencers on a Was Returned flag, smart narrative, anomaly detection, a forecast, a clustered scatter with play axis, small multiples, the new card with reference labels and conditional-formatting icons.",
+      "tasks": [
+        "Part A: Running Total, MoM Change %, Rank in Year, % of Year, 3M Moving Avg on a Year > Month matrix",
+        "Part B: Decomposition tree of Total Revenue by Region → Store → Category → Brand with a High value split",
+        "Part C: Sales[Was Returned] column via LOOKUPVALUE; key influencers by Category, Brand, Channel, Discount Band",
+        "Part D: Smart narrative with a custom YoY value; anomalies at 80 %; 6-month forecast; clustered scatter with play axis",
+        "Part E: Small multiples by Category; Card (new) with Revenue PY reference label; attainment icons",
+        "Stretch: Q&A synonyms and Teach Q&A; certified Bullet Chart from AppSource"
+      ],
+      "duration": "85 min",
+      "deliverable": "Meridian-L2-M08.pbix",
+      "files": "Meridian-L2-M07.pbix; shared-data/data/L1-core and L2-analyst to rejoin",
+      "notes": "Hand off to the lab. Marcus wants to understand why the numbers move, so the page combines calculations and AI visuals. Part A repeats the demo and adds two more visual calculations; the checkpoints are the grand running total of $50,613,219.96 and the 2025 running total of $11,815,659.61. Part B's expected path is Online, meridianoutfitters.com, Water Sports, Meridian brand. Part C needs a calculated column because Returns is not related to Sales; LOOKUPVALUE on OrderLineID does it, and Category will top the influencers. Part D is the AI tour. Part E is formatting, and the attainment icons deliberately show no green: no store hit its 2025 target. The stretch goals are Q&A setup and a certified custom visual. Save as Meridian-L2-M08.pbix; Module 9 opens it to tune performance."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Visual calculations run on the visual matrix: RUNNINGSUM, PREVIOUS, RANK, COLLAPSE, LOOKUP along ROWS or COLUMNS",
+        "They are short and fast but not reusable; if a second report needs it, write a measure",
+        "Decomposition tree shows where; key influencers shows what drives; smart narrative writes it down",
+        "Anomaly detection and forecasting need a single-series line chart with a date axis",
+        "The new card's reference labels and conditional-formatting measures make numbers self-explaining",
+        "Prefer certified custom visuals; govern them through the organizational visuals store"
+      ],
+      "notes": "Six takeaways. Visual calculations are arithmetic on the visual's result, which is why running totals and ranks become one-liners, and why they cannot be reused or tested in DAX Studio. The AI visuals each answer a different question: the tree answers where, key influencers answers what drives, the narrative writes the paragraph, anomalies and forecasts extend a line through time. Formatting with measures, reference labels and dynamic titles turns a correct report into one that explains itself. And governance: certified visuals, organizational store, and a conversation with Sam before you add anything that calls an external service. Next module we open the file you save today and ask why it is slow."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Microsoft Learn: Visual calculations in Power BI Desktop",
+          "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-visual-calculations-overview"
+        },
+        {
+          "label": "DAX reference: RUNNINGSUM, MOVINGAVERAGE, PREVIOUS, RANK, COLLAPSE, LOOKUP",
+          "url": "https://learn.microsoft.com/dax/runningsum-function-dax"
+        },
+        {
+          "label": "Microsoft Learn: Key influencers visual",
+          "url": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-influencers"
+        },
+        {
+          "label": "Microsoft Learn: Anomaly detection and Forecasting",
+          "url": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-anomaly-detection"
+        },
+        {
+          "label": "Microsoft Learn: Card (new) and reference labels",
+          "url": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-new-card-visual"
+        },
+        {
+          "label": "Microsoft Learn: Certified Power BI visuals",
+          "url": "https://learn.microsoft.com/power-bi/developer/visuals/power-bi-custom-visuals-certified"
+        }
+      ],
+      "notes": "Optional reading. The visual calculations overview page has the complete function list and the reset argument semantics, including the current limitations; check it because the feature is still evolving month to month. The key influencers page lists every requirement and limitation in one table, which is worth reading before the exam. The certified visuals page explains the certification process and the tenant settings Sam will ask about. The exact URLs may change as Microsoft reorganises Learn; search the page title if a link breaks."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 9, Performance tuning",
+      "text": "VertiPaq, Performance Analyzer and DAX Studio: we open Meridian-L2-M08.pbix and find out what makes it slow.",
+      "notes": "That is Module 8. Save Meridian-L2-M08.pbix; Module 9 opens exactly this file and uses Performance Analyzer and DAX Studio on the Analytics page you just built. Some of today's visuals, key influencers and the decomposition tree in particular, generate heavy queries, so you will see them again from the other side. Thank you. Before you leave, confirm everyone's file opens and the Analytics page renders all visuals without errors."
+    }
+  ]
+}

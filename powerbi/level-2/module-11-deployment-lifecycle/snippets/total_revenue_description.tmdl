@@ -1,0 +1,15 @@
+/// Lab 11 Part A: the three lines to add/edit under the Total Revenue measure in
+/// Meridian-L2-M11.SemanticModel/definition/tables/_Measures.tmdl.
+/// Keep the indentation identical to the neighbouring property lines (tabs or spaces,
+/// whichever the file already uses). Do not add or edit lineageTag values.
+
+	measure 'Total Revenue' = SUM ( Sales[LineTotal] )
+		description: Revenue = SUM of Sales[LineTotal]. Grand total $50,613,219.96 (2022-01-01 to 2026-10-31).
+		displayFolder: Sales
+
+/// Lab 11 Part B alternative: add Net Revenue directly in TMDL instead of in Desktop.
+/// Desktop assigns a lineageTag on next open.
+
+	measure 'Net Revenue' = [Total Revenue] - [Refund Amount]
+		description: Total Revenue minus Refund Amount. Grand total $47,785,084.45.
+		displayFolder: Sales

@@ -1,0 +1,765 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 2,
+  "module": 8,
+  "title": "Maps and spatial analysis",
+  "subtitle": "Geocoding, map layers, spatial files and spatial functions on the Meridian store network",
+  "icon": "FaMapMarkedAlt",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 8. So far in Level 2 you have modelled multi-fact data, written LOD expressions and advanced table calculations, built advanced chart types and wired up sets and actions. Today the canvas changes: we put Meridian's 39 physical stores on a map and treat location as data you can calculate with. By the end you will know how Tableau turns a city name into a dot, how to stack several marks layers on one map, how to connect a GeoJSON file and relate it to the Stores table, and how to write MAKEPOINT, DISTANCE, BUFFER and MAKELINE. We will also spend real time on the question most map tutorials skip: when a map is the wrong chart. Marcus Oyelaran, VP Retail Operations, is our stakeholder; he wants to understand store catchments and how far the network sits from the Denver head office."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Geocoding and geographic roles",
+        "Custom geocoding and provided coordinates",
+        "Map types, map layers and background maps",
+        "Spatial files and spatial joins",
+        "Spatial functions: MAKEPOINT, DISTANCE, BUFFER, MAKELINE",
+        "Paths, dual-axis maps, Mapbox and performance",
+        "When a map is the wrong chart",
+        "Lab 8: Store catchment"
+      ],
+      "notes": "Eight parts, roughly sixty minutes of lecture. The first two sections are about how Tableau knows where things are: built-in geographic roles, the unknown indicator, importing your own geocoding, and the difference between coordinates Tableau generates and coordinates your data provides. The third section is the visual toolkit: symbol, filled and density maps, marks layers, background styles and the Map Layers pane. The fourth and fifth sections are where Level 2 earns its name: connecting spatial files, spatial joins and the spatial function family. The sixth section covers the older dual-axis technique, origin-destination paths, Mapbox and WMS backgrounds, and keeping maps fast. We finish with judgment, because a bar chart often answers the question a map was asked. Four quizzes punctuate the sections; the lab repeats every demo on Meridian data."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Geocoding and geographic roles",
+      "kicker": "How a column of city names becomes dots on a map",
+      "notes": "Section one. Geocoding is the act of translating a place name into a latitude and longitude. Tableau does this for you using a database that ships inside Tableau Desktop, which is why a column called City gets a tiny globe icon the moment you connect. Understanding what that database contains, what it does not, and how to read the unknown indicator saves you from the most common map failures: dots in the wrong country, missing stores, or a map that silently drops a quarter of the rows. Meridian's Stores table has City, State and Country columns, so it is a perfect test subject. We will also look at the Latitude and Longitude columns in that same table, which are a different thing entirely."
+    },
+    {
+      "type": "cards",
+      "title": "Built-in geographic roles",
+      "cards": [
+        {
+          "icon": "FaGlobe",
+          "heading": "Country/Region",
+          "text": "World coverage. Ambiguous names (Georgia the state vs the country) are resolved by the roles above it in the hierarchy."
+        },
+        {
+          "icon": "FaMapMarkedAlt",
+          "heading": "State/Province and County",
+          "text": "First-level and second-level divisions for most countries. Meridian's State column uses US two-letter codes, which Tableau recognises."
+        },
+        {
+          "icon": "FaStore",
+          "heading": "City",
+          "text": "Cities above roughly 15,000 people in most countries. A City without a State to disambiguate it is the top source of unknowns."
+        },
+        {
+          "icon": "FaSearch",
+          "heading": "ZIP Code / Postcode, Area Code, CBSA/MSA",
+          "text": "US-centric detail roles plus Congressional District and Airport codes. NUTS regions cover Europe."
+        },
+        {
+          "icon": "FaRoute",
+          "heading": "Latitude and Longitude",
+          "text": "Not geocoding: these roles tell Tableau your numeric columns already are coordinates. Decimal degrees, WGS84."
+        }
+      ],
+      "notes": "Assigning a role is a right-click: Geographic Role, then the role you want. Tableau guesses roles from column names, so a column called State is usually right, but a column called ST or Region may not be recognised and you assign the role yourself. Roles form a hierarchy: Country/Region above State/Province above County above City. When you put City on a view, Tableau looks for a State and Country field in the same data source to disambiguate; if it finds them, Portland Oregon and Portland Maine resolve correctly, which matters for Meridian because we have both. Without a State field, Tableau picks the most populous match, which means one of our two Portland stores lands in the wrong place. Note that Latitude and Longitude roles are different: they do not look anything up, they trust your numbers."
+    },
+    {
+      "type": "bullets",
+      "title": "What geocodes offline, and the unknown indicator",
+      "bullets": [
+        "Geocoding uses a database installed with Tableau Desktop: it works with no internet",
+        "Background map tiles do need internet; offline maps show a plain basemap instead",
+        "Double-click a geographic field and Tableau generates Latitude and Longitude pills",
+        "Generated coordinates are the centroid of the place, not a street address",
+        "A grey '3 unknown' badge at bottom right means rows Tableau could not place",
+        "Click it: Edit Locations, Filter Data, or Show Data at Default Position"
+      ],
+      "callout": {
+        "heading": "Meridian trap",
+        "text": "Put City on Detail without State and Tableau has two Portlands to choose from. Add State to Detail and both stores land correctly.",
+        "icon": "FaExclamationTriangle"
+      },
+      "notes": "Two separate things happen when you build a map. First, geocoding: Tableau looks each city up in its local database and produces Latitude (generated) and Longitude (generated) fields, which you see in italics at the bottom of the Data pane. That lookup is entirely local. Second, the background map: tiles streamed from Tableau's map servers, which need a connection; without one, choose Map, Background Maps, Offline for a simple basemap. The unknown indicator is the small badge in the lower right corner. Never ignore it. Clicking it offers three fixes: Edit Locations lets you match each unrecognised value to a known place or type coordinates by hand; Filter Data removes the rows; Show Data at Default Position stacks them at zero latitude, zero longitude, in the Atlantic off West Africa, which is where mystery dots on student maps come from. In the lab, the Stores table has no unknowns if State is present."
+    },
+    {
+      "type": "steps",
+      "title": "Custom geocoding: import your own places",
+      "steps": [
+        {
+          "heading": "1. Build the CSV",
+          "text": "First column holds the new role's name as its header (Trailhead Event); then Latitude and Longitude columns in decimal degrees."
+        },
+        {
+          "heading": "2. Put it in a folder",
+          "text": "Tableau imports a folder, not a file. Keep only geocoding CSVs in it; every file becomes a role."
+        },
+        {
+          "heading": "3. Map → Geocoding → Import Custom Geocoding",
+          "text": "Browse to the folder and click Import. Tableau rebuilds its local geocoding data; this takes a minute."
+        },
+        {
+          "heading": "4. Assign the role",
+          "text": "Right-click a field with matching values, Geographic Role, and the new role appears in the list. Double-click it to map."
+        },
+        {
+          "heading": "5. Share it",
+          "text": "A packaged .twbx carries the custom geocoding with it. Map → Geocoding → Remove Custom Geocoding resets Desktop."
+        }
+      ],
+      "notes": "Custom geocoding solves the case where your data has names Tableau has never heard of: store codes, sales territories, event sites, warehouse IDs. You teach Tableau the coordinates once and from then on the field behaves like a built-in role. The CSV format is strict: the header of the name column becomes the role name, and the file must contain columns literally called Latitude and Longitude. You can also extend an existing role, for example adding missing cities, by including the parent columns (Country, State) in the file. The import replaces your local geocoding data, which is why it takes a moment and why there is a Remove Custom Geocoding option. In the lab you will import five fictional Meridian trailhead events this way and then plot them as a third layer over the stores. Be honest with students: when a table already has latitude and longitude columns, you do not need custom geocoding at all, as the next slide explains."
+    },
+    {
+      "type": "compare",
+      "title": "Generated vs provided coordinates",
+      "left_heading": "Latitude (generated)",
+      "right_heading": "Latitude / Longitude columns in your data",
+      "rows": [
+        [
+          "Source",
+          "Tableau's geocoding database, looked up from a place name",
+          "Numbers in the table (Stores has Latitude and Longitude)"
+        ],
+        [
+          "Precision",
+          "Centroid of the city, state or postcode",
+          "Exactly where you say: a store door, a trailhead, a GPS fix"
+        ],
+        [
+          "Shown in Data pane",
+          "Italic fields at the bottom; cannot be edited",
+          "Ordinary measures; assign the Latitude / Longitude roles"
+        ],
+        [
+          "Works in calcs",
+          "No: you cannot reference generated fields",
+          "Yes: MAKEPOINT([Latitude],[Longitude]) and every spatial function"
+        ],
+        [
+          "Aggregation",
+          "Fixed",
+          "Should be AVG or MIN, not SUM, if you aggregate them"
+        ],
+        [
+          "Best for",
+          "Quick maps from names",
+          "Anything you will calculate with"
+        ]
+      ],
+      "notes": "This distinction drives the whole lab. Generated coordinates are a convenience: they appear when you geocode a name, they are centroids, and you cannot type them into a calculated field. Provided coordinates are real data. Meridian's Stores table carries Latitude and Longitude for every store, so for the rest of today we use those. Two habits: first, make sure the two columns carry the Latitude and Longitude geographic roles, otherwise Tableau treats them as plain measures and you get a scatter plot with no map behind it. Second, when a provided coordinate ends up on a shelf as a measure, Tableau defaults to SUM; summing latitudes of three stores produces a point in the Arctic. Change the aggregation to AVG, or better, put the dimension (Store ID) on Detail so each mark is one store, or convert the coordinate to a dimension. In the lab we go further and wrap the coordinates in MAKEPOINT so they become a single spatial field."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: geocode Meridian stores from names",
+      "steps": [
+        "Connect to stores.csv; note the globe icons on City, State, Country",
+        "Double-click City: a map appears with generated Latitude and Longitude on Rows and Columns",
+        "Read the unknown indicator; add State to Detail and watch the two Portlands separate",
+        "Right-click Latitude, Longitude columns → Geographic Role → Latitude, Longitude",
+        "Build the same map from the provided coordinates with Store ID on Detail",
+        "Compare: the provided points sit exactly on the generated centroids for city-level data"
+      ],
+      "watch_for": [
+        "Generated fields appear in italics at the bottom of the Data pane",
+        "The unknown badge disappears once State is on Detail",
+        "SUM(Latitude) on a shelf with no Detail collapses 39 stores into one wrong dot",
+        "Map → Map Options toggles the map search and scale"
+      ],
+      "notes": "This is the warm-up demo and the lab repeats it in Part A. Open stores.csv alone so students see the role icons before any modelling noise. When you double-click City, call out the two italic generated fields and the fact that the Rows and Columns shelves now hold them. Hover the lower right corner for the unknown indicator; if your Tableau release resolves both Portlands automatically because Country and State exist in the source, say so and then deliberately remove State from the data pane view to show the badge appear. Next, switch to the provided coordinates. Drag Longitude to Columns and Latitude to Rows, then Store ID to Detail, and show the aggregation menu on the pill: SUM is the default and is wrong for coordinates. Finish by turning on Map Options so students know where pan, zoom, scale and search live."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus's export has a City column but no State column. Portland appears once on the map, in Oregon, although Meridian has stores in Portland OR and Portland ME. What is the most direct fix?",
+      "options": [
+        "Import custom geocoding for the word Portland",
+        "Add a State field to the data source and place it on Detail so City is disambiguated",
+        "Change the City field's geographic role to Country/Region",
+        "Turn on Show Data at Default Position"
+      ],
+      "answer": 1,
+      "explanation": "City geocoding uses the hierarchy above it. With State present, Tableau resolves each Portland to its own state. Custom geocoding cannot distinguish two rows with the same name, and default position would stack unknowns at 0,0.",
+      "notes": "Give students thirty seconds. The trap options are plausible: custom geocoding sounds powerful but a role maps a value to one location, so two Portlands with identical text cannot be separated by it. Show Data at Default Position is the worst answer; it hides the problem at zero latitude, zero longitude. The real lesson is that geographic roles work as a hierarchy, and the parent level is what makes the child level unambiguous. Ask the class what would happen with a city that exists in three states, like Springfield; the answer is the same. Then link forward: when the data has provided coordinates, as Meridian's Stores table does, none of this matters, which is why analysts prefer coordinates whenever a source offers them."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Map types, map layers and backgrounds",
+      "kicker": "Symbol, filled, density; stacking layers; styling the base map",
+      "notes": "Section two is the visual toolkit. Tableau has three native map mark behaviours: a symbol map puts a shape at a point and encodes a measure in size or colour; a filled map shades a polygon such as a state; a density map, often called a heat map, smooths many points into a glow that shows concentration. Since release 2020.4 you can stack several of these in one view as marks layers, which replaced the old dual-axis trick for most cases. Then there is the base map itself: styles such as Light, Dark, Streets, Outdoors and Satellite, the Map Layers pane where you switch streets, terrain and borders on and off, data layers from the US census, and Map Options for pan, zoom, scale and search. We will take each in turn and then rebuild Marcus's store map as a three-layer view."
+    },
+    {
+      "type": "cards",
+      "title": "Three native map types",
+      "cards": [
+        {
+          "icon": "FaMapMarkedAlt",
+          "heading": "Symbol map",
+          "text": "One mark per point. Size for a measure, colour for a dimension or second measure. Default when you map lat/lon or a City."
+        },
+        {
+          "icon": "FaPalette",
+          "heading": "Filled map",
+          "text": "Polygons shaded by a measure. Tableau supplies the shapes for countries, states, counties, postcodes; your own come from spatial files."
+        },
+        {
+          "icon": "FaBolt",
+          "heading": "Density (heat) map",
+          "text": "Marks card type Density. Smooths points into a glow; Size sets the smoothing radius. Weight by a measure by placing it on Color."
+        },
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Combinations",
+          "text": "Layers let you put a filled map of states under symbols for stores under buffers. Each layer has its own Marks card."
+        }
+      ],
+      "notes": "Walk through the three mark behaviours. Symbol maps are the default and the most honest: every store is one circle, and sizing by SUM(Line Total) shows that Meridian's 39 stores are remarkably even, from Grand Rapids at 823 thousand down to the three new stores. Filled maps shade areas; they are good for rates and shares but dangerous for totals because big areas look important regardless of value, a point we return to in section four. Density maps answer where is the concentration; Tableau computes intensity from the number of marks in each pixel neighbourhood, and you can weight that by a measure by placing the measure on the Color shelf with Density selected. The Size slider controls the smoothing radius, Color the intensity. Say it twice because students forget: the weight goes on Color, not Size. The fourth card is the bridge to layers: you rarely want only one of these."
+    },
+    {
+      "type": "compare",
+      "title": "Symbol vs filled map: which one?",
+      "left_heading": "Symbol map",
+      "right_heading": "Filled map",
+      "rows": [
+        [
+          "Encodes",
+          "Size and colour of a mark at a point",
+          "Colour of an area"
+        ],
+        [
+          "Good for",
+          "Totals, counts, individual sites",
+          "Rates, percentages, shares, YoY %"
+        ],
+        [
+          "Risk",
+          "Overlapping marks in dense cities",
+          "Large sparse areas dominate; Wyoming looks as important as California"
+        ],
+        [
+          "Granularity",
+          "Any point: store, customer, event",
+          "Only shapes Tableau has, or shapes you supply"
+        ],
+        [
+          "Meridian use",
+          "Store revenue, buffer rings, HQ lines",
+          "Revenue YoY % by state with a diverging palette"
+        ],
+        [
+          "Rule",
+          "Totals go on points",
+          "Ratios go on areas"
+        ]
+      ],
+      "notes": "The one-line rule is at the bottom: totals go on points, ratios go on areas. A filled map of revenue by state is misleading because Montana's one store colours a huge polygon while four California stores colour a slightly larger one, and the eye reads area as magnitude. A filled map of year-over-year growth is fine, because a percentage is independent of how many stores sit inside the shape, and a diverging palette centred on zero makes decline and growth instantly separable. In the lab you build exactly that: the state polygons shaded by 2025 versus 2024 growth, from Ohio at minus 17 percent to Vermont at plus 53 percent, with Maine null because its store opened in 2025. Symbol maps have their own risk: overlapping circles in dense metros. Denver and Boulder are 39 kilometres apart and their circles touch; transparency and a border colour help, or move to a density map when the overlap becomes the story."
+    },
+    {
+      "type": "steps",
+      "title": "Map layers: several marks cards on one map",
+      "steps": [
+        {
+          "heading": "1. Start with a map",
+          "text": "Build the first layer normally: Longitude on Columns, Latitude on Rows, Store ID on Detail. This becomes the base layer."
+        },
+        {
+          "heading": "2. Drag a field onto the map",
+          "text": "Drag a spatial or geographic field toward the top-left of the canvas; a drop target labelled Add a Marks Layer appears. Drop it there."
+        },
+        {
+          "heading": "3. Style each layer",
+          "text": "The Marks card now lists layers by name. Expand one to set its mark type, Size, Color, Label and tooltip independently."
+        },
+        {
+          "heading": "4. Order and name",
+          "text": "Drag layers in the Marks card to reorder; top of the list draws on top. Right-click a layer to Rename, Hide or Remove it."
+        },
+        {
+          "heading": "5. Control selection",
+          "text": "Right-click a layer and choose Disable Selection so clicks pass through buffer rings to the store points beneath."
+        }
+      ],
+      "notes": "Marks layers arrived in Tableau 2020.4 and are the modern way to combine map types. The key gesture is the drop target: as you drag a geographic field onto an existing map, a small panel labelled Add a Marks Layer appears near the top left; drop the field there rather than onto a shelf. Each layer is a complete Marks card: different mark type, different size and colour, its own tooltip and its own filters when you use layer-specific context. All layers must come from the same data source, which is why the lab unions the event file into a copy of the Meridian source rather than connecting it separately. Layer order is draw order, so put large polygons such as buffers at the bottom and small points on top. Disable Selection on the buffer layer is the detail students forget: without it, clicking a store selects the ring that covers it instead. Hiding a layer keeps it in the view for later; removing deletes it."
+    },
+    {
+      "type": "bullets",
+      "title": "Background maps, styles and Map Options",
+      "bullets": [
+        "Map → Background Maps: Tableau (default), Offline, or a Mapbox or WMS server you add",
+        "Map → Map Layers opens the pane: Style (Light, Dark, Streets, Outdoors, Satellite)",
+        "Washout fades the basemap so your marks carry the colour",
+        "Map Layers checkboxes: Base, Land Cover, Coastlines, Streets, Borders, Terrain",
+        "Data Layer: US census shading (population, income, age) by state, county or block group",
+        "Map → Map Options: Allow Pan and Zoom, Show Map Search, Show Map Scale, Units"
+      ],
+      "notes": "Everything about the base map lives under the Map menu. Background Maps chooses the provider; Tableau's own tiles are the default, Offline gives a plain outline for air-gapped laptops, and the Add Mapbox Map and Add WMS Server entries, which we cover in section four, let you bring your own. Map Layers opens a pane on the left where Style sets the look: Light is the quiet default for analysis, Dark suits dashboards with bright marks, Streets and Outdoors add detail, Satellite shows imagery. Washout is a slider that fades the basemap; push it up when your marks are the story. The checkboxes switch individual features: turn off Streets and Highways when they add noise at country scale, turn on Terrain for an outdoor retailer's audience. Data Layer adds US census shading behind your marks, useful for Marcus's question of which stores sit in populous counties. Map Options controls what viewers may do: disable pan and zoom on a fixed dashboard; show the scale when distance matters; show search so a viewer can type a city."
+    },
+    {
+      "type": "diagram_layers",
+      "title": "Anatomy of a finished Meridian map, top to bottom",
+      "layers": [
+        {
+          "label": "Marks layer 3: Trailhead events",
+          "items": [
+            "Custom geocoded points",
+            "Star shape",
+            "Selection enabled"
+          ]
+        },
+        {
+          "label": "Marks layer 2: Store points",
+          "items": [
+            "MAKEPOINT(Latitude, Longitude)",
+            "Size = SUM(Line Total)",
+            "Color = Region"
+          ]
+        },
+        {
+          "label": "Marks layer 1: 50 km buffers",
+          "items": [
+            "BUFFER(point, 50, \"km\")",
+            "30% opacity",
+            "Selection disabled"
+          ]
+        },
+        {
+          "label": "Data layer (optional)",
+          "items": [
+            "US census population by county",
+            "Grey sequential palette"
+          ]
+        },
+        {
+          "label": "Base map",
+          "items": [
+            "Style: Light, washout 40%",
+            "Terrain on, Streets off",
+            "Pan and zoom allowed"
+          ]
+        }
+      ],
+      "notes": "Read this stack bottom up as the order you build it and top down as the order the eye meets it. The base map is styling only; nothing here is your data. The optional data layer is census shading from Tableau's Map Layers pane, still not your data, but a context that makes the store points more meaningful. Then come your marks layers. The buffer rings go first because they are large translucent polygons that would hide everything if drawn on top; disabling selection on them lets clicks reach the points. The store points carry the measure, sized by revenue and coloured by region, and are the layer users interact with. Finally the five trailhead events sit on top as stars, because they are the newest information and the smallest marks. This is exactly the three-layer map Lab 8 ends with; keep the picture in mind as each part adds a layer."
+    },
+    {
+      "type": "quiz",
+      "question": "You added a BUFFER layer over your store points and now clicking a store highlights the ring instead. Which setting fixes it without hiding the rings?",
+      "options": [
+        "Move the buffer layer to the top of the Marks card",
+        "Right-click the buffer layer and choose Disable Selection",
+        "Set the buffer layer's mark type to Density",
+        "Turn off Allow Pan and Zoom in Map Options"
+      ],
+      "answer": 1,
+      "explanation": "Disable Selection makes a layer non-interactive so clicks pass through to the layer below. Moving the rings to the top would make it worse; Density and Map Options are unrelated.",
+      "notes": "A quick check on the layers section. Most students pick B, but discuss A because it reveals a misunderstanding: layer order controls what draws on top, and moving the rings higher would cover the points completely. The cleaner mental model is two independent properties per layer: where it draws, controlled by order, and whether it responds to clicks, controlled by Disable Selection. Density is a mark type, nothing to do with interaction. Map Options govern the viewer's ability to pan and zoom the whole map, not which marks respond. If time allows, mention that layers also appear in the Marks card as collapsible sections, and that the eye icon beside each layer hides it for a cleaner screenshot without deleting it."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Spatial files, spatial joins and spatial functions",
+      "kicker": "Location becomes a field type you can join on and calculate with",
+      "notes": "Section three is the technical heart of the module. Up to now location was a pair of numbers or a name; from here it is a geometry: a point, a line or a polygon stored in a single field. Tableau reads several spatial file formats directly, shows the geometry as a field with a globe icon, and lets you join spatial fields to each other on Intersects or, in newer releases, on distance. Once a field is a geometry, nine spatial functions apply to it: MAKEPOINT and MAKELINE create geometries from coordinates, DISTANCE, AREA and LENGTH measure them, BUFFER grows a point into a circle, INTERSECTS tests overlap, and OUTLINE and SHAPETYPE inspect shapes. Meridian ships a GeoJSON file of its 39 stores, which we will connect, relate to the Stores table and compare to the coordinates we already have."
+    },
+    {
+      "type": "table",
+      "title": "Spatial file types Tableau connects to",
+      "headers": [
+        "Format",
+        "Extension",
+        "Geometry",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Esri shapefile",
+          ".shp (+ .shx, .dbf, .prj)",
+          "Point, line, polygon",
+          "Keep all sidecar files in one folder; .prj defines the projection"
+        ],
+        [
+          "GeoJSON",
+          ".geojson / .json",
+          "Any",
+          "Plain text, one FeatureCollection; Meridian's stores.geojson is this"
+        ],
+        [
+          "KML / KMZ",
+          ".kml, .kmz",
+          "Any",
+          "Google Earth format; styling is ignored, geometry and names load"
+        ],
+        [
+          "TopoJSON",
+          ".topojson / .json",
+          "Any",
+          "Compact shared-edge format; Tableau reads the first object"
+        ],
+        [
+          "Esri File Geodatabase",
+          ".gdb (zipped)",
+          "Any",
+          "Zip the folder; Tableau asks which feature class to use"
+        ],
+        [
+          "MapInfo",
+          ".tab, .mif/.mid",
+          "Any",
+          "Legacy GIS interchange"
+        ]
+      ],
+      "caption": "Connect → To a File → Spatial file. Tableau 2025.x also reads spatial columns from PostGIS, SQL Server and Snowflake.",
+      "notes": "Connecting is the same gesture as any file: on the start page choose Spatial file and pick the .shp, .geojson, .kml, .topojson or zipped .gdb. Tableau creates a table with one row per feature, the feature's attributes as ordinary columns, and a field called Geometry with a globe icon. Shapefiles are the oldest and fussiest: the .shp holds geometry, the .dbf attributes, the .shx an index and the .prj the coordinate system, and all must sit together or the connection fails or lands in the wrong place. GeoJSON is a readable text format and the easiest to inspect; open Meridian's stores.geojson in a text editor and you can see each store's coordinates and StoreID. KML comes from Google Earth. TopoJSON is a compressed cousin. Geodatabases from Esri must be zipped. Beyond files, the major databases expose spatial columns Tableau reads natively, which matters for Level 3 performance work."
+    },
+    {
+      "type": "steps",
+      "title": "Spatial joins: Intersects and Distance",
+      "steps": [
+        {
+          "heading": "1. Open the physical layer",
+          "text": "On the Data Source page, double-click a logical table to open the join canvas; spatial joins are joins, not relationships."
+        },
+        {
+          "heading": "2. Add the second table",
+          "text": "Drag the spatial file (or a table with Latitude/Longitude) next to the first."
+        },
+        {
+          "heading": "3. Pick spatial fields",
+          "text": "Choose a geometry on each side. For a lat/lon table, use Create Join Calculation: MAKEPOINT([Latitude],[Longitude])."
+        },
+        {
+          "heading": "4. Choose the operator",
+          "text": "Click the = between the fields and select Intersects. Newer releases add a Distance operator with a radius and unit."
+        },
+        {
+          "heading": "5. Check the row count",
+          "text": "A point-in-polygon join yields one row per point inside a shape; points outside every shape drop in an inner join."
+        }
+      ],
+      "notes": "A spatial join answers which points fall inside which shapes, or which shapes touch each other, without any coordinate maths from you. It is a physical-layer join, so you double-click the logical table on the Data Source page to open the join canvas, drag in the second table, pick the geometry fields on each side, and change the operator from equals to Intersects. If one side only has latitude and longitude columns, the Create Join Calculation option lets you write MAKEPOINT inline so the join has a geometry to work with. Some releases from 2024 onward also offer a Distance join operator that matches rows within a given radius; describe it as a newer option and verify it exists in your version before the lab. The classic uses: assign customers to sales territories, count stores per census tract, find which events fall inside a store's catchment. In the lab stretch goal you join Meridian's store buffers to the trailhead events to see which events sit within 50 kilometres of a store; two of the five do."
+    },
+    {
+      "type": "code",
+      "title": "MAKEPOINT and DISTANCE",
+      "language": "tableau",
+      "code": "// Store Point: a geometry from the two provided columns\nMAKEPOINT([Latitude], [Longitude])\n\n// HQ Point: Meridian head office, Denver\nMAKEPOINT(39.7392, -104.9903)\n\n// Km to HQ: great-circle distance between two points\nDISTANCE(\n  MAKEPOINT([Latitude], [Longitude]),\n  MAKEPOINT(39.7392, -104.9903),\n  \"km\")\n\n// Units: \"meters\", \"km\", \"miles\", \"feet\"",
+      "explain": [
+        "MAKEPOINT takes latitude first, then longitude; swapping them puts stores in the Indian Ocean",
+        "A MAKEPOINT result is a spatial field: drag it to Detail and Tableau builds the map",
+        "DISTANCE needs two point geometries and a unit string; it is row-level, so no aggregation",
+        "Nearest store to HQ: Boulder, 38.89 km; farthest: Portland ME, 2,894.88 km (haversine)"
+      ],
+      "notes": "These two functions carry most of the lab. MAKEPOINT turns two numeric columns into a single geometry field; the argument order is latitude then longitude, the opposite of GeoJSON's longitude-first convention, and getting it backwards is the most common error. An optional third argument is a spatial reference identifier for projected coordinates, which Meridian does not need. Once you have a point field, drag it onto the canvas or to Detail and Tableau builds the map immediately, with Longitude (generated) and Latitude (generated) appearing on the shelves. DISTANCE measures between two geometries in the unit you name. It is a row-level calculation, so it works per store without aggregation; put it on Color, Size or Label. Our reference values come from a haversine computation with an Earth radius of 6,371 kilometres; Tableau's geodesic calculation on the WGS84 ellipsoid differs by a fraction of a percent, so expect 38.9 and roughly 2,895, not an exact match to the decimal."
+    },
+    {
+      "type": "code",
+      "title": "BUFFER and MAKELINE",
+      "language": "tableau",
+      "code": "// Catchment 50 km: a circle around each store\nBUFFER(MAKEPOINT([Latitude], [Longitude]), 50, \"km\")\n\n// Catchment (parameter): let Marcus choose the radius\nBUFFER(MAKEPOINT([Latitude], [Longitude]),\n       [Radius km], \"km\")\n\n// HQ to Store: origin-destination line\nMAKELINE(\n  MAKEPOINT(39.7392, -104.9903),\n  MAKEPOINT([Latitude], [Longitude]))",
+      "explain": [
+        "BUFFER works on point geometries only and returns a polygon; drop it on a marks layer",
+        "Units for BUFFER and DISTANCE are the same strings; a parameter can drive the radius",
+        "MAKELINE draws the shortest path on the globe between two points: a great-circle arc",
+        "Denver to Denver is a zero-length line; filter the HQ store out of the path layer"
+      ],
+      "notes": "BUFFER grows a point into a circle of the radius you ask for, returned as a polygon geometry. It accepts only points, so wrap MAKEPOINT inside it, and it is row-level, so each store gets its own ring. Dropping the buffer field onto the map as a marks layer gives you catchment areas in one gesture; lower the opacity so overlapping rings read correctly. Only two of Meridian's rings overlap: Denver and Boulder, 39 kilometres apart. Replacing the literal 50 with a parameter lets Marcus slide the radius and watch catchments grow, a favourite in his meetings. MAKELINE connects two points with the shortest path on the sphere, which is why long lines curve on a flat map; from Denver to Boston the arc is visible. Lines are a geometry, so again they go on a layer or on Detail by themselves. The Denver store sits at head office, so its line has zero length; exclude it from the path layer or accept a 39th degenerate mark."
+    },
+    {
+      "type": "code",
+      "title": "The rest of the spatial family",
+      "language": "tableau",
+      "code": "// Is the event inside the catchment? (boolean)\nINTERSECTS([Catchment 50 km], [Event Point])\n\n// How big is a polygon, how long is a line\nAREA([Catchment 50 km], \"km\")       // ~7,850 km² for r = 50\nLENGTH([HQ to Store], \"km\")         // same as DISTANCE here\n\n// Inspect shapes you did not build\nSHAPETYPE([Geometry])    // \"Point\", \"Line\", \"Polygon\", \"Mixed\"\nOUTLINE([Geometry])      // polygon → its boundary as a line",
+      "explain": [
+        "INTERSECTS is the function form of the join operator: use it in a filter or a colour",
+        "AREA and LENGTH take the same unit strings; AREA returns square units",
+        "SHAPETYPE tells you what a spatial file actually contains before you map it",
+        "OUTLINE lets you draw a polygon's border on one layer and its fill on another"
+      ],
+      "notes": "Four more functions complete the family. INTERSECTS returns true when two geometries touch or overlap; it is the calculated-field twin of the Intersects join operator and is handy as a filter or a colour on a layer. It needs both geometries in the same row, which is why the lab's stretch goal uses a join or a cross join first. AREA measures a polygon in square units of the unit string you pass; a 50 kilometre buffer is about 7,850 square kilometres, and Tableau's figure on the ellipsoid will be close to that. LENGTH measures a line and for an origin-destination line equals the DISTANCE between its endpoints. SHAPETYPE is a diagnostic: when a client hands you a shapefile, it tells you whether you have points, lines, polygons or a mixture before you build anything. OUTLINE converts a polygon to its boundary line, which lets you draw crisp borders on one layer while shading the interior on another. None of these are in the main lab; they appear in the stretch goals and the quiz."
+    },
+    {
+      "type": "stat",
+      "title": "Meridian's geography in four numbers",
+      "stats": [
+        {
+          "value": "39",
+          "label": "physical stores in 27 states, all with provided coordinates"
+        },
+        {
+          "value": "38.89 km",
+          "label": "Denver HQ to the nearest other store, Boulder"
+        },
+        {
+          "value": "2,894.88 km",
+          "label": "Denver HQ to the farthest store, Portland ME"
+        },
+        {
+          "value": "$3,095,628.83",
+          "label": "revenue from California stores, the top state (CO $2,318,657.84, PA $1,561,465.17)"
+        }
+      ],
+      "caption": "Distances by the haversine formula with R = 6,371 km; Tableau's DISTANCE will differ by well under one percent. State revenue excludes the WEB store.",
+      "notes": "These are the lab checkpoints, so students should recognise them later. Thirty-nine physical stores spread across twenty-seven states; the WEB store carries Denver coordinates because head office is there, which is why every lab filter says Channel equals Store. Boulder is the only store within 50 kilometres of Denver, so only its buffer overlaps the HQ ring. The farthest store is Meridian Portland in Maine, not Portland Oregon, which makes a nice callback to the geocoding section. California is the top state by store revenue at just under 3.1 million dollars because it has four stores; Colorado's three stores give 2.3 million; Pennsylvania's two give 1.56 million. Note the method line: our numbers come from a haversine calculation in Python; Tableau computes on the WGS84 ellipsoid, so distances will differ in the last digits. Tell students to compare to one decimal place, not to the centimetre."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: connect stores.geojson and relate it to Stores",
+      "steps": [
+        "Data → New Data Source → Spatial file → L3-enterprise/stores.geojson",
+        "Note the Geometry field and the four attribute columns, 39 rows",
+        "In the Meridian source, drag stores.geojson onto the canvas and relate it to Stores on StoreID",
+        "New sheet: double-click Geometry; 39 points appear with no Latitude or Longitude columns involved",
+        "Add Store Name to Detail and SUM(Line Total) to Size: same values as the CSV map",
+        "Create a calc SHAPETYPE([Geometry]) and show it reads Point for every row"
+      ],
+      "watch_for": [
+        "Relating on StoreID gives 39 matches; WEB has no geometry and stays unmatched",
+        "The Geometry pill on Detail is enough: no generated lat/lon needed",
+        "Revenue sizes match the Part A symbol map to the cent",
+        "A spatial file in a relationship is fine; a spatial join needs the physical layer"
+      ],
+      "notes": "This demo proves to students that a geometry field is just another way of saying where. Connect the GeoJSON first on its own so they see the shape of a spatial table: four attribute columns and a Geometry field, thirty-nine rows. Then move to the Meridian data source and drag the file onto the relationship canvas; relate it to the Stores logical table on StoreID. Relationships work with spatial tables exactly as with any dimension; it is only spatial joins on Intersects that need the physical layer. On a fresh sheet, double-clicking Geometry produces the map directly, with no Latitude or Longitude field in sight. Add Line Total to Size and the circles match the symbol map built from the CSV coordinates, which is the point: two paths to the same points. Finish with SHAPETYPE to show the diagnostic. The lab repeats this in Part B and then layers the two views to show they coincide."
+    },
+    {
+      "type": "quiz",
+      "question": "Which calculation gives a polygon you can place on a marks layer to show each store's 50 km catchment?",
+      "options": [
+        "DISTANCE(MAKEPOINT([Latitude],[Longitude]), 50, \"km\")",
+        "BUFFER(MAKEPOINT([Latitude],[Longitude]), 50, \"km\")",
+        "MAKELINE(MAKEPOINT([Latitude],[Longitude]), 50)",
+        "AREA(MAKEPOINT([Latitude],[Longitude]), \"km\")"
+      ],
+      "answer": 1,
+      "explanation": "BUFFER takes a point geometry, a radius and a unit and returns a polygon. DISTANCE needs two geometries and returns a number; MAKELINE needs two points; AREA measures an existing polygon.",
+      "notes": "The distractors are deliberately shaped like the right answer so students have to reason about return types. DISTANCE takes two geometries and returns a number, not a shape. MAKELINE takes two points and returns a line; a number as the second argument is a syntax error. AREA measures a polygon that already exists and returns a number. Only BUFFER starts from a point and returns a polygon. Reinforce the habit: before writing a spatial function, ask what type goes in and what type comes out. Points and lines and polygons are geometries and can be mapped; numbers are measures and go on Size, Color, Label or a filter. If time allows, ask what unit strings are accepted and why a parameter is a good replacement for the literal 50."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Paths, dual axes, custom backgrounds, performance and judgment",
+      "kicker": "The techniques around the edges, and knowing when not to map",
+      "notes": "The final section collects the techniques you will meet in older workbooks and in the Certified Data Analyst exam, plus two matters of judgment. Origin-destination and path maps draw routes, either with MAKELINE or with the Line mark and a Path field. Dual-axis maps predate marks layers and still appear everywhere; you need to read and build them. Mapbox and WMS backgrounds replace Tableau's tiles with your organisation's own. Performance matters because maps render every mark and every polygon vertex on the client. And finally the judgment call we trailed at the start: a map answers where, and if the question is how much or which is bigger, a bar chart answers it better. Marcus's catchment question is genuinely spatial; his which store is top question is not."
+    },
+    {
+      "type": "steps",
+      "title": "Origin-destination and path maps",
+      "steps": [
+        {
+          "heading": "Option A: MAKELINE",
+          "text": "One row per destination with origin coordinates known. MAKELINE(origin point, destination point) on Detail draws every arc at once."
+        },
+        {
+          "heading": "Option B: Line mark + Path",
+          "text": "Rows are ordered stops (a route, a hike). Mark type Line; Longitude, Latitude as AVG; the route ID on Detail; the sequence field on the Path shelf."
+        },
+        {
+          "heading": "Order matters",
+          "text": "Path connects points in the order of the Path field. A date or a stop number works; a text field sorts alphabetically, which is rarely what you want."
+        },
+        {
+          "heading": "Style the route",
+          "text": "Size for volume, Color for direction or category. Add a second layer of circles at the stops so endpoints are visible."
+        }
+      ],
+      "notes": "There are two ways to draw lines on a map and the exam expects you to know both. When each row already knows its origin and destination, MAKELINE is the cleanest: one calculated field, one layer, done; the lab's Part D draws Denver head office to every store this way. When your data is a sequence of stops, say a delivery route with a stop number or a GPS trace with timestamps, use the Line mark type with a Path field. Put the route identifier on Detail, the sequence field on the Path shelf that appears when the mark is Line or Polygon, and change the coordinate aggregations to AVG or make them dimensions, otherwise Tableau sums coordinates across stops. The Path shelf determines the drawing order, so it must be a field that sorts correctly. A common finishing touch is a second layer with circle marks at each stop so the start and end are readable. Both techniques render as lines, and long lines curve because they follow the globe."
+    },
+    {
+      "type": "two_column",
+      "title": "Dual-axis maps vs marks layers",
+      "left": {
+        "heading": "Dual-axis map (pre-2020.4 technique)",
+        "bullets": [
+          "Drag Longitude to Columns a second time, right-click, Dual Axis",
+          "Two Marks cards: one per axis, e.g. filled states under store circles",
+          "Exactly two layers, no more",
+          "Both share the same fields on Detail unless you use calculated copies",
+          "Still the common way to put pie marks over a map",
+          "You will see it in every workbook older than 2021"
+        ]
+      },
+      "right": {
+        "heading": "Marks layers (2020.4+)",
+        "bullets": [
+          "Drop a field on Add a Marks Layer",
+          "Unlimited layers, each with its own mark type and Detail",
+          "Reorder by dragging; hide or disable selection per layer",
+          "Different levels of detail per layer without tricks",
+          "Preferred for anything new",
+          "Same data source for all layers"
+        ]
+      },
+      "notes": "Before marks layers existed, the only way to combine two map types was the dual-axis trick you learned for charts in Level 1: put Longitude on Columns twice, right-click the second pill and choose Dual Axis, and each axis gets its own Marks card. Filled states on one axis and store circles on the other was the classic. It works, it is in the exam, and it is in every older Meridian workbook you will inherit, so you need to read it fluently. Its limits are two layers and a shared level of detail, which forces workarounds such as duplicated fields. Marks layers remove both limits, so build new work with layers. The one place dual axis survives in daily practice is the pie-on-map: a pie mark type sized by total revenue and sliced by category sitting on each store. Layers can do it too, but many analysts still reach for dual axis from habit. The lab's second stretch goal builds that pie map so you have done it once."
+    },
+    {
+      "type": "bullets",
+      "title": "Mapbox and WMS backgrounds",
+      "bullets": [
+        "Map → Background Maps → Add Mapbox Map: paste a Mapbox style URL and token",
+        "Map → Background Maps → Add WMS Server: the URL of any OGC Web Map Service",
+        "Imported backgrounds are saved in the workbook and can be exported as a .tms file to share",
+        "Mapbox styles can carry your brand colours and hide features Tableau's styles cannot",
+        "WMS layers are often slow and tied to one projection; test zoom levels before a demo",
+        "Map → Background Maps → Manage Maps lists, edits and removes added backgrounds"
+      ],
+      "callout": {
+        "heading": "Caution",
+        "text": "Mapbox is a paid third-party service and its account and style-URL mechanics change; check Tableau's current help page before promising it to a stakeholder.",
+        "icon": "FaExclamationTriangle"
+      },
+      "notes": "Two ways to replace Tableau's base tiles. Mapbox integration lets you design a style in Mapbox Studio, with your organisation's colours, fonts and the features you want visible, and pull it into Tableau through the Add Mapbox Map dialog with a style URL and access token. The result looks like a branded map and can be exported as a Tableau map source file, a .tms, so colleagues add it with one click. WMS, the Web Map Service standard, connects to any server that speaks it: national mapping agencies, weather services, a company GIS. WMS is powerful for domain detail such as flood zones or parcel boundaries but is frequently slow and locked to the server's projection, so test it before a live demo. Both features have been stable for years, but Mapbox's account model and URL formats have changed more than once; be honest that the exact dialog may differ from older screenshots. Meridian does not need either for the lab, but Priya has asked about a branded map for the investor deck, so it is worth knowing."
+    },
+    {
+      "type": "cards",
+      "title": "Keeping maps fast",
+      "cards": [
+        {
+          "icon": "FaTachometerAlt",
+          "heading": "Count your marks",
+          "text": "A map renders every mark client-side. 39 stores is instant; 95,912 order lines as individual points is not. Aggregate to the store first."
+        },
+        {
+          "icon": "FaCompress",
+          "heading": "Simplify geometry",
+          "text": "Detailed polygons carry thousands of vertices. Tableau generalises at low zoom, but a lighter spatial file or OUTLINE helps."
+        },
+        {
+          "icon": "FaFilter",
+          "heading": "Filter before you zoom",
+          "text": "Use a Region or State filter, or a parameter-driven lat/lon range, so a zoomed view does not still carry the whole country's marks."
+        },
+        {
+          "icon": "FaDatabase",
+          "heading": "Extract spatial calcs",
+          "text": "BUFFER and DISTANCE are computed per query. An extract materialises them; live SQLite cannot run them at all."
+        },
+        {
+          "icon": "FaEye",
+          "heading": "Fewer layers, fewer tiles",
+          "text": "Each layer is a query; each basemap style adds tiles. Turn off unused Map Layers and keep dashboards to one or two maps."
+        }
+      ],
+      "notes": "Maps feel slow for two reasons. First, marks: Tableau draws every mark in the browser or Desktop, and a density map of 95,912 order lines means 95,912 points to position before smoothing; aggregating to Store ID with the revenue as weight gives the same picture in 39 marks. Second, geometry: a county shapefile with every coastline inlet has millions of vertices, and while Tableau generalises shapes as you zoom out, a simplified file from the GIS team is the real fix. Filters that reduce rows before rendering help both; a Region filter or a parameter that drives a latitude and longitude range is the practical way to limit what a zoomed view carries, since Tableau has no built-in viewport filter. Spatial functions are evaluated by the data source, which is why extracts, which run in Hyper, support them and why a live connection to SQLite does not. Finally, each marks layer is an extra query and each background style pulls tiles; a dashboard with four maps is four times the work. Module 10 returns to all of this with the Performance Recorder."
+    },
+    {
+      "type": "compare",
+      "title": "When a map is the wrong chart",
+      "left_heading": "Map answers it",
+      "right_heading": "Bar chart answers it better",
+      "rows": [
+        [
+          "Question",
+          "Where are our stores relative to customers and each other?",
+          "Which store had the highest revenue?"
+        ],
+        [
+          "Comparison",
+          "Spatial pattern, clustering, distance, coverage gaps",
+          "Ranking or exact magnitude between a few items"
+        ],
+        [
+          "Meridian",
+          "50 km catchments; distance to HQ; events near stores",
+          "Top 10 stores by revenue; region totals"
+        ],
+        [
+          "Precision",
+          "Approximate: size and colour are hard to read exactly",
+          "Exact: length on a common baseline"
+        ],
+        [
+          "Space",
+          "Eastern stores overlap, Mountain stores float in empty space",
+          "Every store gets equal room and a label"
+        ],
+        [
+          "Test",
+          "Would the answer change if you shuffled the locations? If yes, map.",
+          "If no, do not map."
+        ]
+      ],
+      "notes": "Here is the judgment slide. A map is the right chart when geography itself is the variable: distance, adjacency, clustering, coverage, routes. Marcus's catchment question qualifies, because the answer is literally a set of shapes on the ground. A map is the wrong chart when the question is a ranking or a magnitude, because circle area and colour saturation are among the least precise visual encodings humans have, and a map spends most of its pixels on empty land. Ask the test in the last row: if you shuffled the store locations randomly, would the answer change? For the top store question it would not; Grand Rapids is top wherever you draw it, so a sorted bar chart tells Marcus in one glance what a sized-circle map makes him squint for. For the catchment question the answer is entirely about location, so map it. The lab asks you to put the two side by side on the catchment dashboard: the map for where, a bar for how much."
+    },
+    {
+      "type": "big_idea",
+      "text": "Map the where. Chart the how much. If shuffling the locations would not change your answer, you do not need a map.",
+      "attribution": "Course rule for Module 8",
+      "notes": "Pause on this for a moment before the quiz. It is the single idea students should carry out of the room. Maps are seductive because they look finished and impressive, and stakeholders ask for them by name. Your job as the analyst is to ask what the question is. Where are we under-served, how far is the nearest store, which events sit inside a catchment: map. Which store, which state, which region is biggest: bar. Often the best dashboard has both, with the map as the navigation device and the bar as the measurement device, linked by a filter action from Module 7. In the lab's final dashboard, the map shows catchments and the bar beside it shows the same stores sorted by revenue; click a region on the map and the bar re-sorts. That pairing is a pattern you will reuse for the rest of the course."
+    },
+    {
+      "type": "quiz",
+      "question": "Dana wants to see at a glance which of the 27 states produced the most store revenue in 2025. Which visual serves her best?",
+      "options": [
+        "A filled map of 2025 revenue by state",
+        "A symbol map with circles sized by 2025 revenue",
+        "A sorted bar chart of 2025 revenue by state",
+        "A density map weighted by 2025 revenue"
+      ],
+      "answer": 2,
+      "explanation": "The question is a ranking of magnitudes, not a spatial pattern. A sorted bar chart shows the order exactly; a filled map would make large sparse states look important and a density map hides individual values.",
+      "notes": "Close the lecture with the judgment question. Students who just spent an hour on maps will be tempted by the filled map, which is exactly why the question is here. Walk through why each map option fails: the filled map rewards area, so Montana's single store colours a vast shape while Pennsylvania's two stores colour a small one; the symbol map is better but circle areas are hard to compare precisely and the eastern circles overlap; the density map is designed to hide individual values in favour of concentration. The bar chart gives Dana the order and the exact values in one glance. Then add the nuance: if Dana's follow-up is are we missing a region, the map comes back, because that is a where question. The lab dashboard pairs the two."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 8: Store catchment",
+      "summary": "Marcus wants a catchment view of the store network: store points sized by revenue with 50 km buffer rings, the same points from a GeoJSON file, distance and routes from the Denver head office, a state map of year-over-year growth, a density view and five custom-geocoded trailhead events as a third layer.",
+      "tasks": [
+        "Part A: symbol map from provided coordinates + BUFFER 50 km layer",
+        "Part B: connect stores.geojson as a spatial file and relate it on StoreID",
+        "Part C: DISTANCE from each store to HQ; nearest and farthest",
+        "Part D: MAKELINE origin-destination lines HQ → stores",
+        "Part E: filled map of revenue by state, diverging colour on 2025 vs 2024 YoY",
+        "Parts F–G: density map weighted by revenue; custom geocoding import of trailhead events as layer 3"
+      ],
+      "duration": "80–90 min",
+      "deliverable": "Meridian-L2-M08.twbx",
+      "files": "L1-core/stores.csv (in M07 workbook), L3-enterprise/stores.geojson, snippets/trailhead_events.csv",
+      "notes": "Hand off to the lab. Students open Meridian-L2-M07.twbx, which already contains the Meridian data source with Stores and its Latitude and Longitude columns; the lab's rejoining section rebuilds a minimal source for anyone without it. Part A repeats the first demo and adds the buffer layer. Part B repeats the GeoJSON demo. Parts C and D are the spatial functions on slides twenty-one and twenty-two. Part E is the filled map with the diverging palette from the symbol-versus-filled discussion. Part F is the density map, aggregated to stores for performance. Part G is the custom geocoding import and the three-layer map from the anatomy slide. Every part ends in a checkpoint with a number computed from the data by the stated method. Stretch goals cover the Intersects spatial join and the dual-axis pie map. Remind Tableau Public users that spatial functions and layers work, and that custom geocoding import is a Desktop feature they may need to skip."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Geographic roles geocode names offline; the unknown indicator tells you what failed and how to fix it",
+        "Provided Latitude/Longitude beat generated coordinates: exact, and usable in MAKEPOINT",
+        "Marks layers stack symbol, filled and density maps on one map; order is draw order; Disable Selection for rings",
+        "Spatial files load as a Geometry field; relate them like any table, join them on Intersects in the physical layer",
+        "MAKEPOINT, MAKELINE, DISTANCE, BUFFER, AREA, LENGTH, INTERSECTS, OUTLINE, SHAPETYPE turn location into calculation",
+        "Map the where, chart the how much; pair a map with a bar when the question has both"
+      ],
+      "notes": "Six takeaways. Geocoding is a local lookup from a name to a centroid, with a hierarchy that needs the parent level to disambiguate, and an unknown badge you must always read. Coordinates in your data are better than generated ones because they are exact and because you can calculate with them. Marks layers, since 2020.4, are the way to combine map types; dual axis is the legacy technique you still need to read and the usual route to pie marks. Spatial files bring a Geometry field that relates like any dimension and joins spatially in the physical layer. Nine spatial functions, of which four carry the lab. And the rule: map the where, chart the how much. Module 9 opens your saved workbook and moves to the Analytics pane: trend lines, forecasts, clusters and the predictive modelling functions, including a clustering of stores that uses the revenue and distance fields you built today."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau Help: Maps and geographic data analysis",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/maps.htm"
+        },
+        {
+          "label": "Tableau Help: Assign geographic roles",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/maps_geographicroles.htm"
+        },
+        {
+          "label": "Tableau Help: Geocode locations Tableau does not recognize (custom geocoding)",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/custom_geocoding.htm"
+        },
+        {
+          "label": "Tableau Help: Create maps with multiple layers (marks layers)",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/maps_marks_layers.htm"
+        },
+        {
+          "label": "Tableau Help: Spatial functions",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/functions_functions_spatial.htm"
+        },
+        {
+          "label": "Tableau Help: Join spatial files",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/maps_spatial_join.htm"
+        }
+      ],
+      "notes": "Six pages from Tableau's current help, all under the Maps section of the Desktop guide. The overview page is the map of the territory. The geographic roles page lists exactly which roles exist and the coverage of each, including the city population threshold. The custom geocoding page documents the CSV format in detail, including how to extend an existing role with parent columns, and is the reference for Part G of the lab. The marks layers page is short and has the drop-target picture. The spatial functions page is the authoritative list of the nine functions, their argument orders and supported data sources; check it when a function is greyed out in the editor. The spatial join page covers the Intersects operator and the join calculation with MAKEPOINT; if your release shows a Distance operator, this page documents it. Help URLs occasionally move; search the help site by page title if a link fails."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 9",
+      "text": "Analytics pane and statistics: reference lines and distributions, trend lines with R², forecasting, clustering the stores you just mapped, and the MODEL_QUANTILE functions. Bring Meridian-L2-M08.twbx.",
+      "notes": "Thank the class and point them at the lab. Module 9 opens the workbook they save today and adds the Analytics pane: reference lines, bands and distributions, box plots, trend lines with R squared and p-values, exponential smoothing forecasts, k-means clustering and the predictive modelling functions. Module 9 works in the same Meridian Sales source and leaves today's sheets and the Meridian Spatial copy untouched; the capstone later reuses the Store Catchment two-layer recipe for its Sales vs target map. Remind students that the deliverable file name matters because the next lab opens it by name, and that anyone who skipped Part G should at least save the Meridian Spatial data source so the layer map exists. Finally, encourage them to attempt the first stretch goal; the Intersects spatial join is the most exam-relevant skill in the module that the main lab only demonstrates."
+    }
+  ]
+}

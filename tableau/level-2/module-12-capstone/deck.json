@@ -1,0 +1,574 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 2,
+  "module": 12,
+  "title": "Level 2 capstone: Meridian Executive Analytics",
+  "subtitle": "Five secured dashboards, a memo, and the Certified Data Analyst exam",
+  "icon": "FaBullseye",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to the last module of Tableau Level 2. For eleven modules you added one capability at a time to the Meridian workbook: four new fact tables, a Prep flow, LOD expressions, advanced table calculations, eight chart types, a drill-into-set dashboard, a layered map, a forecast and clusters, a performance pass, and a published data source with row-level security. Today the guidance stops. Four stakeholders have written briefs, Dana wants them answered in one secured workbook, and you build it end to end. This short deck walks through the briefs, the deliverables, the rubric, a build order, the performance budget, the pitfalls that cost the most points, and how to present. Then it turns to the Tableau Certified Data Analyst exam that this level prepares you for, and ends with a look at Level 3. Keep project-brief.md open beside the slides; every slide points at it."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Why a Level 2 capstone",
+        "The four briefs",
+        "Deliverables and the rubric",
+        "Build order and performance budget",
+        "Pitfalls and presenting",
+        "Certified Data Analyst exam",
+        "What Level 3 adds"
+      ],
+      "notes": "Seven parts, about forty-five minutes of talking, then the first working session is yours. We start with what a capstone is for at this level, which is different from Level 1 because the model itself can now be wrong in ways that produce plausible numbers. We read the four briefs and translate them into five dashboards. We go through the deliverables and the hundred-point rubric so you can predict your own score. Then a build order that avoids the dead ends, and the performance budget Lena has set. We list the pitfalls, in order of points lost, and the structure of an eight-minute presentation. The last two parts are about what comes after: the Certified Data Analyst exam, its format, its domains and how Levels 1 and 2 map to them, with a study plan, and a teaser of Level 3. Self-paced students: the notes are the lecture."
+    },
+    {
+      "type": "bullets",
+      "title": "What the Level 2 capstone is for",
+      "bullets": [
+        "Level 1 tested whether you could build; Level 2 tests whether the numbers are right",
+        "Multi-fact models fail quietly: a join inflates a target 98 times and still looks fine",
+        "You choose the technique: LOD, table calc, set, parameter, and you say why",
+        "Security and speed are deliverables, not polish",
+        "It is 40% of the Level 2 grade and the portfolio piece for an analyst role",
+        "Nothing is new; the challenge is doing all of it, correctly, at once"
+      ],
+      "callout": {
+        "heading": "The honest test",
+        "text": "If every number on your five dashboards matches the brief, and Kari Anderson can see only Mountain, you have learned Tableau Level 2.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "A Level 1 lab failed visibly: the chart was wrong or the dashboard broke. Level 2 failures are quiet. Join the targets table to sales and the total target becomes five billion dollars; nobody notices until Lena does. Average a row-level attainment ratio and you get 93.6 percent instead of 93.9, close enough to pass a glance. Sum inventory snapshots and you report ten million units. The capstone tests whether you catch those yourself, which is why the brief gives you the right numbers and the rubric checks a dozen of them. Second, you choose techniques. Dana does not ask for a FIXED expression; she asks how many customers bought more than once, and you decide that needs a FIXED on Customer ID and not a table calculation. Third, security and performance are graded: a regional manager must see her region only, and the Executive dashboard must open in five seconds. Forty percent of the level grade, and the piece you show in an interview."
+    },
+    {
+      "type": "big_idea",
+      "text": "Build this once, properly, and I will stop getting four different numbers for the same thing.",
+      "attribution": "Dana Whitfield, CEO, forwarding the four briefs",
+      "notes": "This is the sentence the project serves. Four stakeholders, four briefs, and today four different numbers for revenue, attainment and returns depending on who built the spreadsheet. Dana's cure is one data source, one set of calculations, one workbook, secured so the same link works for everyone. Read the four briefs in the project brief, section one. Dana wants the Monday meeting page: KPIs with arrows against the same months last year, a rolling twelve-month trend, a six-month forecast, a story to step through, and each regional manager seeing only their region. Marcus wants sales against target at every grain and an inventory page that does not sum snapshots. Lena wants attainment as a ratio of sums, refunds as a share of revenue, fiscal year, and a five-second load. Priya wants the customer picture: cohorts, repeat rate, basket, lifetime value, who returns, and a calendar of 2025. Keep the sentence in view when you cannot decide whether something belongs."
+    },
+    {
+      "type": "bullets",
+      "title": "The four briefs, as dashboards",
+      "bullets": [
+        "Dana: Executive. YTD KPIs with arrows, rolling 12M, forecast, parameter-driven trend",
+        "Marcus, Lena: Sales vs target. Attainment by grain, bullet, waterfall, map, set action",
+        "Lena, Dana: Products & returns. Pareto, bump, return and refund rates, top products",
+        "Marcus: Inventory. Latest-snapshot units, by month-end, below reorder point, store cluster",
+        "Priya: Customers. Cohorts, new vs returning, repeat rate, basket, CLV bands, calendar",
+        "All: one story, six points; RLS by region; under five seconds on Cloud"
+      ],
+      "notes": "Map the briefs to dashboards before you touch Tableau. Dana's note is the Executive dashboard: four KPI tiles comparing January to October 2026 with January to October 2025, arrows built with UNICHAR, a rolling twelve-month line, the six-month forecast, and a trend sheet whose measure changes when a tile is clicked. Marcus and Lena share Sales versus target: attainment by year including fiscal 2026, by region and category for a selected year, every store as a bullet against its target, the 2025 waterfall, the two-layer map, and the set action that adds regions to a selection and brushes the category bar. Products and returns is where Lena's returns rules live, with the Pareto and bump chart. Inventory is Marcus's semi-additive page with the saved store cluster. Customers is Priya's LOD page with the calendar heat map. Notice the traps already in the briefs: same months last year, not full year; ratio of sums; never sum snapshots."
+    },
+    {
+      "type": "cards",
+      "title": "Deliverables: inside the workbook",
+      "cards": [
+        {
+          "icon": "MdDashboard",
+          "heading": "5 dashboards + story",
+          "text": "Executive, Sales vs target, Products & returns, Inventory, Customers, fixed 1400×900, in that order; story Meridian in six points."
+        },
+        {
+          "icon": "FaCalculator",
+          "heading": "8+ LODs, 6+ table calcs",
+          "text": "Cohort, order value, repeat rate, basket, CLV, nested top product, cross-fact returns. Rolling 12, LOOKUP YoY, rank, Pareto, moving avg."
+        },
+        {
+          "icon": "FaChartLine",
+          "heading": "6 advanced charts",
+          "text": "Bump, waterfall, Pareto, bullet, calendar heat map, KPI tiles with ▲▼. Plus a two-layer map."
+        },
+        {
+          "icon": "FaBrain",
+          "heading": "Forecast + cluster",
+          "text": "Six months of monthly revenue with seasonality and bands; k = 3 store cluster saved as a group and used on Inventory."
+        },
+        {
+          "icon": "FaBolt",
+          "heading": "Set, parameter, zones",
+          "text": "Set action with proportional brushing; parameter action from KPI tiles; dynamic zone visibility toggle. All actions named."
+        },
+        {
+          "icon": "FaUserShield",
+          "heading": "RLS + performance",
+          "text": "Entitlement-table data source filter tested for 7 users; Workbook Optimizer clean; Performance Recorder before/after."
+        }
+      ],
+      "notes": "Six things must be inside the twbx and the rubric checks every one. Five dashboards, named and ordered exactly as the brief, because the grader looks for the names; fixed size 1400 by 900 as Module 10 recommended for laptop audiences. At least eight LOD expressions in a folder called LOD, every one used on a dashboard, and at least six table calculations with Compute Using set on purpose; the brief lists the eight and the six with their expected values, so you can verify each as you build. Six advanced chart types from Module 6, the layered map from Module 8, the forecast and cluster from Module 9, the three interactivity patterns from Module 7. Finally the two Level 2 deliverables that Level 1 did not have: the row-level security filter from Module 11 tested against the seven-row entitlement table, and the performance evidence from Module 10. The brief's table in section two is your checklist; tick values as you go."
+    },
+    {
+      "type": "cards",
+      "title": "Deliverables: beyond the workbook",
+      "cards": [
+        {
+          "icon": "FaCloud",
+          "heading": "Published, subscribed, alerted",
+          "text": "Cloud dev project, tabs on, extract in. Dana's weekly Monday subscription; an alert on attainment or revenue. Public: a documented plan."
+        },
+        {
+          "icon": "FaFileAlt",
+          "heading": "Findings memo",
+          "text": "One page to Dana, cc Marcus, Lena, Priya. Six numbered insights with figures. Caveats: 2026 is Jan–Oct; the forecast is a model."
+        },
+        {
+          "icon": "FaBook",
+          "heading": "Data source document",
+          "text": "One page: tables and grains, relationships, Category bridge, hidden fields, RLS filter and test, extract, calc folders, two limitations."
+        },
+        {
+          "icon": "FaCheck",
+          "heading": "Self-check",
+          "text": "The rubric's 26 lines with your level and one line of evidence each. Predict your score before the grader does."
+        }
+      ],
+      "notes": "Four deliverables live outside the workbook. Publishing to the Tableau Cloud dev site from Module 11 is worth three points, and this time it includes the two things Level 1 could not do: a subscription, Dana's weekly Monday email of the Executive dashboard, and a data-driven alert, which needs a view with a continuous numeric axis, so put it on the attainment line or the monthly revenue line. Tableau Public users cannot do those; the brief's publishing plan alternative earns the same points if it names the exact menu paths. The memo is six insights this time, one per dashboard plus one for the forecast or the cohorts, each with a figure, and it must say that 2026 is a partial year and that the forecast carries an interval. New at Level 2 is the one-page data source document, because a secured multi-fact source will be reused by other analysts; Sam asked for it in Module 11. The self-check has twenty-six lines; it takes thirty minutes and finds the untested action every time."
+    },
+    {
+      "type": "table",
+      "title": "The rubric in one table (100 points)",
+      "headers": [
+        "Area",
+        "Points",
+        "What earns full marks"
+      ],
+      "rows": [
+        [
+          "A. Data model",
+          "15",
+          "Facts related, not joined; totals verified on one sheet; attainment and inventory grain right; hygiene and extract"
+        ],
+        [
+          "B. LOD expressions",
+          "20",
+          "8–10 LODs all used; customer, order, nested and cross-fact values match; FIXED vs EXCLUDE chosen for a reason"
+        ],
+        [
+          "C. Table calcs & charts",
+          "20",
+          "Six calcs with deliberate Compute Using that survive filters; six charts built correctly; two-layer map"
+        ],
+        [
+          "D. Interactivity & design",
+          "15",
+          "Set action brushes; parameter action and zone visibility work; five named dashboards, story; design system"
+        ],
+        [
+          "E. Analytics",
+          "10",
+          "Seasonal forecast with bands; k = 3 cluster saved and used; analytics read, not decorated"
+        ],
+        [
+          "F. Security & performance",
+          "10",
+          "RLS filter tested for all 7 users incl. All; Optimizer clean; recorder before/after; budget met"
+        ],
+        [
+          "G. Publishing, memo, docs",
+          "10",
+          "Cloud with subscription and alert; six insights with numbers; one-page data source document; twbx opens"
+        ]
+      ],
+      "caption": "Passing 70 · Distinction 85 · Four levels per criterion in rubric.md",
+      "notes": "Seven areas, twenty-six criteria, one hundred points; read the full rubric before you build. The weights tell you where the course thinks Level 2 lives: LODs, table calculations and charts are forty points, and the data model is fifteen, because a wrong grain poisons everything downstream. Interactivity and design is fifteen; it is where careless points go, an unnamed action or a default-blue sheet. Analytics is ten and is mostly about reading the output: Describe Forecast must say a seasonal model, the cluster must be saved as a group and labelled by meaning. Security and performance is ten and binary in places: an RLS filter that does not handle the All rows, so Dana sees nothing, drops three points at once. Publishing, memo and documentation is ten. The difference between Proficient and Exemplary is usually one deliberate act: a tenth LOD, a justified Needs review item, a sentence about the forecast interval. The grader follows a twenty-minute walkthrough; so can you."
+    },
+    {
+      "type": "code",
+      "title": "The calculations the grader checks first",
+      "language": "Tableau",
+      "code": "// Attainment: ratio of sums, never AVG of a ratio  -> 2025 = 93.93%\nSUM([Line Total]) / SUM([Target Revenue])\n\n// Units on hand now: latest snapshot, never SUM over time -> 134,219\nSUM(IF [Snapshot Date] = {FIXED : MAX([Snapshot Date])}\n    THEN [Units On Hand] END)\n\n// Repeat purchase rate -> 92.2% (20,959 of 22,726)\nCOUNTD(IF {FIXED [Customer ID] : COUNTD([Order ID])} >= 2\n       THEN [Customer ID] END) / COUNTD([Customer ID])\n\n// RLS data source filter, keep True; 'All' rows see everything\n[Email] = USERNAME()\nAND ([Entitled Region] = [Region] OR [Entitled Region] = \"All\")",
+      "explain": [
+        "Lena's rule: sum both sides to the view's grain, then divide",
+        "Semi-additive: pick the last date with a table-scoped FIXED",
+        "Divide by COUNTD of the key; AVG of a FIXED weights by lines",
+        "A worksheet filter is not security; a data source filter travels with the source"
+      ],
+      "notes": "Four calculations carry a disproportionate share of the points, and all four are places where a wrong formula gives a plausible number. Attainment: sum actual and sum target at whatever grain the view has, then divide. The Online row for 2025 is the test: 96.54 percent. An average of per-store ratios weights Portland Maine the same as the web store. Inventory: the table-scoped FIXED finds the latest snapshot date and the IF keeps only those rows, so the view can be sliced by store, category or region and still show stock as of October 31st, 134,219 units. Repeat purchase rate: the FIXED counts orders per customer, the outer COUNTD counts customers meeting the condition, and the denominator is also a COUNTD. Finally the row-level security filter from Module 11, extended so that Dana and Marcus, whose entitlement row says All, see everything, and a user not in the table sees nothing. It is a data source filter, applied before every sheet, not a quick filter that a Viewer can remove."
+    },
+    {
+      "type": "steps",
+      "title": "A build order that works",
+      "steps": [
+        {
+          "heading": "Verify the model",
+          "text": "One totals sheet: $50,613,219.96 · 12,937 · $2,828,135.51 · $57,267,737 · 255. Fix before anything else."
+        },
+        {
+          "heading": "Calculations first",
+          "text": "LOD and Table calcs folders; check every value against the brief's tables as you create it."
+        },
+        {
+          "heading": "Sheets by dashboard",
+          "text": "Prefix feeders 1–5; six advanced charts, map layers, forecast, cluster; count marks as you go."
+        },
+        {
+          "heading": "Dashboards and actions",
+          "text": "Containers at 1400×900; set action, parameter action, zone visibility; name and test each action."
+        },
+        {
+          "heading": "Security",
+          "text": "RLS Filter as a data source filter; Filter as User for all seven rows; fill the test matrix."
+        },
+        {
+          "heading": "Performance",
+          "text": "Hide unused fields, extract, Optimizer to zero Take action, Performance Recorder before/after."
+        },
+        {
+          "heading": "Publish and watch",
+          "text": "Cloud project, tabs, extract; subscription; alert; RLS test in the browser."
+        },
+        {
+          "heading": "Write",
+          "text": "Story, memo (six insights), data source document, self-check. Then the practice exam."
+        }
+      ],
+      "notes": "Eight steps, roughly in the order the rubric is scored, and the first one is the one people skip. Build a hidden totals sheet with five measures and do not proceed until all five match: revenue, return count, refund total, target total and headcount. If revenue is high, a fact has been joined where it should have been related. Step two is calculations before charts, because every chart depends on them and the brief gives you the expected value for every LOD and table calculation; a field that returns the right number on day one saves an hour on day two. Build the sheets dashboard by dashboard with a numeric prefix so the hidden feeders stay findable. Assemble dashboards with containers, then wire and name the actions. Security next, tested with Filter as User and written into the matrix. Performance before publishing, because the Optimizer runs from the publish dialog. Publish, then the subscription and alert. Write last, when the numbers are final."
+    },
+    {
+      "type": "table",
+      "title": "The performance budget (Lena's five seconds)",
+      "headers": [
+        "Item",
+        "Budget",
+        "How you prove it"
+      ],
+      "rows": [
+        [
+          "Executive dashboard load on Cloud",
+          "< 5 s",
+          "Performance Recorder before/after; longest query named"
+        ],
+        [
+          "Marks per sheet",
+          "≤ 5,000",
+          "Status bar; calendar 365, Pareto 343, bullet 40, map 27 + 39"
+        ],
+        [
+          "Quick filters per dashboard",
+          "≤ 3",
+          "Selected Year is a parameter, not a filter; no Only Relevant Values on long lists"
+        ],
+        [
+          "Data connection",
+          "Extract",
+          "Hide All Unused Fields first; Compute Calculations Now"
+        ],
+        [
+          "Workbook Optimizer",
+          "0 Take action",
+          "Each Needs review justified in one line in the data source document"
+        ],
+        [
+          "Dashboard size",
+          "Fixed 1400 × 900",
+          "Dashboard pane → Size; containers, no stray floating objects"
+        ],
+        [
+          "Calculations",
+          "No string LODs; COUNTD only where needed",
+          "Data pane review; Orders tile and repeat rate are the COUNTDs"
+        ]
+      ],
+      "caption": "Module 10 taught every row; the capstone grades them (rubric F2, F3).",
+      "notes": "Lena's last sentence was that the previous workbook took twenty seconds to open, and this one must take five. That is a budget, and the table turns it into seven checks you can prove. The load time comes from Performance Recorder: start it, open Executive, stop it, read the longest query, fix it, record again, and write both numbers down; the rubric wants the before and the after, not a claim. Marks per sheet: the calendar is 365 squares, the Pareto 343 bars, the bullet 40, the map 27 states plus 39 points; nothing should approach five thousand, and if your calendar covers all years at day grain it is already 1,765 marks and the first thing the recorder will blame. Three quick filters per dashboard; Selected Year as a parameter saves a query. Extract, after hiding unused fields so the extract is small. The Workbook Optimizer runs from the publish dialog: zero items in Take action, and a one-line justification for each Needs review. Fixed size. And look at your calculations: a string-building LOD or a COUNTD in every tile is the usual culprit."
+    },
+    {
+      "type": "cards",
+      "title": "Pitfalls, in order of points lost",
+      "cards": [
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "A fact joined, not related",
+          "text": "Targets × sales lines inflate 98×; Returns joined to Sales drops or duplicates lines. A1 and A2 go to zero together."
+        },
+        {
+          "icon": "FaUserShield",
+          "heading": "RLS without the All rows",
+          "text": "USERNAME() = Email alone leaves Dana seeing nothing. Handle Entitled Region = All, and test a user who is not in the table."
+        },
+        {
+          "icon": "FaBalanceScale",
+          "heading": "Average of ratios",
+          "text": "AVG of a row-level attainment gives a plausible wrong number. Sum, then divide. Check Online 2025 = 96.54%."
+        },
+        {
+          "icon": "FaBoxes",
+          "heading": "Summed snapshots",
+          "text": "9,892,629 units is the sign. Latest-snapshot LOD or last-value table calc: 134,219."
+        },
+        {
+          "icon": "FaCalendarAlt",
+          "heading": "2026 vs full-year 2025",
+          "text": "Gives ▼ −8.96% on the KPI tile and a wrong memo. Same months: ▲ +13.18%."
+        },
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Nested calc half-addressed",
+          "text": "Pareto ends at 14% when Category is added: set both pieces in Nested Calculations. Running max unseeded: ZN."
+        }
+      ],
+      "notes": "Six pitfalls, ordered by the points they cost. The worst is structural: a fact table joined into Sales. Targets at store, category and month grain joined on store alone multiplies every target by every matching line; the Module 1 deck showed ninety-eight times inflation. Returns joined to Sales on Order Line ID keeps only the 12,937 returned lines (inner) or risks duplicates (left); related as a second base table it leaves Sales whole. Both show up on the totals sheet in step one, which is why step one exists. Second, the security filter that handles only the exact email match: Dana's row says All, not a region, so she sees nothing; and a user not in the table must see nothing too, which is the secure default and a rubric check. Third, the average of ratios; fourth, the summed snapshots; both produce numbers close enough to fool a glance, which is why the brief gives you the right ones. Fifth, comparing ten months of 2026 with twelve of 2025 and telling Dana the business is down nine percent. Sixth, the Module 5 nesting mistake and the unseeded PREVIOUS_VALUE. Every one is a Module 1, 3, 5, 10 or 11 lesson."
+    },
+    {
+      "type": "steps",
+      "title": "Presenting the workbook in eight minutes",
+      "steps": [
+        {
+          "heading": "The question",
+          "text": "One minute: Dana's sentence and the four briefs, in your own words."
+        },
+        {
+          "heading": "The model",
+          "text": "One minute: the ten tables, why Returns is a second base table on the shared dimensions and Targets needs a Category bridge; the totals sheet."
+        },
+        {
+          "heading": "Three findings",
+          "text": "Three minutes: Executive, Sales vs target, Customers. One number each, one click each."
+        },
+        {
+          "heading": "Security and speed",
+          "text": "Two minutes: Filter as User for Kari then Dana; the recorder's before and after."
+        },
+        {
+          "heading": "Next steps",
+          "text": "One minute: what Level 3 would add (web sessions, currency, Pulse) and one thing you would redo."
+        }
+      ],
+      "notes": "In a cohort you present for eight minutes and answer questions for four, before the final deadline so you can fix what the audience finds. Start with the question in your words, not Dana's slide: what the workbook is for. Spend a minute on the model, because it is the hardest part to see and the easiest to get wrong; show the totals sheet and say in one sentence why Returns is related to the dimensions rather than to Sales and why Targets needs a Category bridge. Then three findings, one per dashboard, each with a number and a single click that proves it: the KPI arrow, the set action brushing the category bar, the cohort chart. Two minutes on security and speed, because they are invisible unless you show them: Filter as User as Kari Anderson, 4.65 million, then as Dana, 50.6 million; then the recorder's before and after. Finish with what you would do next and one thing you would redo. Reviewers score the rubric's D and F areas while you talk and give you their sheet."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus clicks West, then Mountain, on the map and expects the category bar to show the selection's share inside each full bar. Which set action settings produce that?",
+      "options": [
+        "Run on Select; Assign values to set; clearing removes all values",
+        "Run on Select; Add values to set; clearing keeps set values; bar uses SUM(IF [Selected Regions] THEN [Line Total] END) over SUM([Line Total])",
+        "Run on Hover; Add values to set; the set on the Filters shelf",
+        "Run on Menu; Remove values from set; bar filtered to the set"
+      ],
+      "answer": 1,
+      "explanation": "Add values accumulates West then Mountain; Keep set values means clearing does not empty the set; proportional brushing needs the IN/OUT test inside the measure, not on Filters, so the full bar stays and the coloured part grows to $13,875,787.39.",
+      "notes": "One knowledge check, and it is the question graders ask on the Sales versus target dashboard. The right answer is the second: run on Select so a click triggers it; Add values to set so the second click adds Mountain to West instead of replacing it, which is what Marcus's brief says, add to a selection; Keep set values on clearing so the brushing stays until he chooses otherwise; and the measure does the brushing, not the Filters shelf. Proportional brushing means the full grey bar remains and a coloured segment shows the selection's share, which needs SUM of an IF on the set's IN/OUT value divided by the plain SUM. With West and Mountain in the set the coloured total is 13.9 million and Water Sports is 39 percent of it. Option one replaces rather than adds and empties on clear. Option three fires on hover, which is exhausting. Option four removes. Give the room a minute, then ask someone to explain why the set cannot be on the Filters shelf."
+    },
+    {
+      "type": "stat",
+      "title": "Tableau Certified Data Analyst: the exam at a glance",
+      "stats": [
+        {
+          "value": "~65",
+          "label": "items, knowledge questions plus hands-on lab tasks in a virtual Tableau environment"
+        },
+        {
+          "value": "120",
+          "label": "minutes"
+        },
+        {
+          "value": "750",
+          "label": "scaled passing score out of 1000"
+        }
+      ],
+      "caption": "Delivered online or at a test centre through Tableau's exam partner. Check the current exam guide for fee, languages and the exact item count before you book.",
+      "notes": "Level 2 is built to the Tableau Certified Data Analyst exam, so here is what it looks like. About sixty-five items in a hundred and twenty minutes, and unlike the Desktop Specialist exam from Level 1, it is not purely knowledge based. Part of the exam is hands-on: lab items where you work in a virtual Tableau environment, Desktop or web authoring, performing tasks such as building a calculation, creating a view or configuring a filter, and reading off a result. The knowledge items are multiple choice and multiple response. Scoring is scaled from one hundred to one thousand and the pass mark is seven hundred fifty, which is not seventy-five percent of items, so do not compute your pass from a practice test. Expect to spend longer per lab item than per knowledge item; the practice exam in this module separates the two so you can time each. The fee, the languages and even the item count change, so read the exam guide on Tableau's certification page before you book, and confirm whether a credential expires."
+    },
+    {
+      "type": "table",
+      "title": "Exam domains and where Levels 1–2 covered them",
+      "headers": [
+        "Domain",
+        "Weight",
+        "What it tests",
+        "Level 1",
+        "Level 2"
+      ],
+      "rows": [
+        [
+          "1. Connect to and transform data",
+          "24%",
+          "Connectors, live vs extract, relationships vs joins vs blends, unions, Prep, data types, calculated fields for shaping, data source filters",
+          "2, 3",
+          "1, 2, 11"
+        ],
+        [
+          "2. Explore and analyze data",
+          "41%",
+          "Aggregation, LOD expressions, table calculations, sets, parameters, filters and the order of operations, forecasting, clustering, trend lines, chart building",
+          "4–8",
+          "3, 4, 5, 7, 9"
+        ],
+        [
+          "3. Create content",
+          "23%",
+          "Dashboards, actions, device layouts, dynamic zone visibility, maps and layers, advanced chart types, formatting, stories, accessibility",
+          "9, 10",
+          "6, 7, 8, 10"
+        ],
+        [
+          "4. Publish and manage content",
+          "12%",
+          "Publishing workbooks and data sources, permissions, RLS, subscriptions and alerts, extracts and refresh, Workbook Optimizer",
+          "11",
+          "10, 11, 12"
+        ]
+      ],
+      "caption": "Weights from the Certified Data Analyst exam guide; confirm against the current version.",
+      "colW": [
+        2.4,
+        0.9,
+        4.0,
+        1.2,
+        1.5
+      ],
+      "notes": "Four domains, and the two levels together cover all four in roughly the exam's proportions. Domain two, explore and analyze, is forty-one percent and is the heart of Level 2: LOD expressions from Modules 3 and 4, table calculations from Module 5, sets and parameters from Module 7, and the Analytics pane from Module 9, plus the Level 1 grammar of pills, aggregation and filters from Modules 4 to 8. Domain one at twenty-four percent is the data model: Level 1 Modules 2 and 3 on connecting, unions and extracts, Level 2 Modules 1 and 2 on relationships versus joins versus blends and Prep, and the data source filters from Module 11. Domain three, create content, is dashboards and charts: Level 1 Modules 9 and 10, Level 2 Modules 6, 7, 8 and 10. Domain four is the smallest and the one students neglect: publishing, permissions, row-level security, subscriptions, alerts and refresh, which is Module 11 at both levels and the Optimizer from Module 10. Your capstone touches every domain; building it is revision."
+    },
+    {
+      "type": "table",
+      "title": "A two-week study plan",
+      "headers": [
+        "Day",
+        "Focus",
+        "Do"
+      ],
+      "rows": [
+        [
+          "1–2",
+          "Domain 1",
+          "Rebuild the Module 1 model from the CSVs without notes; explain join vs relationship vs blend on one page"
+        ],
+        [
+          "3–5",
+          "Domain 2: LODs",
+          "Redo Lab 3 and Lab 4 from the brief alone; write FIXED/INCLUDE/EXCLUDE on the order-of-operations diagram"
+        ],
+        [
+          "6–7",
+          "Domain 2: table calcs and analytics",
+          "Lab 5 from memory; forecast and cluster options; the five RANK functions on a tie"
+        ],
+        [
+          "8–9",
+          "Domain 3",
+          "Rebuild the six capstone charts in a blank workbook; set, parameter and zone visibility from scratch"
+        ],
+        [
+          "10",
+          "Domain 4",
+          "Publish, permissions, RLS, subscription, alert, refresh schedule; Optimizer rules"
+        ],
+        [
+          "11",
+          "Practice exam",
+          "practice-exam.md timed: 55 minutes knowledge, then the four labs; mark with the key"
+        ],
+        [
+          "12–13",
+          "Weak spots",
+          "One module per weak domain; Tableau's official practice items twice, untimed then timed"
+        ],
+        [
+          "14",
+          "Sit it",
+          "Book within two weeks of submitting the capstone, while it is fresh"
+        ]
+      ],
+      "notes": "Fourteen days, weighted the way the exam is. Two days on the data model: rebuild the Module 1 model from the raw files without the lab, and write a one-page explanation of when a join, a relationship or a blend is right; the exam asks that in several disguises. Three days on LODs because they are the largest single topic in the biggest domain: redo Labs 3 and 4 from the brief alone and place FIXED, INCLUDE and EXCLUDE on the order of operations diagram from memory. Two days on table calculations and the Analytics pane. Two on content creation, rebuilding the capstone's six charts and the three interactivity patterns in a blank workbook, because the lab items will ask you to build fast. One day on publishing and managing. Day eleven is the practice exam in this module, timed, with the key. Two days on whatever it exposed, plus Tableau's own practice items. Then book. Students who sit within two weeks of the capstone do best, because every dialog is still in their hands."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "What Level 3 adds",
+      "boxes": [
+        {
+          "icon": "FaServer",
+          "label": "Scale",
+          "text": "300k web sessions; Hyper API; incremental extracts"
+        },
+        {
+          "icon": "FaExchangeAlt",
+          "label": "Currency",
+          "text": "Exchange rates and a what-if reporting currency"
+        },
+        {
+          "icon": "FaShieldAlt",
+          "label": "Governance",
+          "text": "Virtual connections, data policies, Catalog lineage"
+        },
+        {
+          "icon": "FaCode",
+          "label": "Extend",
+          "text": "TabPy and SCRIPT_ functions; REST API; embedding"
+        },
+        {
+          "icon": "FaRobot",
+          "label": "Pulse and Agent",
+          "text": "Metrics, natural-language Q&A, and when to trust them"
+        }
+      ],
+      "caption": "Level 3 (Enterprise) starts from Meridian-L2-Capstone.twbx.",
+      "notes": "A preview of where the course goes next, so you know which of today's limits are deliberate. Level 3 adds the three hundred thousand row web sessions table that Priya has been asking about since Level 1, and with it the scale problems: incremental extracts, the Hyper API, aggregation strategies. Lena gets currency conversion with the daily exchange rates table and a what-if parameter for the reporting currency. Sam gets governance: virtual connections with data policies as the enterprise alternative to the entitlement filter you built today, and Catalog lineage. The SCRIPT functions previewed in Module 5 arrive with TabPy, alongside the REST API and embedding. And Tableau Pulse and Tableau Agent, with the question that matters most: when to trust a generated answer and how to check it, which is exactly the habit the capstone's verified numbers have been building. Everything in Level 3 starts from the capstone workbook you are about to build, so build it to be reused."
+    },
+    {
+      "type": "lab",
+      "title": "Capstone: Meridian Executive Analytics",
+      "summary": "Build the four stakeholders' workbook from the brief: five dashboards and a six-point story on the multi-fact model, 8+ LODs, 6+ table calcs, 6 advanced charts, a layered map, forecast and cluster, set and parameter actions with zone visibility, RLS by region, Optimizer-clean, published with a subscription and alert, plus a memo and a data source document.",
+      "tasks": [
+        "Read project-brief.md and rubric.md; verify the five totals on one sheet",
+        "Write and check the LODs and table calcs against the brief's tables",
+        "Build the sheets, then the five dashboards with actions and the story",
+        "RLS filter and test matrix; Optimizer and Performance Recorder",
+        "Publish to Cloud; subscription; alert; browser RLS test",
+        "Memo (six insights), Data-source.md, Self-check.md; then practice-exam.md"
+      ],
+      "duration": "6–8 h self-paced; 2 × 3 h in class + homework",
+      "deliverable": "Meridian-L2-Capstone.twbx + URL + Findings-memo.pdf + Data-source.md + Self-check.md",
+      "files": "Meridian-L2-M11.twbx (rejoin: L1-core + L2-analyst, see brief §4)",
+      "notes": "This is the hand-off. In the first session you have about two hours left: spend them on steps one to three of the build order, the totals sheet, the calculations and the first sheets, and leave the dashboards for session two. Self-paced students, plan four sittings as the README suggests. Start from Meridian-L2-M11.twbx; if you do not have it, section four of the brief rebuilds the minimum multi-fact model in about ninety minutes, including the security cross join. Keep the rubric open and fill the self-check as you go rather than at the end. The deadline and the submission folder are whatever your instructor announced; the file names are not negotiable, because the grading walkthrough depends on them. Ask questions in the first hour; after that the brief is the client and the rubric is the contract. Finish with the practice exam before the next session so the debrief can cover what it exposed."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Verify the model on one sheet before building anything: five totals",
+        "Grain is the Level 2 skill: ratio of sums, latest snapshot, relate not join",
+        "Every LOD and table calc has an expected value in the brief; check as you build",
+        "Security is a data source filter that handles All and tested for every user",
+        "Five seconds is a budget you prove with the recorder and the Optimizer",
+        "Six findings with numbers and caveats; then book the exam"
+      ],
+      "notes": "Six things to carry into the working sessions. First, the totals sheet: five numbers, all matching, before a single chart. Second, grain is the skill Level 2 adds and the one the rubric weights: attainment as a ratio of sums, inventory as the latest snapshot, facts related through dimensions and a bridge rather than joined. Third, the brief gives an expected value for every required LOD and table calculation; a field you verify when you create it never has to be debugged on a dashboard. Fourth, security is a data source filter, handles the All rows, and is tested for all seven users plus one who is not in the table. Fifth, performance is a budget you prove with two numbers from the recorder and a clean Optimizer, not an adjective. Sixth, the memo is six findings with figures and caveats, and the memo is what Dana actually reads. Then sit the practice exam, fix what it exposes, and book the Certified Data Analyst exam within two weeks."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau Help: Relationships, part 1 (multi-table data sources)",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/datasource_multitable_normalized.htm"
+        },
+        {
+          "label": "Tableau Help: Create Level of Detail expressions",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod.htm"
+        },
+        {
+          "label": "Tableau Help: Table calculation functions",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/functions_functions_tablecalculation.htm"
+        },
+        {
+          "label": "Tableau Help: Restrict access at the data row level",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/publish_userfilters.htm"
+        },
+        {
+          "label": "Tableau Help: Workbook Optimizer",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/wbo_overview.htm"
+        },
+        {
+          "label": "Tableau certification: Certified Data Analyst exam guide",
+          "url": "https://www.tableau.com/learn/certification/certified-data-analyst"
+        }
+      ],
+      "notes": "Six links for the working sessions and for exam preparation. The relationships article is the reference for the multi-fact model and the asterisk behaviour. The LOD page restates the FIXED, INCLUDE and EXCLUDE semantics from Modules 3 and 4 and has the order-of-operations diagram. The table calculation functions reference lists every WINDOW, LOOKUP, RANK and PREVIOUS_VALUE signature with examples; keep it open while writing the six required calcs. The row-level security article covers user filters, the entitlement-table pattern you are using and how to test with Filter as User. The Workbook Optimizer page explains each rule and which ones are guidelines you may justify. The certification page carries the current exam guide: item count, duration, domains and weights, fee, languages and the registration link. Read it before you book, because those details change and this deck will not be updated as often as the guide."
+    },
+    {
+      "type": "closing",
+      "title": "Submit Meridian-L2-Capstone.twbx",
+      "text": "Five dashboards, a story, a memo, a data source document, a self-check and a secured URL. Then the practice exam, then the real one. Level 3 starts with the 300,000 rows you have not touched.",
+      "notes": "That is the end of Tableau Level 2. Submit the packaged workbook, the published URL, the memo, the data source document and the self-check, named exactly as the brief lists them. In a cohort the presentations are at the start of the next session: eight minutes each, structure from the presenting slide, with your reviewer's rubric sheet in hand. Sit the practice exam before then and bring your weak domains to the debrief. Book the Certified Data Analyst exam within two weeks while the dialogs are still in your hands. When you come back for Level 3 the first file we open is this workbook, and the first thing we add is the web sessions table that Priya has wanted since Level 1. Thank you for the work across these twelve modules; Dana's secured workbook is a real deliverable, and the habit of verifying every number before you show it is the one that will matter most in the job."
+    }
+  ]
+}

@@ -1,0 +1,748 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 2,
+  "module": 1,
+  "title": "The Tableau data model deep dive",
+  "subtitle": "Relationships, joins, blends and multi-fact models that stay correct",
+  "icon": "FaProjectDiagram",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Level 2. In Level 1 you built one fact table, Sales, surrounded by four dimension tables, and every number you produced came from that single fact. Today Marcus Oyelaran, VP Retail Operations, asks for four more tables: Returns, monthly Targets, Inventory snapshots and Employees. Each one has a different grain from Sales, and each one would silently inflate or shrink your numbers if you combined it the wrong way. This module is about choosing the right way. We will recap the two layers of the Data Source page, build a decision tree for relationships, joins and blends, go deep on multi-fact relationships, which arrived in Tableau 2024.2, look at the SQL Tableau writes for each choice, and finish with a verification routine you will use for the rest of your career. Everything you learn here is exercised in Lab 1."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Two layers, three ways to combine tables",
+        "Multi-fact relationships and the asterisk",
+        "Performance options, context-aware joins and the grain problem",
+        "Data blending and cross-database joins",
+        "Verifying, measure semantics and documenting",
+        "Lab 1: Marcus's four new tables"
+      ],
+      "notes": "Five topic sections and the lab hand-off, about 65 minutes of lecture. Section one is a recap with sharper definitions than Level 1 gave you: logical layer, physical layer, and the three mechanisms Tableau offers for combining tables. Section two is the heart of the module: how Tableau 2024.2 and later lets several fact tables share dimensions without a join, and what happens when you put fields from unrelated tables in one view. Section three looks under the hood at the queries Tableau generates and at why Marcus's Targets table would wreck a join. Section four covers the older technique, data blending, which still has a place, and cross-database joins. Section five is the discipline: how to prove your model is right before anyone sees a dashboard. Keep the lab in mind throughout; every demo today is something you repeat yourself in the lab."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Two layers, three ways to combine",
+      "kicker": "Logical vs physical, and relationship vs join vs blend",
+      "notes": "In Level 1 Module 2 you learned that the Data Source page has two layers and that relationships are the default. Many students leave Level 1 able to use the layers without being able to say exactly what each one does. We fix that now, because the rest of the module depends on precise language. By the end of this section you should be able to say, in one sentence each, what a relationship, a join and a blend do to your rows, and choose among them with a decision tree rather than habit."
+    },
+    {
+      "type": "diagram_layers",
+      "title": "The two layers of a Tableau data source",
+      "layers": [
+        {
+          "label": "Worksheet",
+          "items": [
+            "Fields from any logical table",
+            "Tableau writes the query per viz",
+            "Only tables you use are queried"
+          ]
+        },
+        {
+          "label": "Logical layer",
+          "items": [
+            "Tables joined by relationships (noodles)",
+            "Each table keeps its own grain",
+            "Sales, Products, Stores, Customers, Dates"
+          ]
+        },
+        {
+          "label": "Physical layer",
+          "items": [
+            "Joins and unions inside one logical table",
+            "Rows are merged at connect time",
+            "Sales = wildcard union of 58 files"
+          ]
+        },
+        {
+          "label": "Connections",
+          "items": [
+            "Text files, Excel, databases",
+            "One data source can hold several connections",
+            "L1-core and L2-analyst folders"
+          ]
+        }
+      ],
+      "notes": "Read this from the bottom. Connections are where the bytes live: in our case text files in two folders. The physical layer is what you see when you double-click a logical table: joins and unions that are applied when the data is read, so the result is one flat table with one fixed grain. Our Sales table is a physical union of 58 monthly files; it has 169,502 rows and always will. The logical layer is the canvas with the noodles. Each box is a logical table with its own grain, and relationships describe how they could be combined without actually combining them. Above that sits the worksheet. When you drop fields on shelves, Tableau looks at which logical tables those fields come from and writes a query that joins only those tables, at the right level of detail. That last point, that the query is written per viz, is the single idea that makes relationships different from joins and it will come back in every section today."
+    },
+    {
+      "type": "cards",
+      "title": "Three ways to combine tables",
+      "cards": [
+        {
+          "icon": "FaProjectDiagram",
+          "heading": "Relationship",
+          "text": "Logical layer. A contract between tables. Joins are built per viz, so no duplication and no dropped rows."
+        },
+        {
+          "icon": "BiGitMerge",
+          "heading": "Join",
+          "text": "Physical layer. Rows are merged once, into one flat table with one grain. Fast and predictable, but duplicates or drops rows."
+        },
+        {
+          "icon": "FaPaperclip",
+          "heading": "Blend",
+          "text": "Two separate data sources linked in the view. Each is aggregated first, then matched on linking fields. Always left-join shaped."
+        }
+      ],
+      "notes": "Three mechanisms, three places. A relationship lives in the logical layer and is best thought of as a contract: Sales and Products can be matched on Product ID, cardinality many to one, and that is all Tableau stores. Nothing is merged until a viz needs it. A join lives in the physical layer and merges rows immediately; the result is a single flat table with a single grain, and if the keys match more than once you get duplicate rows, while an inner join quietly drops rows that fail to match. A blend is different again: it works across two data sources, which could be two different databases. Each data source is aggregated separately to the level of the view and the results are matched on linking fields, which is why a blend behaves like a left join from the primary source to the secondary. Keep these three sentences in your head; the decision tree on the next slide uses them."
+    },
+    {
+      "type": "steps",
+      "title": "Decision tree: which one do I use?",
+      "steps": [
+        {
+          "heading": "Same data source?",
+          "text": "If the tables live in different data sources and cannot be brought together, blend. Otherwise continue."
+        },
+        {
+          "heading": "Same grain, same keys?",
+          "text": "Two tables that describe the same row (Stores and Stores with Managers): a physical join is fine."
+        },
+        {
+          "heading": "Different grain?",
+          "text": "Order lines vs monthly targets vs month-end snapshots: use a relationship. Never join across grains."
+        },
+        {
+          "heading": "Need row-level logic?",
+          "text": "A calc that needs both tables' columns on one row (Refund minus Line Total) needs a join or an LOD."
+        },
+        {
+          "heading": "Default",
+          "text": "When in doubt, relate. You can always open the physical layer later; undoing a join is harder."
+        }
+      ],
+      "notes": "Walk the tree with Marcus's tables. Returns: same data source, different grain from Sales because not every order line is returned, so relate. Targets: store by category by month, a completely different grain, so relate, and never join, for reasons we quantify in section three. Inventory snapshots: month-end grain, relate. Employees: a dimension describing people who work at a store; it relates to Stores on Store ID. Stores with Managers, on the other hand, has exactly one row per store, the same grain as Stores, so if you wanted the manager column you could join it physically inside the Stores logical table and nothing would duplicate. The fourth step is the exception people forget: if you need a row-level calculation that reads columns from two tables, relationships cannot do it, because the two tables never sit on one row. You either join, or you wait for Level of Detail expressions in Module 3. The default is to relate."
+    },
+    {
+      "type": "table",
+      "title": "Relationship vs join vs blend",
+      "headers": [
+        "",
+        "Relationship",
+        "Join",
+        "Blend"
+      ],
+      "rows": [
+        [
+          "Where",
+          "Logical layer",
+          "Physical layer",
+          "Worksheet (two sources)"
+        ],
+        [
+          "When combined",
+          "At query time, per viz",
+          "At connect / extract time",
+          "After each source aggregates"
+        ],
+        [
+          "Grain",
+          "Each table keeps its own",
+          "One flat grain",
+          "Each source keeps its own"
+        ],
+        [
+          "Duplication risk",
+          "None",
+          "Yes, on many-to-many keys",
+          "None, but secondary is left-joined"
+        ],
+        [
+          "Unmatched rows",
+          "Kept, shown as Null",
+          "Depends on join type",
+          "Primary kept; secondary Null"
+        ],
+        [
+          "Row-level calcs across tables",
+          "No",
+          "Yes",
+          "No (aggregates only)"
+        ],
+        [
+          "Cross-database",
+          "Yes, same data source",
+          "Yes, cross-database join",
+          "Yes, by design"
+        ]
+      ],
+      "caption": "Default to the first column; use the others when the table tells you to.",
+      "notes": "This table is the reference version of the decision tree; students should screenshot it. Two rows deserve emphasis. Duplication risk: a relationship cannot duplicate because Tableau aggregates each table to the view's level of detail before matching, which we will see in the generated SQL. A join on a key that repeats on both sides multiplies rows, and a blend never duplicates but can only bring in aggregates. Unmatched rows: relationships keep everything and show Null for the side with no match, which is why a Sales table related to a Returns table still reports 169,502 lines; an inner join would drop lines without a return and report 12,937. Note the cross-database row: a single Tableau data source can hold connections to a CSV folder and a SQL Server database at once, and you can either relate or join across them. Blending is the only option when the two sources must stay separate data sources, for example a published data source on Tableau Cloud and a local spreadsheet."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus gives you Targets at store × category × month and Sales at order-line grain. Which approach keeps SUM(Line Total) and SUM(Target Revenue) both correct in one view?",
+      "options": [
+        "Inner join Sales to Targets on Store ID, Category and month",
+        "Left join Targets to Sales so no target is lost",
+        "Relate the two tables through shared dimensions (Stores, Category, Dates)",
+        "Blend Sales as secondary onto Targets"
+      ],
+      "answer": 2,
+      "explanation": "Different grains call for a relationship. Tableau aggregates each table separately and matches at the view's level of detail. Either join multiplies one side; a blend would only work in one direction and only with aggregates.",
+      "notes": "Give the class thirty seconds. Most students who choose a join pick the inner join because it 'only keeps matches'; the point to make is that matching is the problem, not the dropping. Every order line in July 2025 for Water Sports at WEB matches the same single target row, so the target is repeated once per line. The relationship answer is correct because the view, say Year, is the level at which both tables are aggregated and then matched."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Multi-fact relationships",
+      "kicker": "Several fact tables, shared dimensions, no joins (Tableau 2024.2+)",
+      "notes": "Until Tableau 2024.2 the logical layer was a tree: one root table, and every other table had to hang off it in a single chain. That meant a second fact table such as Returns had to relate to Sales directly, which worked for Returns because it has an Order Line ID, but not for Targets, which shares nothing with an individual order line. Tableau 2024.2 introduced multi-fact relationships: several base tables, each the root of its own tree, sharing dimension tables. Every number in this section is reproduced in the lab, and the lab marks which steps need 2024.2 or later. Tableau Public updates automatically, so Public students have it."
+    },
+    {
+      "type": "bullets",
+      "title": "What changed in 2024.2",
+      "bullets": [
+        "Base tables: a logical table with no incoming relationship; a model can have several",
+        "Shared dimension: related to two or more base tables (Stores, Products, Dates)",
+        "Unshared dimension: related to only one base table (Customers → Sales only)",
+        "Dimension tables can chain: Products → Category, so Category is shared too",
+        "No cycles: a table cannot be reached from a base table by two different paths",
+        "Hover a table on the canvas to see which base tables it is related to"
+      ],
+      "callout": {
+        "heading": "Vocabulary check",
+        "text": "Fact tables become base tables. Dimension tables are shared or unshared. The words matter when Tableau shows an asterisk.",
+        "icon": "FaBook"
+      },
+      "notes": "Define each term slowly because the error messages and the asterisk behaviour use them. A base table is simply a logical table that nothing points into; in Marcus's model, Sales, Returns, Targets and Inventory are all base tables. A shared dimension is one that two or more base tables relate to: Stores is related to all four, Products to Sales, Returns and Inventory, Dates to all four. Customers is unshared because only Sales and Returns use it; in our model Returns does carry a Customer ID, so Customers is actually shared by those two. Dimension tables can chain: Products relates to a tiny Category table, and Targets relates to that same Category table, which is how a store-by-category target meets an order line. The one rule Tableau enforces is no cycles: Tableau must be able to find exactly one path from a base table to every table it relates to, otherwise it refuses the relationship with a message about creating a cycle. Finally, hovering a table on the canvas highlights the base tables it is related to, which is the fastest way to check your shape."
+    },
+    {
+      "type": "diagram_star",
+      "title": "Marcus's multi-fact model",
+      "center": {
+        "label": "Stores · Products · Dates",
+        "text": "Shared dimensions"
+      },
+      "satellites": [
+        {
+          "label": "Sales",
+          "text": "169,502 order lines"
+        },
+        {
+          "label": "Returns",
+          "text": "12,937 returns"
+        },
+        {
+          "label": "Targets",
+          "text": "16,800 store × category × month"
+        },
+        {
+          "label": "Inventory",
+          "text": "147,320 month-end snapshots"
+        },
+        {
+          "label": "Employees",
+          "text": "255 people → Stores only"
+        }
+      ],
+      "caption": "Four base tables share three dimensions. Customers is shared by Sales and Returns; Category sits behind Products and Targets.",
+      "notes": "This is the shape you build in the lab, drawn with the shared dimensions in the middle because that is the mental model: facts around the outside, each measured at its own grain, dimensions in the middle doing the slicing. Sales is the Level 1 union of 58 files. Returns has one row per return, 12,937 of them, and carries Product ID, Store ID, Customer ID and Return Date, so it relates to the same dimensions Sales does. Targets has 16,800 rows: 40 stores times 7 categories times 60 months from January 2022 to December 2026. It relates to Stores on Store ID, to Dates on Target Date, and to Category. Inventory has 147,320 rows: 2,540 store-product combinations times 58 month-end snapshots, related to Stores, Products and Dates. Employees is a dimension, not a fact; it relates to Stores and nothing else. Notice what is not on the slide: no noodle between any two facts. Sales and Returns are never directly related in this model even though they could be on Order Line ID; they meet through the dimensions."
+    },
+    {
+      "type": "cards",
+      "title": "How unrelated fields behave in a viz",
+      "cards": [
+        {
+          "icon": "FaCheck",
+          "heading": "Related",
+          "text": "Category from Products with SUM(Line Total): Tableau joins through the shared path and slices normally."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Unrelated measure",
+          "text": "Subcategory (Products) with SUM(Target Revenue): no path. The measure is not split; one value repeats or the header shows *."
+        },
+        {
+          "icon": "FaQuestionCircle",
+          "heading": "Unrelated dimensions",
+          "text": "Two dimensions with no base table in common: Tableau does not cross-join them; the unrelated rows appear as blank or asterisk."
+        },
+        {
+          "icon": "FaLightbulb",
+          "heading": "Fix",
+          "text": "Slice both facts with a field from a shared table: Category from the Category table splits Sales and Targets; Products.Category cannot."
+        }
+      ],
+      "notes": "This is the behaviour students find most surprising, so it is in the lab as a deliberate experiment. Tableau only ever combines fields it can connect through the relationship graph. If a dimension and a measure share at least one base table path, you get a normal sliced result. If they do not, Tableau refuses to invent a join: the measure is shown at the level Tableau can compute, which means it is not broken down by the unrelated dimension, and Tableau marks the situation with an asterisk in the header or a blank where a value would be meaningless. Exact rendering varies slightly by version, so in the lab you observe rather than memorise. The practical consequence is about where you pick a field from. Subcategory lives only in Products, and Targets has no Subcategory, so Subcategory can never slice Target Revenue. Category appears in Products and in Targets, but those are two different columns; only the Category lookup table, related to both, slices both facts. That is the whole reason the lab has you build a seven-row CSV."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: adding Returns as a second base table",
+      "steps": [
+        "Open the Data Source tab of Meridian-L1-Capstone; add a connection to returns.csv",
+        "Drag returns.csv onto Products: Tableau proposes ProductID = ProductID",
+        "Drag the Returns table onto Stores, Customers and Dates to add the other three relationships",
+        "Set each to Many (Returns) to One, Some records match",
+        "Hover Returns: the canvas highlights it as a base table",
+        "New sheet: Returns (Count) = 12,937; add Sales (Count) = 169,502",
+        "Add Category from Products: both counts split; compute COUNT(Returns)/COUNT(Sales)"
+      ],
+      "watch_for": [
+        "The first drop onto Products, not onto Sales, is what makes Returns a base table",
+        "Dates needs a manual pair: Return Date = Date",
+        "Sales (Count) stays 169,502 after Returns is added",
+        "Footwear return rate 15.49%, Apparel 13.65%"
+      ],
+      "notes": "Perform this slowly; the lab repeats it step for step. The critical move is the first drop. If you drop returns.csv onto Sales, Tableau proposes Order Line ID and Returns becomes a child of Sales in a single tree, which also works but is the Level 1 shape. Dropping onto Products instead makes Products shared between Sales and Returns, and Returns becomes a second base table. Then add the other relationships by dragging the Returns table that is already on the canvas onto Stores, Customers and Dates in turn; each drop opens the relationship editor. For Dates you choose Return Date on the left and Date on the right. Then the proof: a sheet with both table counts shows 12,937 and 169,502, and adding Category from Products splits both because Products is shared. Divide them and you get the return rate by category, Footwear 15.49 percent and Apparel 13.65 percent, both well above the overall 7.63 percent, which is Tomás's long-standing complaint about sizing."
+    },
+    {
+      "type": "quiz",
+      "question": "In a multi-fact model, Subcategory (Products) is placed on Rows with SUM(Target Revenue). Targets relates to Stores, Dates and a Category table but not to Products. What do you see?",
+      "options": [
+        "Target Revenue correctly split by Subcategory via Category",
+        "A cross join: every Subcategory repeated for every target",
+        "Target Revenue not split; an asterisk or blank marks the unrelated combination",
+        "An error: fields from unrelated tables cannot be used together"
+      ],
+      "answer": 2,
+      "explanation": "There is no relationship path from Products to Targets, so Tableau cannot break Target Revenue down by Subcategory. It shows the unrelated combination with an asterisk or blank rather than guessing.",
+      "notes": "Students often pick option A because Category feels like it should carry through, but the Category table is related to Products and to Targets as two separate relationships; Subcategory is a Products column and Targets has nothing at that grain. Option D is the pre-2024.2 world, where Tableau would have shown an error or refused the drop. Point out that the fix is not to add a noodle from Products to Targets, which would create a cycle through Category; the fix is to ask the question at a grain both facts share."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Performance options and the queries they produce",
+      "kicker": "Cardinality, referential integrity, context-aware joins, the grain problem",
+      "notes": "Relationships are a contract, and the Performance Options in the relationship editor are the fine print. They do not change your numbers when set correctly; they change how much work Tableau does to get them. This section shows the SQL Tableau writes under different settings, explains why Tableau only joins the tables a viz actually uses, and then quantifies the grain problem with Marcus's Targets table. Keep the arithmetic slide; it is the best argument you will ever have against a careless join."
+    },
+    {
+      "type": "compare",
+      "title": "Cardinality and referential integrity",
+      "left_heading": "Default: Many to Many, Some records match",
+      "right_heading": "Tuned: Many to One, All records match",
+      "rows": [
+        [
+          "Assumption",
+          "Keys may repeat on both sides; some may not match",
+          "Keys unique on the One side; every Many row has a match"
+        ],
+        [
+          "Pre-aggregation",
+          "Each table aggregated in a subquery before joining",
+          "Can join directly; no subquery needed"
+        ],
+        [
+          "Join type",
+          "Outer joins to keep unmatched rows",
+          "Inner joins allowed"
+        ],
+        [
+          "Risk if wrong",
+          "None; always correct, slower",
+          "Dropped rows or wrong totals if the promise is false"
+        ],
+        [
+          "Meridian setting",
+          "Use when unsure",
+          "Many to One; keep Some records match"
+        ]
+      ],
+      "notes": "Cardinality tells Tableau whether a key can repeat on each side. Referential integrity tells Tableau whether every row on one side has a match on the other. Tableau uses both to decide how to write the query. Under the defaults, Tableau trusts nothing: it aggregates each table to the view's level of detail in its own subquery, then joins the aggregates with an outer join so unmatched rows survive as Null. That is always correct, and on files and extracts it is fast enough that you may never notice the cost. When you promise Many to One and All records match, Tableau can skip the subquery and use an inner join, which is faster on a live database. The catch is that Tableau believes you. If you promise All records match and some Sales rows carry a Store ID that is not in Stores, those rows vanish from any viz that touches Stores. Our data is clean and every key matches, but the course standard is Many to One with Some records match: the correct cardinality, which is the bigger performance win, and no promise about matching that a future data load could break."
+    },
+    {
+      "type": "code",
+      "title": "The SQL behind a relationship (simplified)",
+      "language": "SQL",
+      "code": "-- Viz: SUM(Line Total) only. Products never queried.\nSELECT SUM(s.LineTotal) FROM Sales s;\n\n-- Viz: Category x SUM(Line Total), Many to One\nSELECT p.Category, SUM(s.LineTotal)\nFROM Sales s LEFT JOIN Products p\n  ON s.ProductID = p.ProductID\nGROUP BY p.Category;\n\n-- Viz: Year x SUM(Line Total) x SUM(TargetRevenue)\n-- Each fact aggregated to Year FIRST, then matched\nSELECT d.Year, sa.rev, ta.tgt FROM Dates d\n LEFT JOIN (SELECT ... GROUP BY Year) sa ON ...\n LEFT JOIN (SELECT ... GROUP BY Year) ta ON ...",
+      "explain": [
+        "Only tables used in the viz appear in the query",
+        "Many to One lets Tableau join Sales to Products directly",
+        "Two facts are aggregated separately, then matched on the dimension",
+        "This is why relationships never multiply a measure"
+      ],
+      "caption": "Illustrative shape, not Tableau's exact text. See it yourself with Help → Settings and Performance → Start Performance Recording.",
+      "notes": "Three queries for three views, written in a simplified form so the shape is visible. The first is the most important: a view with only Sales fields queries only Sales. Products, Stores and the other tables are not joined, so adding twenty dimension tables to a model costs nothing for views that do not use them. This is what Tableau calls context-aware joins, and it is impossible with a physical join, where the merged table is read whether you need its columns or not. The second query shows a normal dimension slice: with Many to One set, Tableau joins Sales to Products in one pass. The third is the multi-fact case. Sales and Targets are each aggregated to Year in their own subquery, then the two aggregates are matched on Year through Dates. Nothing is multiplied because the match happens after aggregation, at one row per year. You can watch Tableau's actual queries with the Performance Recorder, which Module 10 covers in depth."
+    },
+    {
+      "type": "bullets",
+      "title": "Context-aware joins in practice",
+      "bullets": [
+        "Tableau joins only the logical tables whose fields are on the viz, filters or marks",
+        "Adding a dimension table to the model does not slow down views that ignore it",
+        "A filter on Region brings Stores into the query even if no Stores field is shown",
+        "Unrelated base tables are never joined to each other, only to shared dimensions",
+        "Hide unused fields and keep the model lean anyway: Data pane clutter is real",
+        "Physical joins cannot do this: the merged table is read in full every time"
+      ],
+      "icon": "FaBolt",
+      "notes": "A few consequences of context-aware joins worth saying out loud. First, model generously: if Marcus wants Employees in the model for one headcount sheet, adding it costs the revenue sheets nothing. Second, anything that touches a table pulls it in, including a filter or a field on the Detail or Tooltip shelf, so a slow sheet with a Region filter is querying Stores even though you see no Stores column; this matters when you tune in Module 10. Third, in a multi-fact model the base tables are joined to dimensions, never to each other; Sales and Returns meet through Products or Dates, not through a Sales-to-Returns join, so a view with Returns (Count) and Sales (Count) by Category is two aggregates matched on Category. Fourth, context-aware does not mean tidy: hidden fields still make the Data pane easier for the next analyst, and Tableau excludes hidden fields from extracts, which keeps the hyper file smaller."
+    },
+    {
+      "type": "table",
+      "title": "The grain problem: what a join to Targets would do",
+      "headers": [
+        "Cell (store, category, month)",
+        "Sales lines",
+        "Target (one row)",
+        "Target after join",
+        "Inflation"
+      ],
+      "rows": [
+        [
+          "S001, Camping, Jan 2022",
+          "2",
+          "$347",
+          "2 × 347 = $694",
+          "2×"
+        ],
+        [
+          "WEB, Water Sports, Jul 2025",
+          "439",
+          "$388,274",
+          "439 × 388,274 = $170,452,286",
+          "439×"
+        ],
+        [
+          "All cells, all years",
+          "169,502",
+          "$57,267,737",
+          "$5,616,111,731",
+          "98×"
+        ],
+        [
+          "Cells with a target but no sales",
+          "0",
+          "1,531 rows",
+          "Dropped by an inner join",
+          "lost"
+        ]
+      ],
+      "caption": "Computed with pandas: Sales joined to Targets on StoreID, Category and month of OrderDate. The relationship version reports $57,267,737.",
+      "notes": "Here is the arithmetic that ends the argument. Targets has one row per store, category and month. Sales has one row per order line. Join them on store, category and month, and every order line in a cell picks up that cell's target. S001 sold two Camping lines in January 2022 against a target of 347 dollars; after the join, SUM of Target Revenue for that cell is 694 dollars, double. WEB sold 439 Water Sports lines in July 2025 against a 388,274 dollar target; the join reports 170 million dollars, 439 times too much. Across the whole table the total target becomes 5.6 billion dollars against a true 57.3 million, 98 times inflated, and the inflation is not even consistent, so you cannot divide it away. Meanwhile an inner join drops the 1,531 store-category-months that had a target but no sales, including every month from November 2026 onward, so you also lose the forward-looking targets Marcus cares about. A relationship reports 57,267,737 dollars and keeps all 16,800 target rows. The lab asks you to look at this table, not rebuild it; a stretch goal lets you reproduce the first row."
+    },
+    {
+      "type": "big_idea",
+      "text": "A join asks which rows go together. A relationship asks at what level the tables agree. Facts of different grain agree only at a dimension.",
+      "attribution": "Course mantra for Level 2",
+      "notes": "Pause on this. Every mistake with multi-fact data comes from trying to line up rows that do not have a one-to-one meaning. An order line and a monthly target do not go together as rows; there is no sensible row that contains both. They agree at Store, at Category, at Month, and at anything above those. Relationships are Tableau's way of letting you ask questions only at the levels where the answer exists. When you find yourself writing a join between two fact tables, stop and ask what single row the result would represent. If you cannot answer, relate instead."
+    },
+    {
+      "type": "quiz",
+      "question": "You set the Sales–Stores relationship to Many to One with referential integrity 'All records match'. Later a new file adds sales for store S040, which is not yet in stores.csv. What happens?",
+      "options": [
+        "Tableau adds a Null store row automatically",
+        "Those sales disappear from any viz that uses a Stores field",
+        "Tableau shows an error on the Data Source page",
+        "Nothing; referential integrity only affects speed"
+      ],
+      "answer": 1,
+      "explanation": "'All records match' lets Tableau use inner joins. Rows with no matching Store are dropped from views that join to Stores. With 'Some records match' they would appear under a Null store instead.",
+      "notes": "This is the trap in the Tuned column of the compare slide. The setting is a promise, and Tableau optimises on the promise rather than checking it. Students who answer D have absorbed 'performance options do not change results', which is true only when the options are truthful. The course standard of Many to One plus Some records match is the compromise: the cardinality is checkable by eye on the key, and the referential integrity default costs little on extracts."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Blending and cross-database joins",
+      "kicker": "The older tools, and when they still earn their place",
+      "notes": "Before relationships existed, Tableau analysts combined different-grain data with data blending, and many published workbooks still do. Blending has not been removed, and there are situations where it is the only option, so you need to read it, fix it and occasionally build it. We also look at cross-database joins, which put tables from two connections into one data source. Marcus's budget spreadsheet is the blend example: it arrives as a separate file that Finance updates on its own schedule, and the team wants it kept as a separate data source."
+    },
+    {
+      "type": "cards",
+      "title": "Data blending in four ideas",
+      "cards": [
+        {
+          "icon": "FaDatabase",
+          "heading": "Primary and secondary",
+          "text": "The first data source used on a sheet is primary (blue check). Any other source on that sheet is secondary (orange check)."
+        },
+        {
+          "icon": "FaPaperclip",
+          "heading": "Linking fields",
+          "text": "Fields with the same name link automatically; the paperclip icon shows the link is active. Data → Edit Blend Relationships for custom links."
+        },
+        {
+          "icon": "FaCalculator",
+          "heading": "Aggregate, then blend",
+          "text": "Each source is queried and aggregated separately, then matched on the linking fields at the view's level of detail."
+        },
+        {
+          "icon": "FaExchangeAlt",
+          "heading": "Left-join shape",
+          "text": "Every primary row is kept; secondary rows with no match are Null. Secondary dimensions arrive as ATTR, not as headers."
+        }
+      ],
+      "notes": "Four ideas carry everything about blending. Primary and secondary are decided per worksheet, by whichever data source you use first on that sheet; the Data pane marks the primary with a blue check and the secondary with orange. Linking fields are how the two aggregates are matched: Tableau links fields with identical names automatically and shows an orange paperclip beside the linking field in the secondary source's Data pane; click the paperclip to turn a link on or off, and use Data, Edit Blend Relationships when names differ, for example Store ID versus StoreID. Third, aggregation happens before the blend: Tableau runs one query per source, each grouped by the linking fields that are in the view, and then matches the results. That is why a blend can never duplicate rows and also why you cannot write a row-level calculation across the two sources. Fourth, the result is left-join shaped: primary rows are all kept, secondary values that have no match show as Null, and a dimension pulled from the secondary source comes through as ATTR with an asterisk if it is not unique within the linking fields."
+    },
+    {
+      "type": "two_column",
+      "title": "When to blend, when to relate",
+      "left": {
+        "heading": "Blend when",
+        "bullets": [
+          "The sources must stay separate (a published data source plus a local file)",
+          "You only need aggregates from the secondary source",
+          "Cube or OLAP sources that cannot be joined",
+          "Quick one-sheet comparison against a reference file",
+          "Legacy workbooks you are maintaining"
+        ]
+      },
+      "right": {
+        "heading": "Relate instead when",
+        "bullets": [
+          "Both tables can live in one data source",
+          "You need dimensions from the second table as headers",
+          "Several facts share several dimensions",
+          "The combination will be reused across many sheets",
+          "You want one extract to refresh"
+        ]
+      },
+      "notes": "The honest summary: blending is a per-sheet patch, relationships are a model. Blend when the two sources genuinely cannot be in one data source. The common case is a certified, published data source on Tableau Cloud that you are not allowed to modify, plus a spreadsheet of targets or budgets that lives on your laptop; a blend lets you compare them without republishing anything. Blend when a cube source is involved, since cubes cannot be joined or related. Blend for a quick one-sheet check. Relate in every other case, and especially when you need the second table's dimensions as proper headers, when more than one fact is involved, or when the same combination appears on many sheets, because a blend has to be configured on each sheet and each one can be configured differently, which is a maintenance burden. In the lab you build one blend for Marcus's 2026 budget file and leave it as a single sheet, which is exactly the right scope for a blend."
+    },
+    {
+      "type": "bullets",
+      "title": "Cross-database joins and relationships",
+      "bullets": [
+        "One data source, several connections: click Add next to Connections",
+        "Drag a table from the second connection onto the canvas: relate or join",
+        "Tableau fetches both sides and combines them in its own engine, or in Hyper if you extract",
+        "Watch types: StoreID text in one source and a number in the other will not match",
+        "Not every connector supports it: cubes and some web connectors are excluded",
+        "Our course does this in Module 2: SQLite tables plus CSV files in one source"
+      ],
+      "callout": {
+        "heading": "Cross-database vs blend",
+        "text": "Cross-database puts both sources inside one data source, so you get full relationships. A blend keeps two data sources and only matches aggregates.",
+        "icon": "FaPlug"
+      },
+      "notes": "A cross-database join or relationship is just the Data Source page with more than one connection. You already did a version of it in Level 1 Module 2, where the union connection and the dimension-table connection were separate connections in one data source. Add a connection, choose a connector, and the new tables appear in the left pane under their connection; drag one onto the canvas to relate it, or into a physical layer to join it. Tableau pulls the required rows from each side and combines them itself, which is slower than a join inside one database but fine at Meridian scale, and once you extract, Hyper holds everything. Two practical warnings. Data types must agree; a Store ID stored as text in one source and as a number in another silently matches nothing, and the fix is to change the type on the Data Source page. And cross-database is not available for every connector; cube sources in particular are excluded, which is one of the reasons blending survives. The lab stays with files, and Module 2 brings in the SQLite database."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: blending the 2026 budget onto store revenue",
+      "steps": [
+        "Data → New Data Source → store_budget_2026_wide.csv",
+        "Select the twelve Budget columns in the grid; Pivot; rename to Month and Budget",
+        "Rename StoreID to Store ID so it links automatically; name the source Store Budget 2026",
+        "On a new sheet from Meridian Sales: Store ID on Rows, SUM(Line Total), filter Year 2026",
+        "Switch to Store Budget 2026 in the Data pane: Store ID shows an orange paperclip",
+        "Drag Budget onto the view; it arrives as SUM(Budget) with an orange check",
+        "Check S001: 134,965.97 revenue against 1,528,000 budget"
+      ],
+      "watch_for": [
+        "Blue check on Meridian Sales, orange on Store Budget 2026",
+        "The paperclip must be active, not greyed out",
+        "480 rows after the pivot (40 stores × 12 months)",
+        "Totals: $10,757,140.20 revenue vs $50,881,000 budget"
+      ],
+      "notes": "The budget file is the wide messy file from Level 1 Module 3, one column per month, so the first job is to pivot it to 480 rows of Store ID, Month and Budget. Renaming StoreID to Store ID is the small trick that makes the blend automatic, because Tableau links fields by identical name. The sheet begins from Meridian Sales so that it becomes the primary source; stores on rows, 2026 revenue as the measure. When you click the Store Budget 2026 source in the Data pane, Store ID shows an orange paperclip, meaning Tableau will link on it. Dropping Budget then runs a second query against the budget source, grouped by Store ID, and matches it to the primary aggregate. S001 shows 134,965.97 dollars of 2026 revenue against a budget of 1,528,000. The budget file is a planted exercise file, not a calibrated plan, so attainment is around 10 percent for stores and 400 percent for WEB; the point is the mechanics, and Marcus's real targets live in the Targets table."
+    },
+    {
+      "type": "quiz",
+      "question": "On a blended sheet you drag Region from the secondary data source onto Rows. Instead of headers you see ATTR(Region) with an asterisk in some cells. Why?",
+      "options": [
+        "Region is misspelt in one source",
+        "Secondary dimensions arrive aggregated; when a linking-field group has more than one Region value Tableau shows *",
+        "Blends cannot use dimensions at all",
+        "The paperclip is turned off"
+      ],
+      "answer": 1,
+      "explanation": "Blends aggregate the secondary source to the primary's level of detail. A dimension from the secondary comes through as ATTR, and ATTR shows * when the group contains more than one value.",
+      "notes": "The asterisk in a blend and the asterisk in a multi-fact relationship come from the same place: Tableau was asked for one value and found several. In a blend, the fix is to add the linking field that makes Region unique to the view, or to blend the other way round so the table with Region is primary. Option D is a plausible distractor: with the paperclip off, you would see a single repeated total, not an asterisk."
+    },
+    {
+      "type": "section",
+      "number": 5,
+      "title": "Verify, interpret, document",
+      "kicker": "Prove the model is right before anyone sees a dashboard",
+      "notes": "Every modelling choice today can be checked with three habits: look at the rows, count the rows, and compare to a known number. This closing section gives you a verification routine, a table of what each measure means in each fact table, and the naming and documentation conventions the rest of Level 2 assumes. The lab finishes with these steps and Module 2 opens the file expecting them to have been done."
+    },
+    {
+      "type": "steps",
+      "title": "The verification routine",
+      "steps": [
+        {
+          "heading": "View Data",
+          "text": "Right-click a logical table on the canvas → View Data, or the grid icon on a sheet. Look at real rows and keys."
+        },
+        {
+          "heading": "COUNT sheet",
+          "text": "Double-click every Table (Count) field onto one text table. Each must equal its file's row count."
+        },
+        {
+          "heading": "Known totals",
+          "text": "SUM(Line Total) = $50,613,219.96 before and after every new table. If it moved, something joined."
+        },
+        {
+          "heading": "Cross-fact check",
+          "text": "One sheet with a measure from each fact by a shared dimension. Nulls and asterisks tell you about paths."
+        },
+        {
+          "heading": "Reference numbers",
+          "text": "Compare to REFERENCE_NUMBERS.md: Returns 12,937, refunds $2,828,135.51, 2025 attainment 93.93%."
+        }
+      ],
+      "notes": "Make this a ritual. View Data shows you the actual rows of a logical table or of the marks behind a viz, and it is where you confirm that Target Date really is the first of the month and that Store ID in Returns looks like Store ID in Stores. The COUNT sheet is the Level 1 trick promoted to a rule: every logical table gets a Count field, and dropping all of them on one text table gives you a row-count audit in ten seconds; Sales 169,502, Returns 12,937, Targets 16,800, Inventory 147,320, Employees 255, and the Level 1 dimensions. The known-total check is the one that catches joins: revenue must read 50,613,219.96 after every change, because relationships cannot change it and joins almost always do. The cross-fact sheet tests paths: Category from the Category table against SUM of Line Total, SUM of Target Revenue and Returns Count should give seven complete rows. Finally compare against the published reference numbers, which the lab quotes at every checkpoint."
+    },
+    {
+      "type": "stat",
+      "title": "Row counts you should be able to recite",
+      "stats": [
+        {
+          "value": "169,502",
+          "label": "Sales order lines (unchanged all day)"
+        },
+        {
+          "value": "12,937",
+          "label": "Returns; $2,828,135.51 refunded"
+        },
+        {
+          "value": "16,800",
+          "label": "Targets: 40 stores × 7 categories × 60 months"
+        },
+        {
+          "value": "147,320",
+          "label": "Inventory snapshots: 2,540 pairs × 58 month-ends"
+        }
+      ],
+      "caption": "Plus Employees 255, Products 343, Stores 40, Customers 24,000, Dates 1,826, Category 7.",
+      "notes": "These numbers are your smoke test. If Sales reads anything but 169,502, a join has happened somewhere. If Returns reads 12,937 but Returns Count by Category sums to more, a relationship has been drawn to the wrong table. Targets at 16,800 is exactly 40 times 7 times 60, which tells you the table is a complete grid including the 1,531 cells with no sales and the future months of November and December 2026. Inventory at 147,320 is 2,540 store-product pairs at each of 58 month-ends, and because every snapshot has the same 2,540 rows, a quick check is Inventory Count divided by the count of distinct Snapshot Dates. Have students write the six dimension counts in their notes too; the COUNT sheet in the lab shows all eleven at once."
+    },
+    {
+      "type": "table",
+      "title": "What a measure means in each fact",
+      "headers": [
+        "Table",
+        "Grain",
+        "SUM means",
+        "COUNT means",
+        "Additive over time?"
+      ],
+      "rows": [
+        [
+          "Sales",
+          "Order line",
+          "Revenue, cost, units",
+          "Order lines (orders need COUNTD)",
+          "Yes"
+        ],
+        [
+          "Returns",
+          "Return event",
+          "Refund $, returned units",
+          "Returns",
+          "Yes"
+        ],
+        [
+          "Targets",
+          "Store × category × month",
+          "Target $ for the cells in view",
+          "Target cells, not stores",
+          "Yes, but only to month and above"
+        ],
+        [
+          "Inventory",
+          "Store × product × month-end",
+          "Meaningless across snapshots",
+          "Snapshot rows",
+          "No: semi-additive, take the last"
+        ],
+        [
+          "Employees",
+          "Person",
+          "Nothing useful",
+          "Headcount",
+          "Not a fact"
+        ]
+      ],
+      "caption": "Semi-additive measures are solved with LOD or table calcs in Modules 3 and 5; today you only recognise them.",
+      "notes": "Measure semantics across facts is the exam-flavoured name for a simple question: when I write SUM, what am I adding up? In Sales, SUM of Line Total is revenue and COUNT is order lines; orders need COUNTD of Order ID because an order spans several lines. In Returns, SUM of Refund Amount is money refunded and COUNT is returns. Targets is additive but only at or above its grain: SUM of Target Revenue by year is fine, by store is fine, by day is not, because a monthly target has no daily meaning, and by Subcategory is impossible. Inventory is the dangerous one. Units On Hand is a snapshot; adding January's stock to February's stock gives a number nobody wants, the 9.9 million units you will see in the lab. The right answer is the value at the last snapshot in the period, 134,219 units at the end of October 2026, which needs a Level of Detail expression or a table calculation that Modules 3 and 5 teach. Today you recognise the trap and park it. Employees is a dimension in fact clothing: COUNT is headcount and nothing else aggregates."
+    },
+    {
+      "type": "bullets",
+      "title": "Naming and documenting the data source",
+      "bullets": [
+        "One data source, named for the business, not the file: Meridian Sales, not sales_all+",
+        "Logical tables with business names: Returns, Targets, Inventory, Employees, Category",
+        "Fields with spaces, no abbreviations: Target Revenue, Units On Hand, Snapshot Date",
+        "Hide technical fields: Path, Table Name, duplicate keys you do not need",
+        "Comment every calculated field: right-click → Default Properties → Comment",
+        "Save the data source as a .tdsx so Module 2 and the capstone can reuse it"
+      ],
+      "callout": {
+        "heading": "Marcus will read the Data pane",
+        "text": "Field names and comments show in tooltips on hover. Write them for the VP, not for yourself.",
+        "icon": "FaFileAlt"
+      },
+      "notes": "Documentation in Tableau mostly means naming, because the Data pane is the documentation most users ever see. Keep one data source named for the business area. Name logical tables as nouns a stakeholder would recognise; rename returns.csv to Returns the moment it lands. Name fields with spaces and full words, consistent with Level 1's conventions, so Target Revenue sits beside Line Total rather than TargetRevenue beside Line Total. Hide what nobody needs, which also shrinks the extract. Add a Comment to each calculated field through Default Properties; the comment appears in the tooltip when someone hovers the field, which is where Marcus will read it. Finally, save the data source as a packaged .tdsx as well as inside the workbook, because Module 2 and the Level 2 capstone open it, and Module 11 publishes it to Tableau Cloud. A short description of the model, the five base tables and their grains, belongs in the workbook's first sheet or a dashboard text object; the lab asks for exactly that."
+    },
+    {
+      "type": "quiz",
+      "question": "After adding Inventory to the model, a sheet shows SUM(Units On Hand) for 2026 = 1,810,662, yet the warehouse report says 134,219 units at the end of October. Which statement is correct?",
+      "options": [
+        "The relationship to Dates is wrong and duplicated rows",
+        "Units On Hand is semi-additive; SUM across ten month-end snapshots is meaningless and the last snapshot is the right figure",
+        "The CSV has duplicate rows that must be removed",
+        "Tableau requires an extract to aggregate snapshots correctly"
+      ],
+      "answer": 1,
+      "explanation": "Inventory is a snapshot fact. 1,810,662 is the sum of the ten 2026 month-end snapshots; the business figure is the last one, 134,219. Relationships did nothing wrong; the measure is simply not additive over time.",
+      "notes": "Students who have just learned to fear duplication reach for option A. Reassure them: the row count is 147,320, exactly the file, and no relationship has multiplied anything. The number is wrong because the question was wrong. Month-end stock is a balance, not a flow, and balances are not summed across periods. The lab shows the ten monthly values, which rise to 236,141 in June and fall to 134,219 in October, so SUM is roughly the average times ten. Module 3 solves this with a FIXED LOD on the maximum snapshot date."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 1: Marcus's four new tables",
+      "summary": "Extend Meridian Sales into a multi-fact model with Returns, Targets (via a Category table), Inventory and Employees, prove each step with counts and reference numbers, show what a join would have done, and blend the 2026 budget.",
+      "tasks": [
+        "Part A: relate Returns to Products, Stores, Customers, Dates; Return Rate by Category; the join experiment",
+        "Part B: build category.csv, relate Products → Category and Targets → Stores, Category, Dates; Attainment % by Year; the asterisk experiment",
+        "Part C: relate Inventory; naive SUM vs last snapshot",
+        "Part D: relate Employees; headcount by region",
+        "Part E: pivot and blend the 2026 budget with the paperclip",
+        "Verify with a COUNT sheet, document, save Meridian-L2-M01.twbx"
+      ],
+      "duration": "90 min",
+      "deliverable": "Meridian-L2-M01.twbx (+ Meridian Sales.tdsx)",
+      "files": "shared-data/data/L2-analyst and L1-core/messy",
+      "notes": "Hand off to the lab. The lab is written for Tableau Desktop 2024.2 or later and works in Tableau Public, which updates itself. Students who do not have the Level 1 capstone file follow tableau/level-2/starter/README.md, a twenty-minute rebuild of the data source and the core calculations. Every part ends with a checkpoint number from REFERENCE_NUMBERS or computed with a stated method, and the lab tells students exactly what a wrong number means. Remind them of the two experiments: the join experiment in Part A happens in a throwaway data source so it cannot damage the model, and the asterisk experiment in Part B is observational; they write down what they see. The deliverable is the chain file for Module 2, which expects Returns, Targets, Inventory, Employees and Category in the model."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Relationships are a contract; joins merge rows once; blends match aggregates across sources",
+        "Multi-fact models (2024.2+) have several base tables sharing dimensions; unrelated fields show * or blank",
+        "Cardinality and referential integrity change the query, and a false promise drops rows",
+        "Facts of different grain agree only at a dimension: a join to Targets inflates 98×",
+        "Verify with View Data, a COUNT sheet and known totals; name and comment everything"
+      ],
+      "notes": "Five takeaways. First, the three mechanisms and the one-sentence definition of each; if you can say them, you can choose between them. Second, multi-fact relationships are how Level 2 models Meridian: Sales, Returns, Targets and Inventory as base tables around Stores, Products, Dates and the small Category table, and the asterisk is Tableau telling you that you asked a question at a level where two tables do not agree. Third, performance options are promises that Tableau optimises on; keep Many to One and Some records match. Fourth, the grain problem, with the 98 times number as your permanent argument against joining facts. Fifth, the verification routine, which you will run at the end of every lab from now on. Module 2 takes the same tables into Tableau Prep Builder and cleans the raw versions of them."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau Help: The Tableau Data Model",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/datasource_datamodel.htm"
+        },
+        {
+          "label": "Tableau Help: Relate your data (multi-fact relationships)",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/relate_tables.htm"
+        },
+        {
+          "label": "Tableau Help: Optimize relationship queries using performance options",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/datasource_relationships_perfoptions.htm"
+        },
+        {
+          "label": "Tableau Help: Blend your data",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/multiple_connections.htm"
+        },
+        {
+          "label": "Tableau Help: Combine tables from different databases",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/joining_tables.htm"
+        }
+      ],
+      "notes": "Five pages of Tableau Help, all current for 2025 releases. The Data Model page is the canonical description of the logical and physical layers. Relate your data covers multi-fact relationships, base tables and shared dimensions, including the hover behaviour on the canvas and the rules about cycles. The performance options page explains cardinality and referential integrity with example queries, and is the source for the compare slide. Blend your data is the complete reference for primary and secondary sources and the paperclip. The joining page covers cross-database joins and lists the connectors that do not support them. Encourage students to read the first two before the lab; twenty minutes each."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 2, Tableau Prep Builder",
+      "text": "Tomás's raw product export and Priya's three regional customer files go through a Prep flow: clean, union, join to a category-manager lookup, aggregate to store × month and output three .hyper files. Desktop-only path provided.",
+      "notes": "Module 2 builds its Prep flow from the raw CSV files, then opens Meridian-L2-M01.twbx and adds the three Hyper outputs to it as extra data sources, so the multi-fact model you build today stays the backbone of the whole level. Prep's join uses its own seven-row category-manager lookup, the same seven categories as today's Category table. Install Tableau Prep Builder before the next session if you have a Creator licence; Public and Desktop-only students follow the alternative path with custom SQL and pivots. Save your work as Meridian-L2-M01.twbx and as Meridian Sales.tdsx."
+    }
+  ]
+}

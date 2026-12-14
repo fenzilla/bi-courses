@@ -1,0 +1,85 @@
+Module 09 lab formulas: Tableau calculated fields and Power BI DAX, in lab order.
+Tableau field names carry spaces (Line Total); Power BI names do not (Sales[LineTotal]).
+
+===================== PART A: Tableau =====================
+
+Margin %
+(SUM([Line Total]) - SUM([Line Cost])) / SUM([Line Total])
+
+Gross Margin
+SUM([Line Total]) - SUM([Line Cost])
+
+Online Share                      -- Tableau spelling of the Power BI CALCULATE pattern
+SUM(IF [Channel] = "Online" THEN [Line Total] END) / SUM([Line Total])
+
+YoY %                             -- table calc; Compute Using: Year of Order Date
+(ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1))
+/ ABS(LOOKUP(ZN(SUM([Line Total])), -1))
+
+Percent of Total                  -- what the quick table calc writes
+SUM([Line Total]) / TOTAL(SUM([Line Total]))
+-- Category Bar: compute using Table (down)
+-- Channel Mix: compute using Channel (each year sums to 100%)
+
+Revenue (All Years)               -- ignores dimension filters incl. the Year filter card
+{ FIXED : SUM([Line Total]) }
+
+Rolling 12M (stretch)             -- on a continuous-month axis
+WINDOW_SUM(SUM([Line Total]), -11, 0)
+
+Category Rank (stretch)
+RANK_DENSE(SUM([Line Total]))
+
+Number formats
+KPI Revenue / Gross Margin:  $#,##0,,"M"
+Margin %:                    Percentage, 2 decimals
+Online Share:                Percentage, 1 decimal
+
+Actions and objects
+Open Store Detail   Filter action · Source: Store Map · Run on: Menu · Target: Store Detail dashboard (all 4 sheets)
+                    Selected Fields: Store Name -> Store Name · Clearing: Show all values
+Navigation          "<- Executive Summary" Text Button on Store Detail -> Executive Summary
+Year filter card    From Revenue Trend · Multiple Values (list) · Apply to Worksheets: All Using This Data Source
+
+===================== PART B: Power BI =====================
+
+Region Selector = VALUES ( Stores[Region] )        -- calculated table, leave UNRELATED
+
+Selected Revenue =
+CALCULATE (
+    [Total Revenue],
+    TREATAS ( VALUES ( 'Region Selector'[Region] ), Stores[Region] )
+)
+
+Selected Share = DIVIDE ( [Selected Revenue], [Total Revenue] )
+
+-- Field parameter (Modeling > New parameter > Fields): Trend Measure
+--   Total Revenue, Order Count, Margin %   (tick "Add slicer to this page")
+
+-- Bookmarks: Show Map (Display only, Current page), Show Table (Display only, Current page),
+--            Reset view (Data ticked, Current page unticked)
+
+===================== Equivalents quoted in the lab (Power BI side) =====================
+
+Online Share = DIVIDE ( CALCULATE ( [Total Revenue], Stores[Channel] = "Online" ), [Total Revenue] )
+
+YoY % =
+VAR PY = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+RETURN DIVIDE ( [Total Revenue] - PY, PY )
+
+Rolling 12M =
+CALCULATE ( [Total Revenue], DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH ) )
+
+Category Rank = RANKX ( ALL ( Products[Category] ), [Total Revenue], , DESC, Dense )
+
+First Order Date (calculated column on Customers) = CALCULATE ( MIN ( Sales[OrderDate] ) )
+-- Tableau: { FIXED [Customer ID] : MIN([Order Date]) }
+
+===================== Checkpoint values =====================
+A1  $50,613,219.96 · $23,292,778.06 · 46.02% · 108,695 · 43.2%
+A2  YoY 14.13% · 11.73% · 12.90% · -8.96%; 2025 = $11,815,659.61; Jul 2026 $1,667,118.48
+A3  Water Sports 39.20%; Online 36.0% (2022) -> 49.0% (2026); 45.7% in 2025
+A4  39 marks; Grand Rapids $823,480.17; Portland ME $242,526.19
+A5  2025: $11,815,659.61 · $5,445,304.14 · 46.09% · 25,485 · 45.7%; All Years $50,613,219.96; Grand Rapids 1,758 orders
+B   Water Sports selected $12,044,536.64 (60.7%); Camping $4,635,498.10 (62.0%); Orders 2025 = 25,485
+C   1,892 customers in the 2025 cohort; $13,068,366.99 rolling 12M to Oct 2026

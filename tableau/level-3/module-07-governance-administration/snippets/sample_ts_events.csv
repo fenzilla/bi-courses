@@ -1,0 +1,322 @@
+EventTime,UserName,SiteRole,EventType,ContentName,Project,DurationSec
+2026-05-20 14:07:36,stacie.ross@meridianoutfitters.example,Viewer,view,Inventory Aging,Meridian Analytics/Prod,20.9
+2026-05-20 17:26:30,catherine.king@meridianoutfitters.example,Viewer,view,Target Attainment,Meridian Analytics/Prod,4.3
+2026-05-21 09:50:51,theo.baptiste@meridianoutfitters.example,Explorer,view,Finance Margin,Meridian Analytics/Prod,1.1
+2026-05-21 10:52:52,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,1.0
+2026-05-22 16:44:26,benjamin.garcia@meridianoutfitters.example,Viewer,view,Promo Effectiveness,Meridian Analytics/Prod,2.6
+2026-05-24 14:39:08,dana.whitfield@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,1.7
+2026-05-25 10:50:46,ella.nguyen@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,5.9
+2026-05-26 09:13:19,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,5.6
+2026-05-27 09:20:35,noah.fischer@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,7.1
+2026-05-27 16:38:40,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Product Performance,Meridian Analytics/Prod,6.5
+2026-05-28 14:32:04,nora.haddad@meridianoutfitters.example,Explorer (can publish),publish,Untitled,Default,
+2026-06-01 10:22:14,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,publish,Meridian Sales (Certified),Meridian Analytics/Prod,
+2026-06-01 14:36:08,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,publish,Meridian Sales (RLS),Meridian Analytics/Prod,
+2026-06-01 14:36:53,priya.natarajan@meridianoutfitters.example,Creator,view,Design System Components,Meridian Analytics/Dev,4.9
+2026-06-01 16:47:58,benjamin.garcia@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,4.4
+2026-06-02 09:35:01,jordan.lee@meridianoutfitters.example,Creator,publish,Sales Scratch Extract,Default,
+2026-06-03 08:44:27,catherine.king@meridianoutfitters.example,Viewer,view,Inventory Aging,Meridian Analytics/Prod,13.3
+2026-06-03 10:39:01,dana.whitfield@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,2.6
+2026-06-04 14:08:45,aisha.khan@meridianoutfitters.example,Creator,view,Design System Components,Meridian Analytics/Dev,2.9
+2026-06-04 15:34:55,chen.wei@meridianoutfitters.example,Creator,view,Untitled,Default,5.4
+2026-06-05 08:18:18,lena.okafor@meridianoutfitters.example,Creator,view,Margin Bridge FY25,Finance,8.6
+2026-06-06 14:58:26,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,view,Margin Bridge FY25,Finance,10.9
+2026-06-07 15:49:49,catherine.king@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,5.9
+2026-06-11 13:00:13,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Returns Analysis,Meridian Analytics/Prod,1.7
+2026-06-11 16:01:25,jordan.lee@meridianoutfitters.example,Creator,publish,Inventory Aging,Meridian Analytics/Prod,
+2026-06-13 09:35:20,dana.whitfield@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,6.4
+2026-06-14 08:24:22,ravi.patel@meridianoutfitters.example,Creator,view,Priya Scratch,Meridian Analytics/Dev,2.5
+2026-06-15 09:50:55,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,publish,Meridian Clean Flow,Meridian Analytics/Prod,
+2026-06-16 10:20:31,liam.okoro@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,3.2
+2026-06-17 11:46:47,noah.fischer@meridianoutfitters.example,Viewer,view,Target Attainment,Meridian Analytics/Prod,3.7
+2026-06-18 14:10:08,theo.baptiste@meridianoutfitters.example,Explorer,delete,Book3,Default,
+2026-06-21 10:28:29,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,view,Margin Bridge FY25,Finance,9.9
+2026-06-21 14:59:19,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Product Performance,Meridian Analytics/Prod,5.0
+2026-06-22 10:44:53,ella.nguyen@meridianoutfitters.example,Viewer,view,Inventory Aging,Meridian Analytics/Prod,15.7
+2026-06-22 16:10:56,priya.natarajan@meridianoutfitters.example,Creator,view,E-commerce Funnel,Meridian Analytics/Prod,4.0
+2026-06-22 17:25:06,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,7.4
+2026-06-22 17:39:31,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Meridian Executive,Meridian Analytics/Prod,4.0
+2026-06-24 10:13:00,ravi.patel@meridianoutfitters.example,Creator,publish,Customers RFM,Meridian Analytics/Dev,
+2026-06-24 15:48:44,ravi.patel@meridianoutfitters.example,Creator,publish,RFM Scoring Flow,Meridian Analytics/Dev,
+2026-06-24 16:12:14,lena.okafor@meridianoutfitters.example,Creator,view,Store Operations,Meridian Analytics/Prod,2.2
+2026-06-25 10:09:18,stacie.ross@meridianoutfitters.example,Viewer,view,Regional Scorecard,Meridian Analytics/Prod,10.2
+2026-06-26 09:36:32,liam.okoro@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,7.1
+2026-06-26 14:54:58,dana.whitfield@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,5.2
+2026-06-27 08:02:37,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Product Performance,Meridian Analytics/Prod,4.8
+2026-06-27 14:15:01,liam.okoro@meridianoutfitters.example,Viewer,view,Customer Segments,Meridian Analytics/Prod,3.5
+2026-06-27 17:25:09,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,1.2
+2026-06-28 13:54:54,ella.nguyen@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,0.9
+2026-06-28 16:21:20,theo.baptiste@meridianoutfitters.example,Explorer,view,Regional Scorecard,Meridian Analytics/Prod,6.5
+2026-06-29 10:41:15,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,E-commerce Funnel,Meridian Analytics/Prod,3.7
+2026-06-29 14:14:22,liam.okoro@meridianoutfitters.example,Viewer,view,Customer Segments,Meridian Analytics/Prod,3.8
+2026-06-30 11:12:33,lena.okafor@meridianoutfitters.example,Creator,view,Meridian Executive,Meridian Analytics/Prod,2.8
+2026-06-30 16:09:13,benjamin.garcia@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,5.7
+2026-07-01 11:44:47,priya.natarajan@meridianoutfitters.example,Creator,publish,Design System Components,Meridian Analytics/Dev,
+2026-07-03 10:52:44,maya.ortiz@meridianoutfitters.example,Viewer,view,Finance Margin,Meridian Analytics/Prod,3.4
+2026-07-06 08:16:44,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,5.1
+2026-07-06 11:42:20,noah.fischer@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,4.6
+2026-07-06 14:53:10,maya.ortiz@meridianoutfitters.example,Viewer,view,Finance Margin,Meridian Analytics/Prod,7.2
+2026-07-08 09:40:59,priya.natarajan@meridianoutfitters.example,Creator,publish,Template Dashboard,Meridian Analytics/Dev,
+2026-07-08 14:10:45,stacie.ross@meridianoutfitters.example,Viewer,view,Returns Analysis,Meridian Analytics/Prod,6.7
+2026-07-08 14:14:23,priya.natarajan@meridianoutfitters.example,Creator,view,Store Operations,Meridian Analytics/Prod,5.2
+2026-07-12 13:08:25,ella.nguyen@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,6.1
+2026-07-13 08:34:34,jordan.lee@meridianoutfitters.example,Creator,view,Design System Components,Meridian Analytics/Dev,3.3
+2026-07-13 11:16:58,jordan.lee@meridianoutfitters.example,Creator,view,Marcus Test,Meridian Analytics/Dev,2.5
+2026-07-14 08:51:24,dana.whitfield@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,4.0
+2026-07-16 14:02:17,priya.natarajan@meridianoutfitters.example,Creator,view,Target Attainment,Meridian Analytics/Prod,6.0
+2026-07-16 15:56:38,noah.fischer@meridianoutfitters.example,Viewer,download,Store Operations,Meridian Analytics/Prod,
+2026-07-17 13:25:47,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Meridian Executive,Meridian Analytics/Prod,0.9
+2026-07-20 10:38:13,kari.anderson@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,2.1
+2026-07-20 14:01:58,maya.ortiz@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,7.0
+2026-07-20 14:38:51,theo.baptiste@meridianoutfitters.example,Explorer,view,Finance Margin,Meridian Analytics/Prod,1.5
+2026-07-20 15:49:20,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,2.5
+2026-07-21 09:03:39,benjamin.garcia@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,3.1
+2026-07-21 14:43:33,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,view,Margin Bridge FY25,Finance,8.7
+2026-07-24 16:55:05,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Customer Segments,Meridian Analytics/Prod,4.5
+2026-07-25 14:47:07,tomas.reyes@meridianoutfitters.example,Creator,view,E-commerce Funnel,Meridian Analytics/Prod,4.8
+2026-07-27 13:54:39,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Inventory Aging,Meridian Analytics/Prod,14.1
+2026-07-28 11:58:52,jordan.lee@meridianoutfitters.example,Creator,view,Template Dashboard,Meridian Analytics/Dev,7.1
+2026-07-28 15:03:02,ivy.chen@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,0.9
+2026-07-29 09:56:44,aisha.khan@meridianoutfitters.example,Creator,publish,Returns Analysis,Meridian Analytics/Prod,
+2026-07-29 14:44:34,aisha.khan@meridianoutfitters.example,Creator,publish,Returns,Meridian Analytics/Prod,
+2026-07-30 08:52:29,theo.baptiste@meridianoutfitters.example,Explorer,view,Web Sessions Daily,Meridian Analytics/Prod,13.5
+2026-07-30 17:37:39,dana.whitfield@meridianoutfitters.example,Viewer,view,Target Attainment,Meridian Analytics/Prod,3.5
+2026-08-02 09:56:43,aisha.khan@meridianoutfitters.example,Creator,view,Template Dashboard,Meridian Analytics/Dev,0.8
+2026-08-02 10:28:45,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Store Operations,Meridian Analytics/Prod,1.3
+2026-08-02 15:29:34,ivy.chen@meridianoutfitters.example,Viewer,view,Finance Margin,Meridian Analytics/Prod,5.8
+2026-08-02 17:58:10,liam.okoro@meridianoutfitters.example,Viewer,view,Finance Margin,Meridian Analytics/Prod,2.9
+2026-08-03 11:30:12,priya.natarajan@meridianoutfitters.example,Creator,publish,Promo Effectiveness,Meridian Analytics/Prod,
+2026-08-04 16:40:11,ravi.patel@meridianoutfitters.example,Creator,view,Marcus Test,Meridian Analytics/Dev,6.9
+2026-08-06 09:33:33,kari.anderson@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,1.9
+2026-08-07 10:14:17,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Inventory Aging,Meridian Analytics/Prod,20.9
+2026-08-09 10:00:40,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Regional Scorecard,Meridian Analytics/Prod,12.6
+2026-08-09 15:12:37,liam.okoro@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,5.1
+2026-08-10 14:02:39,priya.natarajan@meridianoutfitters.example,Creator,view,Store Operations,Meridian Analytics/Prod,4.6
+2026-08-11 11:58:11,jordan.lee@meridianoutfitters.example,Creator,download,Meridian Sales (Certified),Meridian Analytics/Prod,
+2026-08-11 14:50:48,noah.fischer@meridianoutfitters.example,Viewer,view,Target Attainment,Meridian Analytics/Prod,5.6
+2026-08-12 14:21:07,luis.brown@meridianoutfitters.example,Viewer,view,Promo Effectiveness,Meridian Analytics/Prod,5.7
+2026-08-13 15:03:22,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Returns Analysis,Meridian Analytics/Prod,2.0
+2026-08-14 13:16:06,priya.natarajan@meridianoutfitters.example,Creator,view,Returns Analysis,Meridian Analytics/Prod,1.2
+2026-08-14 14:49:57,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Target Attainment,Meridian Analytics/Prod,1.1
+2026-08-15 13:42:48,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Target Attainment,Meridian Analytics/Prod,4.0
+2026-08-16 09:48:18,luis.brown@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,2.3
+2026-08-16 10:03:58,dana.whitfield@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,2.6
+2026-08-16 11:19:35,noah.fischer@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,3.0
+2026-08-19 09:55:59,theo.baptiste@meridianoutfitters.example,Explorer,view,Finance Margin,Meridian Analytics/Prod,4.4
+2026-08-19 14:33:54,aisha.khan@meridianoutfitters.example,Creator,publish,Kayak Deep Dive,Meridian Analytics/Dev,
+2026-08-20 14:04:47,owen.murphy@meridianoutfitters.example,Viewer,view,Regional Scorecard,Meridian Analytics/Prod,6.4
+2026-08-20 15:15:20,owen.murphy@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,5.5
+2026-08-21 09:38:30,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,view,Kayak Deep Dive,Meridian Analytics/Dev,1.2
+2026-08-21 10:42:59,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),publish,Store Operations,Meridian Analytics/Prod,
+2026-08-21 14:47:58,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Product Performance,Meridian Analytics/Prod,5.9
+2026-08-22 10:13:50,ivy.chen@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,3.4
+2026-08-23 08:04:25,maya.ortiz@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,1.0
+2026-08-23 13:03:00,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Inventory Aging,Meridian Analytics/Prod,14.1
+2026-08-25 08:23:56,stacie.ross@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,1.5
+2026-08-25 10:10:03,stacie.ross@meridianoutfitters.example,Viewer,view,Web Sessions Daily,Meridian Analytics/Prod,12.9
+2026-08-25 11:02:42,benjamin.garcia@meridianoutfitters.example,Viewer,view,Returns Analysis,Meridian Analytics/Prod,6.7
+2026-08-25 15:02:53,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Regional Scorecard,Meridian Analytics/Prod,10.8
+2026-08-26 10:26:47,aisha.khan@meridianoutfitters.example,Creator,view,Sales Overview v2,Meridian Analytics/Dev,6.0
+2026-08-26 10:29:14,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Finance Margin,Meridian Analytics/Prod,4.5
+2026-08-26 16:14:18,maya.ortiz@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,3.7
+2026-08-27 08:35:46,liam.okoro@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,3.4
+2026-08-27 11:28:13,nora.haddad@meridianoutfitters.example,Explorer (can publish),delete,Sheet test,Default,
+2026-08-28 11:08:43,priya.natarajan@meridianoutfitters.example,Creator,view,Pulse Experiments,Meridian Analytics/Dev,5.6
+2026-08-28 14:08:23,catherine.king@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,4.2
+2026-08-28 14:56:51,jordan.lee@meridianoutfitters.example,Creator,view,Kayak Deep Dive,Meridian Analytics/Dev,1.4
+2026-08-30 10:46:34,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Meridian Executive,Meridian Analytics/Prod,2.4
+2026-08-30 17:49:06,theo.baptiste@meridianoutfitters.example,Explorer,view,Sales Overview v2,Meridian Analytics/Dev,5.1
+2026-09-01 09:22:26,benjamin.garcia@meridianoutfitters.example,Viewer,view,Finance Margin,Meridian Analytics/Prod,4.7
+2026-09-01 10:39:31,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Store Operations,Meridian Analytics/Prod,1.5
+2026-09-02 14:04:56,tomas.reyes@meridianoutfitters.example,Creator,view,E-commerce Funnel,Meridian Analytics/Prod,4.7
+2026-09-02 14:34:34,maya.ortiz@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,1.2
+2026-09-02 15:11:59,jordan.lee@meridianoutfitters.example,Creator,publish,Sales Overview v2,Meridian Analytics/Dev,
+2026-09-02 15:19:48,priya.natarajan@meridianoutfitters.example,Creator,publish,Meridian Executive,Meridian Analytics/Prod,
+2026-09-03 09:50:29,liam.okoro@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,1.6
+2026-09-03 10:37:36,ella.nguyen@meridianoutfitters.example,Viewer,view,Target Attainment,Meridian Analytics/Prod,5.6
+2026-09-03 14:38:01,priya.natarajan@meridianoutfitters.example,Creator,view,Template Dashboard,Meridian Analytics/Dev,5.0
+2026-09-03 15:11:32,ravi.patel@meridianoutfitters.example,Creator,view,Template Dashboard,Meridian Analytics/Dev,6.6
+2026-09-04 09:18:29,owen.murphy@meridianoutfitters.example,Viewer,view,Finance Margin,Meridian Analytics/Prod,4.0
+2026-09-04 14:13:47,ivy.chen@meridianoutfitters.example,Viewer,view,Promo Effectiveness,Meridian Analytics/Prod,7.3
+2026-09-04 16:20:38,aisha.khan@meridianoutfitters.example,Creator,view,Design System Components,Meridian Analytics/Dev,4.2
+2026-09-05 09:48:05,noah.fischer@meridianoutfitters.example,Viewer,view,Returns Analysis,Meridian Analytics/Prod,7.2
+2026-09-05 09:53:08,luis.brown@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,1.4
+2026-09-06 08:09:26,luis.brown@meridianoutfitters.example,Viewer,view,Target Attainment,Meridian Analytics/Prod,1.3
+2026-09-06 10:40:25,owen.murphy@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,4.2
+2026-09-06 14:40:00,ivy.chen@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,6.3
+2026-09-06 15:40:52,ravi.patel@meridianoutfitters.example,Creator,view,Kayak Deep Dive,Meridian Analytics/Dev,6.2
+2026-09-08 10:03:28,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,4.4
+2026-09-08 16:21:13,lena.okafor@meridianoutfitters.example,Creator,download,Margin Bridge FY25,Finance,
+2026-09-10 13:45:35,dana.whitfield@meridianoutfitters.example,Viewer,view,Regional Scorecard,Meridian Analytics/Prod,10.4
+2026-09-10 14:28:11,catherine.king@meridianoutfitters.example,Viewer,view,Returns Analysis,Meridian Analytics/Prod,3.4
+2026-09-10 16:00:06,priya.natarajan@meridianoutfitters.example,Creator,publish,Web Sessions,Meridian Analytics/Prod,
+2026-09-11 10:34:24,stacie.ross@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,2.2
+2026-09-12 09:44:43,theo.baptiste@meridianoutfitters.example,Explorer,view,Sales Overview v2,Meridian Analytics/Dev,2.9
+2026-09-12 10:18:23,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Meridian Executive,Meridian Analytics/Prod,3.6
+2026-09-12 11:28:27,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,view,Sales Overview v2,Meridian Analytics/Dev,5.5
+2026-09-12 11:43:02,noah.fischer@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,5.0
+2026-09-13 08:33:04,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Store Operations,Meridian Analytics/Prod,6.5
+2026-09-13 10:48:53,lena.okafor@meridianoutfitters.example,Creator,view,Margin Bridge FY25,Finance,7.3
+2026-09-14 09:35:57,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),download,Store Operations,Meridian Analytics/Prod,
+2026-09-14 09:40:07,dana.whitfield@meridianoutfitters.example,Viewer,view,Target Attainment,Meridian Analytics/Prod,2.7
+2026-09-14 17:02:01,ivy.chen@meridianoutfitters.example,Viewer,view,Target Attainment,Meridian Analytics/Prod,5.9
+2026-09-16 15:00:32,benjamin.garcia@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,5.4
+2026-09-17 09:13:06,lena.okafor@meridianoutfitters.example,Creator,view,E-commerce Funnel,Meridian Analytics/Prod,4.8
+2026-09-18 10:29:41,priya.natarajan@meridianoutfitters.example,Creator,publish,Web Sessions Daily,Meridian Analytics/Prod,
+2026-09-19 08:49:10,liam.okoro@meridianoutfitters.example,Viewer,view,Returns Analysis,Meridian Analytics/Prod,4.8
+2026-09-19 09:02:32,benjamin.garcia@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,4.1
+2026-09-19 09:35:46,owen.murphy@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,7.4
+2026-09-19 11:10:59,maya.ortiz@meridianoutfitters.example,Viewer,view,Web Sessions Daily,Meridian Analytics/Prod,19.7
+2026-09-19 11:23:27,theo.baptiste@meridianoutfitters.example,Explorer,view,Sales Overview v2,Meridian Analytics/Dev,7.2
+2026-09-19 13:53:49,dana.whitfield@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,6.6
+2026-09-20 08:30:33,tomas.reyes@meridianoutfitters.example,Creator,view,Target Attainment,Meridian Analytics/Prod,6.4
+2026-09-20 14:29:31,ella.nguyen@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,4.8
+2026-09-22 09:10:37,catherine.king@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,2.2
+2026-09-22 10:42:31,priya.natarajan@meridianoutfitters.example,Creator,view,Store Operations,Meridian Analytics/Prod,5.2
+2026-09-22 13:06:31,theo.baptiste@meridianoutfitters.example,Explorer,view,Kayak Deep Dive,Meridian Analytics/Dev,2.5
+2026-09-23 10:49:31,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Template Dashboard,Meridian Analytics/Dev,5.3
+2026-09-23 11:41:39,owen.murphy@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,4.8
+2026-09-23 14:41:17,priya.natarajan@meridianoutfitters.example,Creator,download,E-commerce Funnel,Meridian Analytics/Prod,
+2026-09-23 15:19:24,ivy.chen@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,5.6
+2026-09-24 15:19:08,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,5.8
+2026-09-25 10:24:24,kari.anderson@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,3.9
+2026-09-25 10:55:58,dana.whitfield@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,1.0
+2026-09-25 16:15:44,aisha.khan@meridianoutfitters.example,Creator,publish,Kayak Deep Dive,Meridian Analytics/Dev,
+2026-09-26 10:06:56,benjamin.garcia@meridianoutfitters.example,Viewer,view,Regional Scorecard,Meridian Analytics/Prod,11.6
+2026-09-26 13:29:41,kari.anderson@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,6.0
+2026-09-27 09:57:23,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Meridian Executive,Meridian Analytics/Prod,3.1
+2026-09-27 14:45:58,ravi.patel@meridianoutfitters.example,Creator,view,Design System Components,Meridian Analytics/Dev,6.4
+2026-09-28 08:24:27,benjamin.garcia@meridianoutfitters.example,Viewer,view,Regional Scorecard,Meridian Analytics/Prod,12.6
+2026-09-28 13:12:55,aisha.khan@meridianoutfitters.example,Creator,view,Template Dashboard,Meridian Analytics/Dev,1.1
+2026-09-28 17:24:44,liam.okoro@meridianoutfitters.example,Viewer,view,Inventory Aging,Meridian Analytics/Prod,17.8
+2026-09-30 16:34:53,jordan.lee@meridianoutfitters.example,Creator,publish,Product Performance,Meridian Analytics/Prod,
+2026-10-01 10:20:59,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),download,Inventory Aging,Meridian Analytics/Prod,
+2026-10-01 10:45:18,maya.ortiz@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,7.0
+2026-10-01 15:18:02,catherine.king@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,2.8
+2026-10-02 10:36:33,ivy.chen@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,4.6
+2026-10-02 14:40:10,kari.anderson@meridianoutfitters.example,Viewer,view,Target Attainment,Meridian Analytics/Prod,5.6
+2026-10-02 16:26:10,priya.natarajan@meridianoutfitters.example,Creator,view,Template Dashboard,Meridian Analytics/Dev,4.7
+2026-10-03 14:07:44,owen.murphy@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,1.1
+2026-10-04 13:17:57,dana.whitfield@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,5.2
+2026-10-04 14:54:39,kari.anderson@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,5.8
+2026-10-04 16:43:04,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Store Operations,Meridian Analytics/Prod,1.0
+2026-10-05 09:47:05,luis.brown@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,1.0
+2026-10-05 14:02:17,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Inventory Aging,Meridian Analytics/Prod,12.1
+2026-10-05 15:10:54,priya.natarajan@meridianoutfitters.example,Creator,publish,E-commerce Funnel,Meridian Analytics/Prod,
+2026-10-06 11:04:54,noah.fischer@meridianoutfitters.example,Viewer,view,Returns Analysis,Meridian Analytics/Prod,6.3
+2026-10-06 11:51:15,dana.whitfield@meridianoutfitters.example,Viewer,view,Inventory Aging,Meridian Analytics/Prod,14.7
+2026-10-06 15:40:07,jordan.lee@meridianoutfitters.example,Creator,view,Sales Overview v2,Meridian Analytics/Dev,3.9
+2026-10-07 08:04:58,dana.whitfield@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,1.6
+2026-10-07 08:06:37,ivy.chen@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,5.2
+2026-10-07 09:45:43,lena.okafor@meridianoutfitters.example,Creator,download,Meridian Executive,Meridian Analytics/Prod,
+2026-10-07 10:31:39,priya.natarajan@meridianoutfitters.example,Creator,view,Sales Overview v2,Meridian Analytics/Dev,2.9
+2026-10-07 10:53:55,dana.whitfield@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,2.3
+2026-10-07 15:02:26,maya.ortiz@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,7.4
+2026-10-07 15:58:32,ella.nguyen@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,5.1
+2026-10-08 09:03:12,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Promo Effectiveness,Meridian Analytics/Prod,6.8
+2026-10-09 08:21:51,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,view,Sales Overview v2,Meridian Analytics/Dev,0.8
+2026-10-09 10:38:37,aisha.khan@meridianoutfitters.example,Creator,delete,Old Returns Copy,Meridian Analytics/Dev,
+2026-10-09 13:38:25,liam.okoro@meridianoutfitters.example,Viewer,view,Inventory Aging,Meridian Analytics/Prod,9.9
+2026-10-10 09:14:22,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Meridian Executive,Meridian Analytics/Prod,3.4
+2026-10-10 10:21:43,liam.okoro@meridianoutfitters.example,Viewer,view,Web Sessions Daily,Meridian Analytics/Prod,15.1
+2026-10-10 13:05:18,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Product Performance,Meridian Analytics/Prod,1.4
+2026-10-11 14:35:37,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,view,Design System Components,Meridian Analytics/Dev,6.1
+2026-10-12 11:58:00,tomas.reyes@meridianoutfitters.example,Creator,view,Meridian Executive,Meridian Analytics/Prod,5.0
+2026-10-12 14:29:46,kari.anderson@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,6.1
+2026-10-12 16:28:46,ravi.patel@meridianoutfitters.example,Creator,publish,Pulse Experiments,Meridian Analytics/Dev,
+2026-10-13 09:42:36,priya.natarajan@meridianoutfitters.example,Creator,view,Design System Components,Meridian Analytics/Dev,7.4
+2026-10-13 14:04:28,ella.nguyen@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,5.0
+2026-10-14 09:10:41,priya.natarajan@meridianoutfitters.example,Creator,publish,Meridian Executive,Meridian Analytics/Prod,
+2026-10-14 09:26:02,benjamin.garcia@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,5.3
+2026-10-14 09:47:19,dana.whitfield@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,1.0
+2026-10-14 14:31:51,dana.whitfield@meridianoutfitters.example,Viewer,view,Finance Margin,Meridian Analytics/Prod,4.8
+2026-10-14 15:53:47,liam.okoro@meridianoutfitters.example,Viewer,view,Inventory Aging,Meridian Analytics/Prod,14.6
+2026-10-15 09:13:40,maya.ortiz@meridianoutfitters.example,Viewer,view,Web Sessions Daily,Meridian Analytics/Prod,10.7
+2026-10-15 15:54:55,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,view,Pulse Experiments,Meridian Analytics/Dev,6.0
+2026-10-16 14:00:03,luis.brown@meridianoutfitters.example,Viewer,view,Finance Margin,Meridian Analytics/Prod,1.8
+2026-10-16 14:23:24,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Store Operations,Meridian Analytics/Prod,3.4
+2026-10-17 10:05:29,catherine.king@meridianoutfitters.example,Viewer,view,Finance Margin,Meridian Analytics/Prod,2.4
+2026-10-17 15:02:22,priya.natarajan@meridianoutfitters.example,Creator,view,Sales Overview v2,Meridian Analytics/Dev,1.0
+2026-10-18 13:21:42,theo.baptiste@meridianoutfitters.example,Explorer,view,Sales Overview v2,Meridian Analytics/Dev,1.4
+2026-10-19 09:51:27,lena.okafor@meridianoutfitters.example,Creator,view,Target Attainment,Meridian Analytics/Prod,6.5
+2026-10-19 10:13:19,catherine.king@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,3.6
+2026-10-19 10:45:16,lena.okafor@meridianoutfitters.example,Creator,view,Meridian Executive,Meridian Analytics/Prod,1.4
+2026-10-19 11:22:19,catherine.king@meridianoutfitters.example,Viewer,download,Target Attainment,Meridian Analytics/Prod,
+2026-10-19 13:56:50,kari.anderson@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,4.2
+2026-10-20 09:42:32,theo.baptiste@meridianoutfitters.example,Explorer,view,Web Sessions Daily,Meridian Analytics/Prod,10.0
+2026-10-21 09:10:40,ravi.patel@meridianoutfitters.example,Creator,view,Design System Components,Meridian Analytics/Dev,3.1
+2026-10-21 09:29:12,ella.nguyen@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,7.1
+2026-10-21 11:17:53,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Finance Margin,Meridian Analytics/Prod,3.9
+2026-10-21 14:45:29,lena.okafor@meridianoutfitters.example,Creator,view,Returns Analysis,Meridian Analytics/Prod,2.8
+2026-10-21 17:23:02,jordan.lee@meridianoutfitters.example,Creator,view,Design System Components,Meridian Analytics/Dev,0.9
+2026-10-22 10:15:09,ivy.chen@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,6.9
+2026-10-22 10:34:00,jordan.lee@meridianoutfitters.example,Creator,publish,Sales Overview v2,Meridian Analytics/Dev,
+2026-10-22 11:43:31,theo.baptiste@meridianoutfitters.example,Explorer,view,Regional Scorecard,Meridian Analytics/Prod,10.6
+2026-10-22 16:24:43,stacie.ross@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,4.7
+2026-10-22 16:28:16,luis.brown@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,1.5
+2026-10-23 10:23:40,lena.okafor@meridianoutfitters.example,Creator,view,Meridian Executive,Meridian Analytics/Prod,1.2
+2026-10-23 14:47:59,tomas.reyes@meridianoutfitters.example,Creator,view,Store Operations,Meridian Analytics/Prod,7.1
+2026-10-23 16:35:06,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Design System Components,Meridian Analytics/Dev,4.6
+2026-10-24 14:24:05,tomas.reyes@meridianoutfitters.example,Creator,view,Meridian Executive,Meridian Analytics/Prod,4.7
+2026-10-24 14:40:15,dana.whitfield@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,5.5
+2026-10-25 10:20:08,priya.natarajan@meridianoutfitters.example,Creator,view,Sales Overview v2,Meridian Analytics/Dev,1.6
+2026-10-25 10:45:15,owen.murphy@meridianoutfitters.example,Viewer,view,Target Attainment,Meridian Analytics/Prod,6.7
+2026-10-25 13:58:28,lena.okafor@meridianoutfitters.example,Creator,view,Promo Effectiveness,Meridian Analytics/Prod,3.3
+2026-10-26 09:23:53,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Sales Overview v2,Meridian Analytics/Dev,3.7
+2026-10-26 10:03:28,dana.whitfield@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,3.4
+2026-10-26 14:07:09,tomas.reyes@meridianoutfitters.example,Creator,view,Product Performance,Meridian Analytics/Prod,2.7
+2026-10-26 14:32:40,lena.okafor@meridianoutfitters.example,Creator,view,Meridian Executive,Meridian Analytics/Prod,7.4
+2026-10-26 14:32:40,maya.ortiz@meridianoutfitters.example,Viewer,view,Target Attainment,Meridian Analytics/Prod,4.5
+2026-10-27 10:24:58,stacie.ross@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,3.3
+2026-10-28 11:01:00,ella.nguyen@meridianoutfitters.example,Viewer,view,Web Sessions Daily,Meridian Analytics/Prod,10.6
+2026-10-28 15:55:05,lena.okafor@meridianoutfitters.example,Creator,download,Finance Margin,Meridian Analytics/Prod,
+2026-10-28 16:21:59,catherine.king@meridianoutfitters.example,Viewer,view,Web Sessions Daily,Meridian Analytics/Prod,23.8
+2026-10-29 09:10:24,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Inventory Aging,Meridian Analytics/Prod,24.0
+2026-10-29 10:59:23,dana.whitfield@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,1.9
+2026-10-30 11:29:24,priya.natarajan@meridianoutfitters.example,Creator,view,Store Operations,Meridian Analytics/Prod,1.4
+2026-10-30 17:03:53,liam.okoro@meridianoutfitters.example,Viewer,view,Finance Margin,Meridian Analytics/Prod,3.8
+2026-10-31 09:25:01,priya.natarajan@meridianoutfitters.example,Creator,view,Pulse Experiments,Meridian Analytics/Dev,4.0
+2026-10-31 10:41:10,tomas.reyes@meridianoutfitters.example,Creator,view,Store Operations,Meridian Analytics/Prod,6.9
+2026-10-31 15:18:40,theo.baptiste@meridianoutfitters.example,Explorer,view,Product Performance,Meridian Analytics/Prod,1.9
+2026-11-01 16:01:47,maya.ortiz@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,5.0
+2026-11-02 08:53:20,theo.baptiste@meridianoutfitters.example,Explorer,view,Target Attainment,Meridian Analytics/Prod,2.5
+2026-11-02 10:47:49,dana.whitfield@meridianoutfitters.example,Viewer,download,Meridian Executive,Meridian Analytics/Prod,
+2026-11-02 13:17:26,ivy.chen@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,2.6
+2026-11-02 13:51:07,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Template Dashboard,Meridian Analytics/Dev,1.3
+2026-11-02 14:46:07,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Returns Analysis,Meridian Analytics/Prod,1.5
+2026-11-03 10:19:02,ravi.patel@meridianoutfitters.example,Creator,publish,Pulse Experiments,Meridian Analytics/Dev,
+2026-11-03 14:01:59,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Promo Effectiveness,Meridian Analytics/Prod,3.4
+2026-11-03 14:11:32,lena.okafor@meridianoutfitters.example,Creator,view,Margin Bridge FY25,Finance,6.6
+2026-11-04 14:29:22,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Returns Analysis,Meridian Analytics/Prod,4.2
+2026-11-05 09:00:43,tomas.reyes@meridianoutfitters.example,Creator,view,Meridian Executive,Meridian Analytics/Prod,2.9
+2026-11-05 13:20:41,priya.natarajan@meridianoutfitters.example,Creator,view,Returns Analysis,Meridian Analytics/Prod,5.3
+2026-11-05 15:57:33,tomas.reyes@meridianoutfitters.example,Creator,download,Product Performance,Meridian Analytics/Prod,
+2026-11-05 17:11:26,noah.fischer@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,3.0
+2026-11-06 08:09:25,catherine.king@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,1.1
+2026-11-07 10:11:14,lena.okafor@meridianoutfitters.example,Creator,view,Meridian Executive,Meridian Analytics/Prod,0.8
+2026-11-07 10:24:16,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Store Operations,Meridian Analytics/Prod,3.6
+2026-11-07 16:07:19,liam.okoro@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,3.5
+2026-11-09 09:40:39,owen.murphy@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,2.7
+2026-11-09 09:41:47,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,7.2
+2026-11-09 09:48:10,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,3.6
+2026-11-09 15:00:14,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),view,Finance Margin,Meridian Analytics/Prod,3.6
+2026-11-09 16:01:47,dana.whitfield@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,2.9
+2026-11-09 16:44:30,jordan.lee@meridianoutfitters.example,Creator,view,Kayak Deep Dive,Meridian Analytics/Dev,4.2
+2026-11-10 10:54:30,kari.anderson@meridianoutfitters.example,Viewer,view,Finance Margin,Meridian Analytics/Prod,4.0
+2026-11-10 11:47:17,tomas.reyes@meridianoutfitters.example,Creator,view,Meridian Executive,Meridian Analytics/Prod,1.0
+2026-11-10 14:08:41,jordan.lee@meridianoutfitters.example,Creator,publish,Sales Overview v2,Meridian Analytics/Dev,
+2026-11-11 09:05:42,stacie.ross@meridianoutfitters.example,Viewer,view,Finance Margin,Meridian Analytics/Prod,1.8
+2026-11-11 10:25:31,luis.brown@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,2.1
+2026-11-11 14:58:17,priya.natarajan@meridianoutfitters.example,Creator,view,Design System Components,Meridian Analytics/Dev,1.5
+2026-11-11 16:06:33,jordan.lee@meridianoutfitters.example,Creator,download,Sales Overview v2,Meridian Analytics/Dev,
+2026-11-13 08:28:50,stacie.ross@meridianoutfitters.example,Viewer,view,Inventory Aging,Meridian Analytics/Prod,21.2
+2026-11-13 11:42:04,zoe.lindqvist@meridianoutfitters.example,Viewer,view,Meridian Executive,Meridian Analytics/Prod,5.1
+2026-11-14 08:49:05,liam.okoro@meridianoutfitters.example,Viewer,view,Product Performance,Meridian Analytics/Prod,6.8
+2026-11-14 09:44:56,theo.baptiste@meridianoutfitters.example,Explorer,view,Meridian Executive,Meridian Analytics/Prod,2.3
+2026-11-14 15:33:14,nora.haddad@meridianoutfitters.example,Explorer (can publish),view,Meridian Executive,Meridian Analytics/Prod,7.0
+2026-11-14 15:41:41,ella.nguyen@meridianoutfitters.example,Viewer,view,Inventory Aging,Meridian Analytics/Prod,17.9
+2026-11-15 09:25:31,dana.whitfield@meridianoutfitters.example,Viewer,view,Store Operations,Meridian Analytics/Prod,5.2
+2026-11-15 13:39:04,tomas.reyes@meridianoutfitters.example,Creator,view,Store Operations,Meridian Analytics/Prod,6.6
+2026-11-15 16:19:13,kari.anderson@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,5.1
+2026-11-15 16:55:52,liam.okoro@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,1.2
+2026-11-15 17:22:50,maya.ortiz@meridianoutfitters.example,Viewer,view,E-commerce Funnel,Meridian Analytics/Prod,2.0

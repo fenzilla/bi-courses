@@ -1,0 +1,71 @@
+// Lab 6 datasets for Meridian-Store-PnL.rdl
+// Data source: Power BI semantic model "Meridian Enterprise Model" (published from Meridian-L3-M05.pbip)
+// In Report Builder: Dataset Properties → Query → Query Designer → design mode (toolbar button), paste, OK.
+// Every @Name in a query becomes a report parameter; the Parameters tab maps Store → [@Store], YearMonth → [@YearMonth].
+
+// ---------- Dataset 1: StoreList (available values + default for @Store; Lookup source for the header)
+EVALUATE
+SUMMARIZECOLUMNS (
+    Stores[StoreID],
+    Stores[StoreName],
+    Stores[Region]
+)
+ORDER BY Stores[StoreID]
+
+// ---------- Dataset 2: MonthList (available values + default for @YearMonth)
+EVALUATE
+SUMMARIZECOLUMNS (
+    Dates[YearMonth],
+    FILTER ( VALUES ( Dates[Date] ), Dates[Date] <= DATE ( 2026, 10, 31 ) )
+)
+ORDER BY Dates[YearMonth] DESC
+
+// ---------- Dataset 3: PnL (the matrix). Two parameters, five model measures.
+// Group by Category[Category] (the bridge table), NOT Products[Category]:
+// only the bridge filters Targets, so Products[Category] would put the whole store's target on every row.
+EVALUATE
+SUMMARIZECOLUMNS (
+    Category[Category],
+    FILTER ( VALUES ( Stores[StoreID] ), Stores[StoreID] = @Store ),
+    FILTER ( VALUES ( Dates[YearMonth] ), Dates[YearMonth] = @YearMonth ),
+    "Revenue",    [Total Revenue],
+    "Cost",       [Total Cost],
+    "Margin",     [Gross Margin],
+    "Target",     [Target Revenue],
+    "Attainment", [Attainment %]
+)
+ORDER BY Category[Category]
+
+// ---------- Stretch 1: Trend12 (12 months of revenue per category for the sparkline matrix)
+// Dates[YearMonth] is text "YYYY-MM", so the 12-month window is computed from the parameter.
+EVALUATE
+VAR _EndDate = DATE ( VALUE ( LEFT ( @YearMonth, 4 ) ), VALUE ( RIGHT ( @YearMonth, 2 ) ), 1 )
+VAR _Start   = EDATE ( _EndDate, -11 )
+VAR _End     = EOMONTH ( _EndDate, 0 )
+RETURN
+SUMMARIZECOLUMNS (
+    Category[Category],
+    Dates[YearMonth],
+    FILTER ( VALUES ( Stores[StoreID] ), Stores[StoreID] = @Store ),
+    FILTER ( VALUES ( Dates[Date] ), Dates[Date] >= _Start && Dates[Date] <= _End ),
+    "Revenue", [Total Revenue]
+)
+ORDER BY Category[Category], Dates[YearMonth]
+
+// ---------- Stretch 2: PnLMulti (one page per store; @Stores is a multi-value parameter)
+// Dataset Properties → Parameters: Stores → =Join(Parameters!Stores.Value, "|")
+// The query receives one pipe-delimited string and tests each StoreID with PATHCONTAINS.
+EVALUATE
+SUMMARIZECOLUMNS (
+    Stores[StoreID],
+    Stores[StoreName],
+    Category[Category],
+    FILTER ( VALUES ( Stores[StoreID] ), PATHCONTAINS ( @Stores, Stores[StoreID] ) ),
+    FILTER ( VALUES ( Dates[YearMonth] ), Dates[YearMonth] = @YearMonth ),
+    "Revenue",    [Total Revenue],
+    "Cost",       [Total Cost],
+    "Margin",     [Gross Margin],
+    "Target",     [Target Revenue],
+    "Attainment", [Attainment %]
+)
+ORDER BY Stores[StoreID], Category[Category]

@@ -1,0 +1,709 @@
+{
+ "course": "powerbi",
+ "courseTitle": "Power BI",
+ "level": 3,
+ "module": 5,
+ "title": "Tabular Editor, DAX Studio and the external-tools ecosystem",
+ "subtitle": "Model-as-code, scripted measures, best-practice rules and query tuning beyond Desktop",
+ "icon": "FaTools",
+ "slides": [
+  {
+   "type": "title",
+   "notes": "Welcome to Module 5. So far in Level 3 you have built a composite model, worked in Fabric, set up incremental refresh and written advanced DAX, all inside Power BI Desktop. Today we step outside Desktop. A semantic model is a database, and the community has built a set of free and paid tools that treat it as one: Tabular Editor to edit and script the model, DAX Studio to measure queries, ALM Toolkit to compare and deploy, Bravo and Measure Killer for housekeeping, and semantic-link to reach the model from a Fabric notebook. By the end of the lab you will have generated eighteen measures with one script, cleaned the Meridian model against a rule set, secured a column, compared two models and read a server-timings trace. Sam Kowalczyk, Meridian's data platform lead, has asked for exactly this: a repeatable, governed way to maintain the enterprise model."
+  },
+  {
+   "type": "agenda",
+   "items": [
+    "The External Tools ribbon and how tools register",
+    "Tabular Editor: TOM, TMDL, C# scripting, BPA, OLS",
+    "ALM Toolkit: schema compare and selective deploy",
+    "DAX Studio: server timings, query plans, VertiPaq Analyzer",
+    "Bravo, Measure Killer and semantic-link",
+    "Governance of external tools",
+    "Lab 5"
+   ],
+   "notes": "Seven parts in about seventy minutes of lecture. Part one is short: how Desktop finds external tools and what they are allowed to do. Part two is the longest, because Tabular Editor is the tool you will use most: the model tree, saving the model as text, scripting in C#, the Best Practice Analyzer, calculation groups and object-level security. Part three covers ALM Toolkit for comparing and deploying models. Part four returns to DAX Studio, which you met in Level 2 Module 9, and goes deeper into server timings, query plans and the benchmark feature. Part five introduces three smaller tools, including Python access from Fabric notebooks. Part six is governance: what external tools may change and what they must not. Then the lab, which follows the same order."
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "The External Tools ribbon",
+   "kicker": "Desktop is the host; the tools connect to the engine behind it",
+   "notes": "Every time you open a pbix or pbip file, Power BI Desktop starts a local Analysis Services engine on a random port and loads your model into it. Desktop itself is just a client of that engine. External tools are other clients of the same engine. That single fact explains everything in this module: why Tabular Editor sees your measures instantly, why DAX Studio can trace the queries your visuals send, and why some changes made by a tool are not understood by Desktop. In this short section we look at how a tool gets onto the ribbon and what the ribbon passes to it."
+  },
+  {
+   "type": "steps",
+   "title": "How a tool appears on the External Tools ribbon",
+   "steps": [
+    {
+     "heading": "Install",
+     "text": "The tool's installer drops a .pbitool.json file into Program Files (x86)\\Common Files\\Microsoft Shared\\Power BI Desktop\\External Tools"
+    },
+    {
+     "heading": "Register",
+     "text": "The file names the tool, its exe path, an icon and an arguments template such as \"%server%\" \"%database%\""
+    },
+    {
+     "heading": "Discover",
+     "text": "Desktop reads the folder at start-up; the External Tools tab appears only when at least one file is present"
+    },
+    {
+     "heading": "Launch",
+     "text": "Clicking the button starts the exe and substitutes localhost:port and the model's database GUID"
+    },
+    {
+     "heading": "Connect",
+     "text": "The tool opens a live XMLA connection to Desktop's local engine; changes it saves go straight into the open model"
+    }
+   ],
+   "notes": "Walk through the five steps. The registration file is plain JSON; the lab's snippets folder has an example for DAX Studio so you can see the fields: version, name, description, path, arguments and iconData. The two placeholders matter: %server% becomes localhost followed by the port Desktop chose at start-up, and %database% becomes the GUID of the loaded model. Anticipate the two common questions. First, 'I installed the tool and the tab is missing': restart Desktop, because the folder is only read at start-up, and check the file landed in the x86 Common Files path even on 64-bit Windows. Second, 'can I register my own tool?': yes, any exe that accepts a server and database argument, which is how teams add scripts such as a PowerShell documentation generator to the ribbon."
+  },
+  {
+   "type": "code",
+   "title": "A registration file: daxstudio.pbitool.json",
+   "language": "JSON",
+   "code": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"DAX Studio\",\n  \"description\": \"Query and tune the open model\",\n  \"path\": \"C:\\\\Program Files\\\\DAX Studio\\\\DaxStudio.exe\",\n  \"arguments\": \"\\\"%server%\\\" \\\"%database%\\\"\",\n  \"iconData\": \"data:image/png;base64,iVBORw0KGgo...\"\n}",
+   "explain": [
+    "One file per tool, in the External Tools folder",
+    "%server% becomes localhost:<port> at launch",
+    "%database% becomes the model's database GUID",
+    "iconData is a base64 PNG shown on the ribbon button",
+    "Edit the file to add a custom script to the ribbon"
+   ],
+   "caption": "Desktop reads this folder once at start-up, so restart Desktop after adding a file.",
+   "notes": "This is the whole mechanism. Point out that the path is a normal Windows path with doubled backslashes because it sits in JSON, and that the arguments string quotes both placeholders so a port or GUID can never be split by a space. The iconData field is optional in practice but the button looks odd without it. A useful team pattern: a 'Meridian scripts' entry that launches PowerShell with a script that reads the server and database arguments, connects with the Tabular Object Model and writes the measure dictionary you built in Level 2 Module 11. Also note what the ribbon does not do: it does not grant permissions. If a tool can change the model, that is because the local engine accepts XMLA write commands from any process on your machine, not because Desktop approved it."
+  },
+  {
+   "type": "cards",
+   "title": "The ecosystem at a glance",
+   "cards": [
+    {
+     "icon": "FaCogs",
+     "heading": "Tabular Editor 2 / 3",
+     "text": "Edit and script the model: measures, folders, formats, calculation groups, OLS, BPA. TE2 free, TE3 paid."
+    },
+    {
+     "icon": "FaTachometerAlt",
+     "heading": "DAX Studio",
+     "text": "Run queries, trace server timings and query plans, VertiPaq Analyzer, export results. Free."
+    },
+    {
+     "icon": "MdCompareArrows",
+     "heading": "ALM Toolkit",
+     "text": "Schema compare two models and deploy selected differences over XMLA. Free."
+    },
+    {
+     "icon": "FaCalendarAlt",
+     "heading": "Bravo",
+     "text": "Analyze model size, format DAX, build a date table, export data. Free, from SQLBI."
+    },
+    {
+     "icon": "FaBroom",
+     "heading": "Measure Killer",
+     "text": "Find measures and columns no report uses, across a whole workspace. Free tier."
+    },
+    {
+     "icon": "FaCode",
+     "heading": "semantic-link (sempy)",
+     "text": "Python in Fabric notebooks: list measures, evaluate DAX, run BPA. Needs Fabric capacity."
+    }
+   ],
+   "notes": "Here is the cast for the rest of the session. Note the licensing column in your head: four of the six are free and open source or free to use, Tabular Editor 3 is a paid product with a free trial, and semantic-link needs a Fabric capacity because it runs inside Fabric notebooks. All of them connect to the same kinds of endpoints: the local Desktop engine, or the XMLA endpoint of a workspace on Fabric, Premium or Premium Per User capacity. None of them work against a Pro workspace on shared capacity, because that has no XMLA endpoint; you would download the pbix and work locally instead. Keep this slide in mind when Sam asks 'what do we need to buy?': for Meridian the honest answer is nothing, unless the team wants Tabular Editor 3's editor comfort."
+  },
+  {
+   "type": "section",
+   "number": 2,
+   "title": "Tabular Editor",
+   "kicker": "The model as a tree, as text, and as something you can script",
+   "notes": "Tabular Editor was written by Daniel Otykier and has become the standard way to edit a semantic model outside Desktop. Version 2 is free and open source; version 3 is a commercial product with a far richer editor. Both expose the same underlying object model, the Tabular Object Model or TOM, and both can read and write the model as TMDL text. This section has five parts: TE2 versus TE3, the tree and TOM, saving the model as a folder of text, scripting with C#, and the Best Practice Analyzer. We close with calculation groups and OLS, which Desktop handles partly or not at all, and with macros."
+  },
+  {
+   "type": "compare",
+   "title": "Tabular Editor 2 vs Tabular Editor 3",
+   "left_heading": "Tabular Editor 2 (free, open source)",
+   "right_heading": "Tabular Editor 3 (commercial)",
+   "rows": [
+    [
+     "Price",
+     "Free; MIT licence; GitHub releases",
+     "Per-user subscription; Desktop, Business, Enterprise editions; 30-day trial"
+    ],
+    [
+     "Editing",
+     "Tree + properties grid; plain DAX box",
+     "Full DAX editor: IntelliSense, formatting, debugger, pivot grid preview"
+    ],
+    [
+     "Scripting",
+     "C# scripts, saved as custom actions",
+     "Same C# API plus macros, script library and a DAX query window"
+    ],
+    [
+     "Analysis",
+     "Best Practice Analyzer",
+     "BPA plus built-in VertiPaq Analyzer and query tracing"
+    ],
+    [
+     "Model-as-code",
+     "Save to folder (TMDL or JSON), command line for CI",
+     "Same, with workspace mode for live edits against a connected model"
+    ],
+    [
+     "Who",
+     "Students, small teams, CI pipelines",
+     "Full-time model developers"
+    ]
+   ],
+   "notes": "The question everyone asks first. Tabular Editor 2 does everything this module teaches: it edits any property, runs C# scripts, runs the Best Practice Analyzer and saves the model as text. What it lacks is comfort: the DAX box has no IntelliSense, there is no preview of what a measure returns, and no debugger. Tabular Editor 3 adds those and more: a DAX debugger that steps through evaluation, a pivot grid that shows measure values against your dimensions while you type, built-in VertiPaq Analyzer, and macros, which are saved scripts with a button. For Meridian's team of two or three model developers, TE3 licences are a reasonable ask; for this course, TE2 is enough, and the scripts you write today run unchanged in both. Flag that the editions and prices change; check tabulareditor.com for current terms."
+  },
+  {
+   "type": "diagram_layers",
+   "title": "The Tabular Object Model (TOM) as a tree",
+   "layers": [
+    {
+     "label": "Model",
+     "items": [
+      "Database name",
+      "Compatibility level",
+      "Culture",
+      "Annotations"
+     ]
+    },
+    {
+     "label": "Tables",
+     "items": [
+      "Sales, Products, Dates, _Measures",
+      "Partitions (M or DAX source)",
+      "IsHidden, Description"
+     ]
+    },
+    {
+     "label": "Columns & measures",
+     "items": [
+      "DataType, FormatString, SummarizeBy",
+      "Expression, DisplayFolder, Description"
+     ]
+    },
+    {
+     "label": "Relationships & roles",
+     "items": [
+      "From/To column, cardinality, direction",
+      "Roles with table and column permissions (RLS, OLS)"
+     ]
+    },
+    {
+     "label": "Calculation groups & more",
+     "items": [
+      "Calculation items, precedence",
+      "Perspectives, translations, cultures"
+     ]
+    }
+   ],
+   "notes": "TOM is the .NET object model that every tool in this module uses underneath; Tabular Editor simply draws it as a tree on the left of its window. Everything you have ever set in Desktop's Properties pane is one of these properties. The model object at the top holds a collection of tables; each table holds columns, measures, partitions and hierarchies; relationships and roles sit beside the tables; calculation groups are tables with a special flag. When you select a measure in Tabular Editor the properties grid shows Expression, FormatString, DisplayFolder, Description, IsHidden and more; multi-select ten measures and you can set DisplayFolder for all of them at once. This is also the vocabulary of the C# scripts in a moment: Model.Tables, table.Measures, measure.FormatString. Learn the tree and the scripts write themselves."
+  },
+  {
+   "type": "bullets",
+   "title": "TMDL and model-as-code",
+   "bullets": [
+    "TMDL: Tabular Model Definition Language, one readable text file per table",
+    "Desktop's PBIP format already stores the model this way (Level 2 Module 11)",
+    "Tabular Editor: File → Save to folder writes the same definition from any model",
+    "Open a PBIP's .SemanticModel folder directly in Tabular Editor and edit offline",
+    "Git diff shows exactly which measure changed; pull requests review DAX line by line",
+    "Command line: TabularEditor.exe folder -D server db -O deploys from CI"
+   ],
+   "callout": {
+    "heading": "Meridian convention",
+    "text": "The model definition lives in Git as TMDL. Desktop and Tabular Editor are two editors of the same text. Nobody deploys from a laptop; the pipeline does.",
+    "icon": "FaGitAlt"
+   },
+   "notes": "You met TMDL in Level 2 Module 11 when you saved a Power BI Project and edited a measure description in a text file. Tabular Editor speaks the same language, and this is what makes it more than an editor: File, Save to folder writes the model as TMDL, and File, Open from folder reads it back, with no Desktop involved. You can therefore open the .SemanticModel folder of your PBIP in Tabular Editor, make changes and reopen the project in Desktop. Model-as-code means the text in Git is the source of truth. A pull request shows a measure's DAX changing, a reviewer comments on it, and a build agent runs TabularEditor.exe from the command line to deploy the folder to the Test workspace over XMLA. The command line also runs the Best Practice Analyzer and fails the build on errors. That is the end state Sam wants; today you learn the pieces."
+  },
+  {
+   "type": "code",
+   "title": "C# scripting: time variants for every selected measure",
+   "language": "C#",
+   "code": "foreach (var m in Selected.Measures)\n{\n    var folder = \"Time variants\\\\\" + m.Name;\n    var py = m.Table.AddMeasure(m.Name + \" PY\",\n        \"CALCULATE ( \" + m.DaxObjectName +\n        \", DATEADD ( 'Dates'[Date], -1, YEAR ) )\", folder);\n    py.FormatString = m.FormatString;\n    py.Description  = m.Name + \" one year earlier.\";\n    var yoy = m.Table.AddMeasure(m.Name + \" YoY %\", \"DIVIDE ( \"\n        + m.DaxObjectName + \" - \" + py.DaxObjectName + \", \"\n        + py.DaxObjectName + \" )\", folder);\n    yoy.FormatString = \"0.00 %\";\n    var ytd = m.Table.AddMeasure(m.Name + \" YTD\", \"TOTALYTD ( \"\n        + m.DaxObjectName + \", 'Dates'[Date] )\", folder); }",
+   "explain": [
+    "Model = the whole model; Selected = what you clicked in the tree",
+    "Selected.Measures loops over the highlighted measures only",
+    "Table.AddMeasure(name, DAX, displayFolder) returns the new measure",
+    "DaxObjectName gives [Total Revenue], ready to paste into DAX",
+    "Set FormatString, DisplayFolder, Description as plain properties",
+    "Run with F5 in the Advanced Scripting tab; Ctrl+S saves to the model"
+   ],
+   "caption": "Full script with guards and descriptions: snippets/create_time_variants.csx. Run on 6 measures, get 18.",
+   "notes": "This is the heart of the module. Tabular Editor's Advanced Scripting tab runs C# with three objects in scope: Model, the whole model; Selected, whatever is highlighted in the tree; and helpers such as Info and Output. The script loops over the selected measures. For each one it calls AddMeasure on the measure's own table three times, building the DAX as a string. DaxObjectName is the trick that keeps it safe: it returns the measure reference in square brackets, so a measure called Gross Margin becomes [Gross Margin] without you worrying about spaces. The PY and YTD variants inherit the base measure's format string; the YoY variant is a percentage. Everything lands in a display folder named after the base measure. Ask the room why we still want explicit variants when Level 2 Module 7 built a Time Calculations calculation group: cards, KPI visuals and conditional formatting need a single named measure, and a calculation group item cannot be dropped into those. The lab runs the full version of this script and checks the 2025 YoY values: 12.90 percent for revenue, 11.64 percent for units."
+  },
+  {
+   "type": "cards",
+   "title": "Best Practice Analyzer (BPA)",
+   "cards": [
+    {
+     "icon": "FaBook",
+     "heading": "Rule sets",
+     "text": "Rules are JSON: ID, scope, a C#-style expression, severity, optional fix. Load from a URL or a file; Microsoft publishes a set on GitHub."
+    },
+    {
+     "icon": "FaExclamationTriangle",
+     "heading": "Severities",
+     "text": "1 Info, 2 Warning, 3 Error. Meridian policy: zero errors before deploy; warnings must be fixed or documented."
+    },
+    {
+     "icon": "FaBolt",
+     "heading": "Fix in bulk",
+     "text": "Rules with a FixExpression offer Apply fix / Generate fix script for every finding at once. Ignore a finding per object with a reason."
+    },
+    {
+     "icon": "FaCode",
+     "heading": "Custom rules",
+     "text": "Write Meridian rules: visible measures need a format string and a description; identifier columns with no relationship must be hidden."
+    }
+   ],
+   "notes": "The Best Practice Analyzer, under Tools in Tabular Editor 2, evaluates rules against the model. A rule has a scope, such as Measure or DataColumn, and a boolean expression written in the same C#-like syntax as scripts: for example, 'not IsHidden and string.IsNullOrWhiteSpace(FormatString)'. Microsoft maintains a public rule set in the Analysis-Services repository on GitHub, in the BestPracticeRules folder; Tabular Editor can load it from the raw URL, and the lab gives you an offline copy of eight representative rules in case the classroom has no internet. Severities are numbers: one is information, two warning, three error. The bulk fix is where it pays off: a rule with a FixExpression, such as 'SummarizeBy = AggregateFunction.None', can be applied to forty columns in one click, or turned into a script you review first. For findings that need judgement, such as a missing description, the fix is a script that drafts text, which you then refine. Custom rules are just more JSON entries in your own file, versioned in Git with the model."
+  },
+  {
+   "type": "two_column",
+   "title": "Calculation groups and OLS in Tabular Editor",
+   "left": {
+    "heading": "Calculation groups",
+    "bullets": [
+     "Right-click Tables → New calculation group, add calculation items",
+     "Each item is DAX using SELECTEDMEASURE(); set an ordinal and a format string expression",
+     "Precedence decides the order when two groups apply",
+     "Desktop's Model explorer can author them too since 2023; TE is faster for bulk edits",
+     "Scripts can generate items from a list"
+    ]
+   },
+   "right": {
+    "heading": "Object-level security (OLS)",
+    "bullets": [
+     "Select a table or column; properties grid shows Object Level Security per role",
+     "Set a role to None: the object does not exist for members",
+     "Desktop cannot author OLS; it can test it with View as",
+     "Visuals that reference a secured column error for that role",
+     "Combine with the RLS roles from Level 2 Module 10"
+    ]
+   },
+   "notes": "Two features where Tabular Editor earns its place. Calculation groups you know from Level 2 Module 7, where Desktop's Model explorer built the Time Calculations group. Tabular Editor does the same, and adds speed: you can copy and paste items between groups, and a script can build items from an array. Object-level security is the one Desktop still cannot author at all. Row-level security hides rows; OLS hides columns or whole tables from members of a role. Select Customers[Email], look at the properties grid, and each role appears with a permission: Default or None. Set Region Manager to None and save. For members of that role the column is not merely hidden: it does not exist, so Analyze in Excel cannot show it and a visual that used it shows an error. That is the trade-off report authors must design for. The lab repeats the Level 2 Module 10 exercise, now as a required step, and checks the behaviour with View as."
+  },
+  {
+   "type": "bullets",
+   "title": "Macros, quick actions and custom actions",
+   "bullets": [
+    "TE2: any script can be saved as a Custom action and appears on the tree's right-click menu",
+    "TE3: Macros are the same idea with a recorder, a library and a toolbar button",
+    "Typical quick actions: format all DAX, hide all foreign keys, set folders by prefix",
+    "Scope the action to the object types it applies to (measures only, columns only)",
+    "Store the team's scripts in the repo next to the rules file"
+   ],
+   "icon": "FaBolt",
+   "notes": "Once a script works you do not want to paste it every time. In Tabular Editor 2 the Advanced Scripting tab has a Save as custom action button: give it a name and tick the object types it applies to, and from then on it appears when you right-click a measure or column in the tree. Tabular Editor 3 calls these macros, adds a recorder that turns the property changes you make by hand into a script, and lets you pin them to the toolbar. Typical examples: the time-variants script you just saw; one that formats every DAX expression through the DaxFormatter service; one that hides every column on the many side of a relationship. Meridian keeps these scripts in the same Git repository as the model and the BPA rules, so a new team member installs Tabular Editor, clones the repo and has the whole toolkit."
+  },
+  {
+   "type": "demo",
+   "title": "Generate measures, run BPA, secure a column",
+   "steps": [
+    "Open Meridian-L3-M04.pbip in Desktop; External Tools → Tabular Editor 2",
+    "Ctrl+click Total Revenue and Units Sold in _Measures",
+    "Advanced Scripting: paste create_time_variants.csx, F5; expand the new folders",
+    "Ctrl+S; back in Desktop, drop Total Revenue YoY % against Year: 2025 = 12.90 %",
+    "Tools → Best Practice Analyzer; load Microsoft's rules URL; read the counts by severity",
+    "Right-click an error rule → Apply fix; re-run",
+    "Customers → Email → Object Level Security → Region Manager = None; save; View as"
+   ],
+   "watch_for": [
+    "Desktop's data pane updates a second after Ctrl+S",
+    "The YoY % for 2025 matches REFERENCE_NUMBERS (12.90 %)",
+    "BPA counts drop after each fix; warnings may remain",
+    "Viewing as Region Manager, Email disappears from the Data pane"
+   ],
+   "notes": "Perform this live and slowly; the lab asks students to repeat all of it. Open the module 4 project, launch Tabular Editor 2 from the ribbon and point out the connection in the title bar: localhost and a port. Select two measures, paste the script, run it, and expand the Time variants folders that appear. Save with Ctrl+S, switch to Desktop and build a quick table of Year against the new YoY measure to show the 2025 value. Then open the Best Practice Analyzer, load the Microsoft rules and let the room read the findings: unformatted measures, columns that summarize, hidden-key rules. Apply one fix in bulk and re-run. Finally the OLS step. Expect the question 'is it saved in my pbip?': yes, Ctrl+S writes to the Desktop engine, and Desktop's own save writes the TMDL, including the role's column permission."
+  },
+  {
+   "type": "quiz",
+   "question": "A colleague runs a C# script in Tabular Editor 2 that loops over Model.AllMeasures and sets FormatString. Nothing changes in Power BI Desktop. What is the most likely reason?",
+   "options": [
+    "Scripts can only read the model, never write it",
+    "The script ran but the changes were not saved back with Ctrl+S",
+    "Tabular Editor 2 cannot connect to Desktop; only version 3 can",
+    "FormatString is a Desktop-only property that TOM does not expose"
+   ],
+   "answer": 1,
+   "explanation": "Scripts change Tabular Editor's in-memory copy of the model. Nothing reaches the Desktop engine until you save (Ctrl+S), after which Desktop's Data pane updates within a second or two.",
+   "notes": "Give the room thirty seconds. The trap is option A: scripts absolutely write to the model, that is their whole point, and the lab depends on it. Option C is wrong because both versions connect to Desktop through the External Tools ribbon in exactly the same way. Option D is wrong because FormatString is a standard Tabular Object Model property that Desktop itself sets when you pick a format in the Measure tools ribbon. The answer is the save step. Tabular Editor works on its own in-memory copy of the model and only writes to the Desktop engine when you press Ctrl+S or click Save; this catches almost everyone once, and it is the first thing to check whenever a script seems to do nothing."
+  },
+  {
+   "type": "section",
+   "number": 3,
+   "title": "ALM Toolkit",
+   "kicker": "Compare two models, deploy only the differences you choose",
+   "notes": "ALM Toolkit is a free tool by Christian Wade, descended from the BISM Normalizer add-in for Visual Studio. ALM stands for application lifecycle management. Where deployment pipelines in the service move whole items between stages, ALM Toolkit compares two semantic models object by object and lets you push a chosen subset of differences from source to target. This section is short: what the compare shows, how a selective deploy works, and when to prefer it over the pipeline you built in Level 2 Module 11."
+  },
+  {
+   "type": "steps",
+   "title": "Schema compare and selective deploy in ALM Toolkit",
+   "steps": [
+    {
+     "heading": "Connect",
+     "text": "Source: the open Desktop instance (External Tools button). Target: a workspace model over XMLA, a pbit/bim file, or a second Desktop instance"
+    },
+    {
+     "heading": "Compare",
+     "text": "Every table, column, measure, relationship, role and calculation group is listed as Same, Different, Missing in target or Missing in source"
+    },
+    {
+     "heading": "Review",
+     "text": "Select a row to see the definitions side by side; DAX differences are highlighted line by line"
+    },
+    {
+     "heading": "Choose actions",
+     "text": "Per object: Create, Update, Delete or Skip. Options let you retain partitions, roles and role members in the target"
+    },
+    {
+     "heading": "Validate and update",
+     "text": "Validate Selection checks dependencies (a new measure that references a missing one); Update deploys only the chosen actions"
+    }
+   ],
+   "notes": "Launch it from the External Tools ribbon and the source is pre-filled with your Desktop instance. The target can be the published model in a workspace, reached by the XMLA endpoint address powerbi://api.powerbi.com/v1.0/myorg/Workspace name, or another local file. Click Compare and read the grid: each object row has a status. The important discipline is the Options dialog before you deploy: tick 'Retain partitions' so a deploy does not wipe the target's incremental-refresh partitions from Module 3, and 'Retain roles and role members' so Prod's security assignments survive. Then set the action per row: in the lab you will set every new time-variant measure to Create and everything else to Skip, press Validate Selection to catch a measure whose base measure is missing in the target, and Update. The deploy is metadata only; the target does not need a refresh for new measures."
+  },
+  {
+   "type": "compare",
+   "title": "ALM Toolkit vs deployment pipelines",
+   "left_heading": "ALM Toolkit",
+   "right_heading": "Deployment pipelines (Fabric)",
+   "rows": [
+    [
+     "Unit of change",
+     "Individual objects: this measure, that relationship",
+     "Whole items: the semantic model, the report"
+    ],
+    [
+     "Direction",
+     "Any source to any target, including local file to Prod",
+     "Dev → Test → Prod stages only"
+    ],
+    [
+     "Partitions and data",
+     "Retain target partitions; metadata-only deploy, no refresh needed",
+     "Replaces the model definition; refresh usually required"
+    ],
+    [
+     "Review",
+     "Side-by-side diff before you click Update",
+     "Compare view shows changed items, not object-level diffs"
+    ],
+    [
+     "Best for",
+     "Hotfix one measure in Prod; merge two developers' changes; a bare model update",
+     "Governed, repeatable promotion with rules and approvals"
+    ]
+   ],
+   "notes": "Students built a pipeline in Level 2 Module 11, so place the two side by side. Pipelines are the governed path: whole items move between stages, deployment rules swap parameters, and the history shows who promoted what. ALM Toolkit is the surgical path. Three situations where it beats the pipeline. One: a hotfix to a single measure's DAX in Prod, where re-deploying the whole model would reset incremental-refresh partitions and trigger a two-hour refresh. Two: two developers each changed the same model in their own pbip; compare one against the other and merge the measures without a Git conflict. Three: a model in a workspace with no pipeline. The risk is equally clear: it bypasses the approvals Sam set up, so Meridian's rule is that ALM Toolkit deploys to Prod need the change ticket number in the deployment log, and only the two model owners have XMLA write on Prod."
+  },
+  {
+   "type": "quiz",
+   "question": "You need to add two new measures to the Prod model today without touching its incremental-refresh partitions or its role memberships. Which approach fits best?",
+   "options": [
+    "Deploy Dev to Prod through the deployment pipeline",
+    "Publish the pbip from Desktop, overwriting the Prod model",
+    "ALM Toolkit compare with Retain partitions and Retain role members, Create only the two measures",
+    "Edit the measures in the service's web modeling view and refresh"
+   ],
+   "answer": 2,
+   "explanation": "ALM Toolkit deploys selected objects as a metadata-only change and can be told to keep the target's partitions and role members. A pipeline or a publish replaces the whole model definition.",
+   "notes": "Thirty seconds. Option A and B both replace the model definition, which resets partitions created by incremental refresh unless you take extra steps. Option D is possible for a measure in some tenants but does not describe a controlled change. The answer is the selective deploy, and the two options named in it are exactly the ones the lab asks you to tick."
+  },
+  {
+   "type": "section",
+   "number": 4,
+   "title": "DAX Studio",
+   "kicker": "Measure before you optimise; read what the engine actually did",
+   "notes": "You met DAX Studio in Level 2 Module 9, where you read Server Timings for a slow measure. This section goes further. We revisit the formula engine and storage engine split, learn to read the storage-engine queries and the query plan at a glance, use VertiPaq Analyzer to export a model's metrics as a file, define measures inside a query to test changes without touching the model, send results to Excel or CSV, and use the benchmark feature to get repeatable numbers instead of one lucky run. The lab compares two versions of the same measure and documents the difference."
+  },
+  {
+   "type": "cards",
+   "title": "DAX Studio features you will use",
+   "cards": [
+    {
+     "icon": "FaClock",
+     "heading": "Server Timings",
+     "text": "Total, FE and SE milliseconds, SE query count, SE CPU and cache hits. Each xmSQL query lists rows and KB scanned."
+    },
+    {
+     "icon": "FaSitemap",
+     "heading": "Query Plan",
+     "text": "Logical plan: what was asked. Physical plan: what ran, with a Records column. A huge record count in the FE is the smell."
+    },
+    {
+     "icon": "FaMemory",
+     "heading": "VertiPaq Analyzer",
+     "text": "Advanced → View Metrics: table and column sizes, cardinality, encoding. Export Metrics writes a .vpax file to share."
+    },
+    {
+     "icon": "FaCode",
+     "heading": "Define measures",
+     "text": "Right-click a measure → Define Measure (or Define Dependent Measures) pastes its DAX into a DEFINE block to edit and test."
+    },
+    {
+     "icon": "FaFileAlt",
+     "heading": "Output to Excel / CSV",
+     "text": "Output → File or Static Excel sends results to a file; Linked Excel keeps a refreshable connection."
+    },
+    {
+     "icon": "FaBalanceScale",
+     "heading": "Benchmark",
+     "text": "Advanced → Run Benchmark runs a query N times cold and warm and reports averages and standard deviation."
+    }
+   ],
+   "notes": "Six features, one card each; the lab uses all six. Server Timings is the trace you already know: total duration split into formula engine time, which is single-threaded and runs your DAX logic, and storage engine time, which is multi-threaded and scans the compressed columns. The SE query list shows each xmSQL request with rows returned and estimated size. Query Plan has two tabs; you rarely read every line, but the Records column of the physical plan tells you how many rows the formula engine had to handle, and a number in the hundreds of thousands means the storage engine handed back raw rows instead of an aggregate. VertiPaq Analyzer you used in Level 2; today you export the .vpax so Sam can review it without opening the model. Define Measure is the daily workhorse: test a rewrite without changing the model. Benchmark gives you statistics instead of one noisy run."
+  },
+  {
+   "type": "code",
+   "title": "A query with a defined measure",
+   "language": "DAX",
+   "code": "DEFINE\n    MEASURE _Measures[Revenue per Store] =\n        DIVIDE ( [Total Revenue], DISTINCTCOUNT ( Sales[StoreID] ) )\nEVALUATE\nSUMMARIZECOLUMNS (\n    Stores[Region],\n    \"Revenue\",           [Total Revenue],\n    \"Revenue per Store\", [Revenue per Store]\n)\nORDER BY [Revenue] DESC",
+   "explain": [
+    "DEFINE MEASURE adds a measure for this query only",
+    "The model is untouched; nothing to clean up",
+    "SUMMARIZECOLUMNS is what visuals send: group by, then measures",
+    "Overall Revenue per Store = $1,265,330.50 (40 stores)",
+    "Edit the definition, re-run, compare timings"
+   ],
+   "caption": "snippets/dax_studio_queries.dax holds this and the FILTER-vs-boolean pair used in the lab.",
+   "notes": "Read the query from the bottom up. EVALUATE returns a table; SUMMARIZECOLUMNS groups by Region and computes two measures, which is exactly the shape of query a table visual generates, so what you learn here transfers to Performance Analyzer's captured queries. The DEFINE block is the DAX Studio habit worth building: it declares a measure that exists only while this query runs. Change the DIVIDE, run again, and nothing in the model has changed. When the definition is right, copy it into Tabular Editor or Desktop. The lab uses the same pattern to compare two implementations of Online Revenue, one that iterates FILTER over the Sales table with RELATED and one that uses a boolean filter on Stores[Channel]; both return 21,886,208.83 but the server timings differ in SE query count and duration. The reference value for Revenue per Store across all forty stores is from the Level 1 capstone appendix."
+  },
+  {
+   "type": "table",
+   "title": "Reading Server Timings: what the numbers suggest",
+   "headers": [
+    "Profile",
+    "Reading",
+    "Typical cause",
+    "Typical fix"
+   ],
+   "rows": [
+    [
+     "FE ≫ SE, few SE queries, high Records",
+     "Formula engine looping over rows",
+     "FILTER over a fact table, nested iterators",
+     "Boolean filters, context transition, pre-aggregate"
+    ],
+    [
+     "Many SE queries (hundreds)",
+     "One query per row or per cell",
+     "IF or CALCULATE evaluated per row in an iterator",
+     "Move the condition into a filter argument"
+    ],
+    [
+     "SE high, CallbackDataID present",
+     "SE calling FE for each row",
+     "Non-trivial expression inside SUMX / FILTER",
+     "Simplify the row expression, use a column"
+    ],
+    [
+     "SE Cache hits on re-run",
+     "Warm cache",
+     "Second run of the same query",
+     "Always measure cold: Clear Cache then Run"
+    ],
+    [
+     "Everything small but visual slow",
+     "Not a DAX problem",
+     "Visual rendering, too many visuals",
+     "Performance Analyzer: Visual display time"
+    ]
+   ],
+   "caption": "Rules of thumb, not laws. Confirm with the query plan's Records column and with a benchmark.",
+   "notes": "Students want a decoder ring, so here is one, with the caveat in the caption. Row one is the classic Level 2 Module 9 case: the formula engine spends most of the time because it received many rows and did the work itself. Row two is the one that surprises people: hundreds of small storage-engine queries, each fast, adding up to seconds; it usually means an iterator with a CALCULATE or a measure reference inside, producing one query per iteration. Row three, CallbackDataID, appears in the xmSQL text when the storage engine could not evaluate an expression and had to call back into the formula engine row by row, which also disables the SE cache for that query. Row four is procedural: the second run of any query hits the cache, so always use Clear Cache then Run or the benchmark's cold runs. Row five reminds everyone that DAX Studio only sees the query; if the query is fast and the visual is slow, go back to Performance Analyzer."
+  },
+  {
+   "type": "demo",
+   "title": "Trace, compare, benchmark",
+   "steps": [
+    "External Tools → DAX Studio; connect to the Desktop instance",
+    "Home → Server Timings and Query Plan on; Run → Clear Cache then Run",
+    "Run the FILTER version of Online Revenue by Year; note Total, FE, SE, SE queries",
+    "Run the boolean version; compare the same four numbers",
+    "Open Query Plan: find the largest Records value in each physical plan",
+    "Advanced → View Metrics; Advanced → Export Metrics to Meridian-L3-M05.vpax",
+    "Advanced → Run Benchmark on the slow query: 5 cold, 5 warm"
+   ],
+   "watch_for": [
+    "Both versions return 21,886,208.83 in total",
+    "The FILTER version has more FE time or more SE queries",
+    "Records in the physical plan: thousands vs a handful",
+    "Benchmark standard deviation tells you how much to trust a single run"
+   ],
+   "notes": "Run this demo end to end. Connect, turn on both traces, and insist on Clear Cache then Run for the first query. Read the four headline numbers aloud for the FILTER version, then run the boolean version and read them again. The exact milliseconds depend on the machine; what should be visible is the direction and the SE query count. Then open the Query Plan tab and scroll the physical plan for the Records column; the slow version shows a large number because the storage engine returned a row set that the formula engine then filtered. Export the VertiPaq metrics as a .vpax file and explain that this is what you attach to a performance ticket for Sam: he can open it in DAX Studio or Tabular Editor 3 without the data. Finish with the benchmark so students see the spread between runs and understand why a single timing proves little."
+  },
+  {
+   "type": "quiz",
+   "question": "In DAX Studio you want to test a rewrite of Gross Margin against Region without changing the model. What do you do?",
+   "options": [
+    "Edit the measure in Tabular Editor, test, then undo",
+    "Use DEFINE MEASURE _Measures[Gross Margin] = ... before EVALUATE in the query",
+    "Create a calculated column with the new logic",
+    "Change the measure in Desktop and refresh the visual"
+   ],
+   "answer": 1,
+   "explanation": "A measure declared in a DEFINE block exists only for that query, even if a measure of the same name exists in the model; the query uses the local definition. The model is untouched.",
+   "notes": "Thirty seconds. Options A and D change the model, even if only temporarily, and the point of the question is to avoid that. Option C is a different kind of object and would require a refresh. The DEFINE block, which DAX Studio can write for you from the right-click menu, is the answer, and it overrides the model's measure of the same name within the query."
+  },
+  {
+   "type": "section",
+   "number": 5,
+   "title": "Bravo, Measure Killer and semantic-link",
+   "kicker": "Housekeeping tools and Python access from Fabric",
+   "notes": "Three smaller tools finish the toolkit. Bravo, from SQLBI, is the friendly front end: it analyzes model size, formats all your DAX, builds or manages a date table and exports data. Measure Killer answers a question no Microsoft tool answers well: which measures and columns does no report actually use? Then semantic-link, the Python library in Fabric notebooks, which turns the semantic model into a data frame source and lets you run the Best Practice Analyzer from code. We end the section with governance: what external tools are allowed to change in Meridian and what they must not."
+  },
+  {
+   "type": "cards",
+   "title": "Bravo for Power BI and Measure Killer",
+   "cards": [
+    {
+     "icon": "FaChartPie",
+     "heading": "Bravo: Analyze Model",
+     "text": "Column sizes and cardinality as a treemap; the same VertiPaq statistics as DAX Studio in a simpler view."
+    },
+    {
+     "icon": "FaCode",
+     "heading": "Bravo: Format DAX",
+     "text": "Formats every measure through the DaxFormatter service in one click, with a preview of each change before saving."
+    },
+    {
+     "icon": "FaCalendarAlt",
+     "heading": "Bravo: Manage Dates",
+     "text": "Creates a date table with fiscal settings and optional time-intelligence measures; Meridian already has Dates, so review only."
+    },
+    {
+     "icon": "FaFileAlt",
+     "heading": "Bravo: Export Data",
+     "text": "Exports tables to Excel or CSV for a quick reconciliation with the source files."
+    },
+    {
+     "icon": "FaBroom",
+     "heading": "Measure Killer: unused objects",
+     "text": "Reads the model and every report in a workspace, then lists measures and columns nothing references, with the reports that use the rest."
+    },
+    {
+     "icon": "FaExclamationTriangle",
+     "heading": "Measure Killer: before you delete",
+     "text": "Analyze in Excel, paginated reports and composite models can reference objects it cannot see. Hide first, delete later."
+    }
+   ],
+   "notes": "Bravo is free and sits on the External Tools ribbon like the others. Its Analyze Model view is VertiPaq Analyzer with a treemap, good for showing Sam which columns cost the most without the full DAX Studio grid. Format DAX is the feature most teams use daily: it sends every measure to the DaxFormatter web service and shows a diff before writing; note that this needs internet access and sends your DAX to SQLBI's service, which some organisations must approve. Manage Dates can build a date table and time-intelligence measures, but Meridian already has a Dates table from Level 1, so use it for review only. Measure Killer, by Brunner BI, connects to a workspace and cross-references the model with every report's visuals. Its list of unused measures is the input to a cleanup, with the warning on the last card: it cannot see Excel workbooks or paginated reports that query the model, so the safe sequence is hide, wait a release cycle, then delete."
+  },
+  {
+   "type": "code",
+   "title": "semantic-link from a Fabric notebook",
+   "language": "Python",
+   "code": "import sempy.fabric as fabric\nimport sempy_labs as labs            # %pip install semantic-link-labs\n\nds, ws = \"Meridian-L3-M05\", \"Meridian Analytics (Dev)\"\n\nmeasures = fabric.list_measures(ds, workspace=ws)\n\nby_year = fabric.evaluate_measure(\n    ds, measure=[\"Total Revenue\", \"Total Revenue YoY %\"],\n    groupby_columns=[\"Dates[Year]\"], workspace=ws)\n\nbpa = labs.run_model_bpa(dataset=ds, workspace=ws,\n                         return_dataframe=True)",
+   "explain": [
+    "sempy is pre-installed in Fabric notebooks; labs is a pip install",
+    "list_measures returns a pandas DataFrame of every measure",
+    "evaluate_measure groups a measure by columns, no DAX needed",
+    "evaluate_dax runs any EVALUATE query you wrote in DAX Studio",
+    "run_model_bpa applies the BPA rules from code, for CI or scheduling"
+   ],
+   "caption": "Needs a Fabric capacity. Lab stretch goal; snippets/semantic_link_demo.py is annotated for a dry run.",
+   "notes": "semantic-link, imported as sempy, is Microsoft's Python library for reading semantic models from Fabric notebooks. The three calls on the slide cover most uses. list_measures returns a data frame with every measure's table, expression, format string and folder, which is a measure dictionary in one line. evaluate_measure asks the engine to compute measures grouped by columns, and evaluate_dax runs any DAX query, so the queries you wrote in DAX Studio work unchanged. semantic-link-labs is the community extension, installed with pip; its run_model_bpa function applies Best Practice Analyzer rules, by default Microsoft's set, to a published model and returns the findings as a data frame. Schedule that notebook nightly and you have a governance report for Sam without anyone opening Tabular Editor. The expected 2025 row in the lab is revenue 11,815,659.61 and YoY 0.1290. Students without a Fabric capacity dry-run the annotated file."
+  },
+  {
+   "type": "bullets",
+   "title": "Governance of external tools",
+   "bullets": [
+    "Reading is always safe: traces, metrics, exports, compares",
+    "Writing to a workspace model needs the XMLA endpoint set to Read Write by a capacity admin",
+    "Tool writes bypass Desktop and Git: commit the TMDL afterwards or the next deploy reverts them",
+    "'Unsupported' in Desktop: new tables, partitions, Power Query edits, data source changes",
+    "Safe writes: measures, formats, folders, descriptions, calculation groups, perspectives, OLS",
+    "DAX formatting (Bravo, TE FormatDax) sends your DAX to an internet service; get approval"
+   ],
+   "callout": {
+    "heading": "Meridian policy",
+    "text": "Dev: anyone may write with tools. Test and Prod: XMLA Read Write for two named owners only; every tool write is committed to Git the same day.",
+    "icon": "FaUserShield"
+   },
+   "notes": "Close the lecture with the rules Sam will enforce. Every tool in this module reads over XMLA, and reading is harmless. Writing is where governance starts. In the service, the XMLA endpoint of a capacity is Read Only by default; a capacity admin flips it to Read Write, and Meridian does that only for the Dev capacity and for two named model owners on Prod. The second bullet is the one teams forget: a change written by a tool exists in the workspace but not in Git, so the next pipeline deploy silently reverts it; the fix is procedural, commit the same day. The 'unsupported' bullet refers to Desktop's behaviour when a tool changes something Desktop's own UI cannot: it may warn that the file contains unsupported operations and, in older releases, disable Power Query editing. Stick to the safe list on the next bullet and you will never see that warning. Finally, DAX formatting services receive your DAX text; for most organisations that is fine, but ask."
+  },
+  {
+   "type": "quiz",
+   "question": "A nightly Fabric notebook should flag any measure in the Prod model that has no description, without a person opening a tool. Which call does the job?",
+   "options": [
+    "fabric.evaluate_dax with a query over the Sales table",
+    "labs.run_model_bpa on the dataset, filtering the results for the description rule",
+    "fabric.refresh_dataset followed by a Power Automate email",
+    "ALM Toolkit's command line with the compare option"
+   ],
+   "answer": 1,
+   "explanation": "run_model_bpa in semantic-link-labs applies Best Practice Analyzer rules to a published model from Python and returns the findings as a data frame you can filter, save or email.",
+   "notes": "Thirty seconds. Option A queries data in the Sales table and says nothing about metadata such as descriptions. Option C refreshes the data and then sends an email; again nothing inspects the measures. Option D is tempting because ALM Toolkit has a command line, but it compares two models against each other and has no rule engine, so it cannot say whether a description is missing unless a reference model happened to have one. The BPA from a notebook is the designed answer: run_model_bpa returns a data frame of findings, you filter it to the description rule, and the notebook can write the result to a lakehouse table or send it on. It is also the stretch goal of today's lab."
+  },
+  {
+   "type": "lab",
+   "title": "Lab 5: The Meridian model, outside Desktop",
+   "summary": "Sam wants repeatable, governed model maintenance. Generate time variants with a script, make the model BPA-clean, secure a column, selectively deploy, and document a performance trace.",
+   "tasks": [
+    "Install TE2 and DAX Studio; open Meridian-L3-M04.pbip in TE2 from the ribbon",
+    "Run create_time_variants.csx on 6 base measures; verify 2025 YoY % values",
+    "Load BPA rules, fix every Error, document Warnings; OLS: Customers[Email] = None for Region Manager",
+    "ALM Toolkit: compare with Prod (or a copy), deploy the new measures only",
+    "DAX Studio: FILTER vs boolean trace, VertiPaq export, benchmark; Bravo format",
+    "Part H: publish to Meridian Analytics (Dev) as Meridian Enterprise Model + thin report Meridian Executive"
+   ],
+   "duration": "90 min (Parts A–H) + stretch",
+   "deliverable": "Meridian-L3-M05.pbip, the .vpax file, your timings table, and the published Meridian Enterprise Model + Meridian Executive",
+   "files": "powerbi/level-3/module-05-external-tools/snippets",
+   "notes": "Hand off to the lab. Parts A to D are offline and need only Desktop, Tabular Editor 2 and DAX Studio. Part E needs either a workspace on capacity with XMLA Read Write, or the fallback: a second Desktop instance with the Module 4 project standing in for Prod. Part F is DAX Studio and Part G is Bravo, both offline. The stretch goal needs a Fabric capacity for semantic-link and has a dry-run path. Remind students that the deliverable includes the .vpax export and the small timings table they fill in, because Module 6 does not need those files but the capstone rubric asks for a BPA-clean model with evidence."
+  },
+  {
+   "type": "summary",
+   "bullets": [
+    "External tools are XMLA clients of the engine behind Desktop; a .pbitool.json puts them on the ribbon",
+    "Tabular Editor edits TOM directly: scripts generate measures, BPA enforces rules, OLS secures columns",
+    "TMDL makes the model text; Git holds the truth and the pipeline deploys it",
+    "ALM Toolkit deploys chosen objects and keeps partitions and roles intact",
+    "DAX Studio: define measures to test, read FE/SE and Records, benchmark before you conclude",
+    "Write only what Desktop understands; commit tool changes the same day"
+   ],
+   "notes": "Six takeaways. If students remember one mechanism, it should be the first: Desktop hosts an Analysis Services engine and every tool is a client of it, which is why they are so capable and why governance matters. The Tabular Editor line captures the three skills the lab certifies: scripting, rule-based cleanup, and OLS. The model-as-code line connects back to Level 2 Module 11 and forward to the capstone. ALM Toolkit is the surgical deploy with two options you must tick. DAX Studio's habit is define, trace, benchmark. And the governance line is Sam's: write only safe objects, and commit every tool write to Git."
+  },
+  {
+   "type": "resources",
+   "links": [
+    {
+     "label": "Tabular Editor 2 documentation and scripting reference",
+     "url": "https://docs.tabulareditor.com/te2/"
+    },
+    {
+     "label": "Microsoft Best Practice Analyzer rules (BPARules.json)",
+     "url": "https://github.com/microsoft/Analysis-Services/tree/master/BestPracticeRules"
+    },
+    {
+     "label": "DAX Studio documentation",
+     "url": "https://daxstudio.org/docs/"
+    },
+    {
+     "label": "ALM Toolkit",
+     "url": "http://alm-toolkit.com/"
+    },
+    {
+     "label": "Semantic link in Microsoft Fabric (sempy)",
+     "url": "https://learn.microsoft.com/fabric/data-science/semantic-link-overview"
+    },
+    {
+     "label": "semantic-link-labs on GitHub",
+     "url": "https://github.com/microsoft/semantic-link-labs"
+    }
+   ],
+   "notes": "Six links, all free. The Tabular Editor 2 docs include the full C# scripting reference, with the object list that matches the TOM tree slide. The Microsoft rules repository is the source of the BPA rule set the lab loads; the raw URL for the JSON is given in the lab. DAX Studio's documentation explains each ribbon button and the trace columns. ALM Toolkit's site has the download and a short video. The two semantic-link links cover the Microsoft library and the community labs package. Bravo lives at bravo.bi and Measure Killer at measurekiller.com; both have short getting-started pages."
+  },
+  {
+   "type": "closing",
+   "title": "Next: Module 6",
+   "text": "Paginated reports: Power BI Report Builder, DAX datasets, parameters and the Store P&L that Marcus can print. Reads the Meridian Enterprise Model you publish today.",
+   "notes": "Module 6 moves from interactive to pixel-perfect: Power BI Report Builder, a DAX dataset over the semantic model you have just cleaned, cascading parameters and a page-per-store P&L. It reads the Meridian Enterprise Model you publish in Part H and embeds the P&L in the Meridian Executive report, so finish Parts B, C and H even if you skip the stretch."
+  }
+ ]
+}

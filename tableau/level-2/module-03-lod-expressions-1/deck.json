@@ -1,0 +1,844 @@
+{
+ "course": "tableau",
+ "courseTitle": "Tableau",
+ "level": 2,
+ "module": 3,
+ "title": "Level of Detail expressions I",
+ "subtitle": "FIXED, INCLUDE and EXCLUDE: calculate at the level the question lives, not the level the view shows",
+ "icon": "FaLayerGroup",
+ "slides": [
+  {
+   "type": "title",
+   "notes": "Welcome to Module 3. This is the module most Tableau analysts point to as the moment the product clicked. Until now every number you built was computed at one of two places: in the data source at the level of detail of your view (SUM, AVG, COUNTD) or in Tableau on top of the view (table calculations). Level of Detail expressions, or LODs, give you a third option: you choose the level of detail of a calculation yourself, independently of what is on the shelves. Today we cover why that matters, the syntax, the three keywords FIXED, INCLUDE and EXCLUDE, where LODs sit in the order of operations, and the classic patterns you will use for the rest of your career. The lab then has you build first-order dates, cohorts, order-value bands and share-of-region calculations on Meridian data."
+  },
+  {
+   "type": "agenda",
+   "items": [
+    "The level-of-detail problem",
+    "Syntax and the three keywords",
+    "Filters and the order of operations",
+    "FIXED results are row-level values: the classic patterns",
+    "LOD vs table calcs, performance and pitfalls",
+    "Lab 3 hand-off"
+   ],
+   "notes": "Five topics and a lab, about 65 minutes of lecture. We start with the problem, because an LOD expression only makes sense once you have felt the pain of a view that cannot answer the question. Then the syntax and the three keywords, with a diagram for each. Topic three is the part that produces wrong numbers in the real world: how LODs interact with filters, and the context-filter trick. Topic four is where the practical power lives: a FIXED result behaves like a column in your data, so you can bin it, filter it, use it as a dimension and nest it. Topic five positions LODs against the table calculations you learned in Level 1, and lists the two error messages everyone hits. Each section ends with a one-question check."
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "The level-of-detail problem",
+   "kicker": "The view has a level of detail. So does the question. They are often not the same.",
+   "notes": "Section one. Every Tableau view has a level of detail, which is simply the set of dimensions on Rows, Columns, Color, Size, Label, Detail, Shape and Path. One mark per combination of those dimension values, and every measure is aggregated to exactly that level. That is usually what you want. The trouble starts when the business question needs a number computed at a different level, for example an order total when the view shows categories, or a customer's first purchase date when the view shows years. Until 2015 you solved that with table calculations, data blending or pre-aggregating in the database. LODs replaced most of those workarounds."
+  },
+  {
+   "type": "bullets",
+   "title": "What 'level of detail' means in Tableau",
+   "bullets": [
+    "The view's level of detail = the dimensions on the shelves and Marks card",
+    "One mark per combination of those dimension values",
+    "Every measure is aggregated to that level by the query Tableau sends",
+    "Add a dimension: more marks, finer detail. Remove one: fewer, coarser",
+    "A question can live at a different level: order, customer, store, month",
+    "Data level: 169,502 lines. Order level: 108,695. Customer level: 22,726"
+   ],
+   "callout": {
+    "heading": "Try it in your head",
+    "text": "A bar chart of SUM(Line Total) by Category has 7 marks. Add Region to Color: 35 marks. The grain of every number changed with it.",
+    "icon": "FaLightbulb"
+   },
+   "notes": "Pause on the definition because everything else depends on it. The level of detail of a view is set by its dimensions, not its measures. When you drag Category to Rows, Tableau sends a query that groups by Category and aggregates Line Total to seven values. Add Region to Color and the query groups by Category and Region, thirty-five values. The data itself has a level of detail too: one row per order line, 169,502 of them. Between the two sit levels that nobody has put on a shelf but the business cares about: the order, with 108,695 of them, and the customer, 22,726 who bought something. The callout is a quick mental exercise; ask students how many marks a Category by Year table has. Thirty-five again, and that coincidence is a nice reminder that marks count, not what the dimensions mean."
+  },
+  {
+   "type": "table",
+   "title": "Worked example: Dana wants average order value by category",
+   "headers": [
+    "Category",
+    "Revenue",
+    "Lines",
+    "AVG(Line Total)",
+    "COUNTD(Order ID)",
+    "Revenue ÷ Orders"
+   ],
+   "rows": [
+    [
+     "Water Sports",
+     "19,838,886.94",
+     "21,808",
+     "909.71",
+     "20,159",
+     "984.12"
+    ],
+    [
+     "Camping",
+     "7,476,682.82",
+     "22,893",
+     "326.59",
+     "21,428",
+     "348.92"
+    ],
+    [
+     "Climbing",
+     "5,572,667.55",
+     "23,744",
+     "234.70",
+     "22,107",
+     "252.08"
+    ],
+    [
+     "Apparel",
+     "5,172,548.28",
+     "27,737",
+     "186.49",
+     "25,433",
+     "203.38"
+    ],
+    [
+     "Hiking",
+     "4,873,910.96",
+     "23,671",
+     "205.90",
+     "22,124",
+     "220.30"
+    ],
+    [
+     "Footwear",
+     "4,873,053.34",
+     "24,763",
+     "196.79",
+     "23,085",
+     "211.09"
+    ],
+    [
+     "Accessories",
+     "2,805,470.07",
+     "24,886",
+     "112.73",
+     "23,122",
+     "121.33"
+    ],
+    [
+     "All",
+     "50,613,219.96",
+     "169,502",
+     "298.60",
+     "108,695",
+     "465.64"
+    ]
+   ],
+   "caption": "AVG(Line Total) is the average line, not the average order. The order total exists at a level the view does not have.",
+   "colW": [
+    1.9,
+    1.9,
+    1.2,
+    1.7,
+    1.9,
+    1.7
+   ],
+   "notes": "Here is the problem on real Meridian numbers. Dana Whitfield asks for average order value. You drag Line Total to the view and change the aggregation to AVG. You get 298.60 overall and 909.71 for Water Sports. Those are average lines, because the data is at line level and the view is at category level; nothing in between knows what an order is. Revenue divided by COUNTD of Order ID gives the true 465.64, and that works for a single number. But the moment Dana asks how many orders were over a thousand dollars, or wants a histogram of order sizes, you need each order's total as a value you can compare and bin, and no aggregate of the category view can produce it. The order total lives at the order level: 108,695 values that are neither the 169,502 rows nor the 7 marks. That is exactly what a FIXED LOD computes."
+  },
+  {
+   "type": "diagram_flow",
+   "title": "Four levels of detail in one dataset",
+   "boxes": [
+    {
+     "icon": "FaTable",
+     "label": "Row level",
+     "text": "169,502 order lines"
+    },
+    {
+     "icon": "FaShoppingCart",
+     "label": "Order level",
+     "text": "108,695 orders"
+    },
+    {
+     "icon": "FaUsers",
+     "label": "Customer level",
+     "text": "22,726 buyers"
+    },
+    {
+     "icon": "FaChartBar",
+     "label": "View level",
+     "text": "7 category marks"
+    }
+   ],
+   "caption": "Ordinary calcs run at the row level or the view level. LOD expressions let you compute at any level in between, or above.",
+   "notes": "This picture is the mental model for the whole module. At the left is the raw grain, the order line. At the right is whatever your shelves say, here seven categories. A row-level calculation such as Quantity times Unit Price runs at the left. An aggregate such as SUM(Line Total) collapses straight from left to right. LOD expressions stop at a level you name: the order, the customer, the store, the month. FIXED stops at exactly that level regardless of the view; INCLUDE and EXCLUDE describe the level relative to the view, finer or coarser. Keep returning to this diagram when a student asks 'why is my number wrong?' Nine times out of ten the answer is that the calculation ran at a different level than the one they were picturing."
+  },
+  {
+   "type": "quiz",
+   "question": "A view shows SUM(Line Total) by Region (5 marks). You change the aggregation to AVG. What does each bar now show?",
+   "options": [
+    "The average order value in that region",
+    "The average order line value in that region",
+    "The average store revenue in that region",
+    "The average customer spend in that region"
+   ],
+   "answer": 1,
+   "explanation": "The data is at order-line grain and the view is at region grain. AVG averages the rows that feed each mark, so you get the average line. Order, store and customer are levels the view does not know about; they need an LOD.",
+   "notes": "Give students thirty seconds. The trap is option A, because that is what most people want and what the label seems to say. The answer is B: AVG averages whatever rows the data source has, and those are lines. Options C and D describe levels, store and customer, that neither the data grain nor the view contains, and that is the point of the module. If someone argues for A, ask how Tableau would know which lines belong to the same order when Order ID is nowhere in the view. It cannot, unless you tell it with FIXED [Order ID]."
+  },
+  {
+   "type": "section",
+   "number": 2,
+   "title": "Syntax and the three keywords",
+   "kicker": "Curly braces, a scope keyword, a list of dimensions, a colon, and an aggregate",
+   "notes": "Section two is the grammar. An LOD expression is wrapped in curly braces, which is how you recognise one in any calculation. Inside there are three parts: a keyword, FIXED, INCLUDE or EXCLUDE, that says how the level relates to the view; a comma-separated list of dimensions, which may be empty; a colon; and an aggregate expression. We will dissect that line, then take each keyword in turn with a diagram, then a side-by-side table. The syntax is identical for all three; only the meaning of the dimension list changes."
+  },
+  {
+   "type": "code",
+   "title": "The syntax, dissected",
+   "language": "Tableau",
+   "code": "{ FIXED [Customer ID] : MIN([Order Date]) }\n  ^   ^      ^            ^\n  |   |      |            aggregate expression (must aggregate)\n  |   |      dimension(s) that set the level, comma-separated\n  |   scope keyword: FIXED | INCLUDE | EXCLUDE\n  curly braces mark an LOD expression\n\n// more examples\n{ FIXED [Order ID] : SUM([Line Total]) }\n{ INCLUDE [Store ID] : SUM([Line Total]) }\n{ EXCLUDE [Category] : SUM([Line Total]) }\n{ FIXED : SUM([Line Total]) }      // whole table\n{ SUM([Line Total]) }              // same thing, shorthand",
+   "explain": [
+    "The inside must be an aggregate: SUM, MIN, MAX, AVG, COUNTD, not a bare field",
+    "Dimensions can be several: {FIXED [Region], [Category] : ...}",
+    "An empty FIXED list means the whole data source (table-scoped)",
+    "Field names with spaces need square brackets, as always"
+   ],
+   "notes": "Read the first line aloud: fixed customer ID, minimum order date. In words: for each customer, the earliest order date. The curly braces tell Tableau this is an LOD; the keyword tells it how to interpret the dimension list; the colon separates the level from the calculation; and the expression after the colon must be an aggregate, because Tableau is going to collapse many rows into one value per level. Writing a bare field there, such as {FIXED [Order ID] : [Line Total]}, is an error you will see in a minute. The last two lines matter: an empty FIXED list means fix at the whole table, one value for everything, and Tableau accepts the shorthand with no keyword at all. We use it in the lab for the percent-of-total that ignores filters."
+  },
+  {
+   "type": "cards",
+   "title": "Three keywords, three relationships to the view",
+   "cards": [
+    {
+     "icon": "FaLock",
+     "heading": "FIXED",
+     "text": "Compute at exactly these dimensions. Ignore whatever is in the view. Result behaves like a row-level column."
+    },
+    {
+     "icon": "FaExpand",
+     "heading": "INCLUDE",
+     "text": "Take the view's dimensions, add these, compute, then aggregate back up to the view. Always finer than the view."
+    },
+    {
+     "icon": "FaCompress",
+     "heading": "EXCLUDE",
+     "text": "Take the view's dimensions, remove these, compute. Always coarser than the view: a subtotal on every row."
+    }
+   ],
+   "notes": "Three cards, one sentence each, and the sentence is what students should memorise. FIXED is absolute: the dimensions you list are the level, full stop, and the view is irrelevant. INCLUDE and EXCLUDE are relative: they start from the view's level and go finer or coarser. That difference has a consequence we meet in section three: because FIXED does not depend on the view, Tableau can compute it before the view's dimension filters, while INCLUDE and EXCLUDE must wait until the view is known. A good analogy: FIXED is a GPS coordinate, INCLUDE and EXCLUDE are directions from where you are standing. Move the view and the directions point somewhere else."
+  },
+  {
+   "type": "diagram_flow",
+   "title": "FIXED: the view does not matter",
+   "boxes": [
+    {
+     "icon": "FaTable",
+     "label": "All rows",
+     "text": "169,502 lines"
+    },
+    {
+     "icon": "FaLock",
+     "label": "Group by Customer ID only",
+     "text": "22,726 groups"
+    },
+    {
+     "icon": "FaCalculator",
+     "label": "MIN(Order Date)",
+     "text": "one date per customer"
+    },
+    {
+     "icon": "FaChartBar",
+     "label": "Join back to every row",
+     "text": "same value on all that customer's lines"
+    }
+   ],
+   "caption": "{FIXED [Customer ID] : MIN([Order Date])} gives every line the first order date of its customer, whatever is on the shelves.",
+   "notes": "Walk the boxes left to right. Tableau takes every row, groups by exactly the dimensions you listed, Customer ID here, runs the aggregate once per group, and then attaches the result to every row that belongs to the group. The view has no say: put Category on Rows, Year on Columns, nothing changes, each line still carries its customer's first order date. That is why the result behaves like a column in the data. Internally Tableau writes a subquery grouped by Customer ID and joins it back on Customer ID, which is also why FIXED is usually the fastest of the three on an extract. In the lab this exact expression becomes First Order Date and then, through YEAR, the Cohort Year dimension."
+  },
+  {
+   "type": "diagram_flow",
+   "title": "INCLUDE: go finer, then come back",
+   "boxes": [
+    {
+     "icon": "FaChartBar",
+     "label": "View level",
+     "text": "Region (5 marks)"
+    },
+    {
+     "icon": "FaExpand",
+     "label": "Add Store ID",
+     "text": "Region × Store: 40 groups"
+    },
+    {
+     "icon": "FaCalculator",
+     "label": "SUM(Line Total)",
+     "text": "revenue per store"
+    },
+    {
+     "icon": "FaCompress",
+     "label": "Aggregate back",
+     "text": "AVG → average store revenue per region"
+    }
+   ],
+   "caption": "AVG({INCLUDE [Store ID] : SUM([Line Total])}) on a Region bar chart: the average store inside each region.",
+   "notes": "INCLUDE is for when the view is too coarse. Marcus wants a bar per region, but the bar should show the average store's revenue, not the region's total. With INCLUDE Store ID, Tableau computes at Region plus Store, forty store totals, and then the outer aggregate you wrap around the LOD decides how to bring forty back to five: AVG gives the average store, MAX the best store, MIN the worst. Wrap it in SUM and you are back to plain region revenue, which is a useful sanity check in the lab. Notice that INCLUDE depends on the view: remove Region and the level becomes just Store, giving the average store across the company. That dependence is the key difference from FIXED."
+  },
+  {
+   "type": "diagram_flow",
+   "title": "EXCLUDE: go coarser, repeat on every row",
+   "boxes": [
+    {
+     "icon": "FaChartBar",
+     "label": "View level",
+     "text": "Region × Category (35 marks)"
+    },
+    {
+     "icon": "FaCompress",
+     "label": "Remove Category",
+     "text": "Region only: 5 groups"
+    },
+    {
+     "icon": "FaCalculator",
+     "label": "SUM(Line Total)",
+     "text": "revenue per region"
+    },
+    {
+     "icon": "FaExpand",
+     "label": "Replicate",
+     "text": "region total on all 7 category rows"
+    }
+   ],
+   "caption": "SUM([Line Total]) / SUM({EXCLUDE [Category] : SUM([Line Total])}) = each category's share of its region.",
+   "notes": "EXCLUDE is the mirror image: the view is too fine and you want a subtotal sitting next to each detailed mark. In a Region by Category table, EXCLUDE Category computes revenue at Region level and repeats it on every category row of that region. Divide the mark's own revenue by that and you have a share-of-region that always sums to 100 percent inside each region. Because each mark maps to exactly one coarser value, it does not matter whether you wrap the LOD in SUM, MIN, AVG or ATTR; all return the same number. This is the LOD alternative to the percent-of-total table calculation from Level 1, and in section five we will discuss when to prefer which."
+  },
+  {
+   "type": "table",
+   "title": "The three keywords side by side",
+   "headers": [
+    "Keyword",
+    "Uses view dimensions?",
+    "Result level",
+    "Typical wrapper",
+    "Meridian use"
+   ],
+   "rows": [
+    [
+     "FIXED",
+     "No: ignores them",
+     "Exactly the listed dims",
+     "None (row-level) or any",
+     "First Order Date, Order Value"
+    ],
+    [
+     "INCLUDE",
+     "Yes, plus listed dims",
+     "Finer than the view",
+     "AVG, MAX, MIN",
+     "Average store revenue per region"
+    ],
+    [
+     "EXCLUDE",
+     "Yes, minus listed dims",
+     "Coarser than the view",
+     "SUM, MIN, ATTR (all equal)",
+     "Region total next to each category"
+    ]
+   ],
+   "caption": "Row-level means the FIXED result can be used like a field: as a dimension, in bins, in filters, inside other calcs.",
+   "colW": [
+    1.3,
+    2.2,
+    2.1,
+    2.3,
+    2.6
+   ],
+   "notes": "A reference slide for the lab. The second column is the one to remember. FIXED does not read the view at all; INCLUDE and EXCLUDE both start from the view's dimensions and adjust. The fourth column tells you how to use each in a view: a FIXED result can be dropped on a shelf raw, as a dimension, because it is one value per row; an INCLUDE result must be wrapped in an aggregate that decides how to come back up, and the choice changes the meaning; an EXCLUDE result also needs a wrapper, but because every mark sees exactly one coarser value, SUM, MIN, AVG and ATTR agree. Tableau will in fact wrap INCLUDE and EXCLUDE results automatically when you drag them out, usually in SUM, so check the pill."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: First Order Date, start to finish",
+   "steps": [
+    "Analysis → Create Calculated Field: First Order Date",
+    "{FIXED [Customer ID] : MIN([Order Date])}",
+    "Drag Customer ID and Order Date to Rows; add First Order Date to Rows",
+    "Show that every row for one customer carries the same date",
+    "Create Cohort Year = YEAR([First Order Date]); convert to a dimension",
+    "Build COUNTD(Customer ID) by Cohort Year: 2025 bar reads 1,892",
+    "Remove Customer ID from the view: the LOD value does not change"
+   ],
+   "watch_for": [
+    "The new field appears in the Data pane as a dimension with a date icon",
+    "The same First Order Date repeats on every line of a customer",
+    "Cohort Year must be a discrete dimension, not a measure",
+    "1,892 matches REFERENCE_NUMBERS: customers whose first order was in 2025"
+   ],
+   "notes": "Perform this live and slowly; the lab asks students to repeat it. The important moment is step four, where the detail view shows a customer with orders in 2022, 2023 and 2025 and the same 2022 date on every line. Then step seven: remove Customer ID, change the view completely, and the dates do not move. That is FIXED ignoring the view. Step six gives the first number that students can check against the reference list: 1,892 customers whose first order was in 2025. If your Cohort Year lands in the Measures area of the Data pane, drag it up to Dimensions or right-click and convert; a continuous green pill would give you a histogram axis rather than one bar per year."
+  },
+  {
+   "type": "quiz",
+   "question": "Which expression gives the revenue of each store, then lets you show the best store inside each Region bar?",
+   "options": [
+    "MAX({FIXED [Region] : SUM([Line Total])})",
+    "MAX({INCLUDE [Store ID] : SUM([Line Total])})",
+    "SUM({EXCLUDE [Store ID] : SUM([Line Total])})",
+    "MAX(SUM([Line Total]))"
+   ],
+   "answer": 1,
+   "explanation": "INCLUDE Store ID computes revenue at Region × Store, and the MAX wrapper picks the largest store in each region bar. FIXED Region gives the region total; EXCLUDE Store ID is coarser, not finer; MAX(SUM()) is an invalid nested aggregate.",
+   "notes": "Thirty seconds. Option B is correct: the view is at region level, the question is one level finer, so INCLUDE Store ID, then MAX to come back up. Option A fixes at Region, which is the same level as the view, so MAX of one value per region is just the region total. Option C goes the wrong direction; you cannot exclude a dimension that is not in the view, and even if Store were there the result would be coarser. Option D is the classic beginner error: you cannot aggregate an aggregate directly; Tableau reports 'Cannot mix aggregate and non-aggregate' or 'argument to MAX is already an aggregation'. LODs are precisely the sanctioned way to nest aggregations."
+  },
+  {
+   "type": "section",
+   "number": 3,
+   "title": "Filters and the order of operations",
+   "kicker": "FIXED ignores dimension filters. INCLUDE and EXCLUDE respect them. Context filters change the rules.",
+   "notes": "Section three is where LODs produce quietly wrong numbers in production dashboards, so take your time. You learned Tableau's order of operations in Level 1 for filters and table calculations. LODs slot into that order at two different points: FIXED is computed early, right after context filters and before ordinary dimension filters; INCLUDE and EXCLUDE are computed after dimension filters, because they need to know the view. The practical consequence: a dimension filter on Region does not change a FIXED result, but does change an INCLUDE or EXCLUDE result. If you want FIXED to respect a filter, you promote that filter to context. Let us look at the layer diagram."
+  },
+  {
+   "type": "diagram_layers",
+   "title": "LODs in the order of operations (top runs first)",
+   "layers": [
+    {
+     "label": "Extract and data source filters",
+     "items": [
+      "Applied before anything else",
+      "Remove rows from the data"
+     ]
+    },
+    {
+     "label": "Context filters",
+     "items": [
+      "Grey pills",
+      "Create a temporary filtered table"
+     ]
+    },
+    {
+     "label": "FIXED LOD expressions",
+     "items": [
+      "Computed on the context-filtered table",
+      "Do not see dimension filters"
+     ]
+    },
+    {
+     "label": "Dimension filters",
+     "items": [
+      "Ordinary blue filter pills",
+      "Sets, conditional and Top N run just before"
+     ]
+    },
+    {
+     "label": "INCLUDE / EXCLUDE LODs",
+     "items": [
+      "Computed on the filtered view",
+      "Respect dimension filters"
+     ]
+    },
+    {
+     "label": "Measure filters, then table calcs",
+     "items": [
+      "Aggregate filters",
+      "Table calcs run last"
+     ]
+    }
+   ],
+   "notes": "Read top down; each layer runs before the one below. Extract and data source filters are permanent. Context filters, the grey pills, create a temporary table that everything below works on. FIXED is computed on that table, so it sees context filters but not the ordinary dimension filters one layer down. Dimension filters then remove marks from the view. INCLUDE and EXCLUDE are computed after that, so they respect them. Measure filters and table calculations come last, as in Level 1. One subtlety in the dimension-filter layer: sets, conditional filters and Top N filters actually run between context filters and FIXED, which is why a Top N filter can affect a FIXED result while a plain dimension filter cannot. Module 4 returns to that."
+  },
+  {
+   "type": "bullets",
+   "title": "The percent of total that refuses to re-base",
+   "bullets": [
+    "Table calc % of total: filter out a Region and the remaining bars re-base to 100%",
+    "% of Total (fixed) = SUM([Line Total]) / SUM({FIXED : SUM([Line Total])})",
+    "Filter Region to Online: the denominator stays $50,613,219.96",
+    "Online shows 43.24% of company revenue, not 100%",
+    "Sometimes that is exactly what you want, sometimes it is a bug",
+    "To make FIXED respect the filter: right-click the pill → Add to Context"
+   ],
+   "callout": {
+    "heading": "Context filter trick",
+    "text": "Add to Context moves the filter above FIXED in the order of operations. The denominator then becomes the filtered total, $21,886,208.83 for Online.",
+    "icon": "FaFilter"
+   },
+   "notes": "The classic demonstration. In Level 1 you built percent of total as a table calculation and saw it re-base whenever a dimension filter removed a bar; the remaining bars always sum to one hundred percent. The FIXED version does not re-base, because the denominator is computed before the dimension filter runs. Filter to Online and you still divide by the company total of 50.6 million, so Online reads 43.24 percent. Lena Okafor usually wants that: share of the whole company even when the viewer narrows the dashboard. Dana sometimes wants the other: share of what is on screen. The fix for the second case is the context-filter trick: right-click the Region filter pill, Add to Context, the pill turns grey, and the denominator becomes 21.9 million. The lab has you do both and watch the number change."
+  },
+  {
+   "type": "steps",
+   "title": "The context-filter trick, step by step",
+   "steps": [
+    {
+     "heading": "Build",
+     "text": "Create the FIXED calculation and a view that uses it"
+    },
+    {
+     "heading": "Filter",
+     "text": "Add a dimension filter (Region) and observe the FIXED result does not change"
+    },
+    {
+     "heading": "Promote",
+     "text": "Right-click the filter pill → Add to Context; it turns grey"
+    },
+    {
+     "heading": "Verify",
+     "text": "The FIXED result now reflects the filter: denominator = filtered total"
+    },
+    {
+     "heading": "Decide",
+     "text": "Keep it in context only if the business wants 'share of what I can see'"
+    }
+   ],
+   "notes": "Five steps, and step five is the one people forget. Context filters are not free: Tableau materialises a temporary table, and on a live connection to a large database that can cost time, although on an extract it is usually fine. More importantly it changes the meaning of every FIXED calculation in the workbook that the filter touches, not just the one you were looking at. So document the decision. A pattern I like for Meridian dashboards: keep Region in context, because regional managers expect everything to be about their region, but leave Year as an ordinary filter so that cohort assignments and first-order dates remain true facts about the customer rather than facts about the selected year."
+  },
+  {
+   "type": "code",
+   "title": "Table-scoped LOD and the share-of-company calculation",
+   "language": "Tableau",
+   "code": "// One value for the whole data source (table-scoped)\n{FIXED : SUM([Line Total])}        // 50,613,219.96\n{SUM([Line Total])}                // identical shorthand\n\n// Share of company revenue, unaffected by dimension filters\n// % of Total (fixed)\nSUM([Line Total]) / SUM({FIXED : SUM([Line Total])})\n\n// Compare: the Level 1 table-calc version, which re-bases\nSUM([Line Total]) / TOTAL(SUM([Line Total]))",
+   "explain": [
+    "Empty FIXED list = grand total of the (context-filtered) data",
+    "Wrap the LOD in an aggregate so it can sit beside SUM([Line Total])",
+    "SUM, MIN or ATTR give the same value here: one value per mark",
+    "TOTAL() is a table calc: it only sees the marks in the view"
+   ],
+   "notes": "The table-scoped LOD is the simplest LOD there is: no dimensions, so one value for everything. Two spellings are accepted; the shorthand with no keyword is common in the wild, so recognise it. The share calculation divides each mark's revenue by that single number. Note the SUM wrapped around the LOD. Because the LOD returns a value at a coarser level than any view, Tableau attaches exactly one value to each mark, so SUM, MIN, MAX, AVG and ATTR of it all return the same grand total; SUM is simply the default Tableau applies when you drag the field out. Both sides of the division must be aggregates, otherwise you get the 'cannot mix aggregate and non-aggregate' error from section five. Compare the last line, the Level 1 table calculation: TOTAL only sees the marks in the view, so it re-bases whenever a filter removes marks. The FIXED version does not, until you add the filter to context."
+  },
+  {
+   "type": "quiz",
+   "question": "A view has % of Total (fixed) = SUM([Line Total]) / SUM({FIXED : SUM([Line Total])}) and an ordinary Region filter set to West. What is the denominator?",
+   "options": [
+    "$9,223,765.26, the West total",
+    "$50,613,219.96, the company total",
+    "It depends on which Region is on the Rows shelf",
+    "Tableau shows an error: FIXED cannot be filtered"
+   ],
+   "answer": 1,
+   "explanation": "FIXED is computed before ordinary dimension filters, so the Region filter does not reach the denominator and it stays at the company total. Add the Region filter to context and it becomes $9,223,765.26.",
+   "notes": "The order-of-operations question. Most students who get this wrong choose A because it feels natural that a filter filters everything. It does not: FIXED is evaluated before dimension filters, so the denominator stays at 50.6 million and West shows about 18.2 percent. If the business wants West to be one hundred percent, add the filter to context and the denominator drops to 9.2 million. Option C is wrong because a table-scoped FIXED has no dimensions at all. Option D is a made-up error; FIXED results can be filtered perfectly well, as section four shows. The SUM wrapper is Tableau's default and is harmless here because every mark sees exactly one value; MIN or ATTR would return the same number."
+  },
+  {
+   "type": "section",
+   "number": 4,
+   "title": "FIXED results are row-level values",
+   "kicker": "Bin them, filter them, slice by them, nest them. The classic patterns.",
+   "notes": "Section four is the practical heart of the module. Because a FIXED expression produces one value per row of the data, Tableau treats it like a field in your source. That unlocks four things an aggregate can never do: use it as a dimension, so you can slice revenue by cohort year or by order-value band; bin it, so you can draw a histogram of order sizes; filter on it, so you can keep only orders over a thousand dollars; and feed it into another calculation, including another LOD. We then look at the five classic patterns that cover most of what you will ever need, preview nested LODs, and look at the Meridian numbers they produce."
+  },
+  {
+   "type": "cards",
+   "title": "What you can do with a FIXED result",
+   "cards": [
+    {
+     "icon": "FaTable",
+     "heading": "Use as a dimension",
+     "text": "Cohort Year = YEAR([First Order Date]) on Rows: revenue by the year the customer was acquired."
+    },
+    {
+     "icon": "FaChartBar",
+     "heading": "Bin it",
+     "text": "Right-click Order Value → Create → Bins (size 100) → histogram of COUNTD(Order ID)."
+    },
+    {
+     "icon": "FaFilter",
+     "heading": "Filter on it",
+     "text": "Order Value > 1,000 on the Filters shelf keeps every line of every large order."
+    },
+    {
+     "icon": "FaCode",
+     "heading": "Nest it",
+     "text": "Is New Customer = YEAR([Order Date]) = [Cohort Year]; or another LOD around it."
+    }
+   ],
+   "notes": "Four cards, four lab exercises. Dimension: a FIXED result lands in the Data pane; a date or string goes straight to Dimensions, a number may land in Measures and you convert it. Bins: Tableau lets you create bins on a FIXED calculation exactly as on a raw column, which is how the order-value histogram works, and it cannot be done with INCLUDE or EXCLUDE because they are not row-level. Filtering: a filter on Order Value keeps or drops whole orders, including all their lines, because every line carries the order's total. Nesting: any row-level calc can reference the FIXED field, and in Module 4 you will put one LOD inside another to find the top product per subcategory. The sentence to remember: FIXED makes a derived column; the other two make a derived aggregate."
+  },
+  {
+   "type": "code",
+   "title": "Order Value and Order Value Band",
+   "language": "Tableau",
+   "code": "// Order Value: one total per order, repeated on each of its lines\n{FIXED [Order ID] : SUM([Line Total])}\n\n// Order Value Band: a row-level IF on the FIXED result\nIF [Order Value] < 100 THEN 'Under $100'\nELSEIF [Order Value] < 500 THEN '$100-500'\nELSEIF [Order Value] < 1000 THEN '$500-1,000'\nELSE '$1,000+' END\n\n// Careful: AVG([Order Value]) is weighted by lines, not orders\nAVG([Order Value])                        // 590.85\nSUM([Line Total]) / COUNTD([Order ID])    // 465.64, the true AOV",
+   "explain": [
+    "Order Value is a dimension-capable row-level number",
+    "The band is plain IF logic because the input is row-level",
+    "AVG over 169,502 rows counts a 3-line order three times",
+    "Divide by COUNTD(Order ID) for a true average order value"
+   ],
+   "notes": "The second lab pattern. Order Value is the order total attached to every line of that order. The band calculation is ordinary IF logic, no aggregates, because its input is row-level; that is only possible because the input is FIXED. Then the warning that trips up everyone: AVG of Order Value is not average order value. Every line carries its order's total, so a three-line order contributes three times. On Meridian that gives 590.85, far above the true 465.64. The correct average order value is total revenue divided by distinct orders, or equivalently SUM of Order Value divided by SUM of line count, which the lab also asks you to show. Students who have used Power BI will recognise the same issue as a many-to-one repeated value; the cure is the same, count distinct."
+  },
+  {
+   "type": "table",
+   "title": "The classic FIXED patterns",
+   "headers": [
+    "Pattern",
+    "Expression",
+    "Meridian use"
+   ],
+   "rows": [
+    [
+     "First purchase date",
+     "{FIXED [Customer ID] : MIN([Order Date])}",
+     "Cohort Year; new vs returning"
+    ],
+    [
+     "Cohort assignment",
+     "YEAR({FIXED [Customer ID] : MIN([Order Date])})",
+     "Customers acquired per year"
+    ],
+    [
+     "Value at a higher grain",
+     "{FIXED [Order ID] : SUM([Line Total])}",
+     "Order Value bands, histogram"
+    ],
+    [
+     "Max per group",
+     "{FIXED [Region] : MAX({FIXED [Store ID] : SUM([Line Total])})}",
+     "Best store per region (nested, M04)"
+    ],
+    [
+     "% of total ignoring filters",
+     "SUM([Line Total]) / SUM({FIXED : SUM([Line Total])})",
+     "Share of company on a filtered dashboard"
+    ],
+    [
+     "COUNTD at a higher level",
+     "{FIXED [Region] : COUNTD([Customer ID])}",
+     "Buyers per region beside each store"
+    ]
+   ],
+   "caption": "Six expressions cover most LOD requests you will receive. Learn to recognise the pattern in the question.",
+   "colW": [
+    2.1,
+    4.9,
+    3.0
+   ],
+   "notes": "Keep this slide handy; the lab and Module 4 use every row. First purchase date is the archetype: a minimum at customer level. Cohort assignment is the same expression wrapped in YEAR, and because the result is row-level it goes straight onto Rows as a dimension. Value at a higher grain, here the order, is the one you bin and band. Max per group is nested: an inner FIXED computes each store's revenue, an outer FIXED takes the max per region; we preview nesting next and Module 4 builds it. Percent of total ignoring filters you saw in section three. Count distinct at a higher level puts a region's buyer count, for example 19,705 for Online, beside every store of that region so that you can compute each store's share of the region's customers. Ask students to say, for a new request, which pattern it matches before writing anything."
+  },
+  {
+   "type": "stat",
+   "title": "What FIXED tells us about Meridian",
+   "stats": [
+    {
+     "value": "22,726",
+     "label": "customers with a first order date (of 24,000)"
+    },
+    {
+     "value": "1,892",
+     "label": "customers acquired in 2025 (Cohort Year = 2025)"
+    },
+    {
+     "value": "12,367",
+     "label": "orders over $1,000 (11.4% of 108,695 orders)"
+    },
+    {
+     "value": "39.1%",
+     "label": "of revenue comes from those orders over $1,000"
+    }
+   ],
+   "caption": "All four come from FIXED expressions on Customer ID and Order ID; none can be produced by a plain aggregate at the view's level.",
+   "notes": "Four numbers the lab will reproduce. The first comes from COUNTD of Customer ID when First Order Date is not null: 22,726 of 24,000 customers ever bought, matching the reference list. The second is the 2025 bar of the cohort chart. The third and fourth come from Order Value: 12,367 orders exceed a thousand dollars, which is 11.4 percent of orders but 39.1 percent of revenue, 19.79 million. Tomás Reyes will care about that: a small number of large Water Sports orders carries the company. Numbers three and four were computed in Python by summing Line Total per Order ID and counting totals above 1,000, the same method Tableau uses for the FIXED expression; the lab states the method next to every checkpoint."
+  },
+  {
+   "type": "code",
+   "title": "Preview: nesting one LOD inside another (Module 4)",
+   "language": "Tableau",
+   "code": "// Inner: revenue per store (row-level after FIXED)\n{FIXED [Store ID] : SUM([Line Total])}\n\n// Outer: best store in each region\n{FIXED [Region] : MAX({FIXED [Store ID] : SUM([Line Total])})}\n\n// Flag the top store on every row\n[Store Revenue] = [Best Store Revenue In Region]\n\n// Customer lifetime revenue, banded (lab stretch goal)\n{FIXED [Customer ID] : SUM([Line Total])}",
+   "explain": [
+    "Because an inner FIXED is row-level, an outer LOD can aggregate it",
+    "Nested FIXED is how 'max per group' and 'top product per subcategory' work",
+    "Module 4 covers nesting, multiple dimensions and LOD with dates in depth"
+   ],
+   "notes": "A one-slide preview so the pattern table makes sense. An LOD expression is itself a row-level field when it is FIXED, so it can be the aggregate's input in another LOD. The inner expression computes each store's revenue; the outer one takes the maximum per region. Compare the two on every row and you have a boolean that marks the best store, which you can put on Color. The same two-level trick finds the top product in each subcategory in Module 4. The last line is the stretch goal of today's lab: a customer's lifetime revenue, which you then band like Order Value. On Meridian the average lifetime revenue of a buyer is about 2,227 dollars and the biggest customer is around 12,636. Do not go deeper today; just know that nesting exists and is legal."
+  },
+  {
+   "type": "quiz",
+   "question": "Why does AVG({FIXED [Order ID] : SUM([Line Total])}) return $590.85 when the true average order value is $465.64?",
+   "options": [
+    "FIXED ignores the Order ID dimension, so it sums the whole table",
+    "The result is repeated on every line, so multi-line orders are weighted by their line count",
+    "AVG inside an LOD is not allowed and Tableau falls back to SUM",
+    "Because 2026 is incomplete and skews the average"
+   ],
+   "answer": 1,
+   "explanation": "The FIXED result is a row-level value, repeated on each line of the order. AVG over 169,502 lines counts a 3-line order three times. Use SUM([Line Total]) / COUNTD([Order ID]) for the true $465.64.",
+   "notes": "The weighting question. B is the answer and it is the most important practical lesson of section four: FIXED results are repeated across rows, so any aggregate of them that is sensitive to row count, AVG, SUM, MEDIAN, is weighted by rows. Option A misreads FIXED; it fixes on Order ID, it does not ignore it. Option C is false; AVG is outside the LOD and is perfectly legal. Option D is a distraction; incompleteness changes which orders exist, not how an average is weighted. Ask the class how they would get the right average: either SUM of revenue over COUNTD of orders, or put Order ID in the view so each mark is one order and then average those marks with a table calc or a second LOD."
+  },
+  {
+   "type": "section",
+   "number": 5,
+   "title": "LOD vs table calcs, performance and pitfalls",
+   "kicker": "Two tools that overlap. Pick by where the number should be computed and what should affect it.",
+   "notes": "Final section. You now have two tools that can both produce a percent of total, a max per group or a first date: table calculations from Level 1 and LOD expressions from today. They are not interchangeable. Table calcs run on the marks in the view, after every filter, and break when the view changes; LODs run in the data source at a level you name and survive view changes. We compare them, then list what each costs in query time, and finish with the two error messages every LOD author meets in their first week."
+  },
+  {
+   "type": "compare",
+   "title": "LOD expression vs table calculation",
+   "left_heading": "LOD expression",
+   "right_heading": "Table calculation",
+   "rows": [
+    [
+     "Computed where",
+     "In the data source query, at the level you name",
+     "In Tableau, on the marks already in the view"
+    ],
+    [
+     "Depends on the view",
+     "FIXED: no. INCLUDE/EXCLUDE: partly",
+     "Yes: addressing and partitioning change the result"
+    ],
+    [
+     "Filters",
+     "FIXED before dimension filters; others after",
+     "After all filters, last in the order of operations"
+    ],
+    [
+     "Row-level result",
+     "FIXED yes: dimension, bin, filter",
+     "No: aggregate only, cannot be a dimension"
+    ],
+    [
+     "Portability",
+     "Reuse across sheets unchanged",
+     "Re-check Compute Using on every sheet"
+    ],
+    [
+     "Best for",
+     "Values at another grain, cohorts, fixed totals",
+     "Running totals, rank, period-over-period, moving average"
+    ]
+   ],
+   "notes": "Six rows, and the first is the root of all the others. An LOD is part of the query, so it has access to the data at any grain; a table calc only sees the aggregated marks, so it can only reshuffle them. That is why a table calc can never be a dimension and why it breaks when you add a pill, while a FIXED LOD is immune. Filters follow from the order of operations we saw. Portability is the day-to-day difference: a FIXED field means the same thing on every sheet, while a table calc has to be re-aimed with Compute Using each time. The last row is the decision rule: anything that is 'this value at a different grain' is an LOD; anything that is 'this mark compared with its neighbours', running totals, ranks, differences from the previous period, stays a table calc. Module 4 expands this into a full decision table."
+  },
+  {
+   "type": "cards",
+   "title": "Performance notes",
+   "cards": [
+    {
+     "icon": "FaBolt",
+     "heading": "FIXED is cheap on extracts",
+     "text": "One grouped subquery joined back on the key. Hyper handles it well; it can also be materialised in the extract."
+    },
+    {
+     "icon": "FaSyncAlt",
+     "heading": "INCLUDE/EXCLUDE query twice",
+     "text": "Computed per view: a second query at the other level, joined to the view's query. Cost grows with view complexity."
+    },
+    {
+     "icon": "FaExclamationTriangle",
+     "heading": "Watch COUNTD and strings",
+     "text": "COUNTD inside an LOD, or fixing on a high-cardinality text key, is the slow case. Prefer integer keys where possible."
+    },
+    {
+     "icon": "FaFilter",
+     "heading": "Context filters cost too",
+     "text": "Each context filter builds a temporary table. Fine on an extract; measure it on a live database (Module 10)."
+    }
+   ],
+   "notes": "Nothing here should stop you using LODs, but know where the time goes. FIXED compiles to a subquery grouped by the fixed dimensions and a join on those dimensions; on a Hyper extract that is fast, and Tableau can pre-compute FIXED calcs when you choose Compute Calculations Now on the extract menu. INCLUDE and EXCLUDE cannot be pre-computed because they depend on the view; every sheet that uses one issues a second query at the other level. The slow case is distinct counts inside an LOD, especially over text keys like Customer ID and Order ID; on Meridian's 170 thousand rows you will not notice, but on a 50 million row warehouse table you will. Module 10 uses the Performance Recorder to show the difference between a string LOD and an integer one."
+  },
+  {
+   "type": "table",
+   "title": "Common errors and what they mean",
+   "headers": [
+    "Message or symptom",
+    "Cause",
+    "Fix"
+   ],
+   "rows": [
+    [
+     "Cannot mix aggregate and non-aggregate arguments",
+     "Row-level field beside an LOD or aggregate, e.g. [Line Total] / {FIXED : SUM([Line Total])}",
+     "Aggregate the row-level side: SUM([Line Total]) / MIN({...})"
+    ],
+    [
+     "Argument to SUM is already an aggregation",
+     "Bare aggregate of an aggregate: SUM(SUM([Line Total]))",
+     "Nest through an LOD: SUM({FIXED [Order ID] : SUM([Line Total])})"
+    ],
+    [
+     "Cannot blend the secondary data source because one or more fields use an unsupported aggregation",
+     "LOD on a blended secondary source",
+     "Move the calc to the primary, or replace the blend with a relationship (Module 1)"
+    ],
+    [
+     "Table calculations cannot be used in level of detail expressions",
+     "A RUNNING_SUM, WINDOW_ or LOOKUP inside the curly braces",
+     "Rewrite the inner logic as an aggregate, or keep it as a table calc outside the LOD"
+    ],
+    [
+     "Bins or dimension option greyed out",
+     "The calc is INCLUDE/EXCLUDE, not row-level",
+     "Rewrite as FIXED with explicit dimensions"
+    ]
+   ],
+   "caption": "The first and third messages are the ones students hit most in the lab.",
+   "colW": [
+    3.4,
+    3.4,
+    3.2
+   ],
+   "notes": "Five errors, all of which appear in the lab troubleshooting table. The first is the most common: an LOD is an aggregate-level thing, so anything you combine it with must also be aggregated, unless the LOD is FIXED and you are in a purely row-level calculation such as the band IF. The second is the inverse: you cannot aggregate an aggregate directly, but you can through an LOD. The third is a hard limit of data blending: LOD expressions are not supported on a secondary blended data source, and the error text is exactly as shown; the cure is to use relationships from Module 1 instead of a blend, which is one more reason blends are a last resort. The fourth reflects the order of operations: table calculations run last, on the view, so they cannot feed an LOD that runs in the query. The fifth explains why the bin option vanishes for INCLUDE and EXCLUDE calcs."
+  },
+  {
+   "type": "quiz",
+   "question": "Marcus wants a running total of monthly revenue and, separately, each customer's first order date. Which tool for which?",
+   "options": [
+    "Both as LOD expressions",
+    "Both as table calculations",
+    "Running total as a table calc; first order date as a FIXED LOD",
+    "Running total as a FIXED LOD; first order date as a table calc"
+   ],
+   "answer": 2,
+   "explanation": "A running total compares a mark with the marks before it in the view: table calc territory. A first order date is a value at the customer grain that must survive any view: FIXED LOD.",
+   "notes": "The decision question. Running total is positional, each month plus all previous months as laid out in the view, so RUNNING_SUM is the right tool and an LOD would need an awkward self-join to imitate it. First order date is a fact about a customer that should be identical on every sheet, filterable and usable as a dimension, which only FIXED delivers; a table calc version, WINDOW_MIN of MIN(Order Date) partitioned by customer, would require Customer ID in the view and break the moment you removed it. If anyone chooses A, point out that LODs cannot see neighbouring marks at all. If anyone chooses B, ask how they would bin or filter the result."
+  },
+  {
+   "type": "lab",
+   "title": "Lab 3: Cohorts, order values and shares with LODs",
+   "summary": "Open Meridian-L2-M02.twbx and build First Order Date, Cohort Year, Order Value with bins and bands, an INCLUDE average store revenue, an EXCLUDE share of region, and a FIXED percent of total that you then bend with a context filter.",
+   "tasks": [
+    "Part A: First Order Date, Cohort Year, customers acquired per year (2025 = 1,892), new vs returning revenue",
+    "Part B: Order Value, histogram with bins of 100, Order Value Band, orders over $1,000 and their 39.1% share",
+    "Part C: AVG({INCLUDE [Store ID] : SUM}) average store revenue inside each Region bar",
+    "Part D: {EXCLUDE [Category] : SUM} and % of Region (Water Sports in Online = 38.75%)",
+    "Part E: % of Total (fixed) with a Region filter, then Add to Context",
+    "Stretch: Customer Lifetime Revenue bands; Days Since First Order"
+   ],
+   "duration": "80–90 min",
+   "deliverable": "Meridian-L2-M03.twbx",
+   "files": "Meridian-L2-M02.twbx (or L1-core CSVs to rejoin); snippets/lod.txt",
+   "notes": "Hand off to the lab. Five parts follow the lecture order exactly: FIXED on customers, FIXED on orders, INCLUDE, EXCLUDE, and the order of operations with a context filter. Every checkpoint number was computed in Python from sales_all.csv by the same method Tableau uses, and the lab states the method next to the number. Sheet and field names matter: Module 4 opens Meridian-L2-M03.twbx and expects the calculated fields First Order Date, Cohort Year, Order Value and Order Value Band to exist with those exact names. Students without the Module 2 workbook have a rejoining section that rebuilds the Meridian Sales data source from the L1-core CSVs in about five minutes. Tableau Public users can do everything in this lab."
+  },
+  {
+   "type": "summary",
+   "bullets": [
+    "Every view has a level of detail set by its dimensions; questions often live at another level",
+    "{FIXED [dims] : AGG(x)} computes at exactly those dims and behaves like a row-level column",
+    "INCLUDE goes finer than the view and aggregates back; EXCLUDE goes coarser and replicates",
+    "FIXED runs before dimension filters; INCLUDE/EXCLUDE after. Add to Context to change that",
+    "FIXED results can be dimensions, bins, filters and inputs to other calcs, including LODs",
+    "Use table calcs for positional logic (running, rank, lookup); LODs for values at another grain"
+   ],
+   "notes": "Six takeaways. If students remember only one thing, make it the second: FIXED creates a column at the level you name. Everything else in the module, cohorts, order bands, fixed totals, nesting, follows from that. The fourth bullet is the one that will save a dashboard from a wrong number some day; whenever a FIXED result looks like it is ignoring a filter, it is, by design, and context is the lever. The last bullet is the decision rule between the two calculation families, which Module 4 turns into a full table. Next week we nest LODs, mix them with dates and relationships, and compute repeat-purchase rate and new versus returning customers over time, all starting from the fields you save today."
+  },
+  {
+   "type": "resources",
+   "links": [
+    {
+     "label": "Tableau Help: Create Level of Detail Expressions",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod.htm"
+    },
+    {
+     "label": "Tableau Help: How Level of Detail Expressions Work in Tableau (filters and order of operations)",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod_overview.htm"
+    },
+    {
+     "label": "Tableau Help: Tableau's Order of Operations",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/order_of_operations.htm"
+    },
+    {
+     "label": "Tableau whitepaper: Understanding Level of Detail Expressions (Top 15 LOD expressions)",
+     "url": "https://www.tableau.com/learn/whitepapers/understanding-lod-expressions"
+    },
+    {
+     "label": "Tableau Help: Table-scoped level of detail expressions",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod_tablescoped.htm"
+    }
+   ],
+   "notes": "Optional reading. The first two Tableau Help pages are the canonical references and include the diagrams this deck paraphrased; the overview page has the order-of-operations picture with FIXED and INCLUDE/EXCLUDE marked. The order of operations page is worth bookmarking for the whole course. The 'Top 15 LOD expressions' whitepaper is older but remains the best worked catalogue of patterns; items one through five map directly onto the classic pattern table in this deck. The table-scoped page covers the empty FIXED shorthand. If a link has moved, search Tableau Help for the page title; the content has been stable since version 9."
+  },
+  {
+   "type": "closing",
+   "title": "Next: Module 4, Level of Detail expressions II",
+   "text": "Nested LODs, multiple dimensions, LOD with dates and relationships, the LOD vs table calc decision table, repeat-purchase rate and new vs returning customers over time. Bring Meridian-L2-M03.twbx.",
+   "notes": "That is Module 3. Save your workbook as Meridian-L2-M03.twbx with the four named calculated fields; Module 4 opens it and builds the repeat-purchase rate, 92.2 percent of buyers on Meridian, new versus returning revenue over time, average basket size and the nested top-product-per-subcategory expression. Before next session, try to write the pattern for one question of your own from the pattern table, for example 'the month in which each store had its best revenue', and bring it along. Thanks, and see you in the lab."
+  }
+ ]
+}

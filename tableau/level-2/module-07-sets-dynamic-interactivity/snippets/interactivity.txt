@@ -1,0 +1,88 @@
+Module 07 snippets: Sets, groups and dynamic interactivity
+Copy each block into Analysis > Create Calculated Field (name on the first line).
+Field names match the Meridian-L2 workbook (spaces: [Line Total], [Order ID]).
+
+==================== PART A: set and brushing ====================
+
+-- Set (not a calc): right-click Region > Create > Set > General tab,
+-- tick West, name: Selected Regions
+
+Selected Revenue
+SUM(IF [Selected Regions] THEN [Line Total] END)
+
+Selected Share
+SUM(IF [Selected Regions] THEN [Line Total] END) / SUM([Line Total])
+
+==================== PART B: parameter action, KPI swap ====================
+
+-- Parameter (not a calc): Selected KPI
+--   Data type String, Allowable values List: Revenue, Orders, Margin %
+--   Current value: Revenue
+
+KPI Name (Revenue)
+"Revenue"
+
+KPI Name (Orders)
+"Orders"
+
+KPI Name (Margin)
+"Margin %"
+
+Margin %        -- exists from Level 1 Module 7; recreate if missing
+(SUM([Line Total]) - SUM([Line Cost])) / SUM([Line Total])
+
+Trend Measure
+CASE [Selected KPI]
+  WHEN "Revenue" THEN SUM([Line Total])
+  WHEN "Orders"  THEN COUNTD([Order ID])
+  ELSE [Margin %]
+END
+
+-- Sheet title for Trend by KPI (double-click title, Insert > Parameters):
+Trend: <Parameters.Selected KPI>
+
+==================== PART C: dynamic zone visibility ====================
+
+-- Parameter (not a calc): View Mode
+--   Data type String, Allowable values List: Map, Table. Current value: Map
+
+Tab Label Map
+"Map"
+
+Tab Label Table
+"Table"
+
+Show Map
+[View Mode] = "Map"
+
+Show Table
+[View Mode] = "Table"
+
+==================== PART D: reset ====================
+
+Reset Value
+"Revenue"
+
+==================== PART F: combined set ====================
+
+-- Set: right-click Product Name > Create > Set > Top tab
+--   By field, Top 10 by Line Total, Sum.  Name: Top 10 Products
+
+-- Set: right-click Product Name > Create > Set > Condition tab > By formula
+--   Name: High-Return Products
+COUNT([Return ID]) / COUNT([Order Line ID]) > 0.05
+
+-- Combined set: right-click Top 10 Products > Create Combined Set
+--   Second set: High-Return Products. Choose "Shared members in both sets".
+--   Name: Top 10 & High Return
+
+Product Return Rate      -- for the checkpoint table
+COUNT([Return ID]) / COUNT([Order Line ID])
+
+==================== STRETCH: asymmetric drill-down ====================
+
+-- Set: right-click Category > Create > Set > General tab, tick nothing
+--   (or tick Camping and remove it later). Name: Selected Categories
+
+Drill Subcategory
+IF [Selected Categories] THEN [Subcategory] ELSE "" END

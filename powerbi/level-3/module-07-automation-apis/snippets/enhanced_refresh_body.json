@@ -1,0 +1,13 @@
+{
+  "type": "Full",
+  "commitMode": "transactional",
+  "maxParallelism": 2,
+  "retryCount": 2,
+  "objects": [
+    { "table": "Sales", "partition": "2026Q1" },
+    { "table": "Sales", "partition": "2026Q2" },
+    { "table": "Sales", "partition": "2026Q3" },
+    { "table": "Sales", "partition": "2026Q410" },
+    { "table": "Sales", "partition": "2026Q411" }
+  ]
+}

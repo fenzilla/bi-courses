@@ -1,0 +1,502 @@
+{
+  "course": "powerbi",
+  "courseTitle": "Power BI",
+  "level": 1,
+  "module": 10,
+  "title": "Report design and storytelling",
+  "subtitle": "Audience, layout, color, themes, titles that state the insight, mobile and accessibility",
+  "icon": "FaPalette",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 10. Over the last two modules you built a working, interactive Meridian report: an Overview page, a Products page, a Store detail drill-through, a tooltip page, buttons and bookmarks. It works. Today we make it good. Report design is not decoration. It is the difference between a page that Dana glances at and understands in five seconds and a page she closes. We will start with the audience and the single question each page answers, then move through layout grids, whitespace, color, themes, typography, number formats, insight titles, mobile layout and accessibility. We finish with a gallery of bad habits so you can recognise and fix them. In the lab you will apply a Meridian theme, rebuild the Overview page on a grid, add a mobile layout, and critique a deliberately bad page."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Audience, purpose and information hierarchy",
+        "Layout grids, whitespace and visual density",
+        "Color with meaning, accessibility and themes",
+        "Typography, number formats and insight titles",
+        "Mobile layout, accessibility and performance",
+        "The bad report gallery",
+        "Lab 10"
+      ],
+      "notes": "Here is the plan for the next hour. We open with the questions you must answer before you touch a visual: who is reading, and what one question does this page answer. Then layout: how a 12-column grid and deliberate whitespace make a page feel calm. Then color, where we cover meaning, color-blind safety and contrast, and the theme JSON file that locks your choices in. Fourth, the small details that signal professionalism: one font, consistent number formats, and titles that state the insight instead of labelling the chart. Fifth, mobile layout, accessibility and performance as design concerns. We end with a gallery of anti-patterns, which also sets up the critique exercise in the lab. Each section ends with a short quiz."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Audience and purpose",
+      "kicker": "Every page answers one question for one reader",
+      "notes": "Section one. Before we discuss pixels, we discuss people. The most common design mistake is not an ugly chart. It is a page built for nobody in particular that tries to answer every question at once. We will fix that by naming the reader and the question first, then deciding what goes at the top, what goes in the middle, and what belongs behind a drill-through. Keep Meridian's stakeholders in mind: Dana wants a headline, Marcus wants to compare stores, Tomás wants product detail. They do not want the same page."
+    },
+    {
+      "type": "bullets",
+      "title": "Start with the audience, not the data",
+      "bullets": [
+        "Name the reader: Dana, Marcus, Tomás, Lena, Priya or Sam",
+        "Write the one question the page answers, in a sentence",
+        "Decide the decision the answer supports",
+        "Everything else moves to a drill-through, tooltip or another page",
+        "Test: can a new reader say what the page is about in 5 seconds?"
+      ],
+      "callout": {
+        "heading": "The one-question rule",
+        "text": "If you cannot write the page's question in one sentence, you have two pages. Split them.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "Start every page with a sentence, not a visual. For the Overview page the sentence is: how is Meridian's revenue doing, and where is it coming from? That is Dana's question. For the Store detail page it is: how is this one store performing against its peers? That is Marcus's question. Once you have the sentence you can judge every visual against it. A brand donut on the Overview page does not help Dana answer her question, so it belongs on the Products page. The five-second test is a good habit: show the page to a colleague who has not seen it and ask what it is about. If they hesitate, the page is doing too much. Students often resist removing visuals they worked hard to build. Remind them the visual is not deleted; it is moved to the page where it answers a question."
+    },
+    {
+      "type": "table",
+      "title": "Meridian report pages, readers and questions",
+      "headers": ["Page", "Reader", "The one question", "Lives where"],
+      "rows": [
+        ["Overview", "Dana (CEO)", "How is revenue doing and where does it come from?", "Landing page"],
+        ["Products", "Tomás (Merchandising)", "Which categories, brands and products drive sales?", "Page 2"],
+        ["Store detail", "Marcus (Retail Ops)", "How is this store doing versus the others?", "Drill-through"],
+        ["Product tooltip", "Anyone hovering", "What is behind this bar?", "Tooltip page"],
+        ["Executive (lab)", "Dana (CEO)", "What should I know this month in 30 seconds?", "Lab Part E"]
+      ],
+      "caption": "One reader, one question, one page. Detail lives one click or one hover away.",
+      "notes": "This table maps the report you already have to readers and questions. Notice the last column. Not every question deserves a full page in the navigation. The Store detail page is a drill-through: it only matters once Marcus has picked a store. The product tooltip is a hover layer. Thinking in layers is what lets you keep the landing page calm. Dana sees four numbers and a trend; Marcus clicks once and sees forty stores; Tomás hovers and sees margin by product. Nobody is overwhelmed and nobody is short of detail. In the lab you will add an Executive page, which has a slightly different question from the Overview: not how is revenue doing in general, but what should Dana know right now. That difference drives which visuals survive."
+    },
+    {
+      "type": "diagram_layers",
+      "title": "Information hierarchy: headline first, detail last",
+      "layers": [
+        {"label": "Headline", "items": ["Total revenue", "Margin %", "Orders", "Online share"]},
+        {"label": "Trend", "items": ["Revenue by month", "Year-over-year direction"]},
+        {"label": "Breakdown", "items": ["By category", "By region", "By channel"]},
+        {"label": "Detail on demand", "items": ["Drill-through pages", "Tooltips", "Slicers and filters"]}
+      ],
+      "notes": "Information hierarchy means the most important thing is the biggest and the first thing you see. On a report page the hierarchy has four layers. The headline layer is a small number of KPI cards: total revenue $50.6 million all-time, margin 46.02 percent, 108,695 orders. The trend layer tells you the direction: Meridian grows about 12 percent a year with a summer peak. The breakdown layer explains the headline: Water Sports is 39.2 percent of revenue, Online is the largest region. The detail layer is everything else, and it lives behind a hover or a click. When you lay out a page, this hierarchy maps directly onto position and size: headline at the top, trend across the middle, breakdowns below, and controls to the side. We will use exactly that order in the lab."
+    },
+    {
+      "type": "two_column",
+      "title": "How eyes move: the Z and F reading patterns",
+      "left": {
+        "heading": "Z pattern (dashboards)",
+        "bullets": [
+          "Eyes sweep top-left to top-right, then diagonally down",
+          "Top-left corner: title or the most important KPI",
+          "Top-right: the second most important number",
+          "Bottom-right: the call to action or detail",
+          "Works for pages with few, large visuals"
+        ]
+      },
+      "right": {
+        "heading": "F pattern (dense pages)",
+        "bullets": [
+          "Eyes scan the top row, then down the left edge",
+          "Each new row gets less attention than the last",
+          "Put labels and slicers in the left rail",
+          "Bottom-right content is read least",
+          "Works for tables and text-heavy pages"
+        ]
+      },
+      "notes": "Eye-tracking studies of screens show two common scanning paths. In the Z pattern, readers scan across the top, drop diagonally, and scan across the bottom. In the F pattern, readers scan the top row and then skim down the left edge, reading less of each row. Both patterns say the same thing: the top-left corner is the most valuable real estate on the page and the bottom-right is the least. That is why the title and headline KPIs go top-left, why slicers sit well in a left rail, and why the thing nobody needs often ends up bottom-right. Readers of Western languages produce these patterns; if your audience reads right-to-left, mirror the layout. You do not need to memorise the research. Just remember: top and left win."
+    },
+    {
+      "type": "quiz",
+      "question": "Dana asks for a page that answers 'how is revenue doing and where does it come from?'. Which visual does NOT belong on that page?",
+      "options": [
+        "Four KPI cards for revenue, margin %, orders and online share",
+        "A line chart of revenue by month",
+        "A matrix of all 343 products by year with unit cost and list price",
+        "A bar chart of revenue by category"
+      ],
+      "answer": 2,
+      "explanation": "The product matrix answers Tomás's question, not Dana's. It belongs on the Products page or behind a drill-through.",
+      "notes": "Give students thirty seconds. The product matrix is the trap because it is useful and students often built one in Module 8. Useful is not the test. The test is whether it answers the page's one question for its reader. Dana does not need 343 rows to know how revenue is doing. If someone argues the matrix should stay, ask where Tomás would look for it, and point out that a page which serves two readers usually serves neither well. This is also a good moment to reinforce the layers idea: the matrix is one click away on the Products page, so nothing is lost."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Layout, whitespace and density",
+      "kicker": "A grid makes a page look designed even when you are not a designer",
+      "notes": "Section two is about where things go. The good news is that you do not need taste to make a page look professional. You need a grid, consistent gaps and the align and distribute tools. Most of what people perceive as polish is simply alignment. We will set up a 12-column grid on the standard 1280 by 720 canvas, talk about how much whitespace a page needs, and set a target number of visuals per page. Then I will demonstrate aligning and distributing visuals so you can repeat it in the lab."
+    },
+    {
+      "type": "steps",
+      "title": "Set up a 12-column grid in Power BI Desktop",
+      "steps": [
+        {"heading": "Canvas", "text": "Format page → Canvas settings → Type Custom, 1280 × 720 (16:9)"},
+        {"heading": "Guides", "text": "View → Page options: tick Gridlines and Snap to grid"},
+        {"heading": "Columns", "text": "24 px margins, 12 columns of 88 px, 16 px gutters = 1280"},
+        {"heading": "Place", "text": "Format visual → General → Properties: type exact Position and Size"},
+        {"heading": "Align", "text": "Select several visuals → Format ribbon → Align, then Distribute"}
+      ],
+      "notes": "Here is the recipe you will follow in the lab. First, set the canvas to a known size. The 16:9 default is 1280 by 720 pixels; set it explicitly so everyone's numbers match. Second, turn on gridlines and snap to grid under View, Page options. Snap stops visuals landing one pixel off. Third, decide the grid. We use 24 pixel outer margins, twelve 88 pixel columns and 16 pixel gutters; 24 plus 12 times 88 plus 11 times 16 plus 24 equals 1280. A visual spanning n columns is 88n plus 16 times n minus 1 pixels wide. Fourth, type positions and sizes directly in the Properties card instead of dragging; dragging is for rough placement only. Fifth, select a row of visuals and use Align and Distribute on the Format ribbon tab, which appears when visuals are selected. Twelve columns divide evenly into halves, thirds, quarters and sixths, which is why designers love them."
+    },
+    {
+      "type": "stat",
+      "title": "Design numbers to remember",
+      "stats": [
+        {"value": "1280×720", "label": "canvas pixels for a 16:9 desktop page"},
+        {"value": "12", "label": "columns in the layout grid"},
+        {"value": "5–7", "label": "visuals per page, including slicers"},
+        {"value": "4.5:1", "label": "minimum text contrast ratio (WCAG AA)"}
+      ],
+      "caption": "The lab uses exactly these values.",
+      "notes": "Four numbers worth memorising. The canvas is 1280 by 720. The grid has 12 columns. A page should carry five to seven visuals, counting slicers and cards; more than that and the reader cannot find the headline, and the page gets slower because every visual is a query. The contrast ratio of 4.5 to 1 comes from the Web Content Accessibility Guidelines level AA and applies to normal-size text against its background; we will come back to it in the color section. These are not laws, but they are good defaults, and defaults are what you need at Level 1. When you break one, you should be able to say why. Later, when you review a colleague's page, these four numbers give you an objective starting point rather than a matter of taste."
+    },
+    {
+      "type": "bullets",
+      "title": "Whitespace and visual density",
+      "bullets": [
+        "Whitespace is not wasted space; it tells the eye where groups begin and end",
+        "Equal gutters (16 px) between all visuals, equal margins at the edges",
+        "Group related visuals; separate groups with more space, not boxes",
+        "Target 5–7 visuals per page; move the rest to drill-through or tooltips",
+        "Remove visual borders and shadows unless they carry meaning",
+        "One title text box per page, then let the visual titles do the talking"
+      ],
+      "notes": "Whitespace is the part of the page with nothing on it, and beginners treat it as a problem to fill. It is the opposite. Consistent spacing is what makes a page look intentional, and extra space between groups is a cleaner way to separate them than drawing boxes or borders. The visual count matters for two reasons. First, attention: a reader can hold a handful of things in mind, not fourteen. Second, performance: each visual fires at least one query when the page loads or a slicer changes. A page with fourteen visuals is slower and busier than two pages with seven. Resist the urge to switch on every option in the Format pane. Borders, shadows, backgrounds and gradients add noise; turn them off by default and add one only when it means something, such as highlighting the headline card."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: align and distribute the KPI row",
+      "steps": [
+        "Open Meridian-L1-M09.pbix, go to Overview, set canvas to 1280 × 720",
+        "View → Page options → tick Gridlines and Snap to grid",
+        "Ctrl+click the four KPI cards to multi-select them",
+        "Format ribbon → Align → Align top",
+        "Format ribbon → Align → Distribute horizontally",
+        "Set the first card's Position and Size in General → Properties; repeat for the others",
+        "Ctrl+click the bottom two visuals → Align bottom"
+      ],
+      "watch_for": [
+        "The Format ribbon tab only appears while visuals are selected",
+        "Distribute needs three or more visuals selected",
+        "Snap to grid rounds positions; type exact values for precision",
+        "Gridlines are design-time only and never appear for readers"
+      ],
+      "notes": "Watch this demonstration; you will repeat it in Part B of the lab. I open the Module 9 file on the Overview page and set the canvas size explicitly. Then I turn on gridlines and snap. Now I hold Control and click the four KPI cards. The Format tab appears on the ribbon. Align top makes their top edges equal. Distribute horizontally spaces them evenly between the leftmost and rightmost card. Note that Distribute needs at least three items. For pixel-perfect placement I select a single card, open General, Properties, and type Horizontal 232, Vertical 88, Width 244, Height 96. The remaining cards follow at 260 pixel intervals. Students sometimes look for Align under the View tab; it is on the Format tab, which is contextual. Also note that gridlines are for you, not for readers; they never publish."
+    },
+    {
+      "type": "quiz",
+      "question": "A visual should span 6 of the 12 grid columns (88 px columns, 16 px gutters). How wide should it be?",
+      "options": ["528 px", "608 px", "624 px", "640 px"],
+      "answer": 1,
+      "explanation": "Width = 88 × 6 + 16 × 5 = 528 + 80 = 608 px. A visual spans its columns plus the gutters between them, not the gutters at its edges.",
+      "notes": "This one is arithmetic, and it is the arithmetic you will do in the lab. Six columns contribute 88 times 6, which is 528 pixels. Between six columns there are five gutters of 16 pixels, adding 80, for 608. The common mistake is to add six gutters, which gives 624, or to forget the gutters entirely, which gives 528. Point out that a half-width visual is 608 pixels, so two of them plus one gutter make 1232, which is the content width of 1280 minus two 24 pixel margins. The grid works out exactly, which is the point of choosing these numbers."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Color and themes",
+      "kicker": "Color is a signal; spend it carefully",
+      "notes": "Section three is color. Power BI's default palette is cheerful and that is the problem: when everything is colorful nothing stands out. We will treat color as a budget. One accent color says this is the thing that matters; muted greys say this is context; and every category keeps the same color on every page. Then we cover color-blind safety and contrast, because roughly one in twelve men cannot tell red from green. Finally we look at how themes lock your decisions into a JSON file so every page, and every future report, matches."
+    },
+    {
+      "type": "bullets",
+      "title": "Color with meaning",
+      "bullets": [
+        "One accent color for the thing that matters; grey for everything else",
+        "Same category, same color on every page (Water Sports is always forest green)",
+        "Sequential data (low to high) uses one hue, light to dark",
+        "Good/bad needs more than color: add an icon, label or sign",
+        "Never use more than 6–8 hues; beyond that the eye cannot keep track",
+        "Use the data color setting on the visual, not random per-bar colors"
+      ],
+      "callout": {
+        "heading": "Meridian rule",
+        "text": "Forest green is the accent. Amber is the second voice. Slate greys carry context. Nothing else unless it means something.",
+        "icon": "FaPalette"
+      },
+      "notes": "Think of color as money you spend to buy attention. If you spend it everywhere, you are broke and nothing stands out. On a bar chart of revenue by category, color Water Sports in the accent and the other six in grey, and the reader sees the point instantly: Water Sports is 39.2 percent of revenue. Consistency across pages matters just as much. If Camping is amber on the Overview and blue on the Products page, the reader has to re-learn the legend every time. Themes solve this: set the data colors once and every visual uses them in order. For ordered data like revenue per store, use one hue from light to dark rather than a rainbow. And when you encode good and bad, pair the color with a second cue such as an arrow, a plus sign or a label, because color alone excludes color-blind readers."
+    },
+    {
+      "type": "cards",
+      "title": "Color-blind safety and contrast",
+      "cards": [
+        {"icon": "FaEye", "heading": "Avoid red vs green alone", "text": "About 8% of men see them as the same. Use green vs amber, or blue vs orange, plus an icon or label."},
+        {"icon": "FaBalanceScale", "heading": "Contrast 4.5:1", "text": "WCAG AA minimum for normal text on its background. Dark grey #333333 on white passes; light grey on white fails."},
+        {"icon": "FaCheck", "heading": "Redundant encoding", "text": "Pair color with position, shape, a data label or a sign so the message survives without color."},
+        {"icon": "FaEye", "heading": "Test it", "text": "View → Report view in grayscale is not built in; use a contrast checker site or Windows high contrast mode to test."}
+      ],
+      "notes": "Four practical rules. First, red and green are the classic pair that color-blind readers cannot separate, so never let red versus green carry a meaning on its own. Green versus amber, or blue versus orange, is safer, and a plus or minus sign or an arrow makes the message survive even in black and white. Second, contrast. The WCAG AA standard says normal text needs a contrast ratio of at least 4.5 to 1 against its background. Dark grey on white is about 12 to 1; a fashionable light grey can drop below 3 to 1 and becomes unreadable on a projector. Third, redundant encoding: say it twice, once with color and once another way. Fourth, test. Power BI has no built-in color-blind simulator, so paste your hex codes into a free online contrast checker, or switch Windows to a high contrast theme and look at your report. Power BI respects the system high contrast setting."
+    },
+    {
+      "type": "two_column",
+      "title": "Three ways to apply a theme",
+      "left": {
+        "heading": "In the Desktop UI",
+        "bullets": [
+          "View → Themes gallery: built-in themes, one click",
+          "View → Themes → Customize current theme",
+          "Dialog tabs: Name and colors, Text, Visuals, Page, Filter pane",
+          "Good for quick changes; hard to share or version",
+          "View → Themes → Save current theme exports it as JSON"
+        ]
+      },
+      "right": {
+        "heading": "A theme JSON file",
+        "bullets": [
+          "View → Themes → Browse for themes → pick a .json",
+          "One file sets colors, fonts, backgrounds and visual defaults",
+          "Share it so every Meridian report matches",
+          "Keep it in source control next to the .pbix",
+          "Lab Part A imports snippets/meridian-theme.json"
+        ]
+      },
+      "notes": "Power BI themes live under the View tab. The gallery gives you a dozen built-in themes, which is a fine way to escape the default look in one click but gives you no control. Customize current theme opens a dialog with tabs for colors, text, visuals, page and filter pane; it is friendly, but the result lives inside this one file and nobody else can reuse it. The third way is a theme JSON file, which you import with Browse for themes. The file is plain text, so you can read it, edit it, email it to a colleague, and keep it in source control. A handy trick: start in the Customize dialog, then use Save current theme to export what you built as JSON and tidy it in a text editor. In the lab, you import the Meridian theme we prepared and then inspect its structure."
+    },
+    {
+      "type": "code",
+      "title": "A minimal Power BI theme JSON",
+      "language": "json",
+      "code": "{\n  \"name\": \"Meridian Outfitters\",\n  \"dataColors\": [\"#1F5F3F\", \"#D9892B\", \"#4A5A6A\", \"#5E9A6E\",\n                 \"#F2B96A\", \"#8899AA\", \"#0F3D28\", \"#C9B48C\"],\n  \"background\": \"#FFFFFF\",\n  \"foreground\": \"#333333\",\n  \"tableAccent\": \"#D9892B\",\n  \"visualStyles\": {\n    \"*\": { \"*\": { \"title\": [{ \"fontSize\": 14 }] } },\n    \"card\": { \"*\": { \"labels\": [{ \"fontSize\": 28 }] } }\n  }\n}",
+      "explain": [
+        "name: shown in the Themes gallery after import",
+        "dataColors: used in order by every visual; first color is the accent",
+        "background / foreground: page color and default text color",
+        "tableAccent: header and total color in tables and matrices",
+        "visualStyles: defaults per visual type; * means every visual"
+      ],
+      "caption": "The full lab version adds textClasses and card category labels.",
+      "notes": "This is a complete, valid theme. The top-level keys are name, which appears in the gallery; dataColors, an ordered list that every visual draws from, so the first entry becomes your accent; background and foreground for the page and default text; and tableAccent for table and matrix headers. The interesting key is visualStyles. It is nested: visual type, then style name, then property card, then an array of settings. An asterisk at the visual level means all visuals, and an asterisk at the style level means the default style. Here the first block gives every visual a 14 point title and the second sets the big number in cards to 28 points. The arrays and nesting look odd at first; the pattern is always visual, style, card, list of one object. The lab file in snippets adds textClasses and a few more settings but follows exactly this shape."
+    },
+    {
+      "type": "quiz",
+      "question": "Lena wants stores below target in one color and above target in another. Which choice is safest for color-blind readers?",
+      "options": [
+        "Red below, green above",
+        "Slate grey below, forest green above, plus a +/− sign in the label",
+        "Light grey below, white above",
+        "A rainbow gradient from red through yellow to green"
+      ],
+      "answer": 1,
+      "explanation": "Grey vs green is distinguishable by most color-blind readers, and the sign makes the meaning survive without color. Red vs green fails; light grey on white fails contrast; a rainbow has no clear meaning.",
+      "notes": "Option A is the instinctive answer and the wrong one, because red versus green is exactly the pair that most color-blind readers cannot separate. Option C passes the color-blind test but fails contrast; white on white is invisible. Option D is a rainbow, which looks rich but has no single meaning and invites the reader to interpret yellow as something in between. Option B does two things right: it uses hues that remain distinct for most color-vision deficiencies, and it adds a second cue, the sign, so the message survives even on a black and white printout. This is redundant encoding in practice."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Type, numbers and titles",
+      "kicker": "Small details that separate a report from a dashboard-shaped collection of charts",
+      "notes": "Section four covers the details readers notice without knowing why. One font family with a clear size hierarchy. Numbers that are formatted the same way everywhere, so $10.8M on one card is not $10,757,140.20 on the next. And titles that state the insight rather than naming the chart: Online revenue reached 49 percent of sales in 2026, not Revenue by Channel. We will also write a DAX measure that generates a title so it updates when the slicer changes. Then annotations, text boxes and tooltips as layers of detail."
+    },
+    {
+      "type": "bullets",
+      "title": "Typography: one family, clear hierarchy",
+      "bullets": [
+        "One font family per report (Segoe UI is the Power BI default and always available)",
+        "Size hierarchy: page title 20–24, visual titles 14, labels 10–12, KPI values 28+",
+        "Bold or semibold for titles only; never underline, never italics for data",
+        "Left-align titles and text; right-align numbers in tables",
+        "Set fonts once in the theme (textClasses), not per visual",
+        "Custom fonts render only if installed on the reader's machine; stick to Segoe UI"
+      ],
+      "notes": "Typography sounds like a designer's word but the rules are simple. Use one font family; mixing two or three makes a page look assembled rather than designed. Segoe UI is the Power BI default, ships with Windows and renders in the Service and on mobile, so it is the safe choice. Build a size hierarchy with three or four levels and stick to it: the page title is the largest text, visual titles are smaller, axis labels and legends smaller still, and the big number in a KPI card is the exception that goes large. Use bold only for titles. Align titles left; right-align numbers in tables so the digits line up and the eye can compare magnitudes. Most important, set this once in the theme's textClasses block so you are not formatting forty visuals by hand. One caution: a custom font you installed may not exist on Dana's laptop, and Power BI falls back to a default, so avoid them."
+    },
+    {
+      "type": "table",
+      "title": "Number formatting: pick one convention and keep it",
+      "headers": ["Kind of number", "Meridian convention", "Example", "Not this"],
+      "rows": [
+        ["Revenue on cards", "Millions, one decimal, $ prefix", "$50.6M", "$50,613,219.96"],
+        ["Revenue on axes", "Display units Millions or Thousands", "$4.6M, $680K", "4634831.55"],
+        ["Percentages", "One decimal, % sign", "46.0%", "0.4602 or 46.0231%"],
+        ["Counts", "Thousands separator, no decimals", "108,695", "108695.00"],
+        ["Averages", "Two decimals for currency", "$465.64", "$465.6"],
+        ["Growth", "Signed, one decimal", "+12.9%", "12.90000"]
+      ],
+      "caption": "Set the format on the measure (Measure tools → Format) so every visual inherits it.",
+      "notes": "Inconsistent number formats are one of the quickest ways to look careless. If one card shows $50.6M and the next shows $23,292,778.06, the reader assumes the second number is more precise and the first is a rounding, when in fact both are measures from the same model. Pick a convention for each kind of number and apply it on the measure, in the Measure tools ribbon, so every visual inherits it. Cards and titles use millions with one decimal. Axes use display units in the Format pane so you never see raw values like 4634831.55. Percentages get one decimal. Counts get thousands separators and no decimals; a count of orders with two decimal places is a small absurdity readers notice. Growth figures carry a sign so the direction is unmistakable. The FORMAT function in DAX, which you will use for the title measure, follows the same rules."
+    },
+    {
+      "type": "compare",
+      "title": "Titles that label vs titles that state the insight",
+      "left_heading": "Label (default)",
+      "right_heading": "Insight (write this)",
+      "rows": [
+        ["Trend", "Sum of LineTotal by Month", "Revenue grows ~12% a year with a summer peak"],
+        ["Channel", "Revenue by Channel", "Online revenue reached 49% of sales in 2026"],
+        ["Category", "Revenue by Category", "Water Sports is 39.2% of all-time revenue"],
+        ["Region", "Revenue by Region", "Online is the largest region at $21.9M"],
+        ["Card", "Total Revenue", "Meridian revenue $50.6M (dynamic via measure)"]
+      ],
+      "notes": "Compare the two columns. The left column is what Power BI writes for you: the field name and the aggregation. It tells the reader what the chart is, and leaves them to work out what it means. The right column does the work for them. Each insight title is a sentence with a number in it, and each number comes from the reference figures: 12 percent annual growth, 49 percent online share in 2026, 39.2 percent for Water Sports, $21.9 million for the Online region. A reader who only reads the titles still gets the story. The catch is that a hard-coded title goes stale when someone picks 2024 in the slicer. The next slide shows how to make a title that recalculates. For titles that will not change, such as the category share across all years, a typed sentence is fine. Avoid the lazy middle ground of a default title with a capital letter fixed."
+    },
+    {
+      "type": "code",
+      "title": "A title that updates with the slicer",
+      "language": "DAX",
+      "code": "Overview Title =\n\"Meridian revenue \"\n    & FORMAT ( [Total Revenue], \"$#,0.0,,M\" )\n\nChannel Title =\n\"Online is \"\n    & FORMAT ( [Online Share], \"0.0%\" )\n    & \" of revenue in \"\n    & SELECTEDVALUE ( Dates[Year], \"all years\" )",
+      "explain": [
+        "FORMAT with two commas after 0.0 divides by a million; M is literal text",
+        "& joins text; measures recalculate under the slicer's filter context",
+        "SELECTEDVALUE returns the chosen year or the fallback text",
+        "Apply: Format visual → General → Title → Text → fx → Field value → the measure"
+      ],
+      "caption": "With no slicer selection the title reads 'Meridian revenue $50.6M'; with 2025 selected, '$11.8M'.",
+      "notes": "A measure can return text, and a visual's title can be driven by a measure. That combination gives you titles that are always true. Overview Title concatenates a fixed phrase with Total Revenue formatted in millions. In the FORMAT pattern, each comma after the number scales by a thousand, so two commas divide by a million, and the trailing M is literal text. With nothing selected the result is Meridian revenue $50.6M; pick 2025 in the year slicer and the same visual says $11.8M. Channel Title goes further: it uses SELECTEDVALUE to name the chosen year, falling back to the words all years when nothing or several years are selected. To apply a title measure, open the visual's Format pane, General, Title, and click the fx button next to Text. Choose Format style Field value and pick the measure. Online Share is a measure you will create in the lab as Online revenue divided by Total Revenue."
+    },
+    {
+      "type": "cards",
+      "title": "Layers of detail: annotate, explain, reveal",
+      "cards": [
+        {"icon": "FaFileAlt", "heading": "Text boxes", "text": "Insert → Text box. One page title, one short context line. Not paragraphs."},
+        {"icon": "FaChartLine", "heading": "Annotations", "text": "Constant lines, error bars and data labels on the one point that matters (BF25 week, new store opening)."},
+        {"icon": "FaSearch", "heading": "Tooltips", "text": "Default tooltips add fields; report page tooltips add a whole visual. Hover is the second layer."},
+        {"icon": "FaRoute", "heading": "Drill-through", "text": "Right-click to a detail page. The third layer. Keeps the landing page calm."}
+      ],
+      "notes": "Storytelling in a report is about layering detail so the reader can go as deep as they want without being forced to. The first layer is the page itself: a title text box and a one-line context sentence inserted from Insert, Text box, and visuals whose titles state the insight. The second layer is annotation inside a visual: a constant line for the target, a data label on the peak month only, or a reference line marking when the Portland store opened. Use the analytics pane sparingly; one annotation per visual is plenty. The third layer is hover: default tooltips let you add fields, and the report page tooltip you built in Module 9 shows a whole mini visual. The fourth layer is a click: drill-through to Store detail. Each layer should answer the natural next question from the layer above. If you find yourself cramming the second and third layers onto the page, stop."
+    },
+    {
+      "type": "quiz",
+      "question": "Which title best follows the 'state the insight' rule for a column chart of revenue by year?",
+      "options": [
+        "Sum of LineTotal by Year",
+        "Revenue by Year",
+        "Revenue grew 12.9% in 2025 to $11.8M",
+        "Chart 3"
+      ],
+      "answer": 2,
+      "explanation": "Only option C tells the reader what the chart means, with the numbers from the reference figures (2025 revenue $11,815,659.61, YoY +12.90%). The others label the chart or say nothing.",
+      "notes": "Options A and D are what the tool gives you, and B is a tidied label. Only C states the insight with a number a reader can act on. A good test for a title: if you covered the chart and only showed the title, would the reader learn something? C passes. Remind students that 12.9 percent and $11.8 million come straight from the reference numbers, so the title is not opinion, it is the data summarised. Also note that this is a case where a dynamic title would be better, because if a reader slices to the Online channel the sentence is no longer true. The lab practises both the typed version and the measure-driven version."
+    },
+    {
+      "type": "section",
+      "number": 5,
+      "title": "Mobile, accessibility and performance",
+      "kicker": "Design for every reader and every device",
+      "notes": "Section five. Dana reads this report on her phone between meetings, a colleague in Finance uses a screen reader, and Marcus opens it on a slow store laptop. Each of them is a design requirement. We will build a mobile layout, which is a separate arrangement of the same visuals for a portrait phone screen. We will cover accessibility: alt text, tab order, keyboard navigation, high contrast and Focus mode. And we will treat performance as a design concern, because the simplest way to make a page faster is to put less on it. We end the section with the bad report gallery."
+    },
+    {
+      "type": "steps",
+      "title": "Create a mobile layout",
+      "steps": [
+        {"heading": "Open", "text": "View → Mobile layout. A phone-shaped canvas appears with a Page visuals pane listing every visual on the page."},
+        {"heading": "Choose", "text": "Drag only the visuals a phone reader needs: title, KPI cards, the trend line. Leave the map off."},
+        {"heading": "Stack", "text": "Arrange vertically: cards in a 2 × 2 block, then the trend, then the category bar. The canvas scrolls."},
+        {"heading": "Format", "text": "Mobile-specific formatting: larger fonts, hidden legends. Changes here do not affect the desktop view."},
+        {"heading": "Exit", "text": "View → Mobile layout again to return. Readers on the Power BI mobile app see the phone layout automatically."}
+      ],
+      "notes": "A mobile layout is a second arrangement of the visuals on a page, designed for a portrait phone. You open it from View, Mobile layout. The canvas becomes a tall phone shape and a pane lists every visual on the page. Nothing is placed until you drag it in, which is good: it forces you to choose. Dana on her phone needs the title, the four KPI cards and the trend; she does not need a map she cannot read at that size. Stack the chosen visuals vertically; the phone canvas scrolls, so height is not a hard limit, but the top of the screen is still the headline. You can format a visual differently in the mobile layout, for instance a larger font or a hidden legend, without affecting the desktop page. When the report is published, the Power BI mobile app shows this layout automatically in portrait and the desktop layout in landscape. Pages without a mobile layout display the desktop version shrunk, which is rarely usable."
+    },
+    {
+      "type": "cards",
+      "title": "Accessibility checklist",
+      "cards": [
+        {"icon": "FaFileAlt", "heading": "Alt text", "text": "Format visual → General → Alt text. Describe the insight, not the chart type. Screen readers read it aloud."},
+        {"icon": "FaListOl", "heading": "Tab order", "text": "View → Selection pane → Tab order. Match the reading order: title, KPIs, trend, breakdowns, slicers."},
+        {"icon": "FaTerminal", "heading": "Keyboard", "text": "Tab moves between visuals, Enter or Ctrl+right arrow enters one, Alt+Shift+F10 opens the visual menu, Esc leaves."},
+        {"icon": "FaEye", "heading": "High contrast", "text": "Power BI follows the Windows high contrast setting. Test your report under it once; themes are ignored there."},
+        {"icon": "FaExpand", "heading": "Focus mode", "text": "The expand icon on any visual fills the screen with it. Low-vision readers rely on it; make sure titles still make sense alone."}
+      ],
+      "notes": "Accessibility is part of design, not an afterthought, and in many organisations it is a requirement. Five habits. Alt text: every visual has an Alt text box under General in the Format pane; write what the visual shows, such as Line chart showing revenue rising about 12 percent a year with summer peaks, not just line chart. Alt text can even be driven by a measure with the fx button. Tab order: in the Selection pane there is a Tab order tab; arrange it to match the reading order so a keyboard user meets the title first, not the slicer in the bottom corner. Keyboard: readers can move between visuals with Tab and inside a visual with the arrow keys; Alt plus Shift plus F10 opens the visual's menu. High contrast: Power BI respects Windows high contrast themes and your colors are replaced, so your message must not depend on color alone. Focus mode: any visual can be expanded to fill the screen, so each visual's title should stand alone."
+    },
+    {
+      "type": "bullets",
+      "title": "Performance is a design concern",
+      "bullets": [
+        "Every visual is at least one query; 14 visuals means 14 queries per slicer click",
+        "Fewer, larger visuals load faster and read better: the same fix solves both",
+        "Cards are cheap individually but add up; consider one multi-row card instead of five",
+        "Slicers on high-cardinality columns (ProductName) are slow; use Category instead",
+        "Check with Optimize → Performance analyzer; look for visuals over 1 second",
+        "Images, custom visuals and shadows add render time with no information"
+      ],
+      "icon": "FaTachometerAlt",
+      "notes": "You might not expect performance in a design lecture, but the two are the same problem seen from different angles. When a reader clicks a slicer, every visual on the page sends a query to the model and re-renders. Fourteen visuals means fourteen queries, so the busy page is also the slow page. The fix is identical: fewer visuals that each say more. Five KPI cards are five queries; a single multi-row card or the newer card visual with several values is one. A slicer on a column with thousands of distinct values, such as ProductName or CustomerID, is slow to render and hard to use; slice on Category or Brand and let drill-through handle the rest. The Optimize ribbon tab has Performance analyzer, which records how long each visual takes; anything above a second deserves attention. Decorative images, custom visuals and drop shadows cost render time and give the reader nothing. At Level 1 the message is simple: design lean, and speed follows."
+    },
+    {
+      "type": "cards",
+      "title": "The bad report gallery",
+      "cards": [
+        {"icon": "FaChartPie", "heading": "3D pie of 35 slices", "text": "Angles are hard to compare; 3D distorts them; 35 subcategories is unreadable. Use a sorted bar."},
+        {"icon": "FaPalette", "heading": "Rainbow colors", "text": "Every bar a different hue, every page a different palette. Nothing stands out. One accent plus grey."},
+        {"icon": "FaLayerGroup", "heading": "14 visuals per page", "text": "No hierarchy, slow to load, nowhere to look. Split into pages or move detail to tooltips and drill-through."},
+        {"icon": "FaExclamationTriangle", "heading": "Truncated axis", "text": "A bar chart axis starting at $9M makes a 2% gap look like 50%. Bars start at zero, always."},
+        {"icon": "FaQuestionCircle", "heading": "Unlabeled units", "text": "Is 10.8 millions, thousands or percent? Display units and a $ or % belong on every axis and card."},
+        {"icon": "FaFileAlt", "heading": "Default titles", "text": "'Sum of LineTotal by Category' is a field list, not a title. State the insight."}
+      ],
+      "notes": "Here are the six habits you will meet most often, and you will meet all of them in the deliberately bad Executive page in Lab Part E. The 3D pie is the classic: humans compare angles badly, perspective distorts them further, and 35 slices with a legend is a puzzle, not a chart; a sorted bar chart replaces it every time. Rainbow coloring spends the whole attention budget on nothing. Fourteen visuals on a page means no hierarchy and a slow load. A truncated axis is the most dangerous because it lies: a bar chart whose axis starts at $9 million turns Grand Rapids versus Colorado Springs, $823K versus $811K, into what looks like a landslide. Bar axes start at zero; line charts may zoom but should say so. Unlabeled units force the reader to guess, and default titles are field names pretending to be sentences. Learn to spot these in seconds and you will review reports better than most."
+    },
+    {
+      "type": "compare",
+      "title": "Before and after: the Executive page",
+      "left_heading": "Before",
+      "right_heading": "After",
+      "rows": [
+        ["Visuals", "11 visuals, no title, slicer in the bottom-right corner", "6 visuals on the 12-column grid, title top-left, slicers in a left rail"],
+        ["Composition", "3D pie of 35 subcategories, rainbow legend", "Sorted bar of 7 categories; Water Sports in accent green, others grey"],
+        ["KPIs", "Red/green text only for up/down", "Green or slate with a +/− sign and the % change in the label"],
+        ["Axis", "Store bar chart axis starts at $9M", "Axis starts at $0 with display units in millions"],
+        ["Titles", "'Sum of LineTotal by Category' and 'Chart 2'", "'Water Sports is 39.2% of revenue'; 'Online reached 49% in 2026'"],
+        ["Numbers", "Raw values: 50613219.96", "Consistent $50.6M, 46.0%, 108,695"]
+      ],
+      "notes": "This is the before and after you will produce in Lab Part E. Read it row by row. The before page has eleven visuals and no title; the slicer hides bottom-right where nobody looks. The after page has six visuals on the grid, a title top-left and slicers in a left rail. The 3D pie of 35 subcategories becomes a sorted bar of seven categories with the accent on Water Sports; the reader sees 39.2 percent instantly. KPI cards that used red and green text alone now use green and slate with a sign and the change percentage, so the message survives color blindness and black-and-white printing. The store chart's axis returns to zero so Grand Rapids and Colorado Springs look as close as they really are. Default titles become sentences with numbers. Raw values become formatted ones. None of these fixes needed new data or new measures. That is the lesson: design is mostly deciding what to remove and what to say."
+    },
+    {
+      "type": "quiz",
+      "question": "A bar chart compares the top 10 stores. Grand Rapids ($823K) looks twice as tall as Los Angeles ($782K). What is the most likely cause?",
+      "options": [
+        "A truncated value axis that does not start at zero",
+        "The theme's data colors",
+        "Missing alt text",
+        "The chart is in Focus mode"
+      ],
+      "answer": 0,
+      "explanation": "The stores differ by about 5%, so a 2:1 visual difference means the axis has been truncated. Bar lengths encode value from zero; set the axis start to 0.",
+      "notes": "This is the truncated axis from the gallery, with real numbers from the reference list: Grand Rapids $823,480 and Los Angeles $782,302, a difference of about five percent. If one bar looks twice the height of the other, the axis has started somewhere near $750K. Bars encode value by length measured from zero, so a non-zero start is a visual lie even when it is unintentional; Power BI will auto-scale an axis if someone has typed a start value in the Format pane under Y-axis, Range. The fix is to set the start back to zero or clear the box. The other options are distractors: colors, alt text and Focus mode do not change proportions. Ask students where else truncation is acceptable; a line chart of a stock price is the usual answer, and even then the axis should be labelled."
+    },
+    {
+      "type": "big_idea",
+      "text": "Design is deciding what to leave out. Every visual must earn its place by answering the page's one question.",
+      "attribution": "Course mantra for Module 10",
+      "notes": "Pause here before the lab. Everything in this module reduces to one idea: a report is finished when nothing can be removed, not when nothing more can be added. The grid, the whitespace, the single accent color, the insight titles and the mobile layout are all ways of asking the same question of every visual: what does this do for the reader? If the answer is nothing, it moves to a tooltip, a drill-through or another page, or it goes. Students who internalise this build better reports faster, because they spend less time formatting things that should not exist. Carry this into the critique exercise: when you list the problems with the bad Executive page, most of them will be things to remove."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 10: Design the Meridian report",
+      "summary": "Apply the Meridian theme, rebuild the Overview page on a 12-column grid with insight titles, add a mobile layout and accessibility, then critique and fix a deliberately bad Executive page.",
+      "tasks": [
+        "Part A: import snippets/meridian-theme.json via View → Themes → Browse for themes",
+        "Part B: 1280×720 canvas, gridlines and snap, KPI row, full-width trend, bar + map, left slicer rail",
+        "Part B: Overview Title and Channel Title measures applied with fx on the title",
+        "Part C: mobile layout for Overview",
+        "Part D: alt text on every visual and a sensible tab order",
+        "Part E: list ≥6 problems with the bad Executive page and rebuild it"
+      ],
+      "duration": "80 min",
+      "deliverable": "Meridian-L1-M10.pbix",
+      "files": "Meridian-L1-M09.pbix, snippets/meridian-theme.json, shared-data/data/L1-core",
+      "notes": "Hand off to the lab. Students open their Module 9 file. Part A imports the theme JSON from the snippets folder and inspects it. Part B is the longest: they set the canvas, turn on the grid, and place the title, four KPI cards, the full-width trend line, the category bar and store map side by side, and the slicers in a left rail, typing positions from the grid table. They then write the Overview Title and Channel Title measures and attach them with the fx button. Part C creates the mobile layout. Part D adds alt text and sets tab order. Part E describes a bad Executive page; students list at least six problems and build the fixed version. Checkpoints use the reference numbers: the title should read Meridian revenue $50.6M with no selection and $11.8M for 2025. The file saved as Meridian-L1-M10.pbix is what Module 11 publishes."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Name the reader and the one question before placing a visual; detail lives in layers",
+        "A 12-column grid, equal gutters and 5–7 visuals make a page look designed and load fast",
+        "One accent color, muted context, consistent category colors; never red vs green alone; 4.5:1 contrast",
+        "A theme JSON (name, dataColors, background, foreground, tableAccent, visualStyles) locks it in",
+        "One font, consistent number formats, titles that state the insight, dynamic via a measure",
+        "Mobile layout, alt text and tab order are part of the job, not extras"
+      ],
+      "notes": "Six takeaways. First, design starts with a reader and a question; everything else is layered behind hover and click. Second, layout is mostly alignment: a 12-column grid on a 1280 by 720 canvas, 16 pixel gutters, five to seven visuals, which also keeps the page fast. Third, color is a budget: one accent, grey for context, the same color for the same category everywhere, no red versus green on its own, and text contrast of at least 4.5 to 1. Fourth, a theme JSON file makes those decisions once and shares them. Fifth, the details: one font family, number formats set on the measure, and titles that state the insight, generated by a measure where the slicer could make a typed title untrue. Sixth, mobile layout, alt text and tab order are part of finishing a report. Next module we publish this report to the Service, and a well-designed report is what makes publishing worth it."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {"label": "Microsoft Learn: Use Performance analyzer to examine report element performance", "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-performance-analyzer"},
+        {"label": "Microsoft Learn: Use report themes in Power BI Desktop (theme JSON reference)", "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-report-themes"},
+        {"label": "Microsoft Learn: Design Power BI reports for accessibility", "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-accessibility-creating-reports"},
+        {"label": "Microsoft Learn: Create reports optimized for the Power BI mobile apps", "url": "https://learn.microsoft.com/power-bi/create-reports/power-bi-create-mobile-optimized-report-about"},
+        {"label": "W3C: Understanding WCAG contrast minimum (1.4.3)", "url": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html"},
+        {"label": "Power BI theme generator (community tool, free)", "url": "https://themes.powerbi.tips/"}
+      ],
+      "notes": "Optional reading. The report themes page on Microsoft Learn is the authoritative reference for every key in the theme JSON, including the full list of visual style properties; bookmark it, because nobody memorises those. The accessibility page covers alt text, tab order, keyboard shortcuts and high contrast in more depth than we had time for. The mobile-optimized reports page explains the mobile layout view and the mobile-specific formatting options. The WCAG contrast page explains where the 4.5 to 1 number comes from and the 3 to 1 relaxation for large text. The community theme generator lets you build a theme visually and export JSON, which is a quick way to learn the structure by example. None of these is required for the lab or the quiz."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 11",
+      "text": "Publishing and sharing — the Power BI Service, workspaces, dashboards, apps, scheduled refresh and Power BI Mobile. Bring Meridian-L1-M10.pbix.",
+      "notes": "That is Module 10. You now have a report that is not only interactive but readable: a themed, gridded Overview with titles that state the insight, a mobile layout for Dana's phone, alt text and tab order for every reader, and a rebuilt Executive page that passes the bad report test. Save your file as Meridian-L1-M10.pbix, because Module 11 opens it and publishes it to the Power BI Service. There we cover workspaces, dashboards, apps, sharing, scheduled refresh and the mobile app, where your mobile layout from today will finally be seen on a real phone. If you want a head start, make sure you can sign in to the Power BI Service or a Fabric trial before next session. Thank you."
+    }
+  ]
+}

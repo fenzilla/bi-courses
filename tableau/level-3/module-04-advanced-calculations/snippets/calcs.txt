@@ -1,0 +1,194 @@
+Tableau Level 3, Module 04: Advanced calculations and data scaffolding
+Every calculated field used in lab.md, in order. Field names in brackets
+are the renamed Meridian fields (Order Date, Line Total, Store ID, ...).
+Lines starting with // are Tableau comments and may be pasted as-is.
+
+===================== Part A: Dates scaffold vs Show Missing Values =====================
+
+-- Revenue (ZN)
+// Turns a null month (no sales rows) into 0. Works on real scaffold rows,
+// NOT on padded cells created by Show Missing Values.
+ZN(SUM([Line Total]))
+
+-- Revenue (padded to zero)
+// Table calculation: LOOKUP forces padded cells to be evaluated, ZN fills them.
+// Compute using: Table (across) / Month of Order Date.
+ZN(LOOKUP(SUM([Line Total]), 0))
+
+-- Has Sales
+// Flags real rows with sales vs scaffold rows with none.
+IF ISNULL(SUM([Line Total])) THEN "No sales" ELSE "Sales" END
+
+===================== Part B: Inventory aging =====================
+
+-- Anchor Date  (PARAMETER, type Date, default 2026-10-31)
+
+-- Last Movement Date
+// Per store x product: the latest month-end on which stock was on hand.
+// Returns NULL for a combination that never held stock (none in Meridian).
+{FIXED [Store ID], [Product ID] :
+    MAX(IF [Units On Hand] > 0 THEN [Snapshot Date] END)}
+
+-- Months Since Last Movement
+// 0 = stock on hand at the anchor; 1 = stock last seen one month-end earlier.
+DATEDIFF('month', [Last Movement Date], [Anchor Date])
+
+-- Aging Bucket
+IF [Months Since Last Movement] = 0 THEN "0 - In stock"
+ELSEIF [Months Since Last Movement] <= 2 THEN "1-2 months"
+ELSEIF [Months Since Last Movement] <= 6 THEN "3-6 months"
+ELSE "7+ months" END
+
+-- Units at Anchor
+// Closing balance: only the snapshot on the anchor date counts.
+SUM(IF [Snapshot Date] = [Anchor Date] THEN [Units On Hand] END)
+
+-- Zero-Stock Combos
+// Counts store x product rows with no units on the snapshot in the view.
+SUM(IF [Units On Hand] = 0 THEN 1 ELSE 0 END)
+
+===================== Part C: Events in progress (campaign scaffold) =====================
+
+-- Join condition, Campaigns to Dates (Data Source page, inside the
+-- "Campaign Days" logical table). The logical condition is:
+[Start Date] <= [Date] AND [End Date] >= [Date]
+// Tableau's join dialog takes one comparison per clause, so enter it as two
+// clauses, changing the operator from = with the operator drop-down:
+//   Clause 1:  Campaigns [Start Date]   <=   Dates [Date]
+//   Clause 2:  Campaigns [End Date]     >=   Dates [Date]
+// Result: 220 rows (one per campaign per day). Fallback if your connection
+// only allows = (cross-database joins): join on a calculation 1 = 1, then add
+// the data source filter "In Campaign Window" below. Same 220 rows.
+
+-- In Campaign Window
+// Data source filter on the Campaign Days logical table.
+[Date] >= [Start Date] AND [Date] <= [End Date]
+
+-- Active Campaigns
+COUNTD([Campaign ID])
+
+-- Campaign Revenue
+// Sales rows whose Order Date falls inside the window.
+SUM([Line Total])
+
+-- Campaign Days
+DATEDIFF('day', MIN([Start Date]), MIN([End Date])) + 1
+
+===================== Part D: Dynamic date ranges =====================
+
+-- Anchor Date   (PARAMETER, Date, default 2026-10-31)  - reused from Part B
+-- Months Back   (PARAMETER, Integer, default 12, range 1-36 step 1)
+
+-- Range Start
+DATEADD('month', -[Months Back], [Anchor Date])
+
+-- In Range
+// Last N months ending at the anchor, inclusive of the anchor day.
+[Order Date] > DATEADD('month', -[Months Back], [Anchor Date])
+AND [Order Date] <= [Anchor Date]
+
+-- In Range LY
+// Same window, shifted back exactly one year.
+[Order Date] > DATEADD('year', -1, DATEADD('month', -[Months Back], [Anchor Date]))
+AND [Order Date] <= DATEADD('year', -1, [Anchor Date])
+
+-- Revenue In Range
+SUM(IF [In Range] THEN [Line Total] END)
+
+-- Revenue In Range LY
+SUM(IF [In Range LY] THEN [Line Total] END)
+
+-- Range Growth %
+([Revenue In Range] - [Revenue In Range LY]) / [Revenue In Range LY]
+
+-- Fiscal Year Start
+// Meridian's fiscal year starts 1 October.
+IF MONTH([Anchor Date]) >= 10
+THEN MAKEDATE(YEAR([Anchor Date]), 10, 1)
+ELSE MAKEDATE(YEAR([Anchor Date]) - 1, 10, 1) END
+
+-- In FYTD
+[Order Date] >= [Fiscal Year Start] AND [Order Date] <= [Anchor Date]
+
+-- Revenue FYTD
+SUM(IF [In FYTD] THEN [Line Total] END)
+
+-- Anchor = Today  (optional variant)
+// Replace [Anchor Date] with TODAY() in the three calcs above for a live
+// "as of now" workbook. Meridian data ends 2026-10-31, so keep the parameter.
+
+===================== Part E: String parsing with regular expressions =====================
+
+-- SKU Category Code
+// MO-CAM-1001 -> CAM
+REGEXP_EXTRACT([SKU], 'MO-([A-Z]{3})-')
+
+-- SKU Number
+// MO-CAM-1001 -> 1001 (equals Product ID)
+INT(REGEXP_EXTRACT([SKU], '-(\d{4})$'))
+
+-- Promo Pct
+// BF25 -> 25, LOYAL5 -> 5, blank -> NULL
+INT(REGEXP_EXTRACT([Promo Code], '(\d+)$'))
+
+-- Promo Family
+// Letters before the digits: BF, LOYAL, SPRING, SUMMER, FALL
+REGEXP_REPLACE([Promo Code], '\d+$', '')
+
+-- Email Domain
+// Negative token counts from the right: -1 is the last piece.
+SPLIT([Email], '@', -1)
+
+-- Email User
+SPLIT([Email], '@', 1)
+
+-- Is Pro Product
+// \b = word boundary, so "Pro Tent" matches but "Protection" would not.
+REGEXP_MATCH([Product Name], '\bPro\b')
+
+-- Product Model Number
+// Second token counting from the right is never the number; the last is.
+INT(REGEXP_EXTRACT([Product Name], '(\d+)$'))
+
+-- Product Line (REGEXP_EXTRACT_NTH example)
+// Captures the first word of the name: "Pro Tent 870" -> "Pro"
+REGEXP_EXTRACT_NTH([Product Name], '^(\w+)\s', 1)
+
+===================== Part F: Retention curve =====================
+
+-- First Order Date   (exists from Level 2 Module 3)
+{FIXED [Customer ID] : MIN([Order Date])}
+
+-- Cohort Quarter
+DATETRUNC('quarter', [First Order Date])
+
+-- Cohort Size
+{FIXED [Cohort Quarter] : COUNTD([Customer ID])}
+
+-- Quarters Since Cohort
+DATEDIFF('quarter', [Cohort Quarter], [Order Date])
+
+-- Active Customers
+COUNTD([Customer ID])
+
+-- Retention %
+COUNTD([Customer ID]) / MIN([Cohort Size])
+
+===================== Stretch: Sankey-style flow via a union scaffold =====================
+
+-- Path Index   (bins on [Path], size 1, after the 2-row union: Path = 1 and 49)
+-- T
+// Maps the padded Path Index 1..49 onto -6..+6 for the sigmoid.
+(INDEX() - 25) / 4
+
+-- Sigmoid
+1 / (1 + EXP(1) ^ -[T])
+
+-- Size (left)   // category share of revenue
+SUM([Line Total]) / TOTAL(SUM([Line Total]))
+
+-- Curve
+// Position of the ribbon: left share position + (right - left) * sigmoid
+[Left Position] + ([Right Position] - [Left Position]) * [Sigmoid]
+// Left Position / Right Position are RUNNING_SUM of the category and channel
+// shares, computed along Category (left) and Channel (right). See lab.md.

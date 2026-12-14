@@ -1,0 +1,713 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 1,
+  "module": 10,
+  "title": "Formatting and visual best practices",
+  "subtitle": "From a working dashboard to one people trust at a glance",
+  "icon": "FaPalette",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 10. Last week you built Marcus's interactive Sales dashboard, and it works: the filters filter, the map maps, the KPI tiles update. Today we make it look like it came from a professional analytics team. Formatting is not decoration. Every font, color, number format and axis choice either helps a reader get the answer faster or gets in the way. We will learn how Tableau's formatting is layered so you set things once instead of forty times, how to write custom number formats such as $50.6M, how to choose and build color palettes including a Meridian brand palette, how to enrich a view with tooltips, annotations and reference lines, how to tame axes and titles, and finally the design principles and anti-patterns that separate a dashboard people trust from one they ignore. The lab ends with a critique: you will be given a deliberately ugly dashboard and asked to fix it."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "The formatting hierarchy and the Format pane",
+        "Numbers, dates and color",
+        "Tooltips, annotations and the Analytics pane",
+        "Axes, titles and captions",
+        "Dashboard design, anti-patterns and accessibility",
+        "Lab 10: the Meridian theme and the critique"
+      ],
+      "notes": "Five lecture sections and then the lab. Section one is structural: where formatting lives in Tableau and why the order matters. Section two covers the three things readers look at most, numbers, dates and color, including custom format codes and a custom palette file. Section three adds layers of explanation to a chart: tooltips including Viz in Tooltip, annotations and the reference lines, bands and distributions in the Analytics pane. Section four is about axes, headers, titles and captions, including titles that change when a parameter changes. Section five steps back to the whole dashboard: principles, the anti-patterns you will see in every office, and accessibility. The lab applies all of it to Marcus's dashboard and finishes with a before-and-after critique exercise."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "The formatting hierarchy",
+      "kicker": "Set it once at the right level",
+      "notes": "Section one. Most beginners format by right-clicking everything they see, one item at a time, and then discover that the next sheet looks different again. Tableau has three levels of formatting that override each other in a fixed order, and once you know the order you can set a font or a line style once for a whole workbook and only override it where a sheet or a field genuinely needs something different. We will walk the three levels, then open the Format pane and learn its tabs and its scopes."
+    },
+    {
+      "type": "diagram_layers",
+      "title": "Three levels, most specific wins",
+      "layers": [
+        {
+          "label": "Field level",
+          "items": [
+            "Right-click a pill → Format…",
+            "Axis and pane for one field",
+            "Default Properties in the Data pane"
+          ]
+        },
+        {
+          "label": "Worksheet level",
+          "items": [
+            "Format → Font, Alignment, Shading, Borders, Lines",
+            "Sheet, Rows and Columns tabs",
+            "Overrides workbook defaults for this sheet"
+          ]
+        },
+        {
+          "label": "Workbook level",
+          "items": [
+            "Format → Workbook…",
+            "Fonts for all, worksheets, tooltips, titles",
+            "Default line styles for every sheet"
+          ]
+        }
+      ],
+      "notes": "Read the layers from the bottom. Format → Workbook… sets defaults for every sheet: fonts for worksheets, tooltips, worksheet titles, dashboard titles and story titles, plus the default look of gridlines, zero lines, trend lines, reference lines, axis rulers and axis ticks. Above it sits worksheet-level formatting, reached from the Format menu or by right-clicking in the view and choosing Format; it overrides the workbook defaults on this sheet only. At the top is field-level formatting, reached by right-clicking a pill on a shelf and choosing Format…, which affects only that field's header, axis or pane text on that sheet. The most specific setting wins. So the workflow is: set the workbook defaults first, format individual sheets only where they need to differ, and format individual fields last. A student who starts at the top spends an afternoon undoing their own work. Default Properties on a field in the Data pane, such as number format and color, sit alongside this: they follow the field onto every sheet."
+    },
+    {
+      "type": "cards",
+      "title": "The Format pane tabs",
+      "cards": [
+        {
+          "icon": "FaFileAlt",
+          "heading": "Font",
+          "text": "Typeface, size, color, bold for header, pane, title, tooltip and totals text."
+        },
+        {
+          "icon": "FaListOl",
+          "heading": "Alignment",
+          "text": "Horizontal and vertical alignment, text direction (rotate header labels), wrap."
+        },
+        {
+          "icon": "FaPalette",
+          "heading": "Shading",
+          "text": "Background of the sheet, pane and headers; row and column banding."
+        },
+        {
+          "icon": "FaTable",
+          "heading": "Borders",
+          "text": "Cell, pane and header borders; row and column dividers and their level."
+        },
+        {
+          "icon": "FaChartLine",
+          "heading": "Lines",
+          "text": "Grid lines, zero lines, trend lines, reference lines, drop lines, axis rulers and ticks."
+        }
+      ],
+      "notes": "Open the Format menu and you see five entries at the top: Font, Alignment, Shading, Borders and Lines. Each opens the Format pane on the left, replacing the Data pane, with a toolbar of five small icons so you can hop between them. Font controls the typeface, size, style and color of every text element on the sheet. Alignment controls how text sits in its cell and lets you rotate long header labels vertically. Shading colors the worksheet background, the pane and the headers, and gives you row banding, the alternating light stripes that make wide text tables readable. Borders control the thin lines around cells, panes and headers, and the row and column dividers whose Level slider decides how many dimensions deep a divider is drawn. Lines control grid lines, zero lines, trend lines, reference lines, drop lines and the axis ruler and tick marks. Click the small Clear button at the bottom of the pane to remove every worksheet-level override and fall back to the workbook defaults."
+    },
+    {
+      "type": "two_column",
+      "title": "Scopes inside the Format pane",
+      "left": {
+        "heading": "Sheet tab",
+        "bullets": [
+          "Applies to everything on this worksheet",
+          "Default, Total and Grand Total columns",
+          "Set here first, then override below"
+        ]
+      },
+      "right": {
+        "heading": "Rows and Columns tabs",
+        "bullets": [
+          "Only the headers and axes on that shelf",
+          "Example: rotate column headers, keep row headers horizontal",
+          "Field-specific format from the pill goes finer still"
+        ]
+      },
+      "notes": "Inside the Format pane you also see three tabs: Sheet, Rows and Columns. Sheet applies to everything on the worksheet and usually has sub-columns for Default, Total and Grand Total so you can make totals bold without touching detail rows. Rows applies only to what sits on the Rows shelf, so you can give row headers one style, and Columns applies only to what sits on the Columns shelf, which is where you rotate month labels vertically without rotating the category labels on the rows. If that is still too coarse, right-click a pill and choose Format… and the pane shows just that field, with Header or Axis and Pane tabs. Notice the pattern repeats the hierarchy from the previous slide: sheet, then shelf, then field. In the lab you will see the Meridian trend sheet needs exactly one shelf-level override, a rotated month header, and nothing else once the workbook defaults are set."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: setting the Meridian workbook defaults",
+      "steps": [
+        "Open Meridian-L1-M09.twbx and choose Format → Workbook…",
+        "Under Fonts, set All to Tableau Book 10",
+        "Set Worksheet Titles to Tableau Semibold 12 and Dashboard Titles to 16",
+        "Under Lines, turn Gridlines Off and Zero Lines On, grey",
+        "Click through three sheets: every one changed at once",
+        "Open Revenue Trend, Format → Font: override title to 14 for this sheet only",
+        "Click Reset to Defaults at the bottom of Format Workbook to show the undo path"
+      ],
+      "watch_for": [
+        "The Format Workbook pane replaces the Data pane",
+        "Sheet-level override wins over the workbook default",
+        "Reset to Defaults restores Tableau's factory settings",
+        "Tableau Public has the same menu"
+      ],
+      "notes": "Watch this demonstration; you repeat it in Part A of the lab. I open last week's workbook and choose Format → Workbook… The pane lists Fonts for All, Worksheets, Tooltips, Worksheet Titles, Dashboard Titles and Story Titles, and Lines for gridlines, zero lines, trend lines, reference lines, axis rulers, axis ticks and drop lines. Tableau's factory default body font is Tableau Book 9; I raise it to 10 because dashboards are read on screens at arm's length. I set worksheet titles to 12 and dashboard titles to 16 so the hierarchy of titles is visible. Then I turn gridlines off, which removes clutter from every chart, and keep a light grey zero line so bars have a baseline. Notice how every sheet changes at once. Then I prove the override rule by giving one sheet a bigger title. Finally I show the Reset to Defaults button, so nobody is afraid to experiment."
+    },
+    {
+      "type": "quiz",
+      "question": "You set the body font to Tableau Book 10 in Format → Workbook, but the Revenue by Category sheet still shows 9-point text. What is the most likely reason?",
+      "options": [
+        "Format → Workbook only applies to new sheets",
+        "That sheet has a worksheet-level font override; click Clear in its Format pane",
+        "The Category field has a default property that sets font size",
+        "Fonts cannot be changed in Tableau Public"
+      ],
+      "answer": 1,
+      "explanation": "A more specific level always wins. The sheet carries its own Font setting, so the workbook default is overridden. Clearing the sheet's format lets the workbook default through.",
+      "notes": "Give the room thirty seconds. The answer is the second option: the sheet has its own override, and the Clear button at the bottom of the Format pane removes it. Option one is false; workbook formatting applies to existing and new sheets. Option three is a distractor: Default Properties cover number format, color, shape, sort and aggregation, not font size. Option four is false; Tableau Public has the full Format menu. The lesson is to diagnose formatting problems by asking which level is setting the value you see."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Numbers, dates and color",
+      "kicker": "The three things every reader looks at first",
+      "notes": "Section two. Three formatting decisions do most of the work on any chart. Number formats decide whether a reader sees 50613219.96 or $50.6M. Date formats decide whether a header says 2025-07-01 00:00:00 or Jul 2025. Color decides whether the eye goes to the right place or gets lost in a rainbow. We start with Tableau's number format dialog and the custom format codes you will use constantly, then dates, then the three kinds of color encoding, Tableau's built-in palettes, a custom Meridian palette installed through a Preferences.tps file, and the small details of opacity and mark borders."
+    },
+    {
+      "type": "code",
+      "title": "Custom number format codes",
+      "language": "text",
+      "code": "$#,##0,,\"M\"                 50,613,219.96  →  $51M\n$0.0,,\"M\"                   50,613,219.96  →  $50.6M\n$#,##0,\"K\"                  823,480.17     →  $823K\n0.0%                        0.4602         →  46.0%\n#,##0;(#,##0)               -1,250         →  (1,250)\n[>=1000000]$0.0,,\"M\";$0.0,\"K\"\n                            50,613,219.96  →  $50.6M\n                            823,480.17     →  $823.5K",
+      "explain": [
+        "Each comma after the digits divides by 1,000",
+        "Text in quotes is printed as-is: \"M\", \"K\", \" units\"",
+        "Semicolons separate positive;negative;zero sections",
+        "A [condition] in brackets picks the section by value"
+      ],
+      "caption": "Right-click a measure pill → Format… → Numbers → Custom, or set it once via Default Properties → Number Format.",
+      "notes": "Right-click a measure pill, choose Format…, open the Numbers dropdown and pick Custom; or, better, right-click the field in the Data pane and choose Default Properties → Number Format so the format follows the field onto every sheet. The codes work like Excel's. Zero is a forced digit, hash is an optional digit, a comma inside the digits is a thousands separator, and each comma after the last digit divides by a thousand. So two trailing commas and a quoted M turns 50,613,219.96 into $50.6M, the format you will put on the KPI tiles. 0.0% multiplies by 100 and appends a percent sign, giving Margin % of 46.0%. Semicolons split the code into positive, negative and zero sections, so #,##0;(#,##0) puts negatives in accounting parentheses. The last line uses a bracketed condition to switch between millions and thousands depending on the value, which lets one format serve both the WEB store at $21.9M and a physical store at $823.5K. This conditional syntax is widely used but not prominently documented, so test it in your version."
+    },
+    {
+      "type": "table",
+      "title": "Built-in number and date formats",
+      "headers": [
+        "Format",
+        "Where",
+        "Example",
+        "Use for"
+      ],
+      "rows": [
+        [
+          "Number (Standard)",
+          "Numbers dropdown",
+          "50,613,220",
+          "Counts and quantities"
+        ],
+        [
+          "Currency (Custom)",
+          "Numbers dropdown",
+          "$50,613,219.96",
+          "Exact money on text tables"
+        ],
+        [
+          "Percentage",
+          "Numbers dropdown",
+          "46.02%",
+          "Margin %, share of total"
+        ],
+        [
+          "Units: Thousands, Millions",
+          "Display Units option",
+          "$50.6M",
+          "KPI tiles and axes"
+        ],
+        [
+          "Date: Standard / Custom",
+          "Dates dropdown",
+          "Jul 2025, mmm yyyy",
+          "Axis and header labels"
+        ],
+        [
+          "Custom date code",
+          "Dates → Custom",
+          "yyyy-MM, dd MMM yy, Qq yyyy",
+          "Compact or fiscal labels"
+        ]
+      ],
+      "caption": "Currency symbol and locale follow File → Workbook Locale; Meridian reports in US dollars.",
+      "notes": "You do not always need a custom code. The Numbers dropdown offers Automatic, Number (Standard), Number (Custom) with decimal places, display units and negative style, Currency (Standard), Currency (Custom), Scientific and Percentage. Number (Custom) and Currency (Custom) both have a Display Units option for Thousands, Millions and Billions, which is the quick way to get $50.6M without writing a code; the code is for when you want the letter M in a particular place or a conditional. The Dates dropdown offers Automatic, several standard patterns and Custom. Custom date codes use lowercase d for day, M uppercase for month, lowercase m for minute, and y for year, so mmm yyyy gives Jul 2025 and yyyy-MM gives 2025-07. Lena's fiscal reports want FY labels; a format cannot compute a fiscal year, so use the Fiscal Year calculation from Module 7 and format the date to Qq yyyy for quarters. Currency symbol and decimal separators come from the workbook locale under the File menu, which matters if a colleague in another country opens your file."
+    },
+    {
+      "type": "cards",
+      "title": "Three kinds of color encoding",
+      "cards": [
+        {
+          "icon": "FaBoxes",
+          "heading": "Categorical",
+          "text": "Distinct hues for unrelated members: the seven Meridian categories. Keep to 7 or fewer, use the same hue everywhere."
+        },
+        {
+          "icon": "FaChartLine",
+          "heading": "Sequential",
+          "text": "One hue, light to dark, for a quantity that only goes up: revenue on a highlight table or filled map."
+        },
+        {
+          "icon": "FaBalanceScale",
+          "heading": "Diverging",
+          "text": "Two hues meeting at a meaningful middle: YoY % growth around zero, attainment around 100%."
+        }
+      ],
+      "notes": "When you drop a field on Color, Tableau picks a palette type from the field's role. A discrete dimension gets a categorical palette: distinct hues with no order, such as Tableau 10 or Color Blind. A continuous measure gets a sequential palette: one hue from light to dark, such as Blue or Orange, which the eye reads as less to more. A diverging palette, such as Orange-Blue Diverging or Red-Green Diverging, has two hues meeting at a neutral center and belongs only on measures with a meaningful midpoint, like year-over-year change around zero or target attainment around one hundred percent; set that center explicitly in Edit Colors → Advanced. The classic mistake is diverging color on plain revenue, which makes the median store look like a problem. Meridian's rule: categories always get the Meridian palette in the same order, revenue always gets a single-hue sequential palette, and growth gets diverging centered on zero."
+    },
+    {
+      "type": "code",
+      "title": "A custom palette: Preferences.tps",
+      "language": "xml",
+      "code": "<workbook>\n  <preferences>\n    <color-palette name=\"Meridian\" type=\"regular\">\n      <color>#2C5F2D</color>\n      <color>#97BC62</color>\n      <color>#50808E</color>\n      <color>#E8893E</color>\n      <color>#D9C7A3</color>\n      <color>#6D2E46</color>\n      <color>#028090</color>\n      <color>#36454F</color>\n    </color-palette>\n  </preferences>\n</workbook>",
+      "explain": [
+        "type=\"regular\" is categorical; ordered-sequential and ordered-diverging also exist",
+        "Start the file with <?xml version='1.0'?>; save as Preferences.tps in My Tableau Repository",
+        "The palette appears in Edit Colors under Select Color Palette",
+        "The file lives on your machine; colors travel with the workbook"
+      ],
+      "caption": "Eight Meridian brand colors: forest, moss, slate, amber, sand, berry, teal, charcoal.",
+      "notes": "Tableau lets you add your own palettes through a small XML file named Preferences.tps in your My Tableau Repository folder, which is in Documents on Windows and macOS. The file starts with the XML declaration and a workbook element, inside which a preferences element holds one or more color-palette elements. Each has a name you will see in the menu and a type: regular for categorical, ordered-sequential for light-to-dark, ordered-diverging for two-hue scales. Inside, list the colors as hex codes. This is the Meridian brand palette you will create in Part B of the lab: forest green for the house brand feel, then moss, slate, amber, sand, berry, teal and charcoal, eight colors because the categories need seven and Region needs five. Save the file, restart Tableau, and it appears in Edit Colors under Select Color Palette. Two cautions. The file is per machine, so colleagues need their own copy, though a workbook that already uses the palette keeps its colors when opened elsewhere. And one malformed character breaks the whole file silently, so validate the XML."
+    },
+    {
+      "type": "bullets",
+      "title": "Assigning and refining color",
+      "bullets": [
+        "Edit Colors: double-click a member, pick a swatch, or Assign Palette in order",
+        "Set Default Properties → Color on Category so every sheet agrees",
+        "Color Blind palette: ten hues safe for the most common deficiencies",
+        "Opacity on the Color card: 70–80% lets overlapping marks and maps breathe",
+        "Border on the Color card separates stacked bars and dense scatter points",
+        "Never rely on red vs green alone: add a label, shape or position cue"
+      ],
+      "callout": {
+        "heading": "Consistency beats beauty",
+        "text": "If Water Sports is forest green on the bar chart, it must be forest green on the treemap, the map tooltip and the story. Readers learn the code once.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "Click the Color card or the legend menu and choose Edit Colors to assign colors. You can double-click a member and pick any swatch, drag a swatch onto a member, or pick a palette and click Assign Palette to apply it in order. Do this through Default Properties → Color on the Category field in the Data pane rather than on one sheet, so Camping is the same color on every sheet now and in every sheet you build later. The Color Blind palette is a ten-hue categorical palette designed to stay distinguishable for the most common forms of color vision deficiency; it is the right default when you have no brand palette. The Color card also offers Opacity, which you lower to 70 or 80 percent on scatter plots and symbol maps so overlapping marks show density, and Border, which draws a thin line around each mark so adjacent stacked segments or touching bubbles separate cleanly. Finally, about eight percent of men cannot tell red from green reliably, so a red-green status color must always be paired with a label, a shape or a position."
+    },
+    {
+      "type": "quiz",
+      "question": "Lena wants a highlight table of Margin % by Category and Year where higher margin is simply darker. Which palette type is correct?",
+      "options": [
+        "Categorical, so each category has its own hue",
+        "Sequential, a single hue from light to dark",
+        "Diverging, centered on the overall 46.02% margin",
+        "Any palette; the numbers in the cells carry the meaning"
+      ],
+      "answer": 1,
+      "explanation": "Higher is better with no meaningful midpoint, so a single-hue sequential palette reads correctly. Diverging would be right only if deviation from a target mattered.",
+      "notes": "The answer is sequential. Margin % here is a quantity where more is better and there is no stated midpoint, so one hue from light to dark is the honest encoding. A categorical palette would color each category differently and say nothing about the margin. Diverging centered on 46.02% is tempting and would be correct if Lena had asked which cells are above or below the company average, but she did not; this is a good moment to point out that the choice of palette type depends on the question, not on the field. Option four is wrong because color should carry meaning on its own, since the numbers are often too small to read on a dashboard."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Tooltips, annotations and the Analytics pane",
+      "kicker": "Layers of explanation on top of the marks",
+      "notes": "Section three. A chart shows a pattern; these three features explain it. Tooltips answer the reader's follow-up question when they hover, and Viz in Tooltip can answer it with a whole second chart. Annotations attach a sentence to a specific mark, point or area so the insight travels with the chart. The Analytics pane adds reference lines, bands, distributions and box plots that give the marks something to be compared against, and their values can come from a constant, an aggregate or a parameter. All three go on Marcus's dashboard in the lab."
+    },
+    {
+      "type": "steps",
+      "title": "Editing tooltips and Viz in Tooltip",
+      "steps": [
+        {
+          "heading": "Open the editor",
+          "text": "Click Tooltip on the Marks card. Fields on the card appear as <SUM(Line Total)> style tags."
+        },
+        {
+          "heading": "Write a sentence",
+          "text": "Replace the default list with prose: \"<Store Name> sold <SUM(Line Total)> in <YEAR(Order Date)>.\""
+        },
+        {
+          "heading": "Insert fields",
+          "text": "Insert → a field adds a tag; drag extra fields to Tooltip on the Marks card to make them available."
+        },
+        {
+          "heading": "Insert a sheet",
+          "text": "Insert → Sheets → Store Monthly Trend adds <Sheet name=\"Store Monthly Trend\" maxwidth=\"300\" maxheight=\"300\" filter=\"<All Fields>\">."
+        },
+        {
+          "heading": "Tune it",
+          "text": "Set maxwidth=\"400\" and filter=\"<Store Name>\"; untick Include command buttons for a clean hover."
+        }
+      ],
+      "notes": "Click Tooltip on the Marks card to open the editor. It is a small rich-text box: you can change font and color, bold, add links, and insert fields with the Insert menu. Fields appear as tags in angle brackets and are replaced by values at hover time, so you can write a real sentence instead of a list of field names. Any field you want to mention must be on the Marks card, usually on Tooltip, which does not change the level of detail of the view. Viz in Tooltip goes further: Insert → Sheets lists the other worksheets, and choosing one inserts a Sheet tag with a maximum width and height and a filter attribute. By default the filter is All Fields, meaning the inserted sheet is filtered by every dimension of the hovered mark; change it to one field like Store Name to control it. The inserted sheet is hidden from the dashboard, cannot itself be interactive, and should be small and fast. In the lab the Store Map tooltip gets a monthly trend line for whichever store you hover."
+    },
+    {
+      "type": "cards",
+      "title": "Annotations: three kinds",
+      "cards": [
+        {
+          "icon": "FaBullseye",
+          "heading": "Mark",
+          "text": "Right-click a mark → Annotate → Mark. Follows the mark; can show its field values with tags like <SUM(Line Total)>."
+        },
+        {
+          "icon": "FaMapMarkedAlt",
+          "heading": "Point",
+          "text": "Annotate → Point on an empty spot. Anchors to a coordinate in the axis space: a date and a value."
+        },
+        {
+          "icon": "FaExpand",
+          "heading": "Area",
+          "text": "Annotate → Area draws a box over a region, e.g. the summer peak months, with text inside or beside it."
+        }
+      ],
+      "notes": "Right-click anywhere in the view and open the Annotate submenu. A mark annotation is attached to a specific mark and moves with it when the data changes; its text can include field tags, so you can write the peak month and value once and let Tableau fill in the numbers. A point annotation anchors to a position in the axis space rather than to a mark, which is useful for an event like a store opening or a price change. An area annotation shades a rectangle, for example the June to August camping season, and labels it. Format annotations by right-clicking them: line style, box shading, font. Two habits. Keep annotations to one or two per chart; if you need five, the chart is doing too much. And remember annotations are per worksheet, so if a filter removes the annotated mark the mark annotation disappears, while point and area annotations stay where they were. In the lab you annotate July 2025, the peak month of 2025 at $1,590,105.83."
+    },
+    {
+      "type": "cards",
+      "title": "The Analytics pane",
+      "cards": [
+        {
+          "icon": "FaChartLine",
+          "heading": "Reference line",
+          "text": "One value per table, pane or cell: constant, average, median, sum, min, max or total; optional label and tooltip."
+        },
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Reference band",
+          "text": "Shaded area between two values, e.g. from minimum to average, or a target range."
+        },
+        {
+          "icon": "FaTachometerAlt",
+          "heading": "Distribution",
+          "text": "Bands at percentages of a value, percentiles, quantiles or standard deviations; also builds bullet graphs."
+        },
+        {
+          "icon": "FaBoxes",
+          "heading": "Box plot",
+          "text": "Median, quartiles and whiskers over the marks in a cell; drop it on a view of many small marks."
+        }
+      ],
+      "notes": "Click the Analytics tab next to the Data tab. Its Custom section lists Reference Line, Reference Band, Distribution Band and Box Plot, plus trend lines, forecasts and clusters that you meet in later modules. Drag one onto the view and a drop target appears asking for scope: Table computes one value across the whole view, Pane one per pane, and Cell one per cell. A reference line draws a single value, computed from a field by an aggregation such as average or from a constant or parameter. A reference band shades the space between two such values. A distribution band draws several bands at once, for example sixty and eighty percent of a target for a bullet graph, or one and two standard deviations around the mean. A box plot summarizes the spread of marks in a cell with median, quartiles and whiskers, and is most useful with Aggregate Measures off or a fine dimension on Detail. Everything is edited afterward by right-clicking the line and choosing Edit, including label, line style and whether it recalculates for highlighted marks."
+    },
+    {
+      "type": "cards",
+      "title": "Where a reference line gets its value",
+      "cards": [
+        {
+          "icon": "FaBullseye",
+          "heading": "Constant",
+          "text": "Type a number: a $1,200,000 monthly target. Fast, but hard-coded and invisible to the reader."
+        },
+        {
+          "icon": "FaCalculator",
+          "heading": "Aggregate of a field",
+          "text": "Average of SUM(Line Total) across the seven categories: $7,230,460. Recomputes when filters change."
+        },
+        {
+          "icon": "FaCogs",
+          "heading": "Parameter",
+          "text": "Value from Monthly Target. Show the parameter and the reader moves the line themselves."
+        },
+        {
+          "icon": "FaTable",
+          "heading": "Another measure",
+          "text": "Any measure on the Marks card, such as a Target field from a related table, drawn per cell."
+        }
+      ],
+      "notes": "In the Edit Reference Line dialog the Value dropdown offers every measure in the view, every parameter in the workbook and a Create a New Parameter entry. Pick a measure and choose an aggregation: Average draws the mean of the marks in scope, which for Revenue by Category is total revenue divided by seven categories, $7,230,459.99, so Marcus sees instantly that only Water Sports and Camping are above average. A constant is quickest for a one-off target but bakes a number into the view that nobody can see or change; prefer a parameter, which shows the target in a control the reader can move and which can also drive a color calculation such as above or below target. When the target comes from data, put that measure on Detail and choose it as the line's value, which Level 2 does with Lena's targets table. Label the line with Value or Custom text, and give it a tooltip so hovering explains it."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: average line and store trend in a tooltip",
+      "steps": [
+        "Open Revenue by Category; drag Reference Line from Analytics onto Table",
+        "Value SUM(Line Total), Average; label Value; format $#,##0",
+        "Duplicate Revenue Trend as Store Monthly Trend, 300×200, hide title",
+        "Open Store Map → Tooltip → Insert → Sheets → Store Monthly Trend",
+        "Change maxwidth to 400 and filter to <Store Name>; hover Grand Rapids",
+        "Right-click July 2025 on Revenue Trend → Annotate → Mark",
+        "Edit the annotation to \"Peak month: <SUM(Line Total)>\""
+      ],
+      "watch_for": [
+        "The average line reads $7,230,460",
+        "The tooltip chart is filtered to one store",
+        "The annotation text uses a field tag, not a typed number",
+        "The hidden trend sheet shows a tooltip icon on its tab"
+      ],
+      "notes": "Watch and then repeat it in Parts D, E and F. First the reference line: I drag Reference Line onto the category bar chart, drop on Table, choose Average of SUM(Line Total), label it with its value and format it as whole dollars. The line lands at $7,230,460, and only Water Sports and Camping clear it. Then Viz in Tooltip: I duplicate the trend sheet, shrink it to about 300 by 200 pixels using the fit menu and the view size, and hide its title. On the Store Map I open Tooltip, insert the sheet, widen it to 400 and set the filter to Store Name so the trend is for the hovered store only. Hover Meridian Grand Rapids and the monthly line appears inside the tooltip. Finally I right-click the July 2025 mark on the trend, add a mark annotation, and type the text using the inserted SUM(Line Total) tag so the number updates if the data is refreshed. In the lab you compute that number yourself first."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus wants to drag a slider and watch a target line move on the monthly trend. Which reference line value should you use?",
+      "options": [
+        "A constant typed into the Edit Reference Line dialog",
+        "Average of SUM(Line Total)",
+        "A parameter shown on the dashboard",
+        "A mark annotation on the target month"
+      ],
+      "answer": 2,
+      "explanation": "Only a parameter gives the reader a control. Choose it in the Value dropdown of the reference line and show the parameter control on the dashboard.",
+      "notes": "The answer is a parameter. The Value dropdown in the reference line dialog lists every parameter and can create one on the spot; show it on the dashboard and the reader drags the line. A constant cannot be changed by a viewer. An average moves only when the data or filters change, not when the reader asks a what-if question. An annotation is text, not a line. This connects back to Module 6: a parameter is a single value the viewer controls, and reference lines are one of the four classic places a parameter can be used, alongside filters, calculations and Top N."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Axes, titles and captions",
+      "kicker": "The frame around the chart",
+      "notes": "Section four is about the parts of a chart people read without noticing: the axis, its tick marks and title, the headers, and the sheet title and caption. Done badly they lie, as a truncated axis does, or they waste half the screen, as default headers do on a KPI tile. Done well they disappear and only the message remains. We cover the Edit Axis dialog, when to fix or free a range, hiding headers, and titles that update themselves when a parameter changes, plus the one thing a dashboard title cannot do and the workaround."
+    },
+    {
+      "type": "bullets",
+      "title": "Edit Axis",
+      "bullets": [
+        "Right-click an axis → Edit Axis…; General and Tick Marks tabs",
+        "Range: Automatic, Uniform across rows/columns, Independent per pane, Fixed",
+        "Include zero is on by default for bars: keep it on, bars encode length",
+        "Scale: Reversed for rankings; Logarithmic for values spanning orders of magnitude",
+        "Tick marks: Automatic, Fixed every N units, or None",
+        "Title and Subtitle: rename SUM(Line Total) to Revenue ($M); untick subtitle"
+      ],
+      "notes": "Right-click any axis and choose Edit Axis. The General tab controls the range: Automatic fits the data, Uniform axis range uses the same scale for every row or column so panes are comparable, Independent axis ranges lets each pane fit its own data, which is right for small multiples with very different magnitudes and wrong when comparison is the point, and Fixed sets start and end values, which you use for percentages that should always show zero to one hundred. Include zero is on by default and should stay on for bar charts, because a bar's length is the encoding and a truncated axis exaggerates differences. Lines can start above zero when the question is about change, but say so in the title. Scale offers Reversed, useful when rank 1 should be at the top, and Logarithmic for data spanning orders of magnitude. The Tick Marks tab sets major and minor ticks to automatic, fixed intervals or none. Finally the axis title: rename SUM(Line Total) to Revenue and state the units, and untick the automatic subtitle unless it adds information."
+    },
+    {
+      "type": "two_column",
+      "title": "Show less: headers and axes",
+      "left": {
+        "heading": "Hide what repeats",
+        "bullets": [
+          "Right-click a header → untick Show Header",
+          "KPI tiles: hide the Measure Names header",
+          "Hide the second axis after synchronizing a dual axis",
+          "Field labels for rows: Analysis → Table Layout → untick"
+        ]
+      },
+      "right": {
+        "heading": "Keep what orients",
+        "bullets": [
+          "One axis with units on every quantitative chart",
+          "Category labels on bars, not a legend, when there is room",
+          "Month labels at most every third month on dense trends",
+          "Zero line visible on any chart that includes zero"
+        ]
+      },
+      "notes": "Half of good formatting is removal. Right-click any header and untick Show Header to hide it; the data stays in the view. The classic cases are a KPI text tile, where the Measure Names header says Revenue above a number the title already calls Revenue, and a dual-axis chart, where after synchronizing the two axes you hide the right-hand one so readers do not look for a second scale. Field labels for rows, the small grey label above row headers, go through Analysis → Table Layout → Show Field Labels for Rows. What you keep: every quantitative chart needs one axis with units in the title or a format that carries the units such as $M. Prefer direct labels on bars over a separate legend when there is room, because a legend forces the eye to travel. On a dense monthly trend let Tableau thin the labels or fix tick marks to every third month. And the zero line stays visible on anything that includes zero, so a bar chart has a baseline."
+    },
+    {
+      "type": "code",
+      "title": "Dynamic titles and captions",
+      "language": "text",
+      "code": "Sheet title (double-click the title):\n  <Parameters.Select Measure> by Category, <YEAR(Order Date)>\n  Other tags: <Sheet Name>, <Page Name>, <Data Update Time>\n\nWhy a dashboard title cannot show the Region filter:\n  Dashboard titles only know parameters, not filters.\n\nWorkaround: a one-mark sheet whose title reads the filter\n  Region Title =\n    IF MIN([Region]) = MAX([Region]) THEN MIN([Region])\n    ELSE \"All Regions\" END\n  Title: \"Sales Overview: <AGG(Region Title)>\"\n  Put the sheet in the dashboard; apply the Region filter to it.",
+      "explain": [
+        "Double-click a title or Worksheet → Show Caption, then Insert → fields and parameters",
+        "Parameter tags update everywhere the parameter changes",
+        "A filter is not a value; ATTR or MIN=MAX collapses it into one",
+        "Hide the workaround sheet's axis and headers so only the title shows"
+      ],
+      "caption": "Captions accept the same tags and are a good home for a data-as-of note: Data through <Data Update Time>.",
+      "notes": "Double-click a sheet title to edit it. The Insert menu offers Sheet Name, Page Name, Data Update Time and every parameter, so a title can read Revenue by Category today and Units by Category after the viewer changes the Select Measure parameter from Module 6. Captions, shown with Worksheet → Show Caption, take the same tags and are the right place for a data-as-of note. Dashboard titles can insert parameters too, but not filters, because a filter is a set of allowed values rather than a single value. The workaround is a worksheet whose job is to be a title. Build a calculation that collapses the filtered Region values into one string: if the minimum and maximum are the same there is one region, otherwise say All Regions. ATTR does the same but shows an asterisk for mixed values. Put that calculation on the sheet's title, hide axes and headers, add the sheet to the dashboard beneath the main title and make sure the Region filter applies to it. Part G of the lab builds exactly this."
+    },
+    {
+      "type": "quiz",
+      "question": "Which statement about a bar chart's axis is correct?",
+      "options": [
+        "Starting the axis above zero makes small differences easier to see and is good practice",
+        "Include zero should stay on, because bar length is the encoding and truncation exaggerates differences",
+        "Independent axis ranges should always be used for small multiples",
+        "Hiding the axis title is fine if the field name is self-explanatory"
+      ],
+      "answer": 1,
+      "explanation": "Bars encode magnitude by length; a truncated axis misrepresents it. Lines can start above zero when change is the question, with a note in the title.",
+      "notes": "The answer is the second option. Bars encode magnitude by length, so a bar axis must include zero; this is one of the anti-patterns in the next section. The first option describes exactly the truncated-axis trick that makes a 3 percent difference look like a collapse. Independent axes are right only when comparing shapes rather than magnitudes, and the default uniform range is usually the honest choice for small multiples. The fourth option fails because SUM(Line Total) is not self-explanatory to Marcus; the title should say Revenue and give the units."
+    },
+    {
+      "type": "section",
+      "number": 5,
+      "title": "Dashboard design, anti-patterns and accessibility",
+      "kicker": "Design for the reader you will never meet",
+      "notes": "Section five steps back from the chart to the whole dashboard. A dashboard is read by someone who was not in the room when you built it, often on a smaller screen, often in a hurry, sometimes with a visual impairment. We cover a short set of design principles that professional teams agree on, the anti-patterns you will see in every office and must not repeat, a before-and-after comparison of Marcus's dashboard, and accessibility, which is both the right thing and, in many organizations, a requirement."
+    },
+    {
+      "type": "cards",
+      "title": "Design principles that hold up",
+      "cards": [
+        {
+          "icon": "FaQuestionCircle",
+          "heading": "One question per dashboard",
+          "text": "Sales Overview answers how are we selling. Products and stores get their own dashboards."
+        },
+        {
+          "icon": "FaRoute",
+          "heading": "Z-pattern",
+          "text": "Eyes go top-left to top-right, then diagonally down-left and across. KPIs top, detail bottom."
+        },
+        {
+          "icon": "FaCompress",
+          "heading": "4 to 6 views",
+          "text": "Enough to answer the question, few enough to read in a glance. Fixed size, no scrolling."
+        },
+        {
+          "icon": "FaExpand",
+          "heading": "Whitespace",
+          "text": "Padding on every object, consistent gaps, no borders doing the work space should do."
+        },
+        {
+          "icon": "FaPalette",
+          "heading": "Consistent color meaning",
+          "text": "One hue per category everywhere; grey for context; one accent color for the thing that matters."
+        },
+        {
+          "icon": "FaLightbulb",
+          "heading": "Insight titles",
+          "text": "Revenue up 12.9% in 2025, led by Water Sports beats Revenue by Year."
+        }
+      ],
+      "notes": "Six principles. One question per dashboard: Marcus's Sales Overview answers how are we selling, and the moment you add inventory it stops answering anything well. Z-pattern: Western readers scan top-left, top-right, then down and across, so KPI tiles go top, the trend top-right or full width beneath, and detail at the bottom. Four to six views at a fixed size that fits the target screen without scrolling; Module 9 fixed Marcus's at 1200 by 800. Whitespace: use the Layout tab's outer and inner padding rather than borders to separate objects, and keep gaps consistent. Consistent color meaning: a hue means one thing across the whole workbook, grey carries context, and a single accent color points at what matters, which is why the Meridian palette has a muted sand and charcoal for context. And insight titles: write the finding into the title, with the number, so a reader who only sees the title still gets the point. Revenue up 12.9 percent in 2025, led by Water Sports, says more than Revenue by Year."
+    },
+    {
+      "type": "cards",
+      "title": "Anti-patterns you will see this year",
+      "cards": [
+        {
+          "icon": "FaChartPie",
+          "heading": "Pie of 35",
+          "text": "A pie with 35 subcategories: unreadable slices, a legend longer than the chart. Use a sorted bar."
+        },
+        {
+          "icon": "FaPalette",
+          "heading": "Rainbow categories",
+          "text": "Every bar a different color when color adds nothing. Use one color, or color by one meaningful dimension."
+        },
+        {
+          "icon": "FaExchangeAlt",
+          "heading": "Unsynchronized dual axis",
+          "text": "Two measures on independent scales made to look like they track each other. Synchronize, or separate."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Truncated axis",
+          "text": "Bars starting at $9M to make a 3% gap look like a collapse."
+        },
+        {
+          "icon": "FaEye",
+          "heading": "3D, tiny fonts, no units",
+          "text": "Shadows and 3D distort; 8-point text and unlabeled numbers make the reader guess."
+        }
+      ],
+      "notes": "These are the things to recognize instantly. The pie of 35: a pie chart works for two or three parts of a whole; 35 subcategories become slivers with a legend longer than the chart, and a sorted bar chart answers the same question in a tenth of the time. Rainbow categories: coloring each bar differently when the category label already identifies it adds visual noise and uses up color you need later. The unsynchronized dual axis: putting revenue and margin percent on two independent axes and scaling them until the lines overlap implies a relationship that may not exist; synchronize when the measures share units, and otherwise use two charts. The truncated axis we discussed. Then the small cruelties: 3D bars whose tops cannot be read against the axis, 8-point fonts because someone squeezed in a ninth sheet, and numbers with no units so nobody knows if 1,590 is dollars, thousands or units. Every one of these appears in the bad dashboard you will critique in Part H of the lab."
+    },
+    {
+      "type": "compare",
+      "title": "Before and after: Marcus's Sales Overview",
+      "left_heading": "Before",
+      "right_heading": "After",
+      "rows": [
+        [
+          "Size",
+          "Automatic, reflows on every screen",
+          "Fixed 1200×800, tested on the meeting-room display"
+        ],
+        [
+          "Views",
+          "9 sheets, two pies, a 35-slice pie",
+          "4 views: KPI row, trend, category bar, store map"
+        ],
+        [
+          "Color",
+          "Tableau 20 rainbow; red/green status",
+          "Meridian palette by Category; grey context, one accent"
+        ],
+        [
+          "Numbers",
+          "50613219.96 and 0.4602 in default format",
+          "$50.6M and 46.0%; axis in $M"
+        ],
+        [
+          "Dual axis",
+          "Unsynchronized revenue bars and margin line",
+          "Trend shows revenue; margin % is its own small chart"
+        ],
+        [
+          "Titles",
+          "Sheet 7, Sheet 8, SUM(Line Total)",
+          "Insight titles with parameter tags; caption with data date"
+        ]
+      ],
+      "notes": "This is the exercise you do in Part H, shown in one table. The before column is the dashboard as a well-meaning colleague built it in an afternoon: automatic size that reflows differently on every screen, nine sheets including a 35-slice pie, the twenty-color default palette with red and green for status, raw numbers with cents and decimal fractions, a dual axis with two independent scales that makes margin look like it tracks revenue, and sheet titles still called Sheet 7. The after column is the same data answering the same question: a fixed size tested on the real display, four views in a Z-pattern, the Meridian palette used consistently with grey for context and one accent, numbers formatted as $50.6M and 46.0 percent, the misleading dual axis replaced by two honest charts, and titles that state the insight with a parameter tag and a caption giving the data date. Nothing in the after column needs a feature we have not covered."
+    },
+    {
+      "type": "bullets",
+      "title": "Accessibility",
+      "bullets": [
+        "Contrast: dark text on light backgrounds, at least 4.5:1 for body text",
+        "Text size: body 10–12 pt, titles 14–16 pt; never shrink below 9 to fit",
+        "Alt text: object menu → Accessibility → Edit Alt Text (2023.1+), for screen readers",
+        "Keyboard navigation: viewers tab through objects, filters and toolbar on Cloud/Server",
+        "Color: Color Blind palette or any palette marked accessible; never color alone for meaning",
+        "Text tables and captions give screen readers the numbers a chart only shows"
+      ],
+      "callout": {
+        "heading": "Accessibility settings",
+        "text": "Tableau Cloud and Server have View Data and keyboard focus indicators enabled for viewers; your job is contrast, size, alt text and labels.",
+        "icon": "FaUsers"
+      },
+      "notes": "Accessibility is designing so that someone with low vision, color vision deficiency or who uses a keyboard and screen reader can still get the answer. Contrast first: dark text on a light background, with a ratio of at least 4.5 to 1 for body text, so no light grey on white. Text size: keep body text at 10 to 12 points and never solve a crowded dashboard by shrinking fonts. Alt text: on a dashboard, open a sheet object's drop-down menu, then Accessibility and Edit Alt Text (Tableau 2023.1 and later); write what the chart shows and the key number, because a screen reader cannot read the marks. Keyboard navigation: when published to Tableau Cloud or Server, viewers can tab through dashboard objects, filters and the toolbar, and the View Data option gives them the underlying numbers, so make sure tab order follows the item hierarchy. Color: use the Color Blind palette or a palette marked as accessible in your version, and never rely on color alone. A caption or small text table alongside a chart gives everyone the numbers. If a menu label differs in your release, look under the object's menu; the capability is the point."
+    },
+    {
+      "type": "quiz",
+      "question": "A colleague's dashboard shows store status as green or red dots only. What is the smallest change that makes it accessible to a color-blind reader?",
+      "options": [
+        "Switch to the Tableau 20 palette",
+        "Add a second cue: a shape, a label or a position that carries the same status",
+        "Make the dots larger",
+        "Replace the dashboard with a text table"
+      ],
+      "answer": 1,
+      "explanation": "Red and green are the pair most often confused. Keeping color but adding a redundant cue such as shape or a label makes the status readable without relying on color.",
+      "notes": "The answer is to add a redundant cue. Red and green are the pair most people with color vision deficiency confuse, so the status must be carried by something else as well: a shape such as a tick or a cross, a text label, or position above or below a line. Switching to Tableau 20 adds more colors and solves nothing. Larger dots are still red and green. A text table would work but throws away the chart for everyone else; accessibility means making the same view work for more people, not replacing it. This is the kind of question a reviewer asks in the Part H critique."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 10: the Meridian theme and the critique",
+      "summary": "Marcus wants the Sales Overview to look like it came from a professional team and to survive a review by Dana. You apply workbook defaults, a Meridian palette file, number formats, a tooltip trend, reference lines, an annotation and dynamic titles, then critique and rebuild a deliberately bad dashboard.",
+      "tasks": [
+        "Format → Workbook defaults: Tableau Book 10, title sizes, line defaults",
+        "Preferences.tps with the 8-color Meridian palette; Category colors everywhere",
+        "Custom number formats: $0.0,,\"M\" tiles, 0.0% margin, $M axis",
+        "Viz in Tooltip: Store Monthly Trend inside the Store Map, width 400",
+        "Average line $7,230,460 on categories; parameter target line; July 2025 annotation",
+        "Dynamic sheet title and Region title sheet; critique and rebuild the bad dashboard"
+      ],
+      "duration": "90 min",
+      "deliverable": "Meridian-L1-M10.twbx",
+      "files": "Meridian-L1-M09.twbx (or shared-data/data/L1-core)",
+      "notes": "Hand off to the lab. Students open last week's workbook and work through eight short parts in lecture order: workbook defaults, the palette file, number formats, Viz in Tooltip, reference lines, the annotation, dynamic titles and finally the critique. Every part has a checkpoint; the numeric ones are the $50.6M tile, the 46.0 percent margin tile, the $7,230,460 average line and the 2025 peak month, July, at $1,590,105.83, which they compute themselves with a short Python script before annotating it. Part H gives them a written description of a bad dashboard and asks for at least six problems and a clean four-view rebuild; the answer key has a model critique. Remind Tableau Public users that the Preferences.tps file works for Public Desktop too, that they save to their profile as Meridian L1 M10 and hide it, and that Module 11 opens this file to build a story and publish it."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Format at the workbook level first; override sheets and fields only where they differ",
+        "Custom codes like $0.0,,\"M\" and 0.0% belong in Default Properties so they follow the field",
+        "Categorical, sequential and diverging palettes answer different questions; Preferences.tps adds your own",
+        "Tooltips, annotations and reference lines explain the pattern the marks show",
+        "Bars include zero; one axis with units; titles state the insight and can read parameters",
+        "4 to 6 views, Z-pattern, consistent color, contrast and alt text: design for the reader you never meet"
+      ],
+      "notes": "Five things to carry away. Formatting is hierarchical: workbook, then worksheet, then field, most specific wins, so start at the bottom. Number and date formats and default colors belong on the field's Default Properties so every sheet agrees. Color is three different tools: categorical for members, sequential for amounts, diverging for deviation from a meaningful center; a Preferences.tps file gives you a brand palette. Tooltips, annotations and the Analytics pane turn a chart into an explanation, and parameters make reference lines interactive. On the whole dashboard, remove what repeats, keep bars honest with a zero baseline, write insight titles, hold to four to six views in a Z-pattern, and check contrast, text size and alt text. Next week Module 11 takes this polished workbook and turns it into a story, then publishes it."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau Help: Format at the worksheet level",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/formatting_worksheet.htm"
+        },
+        {
+          "label": "Tableau Help: Custom number formats",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/formatting_specific_numbers.htm"
+        },
+        {
+          "label": "Tableau Help: Create custom color palettes",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/formatting_create_custom_colors.htm"
+        },
+        {
+          "label": "Tableau Help: Viz in Tooltip",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/viz_in_tooltip.htm"
+        },
+        {
+          "label": "Tableau Help: Reference lines, bands, distributions and boxes",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/reference_lines.htm"
+        },
+        {
+          "label": "Tableau Help: Build data views for accessibility",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/accessibility_create_view.htm"
+        }
+      ],
+      "notes": "Six pages from Tableau's own help, all free. The worksheet formatting page is the reference for the Format pane and its tabs. The custom number formats page has the full code syntax. The custom color palettes page is the authority for Preferences.tps, including the ordered-sequential and ordered-diverging types we only mentioned. Viz in Tooltip and the reference lines pages cover section three in more depth, including distribution bands for bullet graphs. The accessibility page is the one to read before any dashboard goes to a wide audience; it also describes what Tableau Cloud and Server do for keyboard and screen-reader users. Help page addresses occasionally move; search the title on help.tableau.com if a link fails."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 11",
+      "text": "Stories, publishing and sharing: turn the polished Meridian workbook into a five-point story, publish it to Tableau Public or Tableau Cloud, and set up subscriptions, alerts and exports.",
+      "notes": "That is Module 10. You now have a workbook that is correct, interactive and presentable, and a checklist in your head for judging any dashboard you are handed. Save it as Meridian-L1-M10.twbx, because Module 11 opens it to build a story about Meridian's growth and then publishes it. Before next week, look at one dashboard you see at work or online and find three things from today's anti-pattern list; bring them to class. See you then."
+    }
+  ]
+}

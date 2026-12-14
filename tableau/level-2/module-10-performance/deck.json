@@ -1,0 +1,672 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 2,
+  "module": 10,
+  "title": "Performance",
+  "subtitle": "Measure where the time goes, then change one thing at a time",
+  "icon": "FaTachometerAlt",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 10. After nine modules your Meridian workbook has about forty sheets, several dashboards, LOD expressions, table calculations, maps and a forecast. It has also become slow, and Sam Kowalczyk, our IT and data platform lead, has had complaints from Marcus's team that the store dashboards take twenty seconds to open. Today is about speed. Not guessing at speed: measuring it. We will learn where Tableau spends time, how to record a performance session and read the recording, how extracts, relationships, filters, calculations and dashboard layout each affect the clock, how the Workbook Optimizer checks your work before you publish, and a repeatable tuning method. In the lab you will deliberately build a slow dashboard, record it, apply eight fixes, and document the gains for Sam."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Where the time goes",
+        "The Performance Recorder",
+        "Data: extracts, relationships and filters",
+        "Calculations and dashboard design",
+        "Workbook Optimizer, Hyper and caching",
+        "A tuning method",
+        "Lab 10: Slow Dashboard to fast dashboard"
+      ],
+      "notes": "Seven parts in about sixty minutes. Part one is a mental model: the five stages Tableau goes through every time a view refreshes, so you can name what is slow instead of saying it feels slow. Part two is the Performance Recorder, the one tool that tells you the truth. Part three is the data side: extracts versus live, how relationships and joins generate different queries, and filter design. Part four moves to the workbook itself: which calculations are expensive and which dashboard habits cost seconds. Part five covers the Workbook Optimizer, the Hyper API and server caching. Part six is a four-step tuning loop. Then the lab, where you break a dashboard on purpose and fix it with a stopwatch running."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Where the time goes",
+      "kicker": "You cannot fix what you cannot name",
+      "notes": "Students usually describe performance with one word: slow. That is not actionable. Tableau does several distinct jobs every time a view refreshes, and each one is slowed by different things and fixed by different changes. A slow query is fixed with an extract or a filter. A slow layout is fixed with fewer marks. A slow table calculation is fixed with an LOD or a smaller crosstab. In this section we build the vocabulary of stages, and we attach a Meridian example to each so that when you read a performance recording in part two, every event name already means something to you."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "Five stages of every refresh",
+      "boxes": [
+        {
+          "icon": "FaPlug",
+          "label": "Connect",
+          "text": "Open the connection, authenticate, read metadata"
+        },
+        {
+          "icon": "FaDatabase",
+          "label": "Query",
+          "text": "Compile and execute SQL or Hyper queries"
+        },
+        {
+          "icon": "FaCalculator",
+          "label": "Compute",
+          "text": "Table calcs, totals, sorting on the result set"
+        },
+        {
+          "icon": "FaLayerGroup",
+          "label": "Layout",
+          "text": "Place every mark, axis, label and legend"
+        },
+        {
+          "icon": "FaEye",
+          "label": "Render",
+          "text": "Draw pixels locally or on the server"
+        }
+      ],
+      "caption": "Each stage has its own causes and its own fixes. The Performance Recorder reports time per stage.",
+      "notes": "Read the flow left to right. Connect is opening the data source: for a CSV this means parsing the file, for a database it means a login and a metadata call, for an extract it is almost free. Query is where Tableau turns your shelves into SQL or Hyper queries, compiles them, and waits for results; most slowness lives here. Compute is what happens on the result set after it comes back: table calculations, grand totals, sorts and blends run on Tableau's side, not in the database. Layout places every mark; a scatter of 169,502 order lines means 169,502 placements. Render draws it, either in Desktop or, for Tableau Cloud viewers, on the server. The lab's Slow Dashboard is slow in every single stage, which is why it is such a good teaching tool."
+    },
+    {
+      "type": "bullets",
+      "title": "What makes each stage slow",
+      "bullets": [
+        "Connect: live file or database connections, many data sources, credential prompts",
+        "Query: row-level detail, high-cardinality dimensions, COUNTD, INCLUDE/EXCLUDE LODs",
+        "Compute: table calcs across huge crosstabs, blends, totals and subtotals",
+        "Layout: marks count, automatic dashboard size, many sheets on one dashboard",
+        "Render: images, maps at high zoom, dense text tables, viewers on slow networks",
+        "Filters touch every stage: Only relevant values re-queries each card"
+      ],
+      "callout": {
+        "heading": "Meridian example",
+        "text": "A crosstab of Order Line ID by Category asks Hyper for 169,502 rows, then lays out 169,502 cells. Nobody can read it, and it costs seconds.",
+        "icon": "FaExclamationTriangle"
+      },
+      "notes": "Pause on the callout, because this is the shape of most real-world slow sheets: someone wanted detail, so they put the primary key on Rows. Hyper returns 169,502 rows quickly, but Tableau then has to lay out 169,502 text cells and draw them, and every quick filter on the dashboard forces the whole thing to repeat. Ask the room: when did a human last read row 80,000 of a crosstab? The answer is never. Detail belongs behind an action, a tooltip or a drill-down, not on the first screen. Notice also that filters appear on their own line: a filter card is not free. Each card with Only relevant values is its own query that runs whenever another filter changes."
+    },
+    {
+      "type": "stat",
+      "title": "The Slow Dashboard you will build",
+      "stats": [
+        {
+          "value": "169,502",
+          "label": "marks on the order-line scatter"
+        },
+        {
+          "value": "9",
+          "label": "sheets on one automatic-size dashboard"
+        },
+        {
+          "value": "6",
+          "label": "quick filters with Only relevant values"
+        },
+        {
+          "value": "22,726",
+          "label": "values in the Customer ID filter"
+        }
+      ],
+      "caption": "Every number here is a deliberate performance mistake. In Part B of the lab you remove each one and time the difference.",
+      "notes": "These four numbers describe the dashboard you will build in Part A of the lab. 169,502 is every order line in sales_all.csv plotted as its own circle. Nine sheets on an automatic-size dashboard means nine queries and a layout pass that depends on the viewer's window size. Six quick filters with Only relevant values means six extra queries after every click. And a Customer ID filter has 22,726 distinct values, which is the number of customers who have actually purchased, so the filter card itself is a query returning 22,726 rows and a list nobody can scroll. Keep these numbers in mind as we go through the fixes: each one maps to a stage on the previous slide."
+    },
+    {
+      "type": "quiz",
+      "question": "A dashboard shows a 10-row bar chart but takes eight seconds to open. The Performance Recorder shows most time in Computing Layout. Which cause is most likely?",
+      "options": [
+        "The database query returns too many rows",
+        "A hidden detail field puts thousands of marks behind the ten bars",
+        "The workbook is connected live instead of to an extract",
+        "The dashboard has too many filter cards"
+      ],
+      "answer": 1,
+      "explanation": "Layout time scales with marks, not with visible bars. A field on Detail (for example Order Line ID) multiplies marks without changing what you see. Query and connection problems show up as Executing Query and Connecting to Data Source events, not layout.",
+      "notes": "Give students thirty seconds. The trick is in the stage name: Computing Layout is about marks. A ten-bar chart with a key on Detail is secretly a ten-column stacked bar of tens of thousands of segments, and layout has to position each one. In the lab the scatter is the obvious version of this; the hidden Detail field is the sneaky version you will meet in real workbooks. If someone picks option A, point out that too many rows would show as Executing Query time. If someone picks D, agree that filters hurt, but they would appear as extra query events."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "The Performance Recorder",
+      "kicker": "Stop guessing. Record.",
+      "notes": "Everything in this module rests on one tool. The Performance Recorder has been in Tableau Desktop for over a decade, and it is also available on Tableau Server and Tableau Cloud for site administrators who turn it on. You start it, use your workbook the way a viewer would, stop it, and Tableau opens a second workbook that is a timeline of everything it did, down to the SQL text. It is the difference between saying the dashboard feels slow and saying the dashboard spends 6.2 seconds executing one query for the Customer ID filter. Learn to read it and every other topic today becomes a conversation about evidence."
+    },
+    {
+      "type": "steps",
+      "title": "Recording a session in Desktop",
+      "steps": [
+        {
+          "heading": "1. Start",
+          "text": "Help → Settings and Performance → Start Performance Recording"
+        },
+        {
+          "heading": "2. Reproduce",
+          "text": "Open the slow dashboard, change the filters a viewer would change, switch tabs"
+        },
+        {
+          "heading": "3. Stop",
+          "text": "Help → Settings and Performance → Stop Performance Recording"
+        },
+        {
+          "heading": "4. Read",
+          "text": "Tableau opens the Performance Summary workbook: timeline, events, query text"
+        },
+        {
+          "heading": "5. Save",
+          "text": "File → Save As on the summary workbook so you can compare before and after"
+        }
+      ],
+      "notes": "The menu path is Help, then Settings and Performance, then Start Performance Recording. Nothing visible changes, so tell students to trust it. Then reproduce the complaint: do not just open the dashboard, but also change two or three filters, because viewers do. Stop recording from the same menu and Tableau opens a new workbook called a performance summary. Step five matters most and is the one people skip: save that summary workbook with a name like perf-before.twbx, because at the end of the lab you will record again and want the two side by side. Tableau Public cannot record; students on Public will time by stopwatch instead, and the lab explains how. On Tableau Cloud a site admin enables recording per site, and you add a parameter to the view URL to capture one."
+    },
+    {
+      "type": "table",
+      "title": "Reading the recording: event types",
+      "headers": [
+        "Event",
+        "What it measures",
+        "Typical fix"
+      ],
+      "rows": [
+        [
+          "Connecting to Data Source",
+          "Opening the file or database",
+          "Extract; fewer data sources"
+        ],
+        [
+          "Compiling Query",
+          "Turning shelves into SQL/Hyper",
+          "Simpler calcs; fewer filters"
+        ],
+        [
+          "Executing Query",
+          "Waiting for rows to come back",
+          "Extract, aggregate, filter early"
+        ],
+        [
+          "Geocoding",
+          "Looking up place names",
+          "Latitude/Longitude fields instead"
+        ],
+        [
+          "Computing Layout",
+          "Placing marks on the canvas",
+          "Fewer marks; fixed size"
+        ],
+        [
+          "Blending Data",
+          "Combining sources in Tableau",
+          "Relationship or join instead"
+        ],
+        [
+          "Server Rendering",
+          "Drawing the view on Cloud/Server",
+          "Fewer marks; cache-friendly size"
+        ]
+      ],
+      "caption": "Default view shows events longer than 0.1 s; drag the Events Over slider to see shorter ones. Click an Executing Query bar to see its text.",
+      "notes": "The summary workbook has three parts. At the top is a timeline, one row per sheet and dashboard, colored by event type. Below it are the events sorted by duration, longest first, so the top bar is your first suspect. At the bottom, when you click an Executing Query event, the query text appears, which is how you discover that your Customer ID quick filter is running SELECT DISTINCT over the whole sales table. Walk down the table: each event name tells you which stage of the flow from part one it belongs to, and the right column is the fix we will teach in parts three and four. Geocoding appears only when you let Tableau look up city or state names; stores.csv already has Latitude and Longitude, which is faster. Server Rendering only appears in recordings taken on Tableau Cloud or Server."
+    },
+    {
+      "type": "bullets",
+      "title": "Reading habits that save time",
+      "bullets": [
+        "Sort events by duration and fix the top one first; the second often disappears",
+        "Count Executing Query events: one per sheet plus one per relevant-values filter",
+        "Compare total elapsed time before and after, not a single event",
+        "Repeat each recording twice; the first run includes a cold cache",
+        "Export the summary (File → Save As) and keep it with the workbook",
+        "A recording is a sample of what you did; record what viewers actually do"
+      ],
+      "icon": "FaSearch",
+      "notes": "A few habits turn a confusing recording into a plan. First, sort by duration and attack the longest event; very often the second-longest is a consequence of the first, for example a filter re-querying the same giant sheet. Second, count the Executing Query events on a dashboard open. If you have nine sheets and six relevant-values filters you will see around fifteen queries; that count alone tells you what to remove. Third, judge by total time, because fixing one event can move time into another. Fourth, always record twice: the first open of a workbook includes reading the file and warming caches, and the second is what viewers mostly experience. Finally, remember that a recording captures what you did during it, so click the filters a viewer would click."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: record and read Module 9's analytics dashboard",
+      "steps": [
+        "Open Meridian-L2-M09.twbx and go to the Revenue Forecast sheet (or the Module 7 Drill-into-set dashboard)",
+        "Help → Settings and Performance → Start Performance Recording",
+        "Open the sheet, change a filter twice, open the Store Clusters sheet",
+        "Stop Performance Recording; the summary workbook opens",
+        "Sort events by time; click the longest Executing Query to show its text",
+        "Drag the Events Over slider to 0 to reveal small events",
+        "Save As perf-M09-before.twbx"
+      ],
+      "watch_for": [
+        "Several Executing Query events per dashboard open",
+        "Forecast and cluster sheets appear as Computing Layout plus query",
+        "The query text names the fields you dropped on shelves",
+        "Total elapsed time at the top of the timeline"
+      ],
+      "notes": "This demo is the thing students will repeat in Part A of the lab, so narrate what you see rather than rushing. Start recording before you open the sheet, so the connection and first queries are captured. Change a filter twice to show that each change produces a new group of queries. When the summary opens, point to the timeline, then sort the events and click the longest query to show the SQL-like Hyper text; students are often surprised it is readable. Drag the Events Over slider to zero and show how many small events there are. Then save the summary with a clear name. If recording is unavailable on your machine, describe each panel and let students see it in the lab."
+    },
+    {
+      "type": "quiz",
+      "question": "Where do you start a performance recording in Tableau Desktop?",
+      "options": [
+        "Analysis → Performance → Record",
+        "Help → Settings and Performance → Start Performance Recording",
+        "Dashboard → Actions → Record Performance",
+        "Server → Run Optimizer"
+      ],
+      "answer": 1,
+      "explanation": "The recorder lives under Help → Settings and Performance. Server → Run Optimizer is the Workbook Optimizer, a different tool that checks rules rather than measuring time.",
+      "notes": "A straightforward recall question, but it also sets up the distinction we return to in part five. The Performance Recorder measures what actually happened; the Workbook Optimizer, found under the Server menu, inspects the workbook against a rule set without running anything. Both are useful and they answer different questions. Students sometimes guess the Analysis menu because that is where calculations and trend lines live; remind them that Settings and Performance is a Help submenu, next to the option to reset settings."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Data: extracts, relationships and filters",
+      "kicker": "The fastest query is the one you never run",
+      "notes": "Most performance time is query time, so most performance work is data work. Three levers in this section. First, extracts: moving data into Hyper, Tableau's in-memory engine, and then shrinking the extract with hidden fields, extract filters, aggregation and materialized calculations. Second, the data model: relationships generate different, usually leaner, queries than joins, but they have their own costs when you set the performance options loosely. Third, filters: every filter is a query, and some filter designs multiply queries. By the end of this section you should be able to look at a data source and list five ways to make it return fewer rows faster."
+    },
+    {
+      "type": "compare",
+      "title": "Extract tuning: default vs tuned",
+      "left_heading": "Default extract",
+      "right_heading": "Tuned extract",
+      "rows": [
+        [
+          "Fields",
+          "Every column, including Ship Date, SKU, Weight",
+          "Hide All Unused Fields before extracting"
+        ],
+        [
+          "Rows",
+          "All 169,502 lines since 2022",
+          "Extract filter Order Date ≥ 2024-01-01 for ops views"
+        ],
+        [
+          "Grain",
+          "Order-line detail",
+          "Aggregate data for visible dimensions; roll dates up to Month"
+        ],
+        [
+          "Calculations",
+          "Computed at query time",
+          "Extract → Compute Calculations Now materializes them"
+        ],
+        [
+          "Storage",
+          "Logical Tables (one table per relationship group)",
+          "Physical Tables when joins are 1:1 and no extract filters are needed"
+        ],
+        [
+          "Refresh",
+          "Full every time",
+          "Incremental on Order Date, full refresh weekly"
+        ]
+      ],
+      "notes": "Walk the rows. Hide All Unused Fields, from the drop-down at the top of the Data pane, removes columns from the extract so Hyper reads less from disk; it is the single cheapest fix. Extract filters remove rows for good: an operations dashboard that only ever shows 2024 onward does not need 2022. Aggregating to visible dimensions is the big one for summary dashboards: a Store by Month extract has 2,214 rows instead of 169,502 and answers a regional summary instantly. Compute Calculations Now, under the data source's Extract submenu, stores the result of row-level calculations so they are not recomputed every query. Storage: Logical Tables is the default and keeps relationships; Physical Tables stores each joined table separately and can be faster, but it disables extract filters and aggregation, so use it only when you need none of those. Incremental refresh adds only new rows by Order Date; schedule a full refresh too, because corrections to old rows are not picked up."
+    },
+    {
+      "type": "two_column",
+      "title": "Relationships vs joins for speed",
+      "left": {
+        "heading": "Relationships (logical layer)",
+        "bullets": [
+          "Query only the tables a sheet uses",
+          "Aggregate before combining, so no row duplication",
+          "Set cardinality and referential integrity to allow join culling",
+          "Many-to-many between two facts can be slow: aggregate first",
+          "Default Performance Options are safe but conservative"
+        ]
+      },
+      "right": {
+        "heading": "Joins (physical layer)",
+        "bullets": [
+          "One wide table in every query, used or not",
+          "Fact-to-fact joins duplicate rows and force COUNTD",
+          "Fast when tables are small and 1:1 or many-to-one",
+          "Required for Physical Tables extract storage",
+          "Cross-database joins move data through Desktop: slow"
+        ]
+      },
+      "notes": "Module 1 taught relationships for correctness; today the same feature is about speed. Because a relationship is resolved at query time, a sheet that uses only Sales and Stores never touches Customers or Products. A join builds the wide table first and queries all of it. The Performance Options on a relationship, cardinality and referential integrity, tell Tableau when it may skip a join entirely; set them to Many-to-one and Assume referential integrity when you know the keys are clean, as with Meridian's foreign keys. Joins win when the tables are small dimensions and you want Physical Tables storage. Blends, the third option, run two queries and combine in Tableau, which shows as Blending Data in the recorder; replace with a relationship when both sources can live in one data source."
+    },
+    {
+      "type": "cards",
+      "title": "Filter design for speed",
+      "cards": [
+        {
+          "icon": "FaFilter",
+          "heading": "Context filters",
+          "text": "Region or Year as context creates a small temp table; other filters then query that. Use for big data, few values."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Only relevant values",
+          "text": "Each card re-queries whenever another filter changes. Six cards means six extra queries per click. Use All values."
+        },
+        {
+          "icon": "FaUsers",
+          "heading": "High cardinality",
+          "text": "Customer ID (22,726) or Product Name (341) as a quick filter is slow and unusable. Use a wildcard match or an action."
+        },
+        {
+          "icon": "FaCalendarAlt",
+          "heading": "Dates: range beats discrete",
+          "text": "A continuous date range filter is one predicate. Discrete month lists compare every value."
+        },
+        {
+          "icon": "FaCheck",
+          "heading": "Apply button",
+          "text": "Customize → Show Apply Button batches several changes into one query round."
+        },
+        {
+          "icon": "FaBolt",
+          "heading": "Actions and source filters",
+          "text": "Action filters query only on click. Data source filters remove rows before any sheet sees them."
+        }
+      ],
+      "notes": "Six habits. A context filter, set by right-clicking a filter and choosing Add to Context, makes Tableau build a temporary table of the rows that pass; every other filter then runs against that smaller table. It helps when the context filter removes most rows and is changed rarely, like Region. Only relevant values is the quiet killer: it is a convenience that turns each filter card into a dependent query. High-cardinality quick filters are both slow and useless as a user experience; a wildcard match filter or a dashboard action gives a better result. Date range filters are a single BETWEEN; discrete lists of months are an IN list over every value. The Apply button lets a viewer change three filters and pay once. Action filters only run when clicked, and data source filters run once for the whole workbook, which also makes them a security tool in Module 11."
+    },
+    {
+      "type": "code",
+      "title": "Materialize the expensive part at the source",
+      "language": "text",
+      "code": "-- Slow: a string LOD over 169,502 lines, recomputed per query\n{FIXED [Customer ID] : MAX(UPPER([Email]))}\n\n-- Better: a row-level field on the 24,000-row Customers table\nEmail Upper = UPPER([Email])\n\n-- Best: a column in Prep or in the source, so Tableau only reads it\n-- Prep: Clean step → Create Calculated Field → UPPER([Email])\n\n-- Then: Data source → Extract → Compute Calculations Now\n-- stores any remaining row-level calcs inside the .hyper",
+      "explain": [
+        "Email is one value per customer, so the LOD adds nothing but cost",
+        "Row-level calcs on the dimension table run over 24,000 rows, not 169,502",
+        "A Prep or database column is read, never computed",
+        "Compute Calculations Now materializes what is left"
+      ],
+      "caption": "The lab's fix number 5.",
+      "notes": "This slide is the bridge from data to calculations. The string LOD looks harmless, but FIXED over Customer ID means a subquery grouping 169,502 lines by 22,726 customers, applying UPPER to each email, and then joining back. And it is pointless: every customer has exactly one email, so MAX of one value is the value. The first improvement moves the work to where the data lives, the Customers table, which has 24,000 rows. The second improvement removes the work from Tableau entirely by adding the column in Tableau Prep or asking Sam to add it to the database view. Whatever row-level calculations remain, Compute Calculations Now bakes into the extract. The lab asks you to do exactly this and record the difference."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus's operations dashboard only ever shows 2024 onward and is grouped by store and month. Which extract setting gives the biggest speed gain with no loss of information for that dashboard?",
+      "options": [
+        "Hide the Ship Date field",
+        "Switch storage to Physical Tables",
+        "Aggregate data for visible dimensions, rolling dates up to Month",
+        "Turn on incremental refresh"
+      ],
+      "answer": 2,
+      "explanation": "An aggregated extract at Store by Month holds 2,214 rows instead of 169,502 and answers the dashboard's queries from that. Hiding a field and incremental refresh help a little; Physical Tables disables aggregation and filters.",
+      "notes": "The scenario tells you the grain the dashboard needs: store and month. An extract aggregated to visible dimensions with dates rolled to month is exactly that grain, and the row count drops from 169,502 to 2,214, which students will verify in the lab. Hiding Ship Date saves a column, which is good but small. Incremental refresh speeds up the refresh, not the viewer's experience. Physical Tables storage is a distractor: it is a legitimate option but it switches off the aggregation and extract filter features, so it is the wrong answer here. Remind students that an aggregated extract cannot answer order-level questions, so it belongs to a copy of the data source, not the main one."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Calculations and dashboard design",
+      "kicker": "What you compute and what you draw",
+      "notes": "With the data tuned, the remaining time is in the workbook itself: the calculations you wrote and the way you arranged the dashboard. Calculations differ enormously in cost. Some are translated into a single fast predicate, some force a second pass over the data, some run in Tableau on the result set after the query returns. Dashboard design is about how many queries you fire and how many marks you draw. The good news is that both are entirely under your control, and the Performance Recorder shows the effect of each change within seconds."
+    },
+    {
+      "type": "table",
+      "title": "What calculations cost",
+      "headers": [
+        "Pattern",
+        "Why it is slow",
+        "Faster alternative"
+      ],
+      "rows": [
+        [
+          "String functions on rows",
+          "CONTAINS, SPLIT, REGEXP on 169,502 rows per query",
+          "Prep or source column; group; materialize"
+        ],
+        [
+          "COUNTD",
+          "Needs distinct set, not a running sum",
+          "Pre-count in an LOD or aggregate extract"
+        ],
+        [
+          "FIXED LOD",
+          "Subquery, but pre-aggregated once",
+          "Fine; materialize when row-level"
+        ],
+        [
+          "INCLUDE / EXCLUDE LOD",
+          "Second query at a different grain",
+          "Use FIXED or a table calc when possible"
+        ],
+        [
+          "Table calc on huge crosstab",
+          "Runs in Tableau over every cell",
+          "Reduce rows first; replace with LOD"
+        ],
+        [
+          "Nested IF chains",
+          "Every branch evaluated per row",
+          "CASE on a single field; a lookup table"
+        ],
+        [
+          "Date parsing per row",
+          "DATEPARSE or string dates",
+          "Store real dates; DATETRUNC in the source"
+        ]
+      ],
+      "caption": "Costs are relative; measure with the recorder before and after.",
+      "notes": "Read this as a hierarchy from most to least avoidable. String functions on the fact table are rarely necessary, because the text usually lives on a dimension or can be cleaned once in Prep. COUNTD is a legitimate need, Meridian counts orders with COUNTD of Order ID, but it is expensive on live databases and cheap on Hyper, which is another argument for extracts. FIXED LODs are computed once as a subquery and are generally fine; INCLUDE and EXCLUDE depend on the view so they generate a second query every time the view changes. Table calculations run in Tableau after the query, so their cost scales with cells in the crosstab, not rows in the data: a running sum over 169,502 cells is slow, over 58 months it is instant. Nested IFs and row-level date parsing are habits from spreadsheets; CASE and real date columns fix them."
+    },
+    {
+      "type": "cards",
+      "title": "Dashboard design for speed",
+      "cards": [
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Fewer sheets",
+          "text": "Each sheet is at least one query. Aim for four to six. Split into two dashboards with navigation buttons."
+        },
+        {
+          "icon": "FaExpand",
+          "heading": "Fixed size",
+          "text": "Set Size to Fixed; Level 2 uses 1400 × 900. Automatic re-lays out per screen and defeats the server render cache."
+        },
+        {
+          "icon": "TbChartDots",
+          "heading": "Fewer marks",
+          "text": "Aggregate or bin. A 159-mark band chart answers the same question as 169,502 circles."
+        },
+        {
+          "icon": "FaFilter",
+          "heading": "Fewer filter cards",
+          "text": "Show two or three. Replace the rest with actions, parameters or a context filter."
+        },
+        {
+          "icon": "FaMapMarkedAlt",
+          "heading": "Maps and images",
+          "text": "Limit zoom levels, use lat/lon fields, keep background images small, avoid custom shapes on thousands of marks."
+        },
+        {
+          "icon": "FaEye",
+          "heading": "Show what matters",
+          "text": "Hide titles and legends you do not need; start with a summary and drill into detail."
+        }
+      ],
+      "notes": "These are the Module 9 dashboard habits with a stopwatch attached. Sheets: every sheet on a dashboard fires its own query on open and again when a shared filter changes, so nine sheets with six filters is a lot of traffic. Fixed size matters more than people expect: with Automatic, Tableau computes layout for each viewer's window, and Tableau Cloud cannot reuse a rendered image between viewers with different windows. Marks: this is the scatter fix in the lab; bin Order Value into 250-dollar bands and the scatter becomes 159 marks that show the same distribution. Filter cards: the lab converts Customer ID and Product Name cards into a Region context filter plus action filters. Maps and images render slowly on Cloud; use the Latitude and Longitude fields from stores.csv, restrict zoom, and keep images small. Finally, start with summary and drill to detail; nobody needs 169,502 rows on open."
+    },
+    {
+      "type": "two_column",
+      "title": "Before and after: the lab's two dashboards",
+      "left": {
+        "heading": "Slow Dashboard (Part A)",
+        "bullets": [
+          "9 sheets, Automatic size",
+          "Scatter of 169,502 order lines",
+          "Crosstab Order Line ID × Category",
+          "6 quick filters, Only relevant values",
+          "String LOD on Email",
+          "Live connection to CSV files"
+        ]
+      },
+      "right": {
+        "heading": "Fast Dashboard (Part B)",
+        "bullets": [
+          "5 sheets, Fixed 1400 × 900",
+          "Order Value band × Category, 159 marks",
+          "Crosstab removed; detail via action",
+          "Region context filter + action filters",
+          "Email Upper on Customers, materialized",
+          "Extract, unused fields hidden, calcs computed"
+        ]
+      },
+      "notes": "This is the plan for the lab, side by side, so students see the whole arc before they start. On the left is everything we have called slow today, assembled into one dashboard on purpose. On the right is the result of the eight optimizations in Part B, each one measured. Notice that the right-hand column is also a better dashboard for Marcus: fewer things to look at, a summary that drills into detail, and filters he can actually use. Speed and usability almost always improve together, which is a useful argument when a stakeholder asks for the giant crosstab back. The lab also builds a second, aggregated data source at Store by Month for the summary views and keeps the detailed extract for drill-through."
+    },
+    {
+      "type": "quiz",
+      "question": "Which calculation pattern generates a second query at the grain of the current view every time the view changes?",
+      "options": [
+        "{FIXED [Customer ID] : MIN([Order Date])}",
+        "{INCLUDE [Store ID] : SUM([Line Total])}",
+        "RUNNING_SUM(SUM([Line Total]))",
+        "CASE [Region] WHEN 'West' THEN 1 ELSE 0 END"
+      ],
+      "answer": 1,
+      "explanation": "INCLUDE and EXCLUDE LODs depend on the dimensions in the view, so Tableau issues a second query at that grain whenever the view changes. FIXED is pre-aggregated once; RUNNING_SUM is a table calc computed in Tableau on the result; CASE is a cheap row-level expression.",
+      "notes": "This connects Module 4's performance aside to today's table. FIXED LODs are independent of the view, so their subquery is stable and often materialized. INCLUDE and EXCLUDE are defined relative to the view's dimensions, so each change in the view means a different grain and a new query. A table calculation like RUNNING_SUM never touches the database; it works on the cells that came back, so its cost depends on the size of the crosstab. CASE on a region is a trivial expression the query engine handles inline. If a student says FIXED also runs a query, agree: it does, but once per data change, not once per view change."
+    },
+    {
+      "type": "section",
+      "number": 5,
+      "title": "Workbook Optimizer, Hyper and caching",
+      "kicker": "Checks before publishing, speed after publishing",
+      "notes": "Three shorter topics that round out the picture. The Workbook Optimizer is a rule-based checker built into Desktop and Tableau Cloud that reviews your workbook against a published list of performance best practices, many of which you now recognize. The Hyper API is a developer library that creates and updates .hyper extract files outside Tableau, which matters when Sam wants to build extracts in a pipeline. And caching is what makes a published dashboard fast for the second viewer: understanding what Tableau Cloud can cache tells you why fixed size and stable filters matter."
+    },
+    {
+      "type": "steps",
+      "title": "Running the Workbook Optimizer",
+      "steps": [
+        {
+          "heading": "1. Open",
+          "text": "Server → Run Optimizer in Desktop (2022.1+), or tick Run Optimizer in the Publish Workbook dialog"
+        },
+        {
+          "heading": "2. Read the groups",
+          "text": "Take action, Needs review and Passed; each rule names the sheet, field or data source involved"
+        },
+        {
+          "heading": "3. Fix the Take action rules",
+          "text": "Dashboard size not fixed; filter uses Only relevant values; unused fields; non-materialized calculations"
+        },
+        {
+          "heading": "4. Weigh Needs review",
+          "text": "Number of views in dashboard, number of filters, number of LODs, live connections: judgement calls"
+        },
+        {
+          "heading": "5. Re-run and publish",
+          "text": "Record the pass/fail list before and after; the lab's Part C does this"
+        }
+      ],
+      "notes": "The Optimizer is free, instant and does not need data; it reads the workbook structure. In Desktop it is under the Server menu, and it also appears as a checkbox when you publish. Results are grouped into Take action, Needs review and Passed. Rules include calculation length, nested calculations, non-materialized calculations, number of LOD calculations, dashboard size not fixed, filters using conditional logic or Only relevant values, number of filters, number of views in a dashboard, number of workbook sheets, number of data sources, multiple connections, unused data sources, unused fields, live connections, blending, date calculations and grouping. Treat Take action as a to-do list and Needs review as a prompt. The Optimizer cannot know your data volume, so it is a complement to the recorder, not a replacement. Exact thresholds change between releases, so read the rule text rather than memorizing numbers."
+    },
+    {
+      "type": "two_column",
+      "title": "Hyper API and Tableau Cloud caching",
+      "left": {
+        "heading": "Hyper API",
+        "bullets": [
+          "Library (Python, Java, C++, .NET) that writes and updates .hyper files",
+          "Build extracts in a pipeline, append or delete rows, no Desktop needed",
+          "Sam's use case: nightly extract built from the warehouse, then published",
+          "Pairs with Tableau Server Client or REST API to publish",
+          "Level 3 goes hands-on"
+        ]
+      },
+      "right": {
+        "heading": "Caching on Tableau Cloud / Server",
+        "bullets": [
+          "Query results and rendered views are cached between viewers",
+          "A second viewer with the same size and filters gets the cached image",
+          "Fixed size and shared default filters increase cache hits",
+          "Extract refresh and user-specific filters (RLS) reduce hits",
+          "Set a default filter state that most viewers keep"
+        ]
+      },
+      "notes": "The Hyper API is mentioned here so students know the term when Sam uses it. It lets a script create a .hyper file, insert rows and update it incrementally, which is how many teams build extracts in a data pipeline rather than in Desktop. Level 3 does this in code; today it is vocabulary. Caching is the other half. When a workbook is published, Tableau Cloud caches query results and, for views that are deterministic, the rendered output, so the second person to open a dashboard may get it almost instantly. Anything that makes two requests different, a different window size on an Automatic dashboard, a different filter state, a per-user row-level security filter, means a cache miss. This is why a fixed size and a sensible default filter state are published-performance features, not just aesthetics."
+    },
+    {
+      "type": "steps",
+      "title": "The tuning method",
+      "steps": [
+        {
+          "heading": "1. Measure",
+          "text": "Record a session on the real workflow; save the summary; note total time and the top three events"
+        },
+        {
+          "heading": "2. Hypothesize",
+          "text": "Name the stage and the cause: Executing Query on the Customer ID filter"
+        },
+        {
+          "heading": "3. Change one thing",
+          "text": "One optimization only, so the effect is attributable"
+        },
+        {
+          "heading": "4. Re-measure",
+          "text": "Record again, same actions; write before and after in a table"
+        },
+        {
+          "heading": "5. Keep or revert",
+          "text": "Keep changes that pay; revert ones that do not; repeat from step 1"
+        }
+      ],
+      "notes": "This is the slide to pin above your desk. The temptation after today is to apply all eight fixes at once and declare victory, and that is fine for a lab, but in real work you will not know which change mattered or whether one of them made something else worse. Measure first with the recorder on the actions viewers actually take. Form a hypothesis in the language of stages and events. Change exactly one thing. Measure again with the same actions, because a recording of different clicks is not comparable. Write both numbers down. The lab's Part B is built as this loop: eight rows, each with a before and after column, and Part D asks you to turn the table into a one-page report for Sam. Engineers call this the scientific method; here it is just how you avoid arguing about feelings."
+    },
+    {
+      "type": "big_idea",
+      "text": "Nobody reads 169,502 marks. Aggregate first, measure every change, and show detail only when someone asks for it.",
+      "attribution": "Module 10 in one sentence",
+      "notes": "If students remember one thing, make it this. Every slow dashboard this course has seen comes from the same instinct: showing everything in case someone needs it. The fast version shows the summary that answers the question, and offers detail through an action, a tooltip or a drill-down. Aggregating first is both a performance technique and a design technique. Measuring every change is the discipline that separates tuning from tinkering. Pause here before the lab hand-off and ask the room which of the eight planned fixes they expect to matter most; after the lab, compare predictions with the recordings. Most groups are surprised by how much the relevant-values filters cost compared with the scatter."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 10: Slow Dashboard to fast dashboard",
+      "summary": "Build a deliberately heavy dashboard, record it, apply eight measured optimizations plus an aggregated extract, run the Workbook Optimizer before and after, and write a one-page performance report for Sam.",
+      "tasks": [
+        "Part A: build Slow Dashboard (9 sheets, 169,502-mark scatter, 6 relevant-values filters) and record it",
+        "Read the top 5 events from the recording",
+        "Part B: eight optimizations with before/after timings; Store × Month aggregate extract (2,214 rows)",
+        "Part C: Workbook Optimizer before and after; list rules that fail and pass",
+        "Part D: one-page performance report from snippets/perf_report_template.md",
+        "Save Meridian-L2-M10.twbx"
+      ],
+      "duration": "90 min",
+      "deliverable": "Meridian-L2-M10.twbx + perf-before/after summaries + report",
+      "files": "Meridian-L2-M09.twbx; shared-data/data/L1-core",
+      "notes": "Hand off to the lab. Part A takes about twenty minutes and is deliberately wrong; reassure students that building something slow on purpose is the fastest way to recognize it later. Part B is the core: eight optimizations, each with a before and after timing column, plus a second aggregated data source for the summary dashboard. Part C runs the Workbook Optimizer before and after and has students write down the rules that fail and pass. Part D is a one-page report for Sam using the template in the snippets folder. Tableau Public users cannot record performance, so the lab gives a stopwatch alternative and notes which checkpoints still apply. Checkpoints are row counts you can verify: 169,502, 109,645 and 2,214."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Every refresh is connect, query, compute, layout, render: name the stage first",
+        "Help → Settings and Performance records a session; sort events, read the query text",
+        "Shrink extracts: hide unused fields, filter rows, aggregate, Compute Calculations Now",
+        "Filters are queries: drop Only relevant values and high-cardinality cards",
+        "FIXED is cheap; INCLUDE/EXCLUDE and big-crosstab table calcs are not",
+        "Fewer sheets, fixed size, fewer marks; run the Optimizer; change one thing, re-measure"
+      ],
+      "notes": "Six takeaways. The stage model gives you vocabulary. The recorder gives you evidence; use it twice, before and after, and keep the summaries. Extracts, and the four ways to shrink them, address the query stage, which is where most time goes. Filter design is about how many queries you fire per click. Calculation cost is about where the work happens: in the query engine once, in a second query per view change, or in Tableau over every cell. Dashboard design is about queries and marks. The Optimizer checks structure, the recorder checks reality, and the tuning loop ties them together. Next module takes the tuned workbook to Tableau Cloud and adds row-level security, which interacts with caching in exactly the way we discussed."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau Help: Record and analyze workbook performance",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/perf_record_create_desktop.htm"
+        },
+        {
+          "label": "Tableau Help: Workbook Optimizer",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/wbo_overview.htm"
+        },
+        {
+          "label": "Tableau Help: Optimize for extracts",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/extracting_optimize.htm"
+        },
+        {
+          "label": "Tableau Help: Designing efficient workbooks (whitepaper)",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/performance_tips.htm"
+        },
+        {
+          "label": "Tableau Hyper API documentation",
+          "url": "https://tableau.github.io/hyper-db/docs/"
+        }
+      ],
+      "notes": "Five references. The performance recording page documents the menu path and the summary workbook, including the Cloud and Server variants. The Workbook Optimizer page lists the current rule set with its thresholds, which change between releases, so check it rather than memorizing. The extract optimization page covers aggregation, filters, hidden fields and materialized calculations. The Designing Efficient Workbooks whitepaper, maintained by Tableau, is the long-form version of today's lecture and well worth a weekend read before the Certified Data Analyst exam. The Hyper API documentation is for Level 3 and for anyone who wants to show Sam how extracts could be built in a pipeline."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 11",
+      "text": "Tableau Cloud and Server for analysts: sites, projects, permissions, publishing data sources, refresh schedules and row-level security. Opens Meridian-L2-M10.twbx.",
+      "notes": "Thank you. Module 11 takes the tuned workbook you save today onto a Tableau Cloud developer site. You will create a project structure, publish the Meridian Sales data source with an entitlement table for row-level security, set up refresh schedules, subscriptions and an alert, and certify the data source. Several of today's ideas come back: extract refresh schedules decide how fresh the Hyper file is, per-user security filters change what the server can cache, and the Workbook Optimizer runs as part of publishing. Bring Meridian-L2-M10.twbx, your two performance summaries and the report you wrote for Sam; he will be the stakeholder again."
+    }
+  ]
+}

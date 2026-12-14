@@ -1,0 +1,735 @@
+{
+ "course": "powerbi",
+ "courseTitle": "Power BI",
+ "level": 2,
+ "module": 9,
+ "title": "Performance tuning",
+ "subtitle": "Measure first, then shrink the model, fix the DAX and lighten the report",
+ "icon": "FaTachometerAlt",
+ "slides": [
+  {
+   "type": "title",
+   "notes": "Welcome to Module 9. Up to now every lab asked whether a number was correct. Today we ask how long it took, and why. Marcus Oyelaran's analytics page from Module 8 is impressive, but on a laptop it takes several seconds to respond to a slicer click, and the file has grown. We are going to learn where time actually goes in Power BI, how the VertiPaq engine stores data, how to measure a slow report with Performance Analyzer and DAX Studio, how to recognise DAX patterns that force the engine to do unnecessary work, and which report and model settings make the biggest difference. The lab is a slow-report rescue: you will deliberately build a bad page, measure it, fix it one change at a time and measure again. Keep that rhythm in mind all day: measure, hypothesise, change one thing, re-measure."
+  },
+  {
+   "type": "agenda",
+   "items": [
+    "Where the time goes",
+    "How VertiPaq stores your data",
+    "Measuring: Performance Analyzer and DAX Studio",
+    "Faster DAX: anti-patterns and fixes",
+    "Faster reports and models",
+    "Lab 9: the slow report"
+   ],
+   "notes": "Six parts, roughly sixty-five minutes of lecture. Part one gives you a mental model of the three places time is spent: refresh, query and render. Part two opens the hood on the VertiPaq storage engine so that the advice to reduce cardinality makes sense rather than being a rule you memorise. Part three is tooling: Performance Analyzer inside Desktop and DAX Studio alongside it. Part four is DAX: six anti-patterns you will meet in the lab and the fix for each. Part five covers report and model level settings, including the Optimize ribbon and a preview of aggregations and storage modes that Level 3 develops properly. Then the lab hand-off. There are four short quizzes along the way."
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "Where the time goes",
+   "kicker": "You cannot fix a slow report until you know which clock is running",
+   "notes": "Students usually say a report is slow without saying what is slow. Is it the ten-minute refresh Sam complains about, the four seconds after a slicer click, or the moment a page with thirty visuals paints? These are three different problems with three different fixes, and the first job of a tuner is to decide which one you have. This section separates them."
+  },
+  {
+   "type": "diagram_flow",
+   "title": "Three clocks: refresh, query, render",
+   "boxes": [
+    {
+     "icon": "FaDatabase",
+     "label": "Source",
+     "text": "CSV, SQL, API"
+    },
+    {
+     "icon": "FaBroom",
+     "label": "Power Query",
+     "text": "Refresh time"
+    },
+    {
+     "icon": "FaMemory",
+     "label": "VertiPaq",
+     "text": "Compressed in memory"
+    },
+    {
+     "icon": "FaCalculator",
+     "label": "DAX query",
+     "text": "Query time"
+    },
+    {
+     "icon": "FaChartBar",
+     "label": "Visuals",
+     "text": "Render time"
+    }
+   ],
+   "caption": "Refresh happens once per load. Query and render happen on every click, for every visual.",
+   "notes": "Follow the data left to right. Refresh time is Power Query reading the source, transforming it and handing rows to VertiPaq to compress. It runs once per refresh, so a slow refresh annoys Sam but not Marcus. Query time starts when a visual asks the model a question: each visual sends one DAX query, the engine evaluates it and returns a small result. Render time is Desktop or the browser drawing the result: a table with a hundred thousand rows is slow to draw even if the query was instant. Every click on a slicer re-runs query and render for every visual on the page, which is why visual count matters so much. In the lab, Performance Analyzer splits the second and third clocks for you, and Query Diagnostics from Module 2 covers the first. Ask students which clock their own reports suffer from."
+  },
+  {
+   "type": "cards",
+   "title": "Symptoms tell you which clock",
+   "cards": [
+    {
+     "icon": "FaSyncAlt",
+     "heading": "Refresh is slow",
+     "text": "Scheduled refresh runs 20+ min or times out. Fix with query folding, fewer columns, incremental refresh."
+    },
+    {
+     "icon": "FaClock",
+     "heading": "Clicks are slow",
+     "text": "Slicer click takes seconds; spinner on each visual. Fix the DAX, the model size, the relationships."
+    },
+    {
+     "icon": "FaEye",
+     "heading": "Page paints slowly",
+     "text": "Queries are fast in Performance Analyzer but the page lags. Too many visuals, huge tables, heavy formatting."
+    },
+    {
+     "icon": "FaExclamationTriangle",
+     "heading": "Everything is slow",
+     "text": "Usually a model problem: high-cardinality columns, bi-directional filters, many-to-many. Start with VertiPaq Analyzer."
+    }
+   ],
+   "notes": "Here is the diagnostic shortcut. If Sam says the nightly refresh is failing, that is clock one; the tools are Query Diagnostics, folding indicators and incremental refresh, which we touched in Module 2 and will mention again today. If Marcus says clicking the Region slicer takes four seconds, that is clock two; Performance Analyzer will show DAX query times in the hundreds or thousands of milliseconds and we fix measures and model. If Performance Analyzer shows every query under a hundred milliseconds but the page still feels sluggish, that is clock three: the renderer is drawing too much, and the fix is fewer and lighter visuals. When everything is slow, suspect the model itself, which is why the lab opens VertiPaq Analyzer before touching any DAX."
+  },
+  {
+   "type": "steps",
+   "title": "The tuning method",
+   "steps": [
+    {
+     "heading": "1. Measure",
+     "text": "Record the page with Performance Analyzer. Write down the DAX query ms for the slowest visuals."
+    },
+    {
+     "heading": "2. Hypothesise",
+     "text": "Name one cause: a column, a measure, a relationship, a visual. Predict the effect of fixing it."
+    },
+    {
+     "heading": "3. Change one thing",
+     "text": "Make exactly one change. Two changes at once means you cannot tell which one worked."
+    },
+    {
+     "heading": "4. Re-measure",
+     "text": "Refresh visuals again. Compare to the baseline. Keep the change or roll it back."
+    }
+   ],
+   "notes": "This is the discipline of the whole module and of the lab's results table. Performance work without a baseline is guessing, and performance work with two changes at a time is guessing with extra steps. Measure first, because the slow visual is rarely the one you expected. Hypothesise explicitly, out loud or in a note: 'Bad Top Product Revenue is slow because FILTER scans the whole Sales table once per product.' Change only that measure. Re-measure under the same conditions: same page, same slicer state, and in Desktop, clear the cache by using Refresh visuals rather than re-clicking a slicer, because the second run of an identical query comes from cache and looks artificially fast. Expect variance of twenty to thirty percent between runs on a laptop, so look for order-of-magnitude changes, not single milliseconds."
+  },
+  {
+   "type": "quiz",
+   "question": "Performance Analyzer shows every visual's DAX query under 80 ms, yet Marcus says the page takes six seconds to appear. Which clock is the problem?",
+   "options": [
+    "Refresh: Power Query is slow",
+    "Query: the DAX engine is slow",
+    "Render: too many or too heavy visuals",
+    "Network: the gateway is slow"
+   ],
+   "answer": 2,
+   "explanation": "Fast queries but a slow page points at rendering. Reduce the number of visuals, remove huge tables and heavy conditional formatting.",
+   "notes": "Give students thirty seconds. The trap answers are refresh and network: refresh does not run when you open a page in Desktop, and a gateway is only involved during refresh of on-premises sources. The information given, fast DAX queries and a slow page, isolates the render clock. Ask what they would check next: how many visuals are on the page, whether any table or matrix shows tens of thousands of rows, and whether conditional formatting rules or custom visuals are present."
+  },
+  {
+   "type": "section",
+   "number": 2,
+   "title": "How VertiPaq stores your data",
+   "kicker": "Columns, dictionaries and runs: why cardinality is the enemy",
+   "notes": "Import mode loads your tables into an in-memory engine called VertiPaq, which is also the engine inside Analysis Services. It does not store rows the way a CSV or a SQL table does. Understanding the three or four ideas in this section turns every performance rule of thumb into something you can derive yourself. By the end of it you should be able to look at any column in any table and estimate, before loading it, whether it will be cheap or expensive to store."
+  },
+  {
+   "type": "diagram_layers",
+   "title": "From rows to compressed columns",
+   "layers": [
+    {
+     "label": "Your table",
+     "items": [
+      "169,502 Sales rows",
+      "13 columns",
+      "Loaded by Power Query"
+     ]
+    },
+    {
+     "label": "Columnar storage",
+     "items": [
+      "Each column stored separately",
+      "A query touches only the columns it needs"
+     ]
+    },
+    {
+     "label": "Encoding",
+     "items": [
+      "Dictionary (hash) encoding",
+      "Value encoding for integers and fixed decimals"
+     ]
+    },
+    {
+     "label": "Compression",
+     "items": [
+      "Run-length encoding of repeated values",
+      "Segments of about 1M rows",
+      "Sort order chosen per segment"
+     ]
+    }
+   ],
+   "notes": "Read top to bottom. Power Query hands VertiPaq a table. VertiPaq immediately splits it into columns and stores each column on its own, so a measure that sums LineTotal never reads OrderLineID at all. Each column is then encoded. Dictionary encoding builds a list of the distinct values and replaces each value with its integer position in that list; this is how text is stored. Value encoding stores numbers directly, possibly shifted by a constant, and is available for whole numbers and fixed decimal numbers. Finally run-length encoding collapses consecutive repeats of the same value into one value and a count. The engine processes data in segments of roughly a million rows and, within each segment, picks a sort order that makes runs as long as possible. The result: a column with few distinct values and long runs costs almost nothing, whatever its row count."
+  },
+  {
+   "type": "cards",
+   "title": "Four ideas that explain every size rule",
+   "cards": [
+    {
+     "icon": "FaBook",
+     "heading": "Dictionary encoding",
+     "text": "Distinct values stored once; rows hold small integers. Text with 169,502 distinct values needs a 169,502-entry dictionary."
+    },
+    {
+     "icon": "FaMicrochip",
+     "heading": "Value encoding",
+     "text": "Integers and fixed decimals stored as numbers, no dictionary. Cheaper and faster to aggregate."
+    },
+    {
+     "icon": "FaCompress",
+     "heading": "Run-length encoding",
+     "text": "Repeated values collapse into value + count. 40 StoreIDs over 169,502 rows compress to almost nothing."
+    },
+    {
+     "icon": "FaListOl",
+     "heading": "Sort order",
+     "text": "VertiPaq sorts each segment to lengthen runs. Low-cardinality columns sorted first compress best."
+    }
+   ],
+   "notes": "Put the four ideas together and you can predict model size. A unique key like OrderLineID defeats all three: the dictionary has as many entries as rows, there are no runs to collapse, and because the values are text, value encoding is impossible. A column like Discount with seven distinct values is nearly free regardless of row count. The cost of a column is driven by its number of distinct values, its cardinality, far more than by its row count. That single sentence is the most important idea in the module. Sort order is the subtle one: the engine chooses it, but you can help by sorting the source data by the low-cardinality columns you care about before load, or in Power Query, which sometimes shrinks a large fact table noticeably. You will see dictionary sizes directly in VertiPaq Analyzer in the lab."
+  },
+  {
+   "type": "stat",
+   "title": "Cardinality in the Meridian Sales table",
+   "stats": [
+    {
+     "value": "169,502",
+     "label": "distinct OrderLineID values (one per row)"
+    },
+    {
+     "value": "108,695",
+     "label": "distinct OrderID values"
+    },
+    {
+     "value": "1,997",
+     "label": "distinct LineTotal values"
+    },
+    {
+     "value": "7",
+     "label": "distinct Discount values"
+    }
+   ],
+   "caption": "Same row count, four columns, four completely different storage costs. Computed from sales_all.csv.",
+   "notes": "These four numbers come straight from counting distinct values in sales_all.csv, and you can verify them with DISTINCTCOUNT in a card. OrderLineID is unique: 169,502 distinct text values, so its dictionary alone is larger than the rest of the fact table combined, and it is the first column VertiPaq Analyzer will flag in the lab. OrderID is nearly as bad at 108,695. LineTotal looks like it should be expensive because it is a decimal, but Meridian prices are list prices with a handful of discounts and quantities, so only 1,997 distinct values exist; it compresses well. Discount has seven distinct values and costs almost nothing. The lesson for students: do not guess which columns are heavy by looking at their data type or their business meaning. Count the distinct values, or let VertiPaq Analyzer count them for you."
+  },
+  {
+   "type": "table",
+   "title": "What to remove or change in the model",
+   "headers": [
+    "Column or setting",
+    "Why it hurts",
+    "What to do"
+   ],
+   "rows": [
+    [
+     "OrderLineID (text key)",
+     "Unique per row; huge dictionary, no runs",
+     "Remove unless a relationship needs it (Returns does)"
+    ],
+    [
+     "OrderID (text)",
+     "108,695 distinct values",
+     "Keep only if you count orders; consider integer key"
+    ],
+    [
+     "Datetime columns",
+     "Date + time = near-unique values",
+     "Split into a Date column and a Time column"
+    ],
+    [
+     "Decimal number",
+     "Floating point; dictionary encoded",
+     "Fixed decimal number (4 dp) enables value encoding"
+    ],
+    [
+     "Free text (Email, notes, URLs)",
+     "Near-unique strings",
+     "Remove from the model; keep in source"
+    ],
+    [
+     "Unused columns",
+     "Cost memory and refresh for nothing",
+     "Remove in Power Query, not just hide"
+    ],
+    [
+     "Calculated columns",
+     "Compress worse; computed at refresh",
+     "Prefer a measure, or compute in Power Query"
+    ],
+    [
+     "Auto date/time",
+     "A hidden date table per date column",
+     "Turn off; use the single Dates table"
+    ]
+   ],
+   "caption": "Order of attack in the lab: biggest column first, as reported by VertiPaq Analyzer.",
+   "notes": "This table is the checklist you apply in Part B of the lab. Start at the top with the unique text key. OrderLineID is special at Meridian because it is the only column that ties a return to its sales line: Returns is deliberately not related to Sales, so in Module 8 the Was Returned flag used LOOKUPVALUE on it. The lab asks you to weigh that trade-off: keep the column and accept the cost, or compute the flag in Power Query by merging Returns into Sales and then remove the key from Sales. Datetime splitting is the classic win elsewhere: a timestamp to the second is unique per row, while a Date column has about 1,800 values and a Time column at minute grain has 1,440. Fixed decimal number is a four-decimal-place integer underneath and is the right type for money. Hiding a column does not shrink the model; only removing it in Power Query does. Finally, calculated columns are compressed after the rest of the table and cannot benefit from the sort order chosen for the segment, so they tend to be larger than the same column loaded from the source."
+  },
+  {
+   "type": "bullets",
+   "title": "Measures versus columns, and the auto date/time trap",
+   "bullets": [
+    "A measure costs nothing until a visual asks for it; a column costs memory on every refresh",
+    "Calculated columns compress worse than source columns and are rebuilt at every refresh",
+    "If a column exists only to feed a measure, move the logic into the measure",
+    "Auto date/time builds a hidden Dates table for every date column in every table",
+    {
+     "text": "Meridian: OrderDate, ShipDate, LaunchDate, JoinDate, HireDate, ReturnDate, SnapshotDate",
+     "level": 1
+    },
+    "File → Options → Current file → Data Load → untick Auto date/time; keep one Dates table"
+   ],
+   "callout": {
+    "heading": "Rule of thumb",
+    "text": "Columns are for slicing and relating. Measures are for arithmetic. If you cannot drag it into a slicer, it probably should not be a column.",
+    "icon": "FaLightbulb"
+   },
+   "notes": "Level 1 said prefer measures to calculated columns for flexibility. Today adds the performance reason. A measure is evaluated on demand for the cells a visual shows, usually a few hundred results, while a calculated column is evaluated for every row at refresh and kept in memory forever. The Products[Product Revenue] column from Module 3 is a teaching device, not a production pattern. Auto date/time is the other silent cost. It is on by default and builds a hidden calendar table for each date column; in the full Meridian model that is seven hidden tables, each with year, quarter, month and day columns, and they can double the size of a small model. You turned it off in Level 1 for the current file, but check the lab file, because the setting is per file and anyone who rebuilt from scratch may have it on again."
+  },
+  {
+   "type": "quiz",
+   "question": "Which single change would most reduce the size of the Meridian Sales table in memory?",
+   "options": [
+    "Change LineTotal from Decimal to Fixed decimal",
+    "Remove the OrderLineID column",
+    "Remove the PromoCode column",
+    "Sort the table by StoreID in Power Query"
+   ],
+   "answer": 1,
+   "explanation": "OrderLineID has 169,502 distinct text values, one per row. Its dictionary dominates the table. PromoCode has 5 values and Discount 7; they are almost free.",
+   "notes": "Students who followed the storage section will spot that the unique text key is the expensive column. The LineTotal change is good practice but LineTotal has fewer than two thousand distinct values, so the saving is modest. PromoCode has five distinct values and costs almost nothing. Sorting can help a little, but not compared with removing a unique key. Follow up with the real-world complication: Returns relates to Sales on OrderLineID. Ask what they would do, and preview the lab's two options: keep the key or compute the returned flag in Power Query."
+  },
+  {
+   "type": "section",
+   "number": 3,
+   "title": "Measuring: Performance Analyzer and DAX Studio",
+   "kicker": "Two tools, one question: where did the milliseconds go?",
+   "notes": "Now the tooling. Performance Analyzer ships inside Power BI Desktop and is enough for most report work. DAX Studio is a free, open-source companion tool from the SQLBI community that connects to the model Desktop has open and shows what the engine did, including VertiPaq Analyzer, which measures every column. The lab uses both, with a fallback for anyone who cannot install software."
+  },
+  {
+   "type": "steps",
+   "title": "Performance Analyzer in five steps",
+   "steps": [
+    {
+     "heading": "1. Open it",
+     "text": "View → Performance analyzer. The pane docks on the right."
+    },
+    {
+     "heading": "2. Start recording",
+     "text": "Click Start recording. Nothing is captured until you interact."
+    },
+    {
+     "heading": "3. Refresh visuals",
+     "text": "Click Refresh visuals to re-run every visual on the page from a cold cache."
+    },
+    {
+     "heading": "4. Read the timings",
+     "text": "Expand a visual: DAX query, Visual display, Other. Sort by duration."
+    },
+    {
+     "heading": "5. Copy or export",
+     "text": "Copy query sends the DAX to the clipboard; Export saves all timings as JSON."
+    }
+   ],
+   "notes": "The pane lives under the View ribbon. After Start recording, every interaction, a slicer click, a cross-highlight, or the Refresh visuals button, logs one entry per visual with the total duration in milliseconds. Expand an entry to see three parts. DAX query is the time the engine took to answer; this is what you fix with model and measure changes. Visual display is the time to draw the result; fix it with fewer rows and simpler visuals. Other is mostly waiting: visuals run in parallel but not all at once, so a visual may be queued behind others, and on a page with many visuals the Other time grows. Always use Refresh visuals rather than re-clicking a slicer for your baseline, because repeating the identical query returns from cache. Copy query gives you the exact DAX the visual sent, ready to paste into DAX Studio or DAX query view. Export produces a JSON file you keep as your before snapshot."
+  },
+  {
+   "type": "demo",
+   "title": "Recording the Module 8 analytics page",
+   "steps": [
+    "Open Meridian-L2-M08.pbix on Marcus's analytics page",
+    "View → Performance analyzer → Start recording",
+    "Click Refresh visuals and wait for every spinner to stop",
+    "Sort by duration; expand the decomposition tree entry",
+    "Expand the key influencers entry and compare DAX query vs Visual display",
+    "Click Copy query on the slowest visual and paste into DAX query view",
+    "Export the JSON and open it to show the structure"
+   ],
+   "watch_for": [
+    "DAX query time is small for cards and large for AI visuals",
+    "Visual display dominates for the decomposition tree",
+    "Other is non-zero even for trivial visuals: queueing",
+    "Running Refresh visuals twice gives faster second numbers: cache"
+   ],
+   "notes": "Do this live on the Module 8 file. The point is to make the three timing categories concrete before students see them in their own lab. The decomposition tree and key influencers visuals are good examples because their render cost is high relative to their query cost, which is the opposite of what students expect. When you paste the copied query into DAX query view, point out the SUMMARIZECOLUMNS shape from Module 3 and the __DS0FilterTable variables the visual generates for slicers. Run Refresh visuals a second time and show that times drop; explain that the engine caches identical storage engine requests, so a fair comparison always needs the cache cleared, which DAX Studio can do explicitly and which Refresh visuals approximates in Desktop."
+  },
+  {
+   "type": "cards",
+   "title": "DAX Studio: what each window tells you",
+   "cards": [
+    {
+     "icon": "FaPlug",
+     "heading": "Connect",
+     "text": "External Tools ribbon → DAX Studio connects to the model Desktop has open (a local Analysis Services instance)."
+    },
+    {
+     "icon": "FaClock",
+     "heading": "Server Timings",
+     "text": "Total ms, Formula Engine ms, Storage Engine ms, number of SE queries, and the xmSQL text of each."
+    },
+    {
+     "icon": "FaBolt",
+     "heading": "SE queries",
+     "text": "Few, fast, parallel scans are good. Hundreds of small scans mean the FE is calling the SE in a loop."
+    },
+    {
+     "icon": "FaExclamationTriangle",
+     "heading": "CallbackDataID",
+     "text": "The SE had to ask the FE to evaluate an expression per row. Slower and not cached. Common with IF inside SUMX."
+    },
+    {
+     "icon": "FaRoute",
+     "heading": "Query plans",
+     "text": "Logical and physical plans. Count the rows flowing through each operator; big numbers high up are the problem."
+    },
+    {
+     "icon": "FaMemory",
+     "heading": "VertiPaq Analyzer",
+     "text": "Advanced → View Metrics: size, cardinality, dictionary and hierarchy size for every table and column."
+    }
+   ],
+   "notes": "DAX Studio appears in Desktop's External Tools ribbon once installed and connects automatically to the open model, which is a hidden local instance of Analysis Services. Paste a query from Performance Analyzer, switch on Server Timings and Query Plan in the ribbon, clear the cache, and run. Server Timings is the window you will live in. Total duration splits into Formula Engine, the single-threaded part that handles logic the storage engine cannot, and Storage Engine, the multi-threaded part that scans compressed columns. A healthy query spends most time in the SE with a handful of SE queries. Two red flags: a very high SE query count, which means a loop, and CallbackDataID in the xmSQL, which means the SE paused to ask the FE for help on every row. Query plans are an advanced topic; today we only read them at a glance, looking for the largest row counts. VertiPaq Analyzer, under Advanced, exports the metrics you use in Part B of the lab."
+  },
+  {
+   "type": "code",
+   "title": "Reading an xmSQL fragment",
+   "language": "SQL",
+   "code": "-- Storage Engine query for  SUM ( Sales[LineTotal] ) by Category\nSELECT\n    'Products'[Category],\n    SUM ( 'Sales'[LineTotal] )\nFROM 'Sales'\n    LEFT OUTER JOIN 'Products'\n        ON 'Sales'[ProductID] = 'Products'[ProductID];\n\n-- The same after  SUMX ( Sales, IF ( Sales[Discount] > 0, ... ) )\nSELECT\n    'Products'[Category],\n    SUM ( [CallbackDataID ( IF ( Sales[Discount] > 0, ... ) )] )\nFROM 'Sales' ...;",
+   "explain": [
+    "xmSQL is the pseudo-SQL DAX Studio shows for each SE request",
+    "One SELECT with a JOIN and a SUM is the ideal shape",
+    "CallbackDataID means the SE calls back to the FE per row",
+    "The callback result is not cached between runs"
+   ],
+   "caption": "Simplified; real xmSQL shows table and column internal IDs and row estimates.",
+   "notes": "You do not write xmSQL; you read it. DAX Studio shows a simplified SQL-like text for every storage engine request so you can see what the engine actually scanned. The first fragment is what a plain SUM grouped by Category produces: one scan of Sales, joined to Products, grouped and summed inside the storage engine, multi-threaded and cached. The second is what happens when a measure iterates Sales with an IF inside SUMX. The storage engine cannot evaluate IF, so it wraps the expression in a CallbackDataID and asks the formula engine for each row's value. That is slower, single-threaded on the FE side, and, importantly, the result cannot be stored in the SE cache, so the measure is slow every time. The fix in the lab replaces the IF with a filter argument in CALCULATE, which turns the second shape back into the first with a WHERE clause."
+  },
+  {
+   "type": "compare",
+   "title": "Formula engine versus storage engine",
+   "left_heading": "Formula engine (FE)",
+   "right_heading": "Storage engine (SE)",
+   "rows": [
+    [
+     "Threads",
+     "Single-threaded",
+     "Multi-threaded, one core per segment"
+    ],
+    [
+     "Understands",
+     "All of DAX",
+     "Simple scans, filters, joins, SUM/MIN/MAX/COUNT"
+    ],
+    [
+     "Cache",
+     "No cache",
+     "Caches identical requests for the session"
+    ],
+    [
+     "Good sign",
+     "Low FE ms",
+     "Few SE queries, most of the total time"
+    ],
+    [
+     "Bad sign",
+     "FE ms dominates; many rows materialised",
+     "Hundreds of SE queries or CallbackDataID"
+    ],
+    [
+     "Your lever",
+     "Rewrite measures to push work to the SE",
+     "Reduce cardinality; use boolean filters"
+    ]
+   ],
+   "notes": "The split between formula engine and storage engine is how experts think about DAX performance, and it is simpler than it sounds. The storage engine is fast but limited: it can scan, filter, join and do simple aggregations over compressed columns, in parallel, with a cache. The formula engine can do anything DAX can express but does it on one thread and must first receive data from the SE as an uncompressed table in memory, called a datacache. Fast measures express as much as possible in terms the SE understands, so that the FE receives a small result and has little left to do. Slow measures force the FE either to pull large datacaches, visible as high row counts in the query plan, or to be called back per row. In the lab you will compare two versions of the same measure and watch the SE query count fall from hundreds to a handful."
+  },
+  {
+   "type": "quiz",
+   "question": "In DAX Studio Server Timings, a measure shows 412 SE queries and the xmSQL contains CallbackDataID. What does that most likely mean?",
+   "options": [
+    "The model has too many relationships",
+    "The storage engine is doing all the work efficiently",
+    "The formula engine is being called in a loop or per row; rewrite the measure",
+    "The cache was not cleared before running"
+   ],
+   "answer": 2,
+   "explanation": "Many SE queries plus CallbackDataID indicate the FE is driving row-by-row or per-item work the SE cannot do alone. Restructure the measure so the SE can filter and aggregate in one scan.",
+   "notes": "The signature of a looping measure is a high storage engine query count, and CallbackDataID is the signature of row-level expressions the SE cannot evaluate. Both point at the measure, not the relationships. Option four is a plausible distractor: an uncleared cache makes times look faster, not slower, and does not change the query count. Ask students which anti-pattern from the next section they would expect to find in such a measure: nested iterators or IF inside an iterator are the usual culprits."
+  },
+  {
+   "type": "section",
+   "number": 4,
+   "title": "Faster DAX",
+   "kicker": "Six anti-patterns, six fixes, identical results",
+   "notes": "This is the heart of the lab. Every measure here returns exactly the same number as its fix; only the work the engine does differs. That matters for two reasons. First, correctness is never the trade: a faster wrong number is worthless. Second, a measure that gives the right answer on a 169,502-row table in Desktop can still be the one that times out at ten million rows in the Service."
+  },
+  {
+   "type": "compare",
+   "title": "Anti-pattern and fix",
+   "left_heading": "Slow pattern",
+   "right_heading": "Fix (same result)",
+   "rows": [
+    [
+     "Table filter",
+     "SUMX ( FILTER ( Sales, RELATED ( Stores[Channel] ) = \"Online\" ), ... )",
+     "CALCULATE ( [Total Revenue], Stores[Channel] = \"Online\" )"
+    ],
+    [
+     "Nested iterators",
+     "MAXX ( Products, SUMX ( FILTER ( Sales, ... = Products[ProductID] ), ... ) )",
+     "MAXX ( VALUES ( Products[ProductID] ), [Total Revenue] )"
+    ],
+    [
+     "IF inside SUMX",
+     "SUMX ( Sales, IF ( Sales[Discount] > 0, Sales[LineTotal], 0 ) )",
+     "CALCULATE ( [Total Revenue], Sales[Discount] > 0 )"
+    ],
+    [
+     "Repeated SUM",
+     "IF ( SUM ( x ) = 0, 0, ( SUM ( x ) - SUM ( y ) ) / SUM ( x ) )",
+     "DIVIDE ( [Gross Margin], [Total Revenue] )"
+    ],
+    [
+     "Per-row CALCULATE",
+     "AVERAGEX ( VALUES ( Sales[OrderID] ), SUMX ( FILTER ( Sales, ... ), ... ) )",
+     "AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] )"
+    ],
+    [
+     "Count via table",
+     "COUNTROWS ( SUMMARIZE ( Sales, Sales[CustomerID] ) )",
+     "DISTINCTCOUNT ( Sales[CustomerID] )"
+    ]
+   ],
+   "notes": "Six rows, six measures you will paste into the lab file in their slow form and then replace. Row one: FILTER over the whole fact with RELATED forces a row-by-row scan and materialises the matching rows; a boolean filter on the dimension column becomes a simple WHERE clause in the storage engine. Row two: iterating Products and, for each product, filtering all of Sales is a nested loop; using the measure inside the outer iterator relies on context transition and the SE does one grouped scan. Row three is the CallbackDataID case from the xmSQL slide. Row four is less about speed than hygiene: three separate SUMs of the same column may be evaluated more than once and the zero check belongs in DIVIDE. Row five is nested iteration again, disguised as an average per order. Row six is the mild one: SUMMARIZE then COUNTROWS works and is often optimised to the same plan as DISTINCTCOUNT, but DISTINCTCOUNT states the intent and lets the engine choose; we include it so students learn to tell a real problem from a stylistic one."
+  },
+  {
+   "type": "code",
+   "title": "Worked example: top product revenue",
+   "language": "DAX",
+   "code": "-- Slow: for each of 343 products, scan the whole Sales table\nBad Top Product Revenue =\nMAXX (\n    Products,\n    SUMX (\n        FILTER ( Sales, Sales[ProductID] = Products[ProductID] ),\n        Sales[LineTotal]\n    )\n)\n\n-- Fast: one grouped scan, then take the maximum\nTop Product Revenue =\nMAXX ( VALUES ( Products[ProductID] ), [Total Revenue] )",
+   "explain": [
+    "Both return $803,626.14 (Expedition Paddle 330)",
+    "The slow version compares every Sales row to every product",
+    "[Total Revenue] inside MAXX uses context transition per product",
+    "The SE answers it with a single GROUP BY ProductID scan"
+   ],
+   "caption": "In the lab you compare these two in DAX Studio Server Timings.",
+   "notes": "Walk through the slow version slowly. MAXX iterates the 343 rows of Products. For each one, FILTER iterates all 169,502 rows of Sales comparing ProductID to the current product. That is 58 million comparisons in principle, and although the engine is clever enough to avoid some of it, the query plan still shows Sales being materialised and the formula engine doing the matching. The fast version iterates the same 343 products but calls the measure Total Revenue, which contains an implicit CALCULATE. Context transition turns the current product into a filter, and the storage engine answers all 343 values with one scan grouped by ProductID. Same number, 803,626.14 for the Expedition Paddle 330 from the reference numbers. In Part D of the lab you run both in DAX Studio and compare the SE query counts and the formula engine time."
+  },
+  {
+   "type": "bullets",
+   "title": "Patterns that hurt beyond the measure",
+   "bullets": [
+    "DISTINCTCOUNT on a huge column (OrderLineID, Email) is among the costliest SE operations",
+    "SELECTEDVALUE or a measure inside a large iterator re-runs per row; put it in a VAR first",
+    "Bi-directional relationships multiply filter paths; keep single direction (Module 1)",
+    "Native many-to-many relationships block some SE optimisations; prefer a bridge table",
+    "Measure chains are fine, until an iterator sits somewhere in the chain",
+    "Use VAR to compute once what you use twice; a VAR is evaluated at most once"
+   ],
+   "notes": "Not every performance problem lives inside one measure. DISTINCTCOUNT is correct and usually fast, but on a column with a hundred thousand distinct values it forces the storage engine to build a large hash and is often the slowest thing on a page; counting orders is fine, counting order lines is pointless because COUNTROWS gives the same answer cheaper. Anything that does not change per row, SELECTEDVALUE of a slicer, a measure total, a date, should be computed once into a VAR before the iterator starts. Bi-directional relationships and many-to-many are model-level choices from Module 1 that have a performance cost on every query, not just on the one you are tuning, because the engine must consider more filter paths. Finally, measure chains are a strength of DAX, but when a chain is called from inside an iterator, each level is evaluated per row; flatten with a VAR or move the iterator outward."
+  },
+  {
+   "type": "big_idea",
+   "text": "Tell the storage engine what to filter and aggregate. Keep the formula engine for what only it can do.",
+   "attribution": "The one-sentence version of DAX performance",
+   "notes": "Pause on this. Every fix on the compare slide is the same move: replace a row-by-row expression the formula engine must evaluate with a filter or aggregation the storage engine can execute in one parallel scan. Boolean filters, measures inside iterators, DIVIDE, DISTINCTCOUNT on the right column and VARs are all ways of saying the same thing to the engine. When students meet a slow measure they have not seen before, this sentence is the question to ask: what here is the formula engine being forced to do per row, and how could the storage engine do it instead?"
+  },
+  {
+   "type": "quiz",
+   "question": "Lena's measure is SUMX ( Sales, IF ( Sales[Discount] > 0, Sales[LineTotal], 0 ) ). It returns $25,574,280.16 correctly but is slow. Which rewrite keeps the result and removes the CallbackDataID?",
+   "options": [
+    "SUMX ( FILTER ( Sales, Sales[Discount] > 0 ), Sales[LineTotal] )",
+    "CALCULATE ( SUM ( Sales[LineTotal] ), Sales[Discount] > 0 )",
+    "SUM ( Sales[LineTotal] ) * ( 1 - AVERAGE ( Sales[Discount] ) )",
+    "IF ( SUM ( Sales[Discount] ) > 0, SUM ( Sales[LineTotal] ), 0 )"
+   ],
+   "answer": 1,
+   "explanation": "A boolean filter argument in CALCULATE becomes a WHERE clause the storage engine applies in one scan. Options three and four compute a different number; option one is correct but still iterates.",
+   "notes": "Option two is the pattern from the compare slide. Option one gives the same result and is better than the IF version, but FILTER over the fact table still materialises rows for the formula engine; a boolean filter is strictly better because the storage engine applies it directly. Option three is arithmetic nonsense dressed as a shortcut, and option four returns total revenue whenever any discount exists in the filter context. The value quoted, 25,574,280.16, is the lab's checkpoint for discounted revenue and was computed in Python as the sum of LineTotal over the 91,627 lines with Discount greater than zero."
+  },
+  {
+   "type": "section",
+   "number": 5,
+   "title": "Faster reports and models",
+   "kicker": "The settings and habits that fix the render clock and prepare for scale",
+   "notes": "The last content section moves outward from the measure to the page and the model. Most of these are quick wins: a setting, a button, a deletion. A few are previews of Level 3 topics, aggregations, storage modes and incremental refresh, which you should recognise by name after today even though you will build them later. Keep the pace brisk here: students will apply most of these in Part E of the lab and the capstone's performance budget."
+  },
+  {
+   "type": "cards",
+   "title": "Visual-level tips",
+   "cards": [
+    {
+     "icon": "FaChartBar",
+     "heading": "Fewer visuals",
+     "text": "Each visual is a query plus a render. Aim for 6–8 per page; combine cards into one multi-row or new card visual."
+    },
+    {
+     "icon": "FaTable",
+     "heading": "No 100k-row tables",
+     "text": "A table of every order line is a data export, not a report. Give a drillthrough page or Analyze in Excel instead."
+    },
+    {
+     "icon": "FaFilter",
+     "heading": "Slicer defaults",
+     "text": "Default a date slicer to the current year. Fewer rows scanned on first load and a faster first impression."
+    },
+    {
+     "icon": "FaEye",
+     "heading": "Tooltips and formatting",
+     "text": "Report-page tooltips run a query on hover. Limit conditional formatting rules; each one is another measure evaluation."
+    }
+   ],
+   "notes": "The render clock is fixed with restraint. A page with twenty visuals sends twenty queries and paints twenty results on every interaction, and the Other time in Performance Analyzer grows because visuals queue behind each other. Six to eight well-chosen visuals almost always beat twenty. The hundred-thousand-row table is the most common offence at Meridian and in the lab: it is slow to query because it needs every column, slow to render because of scrolling virtualisation, and nobody reads it. Replace it with a drillthrough page scoped to one order, or point power users at Analyze in Excel. Slicer defaults matter because the first load of a page is the one users judge; defaulting to the current year cuts the rows scanned. Report-page tooltips and conditional formatting are hidden query multipliers: every hover and every formatting rule runs a measure."
+  },
+  {
+   "type": "two_column",
+   "title": "Report level and model level",
+   "left": {
+    "heading": "Report level",
+    "bullets": [
+     "Fewer pages; move rarely used pages to drillthrough",
+     "Options → Query reduction: disable cross-highlighting by default",
+     "Add an Apply button to slicers so one query runs instead of one per click",
+     "Avoid bi-directional cross-filtering between slicers",
+     "Hide the Filters pane items users do not need"
+    ]
+   },
+   "right": {
+    "heading": "Model level",
+    "bullets": [
+     "Star schema: one fact, single-direction relationships",
+     "Integer keys instead of text keys where you can",
+     "Remove and split columns as in Section 2",
+     "Aggregation tables: pre-summed Sales by Date, Store, Category",
+     "Storage modes: Import, DirectQuery, Dual, composite (Level 3)"
+    ]
+   },
+   "notes": "Report-level settings live under File, Options and settings, Options, Current file, Query reduction. There you can turn off cross-highlighting by default, which stops every click on one visual re-querying all the others, and add Apply buttons to slicers and to the Filters pane so that users choose several values and then run one query. In the 2024 and later releases the Apply all slicers button is available as a button type, Format, Action, Apply all slicers, and the lab adds one. Model-level advice repeats what Level 1 taught about star schemas, now with the storage reason attached: integer keys compress better and join faster than text keys, and single-direction relationships give the engine fewer paths. Aggregation tables are the big idea you will build as a stretch goal today and properly in Level 3: a small table of Sales already summed by Date, Store and Category answers most executive questions without touching the 169,502-row fact. Storage modes and composite models are Level 3, Module 3."
+  },
+  {
+   "type": "steps",
+   "title": "The Optimize ribbon",
+   "steps": [
+    {
+     "heading": "Pause visuals",
+     "text": "Stops visuals re-querying while you edit a page. Resume when the page is ready, or refresh one visual at a time."
+    },
+    {
+     "heading": "Optimization presets",
+     "text": "Query reduction sets Apply buttons and disables cross-highlighting in one click; Interactivity restores defaults."
+    },
+    {
+     "heading": "Performance analyzer",
+     "text": "A shortcut to the same pane as View → Performance analyzer."
+    },
+    {
+     "heading": "Apply all slicers",
+     "text": "Insert a button with action Apply all slicers so a page runs one query after several slicer changes."
+    }
+   ],
+   "notes": "The Optimize ribbon was added to Desktop in 2023 and gathers the performance tools in one place. Pause visuals is a developer convenience: while you are building a heavy page, every change to a visual normally re-runs its query, which is painful on DirectQuery and slow on a large import model. Pausing stops that until you resume. Optimization presets are two bundles of the query reduction settings: Query reduction turns on Apply buttons for slicers and the Filters pane and turns off cross-highlighting by default, Interactivity puts everything back. The Performance analyzer button is the same pane you already know. The Apply all slicers button, available from the Insert ribbon's Buttons gallery as well, is how the lab's Part E lets Marcus pick Region, Category and Year and then run the page once. Flag for students that ribbon labels have shifted slightly between monthly releases, so describe the location if the exact word differs."
+  },
+  {
+   "type": "cards",
+   "title": "Scaling beyond today: a Level 3 preview",
+   "cards": [
+    {
+     "icon": "FaLayerGroup",
+     "heading": "User-defined aggregations",
+     "text": "A pre-aggregated table the engine uses automatically when a query can be answered from it. Fact stays in DirectQuery or Import."
+    },
+    {
+     "icon": "FaExpand",
+     "heading": "Large semantic model format",
+     "text": "Premium/Fabric setting that lifts the size limit and stores the model like Analysis Services. Enable per model in the Service."
+    },
+    {
+     "icon": "FaHistory",
+     "heading": "Incremental refresh",
+     "text": "RangeStart/RangeEnd parameters from Module 2 become partitions; only recent partitions refresh. Fixes the refresh clock."
+    },
+    {
+     "icon": "FaServer",
+     "heading": "Storage modes",
+     "text": "Import for speed, DirectQuery for freshness, Dual for dimensions shared by both. Composite models mix them."
+    }
+   ],
+   "notes": "Four names to recognise today and build in Level 3. User-defined aggregations go one step beyond the manual aggregation table in the stretch goal: you tell Power BI how the small table maps to the big one, and the engine silently redirects any query it can answer from the small table, falling back to the detail table otherwise. Large semantic model format is a Service setting on Premium or Fabric capacities that changes how the model is stored and removes the usual size cap; it is the right choice for anything over a gigabyte and is harmless to enable. Incremental refresh is how Sam fixes a twenty-minute refresh: the RangeStart and RangeEnd parameters you added in Module 2 define partitions so that only the last few days or months are reloaded. Storage modes and composite models let a model mix an imported dimension with a DirectQuery fact. Level 3 Modules 3 and 4 build all four on the 300,000-row web sessions table."
+  },
+  {
+   "type": "lab",
+   "title": "Lab 9: The slow report",
+   "summary": "Deliberately build Marcus's heavy page with six bad measures, measure it, shrink the model, fix the DAX, and lighten the report, recording before and after at each step.",
+   "tasks": [
+    "Part A: build the heavy page (12 visuals, 169,502-row table, bad measures) and record a Performance Analyzer baseline",
+    "Part B: VertiPaq Analyzer: find the largest columns, decide on OrderLineID, fix types, compare .pbix size",
+    "Part C: replace each bad measure with its fix; re-measure and fill in the results table",
+    "Part D: DAX Studio Server Timings for Bad Top Product Revenue vs Top Product Revenue",
+    "Part E: report hygiene: remove the table, Apply all slicers, 7 visuals, Optimize preset",
+    "Stretch: a Power Query aggregation table and a measure that reads it"
+   ],
+   "duration": "90 min (Parts A–C 50 min, D–E 40 min)",
+   "deliverable": "Meridian-L2-M09.pbix",
+   "files": "snippets/bad_measures.dax, snippets/good_measures.dax",
+   "notes": "Hand off to the lab. Remind students the deliverable chains forward: Module 10 opens Meridian-L2-M09.pbix to add row-level security, so the final file must still return the reference numbers: Online revenue 21,886,208.83, average order value 465.64, 22,726 customers, margin 46.02 percent, top product 803,626.14 and discounted revenue 25,574,280.16. Students without DAX Studio can complete Part B with the Model view column statistics and the file size comparison, and Part D by reading the Performance Analyzer DAX query times instead of Server Timings; the lab says exactly how. Emphasise the results table: every part asks for a before and an after number, and the write-up at the end is what Marcus would actually receive."
+  },
+  {
+   "type": "summary",
+   "bullets": [
+    "Decide which clock is slow: refresh, query or render, before changing anything",
+    "VertiPaq cost is driven by cardinality; remove unique keys, split datetimes, prefer fixed decimal",
+    "Performance Analyzer splits DAX query from visual display; DAX Studio splits FE from SE",
+    "Push filtering and aggregation to the storage engine: boolean filters, measures in iterators, DIVIDE, VARs",
+    "Fewer visuals, no giant tables, Apply all slicers, query reduction settings",
+    "Measure, hypothesise, change one thing, re-measure"
+   ],
+   "notes": "Six takeaways. The first is diagnostic discipline: name the clock. The second is the storage model: cardinality, not row count, determines size, and the biggest columns in Meridian are the unique text keys. The third is tooling: Performance Analyzer inside Desktop for the report view, DAX Studio for the engine view, and VertiPaq Analyzer for the model view. The fourth is the one-sentence theory of DAX performance from the big idea slide. The fifth is report hygiene. The sixth is the method you follow in the lab's results table and will follow in the Level 2 capstone, which sets a performance budget for the model size and page response time."
+  },
+  {
+   "type": "resources",
+   "links": [
+    {
+     "label": "Microsoft Learn: Optimization guide for Power BI",
+     "url": "https://learn.microsoft.com/power-bi/guidance/power-bi-optimization"
+    },
+    {
+     "label": "Microsoft Learn: Use Performance Analyzer",
+     "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-performance-analyzer"
+    },
+    {
+     "label": "Microsoft Learn: Data reduction techniques for Import modeling",
+     "url": "https://learn.microsoft.com/power-bi/guidance/import-modeling-data-reduction"
+    },
+    {
+     "label": "Microsoft Learn: Optimize ribbon in Power BI Desktop",
+     "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-optimize-ribbon"
+    },
+    {
+     "label": "DAX Studio (free download and documentation)",
+     "url": "https://daxstudio.org/"
+    },
+    {
+     "label": "SQLBI: VertiPaq Analyzer",
+     "url": "https://www.sqlbi.com/tools/vertipaq-analyzer/"
+    }
+   ],
+   "notes": "The Microsoft optimization guide is the canonical checklist and maps closely to today's sections. The data reduction article expands Section 2 with the full list of techniques. DAX Studio and VertiPaq Analyzer are free downloads; the lab works without them but the Server Timings experience in Part D is worth the install. For students who want the deep version of formula engine versus storage engine, SQLBI's Optimizing DAX material goes far beyond Level 2."
+  },
+  {
+   "type": "closing",
+   "title": "Next: Module 10",
+   "text": "Security: dynamic row-level security with USERPRINCIPALNAME, hierarchy-based RLS on Employees, and testing with View as. Bring Meridian-L2-M09.pbix.",
+   "notes": "Module 10 opens the file you save today and adds row-level security for the regional managers listed in the reference numbers. Make sure your saved file still returns the reference totals and that the measures table is tidy, because security roles are tested by comparing filtered totals to the full numbers. Thank the group, point them to the resources slide, and remind anyone who skipped the DAX Studio parts that the lab's fallback steps still count as complete."
+  }
+ ]
+}

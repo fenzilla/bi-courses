@@ -1,0 +1,101 @@
+// Module 10: Security — all role filter expressions and helper measures
+// Role filters are entered in Modeling → Manage roles → (select table) → DAX editor.
+// A role filter must return TRUE/FALSE for each row of the table it is applied to.
+
+// ---------------------------------------------------------------
+// Prerequisite from Module 01 (calculated column on Employees)
+// ---------------------------------------------------------------
+Path = PATH ( Employees[EmployeeID], Employees[ManagerID] )
+
+// ---------------------------------------------------------------
+// Part A — static role "West Only", table Stores
+// ---------------------------------------------------------------
+[Region] = "West"
+
+// ---------------------------------------------------------------
+// Part B — dynamic role "Region Manager", table Stores
+// 'Security Region Access' is loaded but NOT related to anything.
+// ---------------------------------------------------------------
+VAR userRegions =
+    CALCULATETABLE (
+        VALUES ( 'Security Region Access'[Region] ),
+        'Security Region Access'[Email] = USERPRINCIPALNAME ()
+    )
+RETURN
+    IF ( "All" IN userRegions, TRUE (), Stores[Region] IN userRegions )
+
+// Diagnostic measures (hide or delete before publishing)
+Who Am I = USERPRINCIPALNAME ()
+
+My Regions =
+CONCATENATEX (
+    CALCULATETABLE (
+        VALUES ( 'Security Region Access'[Region] ),
+        'Security Region Access'[Email] = USERPRINCIPALNAME ()
+    ),
+    'Security Region Access'[Region],
+    ", "
+)
+
+// ---------------------------------------------------------------
+// Part C — hierarchy role "Store Manager"
+// ---------------------------------------------------------------
+// C1: filter on Employees (a manager sees their own subtree)
+PATHCONTAINS (
+    Employees[Path],
+    LOOKUPVALUE ( Employees[EmployeeID], Employees[Email], USERPRINCIPALNAME () )
+)
+
+// C2: filter on Stores (stores managed by anyone in my subtree)
+VAR me =
+    LOOKUPVALUE ( Employees[EmployeeID], Employees[Email], USERPRINCIPALNAME () )
+RETURN
+    Stores[StoreID]
+        IN CALCULATETABLE (
+            VALUES ( Employees[StoreID] ),
+            FILTER ( ALL ( Employees ), PATHCONTAINS ( Employees[Path], me ) )
+        )
+
+// C2 (hardened): same filter, fails closed when the email is unknown
+VAR me =
+    LOOKUPVALUE ( Employees[EmployeeID], Employees[Email], USERPRINCIPALNAME () )
+RETURN
+    IF (
+        ISBLANK ( me ),
+        FALSE (),
+        Stores[StoreID]
+            IN CALCULATETABLE (
+                VALUES ( Employees[StoreID] ),
+                FILTER ( ALL ( Employees ), PATHCONTAINS ( Employees[Path], me ) )
+            )
+    )
+
+// ---------------------------------------------------------------
+// Part D — role "Executive": no table filters at all.
+// (Nothing to paste. The role exists so that Viewers can be granted
+//  unrestricted access explicitly, and so that OR-union across roles works.)
+// ---------------------------------------------------------------
+
+// ---------------------------------------------------------------
+// Part E — column masking measure (poor man's OLS)
+// Shows the real email only when the user is in the Executive
+// region ("All") of the security table; otherwise masks it.
+// ---------------------------------------------------------------
+Customer Email (masked) =
+VAR isExec =
+    "All"
+        IN CALCULATETABLE (
+            VALUES ( 'Security Region Access'[Region] ),
+            'Security Region Access'[Email] = USERPRINCIPALNAME ()
+        )
+VAR email =
+    SELECTEDVALUE ( Customers[Email] )
+RETURN
+    IF ( isExec, email, LEFT ( email, 2 ) & "*****@" & "masked" )
+
+// ---------------------------------------------------------------
+// Stretch — verify that fact tables are filtered through Stores
+// (both measures already exist from Module 01; create only if rejoining)
+// ---------------------------------------------------------------
+Target Revenue = SUM ( Targets[TargetRevenue] )
+Return Count = COUNTROWS ( Returns )

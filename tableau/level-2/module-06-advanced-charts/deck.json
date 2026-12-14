@@ -1,0 +1,724 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 2,
+  "module": 6,
+  "title": "Advanced chart types",
+  "subtitle": "Bump, slope, waterfall, Pareto, Gantt, bullet, donut, lollipop, sparklines, KPI tiles, calendars, trellis and Sankey, and when each one earns its place",
+  "icon": "FaChartLine",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 6. Modules 3 to 5 gave you the two calculation engines that advanced Tableau charts run on: Level of Detail expressions and table calculations. Today we spend those skills on charts. None of the charts in this module is a separate chart type in Tableau. Each one is an ordinary bar, line, circle, square or Gantt mark arranged with a specific recipe of shelves, marks cards, dual axes and calculations. That is the point of the lecture: once you see the recipe, you can rebuild any of them from memory and, more importantly, you can decide when the plain bar chart was the better answer. Every example uses the Meridian data you already have in Meridian-L2-M05.twbx, and the lab asks you to build eight of these charts for Dana, Marcus, Priya, Tomás and Lena."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Why a chart has to earn its place",
+        "Ranking and change: bump, slope, waterfall",
+        "Part-to-whole and target: Pareto, bullet, donut, lollipop, barbell",
+        "Dense and small: Gantt, sparklines, KPI tiles, calendar, distributions",
+        "Many at once: trellis with INDEX math, Sankey basics",
+        "Lab 6: eight charts for the Meridian leadership team"
+      ],
+      "notes": "Six parts, about sixty to seventy minutes of lecture. We start with a two-minute rule for choosing charts, because the rest of the module is a catalogue and a catalogue without a selection rule produces dashboards full of donuts. Then four technical sections. Each chart gets the same treatment: the business question it answers, the recipe in terms of shelves, marks and calculations, and the situation where you should not use it. Four short quizzes punctuate the sections. The lab has you build eight sheets plus three stretch charts, and the file you save becomes the starting point for Module 7, where these charts become interactive with sets and parameter actions."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Ranking and change over time",
+      "kicker": "Bump, slope and waterfall: three ways to show how a position or a total moved",
+      "notes": "Section one covers three charts that all answer a change question. A bump chart shows how ranks shuffle across many periods. A slope chart shows how values moved between exactly two periods. A waterfall shows how a series of increments adds up to a total. All three rely on table calculations from Module 5, which is why this module follows that one. Before the charts, one slide on the rule we use all day: a chart earns its place by answering a question faster or more honestly than a sorted bar chart or a text table would. Keep that bar in mind for every recipe that follows."
+    },
+    {
+      "type": "bullets",
+      "title": "When does a chart earn its place?",
+      "bullets": [
+        "Start from the question, not the chart gallery",
+        "The baseline is a sorted bar chart or a text table",
+        "A fancier chart must beat the baseline on speed or honesty",
+        "Every extra encoding (dual axis, size, path) costs the reader attention",
+        "Trick charts (donut, Sankey) need a stakeholder who asked for exactly that",
+        "Say in one sentence what the chart shows; if you cannot, change the chart"
+      ],
+      "callout": {
+        "heading": "The Meridian test",
+        "text": "Would Dana understand this in the three seconds she gives a slide? If not, it goes in an appendix or back to a bar chart.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "This slide is the selection rule for the whole module. Tableau can draw almost anything, and Level 2 students are exactly the people who start drawing everything. The baseline for any comparison is a sorted bar chart; the baseline for any exact lookup is a text table. A chart from today's catalogue has to beat that baseline either on speed, meaning the reader sees the answer faster, or on honesty, meaning it shows a pattern the baseline hides, such as a rank reversal or a cumulative total. Every additional encoding costs attention, so a dual axis with size and path has to pay for itself. The callout is the practical test we will use in the lab: Dana Whitfield gives a slide three seconds. Keep this slide in mind when a stakeholder asks for a donut."
+    },
+    {
+      "type": "cards",
+      "title": "Bump chart: how did the ranks move?",
+      "cards": [
+        {
+          "icon": "FaQuestionCircle",
+          "heading": "Question",
+          "text": "Which categories climbed or fell in the ranking year over year? Rank, not value, is the message."
+        },
+        {
+          "icon": "FaListOl",
+          "heading": "Recipe",
+          "text": "Columns: YEAR(Order Date). Rows: RANK_DENSE(SUM([Line Total])) computed by Category. Color: Category. Line + Circle dual axis."
+        },
+        {
+          "icon": "FaExchangeAlt",
+          "heading": "Reversed axis",
+          "text": "Edit Axis → Scale → Reversed, so rank 1 sits at the top. Synchronize the dual axis and hide the right header."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Not when",
+          "text": "Few periods (use a slope chart), many items (spaghetti), or when the size of the gap matters more than the order."
+        }
+      ],
+      "notes": "The bump chart answers a rank question: who overtook whom. At Meridian the obvious case is category rank by year. Water Sports is rank one every year and Accessories is rank seven every year; the interest is in the middle, where Footwear and Hiking swap fifth and sixth place and Apparel drops from fourth to sixth in 2026. The recipe: a discrete year on Columns, a rank table calculation on Rows, Category on Color, then duplicate the rank pill, make it a dual axis, set the second marks card to Circle and synchronize. The axis must be reversed so rank one appears at the top; find that in Edit Axis under Scale. Do not use a bump chart with only two periods, with more than about ten lines, or when the stakeholder cares about the size of the gap rather than the order."
+    },
+    {
+      "type": "steps",
+      "title": "Slope chart: two periods, one line each",
+      "steps": [
+        {
+          "heading": "Filter to two periods",
+          "text": "YEAR(Order Date) on Columns, discrete, filtered to 2024 and 2025 only."
+        },
+        {
+          "heading": "Measure on Rows",
+          "text": "SUM(Line Total). Marks: Line. Color: Region. One line per region."
+        },
+        {
+          "heading": "Label the ends",
+          "text": "Drop Region and SUM(Line Total) on Label; Label → Marks to Label → Line Ends."
+        },
+        {
+          "heading": "Strip the chrome",
+          "text": "Hide the axis, remove gridlines, widen the view. The slopes are the message."
+        },
+        {
+          "heading": "Read it",
+          "text": "Steep up: Online +18.83%, East +19.47%. Nearly flat: Central +2.47%, Mountain +2.37%."
+        }
+      ],
+      "notes": "The slope chart is the bump chart's quieter cousin: exactly two periods, raw values instead of ranks, one line per item. It answers the question which items grew most between then and now while keeping absolute size visible. In the lab you compare region revenue 2024 to 2025. Online climbs from 4.54 million to 5.39 million and East from 1.76 to 2.10 million, both near nineteen percent growth, while Central and Mountain barely move at about two and a half percent. Those slopes make the story obvious in a way a grouped bar chart does not. The recipe is simple: discrete year on Columns filtered to two values, the measure on Rows, Line marks, Region on Color. The craft is in labelling the line ends and removing the axis so the eye reads slope, not position. Do not use a slope chart for more than two periods; that is a line chart."
+    },
+    {
+      "type": "code",
+      "title": "Waterfall: the two calculations",
+      "language": "Tableau",
+      "code": "// Running total of monthly revenue (Quick Table Calc: Running Total)\nRUNNING_SUM(SUM([Line Total]))\n\n// Month-over-month change (Quick Table Calc: Difference)\nZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1)\n\n// Size of the Gantt bar: the NEGATIVE of the change\n-[Change]\n\n// Color by sign\nIF [Change] >= 0 THEN \"Up\" ELSE \"Down\" END",
+      "explain": [
+        "The Gantt bar starts at the running total and extends by Size",
+        "A negative size draws the bar back down to the previous total",
+        "Change uses LOOKUP(-1) exactly as in Module 5",
+        "Running total for the whole year ends at $11,815,659.61"
+      ],
+      "caption": "Compute Using for all three table calcs: Table (across), along Month of Order Date.",
+      "notes": "A waterfall is a Gantt bar chart on top of a running total. The Gantt mark starts at the value on the axis and extends by whatever is on Size. If Rows holds the running sum, each bar's top edge is this month's cumulative total. We want the bar to reach down to last month's cumulative total, which is exactly this month's change lower, so Size is the negative of the change. That minus sign confuses everyone the first time; say it out loud: Gantt draws from the axis value in the direction of Size, and we need to draw backwards. The change itself is the Module 5 LOOKUP difference, and the sign-based color field turns ups blue and downs orange. The lab builds two versions: one where each bar is a month's revenue, so the running total ends at the 2025 revenue of 11,815,659.61, and one of month-over-month changes."
+    },
+    {
+      "type": "steps",
+      "title": "Waterfall recipe",
+      "steps": [
+        {
+          "heading": "Columns",
+          "text": "MONTH(Order Date), discrete, filtered to 2025."
+        },
+        {
+          "heading": "Rows",
+          "text": "SUM(Line Total) → Quick Table Calculation → Running Total."
+        },
+        {
+          "heading": "Marks",
+          "text": "Change the mark type to Gantt Bar."
+        },
+        {
+          "heading": "Size",
+          "text": "Drag the -[Change] field (or -SUM([Line Total]) for a contribution waterfall) to Size."
+        },
+        {
+          "heading": "Color + total",
+          "text": "Color by sign. Analysis → Totals → Show Row Grand Totals for the final bar."
+        }
+      ],
+      "notes": "Here is the full click path. Discrete month on Columns, filtered to one year. The measure on Rows converted to a running total with the quick table calculation. Mark type Gantt Bar. The negative change on Size. Color by the sign field. Finally, Analysis, Totals, Show Row Grand Totals adds a bar at the right for the full-year total; because the grand total has no previous value its running sum equals its own sum, so the bar runs from zero to the year total, which is what a waterfall convention expects. When should you not build one? When the increments do not sum to a meaningful total, for example a list of unrelated stores, or when there are more than about fifteen steps. A waterfall of 343 products is noise. For those cases use a sorted bar chart or a Pareto, which is next."
+    },
+    {
+      "type": "quiz",
+      "question": "In a Tableau waterfall built on a running total with Gantt Bar marks, why is Size set to the negative of the change?",
+      "options": [
+        "Because table calculations return negative numbers by default",
+        "Because the Gantt bar extends from the axis value in the direction of Size, and we need it to reach back to the previous total",
+        "Because reversing the axis flips the sign",
+        "Because RUNNING_SUM requires a negative second argument"
+      ],
+      "answer": 1,
+      "explanation": "The running total puts the top of each bar at this month's cumulative value; a negative Size draws the bar back down (or up for a negative change) to last month's cumulative value.",
+      "notes": "Give students thirty seconds. The right answer restates the Gantt mechanic: the mark begins at the Rows value and extends by Size. The distractors are plausible misreadings. Table calcs do not return negatives by default, reversing an axis changes display not sign, and RUNNING_SUM takes a single expression. If many students pick option C, revisit the reversed-axis slide from the bump chart and make the distinction between how an axis is drawn and what a mark's size means."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Part-to-whole and target",
+      "kicker": "Pareto, bullet, donut, lollipop and barbell: showing share, attainment and comparison",
+      "notes": "Section two covers charts that compare a part to a whole or an actual to a target. The Pareto curve is the serious analytical one and the bullet graph is the serious operational one; both appear in the lab. The donut is a stakeholder favourite that we teach so you can build it well and argue against it when appropriate. Lollipop and barbell charts are bar-chart variants that reduce ink. Technically this section is about dual axes: almost every recipe here puts two measures on the same shelf, sets Dual Axis, synchronizes, and gives each marks card a different mark type."
+    },
+    {
+      "type": "steps",
+      "title": "Pareto: which products make 80% of revenue?",
+      "steps": [
+        {
+          "heading": "Bars",
+          "text": "Columns: Product ID sorted descending by SUM(Line Total), Product Name on Detail (343 bars). Rows: SUM(Line Total). Marks: Bar."
+        },
+        {
+          "heading": "Cumulative %",
+          "text": "Duplicate the Rows pill → Quick Table Calc → Running Total → Edit → Add Secondary Calculation → Percent of Total."
+        },
+        {
+          "heading": "Dual axis",
+          "text": "Dual Axis on the second pill; set its marks card to Line. Do not synchronize: the scales differ."
+        },
+        {
+          "heading": "Reference lines",
+          "text": "Analytics pane → Reference Line → Constant 0.8 on the % axis; Constant 0.2 on a % of products axis."
+        },
+        {
+          "heading": "Read the answer",
+          "text": "172 of 343 products (50.15%) reach 80% of revenue. Meridian's tail is fat."
+        }
+      ],
+      "notes": "You met the Pareto curve in Module 5 as a nested table calculation exercise; here we finish it as a chart. The question is concentration: how many products does it take to reach eighty percent of revenue? The bars are products sorted by revenue, one per Product ID (two pairs of products share a name, so by Product Name you would get 341 bars and reach 80% at the 171st); the line is the running total of revenue as a percent of total, which is a primary Running Total with a secondary Percent of Total. Dual axis, line mark, and this is one of the rare cases where you deliberately do not synchronize, because dollars and percent share no scale. Reference lines at eighty percent on the cumulative axis and twenty percent on the product-count axis frame the classic 80/20 claim. For Meridian the answer is 172 of 343 products, half the catalogue, so the 80/20 rule does not hold and Tomás should hear that plainly. Do not use a Pareto when the items are not naturally ranked, or with fewer than about twenty items."
+    },
+    {
+      "type": "code",
+      "title": "Pareto: making the x-axis a percent of products",
+      "language": "Tableau",
+      "code": "// Cumulative % of revenue (what the quick table calc generates)\nRUNNING_SUM(SUM([Line Total])) / TOTAL(SUM([Line Total]))\n\n// % of products so far: position divided by count of marks\nINDEX() / SIZE()\n\n// Both compute along Product Name (Table across)\n// Put INDEX()/SIZE() on Columns as a continuous field,\n// Product Name moves to Detail, and the axis runs 0 to 100%",
+      "explain": [
+        "INDEX() is the mark's position in the sorted order",
+        "SIZE() is the number of marks in the partition: 343",
+        "Dropping Product Name to Detail keeps one mark per product",
+        "Now 0.2 on the x-axis means the top 20% of products"
+      ],
+      "notes": "The textbook Pareto has percent of items on the x-axis, not item names, so that the 80/20 reference lines cross on a square chart. Tableau does not have a percent-of-items axis, but two Module 5 functions give you one. INDEX returns the position of each mark in the compute-along order and SIZE returns how many marks there are, so INDEX divided by SIZE is the fraction of products seen so far. Put that on Columns as a continuous table calculation, move Product Name from Columns to Detail so there is still one mark per product, and both calculations compute along Product Name. For Meridian the top twenty percent of products, 69 of them, deliver only fifty percent of revenue, and you need half the catalogue to reach eighty percent. Both facts are visible as where the curve crosses the two reference lines."
+    },
+    {
+      "type": "steps",
+      "title": "Bullet graph: actual against a target band",
+      "steps": [
+        {
+          "heading": "Bar",
+          "text": "Rows: Store Name. Columns: SUM(Line Total). Filter Year 2025 so both facts are filtered."
+        },
+        {
+          "heading": "Target on Detail",
+          "text": "Drag SUM(Target Revenue) from Targets onto Detail so the Analytics pane can see it."
+        },
+        {
+          "heading": "Reference line",
+          "text": "Analytics → Reference Line → Per Cell → Value SUM(Target Revenue). The tick is the target."
+        },
+        {
+          "heading": "Distribution",
+          "text": "Analytics → Distribution Band → Per Cell → Percentages 60, 80, 100 of SUM(Target Revenue). Fill below."
+        },
+        {
+          "heading": "Or Show Me",
+          "text": "Select Store Name, Line Total, Target Revenue → Show Me → bullet graph. Right-click axis → Swap Reference Line Fields if the roles are reversed."
+        }
+      ],
+      "notes": "The bullet graph is a bar chart with a target. Marcus runs store performance on it: each store's 2025 revenue as a bar, its 2025 target as a vertical tick, and shaded bands at sixty, eighty and one hundred percent of target behind the bar. Because Sales and Targets are different facts at different grains, the year filter must reach both; in the Module 1 model the shared Dates table does that. The recipe uses two items from the Analytics pane: a reference line per cell at the target, and a distribution band per cell at percentages of the target. Show Me can build the same thing when you select one dimension and two measures, but it guesses which measure is the bar; the right-click option Swap Reference Line Fields fixes that. The lab result: no Meridian store hit its 2025 target; Salt Lake City leads at 97.53 percent and Portland, which opened in June 2025 but carries a full-year target, sits at 54.17 percent."
+    },
+    {
+      "type": "code",
+      "title": "Donut: two pies on a dual axis, and why it is a trick",
+      "language": "Tableau",
+      "code": "// Rows: two copies of a constant so both pies share a position\nMIN(0)\nMIN(0)      // duplicate, then Dual Axis\n\n// Marks card 1 (outer pie): Pie, Color = Channel,\n//   Angle = SUM([Line Total]), Size larger\n// Marks card 2 (inner pie): Pie, no Color (white),\n//   Size smaller, Label = SUM([Line Total])\n\n// Share label: Online = 43.24% of all-years revenue",
+      "explain": [
+        "A pie mark has no axis, so we invent one with MIN(0)",
+        "Any constant works; MIN(1) over MIN(0) is the same idea",
+        "The inner pie only hides the centre of the outer one",
+        "It is a trick: Tableau has no donut mark type"
+      ],
+      "caption": "Synchronize axes, hide the headers, then format the inner pie's color to the background.",
+      "notes": "Stakeholders ask for donuts, so you should know the trick and be honest that it is one. Tableau has pie marks but no donut mark, and a pie has no axis to dual on. The workaround puts a constant aggregate, MIN(0), on Rows twice. Because both pills are the same constant they land on the same point, and a dual axis stacks the two marks cards exactly on top of each other. The first card is the real pie: Channel on Color, revenue on Angle. The second card is a smaller pie with no color, formatted white, with the total on Label; it simply covers the centre. Nothing analytical happens on the second axis, which is why we call it a trick rather than a technique. The honest use is a single part-to-whole with two or three slices, like Online at 43.24 percent of revenue versus Store. Never use a donut for seven categories or for change over time."
+    },
+    {
+      "type": "compare",
+      "title": "Lollipop vs barbell (DNA)",
+      "left_heading": "Lollipop",
+      "right_heading": "Barbell / DNA",
+      "rows": [
+        [
+          "Question",
+          "How do items rank on one measure, with less ink than bars?",
+          "How far apart are two values per item (2024 vs 2025)?"
+        ],
+        [
+          "Shelves",
+          "Rows: Subcategory. Columns: SUM(Line Total) twice → Dual Axis, synchronized",
+          "Rows: Region. Columns: Measure Values (two measures); Measure Names on Color"
+        ],
+        [
+          "Marks",
+          "Card 1: Bar, thin size. Card 2: Circle at the bar end",
+          "Card 1: Circle. Card 2 (duplicate axis): Line with Measure Names on Path"
+        ],
+        [
+          "Reads as",
+          "A sorted bar chart that is lighter on the eye",
+          "A dumbbell per item; the connector length is the gap"
+        ],
+        [
+          "Not when",
+          "Values are near zero or negative (the stick disappears)",
+          "More than two measures per item, or the gap sign matters more than its size"
+        ]
+      ],
+      "notes": "Two bar-chart variants that reduce ink. The lollipop is a bar with a circle at its end: the same measure on Columns twice, dual axis synchronized, one card as a thin Bar and the other as a Circle. It is pure styling and should never change the data; its value is that twenty or thirty items read lighter than solid bars. Tomás likes it for the 35 subcategories, from Kayaks at 4.90 million down to Water Bottles at 0.49 million. The barbell, also called DNA or dumbbell chart, shows two values per item as two circles joined by a line. Use two measures through Measure Values with Measure Names on Color for the circles, then a dual axis with Line marks and Measure Names on Path so Tableau draws the connector between the two points. It is ideal for a 2024 versus 2025 comparison per region. Neither chart suits negative values."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: build Marcus's bullet graph",
+      "steps": [
+        "Open Meridian-L2-M05.twbx, new sheet",
+        "Store Name to Rows, Line Total to Columns, Year 2025 filter from the Dates table",
+        "Target Revenue to Detail",
+        "Analytics → Reference Line → Per Cell → SUM(Target Revenue)",
+        "Analytics → Distribution Band → Per Cell → 60, 80, 100% of SUM(Target Revenue)",
+        "Sort stores descending by attainment: SUM([Line Total]) / SUM([Target Revenue])",
+        "Hover Salt Lake City: 97.53%"
+      ],
+      "watch_for": [
+        "The year filter must reduce SUM(Target Revenue) too; a 2025 total of 12,578,883 is right",
+        "Reference line scope must be Per Cell, not Entire Table",
+        "The band percentages are of the target field, not of the axis",
+        "No store reaches the 100% band"
+      ],
+      "notes": "Build this live and slowly, because the lab's Part F repeats it. The first trap is filtering: a filter on YEAR of Order Date filters Sales only, and the target bar would stay at the all-years value. Use the Dates table's year, which both facts relate to, and confirm the 2025 target total is 12,578,883. The second trap is scope in the Analytics dialog: Per Cell gives each store its own target; Entire Table gives one tick for everyone. The third is that distribution band percentages are of the chosen field, SUM of Target Revenue, which is why it had to be on Detail. Sort by the attainment ratio so the top of the view reads Salt Lake City 97.53, Minneapolis 97.04, San Diego 96.92 and the bottom shows Portland at 54.17 percent."
+    },
+    {
+      "type": "quiz",
+      "question": "Why does the classic Tableau donut chart put MIN(0) on Rows twice?",
+      "options": [
+        "MIN(0) computes the share of each slice",
+        "A pie mark has no axis; a constant aggregate gives both pies the same position so a dual axis can stack them",
+        "Tableau requires a measure on Rows before Pie is available in Show Me",
+        "MIN(0) hides the legend"
+      ],
+      "answer": 1,
+      "explanation": "The constant creates an axis where none existed, both pies land on the same point, and the smaller plain pie covers the centre. Nothing analytical happens on the second axis, which is why it is a trick.",
+      "notes": "Thirty seconds. The correct answer is the mechanism, not the appearance: a constant aggregate invents an axis so that two marks cards can be stacked by a dual axis. The distractors test whether students confuse the trick with real analysis. MIN(0) does not compute share; Angle does. Show Me does not require a measure on Rows for a pie. Legends are hidden through the menu. If a student asks whether MIN(1) works, yes: any constant works as long as both pills use the same value."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Dense and small",
+      "kicker": "Gantt, sparklines, KPI tiles, calendar heat maps and distributions: more information per square inch",
+      "notes": "Section three is about density. Dashboards for Dana and Marcus have limited space, and these charts pack a lot into little. The Gantt chart shows durations. Sparklines show trend in a table row. KPI tiles show one number with direction. The calendar heat map shows 365 values in a grid everyone already knows how to read. Histograms and box plots show the shape of a distribution. Technically the new ingredients are DATEDIFF for sizing, UNICHAR for arrow glyphs, WEEKDAY and WEEK date parts for the calendar, and bins and the Analytics pane for distributions."
+    },
+    {
+      "type": "steps",
+      "title": "Gantt: how long did each thing run?",
+      "steps": [
+        {
+          "heading": "Rows",
+          "text": "The thing with a duration: Promo Code, or Store Name for openings."
+        },
+        {
+          "heading": "Columns",
+          "text": "The start date, continuous and at exact date: MIN(Order Date), or an LOD start."
+        },
+        {
+          "heading": "Marks",
+          "text": "Gantt Bar. The bar begins at the start date."
+        },
+        {
+          "heading": "Size",
+          "text": "DATEDIFF('day', start, end). Size units follow the axis units, so days on a date axis."
+        },
+        {
+          "heading": "Not when",
+          "text": "Durations are all the same, or the items have no natural start and end."
+        }
+      ],
+      "notes": "A Gantt chart puts a start date on a continuous date axis and stretches each bar by a duration on Size. The two things to get right are that the start must be an exact date, not a truncated month, and that Size is measured in the axis unit, so DATEDIFF in days on a day axis. Priya asked for promo campaign windows, and the data lets us derive them: for each promo code, the first and last order date where it was used. In the lab you will find that all five codes run every single day from January 2022 to October 2026, 1,764 days each. Five identical bars is a correct chart and an important finding: Meridian's codes are permanent discounts, not campaigns. To see the recipe with real variation you then build a second Gantt from store open dates. The three stores opened in 2024 and 2025 have been trading for 881, 834 and 499 days as of 31 October 2026."
+    },
+    {
+      "type": "code",
+      "title": "Gantt calculations: LOD start and DATEDIFF size",
+      "language": "Tableau",
+      "code": "// Campaign start per promo code, as a row-level value (Module 3)\n{FIXED [Promo Code] : MIN([Order Date])}\n\n// Campaign end\n{FIXED [Promo Code] : MAX([Order Date])}\n\n// Bar length in days (goes on Size)\nDATEDIFF('day', [Promo Start], [Promo End])\n\n// Simpler variant without LODs when nothing else is in the view:\n//   Columns: MIN([Order Date])\n//   Size:    DATEDIFF('day', MIN([Order Date]), MAX([Order Date]))",
+      "explain": [
+        "FIXED makes the start a dimension you can filter, label or color",
+        "MIN/MAX on the marks card works when Promo Code is the only dimension",
+        "DATEDIFF's first argument is the date part as a string",
+        "Exclude the blank promo code before you read the bars"
+      ],
+      "notes": "Two ways to get the campaign start. The aggregate way puts MIN of Order Date on Columns directly; it works as long as Promo Code is the only dimension in the view, because the aggregation happens at the view's level of detail. The LOD way fixes the start and end per promo code regardless of what else is in the view, which is what you need as soon as you add Year or Region, or want to label the start date as text. That is the Module 3 lesson applied: FIXED gives you a row-level value you can treat as a dimension. DATEDIFF takes the date part first, as a string in quotes, then the start and the end, and returns a whole number of days. Remember to exclude null promo codes, which are the roughly half of lines sold at full price; otherwise a Null row appears with a bar spanning the whole dataset."
+    },
+    {
+      "type": "two_column",
+      "title": "Sparklines and KPI tiles: one row, one number",
+      "left": {
+        "heading": "Sparkline",
+        "bullets": [
+          "Rows: Category. Columns: MONTH(Order Date) continuous. Rows: SUM(Line Total)",
+          "Edit Axis → Independent axis ranges for each row",
+          "Hide axis headers, remove gridlines, shrink row height",
+          "Optionally Circle on a dual axis with LAST() = 0 to mark the last point",
+          "Reads as a trend thumbnail beside a text table"
+        ]
+      },
+      "right": {
+        "heading": "KPI tile",
+        "bullets": [
+          "A Text-mark worksheet with nothing on Rows or Columns",
+          "Current value, YoY %, and an arrow glyph on Label",
+          "Arrow via UNICHAR(9650) ▲ or UNICHAR(9660) ▼",
+          "Color the arrow by a sign field, not by value",
+          "One worksheet per tile; arrange on a dashboard"
+        ]
+      },
+      "notes": "Two tiny charts that live inside dashboards. A sparkline is a line chart stripped of everything but the line: one row per category, a continuous month on Columns, revenue on Rows, and the key setting is Independent axis ranges for each row so Accessories at half a million is not flattened by Water Sports at four million. Hide the headers, remove the gridlines and shrink the rows. A Module 5 LAST equals zero trick can put a circle on the final point. A KPI tile is a text table with no dimensions: just a Text mark showing the current value, the year-over-year percentage and an arrow. Build one worksheet per tile; that is also what Module 7's parameter action on a clicked tile needs. The next slide shows the arrow and color calculations."
+    },
+    {
+      "type": "code",
+      "title": "KPI tile calculations: ▲▼ via UNICHAR and color by sign",
+      "language": "Tableau",
+      "code": "// Current and prior year (fixed years for the 2025 review)\n// Revenue CY\nSUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)\n// Revenue PY\nSUM(IF YEAR([Order Date]) = 2024 THEN [Line Total] END)\n\n// Year-over-year growth\n[Revenue CY] / [Revenue PY] - 1\n\n// Arrow glyph: 9650 is ▲, 9660 is ▼\nIF [Revenue YoY] >= 0 THEN UNICHAR(9650) ELSE UNICHAR(9660) END\n\n// Color by sign (drop on Color, not the % itself)\nIF [Revenue YoY] >= 0 THEN \"Up\" ELSE \"Down\" END",
+      "explain": [
+        "UNICHAR(n) returns the character with Unicode code point n",
+        "The arrow is a string: put it on Label next to the %",
+        "A discrete sign field gives two fixed colors; a continuous % would give a gradient",
+        "Meridian 2025: revenue ▲ 12.90%, orders ▲ 11.48%, margin ▲ 0.07 pts"
+      ],
+      "notes": "UNICHAR returns the character for a Unicode code point. 9650 is the black up-pointing triangle and 9660 the down-pointing one, so a simple IF produces the arrow as a string you place on Label beside the percentage. Color should come from a separate discrete field that returns Up or Down, because if you drop the percentage itself on Color you get a continuous gradient and a legend nobody wants. The current and prior year calculations shown here fix the years for Dana's 2025 review; in Module 7 you will drive them from a parameter instead. The Meridian values to check against: revenue grew 12.90 percent from 10,465,846.94 to 11,815,659.61, orders grew 11.48 percent from 22,860 to 25,485, and margin percent moved from 46.01 to 46.09, a rise of about 0.07 percentage points, which reads as plus 0.08 if you subtract the rounded figures. Margin is a difference, not a ratio, so label it in points."
+    },
+    {
+      "type": "steps",
+      "title": "Calendar heat map",
+      "steps": [
+        {
+          "heading": "Columns",
+          "text": "WEEKDAY(Order Date), discrete. Sunday to Saturday headers."
+        },
+        {
+          "heading": "Rows",
+          "text": "MONTH(Order Date) then WEEK(Order Date), both discrete. Filter to 2025."
+        },
+        {
+          "heading": "Marks",
+          "text": "Square. Color: SUM(Line Total). Label: DAY(Order Date)."
+        },
+        {
+          "heading": "Tidy",
+          "text": "Hide the Week header, square the cells, use a sequential palette."
+        },
+        {
+          "heading": "Read",
+          "text": "The hottest day of 2025 is Sunday 7 December at $91,067.30; weekends glow all year."
+        }
+      ],
+      "notes": "A calendar heat map arranges 365 daily values in a layout everyone already understands. Weekday on Columns, month and week number on Rows, a Square mark colored by revenue and labelled with the day of month. Right-click the date pill and pick the discrete date part each time; WEEKDAY and WEEK are in the More submenu. Hide the week-number header because readers do not care which week of the year it is, and choose a single-hue sequential palette; a diverging palette implies a meaningful midpoint, and there is none here. For 2025 the hottest cell is Sunday 7 December at 91,067.30, the start of the holiday peak, and the weekend columns are visibly warmer every month, which is the weekend lift built into Meridian's data. Do not use a calendar heat map to compare years precisely or when the stakeholder needs exact values; use a line chart or a table."
+    },
+    {
+      "type": "compare",
+      "title": "Histogram vs box plot",
+      "left_heading": "Histogram",
+      "right_heading": "Box plot",
+      "rows": [
+        [
+          "Question",
+          "What is the shape of the distribution of one measure?",
+          "How do distributions compare across groups, and where are the outliers?"
+        ],
+        [
+          "Build",
+          "Right-click Order Value → Create → Bins (e.g. $100); bins on Columns, COUNTD(Order ID) on Rows; Bar",
+          "Category on Columns, Order Value on Rows, Order ID on Detail; Analytics → Box Plot (or Show Me)"
+        ],
+        [
+          "Needs",
+          "A bin size that neither hides nor fragments the shape",
+          "Disaggregated marks or a dimension on Detail; a median, not a mean"
+        ],
+        [
+          "Meridian",
+          "Order values are right-skewed: median $294.98, mean $465.64, 12,367 orders over $1,000",
+          "Water Sports has the longest whiskers; Accessories the tightest box"
+        ],
+        [
+          "Not when",
+          "You need to compare more than three groups side by side",
+          "The audience has not been told what the box edges mean"
+        ]
+      ],
+      "notes": "Two distribution charts that answer different questions. The histogram shows the shape of one measure: create bins on the Module 3 order value LOD, put the bin field on Columns and a count of orders on Rows. Meridian order values are strongly right-skewed, with a median of 294.98 against a mean of 465.64 and 12,367 orders above a thousand dollars; the mean misleads, which is the lesson. The box plot compares distributions across groups and shows outliers: Category on Columns, order value on Rows, Order ID on Detail so marks are disaggregated to the order, then Analytics pane, Box Plot. The box is the middle fifty percent, the line is the median, the whiskers extend 1.5 times the interquartile range. Module 9 goes deeper into the Analytics pane; here we only need the chart. Neither chart suits an audience that has not been told how to read it."
+    },
+    {
+      "type": "quiz",
+      "question": "A Gantt chart of promo campaigns has a continuous Order Date axis at the day level. Which expression belongs on Size?",
+      "options": [
+        "DATEDIFF('day', [Promo Start], [Promo End])",
+        "DATEDIFF('month', [Promo Start], [Promo End])",
+        "COUNTD([Order ID])",
+        "MAX([Order Date])"
+      ],
+      "answer": 0,
+      "explanation": "Size on a Gantt bar is measured in the axis units. A day-level date axis needs a duration in days; months would draw bars thirty times too short.",
+      "notes": "Thirty seconds. The point to make afterwards is that Size on a Gantt is in axis units, which students forget when the axis is at the month level and the bar looks absurdly long or short. Option B is the classic mistake. Option C would size bars by order count, which is a valid but different chart, a sort of bar-in-time. Option D is an aggregate date, which is not a length at all. Ask the class what would happen if the axis were changed to continuous month: the answer is that DATEDIFF in months would then be right."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Many at once",
+      "kicker": "Trellis with INDEX math, Sankey basics, and the chart-to-question table",
+      "notes": "The last technical section handles charts that show many series or many flows at once. The trellis, also called small multiples, is one of the most useful layouts in business reporting: the same small chart repeated once per category in a grid, so the eye compares shapes instead of untangling lines. Tableau builds a grid from discrete fields automatically, but to control the grid shape you need the INDEX arithmetic from Module 5. The Sankey diagram is the opposite kind of chart: rarely useful, often requested, and technically the hardest thing in this module because Tableau has to be made to draw rows that do not exist. We cover the concept and a simplified version and flag it as stretch material."
+    },
+    {
+      "type": "code",
+      "title": "Trellis: a grid from INDEX() arithmetic",
+      "language": "Tableau",
+      "code": "// Column position: 0, 1, 2, 0, 1, 2, ...   (3 columns)\n(INDEX() - 1) % 3\n\n// Row position: 0, 0, 0, 1, 1, 1, ...\nINT((INDEX() - 1) / 3)\n\n// Both: convert to Discrete, Compute Using → Category only\n// Columns: [Trellis Col]  then  MONTH(Order Date) continuous\n// Rows:    [Trellis Row]  then  SUM([Line Total])\n// Detail:  Category       Color: Category (optional)\n\n// For 7 categories in a 2 x 4 grid, replace 3 with 4",
+      "explain": [
+        "% is the remainder; INT drops the fraction",
+        "INDEX() - 1 makes the first cell (0, 0)",
+        "The fields must be discrete to create headers",
+        "Compute Using must address Category, not Month"
+      ],
+      "caption": "Edit Axis → Independent axis ranges per cell if the categories differ in scale.",
+      "notes": "A trellis is a grid of small charts, one per member of a dimension. If you drop Category on Rows you get a single column of seven charts; to get a grid you need a column number and a row number for each category, and INDEX gives them. INDEX minus one runs zero to six across the categories in their sort order; the remainder when divided by the number of columns is the column position; the integer part of the division is the row position. Both calculations become discrete pills so they create headers, and both must compute using Category only, which you set under Specific Dimensions. Then Columns holds the column number and the continuous month, Rows holds the row number and revenue, and Category goes on Detail so there is one line per cell. The deck example uses three columns; the lab stretch uses four for a two-by-four grid of seven categories with one empty cell."
+    },
+    {
+      "type": "steps",
+      "title": "Trellis recipe, start to finish",
+      "steps": [
+        {
+          "heading": "Two calcs",
+          "text": "Trellis Col = (INDEX()-1) % 3 and Trellis Row = INT((INDEX()-1)/3). Convert both to Discrete."
+        },
+        {
+          "heading": "Place them",
+          "text": "Trellis Col on Columns, Trellis Row on Rows, before the date and measure."
+        },
+        {
+          "heading": "Compute Using",
+          "text": "Edit Table Calculation → Specific Dimensions → tick Category only, for both pills."
+        },
+        {
+          "heading": "Inner chart",
+          "text": "MONTH(Order Date) continuous on Columns, SUM(Line Total) on Rows, Category on Detail. Line marks."
+        },
+        {
+          "heading": "Label and hide",
+          "text": "Category on Label with Line Ends; hide the Trellis Col and Row headers."
+        },
+        {
+          "heading": "Not when",
+          "text": "More than about twelve panels, or when exact comparison of levels matters more than shape."
+        }
+      ],
+      "notes": "The click path, because the order matters. Create the two calculations and immediately convert them to discrete from the pill menu, otherwise they create axes instead of headers. Place them on Columns and Rows first, to the left of anything else. Then set Compute Using on each pill to Specific Dimensions with only Category ticked; if Month is ticked too the numbering runs across months and the grid falls apart. Add the inner chart, with Category on Detail. Finally label each panel with the category name at the line end and hide the numeric headers, which mean nothing to a reader. The result for Meridian is seven monthly trend lines in a grid, each showing the same summer peak at a different height; set independent axes per cell if you want shape rather than level. Do not go past about a dozen panels and do not use a trellis when readers need to compare exact levels across panels."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "Sankey basics: why Tableau needs data densification",
+      "boxes": [
+        {
+          "icon": "FaDatabase",
+          "label": "Rows you have",
+          "text": "One row per order line: Category and Region"
+        },
+        {
+          "icon": "FaExpand",
+          "label": "Rows you need",
+          "text": "~50 points per flow to draw a curve"
+        },
+        {
+          "icon": "FaCode",
+          "label": "Densify",
+          "text": "Bins on a padding field, or a 2-row helper table"
+        },
+        {
+          "icon": "FaCalculator",
+          "label": "Curve math",
+          "text": "Sigmoid: 1 / (1 + EXP(-t)) along the padded points"
+        },
+        {
+          "icon": "FaChartLine",
+          "label": "Draw",
+          "text": "Line marks on Path, Size = running % of total"
+        }
+      ],
+      "caption": "Stretch material: the concept is examinable; the full build is not required for this course.",
+      "notes": "A Sankey diagram shows flows between two sets of categories, such as how revenue by Category splits across Regions, with ribbon width proportional to the flow. Tableau draws marks only where it has rows, and a smooth ribbon needs around fifty points per flow that do not exist in Sales. Creating those rows is called data densification. The classic methods are a padding field with bins, which makes Tableau fill in the missing bin values along the axis, or a small helper table with two rows, 1 and 49, that you relate to the data and then interpolate between with Show Missing Values. Once the points exist, a sigmoid curve calculation places each one, Line marks with the points on Path draw the ribbon, and a running percent of total sets the width. Note that Tableau has been adding a native Sankey chart type in Tableau Cloud web authoring; its availability depends on your release and licence, so check your site. The classic method still matters for Desktop and for the exam."
+    },
+    {
+      "type": "bullets",
+      "title": "Sankey: a simplified two-step version (stretch)",
+      "bullets": [
+        "Step 1: densify. Helper table with Path = 1 and 49, related to Sales on a constant",
+        "Create bins of size 1 on Path and turn on Show Missing Values: 49 points per flow",
+        "Step 2: draw. T = (INDEX() - 25) / 4; Curve = 1 / (1 + EXP(-T))",
+        "Position = left + Curve × (right − left), each side via WINDOW_MAX",
+        "Line marks, Path = Path bin, Size = running % of total of the flow",
+        "Honest advice: 7 categories × 5 regions is 35 ribbons. Try a bar chart first"
+      ],
+      "callout": {
+        "heading": "Where this leads",
+        "text": "Level 3 covers full densification patterns. Here, know the two steps and recognise the sigmoid and padding ideas on an exam question.",
+        "icon": "FaRocket"
+      },
+      "notes": "Here is the simplified build for fast finishers. Step one creates the rows: a two-row helper table with the values one and forty-nine, related to Sales on a constant so every line gets both; then a bin of size one on that field and Show Missing Values makes Tableau fill in the forty-seven values in between. Step two draws the curve: an index-based t that runs from about minus six to plus six, the sigmoid formula to map it into zero to one, and a position that slides from each category's position on the left to each region's position on the right. Line marks with the bin on Path trace the ribbon, and a running percent of total gives the width. We flag this as stretch because it takes most people an hour the first time and because the honest advice stands: a thirty-five ribbon Sankey rarely beats a grouped bar chart. It is here because it appears in portfolios and on exam questions."
+    },
+    {
+      "type": "table",
+      "title": "Chart, question, key technique",
+      "headers": [
+        "Chart",
+        "Question it answers",
+        "Key technique"
+      ],
+      "rows": [
+        [
+          "Bump",
+          "How did ranks move across periods?",
+          "RANK_DENSE table calc, dual axis line + circle, reversed axis"
+        ],
+        [
+          "Slope",
+          "How did values move between two periods?",
+          "Two discrete periods, Line marks, labels on line ends"
+        ],
+        [
+          "Waterfall",
+          "How do increments add to a total?",
+          "RUNNING_SUM, Gantt Bar, Size = -[Change]"
+        ],
+        [
+          "Pareto",
+          "How concentrated is revenue?",
+          "Running total + % of total, dual axis, 80/20 reference lines"
+        ],
+        [
+          "Gantt",
+          "How long did each thing run?",
+          "Exact start date on Columns, DATEDIFF on Size"
+        ],
+        [
+          "Bullet",
+          "Actual vs target, with bands?",
+          "Reference line + distribution band from Targets"
+        ],
+        [
+          "Donut",
+          "Share of a whole (2 or 3 parts)",
+          "MIN(0) dual axis of two pies"
+        ],
+        [
+          "KPI tile",
+          "One number, which way did it go?",
+          "UNICHAR(9650)/9660 arrow, color by sign"
+        ],
+        [
+          "Calendar",
+          "Daily pattern over a year",
+          "WEEKDAY columns, WEEK rows, Square marks"
+        ],
+        [
+          "Trellis",
+          "Same chart for every member",
+          "(INDEX()-1) % n and INT((INDEX()-1)/n)"
+        ]
+      ],
+      "caption": "Lollipop, barbell, sparkline, histogram, box plot and Sankey are in the lab snippets file.",
+      "notes": "This is the reference table for the module and a good one to photograph. Read down the middle column first: every row is a question, and the chart is only the answer to that question. If a stakeholder's question is not in this column, the chart in the first column is probably wrong for them. The third column is the technical hook you need to remember; the rest of each recipe follows from it. Ten rows fit on the slide; lollipop, barbell, sparkline, histogram, box plot and the Sankey are in the lab's snippets file with the same question and technique structure. In the lab you will build the first six rows plus the calendar and KPI tiles, with donut, lollipop and trellis as stretch goals."
+    },
+    {
+      "type": "big_idea",
+      "text": "Every advanced chart in Tableau is an ordinary mark plus a recipe. Learn the recipe, then ask whether the bar chart was better.",
+      "attribution": "Module 6 in one sentence",
+      "notes": "Pause on this. Students come into this module thinking advanced charts are separate features to unlock. They leave knowing that a waterfall is a Gantt bar on a running sum, a donut is two pies on a constant, a trellis is two INDEX calculations and a bullet graph is a reference line and a band. That demystification is the skill, and it transfers: when you see a chart you have never built, you can now reverse-engineer it into shelves, marks and calcs. The second half of the sentence is the professional habit that separates an analyst from a chart hobbyist. Ask whether the bar chart was better, and be willing to answer yes."
+    },
+    {
+      "type": "quiz",
+      "question": "You want a trellis of seven categories in a grid with four columns. Which pair of table calculations gives the column and row position of each panel?",
+      "options": [
+        "INDEX() % 4 and INDEX() / 4",
+        "(INDEX() - 1) % 4 and INT((INDEX() - 1) / 4)",
+        "RANK() % 4 and SIZE() / 4",
+        "FIRST() % 4 and LAST() / 4"
+      ],
+      "answer": 1,
+      "explanation": "INDEX() starts at 1, so subtract 1 to make the first panel (0, 0). The remainder after dividing by the column count is the column; the integer part is the row. Both compute using Category.",
+      "notes": "Thirty seconds. Option A is the near miss: without subtracting one, the first category lands in column one and the fourth wraps to column zero on the same row, which scrambles the grid, and the plain division is not an integer so it does not create clean headers. Option C uses RANK, which depends on a measure and would reorder panels by value, sometimes a feature but not what was asked. Option D uses positional functions that return offsets, not positions. Reinforce that the two calcs must compute using Category only."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 6: eight charts for the leadership team",
+      "summary": "Open Meridian-L2-M05.twbx and build eight worksheets: bump, slope, waterfall, Pareto, Gantt, bullet, calendar heat map and KPI tiles, each verified against a computed checkpoint. Stretch: donut, lollipop and a 2 × 4 trellis.",
+      "tasks": [
+        "Bump: Category Rank by Year with RANK_DENSE, dual axis, reversed axis",
+        "Slope: Region 2024→2025 with line-end labels",
+        "Waterfall: 2025 Monthly Change with Gantt bars and -[Change] on Size",
+        "Pareto: Products with 80/20 reference lines; Gantt: Promo Campaigns with LOD start and DATEDIFF",
+        "Bullet: Store Revenue vs Target 2025 with 60/80/100% bands",
+        "Calendar: 2025 Daily Revenue and KPI Tiles with ▲▼ arrows"
+      ],
+      "duration": "90 min (Parts A–H ≈ 75 min, stretch ≈ 15 min)",
+      "deliverable": "Meridian-L2-M06.twbx",
+      "files": "Meridian-L2-M05.twbx (shared-data/data/L1-core + L2-analyst to rejoin)",
+      "notes": "Hand off to the lab. Each part is one worksheet with a computed checkpoint: the 2022 to 2026 rank table, the five region values for both years, the monthly changes of 2025 ending at 11,815,659.61, the 172 products that reach eighty percent, the promo windows and store-opening durations, attainment for the top three and bottom three stores, the hottest day of 2025 and the three year-over-year arrows. Remind students that the sheet names are required by Module 7, which turns these charts into an interactive dashboard with set actions and parameter actions, and that the snippets file holds every formula with its Compute Using setting. Tableau Public users can do the whole lab; nothing here needs Server or Prep."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Advanced charts are ordinary marks plus a recipe of shelves, dual axes and calcs",
+        "Table calcs power bump, waterfall, Pareto and trellis; LODs power Gantt starts and KPI tiles",
+        "Gantt Size is in axis units; a waterfall's Size is the negative of the change",
+        "Dual axis plus a constant like MIN(0) is a trick, not analysis: use it knowingly",
+        "The Analytics pane turns a bar into a bullet graph and a scatter into a box plot",
+        "A chart earns its place only if it beats the sorted bar chart on speed or honesty"
+      ],
+      "notes": "Six takeaways. First, the demystification: nothing today was a new chart type. Second, the dependency on Modules 3 to 5: ranks, running sums, INDEX arithmetic and FIXED LODs are what make these charts work. Third, the two sizing rules that cause most lab errors: Gantt sizes are in axis units, and the waterfall bar needs a negative size. Fourth, know a trick when you use one. Fifth, the Analytics pane does a lot of the work for bullet graphs and box plots and Module 9 goes further. Sixth and most important, the selection rule from slide four. In Module 7 you will make these charts interactive with sets, set actions and parameter actions, starting from the file you save today."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau Help: Build a Gantt chart",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/buildexamples_gantt.htm"
+        },
+        {
+          "label": "Tableau Help: Build a bullet graph",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/qs_bullet_graphs.htm"
+        },
+        {
+          "label": "Tableau Help: Build a Pareto chart",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/pareto.htm"
+        },
+        {
+          "label": "Tableau Help: Table calculation functions",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/functions_functions_tablecalculation.htm"
+        },
+        {
+          "label": "Tableau Help: Dual axes and combination charts",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/multiple_measures.htm"
+        },
+        {
+          "label": "Tableau Help: Reference lines, bands and distributions",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/reference_lines.htm"
+        }
+      ],
+      "notes": "Optional reading. The Tableau Help build-example pages for Gantt, bullet and Pareto charts follow the same recipes as this deck and are worth bookmarking because they are kept current with the product. The table calculation functions page is the reference for RANK_DENSE, RUNNING_SUM, INDEX, SIZE and LOOKUP. The dual axes page covers synchronizing axes and the multiple marks cards used in almost every recipe today, and the reference lines page covers the Analytics pane items behind the bullet graph and the Pareto's 80/20 lines. The Sankey build is deliberately not linked; search the Tableau community for data densification examples if you want to go beyond the simplified version."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 7",
+      "text": "Sets, groups and dynamic interactivity: set actions, parameter actions and dynamic zone visibility turn today's charts into a drill-down dashboard. Bring Meridian-L2-M06.twbx.",
+      "notes": "Thank you. Save your lab file as Meridian-L2-M06.twbx with the eight sheet names exactly as given, because Module 7 opens it and expects them. Module 7 is where the charts start to talk to each other: clicking a region adds it to a set, clicking a KPI tile switches the trend measure through a parameter action, and dynamic zone visibility swaps a map for a table. If you have time before then, try the stretch goals, especially the trellis, because INDEX arithmetic comes back in Module 7's sheet-swapping patterns."
+    }
+  ]
+}

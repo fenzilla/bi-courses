@@ -1,0 +1,863 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 3,
+  "module": 7,
+  "title": "Governance and administration",
+  "subtitle": "Running a Tableau platform people trust: framework, admin model, Admin Insights, lifecycle, certification",
+  "icon": "FaUserShield",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 7. Level 2, Module 11 taught you to behave well on a Tableau Cloud site: projects, permissions, publishing, row-level security, certification. Today you change seats. Sam Kowalczyk has asked the analytics team to co-own the platform, and that means thinking like an administrator and a governance lead at the same time. We will cover the governance framework Tableau publishes as Blueprint, the administration model on Cloud and Server, licensing, the Advanced Management add-on, the Admin Insights project and how to turn it into usage KPIs, the content lifecycle, a cleaner project and permission design, certification criteria, release management, cost hygiene and an operating rhythm. The lab is a full governance audit of a sample site export, so you can do all of it without a site, and everything you produce goes into a governance folder that the capstone reuses."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "A governance framework: people, process, technology (Tableau Blueprint)",
+        "The administration model: Cloud vs Server, sites, roles, groups, identity, licences",
+        "Advanced Management, releases, backups and Cloud release management",
+        "Admin Insights and usage analytics: the BI Health KPIs",
+        "Content lifecycle, project and permission redesign, certification",
+        "The governance operating rhythm, then Lab 7"
+      ],
+      "notes": "Six parts in about 65 minutes. Part one is the why and the vocabulary: Blueprint's framework and its two governance areas. Part two is the administrative machinery you will be asked about in interviews and exams: who administers what on Cloud versus Server, site roles, groups, single sign-on and SCIM provisioning, and how licensing works. Part three covers the Advanced Management features and the difference between running your own upgrades and living on Tableau Cloud's release train. Part four is the analytical heart of the module, the Admin Insights project and the five KPIs a BI team should watch. Part five turns governance into procedures: stale content, owners leaving, locked project templates, certification criteria. Part six is a calendar. Four quizzes along the way, then the lab hand-off."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "A governance framework",
+      "kicker": "Governance is the set of agreements that make self-service safe",
+      "notes": "Section one. Governance has a bad reputation among analysts because it sounds like permission to say no. Tableau's own framing in Blueprint is the opposite: governance is what lets you say yes to self-service without the site turning into a junk drawer. We start with the three layers every governance program has, then the two areas Blueprint splits governance into, and the three models an organisation can choose from. Keep Meridian in mind: twelve people publishing, forty items on the site, one certified data source, and a Default project nobody owns."
+    },
+    {
+      "type": "diagram_layers",
+      "title": "Three layers of a governance programme",
+      "layers": [
+        {
+          "label": "People",
+          "items": [
+            "Executive sponsor (Dana)",
+            "Platform owner (Sam)",
+            "Data stewards (Lena, Tomás)",
+            "Content owners and analysts",
+            "Community champions"
+          ]
+        },
+        {
+          "label": "Process",
+          "items": [
+            "Publishing and promotion rules",
+            "Certification criteria",
+            "Lifecycle: stale, archive, delete",
+            "Access requests and reviews",
+            "Operating rhythm"
+          ]
+        },
+        {
+          "label": "Technology",
+          "items": [
+            "Projects, groups, locked permissions",
+            "SSO, SCIM, site roles",
+            "Admin Insights, activity log",
+            "Catalog, lineage, quality warnings",
+            "Content Migration Tool, APIs"
+          ]
+        }
+      ],
+      "notes": "Read it top down. People first: a governance programme without named owners is a document. Meridian's executive sponsor is Dana, who signs the standards; Sam owns the platform; Lena and Tomás act as data stewards for finance and merchandising data; every analyst owns the content they publish. Process is the set of written agreements: how content moves from Dev to Prod, what certified means, what happens to content nobody opens, and when the team meets to review all of this. Technology is the layer we spend most of the module on, but notice that it is the bottom layer. Locked permissions enforce a decision someone made; Admin Insights measures a process someone defined. When a site is a mess, the fix is almost never a feature. Ask the room which layer is missing at their organisation; it is usually process."
+    },
+    {
+      "type": "compare",
+      "title": "Tableau Blueprint: two governance areas",
+      "left_heading": "Data governance",
+      "right_heading": "Content governance",
+      "rows": [
+        [
+          "Manages",
+          "Published data sources, connections, extracts",
+          "Workbooks, views, dashboards, flows"
+        ],
+        [
+          "Source management",
+          "Which sources are allowed; who connects",
+          "Content management: projects, naming, ownership"
+        ],
+        [
+          "Quality",
+          "Data quality, warnings, refresh success",
+          "Content validation: review before promotion"
+        ],
+        [
+          "Security",
+          "Row-level security, data policies, credentials",
+          "Authorization: templates, groups, locked projects"
+        ],
+        [
+          "Metadata",
+          "Descriptions, field comments, lineage, Catalog",
+          "Certification, tags, descriptions, revision history"
+        ],
+        [
+          "Health",
+          "Monitoring: refresh jobs, size, Bridge",
+          "Utilization: views, stale content, audience"
+        ]
+      ],
+      "notes": "Tableau Blueprint is Tableau's published methodology for deploying and running the platform. Its governance chapter splits the work into two areas that map neatly onto what you built in Modules 1 and 2 versus Modules 3 to 6. Data governance covers the published data sources: which sources may exist, their quality and refresh health, how rows are secured, and what metadata describes them. Content governance covers everything built on top: where workbooks live, how they are reviewed and promoted, who may see them, what certified means for a workbook, and whether anyone actually uses them. The lab touches every row of this table. Blueprint also names three governance models: centralized, where IT builds everything; delegated, where a central team sets standards and domain teams publish within them; and self-governing, where mature teams run their own projects. Meridian is moving from centralized to delegated, and the project redesign in Section 5 is that move made concrete."
+    },
+    {
+      "type": "cards",
+      "title": "What good looks like at Meridian",
+      "cards": [
+        {
+          "icon": "FaCheck",
+          "heading": "One source of truth",
+          "text": "Meridian Sales (Certified) is the only certified sales source; everything else is Sandbox or Archive."
+        },
+        {
+          "icon": "FaUsers",
+          "heading": "Groups, never individuals",
+          "text": "Permissions are granted to Meridian Viewers, Analysts and Stewards. A person is never named in a rule."
+        },
+        {
+          "icon": "FaHistory",
+          "heading": "Nothing lives forever",
+          "text": "No views in 180 days: tagged stale, owner notified, archived after 30 more days, deleted a quarter later."
+        },
+        {
+          "icon": "FaChartLine",
+          "heading": "Measured monthly",
+          "text": "Five BI Health KPIs reviewed on the first Monday: active users, view rate, refresh success, slow views, stale %."
+        }
+      ],
+      "notes": "Before the mechanics, the destination. These four statements are what Sam wants to be able to say about the site after this module. One source of truth: in Level 3 Module 1 you built Meridian Sales (Certified) with curated fields and an incremental extract; governance means nothing else gets the certified badge for sales, and look-alikes are moved to Sandbox or Archive. Groups, never individuals: when Chen Wei leaves, no permission rule breaks because none mentions Chen. Nothing lives forever: the lifecycle policy you write in the lab turns stale content into a routine, not a quarterly argument. Measured monthly: the five KPIs on the BI Health dashboard are how Dana knows the platform is earning its licence cost. Everything else in the deck is in service of these four."
+    },
+    {
+      "type": "quiz",
+      "question": "Meridian's Default project holds six workbooks nobody owns a decision about. Which governance layer is the root cause?",
+      "options": [
+        "Technology: the site needs the Data Management add-on",
+        "Process: no publishing rule says where new content goes or what happens to unused content",
+        "People: Viewers should not have Creator licences",
+        "Technology: the Default project should be deleted"
+      ],
+      "answer": 1,
+      "explanation": "Default collects content because no agreed process routes publishing to a project with an owner and a lifecycle. Features and licences do not fix a missing rule, and the Default project cannot be deleted anyway.",
+      "notes": "The Default project exists on every site and cannot be deleted, which rules out the last option. Licences are unrelated. Data Management adds Catalog and lineage, useful but not the cause. The honest diagnosis is that nobody wrote down where content goes and what happens when it goes unused. In the lab you will write exactly that rule, and then lock the Default project so that only administrators can publish into it, which is the technology enforcing the process rather than replacing it."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "The administration model",
+      "kicker": "Who administers what, on Tableau Cloud and on Tableau Server",
+      "notes": "Section two is vocabulary you must have exactly right, because exam questions and Sam's emails both depend on it. We compare the Cloud site administrator with the Server administrator, revisit sites, site roles and groups from the administrator's side, walk through identity: single sign-on with SAML, provisioning with SCIM, and multi-factor authentication, and finish with licensing, which decides how much Meridian pays."
+    },
+    {
+      "type": "table",
+      "title": "Cloud site admin vs Server admin",
+      "headers": [
+        "Area",
+        "Tableau Cloud (site administrator)",
+        "Tableau Server (server administrator)"
+      ],
+      "rows": [
+        [
+          "Scope",
+          "One site; Tableau runs the pod",
+          "All sites; TSM, processes, nodes"
+        ],
+        [
+          "Roles",
+          "Site Admin Creator / Explorer",
+          "Server Administrator + site admins"
+        ],
+        [
+          "Sites",
+          "Usually one per tenant",
+          "Many; sites isolate users and content"
+        ],
+        [
+          "Identity",
+          "Tableau ID + MFA, SAML, Salesforce; SCIM",
+          "AD / LDAP, SAML, OpenID, Kerberos, trusted tickets"
+        ],
+        [
+          "Upgrades",
+          "Tableau schedules; you read release notes",
+          "You run tsm upgrades on your cadence"
+        ],
+        [
+          "Backups",
+          "Tableau's responsibility",
+          "tsm maintenance backup, tested restores"
+        ],
+        [
+          "Scaling",
+          "Fixed by subscription; Bridge for private data",
+          "Add nodes, backgrounders, RMT"
+        ],
+        [
+          "Audit",
+          "Activity log (Advanced Mgmt), Admin Insights",
+          "Activity log, repository, RMT, logs"
+        ]
+      ],
+      "caption": "Server also retains the legacy site-role names; Cloud has no server administrator because Tableau operates the server.",
+      "notes": "The distinction that matters: on Tableau Cloud there is no server. Tableau runs the hardware, the processes and the upgrades, and the highest role you can hold is Site Administrator Creator, which administers one site. On Tableau Server a Server Administrator uses Tableau Services Manager, TSM, to configure processes, nodes, authentication and backups across every site, and delegates sites to site administrators. Identity differs too: Cloud users sign in with a Tableau ID plus mandatory multi-factor authentication, or with SAML or Salesforce single sign-on; Server can bind to Active Directory or LDAP and supports Kerberos and trusted authentication for embedding. Upgrades and backups are Tableau's job on Cloud and yours on Server. Meridian is on Cloud, so Sam's job is site administration plus identity and licensing; the Server column is here because many of you will meet it, and because the exam does not assume one or the other."
+    },
+    {
+      "type": "cards",
+      "title": "Sites, site roles and groups, from the admin side",
+      "cards": [
+        {
+          "icon": "FaSitemap",
+          "heading": "Sites",
+          "text": "A silo of users, groups, projects and content. Cloud: one. Server: one per business unit or environment, never per team."
+        },
+        {
+          "icon": "FaKey",
+          "heading": "Site roles",
+          "text": "Creator, Explorer (can publish), Explorer, Viewer, Unlicensed; admin variants. The role is the licence ceiling."
+        },
+        {
+          "icon": "FaUsers",
+          "heading": "Groups",
+          "text": "Local or synced from your identity provider. Grant minimum site role on membership. All permissions go to groups."
+        },
+        {
+          "icon": "FaUserShield",
+          "heading": "Project leaders",
+          "text": "Administer a project tree without being site admins: move, certify, change permissions. Stewards belong here."
+        }
+      ],
+      "notes": "Four objects an administrator manages daily. A site is a hard boundary: users and groups in one site do not exist in another, which is why Server customers use sites for environments or business units, not for teams. A site role caps what a user can ever do and consumes a licence: a Viewer can never web-edit however generous the permissions. Explorer can publish is the role Marcus holds, so he can publish to Sandbox without a Creator licence. Groups are where permissions should live, and Cloud can set a minimum site role for a group so that joining Meridian Analysts automatically grants Explorer. Project leaders are the role that makes delegated governance work: Lena as project leader of Finance can certify, move and re-permission content there without Sam's involvement, and she is not an administrator of anything else."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "Identity: SSO with SAML, provisioning with SCIM",
+      "boxes": [
+        {
+          "icon": "FaUsers",
+          "label": "Identity provider",
+          "text": "Entra ID, Okta, OneLogin"
+        },
+        {
+          "icon": "FaLock",
+          "label": "SAML SSO",
+          "text": "User signs in once; IdP asserts identity"
+        },
+        {
+          "icon": "FaSyncAlt",
+          "label": "SCIM provisioning",
+          "text": "IdP creates, updates, deactivates users"
+        },
+        {
+          "icon": "FaLayerGroup",
+          "label": "Groups synced",
+          "text": "IdP groups become site groups"
+        },
+        {
+          "icon": "FaShieldAlt",
+          "label": "Permissions",
+          "text": "Group rules on locked projects"
+        }
+      ],
+      "caption": "Leavers are deactivated by HR in the IdP and lose access the same hour; nobody edits Tableau by hand.",
+      "notes": "Three acronyms, one flow. SAML is single sign-on: the user authenticates with the identity provider, Entra ID or Okta at most companies, and the provider sends Tableau a signed assertion saying who they are. Tableau Cloud supports SAML at the site level, and MFA is enforced either by the IdP or by Tableau. SCIM is provisioning: the identity provider pushes user creation, attribute changes, group membership and deactivation to Tableau through a standard API, so when HR marks Chen Wei as a leaver, the IdP deactivates his Tableau account and removes him from groups automatically. Synced groups then drive permissions, which is why the rule of granting to groups matters so much: the whole chain from HR system to dashboard access is automatic. Without SCIM, Sam maintains users by hand or with the REST API, and leavers linger as licensed accounts, which is both a cost and a security problem."
+    },
+    {
+      "type": "table",
+      "title": "Licensing: what Meridian pays for",
+      "headers": [
+        "Model",
+        "What it is",
+        "Meridian use"
+      ],
+      "rows": [
+        [
+          "Role-based subscriptions",
+          "Creator, Explorer, Viewer seats per user; the site role you assign is the seat you consume",
+          "8 Creators, 3 Explorers, 13 Viewers on the sample site"
+        ],
+        [
+          "Login-based licence management (LBLM)",
+          "Desktop and Prep Builder activate by signing in to the site instead of a product key",
+          "Every Creator activates Desktop through Tableau Cloud; leavers lose Desktop automatically"
+        ],
+        [
+          "Tableau+ (bundle)",
+          "Creator/Explorer/Viewer plus Advanced Management, Data Management, Pulse extras, Tableau Agent",
+          "What Sam is evaluating; the lab assumes the add-ons may be absent"
+        ],
+        [
+          "Add-ons bought separately",
+          "Data Management; Advanced Management; eLearning",
+          "Data Management already licensed for virtual connections (Module 1)"
+        ],
+        [
+          "Core-based (Server, legacy)",
+          "Priced by CPU cores, unlimited Viewers",
+          "Not used; mentioned for older Server estates"
+        ]
+      ],
+      "caption": "Seat counts come from the Module 7 sample export, not from a real contract.",
+      "notes": "Licensing is where governance meets money. Modern Tableau is role-based: each user holds a Creator, Explorer or Viewer seat, and the site role you assign consumes it. That is why a Creator who never publishes is a governance finding: the lab finds three of them on the sample site. Login-based licence management means Desktop and Prep Builder no longer need product keys; the analyst signs in to the site and the Creator seat activates the software, and when the account is deactivated the software stops. Tableau+ is the bundle Tableau introduced in 2024 that folds in Advanced Management, Data Management and the premium AI and Pulse features; many customers still buy the add-ons separately, so the lab always offers a fallback. Core-based licensing survives only on older Server contracts. Pricing changes; the structure here has been stable for several years."
+    },
+    {
+      "type": "cards",
+      "title": "Advanced Management: what the add-on buys",
+      "cards": [
+        {
+          "icon": "FaTachometerAlt",
+          "heading": "Resource Monitoring Tool",
+          "text": "Server only. Hardware and process metrics, slow-view and extract-job diagnostics, alerts."
+        },
+        {
+          "icon": "FaRoute",
+          "heading": "Content Migration Tool",
+          "text": "Plans that copy projects, workbooks and sources between sites with mappings and transformations. Dev to Prod."
+        },
+        {
+          "icon": "FaHistory",
+          "heading": "Activity log",
+          "text": "Detailed JSON audit events (permissions changes, views, downloads) delivered to your storage for SIEM and audit."
+        },
+        {
+          "icon": "MdInsights",
+          "heading": "Admin Insights extended retention",
+          "text": "Cloud: 365 days of Admin Insights history instead of the default 90. Trends, not snapshots."
+        },
+        {
+          "icon": "FaKey",
+          "heading": "Customer-managed encryption keys",
+          "text": "Cloud: extracts encrypted with keys you control and can rotate or revoke. For regulated data."
+        },
+        {
+          "icon": "FaPlug",
+          "heading": "Bridge pooling at scale",
+          "text": "Pooled Bridge clients for private-network live and extract connections; higher capacity with the add-on."
+        }
+      ],
+      "notes": "Advanced Management, formerly the Server Management add-on, is a licence that unlocks enterprise operations features. Resource Monitoring Tool exists only for Server because Cloud customers do not run the hardware; it gives process-level metrics and tells you which view or extract job is consuming the machine. Content Migration Tool is a Windows application that defines migration plans between sites or projects, with mappings for projects, data sources and owners and transformations such as renaming or setting permissions; the lab plans a Dev to Prod migration with it and gives a REST alternative. The activity log is a stream of audit events far more detailed than Admin Insights, aimed at security teams. Admin Insights retention grows from 90 to 365 days on Cloud. Customer-managed encryption keys matter for regulated data. Bridge pooling itself is standard on Cloud; the add-on raises capacity, and I am deliberately not quoting the exact limits because they change with releases. If your organisation has none of this, Admin Insights and the REST API still cover the lab."
+    },
+    {
+      "type": "compare",
+      "title": "Server upgrades and backups vs Cloud release management",
+      "left_heading": "Tableau Server (you operate)",
+      "right_heading": "Tableau Cloud (Tableau operates)",
+      "rows": [
+        [
+          "Release cadence",
+          "Quarterly releases (2025.1, .2, .3) plus maintenance releases; you choose when",
+          "Same quarterly train; your pod is upgraded on Tableau's schedule"
+        ],
+        [
+          "Preparation",
+          "Read release notes, test in a staging server, check Desktop compatibility",
+          "Read release notes and the pod's maintenance window; test Desktop versions"
+        ],
+        [
+          "Backups",
+          "tsm maintenance backup before every upgrade; test a restore quarterly",
+          "Tableau's job; you export critical content with CMT or the REST API"
+        ],
+        [
+          "Downtime",
+          "You schedule the window and inform users",
+          "Announced on trust.tableau.com; usually off-hours for the pod region"
+        ],
+        [
+          "Rollback",
+          "Restore the backup to the previous version",
+          "None for you; report issues to support"
+        ],
+        [
+          "Desktop alignment",
+          "Desktop may not be newer than Server",
+          "Keep Desktop within supported versions of the Cloud release"
+        ]
+      ],
+      "notes": "On Server, release management is a project you run: read the release notes, upgrade a staging environment, check that every analyst's Desktop is not newer than the server, because a newer Desktop can publish workbooks an older server cannot open, take a full backup with tsm maintenance backup, schedule downtime, upgrade, validate, and know how to restore. Backups are also an everyday discipline, not just an upgrade step: a nightly backup you have never restored is a hope, not a plan, so test a restore quarterly. On Cloud none of this is yours, which is a relief and a loss of control. Tableau publishes maintenance windows for each pod on the Trust site, the release arrives whether you are ready or not, and your job becomes reading release notes, testing Desktop compatibility and telling users about visible changes. Meridian is on Cloud, so the operating rhythm in Section 6 has a release-notes review instead of an upgrade plan."
+    },
+    {
+      "type": "quiz",
+      "question": "Meridian wants leavers to lose Tableau Cloud access automatically, including their Desktop activation. Which combination achieves this?",
+      "options": [
+        "SAML single sign-on alone",
+        "SCIM provisioning from the identity provider plus login-based licence management",
+        "A monthly manual review of the Users page",
+        "Locked project permissions"
+      ],
+      "answer": 1,
+      "explanation": "SCIM deactivates the user and removes group memberships when HR offboards them; because Desktop is activated by signing in (LBLM), the activation lapses too. SAML alone only handles sign-in; it does not deprovision.",
+      "notes": "A common confusion: SAML stops a deactivated user from signing in, but the Tableau account, its licence and its group memberships remain until someone removes them, and Admin Insights keeps counting the seat. SCIM is the piece that removes the account. Login-based licence management closes the last gap, Desktop on the laptop, because the activation is tied to the ability to sign in. The manual review is what Meridian does today and why Chen Wei still owns four items on the sample site. Locked permissions govern content, not identity."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Admin Insights and usage analytics",
+      "kicker": "Measure the platform the way you measure the business",
+      "notes": "Section three. You already know how to build dashboards; now the data is the site itself. Tableau Cloud gives every site administrator an Admin Insights project with published data sources about users, events, content and performance. We walk through what is in it, define five KPIs that tell Dana whether the platform is healthy, demonstrate the BI Health view the lab asks you to build, add the cost and licence hygiene checks, and look at the Python script that turns one finding into an action."
+    },
+    {
+      "type": "steps",
+      "title": "The Admin Insights project",
+      "steps": [
+        {
+          "heading": "Find it",
+          "text": "Explore → project Admin Insights (site administrators). Contains the Admin Insights Starter workbook and published data sources."
+        },
+        {
+          "heading": "TS Events",
+          "text": "One row per event: sign in, view, publish, download, delete, refresh. Who, what, when, duration. 90 days (365 with Advanced Management)."
+        },
+        {
+          "heading": "TS Users",
+          "text": "One row per user: site role, licence, last sign-in, counts of views and publishes. Your licence-hygiene table."
+        },
+        {
+          "heading": "Site Content",
+          "text": "One row per item: type, project, owner, created, last viewed or accessed, size, certified, extract refresh status."
+        },
+        {
+          "heading": "Groups and Viz Load Times",
+          "text": "Group membership for permission audits; load-time percentiles per view for the performance budget."
+        },
+        {
+          "heading": "Custom admin views",
+          "text": "Connect Desktop to these sources, build your own KPIs, publish to Admin Insights with View for the governance group."
+        }
+      ],
+      "notes": "Admin Insights is a project that Tableau Cloud creates for site administrators. It holds published data sources that Tableau refreshes daily and a starter workbook with a dozen pre-built views. TS Events is the fact table: every meaningful action on the site with user, event type, content and timestamp, and for view events a duration. TS Users is the user dimension with licence and activity counts. Site Content is one row per workbook, data source, flow or view with project, owner and lifecycle fields. Groups lets you audit who is in what. Viz Load Times gives load-time statistics per view. Newer sources such as Permissions and Job Performance exist on some sites; we stick to the five that have been there for years. The real power is custom admin views: connect Desktop to these data sources exactly as you would to any published source, build the KPIs your team cares about, and publish them back into the Admin Insights project. The lab provides sample extracts shaped like TS Events and Site Content so you can do this without a site; on Tableau Server, the equivalent is the administrative views plus the repository."
+    },
+    {
+      "type": "table",
+      "title": "Five BI Health KPIs for a BI team",
+      "headers": [
+        "KPI",
+        "Definition",
+        "Source",
+        "Sample site",
+        "Target"
+      ],
+      "rows": [
+        [
+          "Active users",
+          "Distinct users with a view event in the last 30 days",
+          "TS Events",
+          "20 of 24",
+          "≥ 80% of licensed"
+        ],
+        [
+          "View rate",
+          "Workbooks viewed in 90 days ÷ all workbooks",
+          "TS Events + Site Content",
+          "17 of 27 = 63.0%",
+          "≥ 75%"
+        ],
+        [
+          "Extract success rate",
+          "Scheduled refreshes succeeded ÷ scheduled (last run)",
+          "Site Content",
+          "10 of 13 = 76.9%",
+          "≥ 98%"
+        ],
+        [
+          "Slow views",
+          "View events over 10 s ÷ all view events",
+          "TS Events (duration) / Viz Load Times",
+          "28 of 279 = 10.0%",
+          "≤ 5%"
+        ],
+        [
+          "Stale content %",
+          "Items with no view in 180 days ÷ all items",
+          "Site Content",
+          "7 of 40 = 17.5%",
+          "≤ 10%"
+        ]
+      ],
+      "caption": "Sample values come from snippets/sample_ts_events.csv and sample_site_content.csv as of 2026-11-16; the lab reproduces each one.",
+      "notes": "Five numbers, one dashboard, reviewed monthly. Active users answers whether the licences are used: on the sample site 20 of 24 licensed users opened something in the last 30 days. View rate asks whether the content is used: 17 of 27 workbooks were viewed in 90 days, 63 percent, below the 75 percent target, which points straight at the Default and Archive projects. Extract success rate is the data-governance health check: 10 of 13 scheduled refreshes succeeded on their last run, 76.9 percent, far below the 98 percent a production platform needs, and the three failures include Targets in Prod. Slow views is the performance budget from Module 3 applied to the whole site: 28 of 279 view events took longer than ten seconds, 10 percent, and almost all of them belong to Inventory Aging. Stale content percentage is the lifecycle KPI: 7 of 40 items, 17.5 percent. Targets are Meridian's choices, not Tableau's; argue about them in the review, then hold to them."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: the BI Health view from the sample export",
+      "steps": [
+        "Desktop → Text file → snippets/sample_ts_events.csv; add sample_site_content.csv as a second data source",
+        "Sheet Most viewed: ContentName on Rows, CNT(EventType) with EventType = view and EventTime ≥ 2026-08-18",
+        "Sheet No access 90 days: Site Content, filter LastViewed < 2026-08-18 or null; count rows",
+        "Sheet Creators without publishes: TS Events, SiteRole contains Creator, exclude users with a publish event",
+        "Sheet Failed refreshes: ExtractRefreshStatus = Failed; sheet Largest extracts: SizeMB descending",
+        "Dashboard BI Health: five KPI tiles with the Module 3 design-system template",
+        "Publish to Admin Insights (or Sandbox) with View for Meridian Stewards"
+      ],
+      "watch_for": [
+        "Most viewed = Meridian Executive, 40 views in 90 days",
+        "12 items with no access in 90 days; 7 stale at 180 days",
+        "3 Creators without a publish: chen.wei, lena.okafor, tomas.reyes",
+        "Refresh success 10 of 13; Web Sessions is the largest extract at 1,840 MB"
+      ],
+      "notes": "Watch, then repeat it in Part A of the lab. The two sample files are shaped like TS Events and Site Content: 321 events over 180 days and 40 content items. The most-viewed sheet is a bar chart of view events in the last 90 days; Meridian Executive leads with 40. The no-access sheet uses Site Content, because last viewed is a property of the item, and finds 12 items with no view since 18 August, of which 7 have had none since 20 May, the 180-day stale threshold. The Creators sheet is the licence-hygiene check: three Creator accounts never published in the window, and one of them, Chen Wei, has left the company. Failed refreshes finds Targets, Exchange Rates and Old Sales Extract. Largest extracts puts Web Sessions at 1,840 MB, which is why Module 1 taught aggregated and incremental extracts. The dashboard reuses the KPI tile from the Module 3 design system, because governance dashboards follow the standards too."
+    },
+    {
+      "type": "bullets",
+      "title": "Cost and licence hygiene",
+      "bullets": [
+        "Creators who never publish in 90 days: downgrade to Explorer (sample site: 3 of 8)",
+        "Explorers who only view: downgrade to Viewer; Viewers who never sign in: unlicense",
+        "Leavers still licensed: SCIM should catch them; Admin Insights TS Users is the audit",
+        "Extract footprint: Web Sessions 1,840 MB, Inventory Snapshots 612 MB of 4,014 MB total",
+        "Failed refreshes burn backgrounder time and trust: fix or unschedule within a week",
+        "Duplicate sources (Old Sales Extract, Sales Scratch Extract) cost storage and credibility"
+      ],
+      "callout": {
+        "heading": "Quarterly licence review",
+        "text": "Sort TS Users by site role, then by last sign-in and publish count. Every Creator row without a publish is a conversation, not an automatic downgrade: Lena and Tomás are stewards who need Desktop for certification work.",
+        "icon": "FaBalanceScale"
+      },
+      "notes": "Licence hygiene is the governance task with the clearest payback. A Creator seat costs several times a Viewer seat, so a Creator who only views is money spent on nothing, and the sample site has three of eight. But read the names before acting: Lena and Tomás are data stewards who need Desktop to review certification candidates, so the right answer may be keep and document why, while Chen Wei has left and should have been deactivated by SCIM. Below Creator, Explorers who only view become Viewers, and Viewers with no sign-in in a quarter are unlicensed, which frees the seat for someone who will use it. Extract footprint is cost on Cloud as storage and on Server as disk and backup time: two sources account for 61 percent of the sample site's 4,014 MB. Failed refreshes are both cost and a trust problem, because a stale certified source is worse than none. Duplicate sources are the Module 1 lesson again: one certified source, everything else retired."
+    },
+    {
+      "type": "code",
+      "title": "From finding to action: stale_content.py",
+      "language": "python",
+      "code": "cutoff = as_of - timedelta(days=days)          # 2026-05-20\nstale = [r for r in rows\n         if r[\"Project\"] not in excluded\n         and (r[\"LastViewedDate\"] is None\n              or r[\"LastViewedDate\"] < cutoff)]\n\n# real run only: tag each item on the site\nwith server.auth.sign_in(auth):\n    for wb in TSC.Pager(server.workbooks):\n        if wb.name in stale_names:\n            wb.tags.add(\"stale\")\n            server.workbooks.update(wb)   # one REST PUT",
+      "explain": [
+        "Read the Site Content export (or the published source) as rows",
+        "The rule is one comparison: last viewed before as-of minus 180 days",
+        "Archive is excluded by default; it is already archived",
+        "--dry-run prints the list and the owners to notify, tags nothing",
+        "Tags are visible everywhere and filterable in Admin Insights"
+      ],
+      "caption": "snippets/stale_content.py; run python3 -I snippets/stale_content.py --dry-run from the module folder.",
+      "notes": "Governance findings that stay in a spreadsheet die there. This script, which you run in Part B of the lab, turns the stale rule into a repeatable action. The first block is the whole policy: an item is stale when its last view is older than the audit date minus 180 days, or when it has never been viewed. Archive is excluded because archiving is the policy's own outcome. The second block is the tableauserverclient call that applies the tag: the Pager walks every workbook, the tag set is updated and the item is saved with one REST PUT. Tags are a deliberately gentle first step: nothing moves or disappears, the owner can see the tag on the item, and Admin Insights can filter on it, so the archive step a month later is a query, not a hunt. The script defaults to dry run on the sample export so you can read the four items it would tag before you ever point it at a site."
+    },
+    {
+      "type": "quiz",
+      "question": "The BI Health dashboard shows extract success rate at 76.9% and the Targets source in Prod failed last night. What is the first governance action?",
+      "options": [
+        "Delete the Targets source; the workbooks will fall back to live connections",
+        "Contact the owner (Marcus) and the steward, fix or unschedule within the week, and set a data quality warning meanwhile",
+        "Raise the KPI target to 75% so the dashboard is green",
+        "Move Targets to the Archive project"
+      ],
+      "answer": 1,
+      "explanation": "A failed refresh on a production source is a data-governance incident: warn consumers, fix the cause, and hold the owner accountable. Deleting or archiving breaks Target Attainment; moving the target defeats the KPI.",
+      "notes": "The failed refresh is on a certified Prod source that Target Attainment and Store Operations depend on, so consumers are looking at stale numbers now. Module 1 gave you the warning mechanism, the data quality warning with high visibility; Module 11 of Level 2 gave you Connected Workbooks and lineage to find who is affected. The governance step is the conversation with the owner and the deadline. Deleting a certified source is never the first move, archiving it hides a live problem, and moving the KPI target is how dashboards become decoration."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Lifecycle, permissions and certification",
+      "kicker": "Turning agreements into procedures the site can enforce",
+      "notes": "Section four is the procedural core. We define the content lifecycle as a table of triggers and actions, including what happens when an owner leaves. Then we redesign Meridian's projects and permissions from the Level 2 Dev and Prod pair into a structure with locked templates per group. Then certification: twelve criteria a data source must meet, plus a data governance checklist for the platform as a whole. Finally a migration plan from Dev to Prod with the Content Migration Tool and its REST alternative."
+    },
+    {
+      "type": "table",
+      "title": "The content lifecycle policy",
+      "headers": [
+        "Stage",
+        "Trigger",
+        "Action",
+        "Who",
+        "Feature"
+      ],
+      "rows": [
+        [
+          "Publish",
+          "New content in Sandbox",
+          "Standard name, description, owner, domain tag",
+          "Author",
+          "Publish dialog, tags"
+        ],
+        [
+          "Promote",
+          "Review passed",
+          "Move to Certified; certify the source",
+          "Steward",
+          "Move, certification"
+        ],
+        [
+          "Stale",
+          "No views in 180 days",
+          "Tag stale; notify owner; 30 days to justify",
+          "Script + owner",
+          "Tags, Admin Insights, REST"
+        ],
+        [
+          "Archive",
+          "Stale + 30 days, no reply",
+          "Move to Archive (admins View only); unschedule",
+          "Platform owner",
+          "Move, locked project"
+        ],
+        [
+          "Delete",
+          "90 days in Archive",
+          "Delete (revision history goes too)",
+          "Platform owner",
+          "Delete"
+        ],
+        [
+          "Owner leaves",
+          "SCIM deactivation",
+          "Reassign to steward; review the Creator seat",
+          "Steward + admin",
+          "Change Owner"
+        ],
+        [
+          "Revise",
+          "Any republish",
+          "Prior versions kept (site setting, default 25)",
+          "Author",
+          "Revision History, Restore"
+        ]
+      ],
+      "caption": "180 → 30 → 90 days is Meridian's choice; many organisations use 90 → 30 → 60. Write yours down.",
+      "notes": "A lifecycle policy is a table like this one, and the lab asks you to write Meridian's. Publish: content starts in Sandbox with a name that follows the standard, a description and tags. Promote: a steward reviews against the certification checklist and moves it to the Certified project. Stale: the script tags items with no views in 180 days and the owner gets 30 days to say why it should stay. Archive: unanswered items move to a locked Archive project where only administrators have View, and any refresh schedule is removed so it stops consuming backgrounder time. Delete: after 90 days in Archive the item is deleted; remember that deletion is permanent and takes the revision history with it. Owner leaves is the row most teams forget: when SCIM deactivates Chen Wei, his four items are reassigned to the steward of their domain with Change Owner, and his Creator seat is released. Revise is the safety net: revision history is on by default on Cloud and keeps up to 25 versions per item unless the setting is changed, and Restore brings one back."
+    },
+    {
+      "type": "steps",
+      "title": "Project and permission redesign for Meridian",
+      "steps": [
+        {
+          "heading": "1. Top-level project",
+          "text": "Meridian Analytics, project leaders: Sam plus the stewards. Nothing published here directly."
+        },
+        {
+          "heading": "2. Certified",
+          "text": "Locked (including nested). Sub-projects per domain: Sales, Finance, Merchandising, E-commerce, Operations."
+        },
+        {
+          "heading": "3. Sandbox",
+          "text": "Customizable at the top, sub-projects per domain. Analysts publish here; owners manage their own items."
+        },
+        {
+          "heading": "4. Archive",
+          "text": "Locked. Administrators View only. Refresh schedules removed on arrival."
+        },
+        {
+          "heading": "5. Group templates",
+          "text": "Meridian Viewers: View everywhere. Meridian Analysts: Publish on Sandbox, View on Certified. Meridian Stewards: Administer on Certified."
+        },
+        {
+          "heading": "6. Close the gaps",
+          "text": "Default project: admins only. All Users group: no rules. Test effective permissions as one user per group."
+        }
+      ],
+      "notes": "Level 2 built Meridian Analytics with Dev and Prod. The redesign scales that to a company. Certified replaces Prod and is locked including nested projects, so every domain sub-project inherits one set of rules and nobody can carve out exceptions. Sandbox replaces Dev; its top level is customizable so sub-projects can differ, but the pattern per domain is the same: analysts publish, owners manage their own items. Archive is new and locked with View only for administrators. Then the templates, always on groups: Viewers get the View template on everything; Analysts get Publish on Sandbox and View on Certified, so promotion is a steward action; Stewards get Administer on Certified for their domain, which lets them certify and set permissions without being site administrators. Finally close the gaps that undo everything: the Default project should allow publishing only to administrators, the All Users group should have no rules anywhere, and you verify with the effective-permissions lookup for one user per group. Part C of the lab documents this as a table and implements it if you have a site."
+    },
+    {
+      "type": "cards",
+      "title": "Certification criteria: twelve gates for a data source",
+      "cards": [
+        {
+          "icon": "FaUserShield",
+          "heading": "Ownership and description",
+          "text": "Named owner in a steward group; description states purpose, grain, date range, refresh and contact."
+        },
+        {
+          "icon": "FaRoute",
+          "heading": "Lineage and documentation",
+          "text": "Lineage to source systems visible; every exposed field has a comment; technical fields hidden; folders used."
+        },
+        {
+          "icon": "FaSyncAlt",
+          "heading": "Reliability",
+          "text": "30 days of successful refreshes; no open data quality warnings; totals reconcile to reference numbers."
+        },
+        {
+          "icon": "FaTachometerAlt",
+          "heading": "Performance",
+          "text": "Meets the performance budget (≤ 5 s typical view); Workbook Optimizer pass with no high-priority items."
+        },
+        {
+          "icon": "FaLock",
+          "heading": "Security",
+          "text": "RLS or data policy tested as at least two users; credentials embedded, not personal; no sensitive fields exposed."
+        },
+        {
+          "icon": "FaCheck",
+          "heading": "Standards",
+          "text": "Name follows Meridian-BI-Standards; no duplicate of an existing certified source; review date set and recorded."
+        }
+      ],
+      "notes": "Certification is a promise to consumers, so it needs criteria that can be checked, not a feeling. Twelve, grouped in six cards. Ownership: a named owner who belongs to a steward group, and a description that says what the source is, its grain and date range, how often it refreshes and whom to ask. Documentation: lineage visible in Catalog, a comment on every exposed field, technical fields hidden and folders used, all of which you did in Module 1. Reliability: thirty days of successful refreshes, no open quality warnings, and totals that reconcile; for Meridian Sales, revenue must read 50,613,219.96 and 2025 must read 11,815,659.61. Performance: the Module 3 budget and a clean Workbook Optimizer run on the reference workbook. Security: row-level security tested with Filter as User for at least two people, embedded credentials, no personal data exposed beyond need. Standards: naming, no duplicates, and a review date, because certification expires. Part D of the lab applies all twelve to the Module 1 certified source."
+    },
+    {
+      "type": "cards",
+      "title": "Data governance checklist for the platform",
+      "cards": [
+        {
+          "icon": "FaDatabase",
+          "heading": "Sources",
+          "text": "Inventory of approved systems; each connection owned; no personal database credentials in published content."
+        },
+        {
+          "icon": "FaShieldAlt",
+          "heading": "Security",
+          "text": "RLS or data policies on every source with regional data; entitlement table owned by HR or Finance; tested quarterly."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Quality",
+          "text": "Quality warnings used for every known issue; refresh failures acknowledged within a day; reconciliations documented."
+        },
+        {
+          "icon": "FaBook",
+          "heading": "Metadata",
+          "text": "Descriptions and field comments mandatory for Certified; lineage reviewed before breaking changes; tags per domain."
+        },
+        {
+          "icon": "FaEye",
+          "heading": "Monitoring",
+          "text": "BI Health reviewed monthly; activity log retained for audit; extract sizes and schedules reviewed quarterly."
+        }
+      ],
+      "notes": "The certification criteria judge one source; this checklist judges the platform, and it follows the Blueprint data governance areas from Section 1. Sources: an inventory of the systems Tableau may connect to, each connection with an owner, and never an analyst's personal database password embedded in a published item. Security: every source carrying regional or customer data has row-level security or a virtual-connection data policy, the entitlement table is owned by a business function rather than by the analytics team, and someone tests it as a real user every quarter. Quality: data quality warnings for every known issue, failed refreshes acknowledged within a day, and reconciliations such as revenue equals 50,613,219.96 written down. Metadata: descriptions and comments are not optional for Certified content, lineage is read before a field is renamed, and tags follow the domains. Monitoring: the five KPIs monthly, the activity log kept for auditors if licensed, and a quarterly look at extract sizes and schedules. Part F of the lab folds this into the standards document."
+    },
+    {
+      "type": "steps",
+      "title": "Migration plan Dev → Prod with the Content Migration Tool",
+      "steps": [
+        {
+          "heading": "Plan",
+          "text": "New plan: source site/project Sandbox/Sales, destination Certified/Sales. Save as a .tcmx plan file."
+        },
+        {
+          "heading": "Select",
+          "text": "Pick the workbook and its published data sources; include dependencies; exclude scratch items."
+        },
+        {
+          "heading": "Map",
+          "text": "Project mapping Sandbox → Certified; data source mapping to the certified source; owner mapping to the steward."
+        },
+        {
+          "heading": "Transform",
+          "text": "Rename per standard, set tags, apply destination project permissions, embed credentials, update connection names."
+        },
+        {
+          "heading": "Run and verify",
+          "text": "Run; read the log; open the destination; check totals; schedule the plan for recurring promotions."
+        }
+      ],
+      "notes": "The Content Migration Tool is the Advanced Management feature that makes promotion repeatable. A plan is a saved file: source and destination, selection, mappings, transformations and options. Selection chooses the workbook plus the data sources it depends on and leaves scratch items behind. Mappings are the heart of it: the Sandbox project maps to Certified, the development copy of the data source maps to the certified one, and the owner maps to the steward, so content arrives looking as if it were born in production. Transformations change the content in flight: rename to the standard, apply tags, set permissions to the destination project's locked rules, embed credentials. You run the plan, read the log for every item, open the destination and compare totals to reference numbers. Plans can be scheduled with the console runner for teams that promote weekly. Without the add-on, Part E of the lab gives the manual equivalent: download the workbook with tableauserverclient, repoint the data source in the XML or in Desktop, publish to Certified with overwrite and reassign the owner. Same checklist, more typing."
+    },
+    {
+      "type": "quiz",
+      "question": "Chen Wei, a Creator who owns four items including Regional Scorecard in Prod, has left Meridian. What should the lifecycle policy require?",
+      "options": [
+        "Delete all four items; their revision history will restore them if needed",
+        "Leave them; content owned by deactivated users still works",
+        "Reassign ownership to the domain steward, review each item against the stale rule, release the Creator seat",
+        "Move them to Archive immediately"
+      ],
+      "answer": 2,
+      "explanation": "Change Owner keeps the content working and accountable; two of the items are in active use and two are stale candidates. Deleting removes revision history too, and content with a deactivated owner breaks when embedded credentials or subscriptions depend on that account.",
+      "notes": "The owner-leaves row of the lifecycle table. Regional Scorecard and Customer Segments are production content, one of them with recent views, so deleting or archiving them breaks consumers. Leaving them is the silent failure: subscriptions, alerts and some embedded credentials run as the owner, and a deactivated owner means they stop. Reassigning to the steward is the step that keeps everything running, and then the two Default-project items go through the normal stale process. Releasing the seat is the licence-hygiene step."
+    },
+    {
+      "type": "section",
+      "number": 5,
+      "title": "The operating rhythm",
+      "kicker": "Governance that happens on a calendar instead of in a crisis",
+      "notes": "Last section, and a short one. Everything in this module fails if it happens once: a licence review done in a crisis, a stale-content purge done when storage runs out, a permission audit done after a leak. The operating rhythm is the calendar that makes each of these routine, with a named owner and a fixed slot, and it is the last section of the standards document you write in the lab. Think of it as the process layer from Section 1 given dates."
+    },
+    {
+      "type": "steps",
+      "title": "Weekly, monthly, quarterly",
+      "steps": [
+        {
+          "heading": "Weekly (platform owner, 30 min)",
+          "text": "Failed refreshes and Bridge status; new content in Default; access requests; release notes if a Cloud update landed."
+        },
+        {
+          "heading": "Monthly (BI team, 1 h)",
+          "text": "BI Health KPIs reviewed; stale script dry run → tags → owner notices; archive items past 30 days; promotion queue."
+        },
+        {
+          "heading": "Quarterly (stewards + Sam + Dana, 2 h)",
+          "text": "Licence review; permission audit via Groups; certification renewals; RLS test as real users; extract size review; standards doc revision."
+        },
+        {
+          "heading": "Annually",
+          "text": "Blueprint maturity re-assessment; platform strategy (Module 9); contract renewal with the seat counts from the year's KPIs."
+        }
+      ],
+      "notes": "Weekly is operational and belongs to Sam or whoever owns the platform: a look at failed refreshes and Bridge, anything that landed in Default, pending access requests, and the release notes when a Cloud update has arrived. Monthly is the team meeting around the BI Health dashboard: read the five KPIs, run the stale script in dry run, agree the tags, send the owner notices, archive what passed its 30 days, and go through the promotion queue so Sandbox content that is ready moves to Certified. Quarterly is governance proper, with the stewards and the sponsor in the room: the licence review from the cost slide, a permission audit using the Groups source, renewal of certifications whose review date has passed, a row-level security test as real users, extract sizes, and edits to the standards document. Annually you step back: where is Meridian on the Blueprint maturity model, what does the platform strategy look like, and what seat counts go into the renewal. Write these four rows into the standards document in Part F."
+    },
+    {
+      "type": "big_idea",
+      "text": "A governed platform is one where every item has an owner, every owner has a rule, and every rule has a date.",
+      "attribution": "Module 7 mantra",
+      "notes": "If you remember one sentence from today, make it this one. Owner: no item without a named human in a steward or analyst group, which is why the owner-leaves procedure exists. Rule: every owner knows what happens to their content, where it may live, when it is reviewed and when it is stale. Date: every rule has a clock on it, because a policy without dates is a wish. The lab's governance folder is this sentence in six documents."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 7: The Meridian governance audit",
+      "summary": "Audit the sample site export (or Admin Insights), build the BI Health dashboard, write the lifecycle policy and run the stale script, redesign projects and permissions, apply the certification checklist, plan the Dev → Prod migration, and write Meridian-BI-Standards.md.",
+      "tasks": [
+        "Part A: most viewed, no access in 90 days, Creators without publishes, largest extracts, failed refreshes → BI Health (5 KPIs)",
+        "Part B: lifecycle policy, owner-change procedure, python3 -I snippets/stale_content.py --dry-run",
+        "Part C: project tree Meridian Analytics / Certified / Sandbox / Archive with group templates (table; implement if a site is available)",
+        "Part D: 12-criterion certification checklist applied to Meridian Sales (Certified)",
+        "Part E: Content Migration Tool plan Dev → Prod with the tableauserverclient alternative",
+        "Part F: Meridian-BI-Standards.md"
+      ],
+      "duration": "90 min",
+      "deliverable": "governance/ folder (BI Health workbook, policy, permissions table, checklist, migration plan, standards doc)",
+      "files": "snippets/sample_ts_events.csv, snippets/sample_site_content.csv, snippets/stale_content.py, Meridian-L3-M06.twbx",
+      "notes": "Hand-off. The lab is a governance audit in six parts and every part works without a site because the two sample CSVs stand in for the TS Events and Site Content data sources. Part A rebuilds the demo and produces the BI Health dashboard with the five KPIs you saw in the table. Part B writes the lifecycle policy and runs the stale script in dry-run mode; the script lists four items to tag and three already in Archive. Part C is the project and permission redesign, documented as a table and implemented if you have a site. Part D applies the twelve certification criteria to the data source you built in Module 1. Part E plans the migration, with the Content Migration Tool if licensed and tableauserverclient if not. Part F writes the standards document, including the operating rhythm. Everything lands in a governance folder that Module 10's capstone requires as the governance pack."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Governance is people, process, technology, in that order; Blueprint splits it into data and content governance",
+        "Cloud site admins administer a site Tableau operates; Server admins also run TSM, upgrades and backups",
+        "SAML signs users in, SCIM provisions and deprovisions them, LBLM ties Desktop to the seat",
+        "Admin Insights (TS Events, TS Users, Site Content, Groups, Viz Load Times) feeds five BI Health KPIs",
+        "Lifecycle: stale at 180 days → tag → notify → archive at 30 → delete at 90; reassign when owners leave",
+        "Locked Certified, customizable Sandbox, locked Archive; templates on groups; twelve certification gates; a calendar"
+      ],
+      "notes": "Six takeaways. Governance is a programme with named people, written processes and only then features, and Blueprint gives you the two areas to organise the work. On Cloud you administer a site and Tableau runs the server; on Server you also own TSM, upgrades and backups, so release management is yours. Identity is three pieces: SAML for sign-in, SCIM for provisioning and deprovisioning, login-based licence management so Desktop follows the seat. Admin Insights is a set of published data sources you can analyse like any other, and five KPIs turn it into a monthly conversation. The lifecycle policy puts dates on everything, including what happens when an owner leaves. And the structure: a locked Certified project, a customizable Sandbox, a locked Archive, group-based templates, twelve certification criteria and an operating rhythm. Next module is TabPy, where the governed data source becomes the input to a model."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau Blueprint: Governance",
+          "url": "https://help.tableau.com/current/blueprint/en-us/bp_governance_in_tableau.htm"
+        },
+        {
+          "label": "Tableau Cloud: Admin Insights",
+          "url": "https://help.tableau.com/current/online/en-us/adminview_insights.htm"
+        },
+        {
+          "label": "Tableau Cloud: Advanced Management overview",
+          "url": "https://help.tableau.com/current/online/en-us/itm_intro.htm"
+        },
+        {
+          "label": "Content Migration Tool",
+          "url": "https://help.tableau.com/current/server/en-us/cmt-intro.htm"
+        },
+        {
+          "label": "Tableau Cloud: SCIM and SAML",
+          "url": "https://help.tableau.com/current/online/en-us/scim_config_online.htm"
+        },
+        {
+          "label": "tableauserverclient documentation",
+          "url": "https://tableau.github.io/server-client-python/docs/"
+        }
+      ],
+      "notes": "Optional reading. Blueprint's governance chapter is the source for the people, process, technology framing and the two governance areas. The Admin Insights page lists the current data sources and fields, which change with releases. The Advanced Management overview is where to confirm which features your licence includes. The Content Migration Tool documentation covers plans, mappings and transformations in detail. The SCIM page documents the identity providers Tableau Cloud supports. The tableauserverclient documentation is the reference for the stale-content script and the migration alternative."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 8",
+      "text": "Statistics and advanced analytics with TabPy: SCRIPT_ functions, deployed models, a churn-risk score on the governed Meridian data.",
+      "notes": "End of Module 7. Save your governance folder with all six deliverables; the Module 10 capstone asks for it as the governance pack and the rubric scores the lifecycle policy, the permission table and the standards document. Module 8 installs TabPy and brings Python models into Tableau: SCRIPT_REAL and friends as table calculations, deployed functions, and a churn-risk score built on the certified Meridian Sales source you have now learned to govern, measure and keep clean."
+    }
+  ]
+}

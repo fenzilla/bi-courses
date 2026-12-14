@@ -1,0 +1,768 @@
+{
+  "course": "powerbi",
+  "courseTitle": "Power BI",
+  "level": 1,
+  "module": 5,
+  "title": "Data modeling fundamentals",
+  "subtitle": "Facts, dimensions, relationships and the Meridian star schema",
+  "icon": "FaProjectDiagram",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 5. For four modules you have been collecting and cleaning tables: Products, Stores, Customers, Dates and the 169,502-row Sales table. Today we connect them into a model. A model is the set of tables plus the rules that say how they relate, how numbers are summarized and how columns are displayed. Until now, if you dragged Category from Products and LineTotal from Sales into the same visual, Power BI had no idea how they were connected and the numbers would be wrong. By the end of this hour you will know why that happens, what a star schema is, how relationships carry a filter from a dimension to a fact table, and the half-dozen tidy-up settings that make a model pleasant to build reports on. In the lab you will build the Meridian star and prove it works by matching revenue for 2025: $11,815,659.61."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Why one flat table fails",
+        "Facts, dimensions, grain and the star schema",
+        "Relationships: cardinality, direction, active and inactive",
+        "Model view and the tidy-up settings",
+        "Lab 5: build the Meridian star"
+      ],
+      "notes": "Four lecture sections and the lab. Section 1 is short but important: we show the double-counting problem live so you feel the pain before learning the cure. Section 2 is vocabulary: fact, dimension, grain, star schema and snowflake. Section 3 is the heart of the module: relationships, their cardinality, their cross-filter direction, and the difference between active and inactive. Section 4 is the practical polish you apply in Model view: hiding keys, turning off summarization on IDs, format strings, data categories, sort by column and display folders. Then you build it all yourself in Lab 5, ending with a model that Module 6 picks up to add a proper date table. Expect about sixty minutes of lecture and sixty to seventy-five minutes of lab."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Why one flat table fails",
+      "kicker": "The shape the data arrived in is rarely the shape the questions need",
+      "notes": "Most people who come from Excel start with one giant sheet: every row has the order, the product name, the category, the store city and the customer's loyalty tier. It feels simple. It is also where most Power BI reports go wrong. In this section we look at the two problems a flat table creates, bloat and double counting, and we see the second one live in Meridian's file. Keep an eye on the question behind the section: when Dana asks 'revenue by category', what has to happen inside Power BI for the answer to be right?"
+    },
+    {
+      "type": "diagram_flow",
+      "title": "Where modeling sits in the analytics workflow",
+      "boxes": [
+        {
+          "icon": "FaDatabase",
+          "label": "Get",
+          "text": "Modules 1 and 2"
+        },
+        {
+          "icon": "FaBroom",
+          "label": "Transform",
+          "text": "Modules 3 and 4"
+        },
+        {
+          "icon": "FaProjectDiagram",
+          "label": "Model",
+          "text": "Today"
+        },
+        {
+          "icon": "FaCalculator",
+          "label": "Calculate",
+          "text": "Module 7, DAX"
+        },
+        {
+          "icon": "FaChartBar",
+          "label": "Visualize",
+          "text": "Modules 8 to 10"
+        }
+      ],
+      "caption": "Modeling is the step between clean tables and the first measure. Get it right once and every report downstream benefits.",
+      "notes": "Remember the workflow from Module 1: get, transform, model, calculate, visualize, share. You have spent two modules in Power Query transforming data. Today is the model step. Notice its position: it comes before DAX and before visuals. That ordering matters because measures and visuals both rely on relationships to work. If the model is wrong, every measure built on it is wrong too, and no amount of chart formatting fixes that. Modeling also happens in a different place in Power BI Desktop. Power Query is a separate window; the model lives in the main Desktop window, in Model view, the third icon down the left edge. Tell students they will not open Power Query today except for one small change, disabling load on the CategoryManager query."
+    },
+    {
+      "type": "bullets",
+      "title": "What goes wrong with one big table",
+      "bullets": [
+        "Repeated text (category, city, tier) on every one of 169,502 rows bloats the file",
+        "Changing a product name means fixing it on thousands of rows",
+        "Mixed grain: order lines plus monthly budgets in one sheet double-count totals",
+        "A new source (Returns, Targets) means another painful merge",
+        "Slicers built on repeated columns are slow and show odd blanks"
+      ],
+      "callout": {
+        "heading": "Rule of thumb",
+        "icon": "FaLightbulb",
+        "text": "If you keep writing DISTINCTCOUNT or removing duplicates to get a total right, the data is asking for a dimension table."
+      },
+      "notes": "Walk through each problem with a Meridian example. Bloat: Sales has 169,502 rows. If each row also carried ProductName, Category, Subcategory, Brand, StoreName, City, State, Region, customer name and loyalty tier, we would store the text 'Water Sports' about twenty-two thousand times. Power BI compresses repeated values well, but the model is still larger and slower than it needs to be. Maintenance: Tomás renames a product and you must find every row. Mixed grain is the serious one. StoreBudget2026 has one row per store per month; Sales has one row per order line. Put them in the same table and any sum runs across both kinds of rows. Finally, every new source becomes another merge in Power Query, and merges are where mistakes hide. The callout gives students a smell test they can apply to their own spreadsheets."
+    },
+    {
+      "type": "stat",
+      "title": "The double-count problem, in numbers",
+      "stats": [
+        {
+          "value": "$50,613,219.96",
+          "label": "Meridian revenue, all years"
+        },
+        {
+          "value": "7",
+          "label": "categories in Products"
+        },
+        {
+          "value": "$50,613,219.96",
+          "label": "shown next to EVERY category with no relationship"
+        }
+      ],
+      "caption": "Without a relationship, Category cannot filter Sales, so each category row repeats the grand total.",
+      "notes": "Here is the problem you will reproduce in the lab. Open the Module 4 file, delete any relationships Power BI detected on its own, then drag Products[Category] and Sales[LineTotal] into a table visual. You get seven rows, one per category, and every single one reads $50,613,219.96. The total row reads the same. Students often assume the number is a bug; it is not. Power BI did exactly what it was told: for each category, sum LineTotal. Because nothing tells it which sales lines belong to Water Sports, no filter is applied and the sum covers all 169,502 rows. The fix is not a formula. It is a relationship that lets Category filter Sales. Hold on to this picture: a correct model is one where every dimension value filters the fact table down to just its own rows."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: watch the double count happen",
+      "steps": [
+        "Open Meridian-L1-M04.pbix and go to Model view",
+        "Home → Manage relationships; delete anything that was autodetected",
+        "Return to Report view and add a Table visual",
+        "Drag Products[Category], then Sales[LineTotal] onto it",
+        "Read the seven identical values and the total",
+        "Add Stores[Region] to the same table: still identical"
+      ],
+      "watch_for": [
+        "Every category shows $50,613,219.96",
+        "No error, no warning: Power BI is not wrong, the model is incomplete",
+        "The Fields pane shows no relationship icon between the tables"
+      ],
+      "notes": "Perform this live and slowly. The point is emotional as much as technical: students need to see that a visual can look perfectly normal and be completely wrong. Deleting the autodetected relationships first is essential, otherwise Power BI may already have linked ProductID and the demo fails. After the table shows seven identical numbers, add Stores[Region] as well. Now there are thirty-five rows, every one still showing the grand total. Ask the room what is missing. Someone will say 'a join' or 'a lookup'. Good: in Power BI that is a relationship, and unlike a VLOOKUP it is defined once and used by every visual. Leave the broken table on the page; after you create the relationships in the next demo it will correct itself without being touched."
+    },
+    {
+      "type": "quiz",
+      "question": "A table visual shows Products[Category] next to Sales[LineTotal] and every category reads $50,613,219.96. What is the most likely cause?",
+      "options": [
+        "LineTotal is stored as text",
+        "There is no relationship between Products and Sales, so Category cannot filter Sales",
+        "The visual is a table instead of a matrix",
+        "The Products table has duplicate rows"
+      ],
+      "answer": 1,
+      "explanation": "With no relationship, the filter from Category never reaches Sales, so each row sums every line in the fact table. A text LineTotal would not sum at all, and visual type or duplicates would not produce identical totals.",
+      "notes": "Give thirty seconds. Option A is tempting for students who hit type problems in Module 3, but a text column would show 'First LineTotal' or a count, not a currency sum. Option D is a real-world problem, duplicate keys, but it produces inflated or blank values rather than seven perfectly identical grand totals. The correct answer, B, is the lesson of the whole section: numbers in Power BI are only as right as the filter path that reaches them."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Facts, dimensions and the star",
+      "kicker": "Two kinds of table, one shape",
+      "notes": "Now the vocabulary. Data modelers divide tables into facts and dimensions, think about the grain of each, and arrange them in a star. None of this is Power BI specific; it comes from data warehousing and works the same in Tableau or SQL. But Power BI's engine is tuned for it, which is why Microsoft's own guidance says to aim for a star schema in every model."
+    },
+    {
+      "type": "two_column",
+      "title": "Facts vs dimensions",
+      "left": {
+        "heading": "Fact tables (what happened)",
+        "bullets": [
+          "Events or transactions: one row per thing that occurred",
+          "Many rows, relatively few columns",
+          "Numbers you add up: Quantity, LineTotal, LineCost",
+          "Foreign keys pointing at dimensions: ProductID, StoreID",
+          "Meridian: Sales (169,502 rows), later Returns and Targets"
+        ]
+      },
+      "right": {
+        "heading": "Dimension tables (who, what, where, when)",
+        "bullets": [
+          "Descriptive context: names, categories, cities, dates",
+          "Fewer rows, many columns",
+          "Text you slice, filter and group by",
+          "One row per thing, with a unique key column",
+          "Meridian: Products (343), Stores (40), Customers (24,000), Dates (1,826)"
+        ]
+      },
+      "notes": "A fact table records events. Each row of Sales is one order line: this customer bought this product at this store on this date, this many units, for this amount. A dimension describes the things involved in the event. Products tells you that ProductID 1166 is the Expedition Paddle 330, a Water Sports product from the Meridian brand. The two kinds differ in shape. Sales is long and thin; Products is short and wide. They also differ in what you do with them: you sum columns from facts, and you filter and group by columns from dimensions. The key column is what links them: a dimension's key is unique, the fact's matching column repeats. Ask the class: is StoreBudget2026 a fact or a dimension? It has one row per store per month with a budget amount you add up. It is a fact, at a different grain from Sales, which is exactly why we do not simply relate it today."
+    },
+    {
+      "type": "cards",
+      "title": "Grain: what does one row mean?",
+      "cards": [
+        {
+          "icon": "FaShoppingCart",
+          "heading": "Sales: order line",
+          "text": "One row = one product on one order. 169,502 rows, 108,695 orders. OrderLineID is unique; OrderID repeats."
+        },
+        {
+          "icon": "FaCalendarAlt",
+          "heading": "StoreBudget2026: store × month",
+          "text": "One row = one store's budget for one month. 480 rows (40 stores × 12 months). No order, product or customer."
+        },
+        {
+          "icon": "FaBoxes",
+          "heading": "Products: product",
+          "text": "One row = one product. 343 rows. ProductID never repeats, so it can sit on the 'one' side of a relationship."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Mixing grains",
+          "text": "Sum a column across rows of different grain and the total is meaningless. Keep each grain in its own table."
+        }
+      ],
+      "notes": "Grain is the single most useful word in this module. It answers the question: what does one row of this table represent? For Sales it is an order line. For StoreBudget2026 it is a store-month. For Products it is a product. State the grain of any table before you relate it or sum it. Grain explains why relationships work: Products has one row per product, so when you connect it to Sales on ProductID, every Sales row finds exactly one match. Grain also explains why StoreBudget2026 stays unrelated for now. It is monthly and store-level; Sales is daily and line-level. You can relate it to Stores, but relating it to Dates needs a month-level key, and comparing budget to actual properly needs measures you learn in Level 2. Leave it loaded and unrelated; the lab explains this to students too."
+    },
+    {
+      "type": "compare",
+      "title": "Star schema vs snowflake",
+      "left_heading": "Star",
+      "right_heading": "Snowflake",
+      "rows": [
+        [
+          "Shape",
+          "One fact, dimensions one hop away",
+          "Dimensions split into sub-dimensions (Category table off Products)"
+        ],
+        [
+          "Relationships",
+          "Few, all fact → dimension",
+          "Chains: Sales → Products → Subcategory → Category"
+        ],
+        [
+          "Filter path",
+          "Short and predictable",
+          "Longer; more hops for every filter"
+        ],
+        [
+          "Maintenance",
+          "Denormalized: Category repeats on each product row",
+          "Normalized: each category stored once"
+        ],
+        [
+          "Power BI guidance",
+          "Preferred; the engine is built for it",
+          "Flatten in Power Query when you can"
+        ]
+      ],
+      "notes": "A star schema has one fact table in the middle and each dimension connected directly to it, one hop away. Drawn on a whiteboard it looks like a star. A snowflake takes a dimension and splits it further: instead of Products carrying Category, you would have a separate Category table related to a Subcategory table related to Products. Database designers like snowflakes because nothing is repeated. Power BI prefers stars because every filter travels fewer hops and the model is easier for report builders to read. Meridian's Products table already carries Category, Subcategory and Brand as columns, which is the star approach. In Module 4 you merged the CategoryManager lookup into Products for the same reason: rather than relate a tiny table, you flattened it. That is the general rule: when a small lookup only adds columns to a dimension, merge it in Power Query and keep the star."
+    },
+    {
+      "type": "diagram_star",
+      "title": "The Meridian star schema",
+      "center": {
+        "label": "Sales",
+        "text": "Fact: 169,502 order lines"
+      },
+      "satellites": [
+        {
+          "label": "Dates",
+          "text": "1 row per day, 1,826 rows"
+        },
+        {
+          "label": "Products",
+          "text": "343 rows, key ProductID"
+        },
+        {
+          "label": "Stores",
+          "text": "40 rows, key StoreID"
+        },
+        {
+          "label": "Customers",
+          "text": "24,000 rows, key CustomerID"
+        }
+      ],
+      "caption": "This is the shape you build in Lab 5. Every relationship is many-to-one from Sales to a dimension, single direction.",
+      "notes": "Here is the target for today's lab. Sales sits in the middle because it is the fact. Around it are the four dimensions. Each line is a relationship: Sales[ProductID] to Products[ProductID], Sales[StoreID] to Stores[StoreID], Sales[CustomerID] to Customers[CustomerID], and Sales[OrderDate] to Dates[Date]. Notice that the Dates relationship uses the actual date column, not DateKey; Sales has no DateKey column, and a date-to-date relationship is perfectly fine. StoreBudget2026 is deliberately not on this picture; it is a second fact at a different grain and we park it until Level 2. CategoryManager is also absent: you merged it into Products in Module 4, so in the lab you disable its load so it does not clutter the model. Four relationships. That is the entire model for Level 1, and it is enough to answer every question in the capstone."
+    },
+    {
+      "type": "big_idea",
+      "text": "Model for the questions you will ask, not for the shape the data arrived in.",
+      "attribution": "Course mantra",
+      "notes": "Pause here and let it sink in. The files Sam exported are organized for the systems that produced them: an ERP export, a CRM dump, a finance spreadsheet. None of them were designed to answer 'revenue by category by year by region'. A star schema is a deliberate rearrangement that serves the questions. Fact in the middle, one dimension for each way people slice. Every time a stakeholder asks for a new breakdown, ask yourself: which dimension does that attribute belong to? If it belongs to an existing one, add the column there. If it is a genuinely new way of slicing, it may be a new dimension. If it is a new kind of event, it is a new fact. That habit of thought is what makes someone a modeler rather than a report builder."
+    },
+    {
+      "type": "quiz",
+      "question": "Meridian's StoreBudget2026 table has 480 rows: one per store per month, with a BudgetAmount column. What kind of table is it?",
+      "options": [
+        "A dimension, because it describes stores",
+        "A fact at the store-month grain",
+        "A fact at the order-line grain, the same as Sales",
+        "A date table"
+      ],
+      "answer": 1,
+      "explanation": "It records a measurable amount per store per month. That makes it a fact, but at a different, coarser grain than Sales, which is why it should not be merged into Sales or carelessly related to it.",
+      "notes": "This question tests both vocabulary words at once. Students who pick A are thinking 'it has StoreID, so it is about stores'. Having a foreign key to Stores is exactly what a fact does. Students who pick C have missed the grain discussion; a budget per month is not an order line. The answer is B and the follow-up point is practical: a second fact at a different grain needs its own relationships to the shared dimensions, and sometimes a bridge, which is Level 2 material."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Relationships",
+      "kicker": "Cardinality, cross-filter direction, active and inactive",
+      "notes": "A relationship is a link between a column in one table and a column in another. It is what lets a filter on Category reach Sales. Each relationship has three settings you must understand: cardinality, which describes how many rows match on each side; cross-filter direction, which says which way filters travel; and whether it is active. We also look at autodetection, which creates relationships for you and is helpful right up until it is wrong."
+    },
+    {
+      "type": "cards",
+      "title": "Cardinality: how many rows match on each side",
+      "cards": [
+        {
+          "icon": "FaSitemap",
+          "heading": "Many-to-one (*:1)",
+          "text": "The normal case. Many Sales rows share one ProductID; Products has each ProductID once. Shown as * on Sales, 1 on Products."
+        },
+        {
+          "icon": "FaExchangeAlt",
+          "heading": "One-to-many (1:*)",
+          "text": "The same relationship read from the other end. Products one-to-many Sales. Which way you drag does not change it."
+        },
+        {
+          "icon": "FaBalanceScale",
+          "heading": "One-to-one (1:1)",
+          "text": "Both columns unique. Rare and usually a sign two tables should be one. Filters both ways by default."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Many-to-many (*:*)",
+          "text": "Neither column unique. Power BI allows it but warns. Almost always means a missing dimension or bridge. Level 2."
+        }
+      ],
+      "notes": "Cardinality describes how many rows on each side share a key value. In Meridian every relationship you build today is many-to-one: many Sales rows per product, store, customer or date, and exactly one row in the dimension. Power BI draws a star on the many side and a 1 on the one side. One-to-many and many-to-one are the same thing read from opposite ends; the dialog shows whichever table you listed first. One-to-one happens when both columns are unique, for example two tables that each have one row per store. Usually they should be merged. Many-to-many is when neither side is unique. Power BI has supported it since 2018 and will offer it when it cannot find a unique column, for example if you try to relate Sales[OrderDate] to a Dates table that has duplicate dates. Treat that offer as a warning: it almost always means a key problem. Fix the data rather than accept the suggestion."
+    },
+    {
+      "type": "compare",
+      "title": "Cross-filter direction: single vs both",
+      "left_heading": "Single (default for many-to-one)",
+      "right_heading": "Both",
+      "rows": [
+        [
+          "Filter travels",
+          "From the one side to the many side only",
+          "In both directions"
+        ],
+        [
+          "Example",
+          "Category filters Sales; Sales cannot filter Products",
+          "Selecting a year could also shrink the product list"
+        ],
+        [
+          "Predictability",
+          "High: one path, easy to reason about",
+          "Lower: filters can loop and create ambiguity"
+        ],
+        [
+          "Performance",
+          "Faster",
+          "Slower on large models"
+        ],
+        [
+          "When to use",
+          "Nearly always",
+          "Rare, specific cases; prefer a measure in Level 2"
+        ]
+      ],
+      "notes": "Cross-filter direction decides which way a filter flows along a relationship. Single means filters flow from the one side to the many side: from Products to Sales, from Dates to Sales. That is exactly what you want. Choose Water Sports and Sales shrinks to Water Sports lines. Sales does not filter Products in return, so a slicer on Products always shows all 343 products. Both means filters go either way. It sounds more flexible, and sometimes people switch it on so a slicer only shows products that sold in the selected year. The cost is ambiguity: with several bidirectional relationships, Power BI can find more than one path between two tables and must guess, or refuse to create a relationship. It is also slower. Microsoft's guidance is to keep single as the default and to solve the 'only show items with data' problem with a measure filter instead. In Level 1, every relationship stays single."
+    },
+    {
+      "type": "diagram_star",
+      "title": "Filter propagation: how a click reaches the number",
+      "center": {
+        "label": "Sales[LineTotal]",
+        "text": "Summed only over rows that survive every filter"
+      },
+      "satellites": [
+        {
+          "label": "Products",
+          "text": "Category = Water Sports → ProductIDs → Sales rows"
+        },
+        {
+          "label": "Dates",
+          "text": "Year = 2025 → 365 dates → Sales rows"
+        },
+        {
+          "label": "Stores",
+          "text": "Region = Online → StoreID WEB → Sales rows"
+        },
+        {
+          "label": "Customers",
+          "text": "LoyaltyTier = Gold → CustomerIDs → Sales rows"
+        }
+      ],
+      "caption": "Each dimension filters its own key column in Sales. The intersection is what gets summed: Water Sports in 2025 = $4,634,831.55.",
+      "notes": "This diagram is how you should picture every visual from now on. Imagine a matrix with Category on rows and Year on columns. For the Water Sports, 2025 cell, Power BI does the following. On Products, it keeps only the rows where Category is Water Sports and collects their ProductIDs. The relationship carries that list into Sales and keeps only lines with those ProductIDs. On Dates it keeps the 365 rows of 2025 and carries those dates into Sales[OrderDate]. Only Sales rows that pass both filters remain, and LineTotal is summed over them: $4,634,831.55. Add a Region slicer set to Online and a third filter arrives through Stores. Every arrow points inward, from dimension to fact, because every relationship is single direction. If a filter needs to leave the fact and reach another dimension, it cannot, and that is deliberate. When students later learn DAX and the phrase filter context, this picture is what it means."
+    },
+    {
+      "type": "bullets",
+      "title": "Active and inactive relationships",
+      "bullets": [
+        "Only one active relationship can exist between two tables",
+        "Active: a solid line; filters flow automatically in every visual",
+        "Inactive: a dashed line; ignored until a measure asks for it with USERELATIONSHIP",
+        "Meridian: Sales has OrderDate and ShipDate, both of which could relate to Dates",
+        "OrderDate → Dates is active; ShipDate → Dates must be inactive",
+        "Called a role-playing date: one Dates table, two roles. Module 6 uses it"
+      ],
+      "notes": "Power BI allows only one active path between any two tables, because otherwise it would not know which one a filter should take. Sales has two date columns, OrderDate and ShipDate, and both are legitimate links to Dates. Only one can be active; we choose OrderDate because revenue is recognized when ordered. If you create a second relationship on ShipDate, Power BI makes it inactive automatically and draws it as a dashed line. An inactive relationship does nothing in ordinary visuals. It exists so a DAX measure can switch it on with the USERELATIONSHIP function, for example a 'Revenue by ship date' measure. That is Module 6 material; today you only need to recognize the dashed line and understand why it exists. The lab's stretch goal has students create the ShipDate relationship and confirm that nothing in their visuals changes, which is exactly the behavior of an inactive relationship."
+    },
+    {
+      "type": "bullets",
+      "title": "Autodetect: helpful, until it is wrong",
+      "bullets": [
+        "On load, Desktop guesses relationships from matching column names and types",
+        "Setting: File → Options and settings → Options → Current File → Data Load",
+        "It can link the wrong columns, pick the wrong direction, or miss date columns",
+        "It will happily relate StoreBudget2026 to Stores and Dates for you",
+        "Habit: open Manage relationships after every load and read every row",
+        "In the lab you delete what was detected and build the four by hand"
+      ],
+      "icon": "FaSearch",
+      "notes": "When you load tables, Power BI Desktop looks for columns with the same name and compatible types and creates relationships for you. The setting lives under File, Options and settings, Options, then Current File and Data Load: 'Autodetect new relationships after data is loaded'. It is on by default. It is often right, and a ProductID to ProductID guess is fine. It is also often wrong in subtle ways: it may relate StoreBudget2026 to Stores, which is harmless, or to Dates on a month column, which is not; it cannot see that Sales[OrderDate] should relate to Dates[Date] because the names differ. The professional habit is to never trust autodetection blindly. Open Manage relationships, read every row, delete what you do not want and create what is missing. In the lab you start by deleting all autodetected relationships so that everyone builds the same model from the same starting point."
+    },
+    {
+      "type": "table",
+      "title": "The Meridian relationship checklist",
+      "headers": [
+        "From (many)",
+        "To (one)",
+        "Columns",
+        "Direction",
+        "Active"
+      ],
+      "rows": [
+        [
+          "Sales",
+          "Products",
+          "ProductID → ProductID",
+          "Single",
+          "Yes"
+        ],
+        [
+          "Sales",
+          "Stores",
+          "StoreID → StoreID",
+          "Single",
+          "Yes"
+        ],
+        [
+          "Sales",
+          "Customers",
+          "CustomerID → CustomerID",
+          "Single",
+          "Yes"
+        ],
+        [
+          "Sales",
+          "Dates",
+          "OrderDate → Date",
+          "Single",
+          "Yes"
+        ],
+        [
+          "Sales",
+          "Dates",
+          "ShipDate → Date",
+          "Single",
+          "No (stretch; used in Module 6)"
+        ],
+        [
+          "StoreBudget2026",
+          "—",
+          "Left unrelated",
+          "—",
+          "—"
+        ],
+        [
+          "CategoryManager",
+          "—",
+          "Merged into Products in Module 4; disable load",
+          "—",
+          "—"
+        ]
+      ],
+      "caption": "This is exactly what the lab answer key expects to see in Manage relationships.",
+      "notes": "Put this table in front of students as the lab specification. Four active many-to-one relationships, all single direction, all from Sales to a dimension. The fifth row is the stretch goal: an inactive ShipDate relationship that Module 6 uses. The last two rows are things you deliberately do not relate. StoreBudget2026 is a fact at the store-month grain; relating it only to Stores would let students build a budget-versus-actual visual that is wrong for every month, so we leave it unrelated and hidden until Level 2 teaches the proper pattern. CategoryManager was a lookup you merged into Products in Module 4. Its job is done; disable its load in Power Query so it does not appear in the model at all. Remind students that every row of Manage relationships should be explainable in one sentence. If they cannot explain a row, delete it."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: relate Sales to Dates and watch the table heal",
+      "steps": [
+        "Model view. Drag Sales[OrderDate] and drop it on Dates[Date]",
+        "Double-click the new line: check Many to one (*:1), Single, Make this relationship active",
+        "Repeat by dragging Sales[ProductID] onto Products[ProductID]",
+        "Return to Report view: the broken Category table now shows seven different values",
+        "Water Sports reads $19,838,886.94; the total still reads $50,613,219.96",
+        "Modeling → Manage relationships to review the list"
+      ],
+      "watch_for": [
+        "The line shows * at Sales and 1 at the dimension; the arrow points toward Sales",
+        "If Power BI offers Many to many, the dimension key has duplicates: stop and check",
+        "The total row stays the grand total; only the category rows change"
+      ],
+      "notes": "Drag from the fact to the dimension so students build the habit of thinking 'many points to one'. Dropping Sales[OrderDate] onto Dates[Date] creates the relationship immediately; double-click the line to open the Edit relationship dialog and read the three settings aloud: cardinality Many to one, cross-filter direction Single, active ticked. Do the same for ProductID. Then switch back to the report page with the broken table from the first demo. Without touching the visual, it now shows seven different numbers, and Water Sports reads $19,838,886.94. The total row still reads $50,613,219.96 because the total has no category filter, so it correctly sums everything. If at any point the dialog proposes many-to-many, do not accept it; it means a dimension key has duplicates, which should not happen with the clean Meridian files but does happen when a Module 3 cleanup step was skipped."
+    },
+    {
+      "type": "quiz",
+      "question": "You relate Sales[OrderDate] to Dates[Date] and leave cross-filter direction as Single. A slicer on Dates[Year] set to 2025 is on the page. Which statement is true?",
+      "options": [
+        "Visuals using Sales show only 2025 lines, and a Products slicer still lists all 343 products",
+        "Visuals using Sales show only 2025 lines, and a Products slicer lists only products sold in 2025",
+        "Nothing changes until the relationship is set to Both",
+        "The slicer filters Dates only; Sales is unaffected"
+      ],
+      "answer": 0,
+      "explanation": "Single direction sends the filter from Dates (one side) into Sales (many side). It does not continue from Sales back out to Products, so the Products slicer is untouched.",
+      "notes": "This checks that students can trace a filter path. The year filter starts on Dates, flows along the many-to-one relationship into Sales, and stops. To reach Products it would have to travel from Sales, the many side, back to the one side, which single direction does not allow. Option B describes what Both would do, and it is the behavior people sometimes want for slicers; remind them the recommended solution is a measure filter on the slicer, taught in Level 2, not flipping the direction."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Model view and the tidy-up settings",
+      "kicker": "Ten minutes of polish that saves every report builder hours",
+      "notes": "Relationships make the model correct. This section makes it pleasant. In Model view you can arrange tables, hide columns report builders should never touch, stop IDs from summing, give currency columns a currency format, tell Power BI that City is a city so maps work, make month names sort in calendar order, and group columns into folders. None of these change the numbers. All of them change how quickly someone else can build a correct report on your model, and in Level 1 that someone is you in Module 8."
+    },
+    {
+      "type": "bullets",
+      "title": "Model view essentials",
+      "bullets": [
+        "Third icon on the left edge of Desktop; shows tables as cards with relationship lines",
+        "Drag tables to arrange them; put the fact in the middle, dimensions around it",
+        "Layouts: the All tables tab plus + to add focused views (e.g. Sales and Dates only)",
+        "Properties pane: select a column to set name, type, format, summarization, folder",
+        "Hide in report view: the eye icon or right-click. Hidden columns still relate",
+        "Hide every foreign key in Sales: ProductID, StoreID, CustomerID"
+      ],
+      "icon": "FaEye",
+      "notes": "Model view is where you spend this whole section. Each table is a card listing its columns; relationship lines connect them with 1 and star markers. Drag the cards so that Sales sits in the middle and the four dimensions surround it, a literal star. The Layouts feature lets you add tabs that show a subset of tables, useful in large models; for Meridian one layout is enough, but show students the plus sign. The Properties pane on the right is the control center: click a column and you can rename it, change its format, summarization, data category and display folder without going to the ribbon. Hiding is the first tidy-up. Right-click a column, or hover and click the eye, to hide it in report view. Hidden columns vanish from the Data pane in Report view but still work in relationships. Hide the three foreign keys in Sales so nobody drags ProductID into a chart; the readable version lives in Products."
+    },
+    {
+      "type": "cards",
+      "title": "The date table's role (a preview of Module 6)",
+      "cards": [
+        {
+          "icon": "FaCalendarAlt",
+          "heading": "One row per day, no gaps",
+          "text": "dates.csv has 1,826 rows covering 2022-01-01 to 2026-12-31. Every OrderDate finds a match."
+        },
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Carries the calendar attributes",
+          "text": "Year, Quarter, MonthName, FiscalYear live here, not in Sales. Slice any fact by them through the relationship."
+        },
+        {
+          "icon": "FaClock",
+          "heading": "Unlocks time intelligence",
+          "text": "Year-to-date and year-over-year measures in Level 2 need a marked date table. Module 6 marks it."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Auto date/time is a trap",
+          "text": "Desktop builds a hidden calendar per date column. Module 6 turns it off; today just know it exists."
+        }
+      ],
+      "notes": "Dates deserves special mention because it is the dimension every fact shares. One row per day with no gaps, covering the whole range of the data and a little more. It carries the calendar attributes so Sales does not have to: Year, Quarter, MonthName, DayName, FiscalYear. Any fact table that has a date column can relate to it, which is how Returns and Targets will join the model in Level 2 and still slice by the same years and months. Later, time-intelligence functions in DAX require Power BI to know which table is the date table; Module 6 covers marking it and building it in DAX rather than loading a CSV. One warning to plant now: Desktop's auto date/time feature silently creates a hidden calendar table for every date column in the model, which is why you see a little hierarchy under OrderDate. Module 6 switches that off. Today, use the Dates table for anything date related and ignore the automatic hierarchy."
+    },
+    {
+      "type": "cards",
+      "title": "Data categories: tell Power BI what a column means",
+      "cards": [
+        {
+          "icon": "FaMapMarkedAlt",
+          "heading": "Geography",
+          "text": "City, State or Province, Country, Latitude, Longitude. Map visuals use these to plot and to avoid ambiguity."
+        },
+        {
+          "icon": "FaGlobe",
+          "heading": "Web and image",
+          "text": "Web URL renders as a link; Image URL shows the picture in tables. Not used in Meridian's core data."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Why it matters",
+          "text": "Without a category, 'Portland' could be Oregon or Maine and 'Columbus' plots in the wrong state."
+        }
+      ],
+      "notes": "A data category is a label that tells Power BI what kind of thing a column contains. The one you will use most is geography. Meridian's Stores table has City, State, Country, Latitude and Longitude. Setting City to the City category, State to State or Province, Country to Country, and the coordinate columns to Latitude and Longitude lets the map visual in Module 8 plot stores correctly. Without the category, a city name such as Portland is ambiguous between Oregon and Maine; Meridian's S038 Meridian Portland is a store the map will otherwise misplace. You set it in Model view under Properties, Advanced, Data category, or on the ribbon's Column tools tab. The other categories are Web URL, which makes a column render as a clickable link, Image URL, which shows images in a table, and Barcode. None are needed for Level 1, but knowing they exist saves a lot of searching later."
+    },
+    {
+      "type": "two_column",
+      "title": "Default summarization: stop IDs from summing",
+      "left": {
+        "heading": "The problem",
+        "bullets": [
+          "Any numeric column defaults to Sum",
+          "Drag Products[ProductID] into a visual and you get 'Sum of ProductID'",
+          "Dates[Year] sums to 7,290 for a week of 2026 rows",
+          "Students misread these as real metrics"
+        ]
+      },
+      "right": {
+        "heading": "The fix",
+        "bullets": [
+          "Column tools → Summarization → Don't summarize",
+          "Or Model view → Properties → Advanced → Summarize by: None",
+          "Apply to every key and ID: ProductID, DateKey",
+          "Apply to numeric labels: Year, Quarter, MonthNumber, DayOfWeek, FiscalYear",
+          "Keep Sum on true measures: Quantity, LineTotal, LineCost"
+        ]
+      },
+      "notes": "Power BI assumes any whole-number or decimal column is something you want to add up. For LineTotal that is right. For ProductID it is absurd, yet drag it into a table and you will see 'Sum of ProductID' with a large, meaningless total, and newcomers do read it as a number that means something. The default summarization setting fixes this. Select the column, go to Column tools on the ribbon and set Summarization to Don't summarize; in Model view the same property is called Summarize by under Advanced in the Properties pane. In the lab you set this for ProductID in both Sales and Products, DateKey in Dates, and the numeric calendar labels in Dates: Year, Quarter, MonthNumber, DayOfWeek and FiscalYear. After the change, the column shows a plain icon instead of the sigma, and dragging it into a visual produces a list of values rather than a sum. Leave Quantity, UnitPrice, Discount, LineTotal and LineCost alone; they are genuine measures."
+    },
+    {
+      "type": "table",
+      "title": "Format strings: make numbers readable once, everywhere",
+      "headers": [
+        "Column",
+        "Format",
+        "Decimals",
+        "Example display"
+      ],
+      "rows": [
+        [
+          "Sales[LineTotal], Sales[LineCost]",
+          "Currency ($)",
+          "2",
+          "$50,613,219.96"
+        ],
+        [
+          "Sales[UnitPrice], Products[ListPrice], Products[UnitCost]",
+          "Currency ($)",
+          "2",
+          "$129.99"
+        ],
+        [
+          "Sales[Discount]",
+          "Percentage",
+          "2",
+          "7.29%"
+        ],
+        [
+          "Sales[Quantity], Products[Weight_g]",
+          "Whole number, thousands separator",
+          "0",
+          "210,224"
+        ],
+        [
+          "Dates[Date], Sales[OrderDate], Sales[ShipDate]",
+          "Date, short",
+          "—",
+          "2025-07-14 or 7/14/2025"
+        ]
+      ],
+      "caption": "Set on the column in Column tools (Format, $, decimal places, thousands separator) or in Model view Properties → Formatting.",
+      "notes": "A format string tells Power BI how to display a column's values in every visual: currency symbol, thousands separator, decimal places, percent sign. Set it once on the column and every card, table and chart inherits it. Compare that with Excel, where you format each cell range. The ribbon's Column tools tab has a Format dropdown plus a currency symbol button, a percent button, a thousands separator toggle and a decimal places box. Model view's Properties pane has the same controls under Formatting. For Meridian: LineTotal, LineCost, UnitPrice, ListPrice and UnitCost become currency with two decimals; Discount is stored as a fraction from 0 to 0.30, so it becomes Percentage with two decimals and displays as 7.29% for the average; Quantity gets a thousands separator. Dates can stay in the default short date, which follows your Windows regional setting, so students in different locales see different but equally correct displays. The average discount shown here, 7.29%, is the answer-key value for all years."
+    },
+    {
+      "type": "steps",
+      "title": "Sort by column: months in calendar order",
+      "steps": [
+        {
+          "heading": "Spot it",
+          "text": "A chart by MonthName shows April, August, December... alphabetical"
+        },
+        {
+          "heading": "Find the helper",
+          "text": "Dates has MonthNumber (1 to 12) alongside MonthName"
+        },
+        {
+          "heading": "Select the text column",
+          "text": "Click Dates[MonthName] in Data or Model view"
+        },
+        {
+          "heading": "Set the sort",
+          "text": "Column tools → Sort by column → MonthNumber"
+        },
+        {
+          "heading": "Repeat",
+          "text": "DayName by DayOfWeek (1 = Monday); MonthShort by MonthNumber"
+        }
+      ],
+      "notes": "Text sorts alphabetically, so a column chart by MonthName starts with April and puts September near the end. Every student hits this. The fix is Sort by column: you tell Power BI to order a text column by the values of a different column. The requirement is that each text value maps to exactly one sort value, which is why the Dates table carries MonthNumber next to MonthName and DayOfWeek next to DayName. Select MonthName, open Column tools on the ribbon, choose Sort by column and pick MonthNumber. Do the same for DayName by DayOfWeek, where 1 is Monday in Meridian's data, and MonthShort by MonthNumber. If Power BI refuses with an error about more than one value, the sort column is not unique per text value; YearMonth sorted by MonthNumber would fail that way because '2025-01' and '2024-01' share a month number. Sort YearMonth by itself or by a yyyymm integer instead."
+    },
+    {
+      "type": "bullets",
+      "title": "Display folders: group columns for the report builder",
+      "bullets": [
+        "Model view → select columns → Properties → Display folder → type a name",
+        "Columns appear under an expandable folder in the Data pane",
+        "Dates: a Calendar folder (Year, Quarter, MonthName) and a Fiscal folder (FiscalYear)",
+        "Stores: a Location folder for City, State, Region, Country, Latitude, Longitude",
+        "Nested folders with a backslash: Location\\Coordinates",
+        "Purely cosmetic, but a 15-column table becomes three readable groups"
+      ],
+      "icon": "FaFolderOpen",
+      "notes": "The last tidy-up is display folders. In Model view, select a column, or hold Ctrl and select several, then type a folder name in the Display folder box in the Properties pane. In Report view, the Data pane shows those columns inside an expandable folder. The columns themselves do not move or change; this is purely about presentation. For Meridian the obvious use is Dates, which has fifteen columns: group the calendar columns into one folder and the fiscal columns into another. Stores can have a Location folder for the geographic columns. You can nest folders by typing a backslash between names. Module 7 will add a measures table with its own folders. The habit to teach is simple: before you hand a model to someone else, or to your future self in Module 8, look at the Data pane and ask whether a stranger could find what they need in ten seconds."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: five minutes of polish in Model view",
+      "steps": [
+        "Hide Sales[ProductID], [StoreID], [CustomerID] with the eye icon",
+        "Select Products[ProductID]: Properties → Advanced → Summarize by: None",
+        "Select Sales[LineTotal]: Properties → Formatting → Currency, 2 decimals",
+        "Select Stores[City]: Properties → Advanced → Data category: City",
+        "Select Dates[MonthName]: Properties → Advanced → Sort by column: MonthNumber",
+        "Report view: a column chart of LineTotal by MonthName now runs January to December"
+      ],
+      "watch_for": [
+        "Hidden columns turn grey in Model view and vanish from the Data pane in Report view",
+        "The sigma icon disappears from ProductID after summarization is turned off",
+        "The city column gains a small globe icon in the Data pane"
+      ],
+      "notes": "Do every one of these in the Model view Properties pane rather than on the ribbon, so students see that one pane holds all of them. Hiding: hover a column in the Sales card and click the eye; the column greys out. Summarization: select Products[ProductID], expand Advanced, set Summarize by to None, and point at the Data pane in Report view where the sigma icon has gone. Format: select Sales[LineTotal], expand Formatting, set Format to Currency, decimals to 2. Data category: select Stores[City], Advanced, Data category City; a globe icon appears next to the column. Sort: select Dates[MonthName], Advanced, Sort by column MonthNumber. Finish in Report view with a column chart of LineTotal by MonthName, which now runs January to December and shows the summer peak that Meridian's Camping and Water Sports categories create. The lab repeats all of this across every column that needs it."
+    },
+    {
+      "type": "quiz",
+      "question": "A chart of LineTotal by Dates[MonthName] shows April first and September last. What is the quickest correct fix?",
+      "options": [
+        "Rename the months with a number prefix, such as 01 January",
+        "Set Dates[MonthName] to Sort by column MonthNumber",
+        "Turn on cross-filter direction Both on the Dates relationship",
+        "Use MonthNumber in the chart instead of MonthName"
+      ],
+      "answer": 1,
+      "explanation": "Sort by column keeps the readable name and orders it by the numeric helper column. Prefixing names is ugly, direction has nothing to do with order, and showing numbers loses readability.",
+      "notes": "Option A is the Excel reflex and it works, but it leaks a technical fix into every label on every chart. Option D also works but shows 7 instead of July. Option C is a distractor: cross-filter direction affects which filters flow, never how axis labels sort. B is the designed solution and takes two clicks. Reinforce the condition: the sort column must have exactly one value per text value, which MonthNumber does for MonthName."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 5: Build the Meridian star schema",
+      "summary": "Marcus wants a store and category view he can trust. Turn the Module 4 tables into a star schema, polish it in Model view, and verify the totals against the answer key.",
+      "tasks": [
+        "Delete autodetected relationships and reproduce the double-count problem",
+        "Create four many-to-one, single-direction relationships from Sales",
+        "Disable load on CategoryManager; leave StoreBudget2026 unrelated",
+        "Hide foreign keys, turn off summarization on IDs, set currency and percent formats",
+        "Set geography categories on Stores and sort MonthName and DayName",
+        "Verify: 2025 = $11,815,659.61; Water Sports = $19,838,886.94; Online = $21,886,208.83"
+      ],
+      "duration": "60–75 min",
+      "deliverable": "Meridian-L1-M05.pbix",
+      "files": "Meridian-L1-M04.pbix (or shared-data/data/L1-core to rejoin)",
+      "notes": "Hand off to the lab. Students open their Module 4 file; the lab explains how to rejoin from the raw CSVs if that file is missing. The sequence mirrors the lecture: first see the double count, then build the four relationships from the checklist, then the Model view polish, then verify with a matrix of Category by Year and a table of Region revenue. The three verification numbers come straight from the reference sheet. The stretch goal asks them to create the inactive ShipDate relationship and observe that nothing changes, which sets up Module 6. Remind them to save as Meridian-L1-M05.pbix because Module 6 opens that exact file to replace dates.csv with a DAX date table."
+    },
+    {
+      "type": "summary",
+      "title": "What to remember",
+      "bullets": [
+        "One flat table double-counts and bloats; a star schema separates facts from dimensions",
+        "State the grain of every table before you relate or sum it",
+        "Relationships: many-to-one from fact to dimension, single direction, one active per pair",
+        "Filters flow from the dimension into the fact; that is how a click becomes a number",
+        "Check autodetected relationships every time; delete what you cannot explain",
+        "Polish in Model view: hide keys, don't summarize IDs, formats, categories, sort, folders"
+      ],
+      "notes": "Six takeaways. The first two are about thinking: facts versus dimensions, and grain. The next two are about relationships: how to set them and what they do, which is to carry filters from a dimension into the fact. The fifth is a habit, checking autodetection. The sixth is the polish list, which you will repeat on every model you ever build. If a student remembers only one thing, make it the filter propagation picture: a visual is a set of filters on dimensions, flowing along relationships into the fact, where the surviving rows are summed. Everything in DAX, from Module 7 onward, is a variation on that sentence."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Microsoft Learn: Understand star schema and the importance for Power BI",
+          "url": "https://learn.microsoft.com/power-bi/guidance/star-schema"
+        },
+        {
+          "label": "Microsoft Learn: Model relationships in Power BI Desktop",
+          "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-relationships-understand"
+        },
+        {
+          "label": "Microsoft Learn: Create and manage relationships",
+          "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-create-and-manage-relationships"
+        },
+        {
+          "label": "Microsoft Learn: Work with Model view",
+          "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-modeling-view"
+        },
+        {
+          "label": "Microsoft Learn: Data categorization in Power BI Desktop",
+          "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-data-categorization"
+        },
+        {
+          "label": "Microsoft Learn: Sort by column in Power BI Desktop",
+          "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-sort-by-column"
+        }
+      ],
+      "notes": "All optional reading. The star schema guidance article is the one to recommend most strongly; it is short, written by the Power BI team, and explains in their own words why the engine favors this shape. The relationships article goes deeper on cardinality and cross-filter direction than we did, including the many-to-many and bidirectional cases we deferred to Level 2. The Model view, data categorization and sort by column pages are quick references for the tidy-up steps and have current screenshots of the UI, which this deck deliberately does not include."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 6, Date tables and time basics",
+      "text": "Why auto date/time is a trap, building a date table in DAX, marking it, hierarchies, Meridian's October fiscal year, and the inactive ShipDate relationship created for Level 2 to use.",
+      "notes": "Module 6 opens Meridian-L1-M05.pbix with the star in place. Lena from Finance needs fiscal-year reporting, so you will replace the dates.csv table with one built in DAX using CALENDAR and ADDCOLUMNS, mark it as the date table, build a Year, Quarter, Month hierarchy, turn off auto date/time, and finally make the inactive ShipDate relationship do something with USERELATIONSHIP. Everything you set up today, the relationships, the hidden keys and the sort orders, carries forward. Save your file."
+    }
+  ]
+}

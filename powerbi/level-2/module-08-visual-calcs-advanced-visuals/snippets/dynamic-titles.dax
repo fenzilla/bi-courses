@@ -1,0 +1,26 @@
+// Module 8, Part D/E: text and colour measures bound through the fx dialog.
+// Put them in a display folder called "Titles".
+
+Analytics Title =
+"Monthly revenue — " & SELECTEDVALUE ( Dates[Year], "all years" )
+
+Analytics Subtitle =
+VAR _yoy = [Revenue YoY %]
+RETURN
+    IF (
+        ISBLANK ( _yoy ),
+        "No prior year for comparison",
+        FORMAT ( _yoy, "+0.0%;-0.0%" ) & " versus prior year"
+    )
+
+// Optional: colour measure for Field value conditional formatting
+Attainment Colour =
+VAR _a = [Attainment %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( _a ), BLANK (),
+        _a >= 1, "#2E7D32",
+        _a >= 0.9, "#F9A825",
+        "#C62828"
+    )

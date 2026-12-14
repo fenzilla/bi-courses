@@ -1,0 +1,58 @@
+// Module 09, Lab 9, Part A: six deliberately SLOW measures.
+// Every one returns the correct number (see expected values) but does far more
+// work than it needs to. Paste each into the _Measures table exactly as written.
+// Their fixes, with identical results, are in good_measures.dax.
+// Expected values computed with Python (pandas) over sales_all.csv joined to
+// stores.csv; they match shared-data/REFERENCE_NUMBERS.md where listed.
+
+// 1. Table filter over the whole fact with RELATED.      Expected: $21,886,208.83
+Bad Online Revenue =
+SUMX (
+    FILTER ( Sales, RELATED ( Stores[Channel] ) = "Online" ),
+    Sales[LineTotal]
+)
+
+// 2. Nested iterator: for every order, scan all of Sales. Expected: $465.64
+//    Deliberately slow but CORRECT, so that its fast twin (Module 05's
+//    Average Order Value (X)) returns the identical number.
+Bad Avg Order Value =
+AVERAGEX (
+    VALUES ( Sales[OrderID] ),
+    VAR CurrentOrder = Sales[OrderID]
+    RETURN
+        SUMX (
+            FILTER ( Sales, Sales[OrderID] = CurrentOrder ),
+            Sales[LineTotal]
+        )
+)
+
+// 3. Count via a summarised table. Works, mild.         Expected: 22,726
+Bad Customer Count =
+COUNTROWS ( SUMMARIZE ( Sales, Sales[CustomerID] ) )
+
+// 4. Repeated SUMs and a hand-rolled zero check.         Expected: 46.02%
+Bad Margin % =
+IF (
+    SUM ( Sales[LineTotal] ) = 0,
+    0,
+    ( SUM ( Sales[LineTotal] ) - SUM ( Sales[LineCost] ) ) / SUM ( Sales[LineTotal] )
+)
+
+// 5. Nested iterator: 343 products x 169,502 sales rows. Expected: $803,626.14
+Bad Top Product Revenue =
+MAXX (
+    Products,
+    SUMX (
+        FILTER ( Sales, Sales[ProductID] = Products[ProductID] ),
+        Sales[LineTotal]
+    )
+)
+
+// 6. IF inside SUMX: forces a CallbackDataID per row.    Expected: $25,574,280.16
+Bad Discounted Revenue =
+SUMX ( Sales, IF ( Sales[Discount] > 0, Sales[LineTotal], 0 ) )
+
+// WARNING: a tempting variant of #2 is WRONG, not just slow. It averages the
+// order total over LINES (169,502) instead of over ORDERS (108,695) and
+// returns $590.85. Do not use it; discuss why in Part C.
+// AVERAGEX ( Sales, CALCULATE ( SUM ( Sales[LineTotal] ), ALLEXCEPT ( Sales, Sales[OrderID] ) ) )

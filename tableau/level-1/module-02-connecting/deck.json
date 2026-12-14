@@ -1,0 +1,712 @@
+{
+ "course": "tableau",
+ "courseTitle": "Tableau",
+ "level": 1,
+ "module": 2,
+ "title": "Connecting to data",
+ "subtitle": "Connectors, the Data Source page, unions, joins and relationships",
+ "icon": "FaPlug",
+ "slides": [
+  {
+   "type": "title",
+   "notes": "Welcome back. In Module 1 you connected to a single file, sales_all.csv, and built one bar chart. Today we slow down and look properly at the place where every Tableau workbook begins: the Data Source page. Sam Kowalczyk, Meridian's data platform lead, has handed the analytics team a folder of 58 monthly sales extracts plus four reference files for products, stores, customers and dates. Our job is to turn those five things into one well-shaped data source called Meridian Sales that the rest of this course will build on. Along the way you will learn the difference between live and extract connections, how to union files from a folder, what a join does in the physical layer, and why relationships in the logical layer are Tableau's default way to combine tables. By the end of the lab you will have a packaged workbook with an extract that Module 3 opens."
+  },
+  {
+   "type": "agenda",
+   "items": [
+    "Connectors and the Data Source page",
+    "Live vs extract, and the Data Interpreter",
+    "Unions: stacking the monthly files",
+    "Joins in the physical layer",
+    "Relationships in the logical layer",
+    "Shaping and saving the data source",
+    "Lab 2: Sam's hand-over"
+   ],
+   "notes": "Seven parts in about sixty minutes. The first two are orientation: where things are and what the live-versus-extract choice means. The middle three are the heart of the module and map directly onto Tableau's three ways of combining data: union stacks rows, join merges columns in the physical layer, and relationships connect tables in the logical layer without merging them. The sixth part covers the small but important housekeeping you do at the source, such as filters, renaming, hiding and saving a reusable data source file. The lab then has you repeat every demonstration yourself on the Meridian files. If you are self-paced, read the notes on each slide as the lecture, then do the lab in the same order."
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "Connectors and the Data Source page",
+   "kicker": "Where every workbook starts",
+   "notes": "Section one is orientation. Tableau can connect to well over a hundred kinds of data, but every connector lands you on the same Data Source page, so once you understand that page you understand all of them. We will group connectors into three families, walk through the anatomy of the page, and then introduce a distinction that confuses many beginners: the logical layer and the physical layer of the canvas. Keep the Meridian context in mind: everything we connect to in Level 1 is a file in shared-data/data/L1-core, but the same page would appear if Sam gave us a SQL Server login instead."
+  },
+  {
+   "type": "cards",
+   "title": "Three families of connectors",
+   "cards": [
+    {
+     "icon": "FaFileAlt",
+     "heading": "To a File",
+     "text": "Excel, text (CSV), JSON, PDF, spatial, statistical files. Local files on your machine or a network share."
+    },
+    {
+     "icon": "FaServer",
+     "heading": "To a Server",
+     "text": "Databases and cloud services: SQL Server, Snowflake, Google BigQuery, Tableau Server or Cloud, and many more."
+    },
+    {
+     "icon": "FaFolderOpen",
+     "heading": "Saved Data Sources",
+     "text": "Reusable .tds and .tdsx files saved earlier, plus Tableau's samples. One click to reconnect."
+    }
+   ],
+   "notes": "The Connect pane on the Start page is split into three groups. To a File covers everything that lives on disk: Microsoft Excel, Text file for CSV, JSON, PDF tables, spatial files such as shapefiles and GeoJSON, and statistical files from SAS, SPSS and R. To a Server covers databases and cloud services; the list runs to dozens of entries, and the More option at the bottom opens the full catalogue. Saved Data Sources lists the .tds and .tdsx files in your My Tableau Repository folder, which we will create at the end of this module. One licensing note for the class: Tableau Public can only use the file connectors plus a few web sources such as Google Sheets. It cannot connect to databases at all. Everything in Level 1 uses files, so Public students are fine, but when the Level 3 material reaches the SQLite database you will need Desktop."
+  },
+  {
+   "type": "diagram_layers",
+   "title": "Anatomy of the Data Source page",
+   "layers": [
+    {
+     "label": "Header",
+     "items": [
+      "Data source name (click to rename)",
+      "Live / Extract",
+      "Filters: Add"
+     ]
+    },
+    {
+     "label": "Canvas: logical layer",
+     "items": [
+      "One box per logical table",
+      "Noodles = relationships"
+     ]
+    },
+    {
+     "label": "Canvas: physical layer",
+     "items": [
+      "Open with double-click",
+      "Joins and unions live here"
+     ]
+    },
+    {
+     "label": "Grid",
+     "items": [
+      "Data grid: first 1,000 rows",
+      "Metadata grid: one row per field"
+     ]
+    }
+   ],
+   "notes": "Read the page top to bottom. The header holds the data source name, which defaults to the first file you connected to; click it to rename. To the right sit the Live and Extract radio buttons and the Filters area with its Add link. Below the header is the canvas. When you first drag a table in, you are looking at the logical layer: each table is a rounded box and the flexible lines between boxes, which Tableau calls noodles, are relationships. Double-click any box and it opens to reveal the physical layer, where tables are joined or unioned into that one logical table. At the bottom is the grid. In its default mode it shows a preview of up to 1,000 rows. Click the grid icon on its left to switch to the metadata grid, which lists every field with its data type, remote name and the table it came from. The left pane, not shown as a layer here, lists the connection and the files or tables available in it."
+  },
+  {
+   "type": "two_column",
+   "title": "Logical layer vs physical layer",
+   "left": {
+    "heading": "Logical layer (default view)",
+    "bullets": [
+     "Tables stay separate; nothing is merged",
+     "Lines are relationships",
+     "Tableau writes the right query per sheet",
+     "Each table keeps its own row count and grain",
+     "Added in 2020.2 and the default since"
+    ]
+   },
+   "right": {
+    "heading": "Physical layer (double-click a table)",
+    "bullets": [
+     "Tables are merged into one flat table",
+     "Lines are joins; stacked tables are unions",
+     "Result is fixed before any sheet is built",
+     "Row count can grow (joins) or stack (unions)",
+     "The only option before 2020.2"
+    ]
+   },
+   "notes": "This is the single most important idea in the module, so spend a minute on it. Before Tableau 2020.2 there was only one canvas, and combining tables meant joining them into one wide table. That still exists; it is now the physical layer, and you reach it by double-clicking a logical table. In the logical layer the tables remain distinct and Tableau decides at query time how to combine them for the view you build. For Meridian, the Sales table will be a union of 58 files built in the physical layer, and that single logical table will then be related to Products, Stores, Customers and Dates in the logical layer. One rule of thumb: if two tables are really the same thing split across files, union them in the physical layer; if they are different things that share a key, relate them in the logical layer."
+  },
+  {
+   "type": "compare",
+   "title": "Live connection vs extract",
+   "left_heading": "Live",
+   "right_heading": "Extract (.hyper)",
+   "rows": [
+    [
+     "Speed",
+     "Depends on the source; CSV is slow",
+     "Fast; columnar Hyper engine"
+    ],
+    [
+     "Freshness",
+     "Always current",
+     "As of the last refresh"
+    ],
+    [
+     "Offline",
+     "Needs the source available",
+     "Works from the .hyper file"
+    ],
+    [
+     "Tableau Public",
+     "Not available",
+     "Required; Public always extracts"
+    ],
+    [
+     "File size",
+     "Workbook stays small",
+     ".hyper stored in the .twbx"
+    ],
+    [
+     "When to use",
+     "Real-time dashboards on a fast database",
+     "Files, slow sources, sharing, Public"
+    ]
+   ],
+   "notes": "Every data source is either live or extract, chosen with the two radio buttons in the header. Live means Tableau sends a query to the source every time you change a view. Against a tuned database that is fine; against a CSV it means Tableau re-reads the text file and it feels sluggish. Extract means Tableau copies the data once into its own columnar format, a .hyper file, and queries that instead. Hyper replaced the older .tde format in version 10.5 and is dramatically faster for aggregation. The costs are freshness, since the data is only as new as the last refresh, and disk space. For Meridian the choice is easy: 169,502 rows in 58 CSVs should be an extract. Tableau Public makes the decision for you; it always creates an extract when you save, because the file on your laptop is not reachable from the web. We will set Extract at the end of the lab, after the shape of the data source is finished, because changing the structure after extracting forces a re-extract."
+  },
+  {
+   "type": "bullets",
+   "title": "The Data Interpreter in thirty seconds",
+   "bullets": [
+    "Appears as a checkbox under the connection in the left pane for Excel, CSV and PDF",
+    "Scans the file for title rows, blank rows, merged headers and sub-tables",
+    "Proposes a cleaned table and offers a review workbook showing what it did",
+    "Not needed for today's clean files; Module 3 uses it on products_export_raw.csv"
+   ],
+   "callout": {
+    "heading": "Try it, check it",
+    "text": "The Interpreter guesses. Always open its review sheet and compare row counts before trusting the result.",
+    "icon": "FaExclamationTriangle"
+   },
+   "notes": "You will see a checkbox labelled Use Data Interpreter in the left pane whenever you connect to Excel, text or PDF. Tick it and Tableau looks for the typical mess in human-made spreadsheets: a report title in row 1, a blank row 2, headers that start in row 3, or several small tables on one sheet. It then proposes a cleaned version. Click Review the results and Tableau builds an Excel workbook that highlights exactly which cells it treated as headers and which as data. Today our files are machine-generated and clean, so leave it unticked. Module 3 brings Tomás's raw product export with two junk header rows, and that is where you will use it properly. The point to remember now is only that the Interpreter exists, where it lives, and that you verify its guesses rather than trust them."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: a first look at the Data Source page",
+   "steps": [
+    "Start page → To a File → Text file → sales_all.csv",
+    "Point out the data source name, Live/Extract, Filters",
+    "Toggle the data grid to the metadata grid and back",
+    "Double-click the Sales table to open the physical layer; close it",
+    "Click the data type icon above OrderDate to show the type menu",
+    "Switch to Extract and back to Live without saving"
+   ],
+   "watch_for": [
+    "The data source name is the file name until you rename it",
+    "The physical layer opens as a nested window inside the logical canvas",
+    "Nothing happens on Extract until you leave the page"
+   ],
+   "notes": "Perform this live before the quiz. The goal is not to build anything but to point at every element the lab will ask students to use. Open sales_all.csv exactly as they did in Module 1 so the screen looks familiar. Name each region of the page as you hover over it. When you toggle the metadata grid, scroll to show the Remote Field Name column; it is how you can always find a field's original name after renaming. When you double-click the table, make clear that the inner window is the physical layer for that one logical table, and that it is empty of joins because there is only one file. Finally click Extract and then Live again, and say out loud that Tableau only extracts when you move to a worksheet, which is why nothing happened. Students repeat this in Part A of the lab."
+  },
+  {
+   "type": "quiz",
+   "question": "You are using Tableau Public and have connected to a CSV file. Which statement is true?",
+   "options": [
+    "You can choose Live or Extract freely",
+    "You can connect to a SQL Server database as a second connection",
+    "Tableau Public will create an extract when you save",
+    "The Data Source page is not available in Tableau Public"
+   ],
+   "answer": 2,
+   "explanation": "Tableau Public has the same Data Source page and file connectors as Desktop but cannot connect to databases, and it always stores data as an extract on save.",
+   "notes": "Give students thirty seconds. Option A is wrong because Public saves to the web and must carry its own copy of the data. Option B is wrong because Public has no database connectors at all. Option D is wrong; the Data Source page is identical. The correct answer is C. Use this as the moment to reassure Public users that nothing in Level 1 depends on a database connection, and that the lab notes mark the two places where their experience differs, which are the extract step and the save step."
+  },
+  {
+   "type": "section",
+   "number": 2,
+   "title": "Unions: stacking the monthly files",
+   "kicker": "Same columns, many files, one table",
+   "notes": "Section two solves Sam's first problem. Meridian's sales history arrives as 58 files, one per month, in the sales_monthly folder. Each has the same thirteen columns. We do not want 58 tables; we want one Sales table with 169,502 rows. The Tableau operation for this is a union, and it lives in the physical layer. We will look at the two ways to build one, manual and wildcard, and at the two extra fields Tableau generates so you always know which file each row came from."
+  },
+  {
+   "type": "two_column",
+   "title": "Manual union vs wildcard union",
+   "left": {
+    "heading": "Manual (Specific)",
+    "bullets": [
+     "Drag a second file below the first until the union drop zone appears",
+     "Or right-click the table → Convert to Union",
+     "You pick each file by name",
+     "Fine for two or three files",
+     "New files are not picked up automatically"
+    ]
+   },
+   "right": {
+    "heading": "Wildcard (Automatic)",
+    "bullets": [
+     "Union dialog → Wildcard tab",
+     "Pattern such as sales_*.csv",
+     "Optional: search subfolders or parent folder",
+     "Picks up new matching files on refresh",
+     "The right choice for Sam's 58 files"
+    ]
+   },
+   "notes": "A union stacks rows: every file must have the same columns, or at least columns with the same names, because Tableau matches columns by name and fills gaps with null. There are two ways to build one. The manual, or Specific, method is to drag the second file onto the canvas and hover just under the first table until a drop zone labelled Drag table to union appears. Alternatively right-click the table and choose Convert to Union, which opens the Union dialog on its Specific tab. The wildcard method is the Wildcard tab of the same dialog. You give it a folder and a pattern; Tableau includes every matching file now and every new matching file the next time the data source refreshes. For Meridian that matters: when sales_2026-11.csv arrives in December, a wildcard union picks it up with no editing. One caution for the lab: the folder also contains nothing else, but in Module 3's messy folder a legacy file with different column names would union badly, so the pattern must be precise."
+  },
+  {
+   "type": "steps",
+   "title": "Building the wildcard union",
+   "steps": [
+    {
+     "heading": "Connect",
+     "text": "To a File → Text file → any file in sales_monthly, e.g. sales_2022-01.csv"
+    },
+    {
+     "heading": "Convert",
+     "text": "Right-click the table on the canvas → Convert to Union"
+    },
+    {
+     "heading": "Wildcard",
+     "text": "Choose the Wildcard (automatic) tab; include pattern sales_*.csv"
+    },
+    {
+     "heading": "Scope",
+     "text": "Leave subfolder and parent-folder expansion unticked; click OK"
+    },
+    {
+     "heading": "Verify",
+     "text": "Check the metadata grid for Path and Table Name; count rows on a sheet"
+    }
+   ],
+   "notes": "This is the exact sequence the lab uses. Connect to one of the monthly files first; which one does not matter because the pattern will replace it. Right-click the table box and choose Convert to Union. In the dialog, switch to the Wildcard tab. The Files section shows the folder you connected from and an Include box where you type the pattern. sales_*.csv matches all 58 monthly files and nothing else. The two expansion checkboxes let the search climb into subfolders or up to the parent folder; leave both off, because the parent folder contains sales_all.csv, which also matches the pattern and would double every row. Click OK and the table box gets a union icon. The last step is the one students skip: verify. Switch to the metadata grid and look for the two generated fields, then build a quick sheet with the table's count field and confirm 169,502."
+  },
+  {
+   "type": "table",
+   "title": "Fields Tableau generates for a union",
+   "headers": [
+    "Field",
+    "Example value",
+    "Use it for"
+   ],
+   "rows": [
+    [
+     "Path",
+     "...\\sales_monthly\\sales_2024-07.csv",
+     "Auditing which file a row came from"
+    ],
+    [
+     "Table Name",
+     "sales_2024-07.csv",
+     "Counting files; filtering one month of source"
+    ],
+    [
+     "File Paths",
+     "Appears for some file unions; same purpose as Path",
+     "Hide along with Path"
+    ]
+   ],
+   "caption": "COUNTD(Table Name) on a sheet should return 58 for the Meridian union.",
+   "notes": "When Tableau unions files it adds metadata fields so the origin of each row is never lost. Path holds the full file path. Table Name holds just the file name, or for Excel the sheet name. Depending on your version and connector you may also see a field called File Paths; treat it like Path. These fields are useful for one thing, auditing, and they make a good checkpoint: a sheet with COUNTD of Table Name must show 58 or a file is missing. Beyond that they clutter the Data pane and should be hidden, which we cover in section five. One subtle point: because the pattern is sales_*.csv and each file name embeds the month, Table Name is in effect a month label, but never use it as your date field. OrderDate is the real date; the file name is just where the row was stored."
+  },
+  {
+   "type": "quiz",
+   "question": "A wildcard union uses the pattern sales_*.csv with 'Expand search to parent folder' ticked. The parent folder contains sales_all.csv. What happens?",
+   "options": [
+    "Tableau ignores sales_all.csv because it is not monthly",
+    "Every row is doubled: 339,004 rows",
+    "Tableau raises an error about mismatched columns",
+    "Only sales_all.csv is loaded"
+   ],
+   "answer": 1,
+   "explanation": "sales_all.csv matches the pattern, has identical columns, and unions silently, doubling the row count. Scope your pattern and folders carefully.",
+   "notes": "This question tests the most common lab mistake. The pattern matches sales_all.csv just as well as sales_2024-07.csv, and because the columns are identical Tableau has no reason to complain; it simply stacks all 169,502 rows a second time. There is no error, which is exactly why you verify row counts. Option A credits Tableau with understanding it does not have; a wildcard is purely a name match. Option C would only happen if columns differed, and even then Tableau usually fills nulls rather than erroring. Option D is wrong because a union includes every match. The answer is B, and the lesson is: keep the expansion boxes off unless you mean it, and always check the count."
+  },
+  {
+   "type": "section",
+   "number": 3,
+   "title": "Joins in the physical layer",
+   "kicker": "Merging columns row by row",
+   "notes": "Section three covers joins. If a union stacks rows, a join widens them: it merges columns from two tables by matching values in a key. Joins are the classic way to combine tables and they are still essential, but since 2020.2 they live inside the physical layer, and for most Meridian work we will prefer relationships instead. You still need to understand joins for three reasons: you will meet them in older workbooks, some problems genuinely need them, and the Desktop Specialist exam asks about them. We look at the four join types, how to join when the keys do not match cleanly, and the duplication problem that motivates the next section."
+  },
+  {
+   "type": "cards",
+   "title": "The four join types",
+   "cards": [
+    {
+     "icon": "FaCompress",
+     "heading": "Inner",
+     "text": "Only rows with a match in both tables. Products with no sales disappear; sales with an unknown product disappear."
+    },
+    {
+     "icon": "FaUndo",
+     "heading": "Left",
+     "text": "All rows from the left table, matched rows from the right. Unmatched right-side fields are null."
+    },
+    {
+     "icon": "FaRoute",
+     "heading": "Right",
+     "text": "Mirror of left: all rows from the right table. Rarely needed; swap the tables and use left."
+    },
+    {
+     "icon": "FaExpand",
+     "heading": "Full outer",
+     "text": "All rows from both tables, nulls where either side is missing. Useful for finding mismatched keys."
+    }
+   ],
+   "notes": "Open the physical layer by double-clicking a logical table, then drag a second table in next to it. A Venn diagram appears with the four join types and a row for the join clause, where you pick a field from each side and an operator. Inner keeps only matching rows. For Meridian, Sales inner-joined to Products on ProductID gives 169,502 rows, because every one of the 343 products has at least one sale and every sale has a valid product. Left keeps everything from the left table; if a sale referenced a product that had been deleted from products.csv, its Category would show as null instead of the row vanishing. Right is the mirror. Full outer keeps everything from both sides and is the quickest way to audit keys, because unmatched rows show null on one side. Remember that the join happens once and defines the table; every sheet then sees the merged result."
+  },
+  {
+   "type": "code",
+   "title": "Join calculations when keys do not line up",
+   "language": "tableau",
+   "code": "// Left side: Sales.ProductID is a whole number\n// Right side: a legacy file stores the key as text\n// In the join dialog choose\n//   Create Join Calculation...\n\nSTR([ProductID])\n\n// Or build a composite key on both sides:\nSTR([StoreID]) + \"-\" + STR(YEAR([OrderDate]))",
+   "explain": [
+    "Join clause fields must have the same data type",
+    "A join calculation is a row-level calc evaluated during the join",
+    "Keep them simple: type conversion, trimming, concatenation",
+    "Fix the key at the source when you can instead"
+   ],
+   "caption": "Our clean files do not need this; the messy files in Module 3 might.",
+   "notes": "A join clause compares one field on each side, and Tableau insists the two fields share a data type. When they do not, for example an integer ProductID on one side and a text ProductID on the other, open the field dropdown in the join clause and choose Create Join Calculation. You get a small calculation editor where you write a row-level expression such as STR of ProductID. The second example shows a composite key, joining on store and year together by concatenating them into one string on both sides. Join calculations are also how you handle keys with stray spaces, using TRIM, or mixed case, using UPPER. Keep them trivial; they run for every row during the join. If the mismatch is a fixable data problem, fixing it in the source or with the data type icon on the Data Source page is cleaner. For today's clean Meridian files no join calculation is needed."
+  },
+  {
+   "type": "bullets",
+   "title": "Where joins bite: duplication",
+   "bullets": [
+    "A join produces one output row per matching pair of input rows",
+    "One-to-many toward the left table multiplies the left table's rows",
+    "Sales joined to Returns: a sales line with two returns appears twice",
+    "SUM(LineTotal) is now overstated, silently",
+    "Fix in the join era: LOD calculations or separate data sources",
+    "Fix today: keep the tables separate and relate them"
+   ],
+   "icon": "FaExclamationTriangle",
+   "notes": "Here is the problem that led Tableau to introduce relationships. Meridian's Level 2 data has a Returns table with 12,937 rows keyed by OrderLineID. If you left-join Sales to Returns, every sales line with exactly one return appears once with return columns filled in, which looks fine. But a line returned in two separate transactions appears twice, so its LineTotal is counted twice and total revenue quietly rises. Nothing warns you. Before 2020.2 analysts fixed this with Level of Detail calculations or by keeping Returns in a separate data source and blending. Both work and both are extra effort that a beginner will forget. The modern fix is to not join at all: leave Sales and Returns as separate logical tables and relate them, so each keeps its own grain. That is section four. For today's lab there is no Returns table, and Products has exactly one row per ProductID, so even a join would not duplicate; the stretch goal has you prove that."
+  },
+  {
+   "type": "quiz",
+   "question": "You join Sales (left) to Products (right) with an inner join on ProductID. A discontinued product has zero sales. What happens to it?",
+   "options": [
+    "It appears with null LineTotal",
+    "It does not appear in the joined table at all",
+    "Tableau raises a referential integrity error",
+    "It appears once with LineTotal of zero"
+   ],
+   "answer": 1,
+   "explanation": "An inner join keeps only rows that match on both sides. A product with no sales rows has no match and is dropped. A left join from Products would keep it with nulls.",
+   "notes": "Inner means intersection. The discontinued product has a row in Products but no rows in Sales reference it, so no pair matches and the product vanishes from the merged table. Option A describes what a left join from Products to Sales would do, with Products on the left. Option C invents an error Tableau does not raise; joins never complain about unmatched keys. Option D confuses null with zero; Tableau would never manufacture a zero. In the actual Meridian data every one of the 343 products has sales, so the lab cannot show this live, which is why it is a quiz. Ask students which join type Tomás would want if he asked for a list of products including the ones that never sold."
+  },
+  {
+   "type": "section",
+   "number": 4,
+   "title": "Relationships in the logical layer",
+   "kicker": "Tableau's default way to combine tables since 2020.2",
+   "notes": "Section four is the most important and the one students remember least well from reading alone, so we go slowly. A relationship connects two logical tables on one or more matching fields but does not merge them. Tableau remembers the connection and, for each worksheet you build, writes a query that joins only the tables that sheet actually uses, at the right level of detail, and aggregates each table before combining when necessary. The result is that a Sales measure is never duplicated by a dimension or a second fact table. We will look at the Meridian model as a diagram, at what a noodle really is, at how relationships compare with joins, and at the two performance options you set when you know something about the data."
+  },
+  {
+   "type": "diagram_star",
+   "title": "The Meridian Sales data source",
+   "center": {
+    "label": "Sales",
+    "text": "Union of 58 files, 169,502 lines"
+   },
+   "satellites": [
+    {
+     "label": "Products",
+     "text": "343 rows, ProductID"
+    },
+    {
+     "label": "Stores",
+     "text": "40 rows, StoreID"
+    },
+    {
+     "label": "Customers",
+     "text": "24,000 rows, CustomerID"
+    },
+    {
+     "label": "Dates",
+     "text": "1,826 rows, OrderDate = Date"
+    }
+   ],
+   "caption": "Four relationships, each many Sales rows to one dimension row. This is what the lab builds.",
+   "notes": "This is the target shape. Sales sits in the middle as the one logical table that is itself a union in its physical layer. Around it are four dimension tables, each related on one key. Products on ProductID, Stores on StoreID, Customers on CustomerID, and Dates where Sales.OrderDate equals Dates.Date. Note the last one: the fields have different names, so Tableau will not guess it and you choose both fields yourself in the relationship editor under the canvas. The row counts matter because you will verify them in Part C of the lab with a sheet that shows each table's count field. If you have taken the Power BI course, this is the same star schema; the difference is that Tableau does not have a separate model view, and relationships are drawn on the Data Source page canvas itself."
+  },
+  {
+   "type": "bullets",
+   "title": "What a noodle actually does",
+   "bullets": [
+    "Drag a second table onto the logical canvas; Tableau proposes matching fields by name",
+    "The line between tables is the relationship; click it to edit fields and operators",
+    "No rows are merged: each table keeps its own grain and row count",
+    "Per sheet, Tableau joins only the tables used and picks the join type itself",
+    "Measures from one table are aggregated before combining with another",
+    "Unmatched dimension values still appear; unmatched measures show null"
+   ],
+   "callout": {
+    "heading": "Default since 2020.2",
+    "text": "Every new multi-table data source starts in the logical layer. You have to go looking for the physical layer to join.",
+    "icon": "FaLightbulb"
+   },
+   "notes": "Drag products.csv from the left pane onto the canvas next to Sales and a noodle appears, with the relationship editor opening beneath the canvas. Tableau proposes ProductID equals ProductID because the names match; you can change either field, add a second pair for composite keys, or change the operator. What happens next is the clever part. The data source does not contain a joined table. When you build a sheet using Category and SUM of LineTotal, Tableau generates a query that joins Sales to Products for that sheet only, grouped at the level of detail the sheet asks for. When you build a sheet using only Sales fields, Products is not touched at all. Because each table is aggregated to the sheet's level before being combined, a dimension cannot multiply a measure. Unmatched values behave like a full outer join: a product with no sales shows in a list with null revenue, which is usually what the business wants to see."
+  },
+  {
+   "type": "compare",
+   "title": "Joins vs relationships",
+   "left_heading": "Join (physical layer)",
+   "right_heading": "Relationship (logical layer)",
+   "rows": [
+    [
+     "When combined",
+     "Once, when the data source is defined",
+     "Per worksheet, at query time"
+    ],
+    [
+     "Join type",
+     "You choose inner / left / right / full",
+     "Tableau chooses per sheet based on fields used"
+    ],
+    [
+     "Grain",
+     "One flattened table; may change",
+     "Each table keeps its own grain"
+    ],
+    [
+     "Returns example",
+     "Line with 2 returns counted twice",
+     "Revenue counted once, returns counted once"
+    ],
+    [
+     "Unused tables",
+     "Always part of the query",
+     "Skipped if the sheet does not use them"
+    ],
+    [
+     "Best for",
+     "Same-grain tables, row-level calcs across tables",
+     "Facts and dimensions, multiple fact tables"
+    ]
+   ],
+   "notes": "Walk the rows. A join is decided once and bakes a single flat table into the data source; a relationship is a promise that Tableau fulfils separately for every sheet. With a join you pick the type; with a relationship Tableau picks, typically behaving like an inner join for measures and an outer join for dimensions. Grain is the key word: a joined table has one grain, which may be neither of the original grains, while related tables keep theirs. The Returns row is the memorable one. Join Sales to Returns and a line with two return records doubles its revenue; relate them and revenue is summed from Sales, returns are summed from Returns, and the two are combined at whatever level the sheet needs. Relationships also skip tables the sheet does not use, which is a performance win on wide models. Joins still win when you need a row-level calculation that reaches across tables, such as LineTotal minus RefundAmount on the same row, or when both tables are genuinely at the same grain."
+  },
+  {
+   "type": "table",
+   "title": "Performance Options on a relationship",
+   "headers": [
+    "Setting",
+    "Options",
+    "Default",
+    "Meridian choice"
+   ],
+   "rows": [
+    [
+     "Cardinality",
+     "Many to many, Many to one, One to many, One to one",
+     "Many to many",
+     "Many (Sales) to One (dimension)"
+    ],
+    [
+     "Referential integrity",
+     "Some records match, All records match",
+     "Some records match",
+     "Some records match"
+    ]
+   ],
+   "caption": "These are hints that let Tableau simplify its queries. Wrong hints give wrong numbers; the defaults are always safe.",
+   "notes": "Click a noodle and expand Performance Options in the relationship editor. Two settings appear. Cardinality tells Tableau how many rows on each side can share a key value. Our dimensions have unique keys, so Sales to Products is Many to One: many sales lines per product, one product row per ProductID. Referential integrity tells Tableau whether every key value on one side has a match on the other. All records match lets Tableau drop a table from a query entirely when its fields are not used, because it knows no rows would be lost. Some records match is the cautious choice. For Meridian the keys are in fact complete, but Sam's future files might not be, and Dates runs to December 2026 while sales stop in October, so we choose Some records match everywhere. The defaults, Many to many and Some records match, are always correct, just occasionally slower. Never set All records match to speed things up unless you have verified the keys."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: relating Sales to Products and Dates",
+   "steps": [
+    "Drag products.csv onto the logical canvas beside Sales",
+    "Show the proposed ProductID = ProductID in the relationship editor",
+    "Open Performance Options; set Many to One, Some records match",
+    "Drag dates.csv onto the canvas; Tableau proposes nothing",
+    "Choose OrderDate on the left and Date on the right",
+    "Go to Sheet 1: Category on Rows, LineTotal on Text; Water Sports $19,838,886.94"
+   ],
+   "watch_for": [
+    "The noodle gets a small icon when you change performance options",
+    "Dates needs a manual field pair because the names differ",
+    "Revenue total is still $50,613,219.96; nothing duplicated"
+   ],
+   "notes": "Do two relationships live so students see both the automatic and the manual case. Products first: the names match, Tableau proposes the pair, and you accept it, then open Performance Options and set the cardinality so students see where it lives. Then Dates: because Sales calls the field OrderDate and the table calls it Date, the relationship editor shows the two tables with empty dropdowns and a warning that no fields match. Pick OrderDate and Date. Both are date types, so the pair is accepted. Finally prove the point about duplication by building a sheet with Category on Rows and SUM of LineTotal as text. Water Sports reads 19,838,886.94 and the grand total, if you turn on column grand totals from the Analysis menu, is still 50,613,219.96. Students repeat this for all four dimensions in Part B of the lab."
+  },
+  {
+   "type": "quiz",
+   "question": "Marcus wants revenue by store Region, and later wants to add a Returns table. Which approach avoids double-counting revenue with the least extra work?",
+   "options": [
+    "Inner join Sales to Stores and Returns in the physical layer",
+    "Relate Sales to Stores and Returns in the logical layer",
+    "Join everything, then wrap SUM(LineTotal) in a FIXED LOD",
+    "Blend a separate Returns data source"
+   ],
+   "answer": 1,
+   "explanation": "Relationships keep Sales and Returns at their own grain, so revenue is summed from Sales alone. Options C and D also work but are workarounds from the join era.",
+   "notes": "This is a scenario question in the style of the certification exam. Option A is the trap: joining Returns multiplies any sales line with several returns. Option C fixes the multiplication with a Level of Detail expression, which works but requires the analyst to notice the problem and know LOD syntax, which we have not taught yet. Option D, blending, is the pre-2020 answer and also works, with its own limitations around blending on dimensions. Option B is correct and requires nothing beyond dragging tables onto the canvas. The phrase least extra work is the hint. Point out that the question also tests reading: Region comes from Stores, so Stores needs a relationship too, but that was never the risky part."
+  },
+  {
+   "type": "section",
+   "number": 5,
+   "title": "Shaping and saving the data source",
+   "kicker": "Small decisions at the source save hours later",
+   "notes": "Section five is housekeeping with a long payoff. Anything you fix on the Data Source page is fixed for every sheet, every dashboard and every colleague who reuses the data source. We cover four things: data source filters, which remove rows before any sheet sees them; renaming, hiding and retyping fields at the source; the concept of multiple connections and cross-database joins; and finally saving the data source as a .tds or .tdsx file so the shape you built today can be reused in another workbook without rebuilding it."
+  },
+  {
+   "type": "bullets",
+   "title": "Data source filters",
+   "bullets": [
+    "Header → Filters → Add, then pick a field and values or a condition",
+    "Applied to every sheet in the workbook; cannot be overridden on a sheet",
+    "Run early in the order of operations, before context and dimension filters",
+    "With an extract, use the extract filter instead to shrink the .hyper",
+    "Use for permanent scope: test stores, cancelled lines, one business unit",
+    "Do not use for things a user might want to toggle; that is a sheet filter"
+   ],
+   "icon": "FaFilter",
+   "notes": "In the header, Filters shows a count and an Add link. Click it and you get the familiar filter dialog for any field. A data source filter applies to every worksheet and nobody building a sheet can switch it off, which is the whole point: it is for scope that should never vary. If Meridian had a test store S999 in the data, a data source filter excluding it would be the right place. In the order of operations, which Module 6 covers in depth, data source filters run almost first, after extract filters and before everything a user touches. Speaking of extracts: if your data source is an extract and you want fewer rows for size reasons, click Edit next to Extract and add an extract filter, which removes rows from the .hyper file itself. We will not add a data source filter in today's lab because Dana wants the full history, but you need to know where the dialog lives for the quiz and for Module 6."
+  },
+  {
+   "type": "two_column",
+   "title": "Fix fields at the source, not on every sheet",
+   "left": {
+    "heading": "On the Data Source page",
+    "bullets": [
+     "Click a field name → Rename, e.g. LineTotal → Line Total",
+     "Click the data type icon → change Number, String, Date, Boolean",
+     "Field dropdown → Hide, for Path, Table Name, technical keys",
+     "Metadata grid: do the same for many fields at once",
+     "Changes apply to every sheet and to a saved .tds"
+    ]
+   },
+   "right": {
+    "heading": "Later, in the Data pane",
+    "bullets": [
+     "Same Rename and Hide are available by right-click",
+     "Aliases for values and default formats live here too",
+     "Create Folder to group fields (Module 7)",
+     "Describe shows type, remote name, sample values",
+     "Fine for one workbook; not saved to the source"
+    ]
+   },
+   "notes": "Every field header in the data grid has a dropdown. Rename changes the display name while the metadata grid keeps the Remote Field Name so you can trace it back. The small icon above each field name shows its data type: Abc for string, a hash for number, a calendar for date, a globe for geographic. Click it to change the type at the source, which is where Module 3 will fix Tomás's text-formatted prices. Hide removes a field from the Data pane without deleting it; hidden fields are excluded from extracts, which shrinks the file. Hide the union's Path and Table Name fields once you have checked them. Everything you do here is remembered by the data source, which means a saved .tds carries it. The right column lists the same operations done later from the worksheet's Data pane; they work, but they belong to that workbook. Rule: if more than one workbook will use the data, fix it on the Data Source page."
+  },
+  {
+   "type": "cards",
+   "title": "Multiple connections and cross-database joins",
+   "cards": [
+    {
+     "icon": "FaPlug",
+     "heading": "Add a connection",
+     "text": "Left pane → Connections → Add. Each connection gets its own colour on the canvas."
+    },
+    {
+     "icon": "FaExchangeAlt",
+     "heading": "Cross-database join",
+     "text": "Join or relate a table from one connection to a table from another, e.g. CSV to SQL Server."
+    },
+    {
+     "icon": "FaExclamationTriangle",
+     "heading": "Limits",
+     "text": "Tableau pulls both sides and joins locally; slow on big tables. Some connectors cannot participate."
+    }
+   ],
+   "notes": "The lab itself uses two connections, and here is why. A wildcard union searches only the folder of the connection it belongs to, so the Sales union needs a connection inside sales_monthly, while products.csv and the other dimensions sit one level up in L1-core. Click Add next to Connections in the left pane and you can open a second connection inside the same data source; its files appear in the left pane under the connection name, and its tables are drawn in a different colour on the canvas, orange by default, so you can see at a glance where each table came from. Joining or relating tables from two connections is a cross-database join; Tableau pulls both sides to your machine and matches them itself. That is fine for text files and small dimension tables, painful for two large database tables, and a few connectors, notably cubes, cannot take part at all. Level 2 does this against the SQLite database; today it is simply two folders of CSV files."
+  },
+  {
+   "type": "table",
+   "title": "Four file types you will save",
+   "headers": [
+    "Extension",
+    "Contains",
+    "Data included?",
+    "When to use"
+   ],
+   "rows": [
+    [
+     ".twb",
+     "Workbook XML: sheets, dashboards, data source definition",
+     "No; points to the source",
+     "Version control, small files, source is shared"
+    ],
+    [
+     ".twbx",
+     "Packaged workbook: .twb plus extracts and local files",
+     "Yes",
+     "Sharing, Tableau Public, this course's lab chain"
+    ],
+    [
+     ".tds",
+     "Data source definition only: connection, relationships, renames, calcs",
+     "No",
+     "Reuse the shape against live or refreshed data"
+    ],
+    [
+     ".tdsx",
+     "Packaged data source: .tds plus the .hyper extract",
+     "Yes",
+     "Hand a ready-to-use data source to a colleague"
+    ]
+   ],
+   "caption": "Save a data source: right-click it in the Data pane → Add to Saved Data Sources, or Data menu → data source → Add to Saved Data Sources.",
+   "notes": "Four extensions, two pairs. A .twb is a workbook, which is really an XML file describing your sheets and how to reach the data; it contains no data, so a colleague opening it needs the same files at the same paths. A .twbx is the packaged version with the extract and any local files zipped inside, which is why every lab in this course saves a .twbx and why Tableau Public produces one. The same pair exists for data sources alone. A .tds captures the data source definition, meaning the connection, the union, the relationships, renamed and hidden fields, aliases, and any calculated fields, but no data. A .tdsx packages the .hyper with it. The lab has you save Meridian Sales as a .tdsx so you can start a fresh workbook from it in a few seconds from the Saved Data Sources list. When published to Tableau Cloud or Server in Module 11, the same object becomes a published data source."
+  },
+  {
+   "type": "quiz",
+   "question": "Lena wants to reuse your Meridian Sales data source, with its union, relationships and renamed fields, in a new workbook without rebuilding it. What should you give her?",
+   "options": [
+    "The .twbx workbook; she can copy sheets out of it",
+    "A .tds or .tdsx saved via Add to Saved Data Sources",
+    "A .hyper file exported from the extract",
+    "A screenshot of the Data Source page"
+   ],
+   "answer": 1,
+   "explanation": "A .tds captures the data source definition; a .tdsx adds the extract. Either appears under Saved Data Sources and opens in seconds. A .hyper alone loses the relationships and renames.",
+   "notes": "The .twbx would work in a clumsy way, since she could open it and delete your sheets, but it ships your whole workbook and any later changes you make will not reach her. The .hyper is a trap: it is just data in Tableau's format, and connecting to it directly gives a single flat table with none of the relationships or renamed fields. The screenshot is there for a laugh, though it is roughly what happens when teams do not know about saved data sources. The right answer is B. If Lena also needs the data without access to the shared folder, the .tdsx is the one, because it carries the extract inside."
+  },
+  {
+   "type": "lab",
+   "title": "Lab 2: Sam's hand-over",
+   "summary": "Union the 58 monthly files, relate Sales to Products, Stores, Customers and Dates, tidy the fields, create an extract and save the Meridian Sales data source.",
+   "tasks": [
+    "Part A: wildcard union sales_monthly/sales_*.csv; verify 169,502 rows and 58 files",
+    "Part B: four relationships with Many-to-One performance options",
+    "Part C: verify Products 343, Stores 40, Customers 24,000 with count fields",
+    "Part D: hide Path and Table Name, rename every field with spaces, name the source Meridian Sales, create the extract",
+    "Part E: verify $50,613,219.96 total, revenue by Region and by Category",
+    "Stretch: build and undo the inner join alternative"
+   ],
+   "duration": "75 min",
+   "deliverable": "Meridian-L1-M02.twbx and Meridian Sales.tdsx",
+   "files": "shared-data/data/L1-core",
+   "notes": "Hand off to the lab. Remind students that Lab 2 opens Meridian-L1-M01.twbx but that the rejoining section lets them start cold, since Module 1 built only one sheet. Stress the order: shape first, extract last, because every structural change after extracting triggers a re-extract. Tableau Public users should read the two Public notes in the lab before starting Part D; they cannot choose where the extract is stored and they save to their profile rather than to a .twbx. Point to the checkpoints: Checkpoint A is rows, files and revenue; Checkpoint C is the three dimension counts; Checkpoint E is revenue by Region and Category. Fast finishers do the stretch goal, which builds the join alternative in the physical layer and then undoes it. The deliverable feeds Module 3 directly, so the data source name Meridian Sales must be exact."
+  },
+  {
+   "type": "summary",
+   "bullets": [
+    "Every connector lands on the same Data Source page: header, canvas, grid",
+    "Extracts (.hyper) are fast and offline; Tableau Public requires them",
+    "Union stacks rows from files with the same columns; wildcard unions pick up new files",
+    "Joins merge columns in the physical layer and can duplicate rows",
+    "Relationships (logical layer) keep each table's grain; default since 2020.2",
+    "Fix names, types, hidden fields and filters at the source, then save a .tds or .tdsx"
+   ],
+   "notes": "Six takeaways. First, the Data Source page is universal, so learn its parts once. Second, live versus extract is a trade of freshness for speed, and for files and for Tableau Public the extract wins. Third, a union is for many files of the same shape and a wildcard union keeps itself up to date. Fourth, joins are still available in the physical layer, still useful for same-grain data, and still dangerous when the right side has several rows per key. Fifth, relationships are the modern default: separate tables, noodles between them, and Tableau writing the right query for each sheet. Sixth, do your tidying at the source and save it as a data source file. Next module, Tomás's messy export puts the Data Interpreter, data types and splits to work on this same data source."
+  },
+  {
+   "type": "resources",
+   "links": [
+    {
+     "label": "Tableau Help: Connect to your data",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/basicconnectoverview.htm"
+    },
+    {
+     "label": "Tableau Help: Relate your data",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/relate_tables.htm"
+    },
+    {
+     "label": "Tableau Help: Union your data",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/union.htm"
+    },
+    {
+     "label": "Tableau Help: Join your data",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/joining_tables.htm"
+    },
+    {
+     "label": "Tableau Help: Extract your data",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/extracting_data.htm"
+    },
+    {
+     "label": "Tableau Help: Save data sources (.tds and .tdsx)",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/export_connection.htm"
+    }
+   ],
+   "notes": "All six links are in Tableau's official Help for the current release and are free to read. The relationships page is the one to send students who want the deeper reasoning behind the logical layer; it includes the same Returns-style example with Tableau's sample data. The union page documents the wildcard options and the generated Path and Table Name fields, and is where to check the exact field names if your version shows File Paths. The extract page covers extract filters and aggregation, which we skipped. The save data sources page explains .tds and .tdsx and where My Tableau Repository lives on each operating system. Students preparing for the Desktop Specialist exam should read all six; the Connecting to and preparing data domain is a quarter of the exam."
+  },
+  {
+   "type": "closing",
+   "title": "Next: Module 3",
+   "text": "Data preparation in Desktop: the Data Interpreter on Tomás's messy export, data types, splits, hierarchies, groups and pivots, all on the Meridian Sales data source you just built.",
+   "notes": "Module 3 opens Meridian-L1-M02.twbx and expects the data source to be called Meridian Sales, to contain the Sales union related to Products, Stores, Customers and Dates, and to be an extract. Check those four things before you close today. Next time Tomás Reyes hands over a raw product export with junk header rows, mixed-case categories and a combined Color/Size column, and you will use the Data Interpreter, custom splits and type changes to clean it, then build the Category to Subcategory to Product hierarchy and the Region to State to City hierarchy that the chart modules rely on. Thank you, and see you in the lab."
+  }
+ ]
+}

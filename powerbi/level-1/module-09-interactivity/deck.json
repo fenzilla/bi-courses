@@ -1,0 +1,637 @@
+{
+ "course": "powerbi",
+ "courseTitle": "Power BI",
+ "level": 1,
+ "module": 9,
+ "title": "Interactivity",
+ "subtitle": "Cross-filtering, drilling, drill-through, tooltips, bookmarks and navigation",
+ "icon": "FaBolt",
+ "slides": [
+  {
+   "type": "title",
+   "notes": "Welcome to Module 9. Last week you built Marcus's two-page Sales Overview. It already has slicers and charts, and if you clicked one bar you noticed that the other visuals reacted. That reaction is what we study today. Interactivity is the thing that separates a Power BI report from a PDF: the reader asks a question by clicking, and the report answers. By the end of this hour you will control how visuals react to each other, let readers drill into hierarchies, jump to a detail page for one store, show a rich tooltip page on hover, capture report states as bookmarks, and build buttons that navigate. Everything you see demonstrated today you will repeat in Lab 9 on your own Meridian-L1-M08.pbix file."
+  },
+  {
+   "type": "agenda",
+   "items": [
+    "Cross-filtering, cross-highlighting and Edit interactions",
+    "Drilling into hierarchies",
+    "Drill-through pages and report page tooltips",
+    "Bookmarks, buttons and navigation",
+    "Q&A, Focus mode, Spotlight and sorting",
+    "Lab 9: making Marcus's report interactive"
+   ],
+   "notes": "Five topics and then the lab. We start with the default behaviour you have already seen, cross-filtering and cross-highlighting, and learn to control it per visual. Then we drill down hierarchies, which you built in Module 6. Topic three is the heart of the module: drill-through pages and tooltip pages, two ways to show detail without cluttering the main page. Topic four is bookmarks and buttons, which turn a report into something that feels like an app. Topic five is a quick tour of the Q&A visual, Focus mode, Spotlight and sorting. Each topic ends with a quick quiz. The lab is about 75 minutes and produces Meridian-L1-M09.pbix, which Module 10 opens."
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "Cross-filtering and interactions",
+   "kicker": "Every click is a question. You decide how each visual answers.",
+   "notes": "Section one. When a reader clicks a data point in one visual, Power BI passes that selection to every other visual on the page. This happens by default and needs no setup, which is why Power BI feels alive compared with a spreadsheet. But the default is not always right. Sometimes a KPI card should stay fixed while the reader explores, or a chart should filter rather than highlight. In this section you learn the two reactions, cross-filter and cross-highlight, and the Edit interactions tool that lets you set the reaction for every pair of visuals on a page."
+  },
+  {
+   "type": "compare",
+   "title": "Cross-highlight vs cross-filter",
+   "left_heading": "Cross-highlight",
+   "right_heading": "Cross-filter",
+   "rows": [
+    [
+     "What you see",
+     "Full bar stays, selected part is bright",
+     "Only the selected data remains"
+    ],
+    [
+     "Default for",
+     "Bar, column, pie, donut, treemap",
+     "Cards, tables, matrices, line charts, maps"
+    ],
+    [
+     "Reads as",
+     "Share of the whole",
+     "The subset on its own"
+    ],
+    [
+     "Meridian example",
+     "Click Water Sports: each month's bar shows its Water Sports share",
+     "Click Water Sports: the line redraws for Water Sports only"
+    ]
+   ],
+   "notes": "There are two possible reactions. Cross-highlighting keeps the full visual and shades the selected portion brighter, so a reader sees the part in the context of the whole. Click the Water Sports bar on the Overview page and a column chart of revenue by month keeps its full columns but lights up the Water Sports portion of each. Cross-filtering removes everything except the selection. The same click on a card changes the number from 50.6 million to Water Sports' 19.8 million. Visuals that cannot show a partial shape, such as cards, tables, line charts and maps, always cross-filter. Bar, column and pie charts highlight by default. Ask students which reaction they would want for Marcus's revenue trend. Most prefer filter, because a highlighted line chart simply redraws, and that is what we change in the lab."
+  },
+  {
+   "type": "cards",
+   "title": "Edit interactions: the three icons",
+   "cards": [
+    {
+     "icon": "FaFilter",
+     "heading": "Filter",
+     "text": "Funnel icon. The target shows only the selected data. Best for trends and tables."
+    },
+    {
+     "icon": "FaChartBar",
+     "heading": "Highlight",
+     "text": "Bar-chart icon. The target keeps its full shape and brightens the selected part. Default for bars and pies."
+    },
+    {
+     "icon": "FaBan",
+     "heading": "None",
+     "text": "Circle with a slash. The target ignores the selection completely. Use for fixed KPI cards."
+    }
+   ],
+   "notes": "To change a reaction, select the source visual, the one the reader will click, then go to the Format tab of the ribbon and choose Edit interactions. Three small icons appear on the top edge of every other visual on the page: a funnel for filter, a bar chart for highlight, and a circle with a slash for none. Click the one you want. The setting belongs to the pair, source and target, so with eight visuals on a page there are 56 possible settings. In practice you change a handful. The highlight icon only appears on visuals that support highlighting. Click Edit interactions again to leave the mode. Common mistake: students forget to select the source visual first and wonder why no icons appear. Another: they leave the mode on and think the report is broken because of the icons."
+  },
+  {
+   "type": "steps",
+   "title": "Changing an interaction",
+   "steps": [
+    {
+     "heading": "Select the source",
+     "text": "Click the visual readers will click, such as the Category bar chart"
+    },
+    {
+     "heading": "Format → Edit interactions",
+     "text": "Icons appear on the top edge of every other visual"
+    },
+    {
+     "heading": "Pick a reaction",
+     "text": "Funnel = filter, bars = highlight, slash = none"
+    },
+    {
+     "heading": "Repeat per source",
+     "text": "Each source visual has its own set of targets"
+    },
+    {
+     "heading": "Turn the mode off",
+     "text": "Click Edit interactions again and test by clicking data points"
+    }
+   ],
+   "notes": "Here is the sequence you will follow in Lab 9 Part A. Marcus wants two changes. First, when he clicks a category bar, the revenue-by-month line should filter to that category rather than redraw as a highlight. Second, the map is for geography, and clicking a city should not change the four KPI cards at the top, because he reads those as company totals. So the source for change one is the Category bar and the target is the line chart; the source for change two is the map and the targets are the four cards. Note that slicers appear as sources too. A slicer's targets can be set to none, which is how you build a page where a slicer drives only one chart. Interactions are saved with the report and apply in the Service exactly as in Desktop."
+  },
+  {
+   "type": "quiz",
+   "question": "Marcus wants the four KPI cards on Overview to keep showing company totals even when he clicks a city on the map. What do you change?",
+   "options": [
+    "Delete the map's Location field",
+    "Select the map, choose Format → Edit interactions, click the None icon on each card",
+    "Select each card, choose Edit interactions, click None on the map",
+    "Add a page-level filter on Stores[City]"
+   ],
+   "answer": 1,
+   "explanation": "Interactions are set from the source visual. Select the map (the source), enter Edit interactions, and set each card (the targets) to None.",
+   "notes": "Give them thirty seconds. The trap is option C, which has the source and target backwards. The icons you click always sit on the targets, and the selected visual is always the source. Option C would stop the cards from filtering the map, which is meaningless because cards have no data points to click. Option D filters the whole page, which is not what Marcus asked for. After the quiz, mention that there is no report-wide default; interactions are always per page and per pair."
+  },
+  {
+   "type": "section",
+   "number": 2,
+   "title": "Drilling into hierarchies",
+   "kicker": "Year to quarter to month, without building three charts",
+   "notes": "Section two. In Module 6 you built a Year, Quarter, Month hierarchy on the Dates table. A hierarchy is simply an ordered list of columns from general to specific. When you drop a hierarchy on a visual's axis, Power BI gives the reader a set of drill controls in the visual header. Readers can go from a yearly view to a monthly view with a click, and back up again. This section covers the four drill actions, the difference between drilling into one member and expanding all, and the drill-mode toggle that decides whether a click on a data point drills or cross-filters."
+  },
+  {
+   "type": "diagram_flow",
+   "title": "Four drill actions in the visual header",
+   "boxes": [
+    {
+     "icon": "FaCompress",
+     "label": "Drill up",
+     "text": "Back to the parent level"
+    },
+    {
+     "icon": "FaBullseye",
+     "label": "Drill down",
+     "text": "Into ONE selected member"
+    },
+    {
+     "icon": "FaListOl",
+     "label": "Go to next level",
+     "text": "Whole axis to the next level, parent gone"
+    },
+    {
+     "icon": "FaExpand",
+     "label": "Expand next level",
+     "text": "Parent and child shown together"
+    }
+   ],
+   "caption": "Hover over a visual to see these in its header. They appear only when the axis holds a hierarchy or several fields.",
+   "notes": "Hover over a chart whose axis holds the Dates hierarchy and four icons appear in the header. Drill up, an upward arrow, returns to the parent level. Drill down, a single downward arrow, is a mode: when it is on, clicking the 2025 bar shows the quarters of 2025 only. Go to next level, two joined arrows, takes the whole axis down one level, so you see all twenty quarters across all years with no year labels. Expand next level, a forked arrow, also goes down a level but keeps the parent, so the axis reads 2025 Q1, 2025 Q2 and so on. For Meridian's revenue trend, Expand is usually what people want because the labels stay meaningful. Students mix up Go to next level and Expand constantly, so run the live demonstration twice. Everything here also works in a matrix, on rows and on columns independently."
+  },
+  {
+   "type": "table",
+   "title": "Drill actions compared on the Dates hierarchy",
+   "headers": [
+    "Action",
+    "Start",
+    "Result",
+    "Use when"
+   ],
+   "rows": [
+    [
+     "Drill up",
+     "Quarters of 2025",
+     "Years",
+     "Returning to the overview"
+    ],
+    [
+     "Drill down (on 2025)",
+     "Years",
+     "Q1–Q4 of 2025 only",
+     "One year matters"
+    ],
+    [
+     "Go to next level",
+     "Years",
+     "All 20 quarters, no year label",
+     "Comparing all quarters"
+    ],
+    [
+     "Expand next level",
+     "Years",
+     "2025 Q1, 2025 Q2 ...",
+     "Keeping context, most common"
+    ]
+   ],
+   "caption": "Right-click a data point for the same actions as a menu.",
+   "notes": "This table is the one to screenshot for your notes. Each row starts from a given state and shows what you get. Note that drill down is the only action that depends on which data point you clicked; the other three act on the whole axis. The right-click menu on any data point offers the same actions by name, which many readers find easier than the small icons. Two tips. First, when the drill-down mode is on, the icon is shaded and the visual header says so; clicking a bar drills instead of cross-filtering, which surprises readers, so turn it off when you finish. Second, the drill state is saved with the report when you publish, so leave visuals at the level you want readers to see first. Bookmarks, later today, also capture the drill state."
+  },
+  {
+   "type": "big_idea",
+   "text": "Drill changes the grain of one visual. Drill-through changes the page. Keep the two words apart.",
+   "attribution": "Course mantra",
+   "notes": "Pause on this slide, because the vocabulary trips people up in interviews and on the PL-300 exam. Drilling down stays inside a single visual and moves it along a hierarchy, from years to quarters to months. Drill-through, which comes next, leaves the current page entirely and lands on a different page filtered to the thing you clicked. Both are reached from the same right-click menu, which is why they get confused. A useful way to remember: drill down answers when, drill-through answers tell me everything about this one. In the Meridian report, drilling down the revenue line answers which month of 2025 peaked, while drilling through on Denver answers how is the Denver store doing overall."
+  },
+  {
+   "type": "quiz",
+   "question": "Marcus wants the revenue trend to show quarters labelled with their year, like '2025 Q3', for all years at once. Which drill action?",
+   "options": [
+    "Drill down",
+    "Go to next level",
+    "Expand next level",
+    "Drill up"
+   ],
+   "answer": 2,
+   "explanation": "Expand next level keeps the parent (Year) and adds the child (Quarter), so labels read '2025 Q3'. Go to next level would show quarters without years.",
+   "notes": "The distinction between Go to next level and Expand is the single most tested idea in this section. Go to next level drops the parent and shows twenty quarter labels, Q1 through Q4 repeated five times with no indication of year, which is useless for a trend. Expand keeps the year as a prefix. Drill down would need a click on one year and show only that year's quarters. If anyone chose option A, ask them what happens to 2022 through 2024; they vanish, which is not what Marcus asked for. Move on to section three after a short answer discussion."
+  },
+  {
+   "type": "section",
+   "number": 3,
+   "title": "Drill-through and tooltips",
+   "kicker": "Detail on demand, without cluttering the overview",
+   "notes": "Section three, the core of today. Marcus's Overview page shows the whole company. The moment he sees that Denver is underperforming, he wants to see Denver alone: its trend, its categories, its order count. You could build a Store page with a slicer, but that forces him to find Denver in a list of forty stores. A drill-through page does it in one right-click: the page opens already filtered to Denver. Report page tooltips solve a related problem: when hovering over a product bar, the standard tooltip shows one number; a tooltip page can show a small dashboard. Both techniques keep the main page simple and put detail one gesture away."
+  },
+  {
+   "type": "bullets",
+   "title": "How a drill-through page works",
+   "bullets": [
+    "A normal report page with one or more fields in its Drill through well",
+    "Readers right-click a data point containing that field → Drill through → page name",
+    "The page opens filtered to the clicked value, e.g. StoreName = Meridian Denver",
+    "Keep all filters (default on) also carries the source page's slicers and filters",
+    "A back button is added automatically at the top-left; Ctrl+click it in Desktop",
+    "Cross-report drill-through targets a page in another report (Service, must be enabled)"
+   ],
+   "callout": {
+    "heading": "Rule",
+    "text": "The drill-through option only appears when the clicked data point actually contains the drill-through field. If your map plots City, a page keyed on StoreName will not be offered.",
+    "icon": "FaExclamationTriangle"
+   },
+   "notes": "A drill-through page is an ordinary page with one special setting. In the Visualizations pane, below the field wells, is a section called Drill through with a well labelled Add drill-through fields here. Drop Stores[StoreName] there and every visual anywhere in the report that contains StoreName gains a right-click option: Drill through, then your page name. The page opens with a filter on that value, shown in the Filters pane as a drill-through filter. Keep all filters, a toggle in the same section, is on by default and means the source page's slicers also travel: drill from Overview with Year 2025 selected and the Store detail page shows Denver in 2025. Power BI adds a back button automatically; in Desktop you Ctrl+click it, in the Service you just click. Cross-report drill-through is a Service feature you enable in report settings; mention it, do not teach it. The callout matters for the lab: the Module 8 map uses City, so students will add StoreName to it."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: build the Store detail drill-through page",
+   "steps": [
+    "Add a new page, rename it Store detail",
+    "Drag Stores[StoreName] into the Drill through well of the Visualizations pane",
+    "Add a card with the measure Selected Store (SELECTEDVALUE with 'All stores' fallback)",
+    "Add cards for Total Revenue and Order Count, a line by month, a bar by Category",
+    "Go to Overview, right-click Denver on the map → Drill through → Store detail",
+    "Ctrl+click the back button to return",
+    "Right-click the Store detail tab → Hide page"
+   ],
+   "watch_for": [
+    "The Drill through well lives below the field wells, not in Filters",
+    "Selected Store reads 'Meridian Denver' and revenue $781,737.50",
+    "The back button appears automatically at top-left",
+    "Drilling from a Products visual is not offered, because StoreName is not in those visuals"
+   ],
+   "notes": "Perform this live, slowly, in the module 8 file. Before step five, make sure the map's Location field is StoreName with Latitude and Longitude from the Stores table and a visual filter on Channel equals Store; the online store shares Denver's coordinates, so without that filter Denver on a city map includes 21.9 million of web revenue. The Selected Store measure is SELECTEDVALUE of Stores[StoreName] with the alternate result 'All stores'. It is the standard title trick for drill-through pages: with one store in the filter it shows the name, and when someone opens the page directly it says All stores rather than blank. After drilling, point to the Filters pane, where the drill-through filter appears and can be cleared. Hiding the page is step seven: hidden pages are still reachable by drill-through, which is exactly what you want."
+  },
+  {
+   "type": "cards",
+   "title": "Report page tooltips in three settings",
+   "cards": [
+    {
+     "icon": "FaFileAlt",
+     "heading": "Page size: Tooltip",
+     "text": "Format page → Canvas settings → Type: Tooltip (320 × 240). Small enough to float over a visual."
+    },
+    {
+     "icon": "FaCheck",
+     "heading": "Allow use as tooltip",
+     "text": "Format page → Page information → Allow use as tooltip: On. Optionally add fields to the Tooltip well."
+    },
+    {
+     "icon": "FaEye",
+     "heading": "Assign to a visual",
+     "text": "On the target visual: Format visual → General → Tooltips → Type: Report page → Page: your tooltip page."
+    }
+   ],
+   "notes": "A report page tooltip is a page that shows up as the hover tooltip of another visual. Three settings make it work. First, make the page small: in the page's Format pane, Canvas settings, set Type to Tooltip, which gives 320 by 240 pixels; you can also pick Custom and set your own size. Second, in Page information, turn on Allow use as tooltip. If you add a field to the page's Tooltip well, Power BI automatically uses the page for any visual containing that field; if you leave the well empty you assign it manually. Third, on the visual that should show it, open Format visual, General, Tooltips, change Type from Default to Report page and choose the page. Hover over a bar and the small page renders, filtered to that bar's value. Tooltip pages should be hidden too, since nobody needs to open them directly. In the lab, the Product tooltip shows revenue, units and margin for the hovered product; Expedition Paddle 330, the top seller, shows $803,626.14, 569 units and 50.87% margin."
+  },
+  {
+   "type": "two_column",
+   "title": "Drill-through page vs tooltip page",
+   "left": {
+    "heading": "Drill-through page",
+    "bullets": [
+     "Reached by right-click → Drill through",
+     "Full-size page, reader navigates there",
+     "Can hold many visuals and slicers",
+     "Carries filters with Keep all filters",
+     "Has an automatic back button"
+    ]
+   },
+   "right": {
+    "heading": "Tooltip page",
+    "bullets": [
+     "Appears on hover, disappears on mouse-out",
+     "Tiny canvas, 320 × 240 by default",
+     "Two to four visuals at most",
+     "Filtered to the hovered data point only",
+     "Assigned per visual or automatically by field"
+    ]
+   },
+   "notes": "Both are pages, both are hidden, both show detail about one thing, so when do you use which? A tooltip is for a glance: three numbers and perhaps one small chart that a reader can absorb in two seconds while hovering. It should never require scrolling or reading closely. A drill-through page is for a visit: the reader deliberately goes there, studies it, perhaps interacts with its own slicers, and comes back. Tooltip pages also cannot be interacted with; you cannot click inside one. On mobile and touch devices hover does not exist, so tooltip pages appear on tap-and-hold and are less discoverable, which is another reason to put anything important on a drill-through page instead. In the capstone you will be asked for both, so get comfortable with the distinction now."
+  },
+  {
+   "type": "quiz",
+   "question": "You built a tooltip page but hovering over the Top 10 products bar still shows the default tooltip. What is the most likely cause?",
+   "options": [
+    "The tooltip page is hidden",
+    "The bar chart's Tooltips setting is still Type: Default",
+    "The tooltip page is too small",
+    "ProductName is not in the Drill through well"
+   ],
+   "answer": 1,
+   "explanation": "Hiding is fine and expected. The visual must be told to use the report page: Format visual → General → Tooltips → Type: Report page. The Drill through well is unrelated to tooltips.",
+   "notes": "This is the error nearly everyone makes in the lab, so cover it now. Hiding a tooltip page is correct and recommended. Page size does not prevent assignment. The Drill through well is a different feature altogether, which is option D's trap. The fix is on the target visual, not on the page: General, Tooltips, Type Report page, then choose the page. If the page's Tooltip well held ProductName, it would have been picked up automatically, but in the lab we assign it manually so you see both routes. Also remind students that the Allow use as tooltip toggle must be on, or the page will not appear in the list."
+  },
+  {
+   "type": "section",
+   "number": 4,
+   "title": "Bookmarks, buttons and navigation",
+   "kicker": "Turn a set of pages into something that feels like an app",
+   "notes": "Section four. So far readers have clicked data points and right-clicked for detail. Now we give them explicit controls. A bookmark captures the state of a page so you can return to it with one click: which slicers are set, which visuals are visible, what is sorted how. Buttons give the reader something obvious to press, and the most common actions are go back, apply a bookmark, and jump to a page. Together they let you build a Reset button that clears every slicer, a navigation bar across the top of each page, and guided story views. This section also covers the Selection pane, syncing slicers across pages and hiding pages."
+  },
+  {
+   "type": "cards",
+   "title": "What a bookmark captures",
+   "cards": [
+    {
+     "icon": "FaFilter",
+     "heading": "Data",
+     "text": "Slicer selections, filters, sort order, drill state and cross-highlight selection."
+    },
+    {
+     "icon": "FaEye",
+     "heading": "Display",
+     "text": "Visibility of each visual from the Selection pane, Spotlight and Focus mode."
+    },
+    {
+     "icon": "FaFileAlt",
+     "heading": "Current page",
+     "text": "Which page is shown. Uncheck this to apply a bookmark on whatever page the reader is viewing."
+    },
+    {
+     "icon": "FaBullseye",
+     "heading": "Selected visuals",
+     "text": "Apply only to the visuals you had selected when you created the bookmark; others are untouched."
+    }
+   ],
+   "notes": "Open the Bookmarks pane from View, Bookmarks. Click Add and Power BI snapshots the page. Each bookmark has a menu, the three dots, with four groups of options that decide what it captures and applies. Data means the filter state: slicers, filters, sort, drill level and highlight. Display means which visuals are visible and whether a visual is in Spotlight or Focus mode. Current page means the bookmark also navigates to the page it was created on. All visuals versus Selected visuals controls scope. A Reset view bookmark typically has Data on and Current page off, so one button on any page can clear slicers without yanking the reader to Overview. A show-this-chart toggle has Display on and Data off, so it does not disturb the reader's slicer choices. Bookmarks are the most flexible feature in this module and also the easiest to over-engineer; keep to a handful per report."
+  },
+  {
+   "type": "steps",
+   "title": "The bookmark workflow",
+   "steps": [
+    {
+     "heading": "Set the state",
+     "text": "Clear or set slicers, pick the sort and drill level, hide visuals you do not want"
+    },
+    {
+     "heading": "View → Bookmarks → Add",
+     "text": "A bookmark named Bookmark 1 appears; double-click to rename"
+    },
+    {
+     "heading": "Choose what it captures",
+     "text": "Three dots: Data, Display, Current page, All or Selected visuals"
+    },
+    {
+     "heading": "Change state → Update",
+     "text": "Bookmarks do not auto-save. Set the page again and choose Update from the menu"
+    },
+    {
+     "heading": "Test with View",
+     "text": "Click View in the pane to step through bookmarks as a reader would"
+    },
+    {
+     "heading": "Wire a button",
+     "text": "Insert → Buttons → Bookmark, then pick the bookmark under Action"
+    }
+   ],
+   "notes": "Six steps and the only one people forget is step four. A bookmark is a snapshot taken at the moment you click Add. If you later change a slicer and expect the bookmark to follow, it will not; you must select the bookmark's menu and click Update. This is also how you fix a bookmark that captured the wrong state. Rename immediately, because Bookmark 1 through Bookmark 7 means nothing a week later. Step five, View, puts the pane into a presentation mode with arrows at the bottom of the canvas, a quick way to check each bookmark does what you think. Step six connects the bookmark to a button so readers do not need the pane at all; in the Service, readers can also open the Bookmarks menu in the toolbar, where your report bookmarks appear alongside their own personal bookmarks."
+  },
+  {
+   "type": "two_column",
+   "title": "Bookmarks pane and Selection pane",
+   "left": {
+    "heading": "Bookmarks pane (View → Bookmarks)",
+    "bullets": [
+     "Add, Update, Rename, Delete",
+     "Group related bookmarks",
+     "View mode to step through them",
+     "Drag to reorder"
+    ]
+   },
+   "right": {
+    "heading": "Selection pane (View → Selection)",
+    "bullets": [
+     "Every visual on the page, with an eye icon to hide or show",
+     "Layer order: which visual sits on top",
+     "Tab order for keyboard users",
+     "Rename objects so bookmark work is readable"
+    ]
+   },
+   "notes": "These two panes are used together. The Selection pane lists every object on the page by name. Click the eye icon next to a visual to hide it; a hidden visual still exists and still filters nothing, it is simply invisible. Bookmarks capture that visibility when Display is checked, which is how you build show-and-hide toggles: two bookmarks, one with a chart visible and one with it hidden, and two buttons. Layer order matters when a button sits over a shape, and tab order decides where keyboard focus goes next, which is an accessibility obligation for published reports. A habit worth forming: rename visuals in the Selection pane, by double-clicking, from Card to Total Revenue card and so on. When you come back to a report with twelve bookmarks and forty objects, named objects save an afternoon."
+  },
+  {
+   "type": "cards",
+   "title": "Button types and actions",
+   "cards": [
+    {
+     "icon": "FaUndo",
+     "heading": "Back",
+     "text": "Returns to the previous page. Added automatically on drill-through pages."
+    },
+    {
+     "icon": "FaBook",
+     "heading": "Bookmark",
+     "text": "Applies a chosen bookmark. The basis of Reset and story buttons."
+    },
+    {
+     "icon": "FaRoute",
+     "heading": "Page navigation",
+     "text": "Jumps to a page. Destination can be fixed or driven by a measure (conditional)."
+    },
+    {
+     "icon": "FaQuestionCircle",
+     "heading": "Q&A",
+     "text": "Opens the Q&A pop-up so readers can type a question."
+    },
+    {
+     "icon": "FaGlobe",
+     "heading": "Web URL",
+     "text": "Opens a link, for example Meridian's intranet policy page."
+    },
+    {
+     "icon": "FaLayerGroup",
+     "heading": "Blank",
+     "text": "No preset action. Style it, then pick any action under Format → Action."
+    }
+   ],
+   "notes": "Insert, Buttons shows a list of ready-made button types, but every type is the same object with a different preset Action. Blank is the one you style from scratch. Back goes to the previous page and is what the drill-through page gets automatically. Bookmark applies a bookmark; Page navigation goes to a page; Q&A opens the Q&A dialog; Web URL opens a link. Action also offers Drill through, which turns a button into an alternative to right-clicking, useful on touch screens. The Page navigation destination can be a conditional formatting expression based on a measure, which is how a single button sends different readers to different pages, a Level 2 topic. Shapes and images accept the same Action settings, so a logo can be a home button. Remember that in Desktop, every button needs Ctrl plus click; in the Service a plain click works."
+  },
+  {
+   "type": "bullets",
+   "title": "Button states and the navigator visual",
+   "bullets": [
+    "Four states: Default, On hover, On press, Disabled; style each in Format → Button style",
+    "The Selected state is available for Page navigator and Bookmark navigator buttons",
+    "Insert → Buttons → Navigator → Page navigator: one button per visible page, automatic",
+    "Hidden pages (drill-through, tooltip) are left out of the navigator by default",
+    "Bookmark navigator does the same for a group of bookmarks",
+    "Buttons work with Ctrl+click in Desktop and a plain click in the Service"
+   ],
+   "icon": "FaRoute",
+   "notes": "Each button has states, and in Format, Button style you pick a state from a dropdown and set its fill, text, border and icon. On hover and On press give the reader feedback that something is clickable, which a flat shape does not. Disabled is for conditional scenarios. The navigator visuals save a great deal of time. Page navigator creates one button per page, keeps them in sync when you add, rename or reorder pages, and skips hidden pages, so your Store detail and Product tooltip pages never show up in the bar. It also knows which page is current and styles that button with the Selected state. Bookmark navigator does the same for bookmarks, optionally for a single bookmark group, which is how you build a tabbed set of views on one page. In Lab 9 you can build the navigation row either way; the navigator is faster and is what we recommend."
+  },
+  {
+   "type": "two_column",
+   "title": "Sync slicers and hidden pages",
+   "left": {
+    "heading": "Sync slicers (View → Sync slicers)",
+    "bullets": [
+     "Select a slicer; the pane shows every page",
+     "Sync column: the selection follows across pages",
+     "Visible column: shows the slicer on that page too",
+     "Synced but not visible = invisible filter on that page",
+     "Advanced: name a group to sync slicers on different fields"
+    ]
+   },
+   "right": {
+    "heading": "Hidden pages",
+    "bullets": [
+     "Right-click the page tab → Hide page",
+     "Hidden pages are not listed for readers in the Service",
+     "Still reachable by drill-through, buttons and bookmarks",
+     "Standard for drill-through and tooltip pages",
+     "Hidden is not secure; it is tidy"
+    ]
+   },
+   "notes": "Two housekeeping features that readers never see but notice when they are missing. Sync slicers solves the complaint that I set Year to 2025 on Overview and the Products page ignored it. Select the Year slicer, open View, Sync slicers, and the pane shows a grid of pages with two checkboxes each: Sync, meaning the selection is shared, and Visible, meaning a copy of the slicer appears on that page. Tick both for Overview and Products and the two slicers behave as one. Tick Sync alone and the page is filtered without showing the slicer, which is useful but confusing for readers, so label it. Hiding a page is a right-click on its tab. Hidden pages vanish from the page list in the Service but still work as drill-through and tooltip targets. Be clear that hiding is a layout decision, not security; anyone with access to the report can still reach the data. Row-level security, in Level 2, is how you restrict data."
+  },
+  {
+   "type": "quiz",
+   "question": "You create a 'Reset view' bookmark on Overview with Current page checked and put a Reset button on every page. A reader presses it on Products. What happens?",
+   "options": [
+    "Slicers clear and the reader stays on Products",
+    "Slicers clear and the reader is sent to Overview",
+    "Nothing, because bookmarks only work on their own page",
+    "Only the Products slicers clear"
+   ],
+   "answer": 1,
+   "explanation": "With Current page checked, applying the bookmark also navigates to the page where it was created. Uncheck Current page for a reset that works in place on any page.",
+   "notes": "This is exactly the scenario in Lab 9 Part D, so make sure everyone sees why option B is right. The bookmark captured Overview as its page, and Current page means go there. Unchecking Current page makes the bookmark apply its data state wherever the reader is. Note also that with synced slicers, clearing Year on Overview clears it on Products anyway, since it is the same selection. Option C is a common misconception: bookmarks are report-level objects and can be applied from any page. Option D is wrong because bookmarks capture the state of the page they were created on, not the page the reader is viewing."
+  },
+  {
+   "type": "section",
+   "number": 5,
+   "title": "Q&A, Focus mode, Spotlight and sorting",
+   "kicker": "Four small features readers use every day",
+   "notes": "Section five is a quick tour of four features, each worth knowing in five minutes. The Q&A visual lets a reader type a question in plain English and get a visual back; it works well on a tidy star schema like Meridian's and needs a few synonyms to be forgiving. Focus mode enlarges one visual to the whole canvas. Spotlight dims everything else on the page to draw attention to one visual during a presentation, and bookmarks can capture it. Sorting controls the order of bars and rows, including sorting by a measure that is not displayed. None of these need building; they are built in. The lab's stretch goal covers Q&A."
+  },
+  {
+   "type": "bullets",
+   "title": "The Q&A visual in two minutes",
+   "bullets": [
+    "Insert → Q&A, or double-click an empty part of the canvas",
+    "Type a question: 'total revenue by region in 2025' → a bar chart appears",
+    "Suggested questions appear under the box; readers can click them",
+    "Turn the result into a standard visual with the icon at the top right of the Q&A box",
+    "Synonyms: Model view → select field → Properties → Synonyms; add 'sales' to Total Revenue",
+    "Q&A setup (gear icon) lets you review questions readers asked and teach terms"
+   ],
+   "icon": "FaQuestionCircle",
+   "notes": "Q&A is natural-language querying. Insert a Q&A visual, or simply double-click a blank part of the canvas, and type. Ask for total revenue by region in 2025 and you get a bar chart with Online at 5.39 million, East at 2.10 million, West at 1.99 million, Central at 1.33 million and Mountain at 1.00 million. Q&A understands the field and table names in your model, which is why clean naming in Module 5 matters, and it understands measures by name. It does not know that Marcus says sales when he means revenue, so you teach it: in Model view select the Total Revenue measure and in the Properties pane add a synonym. Q&A setup, the gear icon on the visual, offers Teach Q&A, Review questions and a Suggest questions list, which is the place to put the three or four questions you want readers to try first. Q&A is also available in the Service through a Q&A button. Keep it brief; it is a stretch goal, not a core deliverable."
+  },
+  {
+   "type": "two_column",
+   "title": "Focus mode vs Spotlight",
+   "left": {
+    "heading": "Focus mode",
+    "bullets": [
+     "Visual header icon or More options → Focus mode",
+     "One visual fills the whole canvas",
+     "Reader-driven, for studying detail",
+     "Back to report returns to the page",
+     "Available in Desktop and Service"
+    ]
+   },
+   "right": {
+    "heading": "Spotlight",
+    "bullets": [
+     "More options (…) → Spotlight",
+     "Other visuals dim; page layout stays",
+     "Presenter-driven, for drawing attention",
+     "Captured by bookmarks (Display)",
+     "Click anywhere on the page to clear"
+    ]
+   },
+   "notes": "Two features for the same purpose, look at this one visual, with different feel. Focus mode comes from the visual header, the expanding-arrows icon, or from More options, the three dots. The visual takes over the whole canvas, which is useful for a dense matrix or a line chart with many points, and Back to report returns. Spotlight comes only from More options. The page stays as it is but every other visual fades to a light grey, so attention falls on the one you chose. Spotlight is a presenter's tool, and because bookmarks capture it under Display, you can create a bookmark that spotlights the Category bar and attach it to a button labelled Why Water Sports matters. That is the simplest form of storytelling in Power BI. Clicking an empty part of the page removes the spotlight."
+  },
+  {
+   "type": "bullets",
+   "title": "Sorting visuals",
+   "bullets": [
+    "More options (…) → Sort axis: choose the field, then Sort ascending / descending",
+    "Bar charts default to sorting by the value; switch to the category for alphabetical order",
+    "Sort by a hidden field: add it to the Tooltips well first, then pick it in Sort axis",
+    "Tables and matrices: click a column header to sort; Shift+click adds secondary sorts",
+    "Month names sort alphabetically unless MonthName is sorted by MonthNumber (Module 5)",
+    "Sort state is saved with the report and captured by bookmarks (Data)"
+   ],
+   "icon": "FaListOl",
+   "notes": "Sorting looks trivial until a chart shows April before January. Every visual has Sort axis under More options, the three dots that appear on hover. You choose which field to sort by, then the direction. A bar chart of revenue by category sorts by revenue by default, which is normally right; a chart of revenue by month must sort by the month axis, and that axis only sorts correctly because in Module 5 you set MonthName to sort by MonthNumber. A trick worth remembering: to sort bars by a measure you do not want to display, drop that measure in the Tooltips well and it becomes available in Sort axis. In tables, click the header; Shift plus click on a second header adds a secondary sort. Sort state is saved and bookmarked, so a Top sellers bookmark can switch a chart from alphabetical to descending by revenue."
+  },
+  {
+   "type": "quiz",
+   "question": "Dana asks the Q&A visual for 'sales by region' and gets nothing useful, although 'revenue by region' works. What is the quickest fix?",
+   "options": [
+    "Rename the measure to Sales",
+    "Add 'sales' as a synonym for Total Revenue in Model view → Properties",
+    "Create a new measure called Sales",
+    "Tell Dana to type 'revenue'"
+   ],
+   "answer": 1,
+   "explanation": "Synonyms teach Q&A alternative words without changing the model. Renaming or duplicating measures breaks existing visuals and clutters the model.",
+   "notes": "The right answer keeps the model clean and fixes the vocabulary where vocabulary lives. Renaming the measure would break nothing technically, since visuals follow renames, but it changes a name used across the whole report and the capstone rubric expects Total Revenue. A duplicate measure adds clutter and two numbers that can diverge. Telling the CEO to use different words is not a career move. Synonyms also help the Q&A button in the Service and Copilot-style features that rely on the model's linguistic schema. After this quiz, hand over to the lab."
+  },
+  {
+   "type": "lab",
+   "title": "Lab 9: Make Marcus's report interactive",
+   "summary": "Open Meridian-L1-M08.pbix. Tune interactions, add a Store detail drill-through page and a Product tooltip page, create Reset and Water Sports bookmarks, a navigation row, and sync the Year slicer.",
+   "tasks": [
+    "Part A: Category bar filters (not highlights) the line; map does not affect the cards",
+    "Part B: Store detail drill-through page on Stores[StoreName]; test with Denver",
+    "Part C: Product tooltip page assigned to the Top 10 products bar",
+    "Part D: Reset view and Water Sports focus bookmarks, Reset button, navigation row, hide pages",
+    "Part E: Sync the Year slicer across Overview and Products",
+    "Stretch: Q&A visual with a synonym 'sales' for Total Revenue"
+   ],
+   "duration": "75 min",
+   "deliverable": "Meridian-L1-M09.pbix",
+   "files": "Meridian-L1-M08.pbix (or shared-data/data/L1-core to rejoin)",
+   "notes": "The lab follows the lecture in order. Part A is Edit interactions, Part B the drill-through page you watched me build, Part C the tooltip page, Part D bookmarks and buttons, Part E sync slicers, and Q&A is a stretch goal. The checkpoints use numbers computed from the same CSVs you loaded: the Denver store's all-time revenue of $781,737.50 and 1,650 orders, Water Sports revenue of $19,838,886.94, and the top product's $803,626.14. If anyone is missing the Module 8 file, the lab has a rejoining section that builds a minimal Overview and Products page from the core data; budget twenty extra minutes for that. Save as Meridian-L1-M09.pbix, because Module 10 opens it and expects the Store detail and Product tooltip pages, the Reset bookmark, the navigation buttons and the synced slicer."
+  },
+  {
+   "type": "summary",
+   "bullets": [
+    "Highlight keeps the whole, filter keeps the part; Edit interactions sets it per pair",
+    "Drill changes one visual's grain along a hierarchy; drill-through opens a filtered page",
+    "Tooltip pages: size Tooltip, Allow use as tooltip, assign in the visual's Tooltips",
+    "Bookmarks capture Data, Display and Current page; Update them, they do not auto-save",
+    "Buttons and navigators make the report an app; hide drill-through and tooltip pages",
+    "Sync slicers so one Year selection follows the reader across pages"
+   ],
+   "notes": "Six takeaways. If you remember one sentence per topic, remember these. Interactions are per source-target pair and set from the source. Drill is inside a visual, drill-through is between pages. Tooltip pages need three settings: size, allow, assign. Bookmarks are snapshots that must be updated by hand, and Current page decides whether they navigate. Buttons carry actions, navigators build themselves, and hidden pages stay reachable by drill-through. Sync slicers so readers never have to set the same filter twice. Everything here appears in the PL-300 exam under the Visualize and analyze domain, specifically the objectives on configuring report interactivity and navigation, and every one of these features appears in the Level 1 capstone rubric."
+  },
+  {
+   "type": "resources",
+   "links": [
+    {
+     "label": "Microsoft Learn: Change how visuals interact in a report",
+     "url": "https://learn.microsoft.com/power-bi/create-reports/service-reports-visual-interactions"
+    },
+    {
+     "label": "Microsoft Learn: Set up drill-through in reports",
+     "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-drillthrough"
+    },
+    {
+     "label": "Microsoft Learn: Create tooltips based on report pages",
+     "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-tooltips"
+    },
+    {
+     "label": "Microsoft Learn: Create bookmarks in reports",
+     "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-bookmarks"
+    },
+    {
+     "label": "Microsoft Learn: Create buttons in reports",
+     "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-buttons"
+    },
+    {
+     "label": "Microsoft Learn: Sync slicers across pages",
+     "url": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-slicers-sync"
+    }
+   ],
+   "notes": "Six Microsoft Learn pages, one per topic, all free and kept current with the monthly Desktop releases. The drill-through page is worth reading in full because it covers cross-report drill-through, which we only mentioned, and the bookmarks page covers bookmark groups and personal bookmarks in the Service. If a menu label in today's lecture or lab does not match what you see, the Learn page reflects the current release and wins. The visual interactions article explains the default filter versus highlight behaviour for each visual type in a table you may want to keep. These links also appear in the module README."
+  },
+  {
+   "type": "closing",
+   "title": "Next: Module 10",
+   "text": "Report design and storytelling: layout grids, a Meridian theme, insight titles and a mobile layout, applied to the interactive report you just built.",
+   "notes": "Next time we stop adding features and start making the report look and read well. Module 10 opens your Meridian-L1-M09.pbix and expects the Store detail page, the Product tooltip page, the navigation buttons, the Reset bookmark and the synced slicers, so finish the lab before then. We will apply a Meridian theme file, restructure Overview on a grid, write titles that state the insight rather than the field name, and build a mobile layout. Then you will critique and fix a deliberately bad page. Bring any questions about interactions you could not get working; the first ten minutes of Module 10 are for that."
+  }
+ ]
+}

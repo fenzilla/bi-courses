@@ -1,0 +1,696 @@
+{
+ "course": "powerbi",
+ "courseTitle": "Power BI",
+ "level": 3,
+ "module": 2,
+ "title": "Microsoft Fabric for the BI developer",
+ "subtitle": "OneLake, lakehouses, Dataflows Gen2, notebooks, medallion and Direct Lake",
+ "icon": "FaCloud",
+ "slides": [
+  {
+   "type": "title",
+   "notes": "Welcome to Module 2. In Module 1 you drew the lakehouse-centric reference architecture on a whiteboard and built a composite model in Desktop. Today we actually build that architecture inside Microsoft Fabric. Fabric is the platform Power BI now lives in: one tenant, one storage layer called OneLake, and a set of workloads that all read and write the same files. For a BI developer this changes where data lands, who cleans it, and how a semantic model reads it. By the end of the lecture you will know what each Fabric item is for, how data moves from raw CSV to a gold star schema, and how a Direct Lake semantic model reads Delta tables without a classic refresh. The lab needs a Fabric trial capacity; every part has a fallback with Dataflows Gen1 and Import."
+  },
+  {
+   "type": "agenda",
+   "items": [
+    "Fabric and OneLake in one picture",
+    "Lakehouse, Warehouse or Eventhouse",
+    "Getting data in: Dataflows Gen2, pipelines, notebooks",
+    "Medallion architecture for Meridian",
+    "Direct Lake semantic models",
+    "Capacities, Git, security, cost",
+    "Lab 2 hand-off"
+   ],
+   "notes": "Seven parts in about 65 minutes. We start with the map: what Fabric is and where OneLake sits under everything. Then the first real decision you face: which store to use. The middle of the lecture is about moving and shaping data with the three tools you will touch in the lab: Dataflows Gen2, data pipelines and PySpark notebooks, organised as bronze, silver and gold layers. Then the payoff for Power BI people, Direct Lake, and when you should still choose Import. We close with the operational side: capacity units, Git integration, roles and cost. Four short quizzes along the way. Keep a note of questions about your own tenant; many answers depend on the SKU you have."
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "Fabric and OneLake in one picture",
+   "kicker": "One lake, many workloads, one copy of the data",
+   "notes": "Section one is orientation. Students who have only used Power BI often find the Fabric portal overwhelming because every workload has its own home page and item types. The simplest mental model is a stack: storage at the bottom, compute engines in the middle, and Power BI on top. Everything you create is an item in a workspace, and every item that stores data stores it in OneLake. Once students see that OneLake is the common denominator, the rest of Fabric reads as a set of tools that pick the format and the engine for a job. Spend a few minutes here; it pays back in every later section."
+  },
+  {
+   "type": "diagram_layers",
+   "title": "Fabric in one picture",
+   "layers": [
+    {
+     "label": "Experiences",
+     "items": [
+      "Power BI reports and semantic models",
+      "Copilot",
+      "Apps"
+     ]
+    },
+    {
+     "label": "Workloads",
+     "items": [
+      "Data Factory",
+      "Data Engineering",
+      "Data Warehouse",
+      "Real-Time Intelligence",
+      "Data Science",
+      "Databases",
+      "Power BI"
+     ]
+    },
+    {
+     "label": "Storage: OneLake",
+     "items": [
+      "Delta Parquet tables",
+      "Files",
+      "Shortcuts"
+     ]
+    },
+    {
+     "label": "Platform",
+     "items": [
+      "Workspaces",
+      "Capacities (F SKUs)",
+      "Entra ID and governance"
+     ]
+    }
+   ],
+   "notes": "Read it bottom up. The platform layer is what an admin manages: workspaces are the containers, a capacity is the compute you pay for, and Entra ID supplies identities. OneLake is one logical data lake for the whole tenant, built on Azure Data Lake Storage Gen2, where every workspace is a folder. The workloads are the engines: Data Factory moves data with Dataflows Gen2 and pipelines; Data Engineering is Spark, lakehouses and notebooks; Data Warehouse is a T-SQL warehouse; Real-Time Intelligence handles streams with eventhouses and KQL; Data Science adds ML models; Databases gives you an operational SQL database; and Power BI is the one you know. At the top sit the experiences people actually use. Meridian will use Data Factory, Data Engineering and Power BI today."
+  },
+  {
+   "type": "cards",
+   "title": "OneLake: one copy of the data",
+   "cards": [
+    {
+     "icon": "FaDatabase",
+     "heading": "One lake per tenant",
+     "text": "Created automatically. Every workspace is a folder; every lakehouse or warehouse stores its tables inside it."
+    },
+    {
+     "icon": "FaLayerGroup",
+     "heading": "Delta Parquet",
+     "text": "Tables are Parquet files plus a Delta transaction log. Spark, T-SQL, KQL and Power BI all read the same files."
+    },
+    {
+     "icon": "FaShareAlt",
+     "heading": "Shortcuts",
+     "text": "Pointers to data elsewhere: ADLS Gen2, Amazon S3, Google Cloud Storage, Dataverse, or another Fabric workspace. No copy."
+    },
+    {
+     "icon": "FaFolderOpen",
+     "heading": "OneLake file explorer",
+     "text": "A Windows app that shows OneLake like OneDrive. Handy for dragging CSVs into a lakehouse's Files area."
+    }
+   ],
+   "notes": "OneLake is the idea that makes Fabric different from stitching Azure services together. There is one lake, created for you, and every data item writes into it. Tables use the Delta Lake format: columnar Parquet files with a JSON transaction log that gives you ACID commits, versioning and time travel. Because the format is open, the Spark engine, the T-SQL engine, the KQL engine and the Power BI engine all read the same bytes; nobody exports and re-imports. Shortcuts extend that: if Meridian's web logs sit in an S3 bucket, a shortcut makes them appear as a folder or table in the lakehouse without copying, and a shortcut to another workspace lets Finance read Operations' gold tables in place. The OneLake file explorer is a small Windows tool for browsing and uploading; the lab uses the web upload instead so everyone has the same experience."
+  },
+  {
+   "type": "table",
+   "title": "Lakehouse vs Warehouse vs Eventhouse",
+   "headers": [
+    "",
+    "Lakehouse",
+    "Warehouse",
+    "Eventhouse (KQL)"
+   ],
+   "rows": [
+    [
+     "Primary engine",
+     "Spark (notebooks, Spark jobs)",
+     "T-SQL (full DDL and DML)",
+     "KQL (Kusto Query Language)"
+    ],
+    [
+     "Also readable by",
+     "SQL analytics endpoint, read-only",
+     "Cross-database T-SQL, Spark",
+     "T-SQL subset, Power BI"
+    ],
+    [
+     "Stores",
+     "Tables (Delta) and Files (any format)",
+     "Tables (Delta) only",
+     "KQL tables, optional OneLake Delta copy"
+    ],
+    [
+     "Best for",
+     "Raw files, Python and Spark transforms, data science",
+     "SQL developers, multi-table transactions, stored procedures",
+     "Streaming, logs, time series, high-ingest telemetry"
+    ],
+    [
+     "Meridian use",
+     "Land CSVs, build bronze to gold",
+     "If Lena's team wants pure SQL",
+     "Web sessions clickstream in real time"
+    ],
+    [
+     "Who writes",
+     "Spark, Dataflows Gen2, pipelines",
+     "T-SQL, Dataflows Gen2, pipelines",
+     "Eventstreams, pipelines"
+    ]
+   ],
+   "caption": "All three store Delta Parquet in OneLake and all three can feed a semantic model.",
+   "notes": "This is the decision table from the curriculum, and students will be asked about it in the quiz. The honest summary: the three items differ by engine and by skill set, not by storage. A lakehouse is the flexible one. It has a Files area for anything, a Tables area for Delta tables, and Spark to transform between them; it also gets a free read-only SQL analytics endpoint. A warehouse is for people who want to write T-SQL inserts, updates, merges and stored procedures with multi-table transactions, and nothing else; there is no Files area. An eventhouse holds KQL databases for streaming and time-series data where you ask questions like 'sessions per minute in the last hour'. For Meridian's batch CSV world, the lakehouse is the natural choice, and that is what the lab builds. Mention that a mixed estate is normal: a lakehouse for landing and engineering, a warehouse for the finance team's SQL."
+  },
+  {
+   "type": "bullets",
+   "title": "The SQL analytics endpoint",
+   "bullets": [
+    "Created automatically with every lakehouse; appears as a second item",
+    "Read-only T-SQL over the Delta tables: SELECT, views, functions, GRANT",
+    "No INSERT, UPDATE or DELETE on lakehouse tables; write with Spark or Dataflows",
+    "Connect from SSMS, Desktop or any tool with the endpoint's SQL connection string",
+    "Metadata sync can lag a new table by a minute or two; refresh the item if it is missing",
+    "Files area is not visible here; only Tables are"
+   ],
+   "callout": {
+    "heading": "Lab use",
+    "text": "You will verify gold_fact_sales with SELECT COUNT(*) = 169,502 and SUM(LineTotal) = 50,613,219.96 here.",
+    "icon": "FaCheck"
+   },
+   "notes": "Every lakehouse comes with a sibling item, the SQL analytics endpoint. Switch to it with the mode selector at the top right of the lakehouse explorer, or open it from the workspace list. It exposes the Delta tables as a T-SQL database you can query, create views in, and secure with GRANT and DENY, but it cannot change table data; that is the Spark side's job. The practical reasons BI people care: it is the quickest way to check row counts and sums after a notebook runs, it is how Power BI Desktop connects in DirectQuery or Import, and it is the fallback engine Direct Lake uses when it cannot read Delta directly. One gotcha students hit in the lab: the endpoint discovers new tables asynchronously, so a table written by a notebook seconds ago may not appear until the metadata sync finishes. Waiting or using the endpoint's refresh action fixes it."
+  },
+  {
+   "type": "big_idea",
+   "text": "In Fabric you stop moving data between products. You store it once, in Delta, and choose the engine per job.",
+   "attribution": "Section 1 in one sentence",
+   "notes": "Pause on this line because it is the shift in mindset. In the classic Power BI world, data flowed from a source into Power Query, got shaped there, and lived only inside the semantic model. Nothing else could reuse it. In Fabric the shaped data lands as Delta tables that any engine and any team can use; the semantic model is just one consumer. For Meridian this means that the cleaned products table Tomás's team needs, the fact table Lena's finance warehouse reads, and the Power BI model Dana looks at are all the same gold tables. It also means the BI developer's job widens: you now care about file formats, partitioning and write patterns because they affect query speed downstream. The lab makes that concrete when V-Order and Direct Lake come up."
+  },
+  {
+   "type": "quiz",
+   "question": "Sam wants Lena's finance team to run T-SQL stored procedures that update tables nightly, with multi-table transactions. Which Fabric item fits?",
+   "options": [
+    "Lakehouse, via the SQL analytics endpoint",
+    "Warehouse",
+    "Eventhouse with a KQL database",
+    "A Dataflow Gen2 with a Lakehouse destination"
+   ],
+   "answer": 1,
+   "explanation": "Only the Warehouse offers full T-SQL DDL and DML with multi-table transactions. The SQL analytics endpoint of a lakehouse is read-only; an eventhouse is for streaming and KQL.",
+   "notes": "Give students thirty seconds. The trap is option A: many assume the SQL analytics endpoint is a database they can write to. It is read-only by design, which is exactly the distinction this question tests. Option D is a data movement tool, not a place to run procedures. If someone argues that notebooks can do everything a warehouse can, agree, then point out that the question is about who does the work: Lena's team knows T-SQL, not PySpark, and Fabric lets you pick the engine that matches the team."
+  },
+  {
+   "type": "section",
+   "number": 2,
+   "title": "Getting data in",
+   "kicker": "Dataflows Gen2, data pipelines and notebooks, arranged as bronze, silver and gold",
+   "notes": "Section two covers the three tools you will use to land and shape data, then the architecture pattern that tells you which tool belongs where. Students coming from Power Query will feel at home in Dataflows Gen2 and lost in notebooks; the goal is not to make them Spark engineers but to make the ten lines of PySpark they need readable. Pipelines are the glue that run everything on a schedule. We end the section with the medallion architecture applied to Meridian, which is also the exact shape of the lab: raw CSVs in bronze, the cleaned products table in silver, the star schema in gold."
+  },
+  {
+   "type": "compare",
+   "title": "Dataflows Gen2 vs Gen1",
+   "left_heading": "Dataflow Gen1 (Power BI dataflows)",
+   "right_heading": "Dataflow Gen2 (Fabric)",
+   "rows": [
+    [
+     "Where output lives",
+     "Internal CDM folders; readable only by Power BI via the Dataflows connector",
+     "A destination you choose: Lakehouse, Warehouse, KQL database, Azure SQL, SharePoint and more"
+    ],
+    [
+     "Output format",
+     "CSV plus model.json",
+     "Delta tables (lakehouse) or the destination's native tables"
+    ],
+    [
+     "Authoring",
+     "Power Query Online",
+     "Same Power Query Online editor, plus a Data destination step per query"
+    ],
+    [
+     "Performance",
+     "Mashup engine only",
+     "Fast copy for large CSV, Parquet, SQL and other sources; staging to a lakehouse"
+    ],
+    [
+     "Orchestration",
+     "Own schedule only",
+     "Own schedule, or a Dataflow activity inside a pipeline"
+    ],
+    [
+     "Licensing",
+     "Pro, PPU or Premium",
+     "Fabric capacity (F SKU or trial); consumes capacity units"
+    ]
+   ],
+   "notes": "Dataflows Gen2 are Power Query Online with a destination. The editor is the same one Level 1 and 2 students used in Desktop and in Gen1 dataflows, so the cleaning recipe for products_export_raw.csv transfers step by step. The difference is the last step: instead of storing the result inside Power BI's private storage, you pick a Data destination, and Fabric writes a real Delta table into the lakehouse or warehouse that any engine can read. Two performance features matter at Meridian's scale and beyond: fast copy, which bypasses the mashup engine for simple loads from supported sources such as CSV files, Parquet and SQL databases, and staging, which lands intermediate results in a system lakehouse. A Gen2 dataflow can run on its own schedule or as a step in a pipeline, which is how the lab sequences it before the notebook. Gen1 still exists and is the fallback when you have no capacity."
+  },
+  {
+   "type": "steps",
+   "title": "A data pipeline, step by step",
+   "steps": [
+    {
+     "heading": "Copy activity",
+     "text": "Source to sink with mapping. Moves files or tables; no transformation beyond type mapping."
+    },
+    {
+     "heading": "Dataflow activity",
+     "text": "Runs a Dataflow Gen2 and waits for it. Carries the cleaning logic."
+    },
+    {
+     "heading": "Notebook activity",
+     "text": "Runs a notebook with optional parameters. Carries the Spark logic."
+    },
+    {
+     "heading": "Dependencies",
+     "text": "Connect activities On success, On failure, On completion or On skip."
+    },
+    {
+     "heading": "Schedule",
+     "text": "Daily, hourly or by the minute, with a time zone and start and end dates; monitor runs in the Monitor hub."
+    }
+   ],
+   "notes": "A data pipeline is the orchestration item from Data Factory. Think of it as a flowchart of activities. Copy activity is for bulk movement: for example, copying the 58 monthly sales files from a SharePoint folder or an S3 bucket into Files/bronze, or appending a SQL table into a Delta table. It does not clean data; that is what the Dataflow and Notebook activities are for, and both simply invoke an item you built separately and wait for it to finish. You connect activities with the small handles on each box; the green On success path is the normal chain, and a red On failure path can send a Teams or Outlook message through the Office 365 Outlook activity. Scheduling lives under the Schedule button on the Home tab. In the lab Part E, you chain the silver dataflow and the gold notebook on a daily schedule, which is exactly how Sam wants Meridian's nightly load to run."
+  },
+  {
+   "type": "code",
+   "title": "PySpark for BI people: CSV to Delta in six lines",
+   "language": "python",
+   "code": "df = (spark.read\n        .option(\"header\", \"true\")\n        .option(\"inferSchema\", \"true\")\n        .csv(\"Files/bronze/sales_all.csv\"))\n\ndf = df.withColumn(\"LineMargin\", df.LineTotal - df.LineCost)\n\n(df.write.format(\"delta\")\n   .mode(\"overwrite\")\n   .saveAsTable(\"gold_fact_sales\"))\n\ndisplay(spark.sql(\"SELECT COUNT(*) FROM gold_fact_sales\"))",
+   "explain": [
+    "spark is a ready-made session object in every Fabric notebook",
+    "A DataFrame is a lazy, distributed table; nothing runs until write or display",
+    "Files/ is the attached lakehouse's Files area; Tables are addressed by name",
+    "saveAsTable writes Delta Parquet into Tables/ and registers it",
+    "spark.sql lets you check results in SQL without leaving Python"
+   ],
+   "notes": "This is the whole vocabulary a BI developer needs to start. A Fabric notebook attaches to a lakehouse; once attached, relative paths like Files/bronze/sales_all.csv resolve and tables can be addressed by name. spark.read with header and inferSchema turns a CSV into a DataFrame, which behaves like a Power Query table: you chain transformations and nothing executes until an action such as write or display forces it. withColumn adds a column, here LineMargin as revenue minus cost, the way you would add a custom column in Power Query. The write chain is the part students should memorise: format delta, mode overwrite so the notebook is re-runnable, and saveAsTable so the table appears in the lakehouse explorer and the SQL analytics endpoint. The last line shows that SQL is always one call away, which is reassuring for people who think in SQL. The lab notebook follows this pattern for every gold table."
+  },
+  {
+   "type": "diagram_flow",
+   "title": "Medallion architecture for Meridian",
+   "boxes": [
+    {
+     "icon": "FaFileAlt",
+     "label": "Sources",
+     "text": "CSV exports, ERP, web logs"
+    },
+    {
+     "icon": "FaBoxes",
+     "label": "Bronze",
+     "text": "Raw, as received. Files/bronze and bronze_* tables. Never edited."
+    },
+    {
+     "icon": "FaBroom",
+     "label": "Silver",
+     "text": "Cleaned and typed. silver_products: 343 rows, no junk headers, no duplicates."
+    },
+    {
+     "icon": "FaProjectDiagram",
+     "label": "Gold",
+     "text": "Star schema. gold_fact_sales with LineMargin plus four dimensions."
+    },
+    {
+     "icon": "FaChartBar",
+     "label": "Semantic model",
+     "text": "Direct Lake over gold. Measures, relationships, report."
+    }
+   ],
+   "caption": "Each layer is a set of Delta tables in the same lakehouse, prefixed bronze_, silver_, gold_; larger teams use one lakehouse per layer.",
+   "notes": "Medallion is a naming convention more than a technology, but it answers the question every data team eventually fights about: where does cleaning happen and who owns which table. Bronze is the landing zone: exactly what the source sent, kept so you can always reprocess. For Meridian that is the uploaded CSVs and the bronze_sales table loaded straight from sales_all.csv. Silver is cleaned, typed and deduplicated but still source shaped: the products export with its junk header rows removed, N/A costs nulled, dollar signs stripped, Color and Size split, 343 rows. Gold is business shaped: a star schema with a fact table and conformed dimensions, ready for a semantic model, which is why gold_fact_sales carries LineMargin pre-computed. The semantic model then becomes a thin consumer. In the lab you use prefixes within one lakehouse for simplicity; in production Sam would likely split layers across lakehouses or workspaces so that permissions and capacities can differ."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: land a CSV and load it to a table",
+   "steps": [
+    "Create a lakehouse in a trial workspace",
+    "In the lakehouse explorer, create the folder Files/bronze",
+    "Upload sales_all.csv from shared-data/data/L1-core",
+    "Right-click the file, choose Load to Tables, name it bronze_sales",
+    "Open the SQL analytics endpoint and run SELECT COUNT(*)",
+    "Show the Delta log under Tables in the file view"
+   ],
+   "watch_for": [
+    "Row count 169,502",
+    "Column types inferred as text where you expected numbers",
+    "The table appears in the endpoint only after metadata sync",
+    "The Files area is invisible from the SQL endpoint"
+   ],
+   "notes": "Do this live; it is the first ten minutes of the lab. Create a workspace on the trial capacity, add a lakehouse, and show the two-part explorer: Tables on top, Files below. Create a bronze subfolder and upload sales_all.csv through the upload action on the folder. Then use Load to Tables on the file, which writes a Delta table using Spark behind the scenes. While it runs, explain that this is the same as the write chain on the previous slide, just driven by the UI. When it finishes, switch to the SQL analytics endpoint and run a count. Students will see 169,502. Show that some columns came through as strings and say the notebook will cast them; the point of bronze is faithfulness, not tidiness. If the table is missing from the endpoint, use the moment to demonstrate the metadata sync lag instead of apologising for it."
+  },
+  {
+   "type": "quiz",
+   "question": "Tomás's products export arrives weekly with junk header rows, N/A costs and duplicates. Which tool should clean it into silver, and why?",
+   "options": [
+    "Copy activity in a pipeline, because it is fastest",
+    "A Dataflow Gen2 with a Lakehouse destination, because the Power Query steps already exist",
+    "Load to Tables, because it infers types",
+    "A KQL query, because it handles text well"
+   ],
+   "answer": 1,
+   "explanation": "Copy activity and Load to Tables move data without transformation. The Level 1 Module 3 cleaning recipe is Power Query, which Dataflows Gen2 run unchanged and write to a Delta table.",
+   "notes": "The right answer uses the skill students already have. Copy activity is tempting because of the word fastest, but it cannot skip header rows based on content or replace N/A with null; it maps columns and moves bytes. Load to Tables is a one-off manual action with no cleaning. KQL is for streaming and logs. A Dataflow Gen2 is Power Query Online, so the twelve steps from Level 1 Module 3 paste straight in, and the Data destination step writes silver_products to the lakehouse. The more interesting follow-up: could a notebook do it? Yes, and some teams prefer code for everything. The decision is about who maintains it; a Power Query recipe is maintainable by the analysts who wrote it."
+  },
+  {
+   "type": "section",
+   "number": 3,
+   "title": "Direct Lake semantic models",
+   "kicker": "VertiPaq speed without a refresh pipeline",
+   "notes": "Section three is the reason Power BI developers care about Fabric at all. Direct Lake is a third storage mode alongside Import and DirectQuery. It loads data from Delta tables straight into the VertiPaq engine's memory on demand, so you get Import-like query speed with DirectQuery-like freshness and no scheduled refresh copying rows around. It also comes with rules: a set of guardrails per SKU, a list of unsupported model features, and a fallback to DirectQuery that can surprise you. We will walk through how it reads, what framing means, what V-Order does to the files, when fallback happens and how to see it, and finally when Import is still the better call."
+  },
+  {
+   "type": "bullets",
+   "title": "How Direct Lake reads a Delta table",
+   "bullets": [
+    "The model stores no data; it points at Delta tables in OneLake",
+    "On the first query, needed columns are transcoded from Parquet into VertiPaq memory",
+    "Later queries hit memory; cold columns are paged in when asked for",
+    "Framing: a refresh that only records which Delta version to read. Seconds, not minutes",
+    "Automatic framing on data change is on by default; turn it off to control update timing",
+    "Two flavours: Direct Lake on SQL endpoint (original) and Direct Lake on OneLake (newer)"
+   ],
+   "notes": "Walk through the life of a query. A Direct Lake model holds metadata only: tables, columns, relationships, measures. When a report visual asks for Revenue by Category, the engine loads the required columns from the Parquet files into memory using the same VertiPaq compression Import uses; this is called transcoding and it is fast because Parquet is already columnar. Subsequent queries run from memory just like Import. Framing is what replaces refresh: the model notes the current version of each Delta table, and from then on reads that snapshot even if the notebook writes a new version, until the next framing. Framing takes seconds because it moves no data; it does evict the memory cache for changed tables, so the first query after framing is slower. The two flavours matter for the exam and for design: the original mode reads via the lakehouse SQL analytics endpoint for security and fallback; Direct Lake on OneLake reads OneLake directly, can combine tables from several items and removes some old limitations. Check the current documentation for which features each flavour supports; this area changed quickly through 2025 and 2026."
+  },
+  {
+   "type": "compare",
+   "title": "Direct Lake vs Import",
+   "left_heading": "Direct Lake",
+   "right_heading": "Import",
+   "rows": [
+    [
+     "Where data lives",
+     "Delta tables in OneLake; model holds metadata",
+     "Copied into the model file on each refresh"
+    ],
+    [
+     "Refresh",
+     "Framing: point at the new Delta version in seconds",
+     "Full or incremental copy; minutes to hours"
+    ],
+    [
+     "Query speed",
+     "VertiPaq once columns are warm; first touch pays transcoding",
+     "VertiPaq, always warm after refresh"
+    ],
+    [
+     "Transformations",
+     "Must happen upstream in Delta (notebook or dataflow)",
+     "Power Query inside the model is fine"
+    ],
+    [
+     "Calculated columns and tables",
+     "Limited; depends on the Direct Lake flavour, check docs",
+     "Fully supported"
+    ],
+    [
+     "Requires",
+     "Fabric capacity, tables in a lakehouse or warehouse",
+     "Pro licence is enough; any source"
+    ]
+   ],
+   "notes": "The comparison students should carry away. Direct Lake wins when data already lives in Delta, when it is large, and when you want a near-real-time pipeline where a notebook writes and a report sees it within seconds after framing. It is also attractive for governance, because there is exactly one copy of the data and no refresh schedule to babysit. Import wins when the transformation logic is best kept in Power Query, when you need calculated columns and calculated tables freely, when the source is not in OneLake and never will be, or when there is no Fabric capacity, which is still the case for many Pro-only tenants. Query speed is a near tie once Direct Lake columns are warm; the first query after framing pays the transcoding cost, so a very large model with cold columns can feel slower than Import at the start of the day. The lab asks students to measure framing time versus a full Import refresh of the same tables; expect seconds versus a minute or two for Meridian's size."
+  },
+  {
+   "type": "cards",
+   "title": "V-Order, guardrails and fallback",
+   "cards": [
+    {
+     "icon": "FaCompress",
+     "heading": "V-Order",
+     "text": "A Parquet write optimisation that sorts and encodes data the way VertiPaq likes. Enable it on Spark writes for gold tables."
+    },
+    {
+     "icon": "FaBalanceScale",
+     "heading": "Guardrails",
+     "text": "Per-SKU limits on rows per table, Parquet files and row groups per table, and model size. Larger F SKUs allow more."
+    },
+    {
+     "icon": "FaExchangeAlt",
+     "heading": "Fallback to DirectQuery",
+     "text": "If a guardrail is exceeded or a feature is unsupported, queries go to the SQL endpoint instead. Correct results, slower."
+    },
+    {
+     "icon": "FaCogs",
+     "heading": "DirectLakeBehavior",
+     "text": "Model property: Automatic (fallback allowed), DirectLakeOnly (fail instead of fallback), DirectQueryOnly (for testing)."
+    }
+   ],
+   "notes": "Four terms to get precise about. V-Order is a Microsoft write-time optimisation for Parquet: it applies sorting, dictionary encoding and compression tuned for VertiPaq, so Direct Lake transcodes faster and uses less memory; the trade is a slower write. It is a Spark setting you turn on when writing gold tables, which the lab notebook does explicitly, and Load to Tables and Dataflows Gen2 apply it by default. Guardrails are the limits beyond which Direct Lake stops reading directly: maximum rows per table, maximum Parquet files and row groups per table, and maximum model size in memory, each scaled by SKU; the exact numbers are on Microsoft Learn and change, so read them for your SKU rather than memorising. When a guardrail is exceeded, or when a query touches something Direct Lake cannot handle such as a SQL view, the engine falls back to DirectQuery against the SQL analytics endpoint. Results stay correct; speed drops. DirectLakeBehavior lets you choose: Automatic is the default, DirectLakeOnly makes fallback an error so you notice, DirectQueryOnly forces fallback for testing. The lab has students read and change this property."
+  },
+  {
+   "type": "stat",
+   "title": "Why Meridian fits Direct Lake comfortably",
+   "stats": [
+    {
+     "value": "169,502",
+     "label": "rows in gold_fact_sales"
+    },
+    {
+     "value": "24,000",
+     "label": "rows in gold_dim_customer, the widest dimension"
+    },
+    {
+     "value": "1,826",
+     "label": "rows in gold_dim_date (2022 to 2026)"
+    },
+    {
+     "value": "seconds",
+     "label": "typical framing time at this size"
+    }
+   ],
+   "caption": "Even the smallest F SKU guardrail allows hundreds of millions of rows per table; Meridian is a rounding error.",
+   "notes": "Students sometimes worry that Direct Lake is for billion-row tables only. The opposite is true: it is a good default for any lakehouse data because it removes the refresh pipeline. Meridian's gold layer is tiny by Fabric standards: the fact table has 169,502 rows, the biggest dimension 24,000, and the date table 1,826 days covering 2022 through 2026. Framing takes seconds and the whole model fits in memory on a trial capacity many times over. The numbers also serve as checkpoints: after the notebook runs, these are the counts students should see in the SQL analytics endpoint, and after framing they are the counts the Direct Lake model should report. If the fact table shows 169,502 but revenue is not 50,613,219.96, a type cast went wrong in the notebook, usually LineTotal read as text and silently dropped by SUM."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: build a Direct Lake model and watch it fall back",
+   "steps": [
+    "In the lakehouse, choose New semantic model and pick the gold_ tables",
+    "In the web modeling view, create relationships from gold_fact_sales to each dimension",
+    "Add Total Revenue = SUM ( gold_fact_sales[LineTotal] ) and mark gold_dim_date as a date table",
+    "Build a quick report: Revenue by Category; confirm 50,613,219.96 total",
+    "Open model settings and find DirectLakeBehavior; set DirectQueryOnly and re-run the visual",
+    "Set it back to Automatic; run a notebook cell that appends rows, then refresh (frame) the model"
+   ],
+   "watch_for": [
+    "The first visual is slower (transcoding), the second is instant",
+    "Under DirectQueryOnly the same visual takes noticeably longer",
+    "Framing finishes in seconds and the new rows appear",
+    "No Power Query, no Desktop needed so far"
+   ],
+   "notes": "This demo mirrors Lab Part D. Start from the lakehouse and use the New semantic model action, which lets you pick tables; choose the five gold tables. Fabric opens the web modeling experience, which looks like Desktop's Model view with a Data pane and properties. Create the four relationships by dragging keys, add one measure so students see the DAX formula bar, and mark the date table through its properties. Build a quick report with the same action and show that the grand total matches the reference number. Then the instructive part: in the semantic model's settings find the Direct Lake behaviour setting, switch it to DirectQuery only, and re-run the visual; it will be visibly slower because every query now goes to the SQL endpoint. Switch back. Finally, append a few rows with a notebook, refresh the model, and show how quickly the new rows appear. That refresh was framing. Where exactly the behaviour setting lives in the UI has moved between releases; describe it as the semantic model's settings rather than a fixed path, and in Desktop it is also exposed in the model properties when live-connected through Tabular Editor."
+  },
+  {
+   "type": "quiz",
+   "question": "A Direct Lake report over gold_fact_sales suddenly runs slowly after Sam added a SQL view to the model. Revenue totals are still correct. What most likely happened?",
+   "options": [
+    "The Delta table lost its V-Order and must be rewritten",
+    "The model fell back to DirectQuery because views are not supported in Direct Lake mode",
+    "Framing is stuck and the model is serving stale data",
+    "The capacity was throttled and rejected interactive queries"
+   ],
+   "answer": 1,
+   "explanation": "SQL analytics endpoint views cannot be read directly from Delta, so queries touching them fall back to DirectQuery. Correct results plus slower queries is the signature of fallback. Throttling would show errors or delays, not just slowness tied to one object.",
+   "notes": "The signature to teach: correct numbers, slower queries, after a model change. That is fallback. Views in the SQL analytics endpoint are the classic cause because a view has no Parquet files behind it, so the only engine that can evaluate it is T-SQL. Losing V-Order would make transcoding slower but would not change speed drastically after a schema change, and V-Order is not something a table loses. Stale data from framing would show wrong totals, not slow ones. Throttling affects the whole capacity and shows delays or rejections across workspaces, not one model after one change. The fix is to materialise the view as a gold table in the notebook, which is the medallion way: anything the semantic model needs should be a Delta table."
+  },
+  {
+   "type": "section",
+   "number": 4,
+   "title": "Running Fabric: capacities, Git, security, cost",
+   "kicker": "What Sam needs you to understand before you build in production",
+   "notes": "The last section is operational. A Fabric trial hides the economics, but in a real tenant every notebook run, dataflow refresh and report query consumes capacity units from a shared pool, and a runaway job can slow down everyone's reports. Students need the vocabulary of CUs, smoothing and throttling to have an informed conversation with Sam. We then touch Git integration and deployment pipelines briefly, because Level 2 Module 11 covered them for Power BI items and the same mechanism now covers lakehouses, notebooks and pipelines. Security gets a table because Fabric adds layers below the workspace role. We finish with a short cost and governance checklist."
+  },
+  {
+   "type": "cards",
+   "title": "Capacities: CUs, SKUs, smoothing, throttling",
+   "cards": [
+    {
+     "icon": "FaMicrochip",
+     "heading": "Capacity units",
+     "text": "The currency. Every operation (query, refresh, Spark job) is metered in CU seconds against the capacity."
+    },
+    {
+     "icon": "FaServer",
+     "heading": "F SKUs",
+     "text": "F2 to F2048; the number is the CUs. F64 and above include free report viewing for Pro-less users. Pay as you go or reserved."
+    },
+    {
+     "icon": "FaClock",
+     "heading": "Smoothing",
+     "text": "Usage is spread over time: interactive operations over a short window, background jobs over 24 hours. Spikes are forgiven."
+    },
+    {
+     "icon": "FaExclamationTriangle",
+     "heading": "Throttling",
+     "text": "Sustained overuse first delays interactive requests, then rejects them, then rejects background jobs. Watch the Capacity Metrics app."
+    },
+    {
+     "icon": "FaRocket",
+     "heading": "Trial",
+     "text": "A free trial capacity, roughly F64-sized, for a limited period per user. Enough for this whole course."
+    }
+   ],
+   "notes": "Capacity units are how Fabric charges: each SKU provides a fixed number of CUs per second, F2 the smallest and F2048 the largest, and every operation across all workloads draws from the same pool. Reports, dataflow refreshes, Spark notebooks and warehouse queries all count. Smoothing is the mechanism that makes this workable: instead of billing a spike at the moment it happens, Fabric spreads interactive usage over a short window and background usage, such as a scheduled refresh or notebook, over 24 hours, so a big nightly load does not instantly throttle morning reports. Throttling kicks in when smoothed usage stays above 100 percent: first interactive delays, then interactive rejections, and eventually background rejections, with thresholds measured in minutes to hours of accumulated overage. The Capacity Metrics app is the admin's view of all this. The trial gives a capacity roughly equivalent to an F64 for a limited time; exact duration and extension rules change, so students should read the trial page in their tenant. Know that F64 is also the threshold where viewers no longer need Pro licences."
+  },
+  {
+   "type": "two_column",
+   "title": "Git integration and deployment pipelines in Fabric",
+   "left": {
+    "heading": "Git integration (recap from Level 2)",
+    "bullets": [
+     "Workspace connects to a branch in Azure DevOps or GitHub",
+     "Supported items commit as folders of text: semantic models (TMDL), reports, notebooks, lakehouse metadata, pipelines",
+     "Lakehouse data is not in Git; only the item definition",
+     "Branch per workspace: feature branch to Dev workspace, main to Prod",
+     "Source control pane shows changes; commit and update from the workspace"
+    ]
+   },
+   "right": {
+    "heading": "Deployment pipelines",
+    "bullets": [
+     "Dev, Test, Prod stages, now including Fabric items",
+     "Deploy copies item definitions; rules rebind sources per stage",
+     "Notebooks need the default lakehouse re-pointed per stage",
+     "Pair Git for history with pipelines for promotion",
+     "Level 2 Module 11 lab built one for Power BI items"
+    ]
+   },
+   "notes": "Keep this brief because Level 2 Module 11 did the hands-on work. What is new in a Fabric context is scope: the same source control pane now versions notebooks as .py or .ipynb files, pipelines and dataflows as JSON, and lakehouse definitions as metadata, alongside the TMDL and PBIR folders for semantic models and reports. The data inside a lakehouse is never committed, which is the right behaviour and also the trap: a branch-out to a new workspace gives you an empty lakehouse that you must reload. Deployment pipelines gained Fabric item support, so a Dev to Prod deployment can carry the lakehouse, the notebook, the pipeline and the Direct Lake model together, with deployment rules to rebind data sources. Notebooks in particular reference a default lakehouse by ID, so verify that binding after each deployment. The pattern Sam should adopt is Git for history and review plus pipelines for promotion, exactly as Level 2 taught for Power BI alone."
+  },
+  {
+   "type": "table",
+   "title": "Fabric security layers",
+   "headers": [
+    "Layer",
+    "What it controls",
+    "Set where",
+    "Meridian example"
+   ],
+   "rows": [
+    [
+     "Workspace roles",
+     "Admin, Member, Contributor, Viewer across all items; Viewer cannot run Spark or write",
+     "Workspace → Manage access",
+     "Analytics team Members; Sam Admin"
+    ],
+    [
+     "Item permissions",
+     "Per item: Read, ReadData, ReadAll, Build, Write, Reshare",
+     "Item → Manage permissions",
+     "Lena's team gets Build on the gold model only"
+    ],
+    [
+     "OneLake data access roles",
+     "Folder and table level access inside a lakehouse for users without workspace roles",
+     "Lakehouse → Manage OneLake data access",
+     "Finance reads Tables/gold_* but not Files/bronze"
+    ],
+    [
+     "SQL endpoint security",
+     "T-SQL GRANT and DENY on tables, columns and rows",
+     "SQL analytics endpoint, T-SQL",
+     "Hide Customers.Email from the SQL path"
+    ],
+    [
+     "Semantic model RLS and OLS",
+     "Row and object filters for report consumers, as in Level 2",
+     "Model → Security roles",
+     "Regional managers see their region"
+    ],
+    [
+     "Sensitivity labels",
+     "Classification and protection that flows to exports",
+     "Item settings",
+     "Confidential on the gold model"
+    ]
+   ],
+   "caption": "Rules are evaluated per path: Spark honours workspace roles and OneLake roles; the SQL endpoint adds its own grants; Power BI adds RLS.",
+   "notes": "Fabric security is layered, and the main point is that each engine checks the layers that apply to it. Workspace roles are coarse and familiar: Admin, Member, Contributor and Viewer, applied to everything in the workspace. Viewers can open reports and query the SQL endpoint if granted, but cannot run notebooks or write. Item permissions let you share a single item outside the workspace, for example granting Build on the gold semantic model so a thin-report author can build without seeing the lakehouse. OneLake data access roles add folder and table level control inside a lakehouse for Spark and OneLake access, which is how you let Finance read gold tables but never the raw bronze files; this feature spent time in preview, so check its status in your tenant. The SQL analytics endpoint has its own T-SQL permissions, including column and row level security, which apply only to T-SQL paths. Finally, the semantic model keeps the RLS and OLS from Level 2 for report consumers. Direct Lake has a subtlety: in the original flavour, it reads through the SQL endpoint identity, so model RLS, not endpoint security, is what report viewers get."
+  },
+  {
+   "type": "bullets",
+   "title": "Cost and governance basics",
+   "bullets": [
+    "Right-size: start small, pause the capacity when idle, scale up for load tests",
+    "Separate Prod and Dev capacities so experiments cannot throttle Dana's dashboard",
+    "Prefer scheduled background jobs at night; smoothing spreads them over 24 hours",
+    "Fewer, larger Parquet files and V-Order help Direct Lake and reduce CU use per query",
+    "Use domains, endorsement and sensitivity labels so gold items are discoverable and trusted",
+    "Monitor with the Capacity Metrics app and the Monitor hub; set alerts on sustained overage"
+   ],
+   "callout": {
+    "heading": "Level 3 Module 8",
+    "text": "Governance gets its own module: tenant settings, domains, Purview, audit logs, standards. Today is the basics.",
+    "icon": "FaBook"
+   },
+   "notes": "A few habits that keep Fabric bills and tempers in check. Capacities are billed per second when running and can be paused, so a Dev capacity that only runs during working hours costs a fraction of one that runs all month; reserved pricing then helps once Prod load is predictable. Isolation matters more than size: a notebook that accidentally does a cross join can push a capacity into throttling, and if Dana's executive report shares that capacity, she notices. Scheduling heavy loads overnight lets 24-hour smoothing absorb them. On the data side, many small Parquet files hurt everything that reads them, Direct Lake included, so have notebooks write few, large, V-Ordered files. Governance basics are the same as Level 2: endorse gold items as Promoted or Certified, label them, and put them in a domain so people find the right table. Module 8 goes deep on all of this; today's job is to not build something Module 8 has to undo."
+  },
+  {
+   "type": "quiz",
+   "question": "Which statement about Fabric capacity throttling is correct?",
+   "options": [
+    "Any second above 100 percent CU usage immediately rejects all queries",
+    "Background jobs are smoothed over 24 hours, so a nightly notebook rarely causes interactive throttling",
+    "Throttling only affects Spark, never Power BI reports",
+    "The trial capacity is never throttled"
+   ],
+   "answer": 1,
+   "explanation": "Smoothing spreads background usage over 24 hours and interactive usage over a short window; throttling begins only when smoothed usage stays over 100 percent. All workloads on a capacity share the pool, including the trial.",
+   "notes": "Option A describes a system without smoothing, which is exactly the problem smoothing was designed to avoid. Option C is a common misconception: capacity is shared across every workload, so Spark can slow reports and reports can slow Spark. Option D is false; the trial behaves like a real F64-sized capacity and can be throttled by a heavy enough job, which occasionally happens in classes when thirty students run notebooks at once. The correct answer captures why nightly scheduling is the default recommendation. If students want the exact thresholds, point them to the Microsoft Learn page on throttling, because the minute values are specified there and have been adjusted over time."
+  },
+  {
+   "type": "lab",
+   "title": "Lab 2: Build Meridian's lakehouse and Direct Lake model",
+   "summary": "Land the Meridian CSVs in a lakehouse, clean products into silver with a Dataflow Gen2, build gold tables in a PySpark notebook, create a Direct Lake semantic model and report, and schedule it all in a pipeline. Fallback: Dataflows Gen1 + Import.",
+   "tasks": [
+    "A: workspace Meridian Fabric (Dev), lakehouse meridian_lh, upload CSVs, load bronze_sales (169,502)",
+    "B: Dataflow Gen2 cleans products_export_raw into silver_products (343)",
+    "C: notebook builds gold_fact_sales and four dimensions with V-Order; verify in SQL endpoint",
+    "D: Direct Lake model, 6 measures, date table, report; compare with Import and observe fallback",
+    "E: daily pipeline: dataflow then notebook",
+    "F: OneLake shortcut exercise; save Meridian-L3-M02.pbip"
+   ],
+   "duration": "90 min",
+   "deliverable": "Fabric items + Meridian-L3-M02.pbip",
+   "files": "shared-data/data/L1-core, L2-analyst",
+   "notes": "Hand off to the lab. Parts A through E follow the lecture in order: land, clean, build gold, model, orchestrate. Part F is a reading exercise on shortcuts unless a student happens to have a second workspace. The numbers to hit are on the slide and in the lab checkpoints: 169,502 rows in bronze and gold fact, 343 in silver_products, 1,826 in the date dimension, revenue 50,613,219.96 and margin 23,292,778.06 in the model. Students without a trial capacity follow the fallback boxes in each part, which rebuild the same tables with Dataflows Gen1 and an Import model; they lose the Direct Lake comparison but keep every other objective. The deliverable is a Desktop report live-connected to the published model, saved as a PBIP so Module 3 can open it."
+  },
+  {
+   "type": "summary",
+   "bullets": [
+    "Fabric stores everything once as Delta Parquet in OneLake; workloads are engines over the same files",
+    "Lakehouse for Spark and files, Warehouse for full T-SQL, Eventhouse for streams; all feed Power BI",
+    "Dataflows Gen2 are Power Query with a destination; pipelines orchestrate; notebooks do the heavy lifting",
+    "Medallion: bronze as received, silver cleaned, gold star schema for the model",
+    "Direct Lake reads Delta into VertiPaq on demand; framing replaces refresh; fallback to DirectQuery keeps answers correct",
+    "Capacity units are shared and smoothed; isolate Prod, schedule at night, and version everything in Git"
+   ],
+   "notes": "Six takeaways. If students remember only one, make it the first: one copy of the data, and the engine is a choice per job. The second and third are the practical decisions they will make in the first week on a Fabric project. The fourth is the vocabulary that lets them talk to data engineers. The fifth is the Power BI specific payoff, with its two caveats, framing and fallback, that explain most surprises. The sixth is what keeps Sam happy. Module 3 returns to Desktop and Import to teach incremental refresh and advanced M, which remain essential wherever Direct Lake is not an option, and the Module 3 lab opens the PBIP saved today."
+  },
+  {
+   "type": "resources",
+   "links": [
+    {
+     "label": "Microsoft Learn: What is Microsoft Fabric",
+     "url": "https://learn.microsoft.com/fabric/fundamentals/microsoft-fabric-overview"
+    },
+    {
+     "label": "Microsoft Learn: OneLake overview and shortcuts",
+     "url": "https://learn.microsoft.com/fabric/onelake/onelake-overview"
+    },
+    {
+     "label": "Microsoft Learn: Direct Lake overview",
+     "url": "https://learn.microsoft.com/fabric/fundamentals/direct-lake-overview"
+    },
+    {
+     "label": "Microsoft Learn: Fabric decision guide, lakehouse vs warehouse vs eventhouse",
+     "url": "https://learn.microsoft.com/fabric/fundamentals/decision-guide-data-store"
+    },
+    {
+     "label": "Microsoft Learn: Fabric capacity throttling",
+     "url": "https://learn.microsoft.com/fabric/enterprise/throttling"
+    },
+    {
+     "label": "Microsoft Learn: Dataflow Gen2 data destinations",
+     "url": "https://learn.microsoft.com/fabric/data-factory/dataflow-gen2-data-destinations-and-managed-settings"
+    }
+   ],
+   "notes": "All six links are Microsoft Learn pages that are maintained as the product changes; prefer them to blog posts for anything numeric such as guardrails, throttling thresholds or trial duration. The Direct Lake overview is the one to read before the lab, particularly the sections on guardrails and on the two Direct Lake flavours. The decision guide is the official version of our Lakehouse versus Warehouse versus Eventhouse table and is good exam preparation for DP-600. The throttling page has the exact overage thresholds we deliberately left off the slides. If a link has moved, searching Microsoft Learn for the page title will find it."
+  },
+  {
+   "type": "closing",
+   "title": "Next: Module 3",
+   "text": "Incremental refresh and advanced Power Query: RangeStart and RangeEnd, folding, partitions over XMLA, hybrid tables and API paging with Web.Contents. Reopens Meridian-L3-M01.pbip (today's project is a live connection).",
+   "notes": "Thank the group. Remind them that the deliverable is a PBIP saved from Desktop live-connected to their published model, Direct Lake or the Import fallback. Module 3 does not open it: a live connection has no Power Query, so Module 3 reopens Meridian-L3-M01.pbip and adds incremental refresh to its Import Sales table against meridian.db; students should keep both projects. Encourage anyone who struggled with the notebook to re-read the six-line PySpark slide and the snippets file; the lab's build_gold.py is that pattern repeated five times. Finally, ask students to leave the trial workspace in place: Modules 6, 7 and 10 use it again, and the gold lakehouse becomes the foundation of the Level 3 capstone."
+  }
+ ]
+}

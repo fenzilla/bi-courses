@@ -1,0 +1,37 @@
+# Metadata API (GraphQL) queries for Lab 5 Part C.
+# POST {"query": "..."} to https://<pod>.online.tableau.com/api/metadata/graphql
+# with header X-Tableau-Auth: <token from a REST sign-in>.
+# metadata_query.py sends both operations; they are separated by a blank line
+# so the script can split the file.
+
+query DownstreamOfCertified {
+  publishedDatasources(filter: {name: "Meridian Sales (Certified)"}) {
+    id
+    name
+    isCertified
+    projectName
+    owner { username }
+    downstreamWorkbooks {
+      name
+      projectName
+      owner { username }
+      sheets { name }
+      dashboards { name }
+    }
+  }
+}
+
+query CalcsUsingLineTotal {
+  columnFields(filter: {name: "Line Total"}) {
+    name
+    datasource {
+      name
+      __typename
+    }
+    referencedByCalculations {
+      name
+      formula
+      datasource { name }
+    }
+  }
+}

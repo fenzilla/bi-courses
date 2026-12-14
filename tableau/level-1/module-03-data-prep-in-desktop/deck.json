@@ -1,0 +1,675 @@
+{
+ "course": "tableau",
+ "courseTitle": "Tableau",
+ "level": 1,
+ "module": 3,
+ "title": "Data preparation in Desktop",
+ "subtitle": "Types, roles, hierarchies, groups, bins, sets, splits and pivots: shaping fields without leaving Tableau",
+ "icon": "FaBroom",
+ "slides": [
+  {
+   "type": "title",
+   "notes": "Welcome to Module 3. In Module 2 you connected Meridian's five tables, related them and built an extract. The data is in, but it is not yet shaped for analysis. Today we stay inside Tableau Desktop and learn every tool it gives you to fix a field: change its data type, decide whether it is a dimension or a measure, tell Tableau it is a geography, set its default format and color, rename its values with aliases, and build hierarchies, groups, bins and sets on top of it. We also handle two classic messy files from Meridian's ERP: a product export with junk header rows and a combined Color/Size column, and a budget file with one column per month. By the end you can take a raw export and make it analysis-ready without Tableau Prep or a database."
+  },
+  {
+   "type": "agenda",
+   "items": [
+    "Data types and roles",
+    "Default properties, aliases and field housekeeping",
+    "Hierarchies, groups, bins and sets",
+    "Reshaping: splits, pivot and the Data Interpreter",
+    "Replacing data sources",
+    "Lab 3: Tomás's raw product export"
+   ],
+   "notes": "Six parts, about sixty minutes of lecture. Part one is about what a field is: its type and its role. Part two covers the small settings that save time later: default number formats, aggregation, color, sort and aliases, plus the Describe and View Data tools and folders. Part three builds structures on top of fields: hierarchies you can drill, groups that merge members, bins that turn a measure into a histogram, and a first look at sets. Part four reshapes data at the Data Source page: splitting a combined column, pivoting wide months to tall rows, and the Data Interpreter for junk header rows. Part five is short: swapping one data source for another. Then the lab, where Tomás Reyes hands you a raw ERP export."
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "Data types and roles",
+   "kicker": "Every field has a type, a role and a mode. Get them right first.",
+   "notes": "Transition. Before we build anything, we need the vocabulary. Every field in the Data pane carries three things: a data type, which is what kind of value it holds; a role, dimension or measure, which is how Tableau will treat it in a view; and a mode, discrete or continuous, which controls whether it makes headers or an axis. Excel users often skip this because Excel does not force the choice. Tableau does, and it guesses for you, so the first job on any new data source is to check the guesses."
+  },
+  {
+   "type": "cards",
+   "title": "The six data types and their icons",
+   "cards": [
+    {
+     "icon": "FaFileAlt",
+     "heading": "String  (Abc)",
+     "text": "Text. Product names, SKUs, store IDs. Sorts alphabetically; 'S010' comes before 'S2'."
+    },
+    {
+     "icon": "FaCalculator",
+     "heading": "Number  (#)",
+     "text": "Whole or decimal. Quantity is whole; Unit Price is decimal. Whole numbers cannot hold cents."
+    },
+    {
+     "icon": "FaCalendarAlt",
+     "heading": "Date and Date & Time",
+     "text": "Calendar icon. Unlocks year/quarter/month drilling and date math. Order Date, Ship Date, LaunchDate."
+    },
+    {
+     "icon": "FaCheck",
+     "heading": "Boolean  (T/F)",
+     "text": "True or False only. MarketingOptIn, IsWeekend. Great for color and filters."
+    },
+    {
+     "icon": "FaGlobe",
+     "heading": "Geographic  (globe)",
+     "text": "A string that Tableau can put on a map: State, City, Country, Zip. Set via Geographic Role."
+    },
+    {
+     "icon": "FaLayerGroup",
+     "heading": "Cluster group",
+     "text": "Created by Tableau's clustering tool. You will meet it in Level 2; just recognise the icon."
+    }
+   ],
+   "notes": "Look at the icons next to each field in the Data pane. Abc means string, the hash sign means number, the small calendar means date, the calendar with a clock means date and time, T slash F means Boolean, and a globe means Tableau has assigned a geographic role. Why does this matter? A CSV file has no types; everything is text until something decides otherwise. Tableau scans the first rows and guesses. Usually it guesses well, but a column of store IDs like S001 is clearly text, while Weight_g is a whole number and Unit Price must be decimal. If Tableau reads Unit Price as a whole number you lose the cents on every row. In the lab, Tomás's export has a List Price column where some values have a dollar sign. Tableau sees text and types the whole column as a string, so SUM is unavailable until you fix it."
+  },
+  {
+   "type": "steps",
+   "title": "Changing a data type: three places, one result",
+   "steps": [
+    {
+     "heading": "Data Source page",
+     "text": "Click the type icon above a column header in the grid and pick the new type. Best place: fixes it for every sheet."
+    },
+    {
+     "heading": "Data pane",
+     "text": "Right-click the field, choose Change Data Type. Same effect, done from a worksheet."
+    },
+    {
+     "heading": "Calculated field",
+     "text": "Keep the original and create a typed copy: INT(), FLOAT(), STR(), DATE(), DATEPARSE(). Use when conversion needs rules."
+    },
+    {
+     "heading": "Check the damage",
+     "text": "Values that cannot convert become null. 'N/A' and '$34.99' both become null when a string becomes a number. Count nulls before trusting a total."
+    }
+   ],
+   "notes": "There are three places to change a type, and they all do the same thing underneath. The Data Source page is my preferred spot because you see the grid and the change applies to the whole workbook. From a worksheet you can right-click a field in the Data pane and choose Change Data Type. The third route is a calculated field, which leaves the original untouched and creates a converted copy; that is the right choice when conversion needs logic, for example stripping a dollar sign first. The last step is the one students skip. When Tableau converts a string column to a number, any value it cannot parse silently becomes null. Tomás's file has N slash A in Unit Cost and a dollar prefix on some List Prices. Convert and you lose those rows from every SUM and AVG. Always build a quick sheet that counts the nulls so you know what you lost."
+  },
+  {
+   "type": "compare",
+   "title": "Dimension or measure?",
+   "left_heading": "Dimension (blue by default)",
+   "right_heading": "Measure (green by default)",
+   "rows": [
+    [
+     "What it is",
+     "A category: who, what, where, when",
+     "A quantity: how much, how many"
+    ],
+    [
+     "Default behaviour",
+     "Slices the view; sets the level of detail",
+     "Aggregated: SUM, AVG, COUNT, MIN, MAX"
+    ],
+    [
+     "Meridian examples",
+     "Category, Region, Store ID, Order Date",
+     "Line Total, Quantity, Unit Price, Discount"
+    ],
+    [
+     "Watch out",
+     "Numeric IDs guessed as measures (Product ID)",
+     "Years or codes guessed as measures"
+    ],
+    [
+     "To convert",
+     "Drag below the line or right-click, Convert to Measure",
+     "Right-click, Convert to Dimension"
+    ]
+   ],
+   "notes": "Role is the first thing Tableau decides about a field. A dimension describes; a measure counts. Tableau's rule of thumb is simple: text and dates are dimensions, numbers are measures. That rule fails for numeric identifiers. Product ID is a number, so Tableau files it as a measure, and if you drag it into a view you get SUM of Product ID, which is nonsense. In Meridian's data Product ID, Weight_g used as a label, and DateKey are the usual suspects. Fix them by right-clicking and choosing Convert to Dimension, or just drag the field above the dividing line in the Data pane. The reverse also happens: a field like Discount could arrive as text with a percent sign and land as a dimension. Role is separate from type: a number can be a dimension, and a date can be a measure if you ask for MIN or MAX of it."
+  },
+  {
+   "type": "two_column",
+   "title": "Discrete vs continuous",
+   "left": {
+    "heading": "Discrete (blue pill)",
+    "bullets": [
+     "Finite, separate values",
+     "Creates headers and labels",
+     "Each value gets its own color on Color",
+     "Dates become date parts: Year, Month name",
+     "Example: Category, Year of Order Date"
+    ]
+   },
+   "right": {
+    "heading": "Continuous (green pill)",
+    "bullets": [
+     "An unbroken range",
+     "Creates an axis",
+     "Color becomes a gradient",
+     "Dates become a timeline",
+     "Example: SUM(Line Total), Order Date as a line"
+    ]
+   },
+   "notes": "The second property is the mode, and this is the one Tableau newcomers find strange because Excel has no equivalent. A discrete field is a list of separate values; dropping it on a shelf makes headers, one per value. A continuous field is a range; dropping it on a shelf makes an axis. The color of the pill tells you which: blue is discrete, green is continuous. Here is the key point: this is independent of dimension versus measure. Any field can be either. Order Date as a discrete Year gives you five headers, 2022 to 2026; Order Date continuous gives you a smooth timeline. Quantity as a continuous measure gives SUM on an axis; Quantity converted to discrete gives one header per distinct quantity, one, two, three and four. Right-click any pill and choose Discrete or Continuous to flip it. Module 4 spends a full hour on what this does to a view; today you just need to recognise and switch it."
+  },
+  {
+   "type": "bullets",
+   "title": "Geographic roles",
+   "bullets": [
+    "Assign on the Data Source page or via right-click, Geographic Role",
+    "Roles: Country, State/Province, County, City, ZIP/Postcode, Airport, Lat/Long",
+    "Tableau geocodes the value and generates Latitude (generated) and Longitude (generated)",
+    "Ambiguous cities (Portland, Richmond) resolve when State is also in the view",
+    "Meridian: State holds abbreviations (CO, TX); Tableau recognises them under State/Province",
+    "Unknown locations show as a count in the bottom right of the map; click to Edit Locations"
+   ],
+   "callout": {
+    "heading": "Lab preview",
+    "text": "stores.csv has 27 states and 38 cities. The WEB store is coded City = Denver, State = CO, Region = Online, so it will appear on a map unless you filter it out.",
+    "icon": "FaMapMarkedAlt"
+   },
+   "notes": "A geographic role tells Tableau that a string field is a place. Once assigned, the icon turns into a globe, and Tableau looks the values up in its built-in geocoding database and creates two generated measures, Latitude and Longitude. Double-click a geographic field and you get a map. Meridian's stores file has City and State, and State uses two-letter postal abbreviations, which Tableau understands under the State slash Province role. Cities are where it gets tricky. Portland exists in Oregon and Maine; Richmond is in Virginia and California. Tableau disambiguates when the State field is also in the view, which is one reason we build a Location hierarchy with State above City. If Tableau cannot place a value, a small indicator appears at the bottom right of the map showing how many unknowns there are; click it to open Edit Locations and match them by hand. Note that the WEB store carries Denver, Colorado as its address, so on a store map it looks like a second Denver store."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: fixing types and roles on Meridian Sales",
+   "steps": [
+    "Open Meridian-L1-M02.twbx and go to the Data Source page",
+    "Click the # icon above Product ID and confirm it is Number (whole)",
+    "On a sheet, drag Product ID to Rows: see SUM(Product ID)",
+    "Right-click Product ID in the Data pane, Convert to Dimension",
+    "Right-click State, Geographic Role, State/Province; double-click State to map it",
+    "Drag Order Date to Columns; right-click the pill and flip between Year (discrete) and Year (continuous)"
+   ],
+   "watch_for": [
+    "The field moves from the measures area to the dimensions area",
+    "The globe icon appears on State and two generated fields appear",
+    "Pill color changes from blue to green when you flip to continuous"
+   ],
+   "notes": "Instructor demo, about five minutes. Start on the Data Source page so students see the type icons in the grid. The Product ID step is deliberately wrong first: dragging it to Rows produces a single SUM, which makes the point better than any slide. Convert it to a dimension and drag it again to get one row per product. Then State: assign the role, watch the globe icon appear and the two generated fields, Latitude generated and Longitude generated, appear in the measures area. Double-click State and Tableau draws a map with 27 states. Finish with Order Date on Columns, right-click the pill and switch between discrete Year and continuous Year, pointing to the color change. Students will repeat the role and geographic steps in Part B of the lab."
+  },
+  {
+   "type": "quiz",
+   "question": "Product ID arrives in the Data pane as a green measure. What is the quickest correct fix so you can use it as a row label?",
+   "options": [
+    "Change its data type to String",
+    "Right-click it and choose Convert to Dimension",
+    "Create a calculated field SUM([Product ID])",
+    "Delete it and re-import the file"
+   ],
+   "answer": 1,
+   "explanation": "Role and type are separate. Product ID can stay a number; converting it to a dimension stops Tableau aggregating it. Changing the type to String also works but changes sort order (1001 would sort as text).",
+   "notes": "Give students thirty seconds. The trap here is option A. Changing the type to string does make it a dimension, but now the IDs sort alphabetically, and any later join to a numeric key will fail. The clean fix is to change the role, not the type. Option C is the opposite of what we want, and option D is what people do when they do not know options A and B exist."
+  },
+  {
+   "type": "section",
+   "number": 2,
+   "title": "Default properties, aliases and housekeeping",
+   "kicker": "Set it once on the field, not forty times on the sheets",
+   "notes": "Transition. The settings in this section are small, and each one is skippable on a one-sheet workbook. On a twelve-sheet dashboard they are the difference between a consistent, professional result and a Friday afternoon fixing currency formats one sheet at a time. Every default property lives on the field itself, so every new sheet inherits it. Ask the room: who has ever reformatted the same currency column on five different Excel tabs? That is the pain these settings remove. We also pick up two inspection tools, Describe and View Data, and folders for tidying the Data pane."
+  },
+  {
+   "type": "cards",
+   "title": "Default Properties: right-click a field",
+   "cards": [
+    {
+     "icon": "FaCalculator",
+     "heading": "Number Format",
+     "text": "Currency, percentage, decimals, custom codes like $#,##0,,\"M\". Set Line Total to Currency once."
+    },
+    {
+     "icon": "FaLayerGroup",
+     "heading": "Aggregation",
+     "text": "What happens when you drag it out: SUM, AVG, COUNT, COUNTD, MIN, MAX. Unit Price should default to AVG, not SUM."
+    },
+    {
+     "icon": "FaPalette",
+     "heading": "Color",
+     "text": "Fix a color per member so Water Sports is the same blue on every sheet. Also applies to measures' palettes."
+    },
+    {
+     "icon": "FaListOl",
+     "heading": "Sort",
+     "text": "Manual or by a field. Make LoyaltyTier sort None, Bronze, Silver, Gold instead of alphabetically."
+    },
+    {
+     "icon": "FaFileAlt",
+     "heading": "Comment",
+     "text": "Free text shown in the tooltip when you hover the field in the Data pane. Document grain and source."
+    },
+    {
+     "icon": "FaCheck",
+     "heading": "Shape",
+     "text": "For dimensions: a default shape per member when the field is on Shape."
+    }
+   ],
+   "notes": "Right-click any field in the Data pane and open Default Properties. For a measure you get Comment, Number Format, Aggregation, Color and Total using. For a dimension you get Comment, Color, Shape and Sort. Number Format is the one everybody uses: set Line Total to Currency with zero decimals and every sheet shows dollars. Aggregation is the one everybody should use and does not. Unit Price summed across order lines is meaningless; set its default to Average and Tableau will drag it out as AVG every time. Color matters for consistency across a dashboard: Water Sports should be the same color on the bar chart and the treemap. Sort fixes fields with a natural order that is not alphabetical, like loyalty tiers or Meridian's store formats. Comment is documentation; it shows in the tooltip when someone hovers the field, and it survives into published data sources. These are workbook-level defaults, so a later sheet can still override them."
+  },
+  {
+   "type": "steps",
+   "title": "Aliases: rename a value, keep the data",
+   "steps": [
+    {
+     "heading": "What",
+     "text": "A display name for a member of a discrete dimension. The underlying value does not change, so filters and joins still work."
+    },
+    {
+     "heading": "Where",
+     "text": "Right-click a dimension, Aliases. Or right-click a header in a view, Edit Alias. Or on the Data Source page, right-click a column header."
+    },
+    {
+     "heading": "Meridian example",
+     "text": "Channel has Store and Online. Alias Store to In-store so headers read In-store and Online."
+    },
+    {
+     "heading": "Limits",
+     "text": "Only for discrete dimensions, not measures and not dates. Aliases are per workbook unless you publish the data source."
+    },
+    {
+     "heading": "Clear",
+     "text": "Right-click, Aliases, Clear Aliases restores raw values. Field-level aliases from Module 2 are a different thing: those rename the field, not its values."
+    }
+   ],
+   "notes": "An alias is a label for a value. Suppose Lena wants the Channel header to say In-store rather than Store, because to Finance the word Store means a location. You could write a calculated field with an IF, but that creates a second field and breaks nothing yet confuses everybody. An alias just changes what is displayed. Right-click Channel in the Data pane, choose Aliases, and type the new label in the Value (Alias) column. The underlying data still says Store, so data source filters and relationships on that field keep working. You can also edit an alias directly from a header in a view. Aliases only exist for discrete dimensions: you cannot alias a number, and you cannot alias a date. Students sometimes confuse this with renaming a field, which we did in Module 2 on the Data Source page. Renaming changes the field name; aliasing changes the member names inside the field."
+  },
+  {
+   "type": "two_column",
+   "title": "Know your field: Describe and View Data",
+   "left": {
+    "heading": "Describe (right-click a field)",
+    "bullets": [
+     "Role, type and the source column name",
+     "Status: Valid or an error for calcs",
+     "The formula, for calculated fields",
+     "Domain: click Load to see distinct members",
+     "Fast way to count distinct values in a dimension"
+    ]
+   },
+   "right": {
+    "heading": "View Data (Data pane toolbar icon)",
+    "bullets": [
+     "The underlying rows of the data source",
+     "Reorder and hide columns, copy or export",
+     "On a mark: right-click, View Data shows just those rows",
+     "Summary tab shows aggregated values of the view",
+     "Verify row counts: 361 rows in Products Raw"
+    ]
+   },
+   "notes": "Two tools for understanding a field before you use it. Describe is on the right-click menu of any field. It tells you the role, the type, which table and column it came from, and for a calculated field it shows the formula and whether it is valid. The most useful button is Load under Domain: it lists the distinct members, so you can see at a glance that the raw Category column has twenty-four variants of seven names. View Data shows the actual rows. From the Data pane it shows everything in the data source; from a mark in a view it shows only the rows behind that mark, which is how you debug a bar that looks too big. The Summary tab shows the aggregated numbers Tableau used to draw the view, and the Full Data tab shows the underlying rows. Both can be exported to CSV, which is how you hand numbers to someone who wants to check them in Excel."
+  },
+  {
+   "type": "bullets",
+   "title": "Folders: organising a crowded Data pane",
+   "bullets": [
+    "Right-click a field, Folders, Create Folder; name it and drag fields in",
+    "Needs the Data pane set to Group by Folder (small dropdown at the top)",
+    "Group by Data Source Table is the default for multi-table sources; folders replace it",
+    "Typical Meridian folders: Keys, Product attributes, Geography, Dates, Money",
+    "Hide fields you never use: right-click, Hide. Undo via Show Hidden Fields",
+    "Folders and hidden fields travel with a published data source"
+   ],
+   "callout": {
+    "heading": "Habit",
+    "text": "Hide the IDs you joined on, foldered everything else, then save. Your future self on sheet twelve will be grateful.",
+    "icon": "FaFolderOpen"
+   },
+   "notes": "After Module 2 the Data pane for Meridian Sales lists five tables and around fifty fields, which is manageable. After today's lab it also has hierarchies, groups, bins, sets and a dozen calculated fields, and it gets long. Folders fix that. Click the small dropdown at the top of the Data pane and switch from Group by Data Source Table to Group by Folder. Then right-click any field, choose Folders, Create Folder, and drag related fields in. I like folders by meaning rather than by table: Geography holds Region, State, City and the Location hierarchy regardless of which table they came from. Hiding is the other half of housekeeping. The foreign keys you related on in Module 2, like Product ID in the Sales table, are not useful to a report builder; hide them. Nothing is deleted, and Show Hidden Fields brings them back. Both settings are saved with the workbook and with a published data source."
+  },
+  {
+   "type": "quiz",
+   "question": "Lena wants every sheet to show Unit Price as an average, not a total, without editing each sheet. Which setting?",
+   "options": [
+    "Default Properties, Number Format",
+    "Default Properties, Aggregation",
+    "Convert Unit Price to a dimension",
+    "Create an alias on Unit Price"
+   ],
+   "answer": 1,
+   "explanation": "Default Aggregation controls which aggregate Tableau applies when the measure is dragged onto a shelf. Aliases do not exist for measures, and converting to a dimension stops aggregation entirely.",
+   "notes": "A quick check that students separate the four default properties. Number Format changes how the number looks, not how it is computed. Converting to a dimension would list every distinct price as a header. Aliases apply to discrete dimension members only, so option D is impossible as well as wrong. If anyone asks, Number Format is still worth setting on Unit Price afterwards so the average displays as currency."
+  },
+  {
+   "type": "section",
+   "number": 3,
+   "title": "Hierarchies, groups, bins and sets",
+   "kicker": "Structures you build on top of fields",
+   "notes": "Transition. So far we have adjusted fields one at a time. This section builds structures that combine or reshape fields: a hierarchy lets you drill from Category down to a product; a group merges members into a new dimension; bins slice a measure into equal ranges; a set divides members into in and out. Each one appears in the Data pane with its own icon and can be used like any other field."
+  },
+  {
+   "type": "steps",
+   "title": "Hierarchies: drill from the top down",
+   "steps": [
+    {
+     "heading": "Create",
+     "text": "Drag Subcategory onto Category in the Data pane. Tableau asks for a name: Product. Then drag Product Name into the hierarchy below Subcategory."
+    },
+    {
+     "heading": "Order",
+     "text": "Drag members up or down inside the hierarchy. Top level is the coarsest: Category, then Subcategory, then Product Name."
+    },
+    {
+     "heading": "Drill",
+     "text": "Put Category on Rows; a plus sign appears on the header or pill. Click it to expand to the next level; minus to collapse."
+    },
+    {
+     "heading": "Meridian",
+     "text": "Product: Category > Subcategory > Product Name (7 > 35 > 343). Location: Region > State > City (5 > 27 > 38)."
+    },
+    {
+     "heading": "Dates",
+     "text": "Date fields have a built-in hierarchy: Year > Quarter > Month > Day. You never need to build one."
+    }
+   ],
+   "notes": "A hierarchy is an ordered list of dimensions, coarse at the top and fine at the bottom. Building one is a drag: drop Subcategory on top of Category and Tableau asks you to name the hierarchy. Call it Product, then drag Product Name in below Subcategory. The order matters; drag to rearrange. In a view, any field from a hierarchy shows a small plus sign on its pill and on its headers. Click plus to add the next level to the view; click minus to remove it. That is drill-down, and it works for the viewer on a dashboard too, which makes a hierarchy a cheap form of interactivity. Meridian has two natural hierarchies: Product, with seven categories, thirty-five subcategories and three hundred and forty-three products, and Location, with five regions, twenty-seven states and thirty-eight cities. Dates get a hierarchy for free: every date field drills Year, Quarter, Month, Day without any setup."
+  },
+  {
+   "type": "bullets",
+   "title": "Groups: merge members into a new dimension",
+   "bullets": [
+    "Right-click a dimension, Create, Group; multi-select members, click Group, name it",
+    "Or in a view: select headers or marks, click the paper-clip icon. That is visual grouping",
+    "Include 'Other' bundles every member you did not group into one bucket",
+    "Result is a new field with a paper-clip icon; the original stays untouched",
+    "Meridian: Brand has 8 members. Group Meridian as House and the other 7 as Partner",
+    "Groups are static: a new brand lands in Other, or nowhere, until you edit the group"
+   ],
+   "callout": {
+    "heading": "Group or calculated field?",
+    "text": "A group is faster for a handful of members chosen by hand. A CASE calculation is better when the rule can be written down and new values should follow it automatically.",
+    "icon": "FaBalanceScale"
+   },
+   "notes": "A group combines members of a dimension into a new, coarser dimension. Tomás's question is House versus Partner brands. Right-click Brand, Create, Group. Select Meridian and click Group, rename it House. Select the remaining seven, click Group, rename it Partner. Name the field Brand Type and it appears in the Data pane with a paper-clip icon. Visual grouping is the same thing done from a view: select some bars, click the paper clip, and Tableau builds the group for you. The Include Other checkbox is useful when you only care about a few members and want everything else in one bucket. The limitation is that a group is a hard-coded list. If Meridian signs a ninth brand, it is ungrouped until someone edits the group. For a rule that should apply to future values, a calculated field with IF or CASE is the more robust choice, and you will learn those in Module 7. For the lab, the group is exactly right: eight brands, one rule, visible in the UI."
+  },
+  {
+   "type": "code",
+   "title": "Bins: turn a measure into ranges",
+   "language": "text",
+   "code": "Right-click Unit Price  >  Create  >  Bins\n\n  New field name:  Unit Price (bin)\n  Size of bins:    50\n  Range of values: Min 15.62   Max 1,514.99\n  (Suggest Bin Size proposes a value; override it)\n\nResult: a discrete dimension with a histogram icon.\nDrag Unit Price (bin) to Columns, CNT(Sales) to Rows  ->  histogram\n\nBins are:  equal width  |  labelled by lower edge (0, 50, 100 ...)\n           a dimension  |  not editable per bin (use CASE instead)",
+   "explain": [
+    "Bins are equal-width; the label is the lower edge of each range",
+    "Tableau only shows bins that contain data unless you right-click the pill and Show Missing Values",
+    "Show Me's histogram option creates a bin field for you automatically",
+    "Lab: bin size 50 gives 28 non-empty bins; the 100-149.99 bin has the most order lines, 26,164"
+   ],
+   "notes": "A bin converts a continuous measure into a discrete dimension of equal-width ranges, which is exactly what a histogram needs. Right-click Unit Price, Create, Bins. Tableau proposes a bin size based on the range; override it with fifty so the bins are readable dollar bands. The new field, Unit Price bin, appears among the dimensions with a histogram icon. Drag it to Columns and a count of order lines to Rows, and you have a histogram of how many lines sold at each price band. Labels are the lower edge: the bar labelled 100 covers one hundred to one forty-nine ninety-nine. Two gotchas: empty bins are hidden by default, so right-click the pill and choose Show Missing Values to keep the axis honest; and bins must be equal width, so if Lena wants uneven price bands like under fifty, fifty to two hundred, over two hundred, that is a CASE calculated field in Module 7, not a bin. The numbers on the slide come from the lab answer key: with size fifty there are twenty-eight non-empty bins, and the busiest is the one hundred band with twenty-six thousand one hundred and sixty-four order lines."
+  },
+  {
+   "type": "compare",
+   "title": "Sets: in or out",
+   "left_heading": "Fixed set",
+   "right_heading": "Computed (dynamic) set",
+   "rows": [
+    [
+     "How it is built",
+     "Hand-pick members, or select marks and click the set icon",
+     "A condition or Top N rule on a field, e.g. Top 10 by SUM(Line Total)"
+    ],
+    [
+     "When data changes",
+     "Membership stays the same",
+     "Membership is recomputed every time the view runs"
+    ],
+    [
+     "Shows as",
+     "In / Out on a shelf, or members when you Show Members in Set",
+     "Same: In / Out, or members"
+    ],
+    [
+     "Meridian example",
+     "The three stores opened since 2024: S037, S038, S039",
+     "Top 10 Products by Revenue: Expedition Paddle 330 leads at $803,626"
+    ],
+    [
+     "Typical use",
+     "A watch-list, a pilot group",
+     "Top N, above-target, customers who bought twice"
+    ]
+   ],
+   "notes": "A set is a true-or-false test on the members of a dimension: each member is either in the set or out. There are two kinds. A fixed set is a hand-picked list; you choose members in a dialog, or select marks in a view and click the set icon. It never changes until you edit it. A computed set is a rule: Top ten products by sum of revenue, or stores where sales exceed a threshold. Every time the view runs, Tableau re-evaluates the rule, so if a product climbs into the top ten next month, the set updates itself. Both kinds appear in the Data pane under Sets with a Venn-diagram icon. Drag a set to a shelf and you get two members, In and Out, which is perfect for coloring the top ten against everything else. Right-click the pill and Show Members in Set to see the names instead. Sets are a Level 1 introduction here; set actions and combined sets come later. In the lab you build a computed Top 10 Products by Revenue set and confirm that Expedition Paddle 330 is in it, matching the reference numbers."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: Brand Type group and a price histogram",
+   "steps": [
+    "Right-click Brand, Create, Group; group Meridian as House, the other seven as Partner; name it Brand Type",
+    "Drag Brand Type to Rows and Line Total to Text: House $15,987,709 and Partner $34,625,511",
+    "Right-click Unit Price, Create, Bins, size 50",
+    "Drag Unit Price (bin) to Columns and Sales (Count) to Rows",
+    "Right-click the bin pill, Show Missing Values",
+    "Drag the Top 10 Products set to Color on the histogram"
+   ],
+   "watch_for": [
+    "Brand Type appears with a paper-clip icon in the Dimensions area",
+    "The two group totals sum to $50,613,219.96",
+    "The tallest histogram bar is the 100 bin",
+    "In/Out coloring splits each bar into two segments"
+   ],
+   "notes": "Instructor demo, about six minutes. Build the group live and show the dialog, because the Include Other checkbox and the rename behaviour are easier to see than describe. Put Brand Type on Rows and Line Total on Text to prove the two buckets add up to total revenue, fifty million six hundred and thirteen thousand. Then the histogram: create the bin, build the view, and point out that the x-axis skips empty bands until you turn on Show Missing Values. Finish by dragging a set onto Color so students see the In slash Out split inside each bar. Students repeat all of this in Part B of the lab, where the checkpoint is the House and Partner totals."
+  },
+  {
+   "type": "quiz",
+   "question": "Marcus wants a chart that updates automatically to show this quarter's ten best-selling stores against all others. Which structure fits?",
+   "options": [
+    "A fixed set of the ten stores",
+    "A group called Top Stores",
+    "A computed set: Top 10 by SUM(Line Total)",
+    "Bins on Store ID with size 10"
+   ],
+   "answer": 2,
+   "explanation": "A computed set re-evaluates its Top N rule whenever the data or filters change. A fixed set and a group are hard-coded lists; bins apply to measures, not to a text ID.",
+   "notes": "The word automatically is the clue. Groups and fixed sets are snapshots. Option D is a common misreading: bins slice a number into ranges and Store ID is text. Mention that the computed set also respects filters in the view, so with a quarter filter it really is this quarter's top ten; the fine print about context filters comes in Module 6."
+  },
+  {
+   "type": "section",
+   "number": 4,
+   "title": "Reshaping at the Data Source page",
+   "kicker": "Splits, pivots and the Data Interpreter",
+   "notes": "Transition. Everything so far changed how Tableau interprets a column. This section changes the columns themselves: splitting one into two, turning twelve into two, and skipping rows that are not data at all. All three happen on the Data Source page, which means they apply before any sheet sees the data. These are the tools you reach for when someone emails you an export instead of giving you a table."
+  },
+  {
+   "type": "bullets",
+   "title": "The Data Interpreter: junk rows at the top",
+   "bullets": [
+    "Exports often start with a title, an export date and blanks before the real header",
+    "Tableau then treats line 1 as the header and every real column becomes F1, F2, F3",
+    "Data Source page: tick Use Data Interpreter under the connection; Tableau rescans",
+    "Click Review the results to open an Excel file showing what was kept and dropped",
+    "Works for Excel, CSV, text, Google Sheets and PDF connections only",
+    "Meridian: products_export_raw.csv has 2 junk rows; header on line 3; 361 rows"
+   ],
+   "notes": "You met the Data Interpreter briefly in Module 2. Here is where you really need it. Tomás's product export starts with the line Meridian Outfitters Product Master Export, then a line that says Exported 2026-10-31 by ERP batch job 4471, and only on line three does the real header begin. Connect to it naively and Tableau names the columns F1 through F12, with the real header names sitting in the first data row. On the Data Source page, in the left panel under the connection, there is a checkbox labelled Use Data Interpreter. Tick it and Tableau rescans the file, detects the header on line three, and promotes it. The Review the results link is worth a click once: it opens an Excel file with the kept data highlighted and the discarded rows marked so you can confirm nothing valuable was thrown away. The Interpreter is only offered for file-based connections; a database table has no junk rows. For the lab, the result is three hundred and sixty-one rows with the twelve proper column names."
+  },
+  {
+   "type": "compare",
+   "title": "Splitting a combined column: three ways",
+   "left_heading": "Split / Custom Split (Data Source page)",
+   "right_heading": "SPLIT() calculated field",
+   "rows": [
+    [
+     "How",
+     "Click the column's dropdown, Split or Custom Split",
+     "Create a calculated field with SPLIT(string, separator, token)"
+    ],
+    [
+     "Separator",
+     "Split guesses common separators; Custom Split lets you type one, e.g. ' / '",
+     "You type it exactly, including spaces"
+    ],
+    [
+     "Output",
+     "New fields named Color/Size - Split 1, Split 2; rename them",
+     "One field per calculation; name it as you create it"
+    ],
+    [
+     "Which parts",
+     "First N, Last N, or All",
+     "Token 1, 2, 3 ... or negative numbers from the end"
+    ],
+    [
+     "Under the hood",
+     "Tableau writes SPLIT() calculations for you and marks them with =",
+     "You own the formula and can combine it with TRIM, UPPER, etc."
+    ]
+   ],
+   "notes": "The Color slash Size column holds two facts in one cell: Forest Green slash One Size. We want two columns. The fastest way is on the Data Source page: click the small dropdown on the column header and choose Split. Tableau inspects the values, picks a separator and creates new fields. When the separator is unusual, choose Custom Split instead, type space slash space, and pick whether you want the first one, two or all parts. The result is a pair of calculated fields named Color slash Size Split 1 and Split 2, which you then rename to Color and Size. Under the hood these are ordinary SPLIT calculations; right-click one and Edit to see the formula. The third way is to write that formula yourself, which gives you control to wrap it in TRIM or UPPER. Automatic split handles up to ten parts. One caveat: the Data Source page split is only available on sources that support it, which includes all file sources and most databases."
+  },
+  {
+   "type": "code",
+   "title": "SPLIT and friends in a calculated field",
+   "language": "text",
+   "code": "// What Custom Split generates for Color/Size on \" / \"\nColor = TRIM( SPLIT( [Color/Size], \" / \", 1 ) )\nSize  = TRIM( SPLIT( [Color/Size], \" / \", 2 ) )\n\n// Strip a prefix from the pivoted month names\nMonth = TRIM( REPLACE( [Pivot Field Names], \"Budget \", \"\" ) )\n// No PROPER() in Tableau. Naive title-case:\nTRIM( UPPER(LEFT([Category],1)) + LOWER(MID([Category],2)) )\n// breaks on two words: \"water sports\" -> \"Water sports\"\n\n// Safer: normalise, then map the 7 known values\nCASE UPPER(TRIM([Category]))\n  WHEN \"WATER SPORTS\" THEN \"Water Sports\"  /* + 6 more */\nEND",
+   "explain": [
+    "SPLIT takes the string, the separator and a 1-based token number; negative tokens count from the end",
+    "REPLACE removes a fixed substring; TRIM strips spaces from both ends",
+    "Excel has PROPER(); Tableau does not. UPPER/LOWER/LEFT/MID only fixes one-word values",
+    "A CASE on the upper-cased, trimmed value is explicit and gives exactly 7 members"
+   ],
+   "notes": "This slide previews the string functions the lab uses. SPLIT takes three arguments: the string, the separator and the token number, counting from one. Negative token numbers count from the end, so minus one is the last part. REPLACE substitutes a substring; here it strips the word Budget from the pivoted month names. TRIM removes spaces from both ends, which Tomás's export needs because Category has trailing spaces. The bigger lesson is the case problem. Category arrives as twenty-four variants of seven names: CAMPING, camping, Camping with two trailing spaces. Excel people reach for PROPER, and Tableau does not have it. The obvious imitation, upper-case the first letter and lower-case the rest, works for six categories and breaks the seventh, turning Water Sports into Water sports with a small s. The honest fix at Level 1 is a CASE on the normalised value: upper-case and trim, then map each of the seven known values to its proper name. It is explicit, it is readable, and it yields exactly seven distinct members. The full formula is in the lab."
+  },
+  {
+   "type": "diagram_flow",
+   "title": "Pivot: columns to rows",
+   "boxes": [
+    {
+     "icon": "FaTable",
+     "label": "Wide source",
+     "text": "40 rows x 13 columns: Store ID, Budget Jan ... Budget Dec"
+    },
+    {
+     "icon": "FaExchangeAlt",
+     "label": "Select & Pivot",
+     "text": "Shift-click the 12 Budget columns, dropdown, Pivot"
+    },
+    {
+     "icon": "FaListOl",
+     "label": "Tall result",
+     "text": "480 rows x 3 columns: Store ID, Pivot Field Names, Pivot Field Values"
+    },
+    {
+     "icon": "FaBroom",
+     "label": "Rename & clean",
+     "text": "Month (strip 'Budget '), Budget (number). Total $50,881,000"
+    }
+   ],
+   "caption": "One row per store per month is the shape Tableau wants: Month becomes a dimension you can put on an axis, Budget a measure you can sum.",
+   "notes": "Lena's budget file is laid out the way humans like to read it: one row per store and one column per month, forty rows by thirteen columns. Tableau wants the opposite: one row per store per month, with Month as a dimension and Budget as a single measure. That transformation is a pivot, which Excel's Power Query calls unpivot. On the Data Source page, click the first Budget column, shift-click the last so all twelve are selected, open the dropdown on any of them and choose Pivot. Tableau replaces the twelve columns with two: Pivot Field Names holds the old column header, Budget Jan and so on, and Pivot Field Values holds the number. Forty stores times twelve months gives four hundred and eighty rows. Then rename the two fields to Month and Budget, strip the word Budget from the month names with a REPLACE calculation or a Custom Split, and check that the total is fifty million eight hundred and eighty-one thousand. Pivot only works on file sources and some databases, and you can only have one pivot per data source; to pivot more columns, add them to the existing pivot."
+  },
+  {
+   "type": "steps",
+   "title": "Replace Data Source and Replace References",
+   "steps": [
+    {
+     "heading": "Replace Data Source",
+     "text": "Data menu, Replace Data Source. Pick current and replacement. Every sheet using the old source is repointed; fields match by name."
+    },
+    {
+     "heading": "When",
+     "text": "You prototyped on a CSV and the IT team now gives you the same table from a database. Or you upgrade from Products Raw to the clean products table."
+    },
+    {
+     "heading": "Fields that do not match",
+     "text": "Show a red exclamation mark in the Data pane. Right-click the broken field, Replace References, and choose the field that replaced it."
+    },
+    {
+     "heading": "Safety",
+     "text": "Save first. Replace Data Source is undoable, but a workbook with dozens of sheets is easier to check from a known save point."
+    }
+   ],
+   "notes": "Last tool of the section, and the one that saves you from rebuilding a workbook. Replace Data Source, on the Data menu, swaps every sheet from one data source to another in one step. Tableau matches fields by name, so if the new source has a column called Line Total, every pill called Line Total keeps working. The classic scenario is prototyping on a CSV and then being handed the same table from a database; another is moving from the raw product export to the clean products table once Tomás's ERP team fixes their export. When a field name differs, Tableau marks the orphaned field with a red exclamation mark on every sheet that uses it. Right-click it, choose Replace References, and pick the field in the new source that should take its place. Tableau rewrites every sheet. You are not required to do this in the lab, but there is a stretch goal that walks through it."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: Data Interpreter, Custom Split and Pivot in five minutes",
+   "steps": [
+    "Connect to products_export_raw.csv; notice columns F1 to F12",
+    "Tick Use Data Interpreter; the real headers appear and the grid shows 361 rows",
+    "Click the dropdown on Color/Size, Custom Split, separator ' / ', All columns",
+    "Rename the two results Color and Size",
+    "Add store_budget_2026_wide.csv as a new data source; select Budget Jan to Budget Dec, Pivot",
+    "Rename Pivot Field Names to Month and Pivot Field Values to Budget"
+   ],
+   "watch_for": [
+    "The Review the results link appears after the Interpreter runs",
+    "Split fields carry the = sign that marks a calculation",
+    "Row count jumps from 40 to 480 after the pivot",
+    "Pivot Field Values is typed as a number automatically because all source columns were numbers"
+   ],
+   "notes": "Instructor demo. Do the naive connection first so students see F1 to F12 and understand what the Interpreter is fixing. After ticking the box, hover the type icons so they see that Unit Cost and List Price are typed as strings because of N slash A and the dollar signs; you fix those in the lab, not here. Do the Custom Split and rename. Then the pivot on a second data source. Point to the row count in the top right of the grid changing from forty to four hundred and eighty, and to the two new field names. If time allows, click Edit on one of the split fields to show the SPLIT formula Tableau wrote. The lab reproduces all of this with checkpoints."
+  },
+  {
+   "type": "quiz",
+   "question": "After connecting to a CSV, the columns are named F1 to F12 and the real header names appear in the first data row. What is the fix?",
+   "options": [
+    "Rename all twelve fields by hand",
+    "Tick Use Data Interpreter on the Data Source page",
+    "Pivot the columns",
+    "Change each field's data type to String"
+   ],
+   "answer": 1,
+   "explanation": "F1..F12 means Tableau could not find the header row, usually because of title or metadata lines above it. The Data Interpreter detects and promotes the real header.",
+   "notes": "Students who have fought with Excel exports will recognise this instantly. Option A works but takes ten minutes and leaves the two junk rows in the data as a fake record. Pivot is a different problem entirely. The point to land: whenever you see F1, F2, F3, look for the Data Interpreter checkbox before doing anything else. Also mention that the Interpreter is greyed out for database connections, which is the reason some students cannot find it."
+  },
+  {
+   "type": "lab",
+   "title": "Lab 3: Tomás's raw product export",
+   "summary": "Tomás Reyes sends a raw ERP product export and Lena a wide budget file. Clean both inside Desktop, then enrich Meridian Sales with hierarchies, a brand group, price bins, a Top 10 set and aliases.",
+   "tasks": [
+    "Part A: connect products_export_raw.csv with the Data Interpreter; Custom Split Color/Size; fix Unit Cost and List Price types; count the nulls",
+    "Part A: build Category Clean with a CASE and prove 7 members; COUNTD(Product Id) = 343 vs COUNT = 361",
+    "Part B: Product and Location hierarchies; geographic roles; Brand Type group; Unit Price bins and histogram",
+    "Part B: computed set Top 10 Products by Revenue; alias Channel Store to In-store",
+    "Part C: pivot store_budget_2026_wide.csv to 480 rows of StoreID, Month, Budget",
+    "Save as Meridian-L1-M03.twbx with three data sources"
+   ],
+   "duration": "75–90 min",
+   "deliverable": "Meridian-L1-M03.twbx",
+   "files": "shared-data/data/L1-core/messy/ and Meridian-L1-M02.twbx",
+   "notes": "Hand off to the lab. Three parts, three data sources. Part A is the messy product export and takes the longest because every step has a checkpoint: three hundred and sixty-one rows, thirteen null unit costs, thirty-one null list prices, seven clean categories, three hundred and forty-three distinct products. Part B works in the Meridian Sales source from Module 2 and builds the structures Module 4 expects: two hierarchies, the Brand Type group, bins and a set. Part C pivots the budget file. Module 4 opens the saved workbook and relies on the Product and Location hierarchies, the Brand Type group and the Products Raw data source existing with those exact names, so stress the naming."
+  },
+  {
+   "type": "summary",
+   "bullets": [
+    "Every field has a type (Abc, #, calendar, T/F, globe), a role (dimension or measure) and a mode (discrete or continuous); Tableau guesses, you check",
+    "Converting a string to a number turns unparseable values into nulls: count them",
+    "Default properties and aliases are set once on the field and inherited by every sheet",
+    "Hierarchies drill, groups merge, bins range, sets divide into in and out",
+    "Data Interpreter, Split and Pivot reshape data on the Data Source page before any sheet sees it",
+    "Tableau has no PROPER(): normalise with UPPER and TRIM, then map with CASE"
+   ],
+   "notes": "Six takeaways. The first is the vocabulary: type, role, mode. The second is the warning that runs through the whole lab: type conversion is silent about failures, so count your nulls. The third is about efficiency: field-level defaults beat sheet-level formatting. The fourth is the four structures, each with a one-word verb so students remember what they do. The fifth is where reshaping lives. And the sixth is the small, memorable fact that trips up every Excel convert: there is no PROPER function, and the two-word category proves why the naive imitation is not enough."
+  },
+  {
+   "type": "resources",
+   "links": [
+    {
+     "label": "Tableau Help: Data Types",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/datafields_typesandroles_datatypes.htm"
+    },
+    {
+     "label": "Tableau Help: Dimensions and Measures, Blue and Green",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/datafields_typesandroles.htm"
+    },
+    {
+     "label": "Tableau Help: Create Hierarchies",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/qs_hierarchies.htm"
+    },
+    {
+     "label": "Tableau Help: Pivot Data from Columns to Rows",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/pivot.htm"
+    },
+    {
+     "label": "Tableau Help: Clean Data from Excel, CSV, PDF and Google Sheets with Data Interpreter",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/data_interpreter.htm"
+    },
+    {
+     "label": "Tableau Help: Split a Field into Multiple Fields",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/split.htm"
+    }
+   ],
+   "notes": "Optional reading. The Tableau Help pages on data types and on dimensions versus measures are worth ten minutes each before Module 4, because Module 4 assumes you can tell blue from green without thinking. The pivot and Data Interpreter pages list exactly which connectors support each feature, which is useful when a student tries it on a database and finds the option greyed out."
+  },
+  {
+   "type": "closing",
+   "title": "Next: Module 4",
+   "text": "The grammar of Tableau: what dimensions, measures, discrete and continuous fields actually do on shelves, and how aggregation and the Marks card determine the level of detail of a view.",
+   "notes": "End of Module 3. Make sure Meridian-L1-M03.twbx is saved with all three data sources, because Module 4 opens it and goes straight into building views with the Product and Location hierarchies and the Brand Type group. See you next session. If a student's file is missing, the lab's rejoining section explains how to rebuild the minimum needed from the Module 2 files."
+  }
+ ]
+}

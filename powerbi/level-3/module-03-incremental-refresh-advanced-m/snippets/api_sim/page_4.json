@@ -1,0 +1,169 @@
+{
+  "page": 4,
+  "page_size": 20,
+  "total_pages": 5,
+  "total_records": 100,
+  "next": "events?page=5",
+  "data": [
+    {
+      "EventID": "EV-1061",
+      "StoreID": "S027",
+      "StoreName": "Meridian New York",
+      "EventDate": "2026-05-03",
+      "EventType": "Launch Party",
+      "Cost": 2222.38
+    },
+    {
+      "EventID": "EV-1062",
+      "StoreID": "S009",
+      "StoreName": "Meridian Boise",
+      "EventDate": "2026-05-05",
+      "EventType": "Clinic",
+      "Cost": 1276.57
+    },
+    {
+      "EventID": "EV-1063",
+      "StoreID": "S007",
+      "StoreName": "Meridian San Diego",
+      "EventDate": "2026-05-08",
+      "EventType": "Demo Day",
+      "Cost": 878.92
+    },
+    {
+      "EventID": "EV-1064",
+      "StoreID": "S006",
+      "StoreName": "Meridian Los Angeles",
+      "EventDate": "2026-05-09",
+      "EventType": "Demo Day",
+      "Cost": 1757.62
+    },
+    {
+      "EventID": "EV-1065",
+      "StoreID": "S033",
+      "StoreName": "Meridian Asheville",
+      "EventDate": "2026-05-11",
+      "EventType": "Demo Day",
+      "Cost": 629.78
+    },
+    {
+      "EventID": "EV-1066",
+      "StoreID": "S019",
+      "StoreName": "Meridian Austin",
+      "EventDate": "2026-05-14",
+      "EventType": "Clinic",
+      "Cost": 1574.47
+    },
+    {
+      "EventID": "EV-1067",
+      "StoreID": "S033",
+      "StoreName": "Meridian Asheville",
+      "EventDate": "2026-05-15",
+      "EventType": "Trail Cleanup",
+      "Cost": 557.83
+    },
+    {
+      "EventID": "EV-1068",
+      "StoreID": "S030",
+      "StoreName": "Meridian Pittsburgh",
+      "EventDate": "2026-05-18",
+      "EventType": "Guided Hike",
+      "Cost": 290.98
+    },
+    {
+      "EventID": "EV-1069",
+      "StoreID": "S021",
+      "StoreName": "Meridian Minneapolis",
+      "EventDate": "2026-05-20",
+      "EventType": "Clinic",
+      "Cost": 1667.36
+    },
+    {
+      "EventID": "EV-1070",
+      "StoreID": "S019",
+      "StoreName": "Meridian Austin",
+      "EventDate": "2026-05-21",
+      "EventType": "Trail Cleanup",
+      "Cost": 2048.82
+    },
+    {
+      "EventID": "EV-1071",
+      "StoreID": "S036",
+      "StoreName": "Meridian Orlando",
+      "EventDate": "2026-05-23",
+      "EventType": "Gear Swap",
+      "Cost": 1641.77
+    },
+    {
+      "EventID": "EV-1072",
+      "StoreID": "S022",
+      "StoreName": "Meridian Chicago",
+      "EventDate": "2026-05-26",
+      "EventType": "Launch Party",
+      "Cost": 2112.97
+    },
+    {
+      "EventID": "EV-1073",
+      "StoreID": "S038",
+      "StoreName": "Meridian Portland",
+      "EventDate": "2026-05-27",
+      "EventType": "Clinic",
+      "Cost": 2222.17
+    },
+    {
+      "EventID": "EV-1074",
+      "StoreID": "S032",
+      "StoreName": "Meridian Richmond",
+      "EventDate": "2026-05-30",
+      "EventType": "Trail Cleanup",
+      "Cost": 352.98
+    },
+    {
+      "EventID": "EV-1075",
+      "StoreID": "S014",
+      "StoreName": "Meridian Boulder",
+      "EventDate": "2026-06-01",
+      "EventType": "Gear Swap",
+      "Cost": 2063.69
+    },
+    {
+      "EventID": "EV-1076",
+      "StoreID": "S012",
+      "StoreName": "Meridian Tucson",
+      "EventDate": "2026-06-03",
+      "EventType": "Gear Swap",
+      "Cost": 1543.79
+    },
+    {
+      "EventID": "EV-1077",
+      "StoreID": "S014",
+      "StoreName": "Meridian Boulder",
+      "EventDate": "2026-06-05",
+      "EventType": "Demo Day",
+      "Cost": 653.49
+    },
+    {
+      "EventID": "EV-1078",
+      "StoreID": "S023",
+      "StoreName": "Meridian St. Louis",
+      "EventDate": "2026-06-07",
+      "EventType": "Gear Swap",
+      "Cost": 1731.04
+    },
+    {
+      "EventID": "EV-1079",
+      "StoreID": "S015",
+      "StoreName": "Meridian Colorado Springs",
+      "EventDate": "2026-06-09",
+      "EventType": "Trail Cleanup",
+      "Cost": 2195.2
+    },
+    {
+      "EventID": "EV-1080",
+      "StoreID": "S031",
+      "StoreName": "Meridian Philadelphia",
+      "EventDate": "2026-06-10",
+      "EventType": "Guided Hike",
+      "Cost": 1951.05
+    }
+  ]
+}

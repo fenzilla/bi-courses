@@ -1,0 +1,751 @@
+{
+ "course": "tableau",
+ "courseTitle": "Tableau",
+ "level": 3,
+ "module": 3,
+ "title": "Advanced dashboard design and design systems",
+ "subtitle": "Tokens, components, templates: dashboards that look like one team built them",
+ "icon": "FaPalette",
+ "slides": [
+  {
+   "type": "title",
+   "notes": "Welcome to Module 3. In Modules 1 and 2 you built the governed data layer: a certified published source and a scheduled Prep flow. Today we move up to what people actually see. Meridian now has dozens of dashboards built by different analysts over two years, and Dana Whitfield has noticed that none of them look alike. The same category is green in one view and orange in the next, fonts jump between 9 and 14 point, and every author invents a new KPI tile. This module teaches you to fix that systematically with a design system: a small set of tokens, a library of reusable components, and templates you can apply to a new dataset in under half an hour. We also cover accessibility, performance budgets and usability testing, because a design system that nobody can read or that loads in twenty seconds has failed."
+  },
+  {
+   "type": "agenda",
+   "items": [
+    "Design systems and tokens",
+    "Components, dynamic zones and containers",
+    "Responsive layouts and templating via XML",
+    "Accessibility, performance and UX testing",
+    "Lab 3: the Meridian design system"
+   ],
+   "notes": "Four lecture sections and a lab. Section 1 defines what a design system is and builds the token layer: color palettes in Preferences.tps, a type scale and an 8-pixel spacing grid. Section 2 turns tokens into reusable components in a library workbook and covers the dynamic zone visibility patterns that make a template behave like an application: tabs, collapsible panes, role-based zones and empty states. Section 3 handles screens of different sizes and the mechanics of reusing a template on new data, including what is safe to edit inside the .twb XML. Section 4 is quality: WCAG accessibility, performance budgets per template, and three ways to test a dashboard with real users. Each section ends with a quiz. The lab then builds the whole system and proves it by applying the template to the 300,000-row web sessions file in under 30 minutes."
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "Design systems and tokens",
+   "kicker": "Decide once, reuse everywhere",
+   "notes": "A design system is not a style guide PDF that nobody opens. It is a set of decisions encoded in files that Tableau actually reads: a Preferences.tps palette file, a workbook whose sheets are components, and a dashboard that is a template. This section starts with the problem it solves, then shows the four layers of a system and builds the bottom layer, tokens. The word token comes from software design systems: a named, reusable value such as a color, a font size or a spacing unit. In Tableau, tokens live in three places: the palette file, the workbook format defaults you set with Format then Workbook, and a documentation sheet we will call Tokens. By the end of this section you will know what to decide and where to record it."
+  },
+  {
+   "type": "bullets",
+   "title": "How Meridian's dashboards drifted",
+   "bullets": [
+    "Category colors differ between the Sales Overview and the Returns dashboard",
+    "Fonts range from 9 to 14 point; four different KPI tile designs",
+    "New dashboards take two to three days, mostly on formatting",
+    "Nobody can say which dashboard is the official one for a question",
+    "Accessibility was never checked; two palettes fail contrast on white",
+    "Fixes are applied sheet by sheet, so they never stick"
+   ],
+   "callout": {
+    "heading": "Dana's request",
+    "text": "Make every Meridian dashboard recognisably ours, and make the next one take an afternoon, not a week.",
+    "icon": "FaLightbulb"
+   },
+   "notes": "Here is the situation Dana Whitfield described. Over two years, six analysts built around forty dashboards. Each one is locally sensible, but together they contradict each other: Water Sports is forest green on the Sales Overview from Level 1, amber on the Returns dashboard, and Tableau 20 blue on a Finance view. Fonts are inconsistent because Format then Workbook was applied in some files and not others. Four different KPI tile designs exist, each with its own arrow convention. The real cost is time and trust. Two to three days per dashboard go on formatting rather than analysis, and executives start to wonder which number is right when the same metric looks different in two places. Drift happens because each fix is applied to one sheet in one workbook. The fix is to move decisions one level up, into shared files that every workbook inherits from."
+  },
+  {
+   "type": "diagram_layers",
+   "title": "The four layers of a dashboard design system",
+   "layers": [
+    {
+     "label": "Products",
+     "items": [
+      "Sales Overview",
+      "Store Operations",
+      "Web Sessions Overview",
+      "Returns watchlist"
+     ]
+    },
+    {
+     "label": "Templates",
+     "items": [
+      "Overview (executive)",
+      "Detail (exploratory)",
+      "Operational"
+     ]
+    },
+    {
+     "label": "Components",
+     "items": [
+      "KPI tile",
+      "Chart templates",
+      "Header",
+      "Filter panel",
+      "Tab row"
+     ]
+    },
+    {
+     "label": "Tokens",
+     "items": [
+      "Color palettes",
+      "Type scale",
+      "8 px spacing grid",
+      "Number formats"
+     ]
+    }
+   ],
+   "notes": "Read this from the bottom up. Tokens are the atomic decisions: three color palettes, a type scale with four sizes, an eight-pixel spacing grid and standard number formats. Components combine tokens into reusable sheets: a KPI tile with a year-over-year arrow, four chart templates, a header, a filter panel and a tab row. Templates arrange components into complete dashboards for a kind of audience: an executive overview, an exploratory detail view and an operational monitor. Products are the dashboards people actually use, each one a template applied to a dataset: the Sales Overview, Store Operations for Marcus, the Web Sessions Overview for Priya. The rule that makes this work: a change at a lower layer flows upward. Change a token and every component, template and product follows. Change a product directly and you have started drifting again. The lab builds all four layers in order."
+  },
+  {
+   "type": "code",
+   "title": "Color tokens: the Meridian palette family in Preferences.tps",
+   "language": "XML",
+   "code": "<preferences>  <!-- inside <workbook> ... </workbook> -->\n  <color-palette name=\"Meridian\" type=\"regular\">\n    <color>#2C5F2D</color> <color>#97BC62</color> <!-- + 6 -->\n  </color-palette>\n  <color-palette name=\"Meridian Green\"\n                 type=\"ordered-sequential\">\n    <color>#EDF4E8</color> <!-- 5 more --> <color>#1B3D1C</color>\n  </color-palette>\n  <color-palette name=\"Meridian Amber-Slate\"\n                 type=\"ordered-diverging\">\n    <color>#B85C1C</color> <!-- 5 more --> <color>#2F4F5A</color>\n  </color-palette>\n</preferences>",
+   "explain": [
+    "regular = categorical (8 brand colors from Level 1)",
+    "ordered-sequential = one hue, light to dark, 7 steps",
+    "ordered-diverging = two hues through a neutral midpoint",
+    "File lives in My Tableau Repository; restart Tableau"
+   ],
+   "caption": "Full file in snippets/Preferences.tps (root element <workbook>). Validate with Python's xml parser before restarting Tableau.",
+   "notes": "Level 1 gave you one categorical palette. A design system needs a family, because color answers three different questions. A categorical palette, type regular, tells things apart: seven categories, five regions. A sequential palette, type ordered-sequential, shows how much: revenue by state on a map, cells in a highlight table. Tableau interpolates between the colors you list, so seven steps from pale mint to deep forest give a smooth ramp. A diverging palette, type ordered-diverging, shows direction from a meaningful center: growth above or below zero, attainment above or below 100 percent. We run amber for negative through a warm neutral to slate for positive, and never red-green. All three go in one Preferences.tps file in My Tableau Repository, one color-palette element each, and Tableau reads the file at startup. One stray character and the whole file is ignored silently, so the lab validates it with Python first."
+  },
+  {
+   "type": "table",
+   "title": "Type scale and spacing grid",
+   "headers": [
+    "Token",
+    "Value",
+    "Where it is used",
+    "Tableau setting"
+   ],
+   "rows": [
+    [
+     "Display",
+     "Tableau Semibold 20",
+     "Dashboard header title",
+     "Text object"
+    ],
+    [
+     "Heading",
+     "Tableau Semibold 14",
+     "Sheet titles, KPI values (28 for the number)",
+     "Format > Font > Title"
+    ],
+    [
+     "Body",
+     "Tableau Book 10",
+     "Axes, labels, tooltips, tables",
+     "Format > Workbook > All"
+    ],
+    [
+     "Caption",
+     "Tableau Book 9, grey #5F6B6E",
+     "Footnotes, source, as-of date",
+     "Text object; never below 9"
+    ],
+    [
+     "Space unit",
+     "8 px",
+     "All padding and gaps",
+     "Layout > Outer/Inner padding"
+    ],
+    [
+     "Gutter",
+     "16 px (2 units)",
+     "Between zones",
+     "Container padding"
+    ],
+    [
+     "Header height",
+     "72 px (9 units)",
+     "Header strip",
+     "Fixed height container"
+    ],
+    [
+     "Canvas",
+     "1400 x 900",
+     "All desktop templates",
+     "Dashboard size: Fixed"
+    ]
+   ],
+   "caption": "Four type sizes and one spacing unit. Everything else is a multiple.",
+   "colW": [
+    1.6,
+    2.4,
+    3.6,
+    2.9
+   ],
+   "notes": "Type and spacing are tokens too. The type scale has only four steps: Display for the dashboard title, Heading for sheet titles, Body for everything you read in the charts, and Caption for the fine print. Four sizes are enough to show hierarchy and few enough to stay consistent. Body is Tableau Book 10, the Level 1 default, and nothing goes below 9 point, which is also an accessibility rule. The spacing grid is one number, eight pixels. Every padding value, gap and fixed height is a multiple of it: 8, 16, 24, 72. Tableau's Layout pane takes padding in pixels, so this is easy to apply and easy to audit. The canvas is fixed at 1400 by 900 for every desktop template, so components designed at that size always fit. Record all of this on a Tokens sheet inside the library workbook, with swatches, so the documentation travels with the file."
+  },
+  {
+   "type": "two_column",
+   "title": "Choosing the color family",
+   "left": {
+    "heading": "Which palette answers the question",
+    "bullets": [
+     "Different things: categorical (Meridian), max 8 hues",
+     "How much: sequential (Meridian Green), one hue, light = low",
+     "Direction from a center: diverging (Amber-Slate), center set explicitly",
+     "Status needs a shape or label as well as a color"
+    ]
+   },
+   "right": {
+    "heading": "Rules that keep it consistent",
+    "bullets": [
+     "Assign palettes through Default Properties > Color on the field",
+     "Water Sports is always #2C5F2D; Online always #50808E",
+     "One color for single-measure bars: charcoal #36454F",
+     "Text on white: forest, berry, teal, charcoal only (see Section 4)",
+     "Never mix two categorical palettes on one dashboard"
+    ]
+   },
+   "notes": "A palette family only helps if people pick the right member. Left side: match the palette to the question. Telling things apart is categorical. Showing magnitude is sequential, and light must mean low; reversing that confuses everyone. Showing direction from a meaningful center is diverging, and you must set the center in Edit Colors, Advanced, because Tableau otherwise centers on the data midpoint and positive growth can render as the negative color. Status, good or bad, always gets a second cue, a shape or a label, for color-blind readers. Right side: the rules that stop drift. Assign palettes to the field with Default Properties, not to one sheet, so every sheet inherits the mapping. Fix the mapping for key members: Water Sports, Meridian's largest category at 39.20 percent of revenue, is always forest green. Use one neutral color when color encodes nothing. And only four of the eight brand colors are dark enough for text on white; Section 4 shows the numbers."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: installing the palette family and the Tokens sheet",
+   "steps": [
+    "Open snippets/Preferences.tps; validate with python3 -c \"import xml.dom.minidom as m; m.parse('Preferences.tps')\"",
+    "Copy it to My Tableau Repository; restart Tableau Desktop",
+    "New workbook on the Meridian Sales (Certified) source; Format > Workbook: Tableau Book 10, gridlines off",
+    "Category > Default Properties > Color > Meridian > Assign Palette",
+    "New sheet Tokens: a text table of token name, value, usage; color swatches via a Square mark",
+    "Save as Meridian-Design-System.twbx"
+   ],
+   "watch_for": [
+    "All three Meridian palettes appear in Edit Colors",
+    "Water Sports takes #2C5F2D on every sheet colored by Category",
+    "The sequential palette offers Stepped Color and Reversed options",
+    "If a palette is missing, the XML did not parse"
+   ],
+   "notes": "Watch the sequence, because you repeat it in Part A and Part B of the lab. First validate the XML; an unclosed tag means Tableau silently ignores the file and you spend ten minutes wondering why the palette is missing. Copy the file into My Tableau Repository, which is in Documents on both Windows and macOS, and restart Tableau, because preferences are read at startup only. Then start the library workbook: connect to the certified published source from Module 1, set workbook defaults with Format then Workbook so the Body token is applied everywhere at once, and assign the Meridian palette to Category and Region at the field level with Default Properties. Finally build the Tokens sheet: a plain text table listing every token, with a second sheet of Square marks colored by a tiny inline list so the swatches are visible. Save as Meridian-Design-System.twbx. That file is the library every later product starts from."
+  },
+  {
+   "type": "quiz",
+   "question": "Marcus asks for a map of stores colored by revenue attainment, where 100% is the meaningful middle. Which palette type in Preferences.tps and which extra step?",
+   "options": [
+    "regular, assign palette to Region",
+    "ordered-sequential, tick Reversed",
+    "ordered-diverging, set Center to 1.0 in Edit Colors > Advanced",
+    "regular, add a Shape for stores below target"
+   ],
+   "answer": 2,
+   "explanation": "Attainment has a meaningful center at 100%, so it needs a diverging palette, and the center must be set explicitly or Tableau centers on the data midpoint.",
+   "notes": "Give students thirty seconds. The trap is option B: a sequential ramp shows magnitude but has no center, so a store at 99 percent and one at 101 percent look almost identical when they mean opposite things. Option C is correct: ordered-diverging plus an explicit center at 1.0 in Advanced settings. Option D is a good companion rule, not a replacement."
+  },
+  {
+   "type": "section",
+   "number": 2,
+   "title": "Components, dynamic zones and containers",
+   "kicker": "Build it once, in the library workbook",
+   "notes": "Tokens become useful when they are baked into components you can copy. Tableau has no component object, but a worksheet is one: it carries its own formatting, calculations and mark design, and you can copy a sheet between workbooks with copy and paste. That is the whole trick of a component library. This section builds the KPI tile and chart templates as sheets, then adds the behaviours that make a template feel like an application: dynamic zone visibility for tabs, collapsible panes, role-based zones and empty states. Finally we spend time on layout containers, because a template that collapses when you drop a new sheet into it is not reusable. Everything here was introduced in Level 2 Module 7; today we standardise it."
+  },
+  {
+   "type": "steps",
+   "title": "The component library workbook",
+   "steps": [
+    {
+     "heading": "One sheet per component",
+     "text": "KPI tile, header text, trend line, ranked bar, highlight table, map. Titles hidden, fit Entire View, format recorded on the Tokens sheet"
+    },
+    {
+     "heading": "Parameterise what varies",
+     "text": "Selected Year parameter drives the KPI and the arrow; tab labels are constant calcs; measures swap through CASE on a parameter"
+    },
+    {
+     "heading": "Copy between workbooks",
+     "text": "Right-click a sheet tab > Copy, then Paste in the target workbook. Formatting, calcs and the data source come with it"
+    },
+    {
+     "heading": "Replace Data Source",
+     "text": "In the target, connect the new source, then Data > Replace Data Source; fix red fields with Replace References"
+    },
+    {
+     "heading": "Version the library",
+     "text": "Publish Meridian-Design-System to a locked Design System project; note the version on the Tokens sheet; never edit products directly"
+    }
+   ],
+   "notes": "Five steps that you repeat whenever the library grows. First, every component is a worksheet with its title hidden and fit set to Entire View, so it resizes inside any container. The formatting choices are written down on the Tokens sheet, because formatting is otherwise invisible until you open the Format pane. Second, parameterise what varies: the KPI tile reads a Selected Year parameter, so the same sheet shows 2025 revenue of 11,815,659.61 dollars with a 12.9 percent up arrow, or 2026 with an 8.96 percent down arrow, with no redesign. Third, copying is literal: right-click a sheet tab, Copy, switch workbooks, Paste. Tableau brings the calculations and a copy of the data source connection. Fourth, Replace Data Source retargets every pasted sheet at the new data; fields that have no match turn red and you resolve them with Replace References. Fifth, govern the library: publish it to a locked project, record a version, and change products only by changing the library and re-applying."
+  },
+  {
+   "type": "cards",
+   "title": "Dynamic zone visibility patterns",
+   "cards": [
+    {
+     "icon": "FaLayerGroup",
+     "heading": "Tabbed dashboard",
+     "text": "Parameter Active Tab + Change Parameter actions from tab sheets. Show Overview = [Active Tab] = \"Overview\". One dashboard, three views."
+    },
+    {
+     "icon": "FaCompress",
+     "heading": "Collapsible pane",
+     "text": "Floating container with a Show/Hide button, or a boolean Show Filters toggled by a parameter action for a keyboard-reachable control."
+    },
+    {
+     "icon": "FaUserShield",
+     "heading": "Role-based zone",
+     "text": "Show Analyst Zone = ISMEMBEROF(\"Meridian Analysts\") OR [Preview Role] = \"Analyst\". Analysts see the detail table; executives do not."
+    },
+    {
+     "icon": "FaEye",
+     "heading": "Empty state",
+     "text": "No Rows = { FIXED : COUNT([Order ID]) } = 0 with filters in context. A friendly text zone replaces a blank chart."
+    }
+   ],
+   "notes": "Dynamic zone visibility, from Level 2, lets a boolean field decide whether a zone is shown. Four patterns cover almost every template need. Tabs: one string parameter Active Tab, one small tab sheet per label with a constant calc, one Change Parameter action each, and one boolean per content container. The user sees one dashboard that switches between Overview, Products and Stores. Collapsible pane: the simplest version is a floating container with a Show/Hide button; the keyboard-friendly version is a boolean driven by a parameter action, which we prefer in the template. Role-based zone: ISMEMBEROF reads group membership on Tableau Cloud or Server; it returns false in Desktop when you are not signed in, so the calc also accepts a Preview Role parameter for authoring. Empty state: a FIXED level-of-detail count is computed after context filters, so if the dashboard filters are context filters, the count is zero exactly when a filter combination returns nothing, and a text zone saying No stores match these filters replaces the blank chart."
+  },
+  {
+   "type": "code",
+   "title": "Visibility calcs for the Meridian Template",
+   "language": "Tableau",
+   "code": "// Tabs: parameter [Active Tab], list Overview | Products | Stores\nShow Overview  = [Active Tab] = \"Overview\"\nShow Products  = [Active Tab] = \"Products\"\nShow Stores    = [Active Tab] = \"Stores\"\nTab Label Overview = \"Overview\"      // on Text of the tab sheet\nIs Active Tab  = [Tab Label Overview] = [Active Tab]  // on Color\n\n// Role-based zone (parameter fallback for Desktop authoring)\nShow Analyst Zone = ISMEMBEROF(\"Meridian Analysts\")\n                    OR [Preview Role] = \"Analyst\"\n\n// Empty state: filters must be context filters\nNo Rows  = { FIXED : COUNT([Order ID]) } = 0\nHas Rows = NOT [No Rows]",
+   "explain": [
+    "Each visibility calc is boolean, single-valued, independent of the viz",
+    "Parameters and FIXED LODs qualify; SUM([Line Total]) > 0 does not",
+    "ISMEMBEROF is false in Desktop unless signed in; keep the fallback",
+    "Context filters make the FIXED count respect the user's filters"
+   ],
+   "notes": "These are the exact calculations the lab uses. The three requirements for a field in Control visibility using value have not changed since 2022.3: it must be boolean, return a single value, and be independent of the view, which means parameters, constants, FIXED level-of-detail expressions and user functions, not ordinary aggregates. Note Is Active Tab: it compares the tab's own label to the parameter so the active tab can be colored forest green and the others grey, which is the affordance users need to understand that these are tabs. The role calc combines a real group check with a Preview Role parameter. On Tableau Cloud you remove the parameter control from the dashboard so viewers cannot flip it; the group check still works because the parameter is hidden, not deleted. The empty-state calc depends on the filters being context filters: right-click each filter pill and choose Add to Context, otherwise a FIXED expression ignores dimension filters and the count never reaches zero."
+  },
+  {
+   "type": "bullets",
+   "title": "Layout container mastery",
+   "bullets": [
+    "Tiled first, floating only for overlays (the collapsible filter pane)",
+    "Vertical container for the page, horizontal rows inside; no sheet directly on the canvas",
+    "Fixed heights for header (72), tab row (40), KPI row (120); flexible for charts",
+    "Distribute Contents Evenly on every row of equal components",
+    "Padding is the only spacing: outer 8, inner 0; no spacers made of blank objects",
+    "Read the Layout pane's item hierarchy; rename containers (Header, Tabs, Body)"
+   ],
+   "notes": "A template lives or dies on its containers. Every reliable Tableau dashboard is one vertical container holding horizontal rows, and every component sits inside one of those rows, never directly on the canvas, because objects on the canvas resize unpredictably when a sibling changes. Fix the heights of rows whose content does not grow: 72 pixels for the header, 40 for the tab row, 120 for the KPI row, all multiples of the 8-pixel unit. Let the chart rows flex to fill the rest. Use Distribute Contents Evenly on every row of equal components so three KPI tiles are always equal thirds. Use padding, not blank objects, for spacing; blank spacers break when a sheet is swapped by dynamic zone visibility. Floating is for one thing only, overlays such as the collapsible filter pane. And use the Layout pane's item hierarchy: rename containers Header, Tabs, Body, Footer so the next analyst, or you in six months, can see the structure without clicking around."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: the tab row with parameter actions",
+   "steps": [
+    "Create parameter Active Tab (String, list Overview, Products, Stores; current Overview)",
+    "Three tab sheets: constant label on Text, Is Active Tab on Color (forest / grey), fit Entire View",
+    "Horizontal container Tabs, fixed height 40, the three sheets distributed evenly",
+    "Three vertical containers in Body; Layout > Control visibility using value > Show Overview etc.",
+    "Dashboard > Actions > Change Parameter from each tab sheet to Active Tab, source field its label, Keep current value",
+    "Click Products: the Overview container hides and Products appears"
+   ],
+   "watch_for": [
+    "Only boolean, view-independent fields appear in the visibility dropdown",
+    "Clearing behaviour must be Keep current value or the tab resets on deselect",
+    "Hidden containers still render; keep each tab within the performance budget",
+    "Alt + click to test buttons in Desktop outside presentation mode"
+   ],
+   "notes": "This is the pattern students build in Part C. Create the Active Tab parameter with a fixed list of three values. Build one small sheet per tab with a constant label calc on Text and the Is Active Tab boolean on Color, so the active tab reads as selected. Put the three in a fixed-height horizontal container and distribute them evenly. The content for each tab goes in its own vertical container inside the Body, and each container gets its visibility field in the Layout pane. Then wire three Change Parameter actions, one per tab sheet, each sending its own constant label, with clearing set to Keep current value, otherwise clicking elsewhere flips the tab back. Two things to watch: hidden zones are still queried when the dashboard loads, so a tabbed dashboard pays for all three tabs, which is why performance budgets in Section 4 count sheets per dashboard, not per visible tab. And in Desktop, parameter actions respond to a plain click while Show/Hide buttons need Alt plus click."
+  },
+  {
+   "type": "quiz",
+   "question": "A role-based zone uses Show Analyst Zone = ISMEMBEROF(\"Meridian Analysts\"). An analyst opens the workbook in Tableau Desktop without signing in and the zone is hidden. Why?",
+   "options": [
+    "Dynamic zone visibility does not accept user functions",
+    "ISMEMBEROF returns false in Desktop when not signed in to Cloud or Server",
+    "The container must be floating for role-based zones",
+    "The group name must be lower case"
+   ],
+   "answer": 1,
+   "explanation": "User functions resolve against the signed-in server session; in Desktop with no sign-in, ISMEMBEROF is false, which is why the template adds a Preview Role parameter fallback.",
+   "notes": "Thirty seconds. Option B is correct and explains why the lab adds a Preview Role parameter for authoring. Option A is wrong: user functions are session constants and are accepted as visibility fields. Option C is a myth; tiled containers work. Option D is wrong; group names are matched as strings but case is not the issue here. Remind students that on Tableau Cloud they can test with Server, Filter as User while signed in from Desktop."
+  },
+  {
+   "type": "section",
+   "number": 3,
+   "title": "Responsive layouts and templating",
+   "kicker": "Many screens, many datasets, one template",
+   "notes": "A template is only a template if it survives two kinds of change: different screens and different data. This section covers both. For screens, Tableau offers device layouts, separate dashboards and range sizing, and each is right in a different situation. For data, the mechanics are Replace Data Source and, for bulk changes, careful edits to the workbook's XML. The .twb file is XML, and some edits, like renaming a palette on every sheet, are safe and save hours; others, like touching the data source connection block, corrupt the file. We draw the line clearly and give you a Python script in the lab's stretch goal. Everything is done on a copy; the library file itself is never edited by hand."
+  },
+  {
+   "type": "compare",
+   "title": "Device layouts vs separate dashboards",
+   "left_heading": "Device layouts (Dashboard > Device Preview)",
+   "right_heading": "Separate dashboards per form factor",
+   "rows": [
+    [
+     "Sheets",
+     "Same sheets, rearranged or hidden per device",
+     "Different sheets, designed for the screen"
+    ],
+    [
+     "Effort",
+     "Low: one dashboard, three layouts",
+     "High: two or three dashboards to maintain"
+    ],
+    [
+     "Phone experience",
+     "Compromised; charts built for 1400 px shrink",
+     "Purpose-built: fewer marks, bigger text"
+    ],
+    [
+     "Actions and parameters",
+     "Shared automatically",
+     "Must be wired on each dashboard"
+    ],
+    [
+     "Performance",
+     "All sheets load whichever layout shows",
+     "Each dashboard loads only what it needs"
+    ],
+    [
+     "Use at Meridian",
+     "Overview template: desktop + tablet",
+     "Operational template: a phone dashboard for store managers"
+    ]
+   ],
+   "notes": "Device layouts, under Dashboard then Device Preview, let one dashboard carry a Default, Tablet and Phone arrangement of the same sheets. They are cheap and keep actions and parameters in sync, which is why the Overview template uses them for desktop and tablet. Their weakness is the phone: a trend line built for 1400 pixels wide becomes unreadable at 375, and hiding sheets does not stop them loading. Separate dashboards cost more, since every action and parameter is wired again, but they let you design for the screen: fewer marks, a single KPI column, 14-point labels. Marcus's store managers check targets on their phones in the stock room, so the Operational template gets a dedicated phone dashboard. A third approach, range sizing, is on the next slide. The decision rule: if the phone view is a glance, use device layouts; if it is a task, build a dashboard for it."
+  },
+  {
+   "type": "bullets",
+   "title": "Range sizing: the third option",
+   "bullets": [
+    "Dashboard size Range, e.g. min 1000 x 700, max 1600 x 1000",
+    "Containers stretch between the limits; fixed heights stay fixed",
+    "Good for desktop monitors from laptop to 27-inch; useless for phones",
+    "Fit Entire View on every sheet or axes start to scroll",
+    "Test at both ends of the range before publishing",
+    "Meridian templates: Fixed 1400 x 900 by default; Range only for the Detail template"
+   ],
+   "notes": "Range sizing sits between the two. You set a minimum and maximum size and Tableau stretches the layout between them, so a dashboard looks right on a 13-inch laptop and on a 27-inch monitor without a second layout. Fixed-height rows stay fixed, flexible rows absorb the difference, which is another reason the container discipline from Section 2 matters. It does nothing for phones, since the minimum is still a desktop width. Every sheet must be set to fit Entire View, otherwise a wider screen just shows more whitespace and a narrower one adds scrollbars. The template rule at Meridian: executive and operational templates stay Fixed at 1400 by 900, because a fixed canvas is what makes components predictable and PDF exports identical; the exploratory Detail template may use a Range because analysts work on large monitors and benefit from the extra room."
+  },
+  {
+   "type": "two_column",
+   "title": "Templating via .twb XML: what is safe to edit",
+   "left": {
+    "heading": "Safe, on a copy, with a backup",
+    "bullets": [
+     "Palette names in <encoding ... palette=\"...\"> across all sheets",
+     "Font family and size values inside <format> elements",
+     "Dashboard size attributes (minwidth, maxwidth, minheight, maxheight)",
+     "Caption and title text",
+     "Embedded <color-palette> definitions in <preferences>"
+    ]
+   },
+   "right": {
+    "heading": "Not safe",
+    "bullets": [
+     "Anything inside <datasources> connection or relation blocks",
+     "Field internal names like [none:Category:nk]",
+     "Zone ids and the <zones> tree of a dashboard",
+     "A .twbx directly: unzip, edit the .twb, re-zip, or save as .twb first",
+     "Any edit without re-opening in Desktop to verify"
+    ]
+   },
+   "notes": "A .twb is plain XML and a .twbx is a zip containing a .twb plus data. That makes bulk changes possible, but Tableau's schema is undocumented and changes between versions, so we draw a strict line. Safe edits are value substitutions on attributes you can read and understand: the palette attribute on a color encoding, font sizes in format elements, dashboard size limits, titles. The stretch goal in the lab uses Python's xml.etree to swap every sheet from Tableau 20 to the Meridian palette in one pass. Unsafe edits are structural: the datasources block, which holds connection details and the relation tree; internal field names with their type suffixes; and the zones tree that describes the dashboard layout, where ids cross-reference each other. Three rules always: work on a copy, keep the original, and re-open the result in Desktop and check every sheet before you trust it. If Desktop refuses to open the file, the edit was not safe."
+  },
+  {
+   "type": "steps",
+   "title": "Applying a template to new data with Replace Data Source",
+   "steps": [
+    {
+     "heading": "Copy the library",
+     "text": "File > Save As Meridian-Web-Sessions.twbx so the library stays untouched"
+    },
+    {
+     "heading": "Connect the new source",
+     "text": "Data > New Data Source > web_sessions.csv; take an extract (300,000 rows)"
+    },
+    {
+     "heading": "Replace",
+     "text": "Data > Replace Data Source: Current = Meridian Sales, Replacement = web_sessions. Every sheet retargets"
+    },
+    {
+     "heading": "Re-map red fields",
+     "text": "Right-click each field with a red exclamation > Replace References: Order Date to Session Start, Line Total to Revenue Attributed"
+    },
+    {
+     "heading": "Rebuild what has no equivalent",
+     "text": "Margin % becomes Conversion Rate; the map zone is removed. Re-title, check KPI = 300,000 sessions"
+    }
+   ],
+   "notes": "This is Part E of the lab, and it is timed: under thirty minutes from copy to a finished Web Sessions Overview for Priya Natarajan. Save the library under a new name first so a mistake never reaches the shared file. Connect web_sessions.csv and extract it; 300,000 rows live from CSV is slow. Replace Data Source swaps every sheet's data source in one operation. Fields that exist by name in both sources, which here is none, map silently; the rest show a red exclamation mark in the Data pane, and right-click, Replace References lets you point each one at its equivalent: six re-mappings for this dataset. Some components have no equivalent: there is no cost in a web session, so Margin percent becomes Conversion Rate, and there are no coordinates, so the map zone is deleted and the Stores tab becomes Devices. Then verify against the reference numbers: 300,000 sessions, 6.38 percent conversion, 4,042,829.24 dollars attributed revenue."
+  },
+  {
+   "type": "quiz",
+   "question": "Which edit to a copied .twb file is safe to make with a script?",
+   "options": [
+    "Changing the palette attribute on every color encoding from Tableau 20 to Meridian",
+    "Renaming [none:Category:nk] to [none:Landing Category:nk] inside the zones tree",
+    "Rewriting the connection element to point at web_sessions.csv",
+    "Deleting a zone from a dashboard to remove the map"
+   ],
+   "answer": 0,
+   "explanation": "Attribute value substitutions on encodings are safe; connection blocks, internal field names and the zones tree are structural and break the workbook.",
+   "notes": "Option A is the lab's stretch goal: a value substitution on an attribute whose meaning is clear. Options B, C and D are structural: internal field names carry type suffixes and are referenced in many places, the connection block has Tableau-generated attributes, and zones cross-reference each other by id. Those changes belong in Desktop, where Replace Data Source and the Layout pane do them safely."
+  },
+  {
+   "type": "section",
+   "number": 4,
+   "title": "Accessibility, performance and UX testing",
+   "kicker": "A template is a promise about quality",
+   "notes": "The last section is about the promises a template makes. An accessibility promise: every product built on it meets WCAG 2.1 AA for contrast and text size, carries alt text and can be operated by keyboard and screen reader. A performance promise: every product loads within a budget appropriate to its audience, which means the template constrains sheets, marks and filters. And a usability promise: the template has been tested with the people who use it, not just admired by the people who built it. We cover the contrast formula and the numbers for our palette, the keyboard and screen-reader paths in Tableau, performance budgets per template, three usability test methods, and finally the three template types and who each is for."
+  },
+  {
+   "type": "table",
+   "title": "Accessibility compliance checklist (WCAG 2.1 AA)",
+   "headers": [
+    "Requirement",
+    "Standard",
+    "Tableau check",
+    "Meridian token"
+   ],
+   "rows": [
+    [
+     "Text contrast",
+     "4.5:1 normal text; 3:1 large (18 pt+)",
+     "Compute (L1 + 0.05) / (L2 + 0.05) for text vs background",
+     "Body text charcoal #36454F = 9.9:1 on white"
+    ],
+    [
+     "Non-text contrast",
+     "3:1 for marks and UI against background",
+     "Bars, lines, borders vs white",
+     "Forest 7.55, teal 4.67, slate 4.36 pass 3:1; moss, amber, sand do not"
+    ],
+    [
+     "Text size",
+     "Resizable; no fixed tiny text",
+     "Nothing below 9 pt; body 10 pt",
+     "Caption token = 9 pt minimum"
+    ],
+    [
+     "Not color alone",
+     "Information not conveyed by color only",
+     "Add shape, label or position",
+     "KPI arrow and sign, not just red/green"
+    ],
+    [
+     "Keyboard",
+     "All functions reachable by keyboard",
+     "Tab to a sheet, Enter, arrows between marks, Esc",
+     "Parameter-driven filter toggle, not Show/Hide only"
+    ],
+    [
+     "Screen reader",
+     "Data available as text",
+     "View Data (Ctrl+Shift+Enter) exposes the underlying table",
+     "Keep View Data enabled in permissions"
+    ],
+    [
+     "Alt text",
+     "Images and charts described",
+     "Image object alt text; worksheet alt text where available; captions",
+     "Every sheet has a caption sentence"
+    ]
+   ],
+   "caption": "Tableau's own conformance report (VPAT) is linked on the resources slide.",
+   "colW": [
+    1.7,
+    2.4,
+    3.6,
+    2.8
+   ],
+   "notes": "WCAG 2.1 level AA is the standard most public bodies and large companies adopt. Contrast is the measurable part. The ratio is L1 plus 0.05 over L2 plus 0.05, where L is relative luminance computed from linearised sRGB channels; the lab's Python script states the formula and prints it for every palette color. Normal text needs 4.5 to 1 and large text 3 to 1, and only four of the eight Meridian colors pass for text on white: forest, berry, teal and charcoal. Moss and sand do not even reach 3 to 1, so they never carry text and should sit next to a darker neighbour in charts. Information never depends on color alone: the KPI tile shows an arrow and a signed percentage. Keyboard users press Tab to reach a sheet, Enter to go in, arrow keys to move between marks, and Escape to leave. Screen reader users rely on View Data, Control Shift Enter on a focused sheet, so never disable it in permissions. Alt text: dashboard image objects have an alt text field; newer versions let authors edit a worksheet's alt text from the worksheet menu; whichever your version offers, every sheet also gets a one-sentence caption."
+  },
+  {
+   "type": "stat",
+   "title": "Contrast ratios of the Meridian palette on white",
+   "stats": [
+    {
+     "value": "9.9:1",
+     "label": "Charcoal #36454F: body text token, passes AA and AAA"
+    },
+    {
+     "value": "7.55:1",
+     "label": "Forest #2C5F2D: headings and primary marks"
+    },
+    {
+     "value": "4.36:1",
+     "label": "Slate #50808E: marks yes (3:1), normal text no"
+    },
+    {
+     "value": "2.17:1",
+     "label": "Moss #97BC62: never for text; pair with a darker neighbour"
+    }
+   ],
+   "caption": "Computed with the WCAG relative-luminance formula; the lab reproduces every value in Python.",
+   "notes": "Four numbers to remember. Charcoal at 9.9 to 1 is the body text token and clears even the stricter AAA level of 7 to 1, which is why every label and axis is charcoal, not black, and not grey. Forest at 7.55 to 1 is safe for headings and is the primary mark color, so a forest bar on white is easy to see. Slate at 4.36 to 1 just misses the 4.5 text threshold, so it can color marks and borders, which need 3 to 1, but never text. Moss at 2.17 to 1 and sand at 1.66 to 1 fail everything on white; they are fine as the fourth and fifth category in a bar chart where the label does the work, but they must never carry text and should not be the only color distinguishing a line from the background. The lab computes all eight, plus the two ramps, and students list the results in the design document so nobody has to re-derive them."
+  },
+  {
+   "type": "table",
+   "title": "Performance budgets per template",
+   "headers": [
+    "Template",
+    "Audience",
+    "Load target",
+    "Max sheets",
+    "Max marks",
+    "Filters"
+   ],
+   "rows": [
+    [
+     "Overview (executive)",
+     "Dana, VPs; glance",
+     "< 3 s",
+     "6",
+     "2,000",
+     "2 quick filters, context"
+    ],
+    [
+     "Operational",
+     "Marcus's store managers; daily",
+     "< 5 s",
+     "8",
+     "5,000",
+     "4, plus actions"
+    ],
+    [
+     "Detail (exploratory)",
+     "Analysts; investigate",
+     "< 10 s",
+     "10",
+     "20,000",
+     "6, show relevant values off"
+    ],
+    [
+     "Any template",
+     "Everyone",
+     "Extract, not live, for CSV sources",
+     "Hidden tabs count",
+     "Count the detail table",
+     "No Only Relevant Values on high-cardinality fields"
+    ]
+   ],
+   "caption": "Budgets are Meridian design rules, measured with Help > Settings and Performance > Start Performance Recording.",
+   "colW": [
+    2.2,
+    2.4,
+    1.9,
+    1.3,
+    1.4,
+    2.3
+   ],
+   "notes": "A performance budget is a limit set before you build, like a cost budget. Ours are Meridian rules, not Tableau constants, and they are tied to the template because the audience determines patience. An executive glances at the Overview between meetings: under three seconds, six sheets, two thousand marks, two context filters. Operational users return daily and tolerate five seconds. Analysts investigating in the Detail template accept ten seconds for twenty thousand marks and six filters. Three cross-cutting rules: CSV sources are always extracted, which matters for the 300,000-row web sessions file; hidden tabs still count toward sheets and marks because dynamic zone visibility hides rendering, not querying; and Only Relevant Values on a filter against a high-cardinality field such as Product Name costs a query per interaction. Measure with Performance Recording under Help, Settings and Performance, as in Level 2 Module 10, and write the measured load time on the Tokens sheet next to the budget."
+  },
+  {
+   "type": "steps",
+   "title": "UX testing a dashboard",
+   "steps": [
+    {
+     "heading": "5-second test",
+     "text": "Show the dashboard for five seconds, hide it, ask: what is this about, what is the main number, what would you click? Three of five people must get all three"
+    },
+    {
+     "heading": "Task completion",
+     "text": "Three realistic tasks (find Q3 Mountain revenue; which category fell). Time each; note wrong clicks. Success target 90%, median under 60 s"
+    },
+    {
+     "heading": "Heuristic review",
+     "text": "Walk Nielsen's ten heuristics: visibility of status, match to the real world, consistency, error prevention, recognition over recall, minimalist design"
+    },
+    {
+     "heading": "Fix and retest",
+     "text": "Change the template, not the product; retest the two worst tasks with two new people"
+    },
+    {
+     "heading": "Record",
+     "text": "Date, participants, scores and changes in design-system.md so the next version is measured against this one"
+    }
+   ],
+   "notes": "Testing is cheap and skipping it is expensive. The five-second test checks the Overview template's first job, orientation: show the dashboard for five seconds, take it away, and ask three questions. If three out of five people cannot name the topic, the main number and the obvious next click, the header or the KPI row is wrong. Task completion checks whether the layout supports real work: write three tasks that stakeholders actually do, time them, count wrong clicks, and aim for ninety percent success with a median under a minute. A heuristic review is an expert pass with Nielsen's ten heuristics as a checklist; the ones that catch most dashboard problems are consistency, recognition over recall, and aesthetic and minimalist design, which is where the drift problem from slide four shows up. Fix the template rather than the single product, retest the worst two tasks, and write it all down in the design document so the system improves measurably."
+  },
+  {
+   "type": "cards",
+   "title": "Three templates, three audiences",
+   "cards": [
+    {
+     "icon": "FaTachometerAlt",
+     "heading": "Executive overview",
+     "text": "Dana. Answer in five seconds: KPI row with arrows, one trend, one ranked bar, no filters beyond year. Fixed 1400 x 900, < 3 s."
+    },
+    {
+     "icon": "FaStore",
+     "heading": "Operational",
+     "text": "Marcus's store managers. Today vs target, exceptions first, drill to store. Dense, hourly refresh, phone layout, status by shape and color."
+    },
+    {
+     "icon": "FaSearch",
+     "heading": "Exploratory detail",
+     "text": "Analysts and Tomás. Many filters, highlight tables, detail table in the analyst zone, View Data on. Range sizing, < 10 s."
+    }
+   ],
+   "notes": "The three templates differ because their audiences differ in time, expertise and task. The executive overview is for Dana and the VPs. It answers a few questions in five seconds: how are we doing, versus when, and where is the problem. A KPI row with arrows, one trend, one ranked bar, a year selector and nothing else. Every element is on the 1400 by 900 grid and the page loads in under three seconds. The operational template is for people who run something daily: Marcus's store managers checking attainment against the targets table. It is denser, puts exceptions first, drills to a store, uses shape plus color for status, and has a phone dashboard because they read it on the floor. The exploratory detail template is for analysts and for Tomás investigating returns: many filters, highlight tables, a full detail table in the role-based analyst zone, View Data enabled, range sizing for big monitors and a ten-second budget. The lab builds the Overview template fully and sketches the other two in the design document."
+  },
+  {
+   "type": "quiz",
+   "question": "Priya's Web Sessions Overview will be read by executives. A reviewer proposes labelling bars in moss #97BC62 text on a white background. Which WCAG check fails and what is the fix?",
+   "options": [
+    "Non-text contrast fails; use a thicker bar",
+    "Text contrast fails (2.17:1 < 4.5:1); label in charcoal #36454F",
+    "Nothing fails; moss is a brand color",
+    "Alt text fails; add a caption"
+   ],
+   "answer": 1,
+   "explanation": "Moss on white is 2.17:1, far below the 4.5:1 normal-text minimum. Brand colors stay on marks; text uses the charcoal token at 9.9:1.",
+   "notes": "Option B. Being a brand color says nothing about legibility; moss on white is 2.17 to 1 and fails even the 3 to 1 large-text threshold. The fix is the body text token, charcoal, at 9.9 to 1. Option A confuses the mark rule with the text rule. Option D is a different requirement entirely. This is exactly the kind of mistake a design system prevents, because the Tokens sheet says which colors may carry text."
+  },
+  {
+   "type": "lab",
+   "title": "Lab 3: the Meridian design system",
+   "summary": "Install the palette family, build the component library and the Meridian Template with tabs, a collapsible filter pane, a role-based zone and an empty state, pass an accessibility check, then apply the template to web sessions in under 30 minutes.",
+   "tasks": [
+    "Part A: Preferences.tps with three palettes, validated with Python",
+    "Part B: component sheets, Tokens sheet, 8 px grid in Meridian-Design-System.twbx",
+    "Part C: Meridian Template 1400 x 900 with Overview / Products / Stores tabs and dynamic zones",
+    "Part D: WCAG contrast ratios in Python, font sizes, alt text, keyboard test",
+    "Part E: Replace Data Source on a copy; Web Sessions Overview, 300,000 sessions",
+    "Part F: design-system.md documentation"
+   ],
+   "duration": "90 min",
+   "deliverable": "Meridian-L3-M03.twbx, Meridian-Web-Sessions.twbx, design-system.md",
+   "files": "shared-data/data/L1-core, L3-enterprise/web_sessions.csv, snippets/",
+   "notes": "The lab builds everything in the order the lecture taught it. Part A installs the three palettes and validates the XML. Part B creates the library workbook: KPI tile with arrow, header, four chart templates, a Tokens sheet, all on the 8-pixel grid. Part C assembles the Meridian Template with the tab row, a keyboard-reachable collapsible filter pane, the analyst-only zone with its Desktop fallback, and the empty-state zone, which students trigger by combining Region Online with Format Flagship. Part D runs the contrast script, checks font sizes, adds alt text and walks the keyboard path. Part E is the proof: copy, Replace Data Source, six field re-mappings, and a Web Sessions Overview that reads 300,000 sessions and 6.38 percent conversion, timed at under thirty minutes. Part F writes design-system.md. The stretch goal swaps a palette across every sheet with a Python edit to the .twb. Checkpoints come from REFERENCE_NUMBERS and the module appendix."
+  },
+  {
+   "type": "summary",
+   "bullets": [
+    "A design system is tokens, components, templates and products; change flows upward only",
+    "Three palette types in one Preferences.tps: regular, ordered-sequential, ordered-diverging",
+    "Components are worksheets; copy them between workbooks and Replace Data Source",
+    "Dynamic zone visibility gives tabs, collapsible panes, role-based zones and empty states",
+    "Only forest, berry, teal and charcoal pass 4.5:1 on white; charcoal is the text token",
+    "Budget performance per template and test with people before publishing"
+   ],
+   "notes": "Six takeaways. The four-layer model is the mental tool: tokens at the bottom, products at the top, and every change made at the lowest layer that can carry it. The palette family is one XML file with three palette types for three kinds of question. Components are just worksheets with discipline: hidden titles, Entire View, documented formatting, parameterised variation, copied between workbooks and retargeted with Replace Data Source. Dynamic zone visibility, which you learned as a feature in Level 2, becomes a set of four named patterns here. Accessibility is measurable: compute the contrast ratios once and record which colors may carry text. And quality is a promise the template makes: a performance budget per audience and real usability tests before anything is published. Next module, advanced calculations and scaffolding, builds the analytics that go inside these templates."
+  },
+  {
+   "type": "resources",
+   "links": [
+    {
+     "label": "Tableau Help: Create custom color palettes (Preferences.tps)",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/formatting_create_custom_colors.htm"
+    },
+    {
+     "label": "Tableau Help: Use dynamic zone visibility",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/dashboards_create_dynamic_zone_visibility.htm"
+    },
+    {
+     "label": "Tableau Help: Replace data sources",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/connect_basic_replace.htm"
+    },
+    {
+     "label": "Tableau Help: Build data views for accessibility",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/accessibility_create_view.htm"
+    },
+    {
+     "label": "WCAG 2.1 Understanding contrast (minimum)",
+     "url": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html"
+    },
+    {
+     "label": "Nielsen Norman Group: 10 usability heuristics",
+     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+    }
+   ],
+   "notes": "Six references. The Tableau Help pages on custom palettes, dynamic zone visibility and replacing data sources are the authoritative descriptions of the three mechanics the lab depends on; check them if a menu label differs in your release. The accessibility page describes the keyboard path, View Data and the author-side settings, and links to Tableau's conformance report. The W3C page is where the contrast formula and the 4.5 to 1 and 3 to 1 thresholds come from; the lab's Python script implements exactly that formula. The Nielsen Norman article lists the ten heuristics used in the UX review step of the lab and the quiz."
+  },
+  {
+   "type": "closing",
+   "title": "Next: Module 4",
+   "text": "Advanced calculations and data scaffolding: densification, date scaffolds, REGEXP and retention curves inside your new templates.",
+   "notes": "That is Module 3. You now own a design system: a palette family, a library workbook, a template with tabs and zones, measured accessibility and a performance budget, and the evidence that it can be applied to new data in half an hour. Keep Meridian-L3-M03.twbx and design-system.md; the capstone requires design-system template dashboards with dynamic zones built exactly this way. Module 4 fills the templates with harder analytics: data densification, date scaffolds for months with no sales and inventory aging, regular expressions on promo codes and SKUs, and a retention curve built from a FIXED cohort and a scaffold. Bring the template; the new sheets will drop into it."
+  }
+ ]
+}

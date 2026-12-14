@@ -1,0 +1,21 @@
+// Lab 07 Part D: disconnected Region Selector applied with TREATAS
+
+// Modeling → New table. Must have NO relationship to Stores (delete one if auto-created).
+Region Selector = VALUES ( Stores[Region] )
+
+// Measure (home table _Measures, Currency 2 decimals)
+Revenue for Selected Regions =
+CALCULATE (
+    [Total Revenue],
+    TREATAS ( VALUES ( 'Region Selector'[Region] ), Stores[Region] )
+)
+
+// Bonus: a literal table as a filter
+Revenue 2024-25 =
+CALCULATE ( [Total Revenue], TREATAS ( { 2024, 2025 }, Dates[Year] ) )
+
+// Expected: slicer on 'Region Selector'[Region] with West + East selected
+//   Revenue for Selected Regions = 17,944,619.84  (9,223,765.26 + 8,720,854.58)
+//   Total Revenue unchanged       = 50,613,219.96
+//   Nothing selected → both equal 50,613,219.96
+//   Revenue 2024-25 = 22,281,506.55 (10,465,846.94 + 11,815,659.61)

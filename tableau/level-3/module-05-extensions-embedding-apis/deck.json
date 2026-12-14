@@ -1,0 +1,708 @@
+{
+ "course": "tableau",
+ "courseTitle": "Tableau",
+ "level": 3,
+ "module": 5,
+ "title": "Extensions, embedding and APIs",
+ "subtitle": "Taking Meridian's analytics outside the Tableau window: extensions, embedded vizzes, REST, Metadata, VizQL Data Service, webhooks",
+ "icon": "FaPlug",
+ "slides": [
+  {
+   "type": "title",
+   "notes": "Welcome to Module 5. For four modules we have worked inside Tableau Desktop and the Tableau Cloud browser UI. Today we step outside. Meridian's e-commerce team wants the Executive dashboard inside their own portal. Sam wants Monday-morning PDFs produced by a script, not by a person. Lena wants revenue by region as plain numbers for a finance system that has never heard of a viz. Tomás wants a warning before anyone renames a field that forty sheets depend on. Every one of those requests has a developer surface on the Tableau platform, and this module is a map of them plus enough hands-on practice to use the five you will meet most often. You do not need to be a software developer. You need to read a little JavaScript, a little Python and a little JSON, and the lab gives you every file. Everything in the lab runs in a dry-run mode offline, so a missing Cloud site never blocks you."
+  },
+  {
+   "type": "agenda",
+   "items": [
+    "The developer surface: nine doors into one platform",
+    "Dashboard extensions and the Extensions API",
+    "Embedding API v3 and connected apps",
+    "REST, Metadata, VizQL Data Service and Hyper",
+    "Webhooks, choosing the right API, and security",
+    "Lab 5: embed, automate, query, extend"
+   ],
+   "notes": "Six parts in about 65 minutes. Part one is a map: nine APIs and tools, what each is for, and the one idea that ties them together, which is that they all respect the same site permissions. Part two builds a dashboard extension, the only API that runs inside a dashboard. Part three embeds the Executive dashboard in a web page and signs the viewer in silently with a connected app. Part four is the management plane: Python with tableauserverclient for admin chores, GraphQL for lineage, the VizQL Data Service for raw numbers, and a recap of the Hyper API from Module 2. Part five covers webhooks, a decision table and security rules. The lab has six short parts, A to F, each with a dry-run checkpoint that works without a Cloud site."
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "The developer surface",
+   "kicker": "Nine doors into the same site, all guarded by the same permissions",
+   "notes": "Let us start with the map. Tableau Cloud and Tableau Server expose a surprising number of programmable surfaces, and students often confuse them because the names overlap: Embedding API, Extensions API, REST API, Metadata API. The way to keep them apart is to ask where the code runs and what it touches. Code that runs in the viewer's browser, next to or inside a viz, is the embedding and extensions family. Code that runs on a server or your laptop and manages content, users and schedules is the REST family, including the Metadata API and webhooks. Code that touches data without a viz is the VizQL Data Service and the Hyper API. Whatever door you pick, the user or token behind the call sees exactly what that user is allowed to see on the site. There is no API that bypasses permissions."
+  },
+  {
+   "type": "cards",
+   "title": "Surface map (1): in the browser and in the data",
+   "cards": [
+    {
+     "icon": "FaGlobe",
+     "heading": "Embedding API v3",
+     "text": "A <tableau-viz> web component that puts a published viz in any web page, with filters, parameters, events and SSO via connected apps."
+    },
+    {
+     "icon": "FaPuzzlePiece",
+     "heading": "Extensions API",
+     "text": "JavaScript that runs inside a dashboard zone. Reads selected marks, summary data, filters and parameters; can write back to parameters."
+    },
+    {
+     "icon": "FaDatabase",
+     "heading": "VizQL Data Service",
+     "text": "An HTTP API that queries a published data source and returns aggregated rows as JSON. Numbers with no viz. GA on Cloud since 2025."
+    },
+    {
+     "icon": "FaMemory",
+     "heading": "Hyper API",
+     "text": "Create, read and append .hyper extract files from Python, C++, Java or .NET. pantab wraps it for pandas. Covered in Module 2."
+    },
+    {
+     "icon": "FaPlug",
+     "heading": "Connector SDK",
+     "text": "Build a packaged .taco connector over a JDBC or ODBC driver so a database Tableau lacks appears in the Connect pane."
+    }
+   ],
+   "notes": "Five surfaces that sit close to the viewer or close to the data. The Embedding API is the one stakeholders ask for by name: Priya wants the Executive dashboard inside the e-commerce admin portal, and the web component makes that a dozen lines of HTML. The Extensions API is the odd one out because it runs inside the dashboard rather than around it; think of it as a custom zone with JavaScript behind it. The VizQL Data Service is the newest and solves an old problem: finance systems want the certified numbers, not a picture of them. The Hyper API you already used through pantab in Module 2 to build web_sessions.hyper. The Connector SDK is for the platform team, not analysts, and we mention it so you recognise the term; Meridian's SQLite database is a case where a packaged connector would be nicer than generic ODBC."
+  },
+  {
+   "type": "cards",
+   "title": "Surface map (2): the management plane",
+   "cards": [
+    {
+     "icon": "FaServer",
+     "heading": "REST API",
+     "text": "Sign in, publish, download, refresh, users, groups, permissions, schedules, jobs, webhooks. Everything the admin UI does, over HTTP."
+    },
+    {
+     "icon": "FaSitemap",
+     "heading": "Metadata API (GraphQL)",
+     "text": "One endpoint, /api/metadata/graphql. Ask for lineage: fields → data sources → workbooks → sheets. Needs Catalog for full detail."
+    },
+    {
+     "icon": "FaBolt",
+     "heading": "Webhooks",
+     "text": "Tableau calls your URL when an event happens: extract refresh succeeded or failed, workbook created, user deleted and about 20 more."
+    },
+    {
+     "icon": "FaTerminal",
+     "heading": "tabcmd and tableauserverclient",
+     "text": "tabcmd: a shell CLI for exports, refreshes and user imports. tableauserverclient (TSC): the official Python wrapper over REST."
+    }
+   ],
+   "notes": "The management plane. The REST API is the foundation; the admin pages in Tableau Cloud are themselves clients of it, so anything Sam can click, a script can do. Nobody writes raw REST calls for long: tableauserverclient, usually imported as TSC, wraps the sign-in, pagination and XML so that listing workbooks is a for loop. tabcmd is the older command-line tool and is still the quickest way to export a PDF from a batch file. The Metadata API is different in style: it is GraphQL, so you send one query describing the shape of the answer you want and get exactly that shape back. It is the only way to ask lineage questions programmatically. Webhooks invert the direction: instead of your script polling Tableau, Tableau calls you. We will build one that fires when the certified extract finishes refreshing."
+  },
+  {
+   "type": "quiz",
+   "question": "Lena wants the certified revenue-by-region numbers pushed into the finance ledger every morning, as numbers, with no chart. Which surface fits best?",
+   "options": [
+    "Embedding API v3 with the toolbar hidden",
+    "VizQL Data Service query against the published data source",
+    "A dashboard extension that writes to a file",
+    "tabcmd export of the Executive dashboard as PNG"
+   ],
+   "answer": 1,
+   "explanation": "The VizQL Data Service returns aggregated JSON from a published data source without rendering a viz. Embedding and tabcmd produce pictures; an extension only runs while someone has the dashboard open.",
+   "notes": "Give students thirty seconds. The trap options are plausible: people really do scrape the CSV behind a view, or screenshot a dashboard into a ledger. Point out why each fails: the Embedding API gives Lena a chart, not a value she can post; a dashboard extension only runs while a human has the dashboard open in a browser, so it cannot drive a nightly job; tabcmd can export a view's data as CSV, which is closer, but it exports whatever the view shows, so a filter someone saved changes the numbers. The VizQL Data Service queries the governed data source directly, applies its row-level security and returns JSON that a script can validate against the reference numbers and post. In the lab, Part D, you run exactly this query and check it against the five region totals."
+  },
+  {
+   "type": "section",
+   "number": 2,
+   "title": "Dashboard extensions",
+   "kicker": "JavaScript inside a dashboard zone, with the dashboard's data in reach",
+   "notes": "A dashboard extension is a web page that Tableau loads inside a dashboard object, plus a small library that lets the page talk to the dashboard around it. That is the whole idea. The page can read which marks are selected on any worksheet, pull summary or underlying data, read and set filters and parameters, and react to events. Because it is a web page, it can also do things Tableau cannot: write back to a database, call a machine-learning service, draw a chart type Tableau lacks, or show a Meridian-branded form. Extensions are listed on the Extension gallery at exchange.tableau.com, but any team can write one. In the lab you write a tiny one: it shows the count and the sum of Line Total for the bars Tomás selects on a Category chart. Small, but it exercises every moving part."
+  },
+  {
+   "type": "steps",
+   "title": "How an extension comes to life",
+   "steps": [
+    {
+     "heading": "Manifest",
+     "text": "A .trex XML file names the extension, its author and the URL of its web page"
+    },
+    {
+     "heading": "Add to dashboard",
+     "text": "Objects → Extension; pick from the gallery or Access Local Extensions"
+    },
+    {
+     "heading": "Permission prompt",
+     "text": "Tableau shows author, URL and whether it reads full data; the user allows or denies"
+    },
+    {
+     "heading": "Initialize",
+     "text": "The page calls tableau.extensions.initializeAsync() and gets the dashboard object"
+    },
+    {
+     "heading": "Listen and read",
+     "text": "Add a MarkSelectionChanged listener; call getMarksAsync() to read the selection"
+    }
+   ],
+   "notes": "Five steps, and the lab follows them in this order. The manifest is the only file Tableau itself reads; it is a short XML document with the extension's identifier, version, author block, minimum API version and the URL where the page lives. When you drag an Extension object onto a dashboard, Tableau opens a dialog that lists gallery extensions and has a link, Access Local Extensions, that opens a file picker for your .trex. The first time a network extension loads, Tableau shows a dialog naming the author and URL and stating whether the extension can access full data; users must allow it. The page then loads the Extensions API library and calls initializeAsync, which returns a promise; once it resolves, tableau.extensions.dashboardContent.dashboard gives you the worksheets. From there, event listeners and getMarksAsync do the work."
+  },
+  {
+   "type": "code",
+   "title": "The manifest: manifest.trex (abridged)",
+   "language": "xml",
+   "code": "<manifest manifest-version=\"0.1\"\n  xmlns=\"http://www.tableau.com/xml/extension_manifest\">\n  <dashboard-extension id=\"com.meridian.selection-summary\"\n      extension-version=\"0.1.0\">\n    <default-locale>en_US</default-locale><name resource-id=\"name\"/>\n    <author name=\"Meridian Analytics\" email=\"bi@meridian.example\"\n      organization=\"Meridian\" website=\"https://meridian.example\"/>\n    <min-api-version>1.0</min-api-version>\n    <source-location><url>http://localhost:8765</url>\n    </source-location>\n  </dashboard-extension>\n  <resources><resource id=\"name\"><text locale=\"en_US\">\n    Selection Summary</text></resource></resources>\n</manifest>",
+   "explain": [
+    "id must be unique: reverse-domain style",
+    "source-location is the page Tableau loads; http only for localhost",
+    "Add <permissions><permission>full data</permission> to read underlying rows",
+    "The full file in snippets/extension also has the XML declaration and an <icon>"
+   ],
+   "caption": "Validate it as XML before loading; Tableau's error messages for a bad manifest are terse.",
+   "notes": "Read the manifest top to bottom. The manifest-version is the schema version and stays 0.1. The dashboard-extension id is your choice, reverse-domain style, and it must be unique on the site. The name points at a resource so it can be localised; you need at least one locale. The author block is mandatory and is what the permission prompt shows to users, so put a real team address there. min-api-version is the lowest Extensions API version your code needs; 1.0 is fine for marks and events. source-location is the URL Tableau loads into the zone. Tableau requires HTTPS for that URL with one exception: localhost over plain HTTP is allowed in Desktop, which is why the lab serves the page with python3 -m http.server on port 8765. The icon is a base64 PNG shown in the Add Extension dialog; the lab file includes a tiny one."
+  },
+  {
+   "type": "code",
+   "title": "Reading the selection: app.js",
+   "language": "javascript",
+   "code": "const REV = \"SUM(Line Total)\";\ntableau.extensions.initializeAsync().then(() => {\n  const dash = tableau.extensions.dashboardContent.dashboard;\n  const ws = dash.worksheets.find(w => w.name === \"Category bar\");\n  ws.addEventListener(tableau.TableauEventType.MarkSelectionChanged,\n    async e => {\n      const t = (await e.getMarksAsync()).data[0];\n      const i = t.columns.findIndex(c => c.fieldName === REV);\n      const sum = t.data.reduce((acc, r) => acc + r[i].value, 0);\n      document.getElementById(\"count\").textContent = t.data.length;\n      document.getElementById(\"sum\").textContent = sum.toFixed(2);\n    });\n});",
+   "explain": [
+    "initializeAsync() must resolve before anything else",
+    "getMarksAsync() returns a DataTable per worksheet: columns + rows",
+    "Each cell is {value, formattedValue}; fieldName is the pill name",
+    "Select Water Sports + Camping: count 2, sum 27,315,569.76"
+   ],
+   "notes": "Thirteen lines do the whole job. After initialization we find the worksheet by its exact sheet name, which is why the lab insists on naming the sheet Category bar. We register for MarkSelectionChanged; the event object carries getMarksAsync, which returns the selected marks as one DataTable per worksheet. A DataTable has columns, each with a fieldName that matches the pill text, SUM(Line Total) in our case, and data, an array of rows where each cell is an object with value and formattedValue. We find the column index once, sum the numeric values, and write the count and the sum into two span elements. The page is served by Python's http.server, so the whole extension is three files. Notice what we did not need: no permission element, because selected-mark summary data is available to every extension; full data permission is only for getUnderlyingDataAsync."
+  },
+  {
+   "type": "compare",
+   "title": "Sandboxed vs network extensions",
+   "left_heading": "Sandboxed",
+   "right_heading": "Network",
+   "rows": [
+    [
+     "Where it runs",
+     "Hosted by Tableau in a locked-down sandbox",
+     "Any HTTPS server you control (localhost http in Desktop)"
+    ],
+    [
+     "Can it call out?",
+     "No network calls; data stays in the browser",
+     "Yes: can send data to your own services"
+    ],
+    [
+     "Permission prompt",
+     "None; enabled by default on Cloud",
+     "Author, URL and data access shown; user must allow"
+    ],
+    [
+     "Admin control",
+     "Site setting: let users run sandboxed extensions",
+     "Allowlist of URLs; unknown extensions can be blocked"
+    ],
+    [
+     "Gallery",
+     "Most gallery extensions are sandboxed",
+     "Partner and in-house extensions"
+    ],
+    [
+     "Meridian lab",
+     "Not possible: needs Tableau hosting",
+     "Our Selection Summary on localhost:8765"
+    ]
+   ],
+   "notes": "Tableau draws a security line between two kinds of extension. A sandboxed extension is hosted by Tableau and runs in an environment that cannot make network calls, so whatever data it reads stays in the user's browser; that is why site admins generally leave sandboxed extensions enabled and why most gallery extensions are built that way. A network extension is an ordinary web page on a server you choose, and it can send dashboard data anywhere, which is both its power, writeback and external services, and its risk. Tableau therefore shows the permission prompt for network extensions and gives admins an allowlist under the site's Extensions settings, with per-URL choices for full data access and whether to prompt. Sam's policy at Meridian: sandboxed on, unknown network extensions off, our own extension URL allowlisted once it moves from localhost to an HTTPS host."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: a local extension in two minutes",
+   "steps": [
+    "In snippets/extension run python3 -m http.server 8765",
+    "Open Meridian-L3-M04.twbx; new sheet Category bar: Category by SUM(Line Total)",
+    "New dashboard; drag Objects → Extension onto it",
+    "Click Access Local Extensions; choose manifest.trex",
+    "Allow the extension in the prompt",
+    "Ctrl-click Water Sports and Camping on the bar chart",
+    "Read count 2 and sum 27,315,569.76 in the zone"
+   ],
+   "watch_for": [
+    "The zone is blank until the page is served",
+    "Sheet name must be exactly Category bar",
+    "Sum updates on every selection change",
+    "Deselect: count 0, sum 0.00"
+   ],
+   "notes": "This is the live demonstration; students repeat it in Part E of the lab. Start the web server first and show the directory listing in a browser tab so students see it is a plain static site. In Desktop, build the simplest possible bar chart, Category on Rows and Line Total on Columns, and name the sheet exactly Category bar because the JavaScript looks the sheet up by name. Create a dashboard, drag the Extension object from the Objects pane and show the Add an Extension dialog with the gallery on one side and Access Local Extensions at the bottom. Pick the manifest, allow the prompt, and select two bars with Ctrl held. Water Sports plus Camping should read 27,315,569.76, which is 19,838,886.94 plus 7,476,682.82 from the reference numbers. Click away to show the zone return to zero."
+  },
+  {
+   "type": "quiz",
+   "question": "Tomás wants the extension to list the individual order lines behind the selected bars, not just the totals. What must change?",
+   "options": [
+    "Nothing; getMarksAsync already returns underlying rows",
+    "Add <permission>full data</permission> to the manifest and call getUnderlyingTablesAsync",
+    "Convert it to a sandboxed extension",
+    "Switch to the Embedding API"
+   ],
+   "answer": 1,
+   "explanation": "Underlying rows are 'full data'. The manifest must declare that permission, Tableau tells users in the prompt, and the code uses the underlying-data methods instead of the marks summary.",
+   "notes": "The distinction between summary data and full data is the one admins care about. Selected marks and summary data are aggregated to the level of the viz, so an extension cannot leak more than the viewer already sees on screen. Underlying rows are different: a bar for Water Sports hides 21,808 order lines with customer IDs and discounts. Tableau makes that an explicit, declared capability. The manifest adds a permissions block with full data, the permission prompt says so in plain words, and the site allowlist has a separate checkbox for it. Option C is wrong because sandboxing is about network access, not data depth. Option D is wrong because the Embedding API runs outside the dashboard and cannot read another zone's selection."
+  },
+  {
+   "type": "section",
+   "number": 3,
+   "title": "Embedding API v3",
+   "kicker": "The Executive dashboard inside Priya's portal, signed in silently",
+   "notes": "Embedding means showing a Tableau viz inside a web page that is not Tableau: an intranet portal, a customer-facing app, a Confluence page. Version 3 of the Embedding API replaced the old JavaScript API with a web component, a custom HTML tag called tableau-viz, and a modern promise-based JavaScript object behind it. Two problems need solving. The first is layout and interaction: which view, which size, which filters, and how the page reacts when the user clicks a mark. The second is authentication: Priya's portal users have already signed in to the portal and must not see a second Tableau login. Connected apps solve that with a signed token the portal generates. We take them in that order: the tag, then the token."
+  },
+  {
+   "type": "code",
+   "title": "The web component",
+   "language": "html",
+   "code": "<script type=\"module\" src=\"https://SITE/javascripts/api/\ntableau.embedding.3.latest.min.js\"></script>  <!-- one URL -->\n<tableau-viz id=\"viz\" toolbar=\"hidden\" hide-tabs\n  src=\"https://SITE/t/meridian/views/WORKBOOK/Executive\"\n  token=\"eyJhbGciOi...\">\n  <viz-filter field=\"Region\" value=\"West\"></viz-filter>\n</tableau-viz>\n<script type=\"module\">\n  const viz = document.getElementById(\"viz\");\n  viz.addEventListener(\"markselectionchanged\", async e => {\n    const marks = await e.detail.getMarksAsync();\n    console.log(marks.data[0].data.length, \"marks selected\");\n  });\n</script>",
+   "explain": [
+    "Load the library from your own site so versions match",
+    "src is the view URL from Share → Copy Link, without query string",
+    "viz-filter and viz-parameter children set the initial state",
+    "token is a connected-app JWT; omit it for Tableau Public"
+   ],
+   "caption": "SITE is your pod, e.g. 10ax.online.tableau.com; Tableau Public uses public.tableau.com and no token.",
+   "notes": "Fourteen lines of HTML embed a dashboard. The first script loads the Embedding API library from the same Tableau site that hosts the viz; that keeps the library and the server in step across upgrades. The tableau-viz element takes the view URL in src, exactly what Share, Copy Link gives you with the query string removed. Attributes control presentation: toolbar top, bottom or hidden; hide-tabs; width and height; device desktop, tablet or phone. Child elements set initial filters and parameters, so Catherine's West-only page needs one viz-filter line. The token attribute carries the connected-app JWT that signs the viewer in. The second script shows the event model: the element fires DOM events such as firstinteractive, markselectionchanged, filterchanged and parameterchanged, and the event detail gives you the same getMarksAsync you met in extensions. For Tableau Public, change the library and view URLs to public.tableau.com and drop the token."
+  },
+  {
+   "type": "two_column",
+   "title": "Attributes and methods you will actually use",
+   "left": {
+    "heading": "Attributes on <tableau-viz>",
+    "bullets": [
+     "src: view URL; token: connected-app JWT",
+     "toolbar=\"top | bottom | hidden\", hide-tabs",
+     "width, height, device=\"desktop | tablet | phone\"",
+     "<viz-filter field value>, <viz-parameter name value>",
+     "hide-edit-button, disable-url-actions, touch-optimize"
+    ]
+   },
+   "right": {
+    "heading": "Methods and events in JavaScript",
+    "bullets": [
+     "viz.workbook.activeSheet.worksheets (dashboard → sheets)",
+     "sheet.applyFilterAsync(field, values, FilterUpdateType.Replace)",
+     "viz.workbook.changeParameterValueAsync(name, value)",
+     "viz.exportPDFAsync(), exportImageAsync(), exportCrosstabAsync()",
+     "Events: firstinteractive, markselectionchanged, filterchanged"
+    ]
+   },
+   "notes": "The left column is declarative: things you set in HTML and that hold when the page loads. The right column is imperative: things you call after the viz has fired firstinteractive, which is the event that says the viz is ready; calling methods before it rejects the promise. One subtlety that catches everyone: a dashboard is a sheet whose activeSheet has a worksheets collection, and filters are applied per worksheet. So the lab's Region drop-down loops over activeSheet.worksheets and calls applyFilterAsync on each, with FilterUpdateType.Replace so each choice replaces the last. Parameters are workbook-level, so changeParameterValueAsync lives on the workbook object. Export methods trigger the same dialogs the toolbar would, which lets you hide the toolbar and provide your own branded buttons. Everything here is documented on help.tableau.com under Embedding API v3; keep that page open while you code."
+  },
+  {
+   "type": "compare",
+   "title": "Connected apps: direct trust vs OAuth 2.0 trust",
+   "left_heading": "Direct trust (JWT)",
+   "right_heading": "OAuth 2.0 trust",
+   "rows": [
+    [
+     "Who signs the token",
+     "Your server, with the connected app's secret (HS256)",
+     "Your identity provider (external authorization server)"
+    ],
+    [
+     "Setup on Tableau Cloud",
+     "Settings → Connected Apps → New: client ID, secret ID, secret",
+     "Register the authorization server's issuer URL and JWKS"
+    ],
+    [
+     "Token lifetime",
+     "exp at most 10 minutes; jti must be unique",
+     "Set by the IdP; same Tableau limits apply"
+    ],
+    [
+     "Best for",
+     "Portals you build; scripts; the lab",
+     "Enterprises already on Okta, Entra, Auth0"
+    ],
+    [
+     "Secret handling",
+     "Secret lives on your server only; rotate (2 secrets allowed)",
+     "No Tableau secret; keys managed by the IdP"
+    ],
+    [
+     "Also usable for",
+     "REST API sign-in with a JWT, scoped by scp",
+     "REST API sign-in too"
+    ]
+   ],
+   "notes": "A connected app is a trust relationship between Tableau and an application you own. With direct trust, Sam creates the connected app in Tableau Cloud under Settings, Connected Apps, and Tableau hands back a client ID, a secret ID and a secret value. Your server uses the secret to sign a short JSON Web Token that names the user; Tableau verifies the signature and signs that user in for the embedded viz. No password, no second login screen, and the user still sees only what their site permissions allow, including row-level security. With OAuth 2.0 trust, the token is issued by your identity provider instead, so no Tableau secret exists; Tableau fetches the provider's public keys to verify. Both produce a JWT with the same claims. The lab uses direct trust because it needs no identity provider. The same token can sign in to the REST API, with scopes limiting what it may do."
+  },
+  {
+   "type": "code",
+   "title": "Minting the JWT in Python",
+   "language": "python",
+   "code": "import jwt, uuid, datetime as dt   # pip install PyJWT\nCLIENT_ID, SECRET_ID, SECRET = \"...\", \"...\", \"...\"\nnow = dt.datetime.now(dt.timezone.utc)\ntoken = jwt.encode(\n    {\"iss\": CLIENT_ID,            # connected app client ID\n     \"sub\": \"catherine.king@meridianoutfitters.example\",\n     \"aud\": \"tableau\",\n     \"jti\": str(uuid.uuid4()),    # unique per token\n     \"exp\": now + dt.timedelta(minutes=5),  # 10 min max\n     \"scp\": [\"tableau:views:embed\"]},\n    SECRET, algorithm=\"HS256\",\n    headers={\"kid\": SECRET_ID, \"iss\": CLIENT_ID})\nprint(token)   # paste into token=\"...\" or inject server-side",
+   "explain": [
+    "iss and kid identify the app and which secret signed it",
+    "sub is the Tableau username; RLS applies to that user",
+    "scp lists scopes: views:embed, metrics:embed, or REST scopes",
+    "Mint on the server per page load; never ship the secret to the browser"
+   ],
+   "notes": "This is snippets/embed/make_jwt.py minus argument parsing. The header carries kid, the secret ID, so Tableau knows which of the app's two possible secrets verified the signature, and iss, the client ID. The payload repeats iss, names the user in sub, sets the audience to the literal string tableau, gives a unique jti so a captured token cannot be replayed, and sets exp. Ten minutes is the maximum Tableau accepts; five is a sensible default because the token is only used once, at viz load. scp is the list of scopes: tableau:views:embed for vizzes, tableau:metrics:embed for Pulse, and REST scopes such as tableau:content:read if the same app signs in to the REST API. The user in sub must exist on the site, unless the connected app is configured to create users. The secret never goes to the browser; your portal mints the token on the server and writes it into the page."
+  },
+  {
+   "type": "bullets",
+   "title": "Limits and gotchas",
+   "bullets": [
+    "Connected apps need the embedding domain on the app's domain allowlist",
+    "The viewer in sub must exist on the site with a licence (Viewer is enough)",
+    "One token per viz load; a reused jti or an old exp gives an auth error",
+    "Tableau Public: embeds fine, filters and events work, no connected apps",
+    "Row-level security follows sub, so the portal must assert the real user",
+    "Third-party cookie blocking: use connected apps, not session cookies"
+   ],
+   "callout": {
+    "heading": "Checkpoint for Part A",
+    "text": "The embed page opens the Executive dashboard, the Region drop-down filters every sheet, and the console logs mark selections.",
+    "icon": "FaCheck"
+   },
+   "notes": "Six things that break embeds in practice. The domain allowlist on the connected app must include the host serving the page, including localhost during development; a mismatch gives a blank frame with an error about the domain. The user named in sub must exist on the site and hold a licence; Viewer is enough to see a published dashboard. Tokens are single-use and short-lived, so a page that caches one will work for a few minutes and then fail. Tableau Public supports Embedding API v3 fully for display, filters and events, which is why it is the lab fallback, but it has no users and therefore no connected apps or row-level security. Because RLS keys off the user in sub, a portal that puts a shared service account there would show everyone the CEO's view; always assert the real signed-in user. Finally, embedding with ordinary Tableau session cookies fails in browsers that block third-party cookies, which is most of them; connected apps avoid cookies entirely."
+  },
+  {
+   "type": "quiz",
+   "question": "Catherine opens Priya's portal and sees every region's revenue in the embedded Executive dashboard, although the published data source has row-level security. What is the most likely cause?",
+   "options": [
+    "Embedding ignores row-level security",
+    "The portal mints the JWT with a shared service account in sub",
+    "The toolbar is hidden so the filters do not apply",
+    "The token exp was set to 15 minutes"
+   ],
+   "answer": 1,
+   "explanation": "RLS is evaluated for the user named in the token's sub claim. If every viewer is asserted as the same account, everyone gets that account's rows. Embedding respects RLS; a 15-minute exp would fail outright, not over-share.",
+   "notes": "A realistic failure. Embedding never bypasses row-level security; the viz is rendered by Tableau for whichever user the token names. The usual mistake is a portal that generates one token for a generic analytics account because it is easier than looking up the viewer's Tableau username. The fix is to map the portal identity to the Tableau username at token time; most sites use the email address as the username so this is a one-line change. Option A is false. Option C confuses toolbar visibility with filtering. Option D would produce an authentication error, since ten minutes is the maximum, and a failed embed shows nothing rather than too much. In the lab, Part A, make_jwt.py takes the user as an argument so you can mint tokens for Catherine and for Luis and watch the dashboard change."
+  },
+  {
+   "type": "section",
+   "number": 4,
+   "title": "REST, Metadata, VizQL Data Service and Hyper",
+   "kicker": "The management plane in Python",
+   "notes": "Now the scripts. Everything in this section runs on your laptop or a scheduler, authenticates with a personal access token, and talks to the site over HTTPS. We use tableauserverclient for the REST API because it hides pagination and XML; we use plain requests for the Metadata API and the VizQL Data Service because they are single JSON endpoints and a wrapper would obscure what is happening. Sam's wish list for the lab: list what is in Prod, produce the Executive PDF, refresh the certified extract on demand, add a new hire to the viewers group, and print who can do what in a project. Then Tomás's question for the Metadata API: what is downstream of the certified source, and which calculations use Line Total. Then Lena's numbers through the VizQL Data Service. And a recap of Hyper."
+  },
+  {
+   "type": "code",
+   "title": "tableauserverclient: sign in, list, download",
+   "language": "python",
+   "code": "import tableauserverclient as TSC\nauth = TSC.PersonalAccessTokenAuth(\"automation\", PAT_SECRET,\n                                   site_id=\"meridian\")\nserver = TSC.Server(\"https://10ax.online.tableau.com\",\n                    use_server_version=True)\nwith server.auth.sign_in(auth):\n    prod = [wb for wb in TSC.Pager(server.workbooks)\n            if wb.project_name == \"Prod\"]\n    for wb in prod:\n        print(wb.name, wb.id, wb.updated_at)\n    exec_wb = next(w for w in prod\n                   if w.name == \"Meridian Executive Analytics\")\n    server.workbooks.populate_pdf(exec_wb)\n    open(\"executive.pdf\", \"wb\").write(exec_wb.pdf)",
+   "explain": [
+    "site_id is the site's content URL, the part after /t/ in links",
+    "TSC.Pager walks every page of results for you",
+    "populate_pdf on a workbook renders all its views; use views.populate_pdf for one",
+    "The with block signs out even if an exception is raised"
+   ],
+   "notes": "The pattern every TSC script shares. PersonalAccessTokenAuth takes the token name and secret and the site's content URL, which is the segment after /t/ in any link to the site; for the default site on Server it is an empty string. TSC.Server takes the pod URL and use_server_version so the client speaks the newest REST version the server supports. sign_in as a context manager gives you a session and signs out at the end. TSC.Pager wraps any list endpoint and yields items across pages, so filtering by project is a comprehension; for very large sites you would push the filter server-side with RequestOptions, which the lab shows as a stretch. populate_pdf fetches the rendered PDF into the item's pdf attribute as bytes; PDFRequestOptions sets page size and orientation. A workbook PDF includes every view, so for just the Executive dashboard use server.views.populate_pdf on that view."
+  },
+  {
+   "type": "code",
+   "title": "Refresh, groups, permissions",
+   "language": "python",
+   "code": "with server.auth.sign_in(auth):\n    ds = next(d for d in TSC.Pager(server.datasources)\n              if d.name == \"Meridian Sales (Certified)\")\n    job = server.datasources.refresh(ds)         # returns a JobItem\n    group = next(g for g in TSC.Pager(server.groups)\n                 if g.name == \"Meridian Viewers\")\n    user = server.users.add(TSC.UserItem(\n        \"priya.natarajan@meridianoutfitters.example\", \"Viewer\"))\n    server.groups.add_user(group, user.id)\n    proj = next(p for p in TSC.Pager(server.projects)\n                if p.name == \"Prod\")\n    server.projects.populate_permissions(proj)\n    for rule in proj.permissions:\n        print(rule.grantee.tag_name, rule.capabilities)",
+   "explain": [
+    "refresh() is asynchronous; server.jobs.wait_for_job(job) blocks until it finishes",
+    "users.add fails if the user exists: look them up first in real scripts",
+    "A PermissionsRule has a grantee (user or group) and a capabilities dict",
+    "Workbook and data source permissions have the same populate_permissions call"
+   ],
+   "notes": "Four admin chores in fourteen lines. Refreshing an extract returns a JobItem immediately; the refresh runs on the site's backgrounders, and wait_for_job polls until it completes or fails, which is what you want in a pipeline. Adding a user to a group takes the GroupItem and the user's id; if Priya already has an account, users.add raises a conflict, so production scripts search first and the lab's dry-run shows that branch. Permissions are read with populate_permissions on a project, workbook or data source item; the result is a list of rules, each with a grantee, which is a UserItem or GroupItem, and a capabilities dictionary mapping names such as Read, Write, ExportData to Allow or Deny. Printing that list for Prod is the quickest way to audit Sam's locked project and matches what you built in Level 2 Module 11. Every one of these calls needs a site role that may do the thing: Site Administrator Explorer for user management."
+  },
+  {
+   "type": "code",
+   "title": "Metadata API: everything downstream of the certified source",
+   "language": "graphql",
+   "code": "query DownstreamOfCertified {\n  publishedDatasources(filter: {name: \"Meridian Sales (Certified)\"}) {\n    name\n    isCertified\n    downstreamWorkbooks {\n      name\n      projectName\n      owner { username }\n      sheets { name }\n    }\n    downstreamDashboards { name }\n  }\n}",
+   "explain": [
+    "POST the query as JSON to https://SITE/api/metadata/graphql",
+    "Header X-Tableau-Auth carries a REST sign-in token",
+    "The answer has exactly the shape you asked for",
+    "Catalog (Data Management) adds descriptions, warnings, database columns"
+   ],
+   "notes": "GraphQL in one slide. There is one endpoint, /api/metadata/graphql, and you POST a JSON body with a query string. Authentication is the same token a REST sign-in returns, passed in the X-Tableau-Auth header, so the lab script signs in with the PAT first. The query names a root type, publishedDatasources, filters it by name, then lists the fields you want back, nesting into related objects. downstreamWorkbooks is lineage: every workbook that connects to this source, with its project, owner and sheets. The response mirrors the query, so a script can walk it without guessing. Without the Data Management add-on you still get workbooks, sheets, fields and calculations; Catalog adds database tables and columns, descriptions and data quality warnings. In Tableau Cloud the Metadata API is on by default; on Server an admin enables it with tsm."
+  },
+  {
+   "type": "code",
+   "title": "Metadata API: which calculations use Line Total?",
+   "language": "graphql",
+   "code": "query CalcsUsingLineTotal {\n  columnFields(filter: {name: \"Line Total\"}) {\n    name\n    datasource { name }\n    referencedByCalculations {\n      name\n      formula\n      datasource { name }\n    }\n  }\n}",
+   "explain": [
+    "columnFields are fields that map to a source column",
+    "referencedByCalculations follows the reverse edge: calc → column",
+    "Filter by name matches the display name, so it finds every data source with that field",
+    "Impact analysis before Tomás renames anything"
+   ],
+   "notes": "The second query answers the question lineage was invented for: if Tomás renames or retypes Line Total in the certified source, what breaks? columnFields returns every field whose value comes straight from a column, filtered by display name. For each we ask which data source it belongs to and follow referencedByCalculations to the calculated fields whose formula mentions it, returning their names and formulas. Expect the Level 2 and 3 calculations to appear: Revenue, Margin, Margin %, Discount Amount, the LOD cohort calculations, the Module 4 scaffold fields. Because a workbook can embed its own copy of a data source, the same column may appear several times with different datasource names; the lab script groups the response by data source so the picture is readable. The dry-run mode returns a canned response in exactly the API's shape so you can practise the parsing offline."
+  },
+  {
+   "type": "code",
+   "title": "VizQL Data Service: numbers without a viz",
+   "language": "json",
+   "code": "POST https://SITE/api/v1/vizql-data-service/query-datasource\nX-Tableau-Auth: <REST sign-in token>\n\n{\n  \"datasource\": { \"datasourceLuid\": \"4f1b...certified-source-luid\" },\n  \"query\": {\n    \"fields\": [\n      { \"fieldCaption\": \"Region\" },\n      { \"fieldCaption\": \"Line Total\", \"function\": \"SUM\",\n        \"fieldAlias\": \"Revenue\", \"sortDirection\": \"DESC\" }\n    ]\n  }\n}",
+   "explain": [
+    "datasourceLuid comes from REST: server.datasources list",
+    "fieldCaption is the display name; function aggregates; filters are optional",
+    "Response: data: [{Region: Online, Revenue: 21886208.83}, ...]",
+    "read-metadata on the same path lists the fields you may query"
+   ],
+   "caption": "Expected: Online 21,886,208.83 · West 9,223,765.26 · East 8,720,854.58 · Central 6,130,369.16 · Mountain 4,652,022.13",
+   "notes": "The VizQL Data Service, VDS for short, is the newest surface here and became generally available on Tableau Cloud in 2025, with Tableau Server following in 2025.1. The idea: the same query engine that renders a viz can answer a query posed as JSON. You identify the published data source by its LUID, which you get from the REST API, and describe the fields you want: dimensions by caption, measures by caption plus an aggregation function, optional aliases, sorting and filters. The response is a data array of row objects, which is trivial to load into pandas or post to a finance system. Row-level security and data source filters still apply for the signed-in user, which is the governance win over exporting CSVs. The expected answer for Meridian is the five region totals from REFERENCE_NUMBERS, which sum to 50,613,219.96. A second endpoint, read-metadata, lists the queryable fields with their types."
+  },
+  {
+   "type": "cards",
+   "title": "Hyper API recap: extracts without Tableau",
+   "cards": [
+    {
+     "icon": "FaMemory",
+     "heading": "What it is",
+     "text": "A library (Python, C++, Java, .NET) that starts a Hyper process and lets you create, query and append .hyper files with SQL."
+    },
+    {
+     "icon": "FaCode",
+     "heading": "pantab",
+     "text": "frame_to_hyper and frame_from_hyper move pandas DataFrames in and out. Module 2 built web_sessions.hyper this way."
+    },
+    {
+     "icon": "FaRocket",
+     "heading": "Then publish",
+     "text": "server.datasources.publish(DatasourceItem(project_id), 'file.hyper', mode) via TSC, or append to a published extract."
+    },
+    {
+     "icon": "FaBalanceScale",
+     "heading": "When",
+     "text": "Sources Tableau cannot connect to, pre-aggregation outside Tableau, millions of rows from a pipeline. Not for small CSVs."
+    }
+   ],
+   "notes": "A short recap because Module 2 did the hands-on work. The Hyper API is the engine behind extracts, exposed as a library: your program starts a Hyper process, opens a connection and runs SQL, including COPY from CSV and Parquet, INSERT, and queries against existing extracts. pantab wraps it so a DataFrame becomes a .hyper in one call, which is what build_hyper.py did for web_sessions. The reason it belongs in this module is the hand-off to the REST API: once you have a .hyper, tableauserverclient publishes it as a data source into a project, with Overwrite or Append mode, and from that point it refreshes and governs like any other extract. Combined with webhooks, you get a pipeline: your job writes the file, publishes it, and Tableau tells you when downstream workbooks are fresh. Keep it for large or unusual sources; a 300,000-row CSV does not need it."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: the admin script in dry-run and for real",
+   "steps": [
+    "python3 -I snippets/tsc_admin.py --dry-run: canned Prod workbooks print",
+    "Show the sample out/ files it writes: workbooks.json, permissions.json",
+    "Export TABLEAU_SERVER, TABLEAU_SITE, TABLEAU_PAT_NAME, TABLEAU_PAT_SECRET",
+    "Run without --dry-run: real workbook list for Prod",
+    "Open out/executive.pdf",
+    "Check the refresh job in the site's Jobs page"
+   ],
+   "watch_for": [
+    "Dry-run never opens a network connection",
+    "PAT secret comes from the environment, never from the file",
+    "The refresh job status moves from Pending to Success",
+    "A 403 means the service account's site role is too low"
+   ],
+   "notes": "Run the script twice. First with dry-run, where it prints the requests it would make and writes sample outputs from canned JSON, so students can see the shape of every result before they have a site. Then export the four environment variables and run it for real against your trial site; the Prod project must exist from Module 1 and the Executive workbook from the Level 2 capstone. Open the PDF so students see it is the genuine rendering. Then switch to Tableau Cloud and show the Jobs page under the site's Tasks area, where the extract refresh you just requested appears with its status. Point out the failure modes: a 401 is a wrong or expired PAT; a 403 on users or groups means the account is not a site administrator; a 404 on the data source means the name differs by a character. Students repeat this as Part B."
+  },
+  {
+   "type": "section",
+   "number": 5,
+   "title": "Webhooks, choosing, security",
+   "kicker": "Let Tableau call you, pick the right door, and keep the keys safe",
+   "notes": "Three closing topics. Webhooks turn the REST relationship around: rather than a script asking every five minutes whether the certified extract has refreshed, Tableau sends an HTTP POST to a URL you own the moment it does, and your receiver runs the next step, which at Meridian is producing Dana's Monday PDF. Then a decision table, because the most common mistake with this module is reaching for the wrong API: an extension when you wanted an embed, REST polling when you wanted a webhook, a CSV export when you wanted the VizQL Data Service. And security, because today you created three kinds of secret, a personal access token, a connected app secret and a webhook URL, and each has rules."
+  },
+  {
+   "type": "diagram_flow",
+   "title": "Webhook: refresh succeeded → Monday PDF",
+   "boxes": [
+    {
+     "icon": "FaSyncAlt",
+     "label": "Extract refresh",
+     "text": "Meridian Sales (Certified), 06:00 schedule"
+    },
+    {
+     "icon": "FaBolt",
+     "label": "Event",
+     "text": "DatasourceRefreshSucceeded"
+    },
+    {
+     "icon": "FaCloud",
+     "label": "Tableau POSTs",
+     "text": "JSON payload to your receiver URL"
+    },
+    {
+     "icon": "FaServer",
+     "label": "Receiver",
+     "text": "Verifies, then calls TSC populate_pdf"
+    },
+    {
+     "icon": "FaFileAlt",
+     "label": "Deliver",
+     "text": "executive.pdf to Dana"
+    }
+   ],
+   "caption": "No polling. If the refresh fails, DatasourceRefreshFailed can page Sam instead.",
+   "notes": "Follow the arrows. The certified extract refreshes on its schedule at six in the morning. When the backgrounder finishes, Tableau looks for webhooks subscribed to DatasourceRefreshSucceeded on this site and sends each one an HTTP POST with a small JSON body: the resource type, the event name, the data source's name and LUID, the site LUID and a timestamp. Your receiver, a tiny web service, acknowledges quickly with a 2xx, checks that the resource LUID is the one it expects, and then runs the TSC code from earlier to render the Executive PDF and deliver it. Tableau expects a fast response; do the slow work after acknowledging. If deliveries keep failing, Tableau disables the webhook after a few consecutive failures, so monitor it. A second webhook on DatasourceRefreshFailed is the natural alert for Sam. Webhooks are created through the REST API, and the lab's webhook.py does that with a dry-run first."
+  },
+  {
+   "type": "code",
+   "title": "Creating a webhook and what Tableau sends",
+   "language": "json",
+   "code": "POST /api/{version}/sites/{site-id}/webhooks      <- create, once\n{ \"webhook\": { \"name\": \"meridian-refresh-ok\",\n    \"event\": \"DatasourceRefreshSucceeded\",\n    \"webhook-destination\": { \"webhook-destination-http\": {\n      \"method\": \"POST\",\n      \"url\": \"https://hooks.meridian.example/tableau/7f3a9c\" } } } }\n\nTableau -> your receiver, each time the event fires:\n{ \"resource\": \"DATASOURCE\",\n  \"event_type\": \"DatasourceRefreshSucceeded\",\n  \"resource_name\": \"Meridian Sales (Certified)\",\n  \"resource_luid\": \"4f1b...\", \"site_luid\": \"a9c2...\",\n  \"created_at\": \"2026-11-17T06:02:11.000Z\" }",
+   "explain": [
+    "Events: Datasource/Workbook Refresh Started, Succeeded, Failed; Created, Updated, Deleted; User Deleted; Label changes",
+    "The payload says what happened, not the data; fetch details via REST",
+    "The destination must be HTTPS and reachable from Tableau Cloud",
+    "Put a random path segment in the URL and check resource_luid on receipt"
+   ],
+   "notes": "Top half: the one-time REST call that registers the webhook, which the lab's webhook.py sends for you; it needs a site administrator role. You give it a name, the event, and the destination URL. Bottom half: the payload Tableau delivers each time. Notice how little is in it: it identifies the resource and the event and gives a timestamp; it does not carry the data or the job details. Your receiver therefore uses resource_luid to decide whether this is the event it cares about and then calls the REST API for anything more. The destination must be HTTPS and publicly reachable, which is why local development uses a tunnelling tool or a cloud function; the lab describes the receiver rather than deploying one. Because anyone who knows the URL could post fake events, treat the URL as a secret with a random segment, and verify by re-reading the data source's last refresh time via REST before acting."
+  },
+  {
+   "type": "table",
+   "title": "When to use which",
+   "headers": [
+    "You need to",
+    "Use",
+    "Not"
+   ],
+   "rows": [
+    [
+     "Show a viz inside our portal with SSO",
+     "Embedding API v3 + connected app",
+     "An iframe of the share link"
+    ],
+    [
+     "React to marks inside a dashboard",
+     "Extensions API",
+     "Embedding (runs outside the dashboard)"
+    ],
+    [
+     "Nightly admin chores: refresh, PDF, users",
+     "REST via tableauserverclient or tabcmd",
+     "Clicking through the UI"
+    ],
+    [
+     "Know what breaks if a field changes",
+     "Metadata API (GraphQL)",
+     "REST (no lineage)"
+    ],
+    [
+     "Governed numbers, no chart",
+     "VizQL Data Service",
+     "Scraping view CSV exports"
+    ],
+    [
+     "Build or append an extract from a pipeline",
+     "Hyper API / pantab, then publish",
+     "Re-uploading CSVs"
+    ],
+    [
+     "Run something when a refresh finishes",
+     "Webhooks",
+     "Polling the jobs endpoint"
+    ],
+    [
+     "Connect a database Tableau lacks",
+     "Connector SDK (.taco)",
+     "Fragile generic ODBC"
+    ],
+    [
+     "One-off export from a shell script",
+     "tabcmd",
+     "Writing Python for one line"
+    ]
+   ],
+   "caption": "Rule of thumb: inside a dashboard → Extensions; around a viz → Embedding; no viz → REST, Metadata, VDS.",
+   "notes": "Pin this table above your desk. Read down the first column as the question a stakeholder asks, and the second column as the answer. The third column is the thing people do instead and regret. An iframe of the share link works until the browser blocks third-party cookies or the user hits a login screen. Polling the jobs endpoint every minute works until Sam asks why the API logs are full. Scraping the CSV behind a view works until someone saves a custom view. The caption gives the shortcut: if the code must live inside the dashboard and see its selections, it is an extension; if it wraps a viz in a page, it is embedding; if there is no viz at all, it is one of the server-side APIs, and the choice among them is lineage, numbers or management. tabcmd remains the right tool for a one-line export in a batch job, because a Python environment is overkill there."
+  },
+  {
+   "type": "cards",
+   "title": "Security rules for the keys you made today",
+   "cards": [
+    {
+     "icon": "FaKey",
+     "heading": "Personal access tokens",
+     "text": "Personal, expire after inactivity, revocable in My Account Settings. One token per automation. Environment variables or a vault, never git."
+    },
+    {
+     "icon": "FaLock",
+     "heading": "Connected app secrets",
+     "text": "Two active secrets so you can rotate. Tokens expire in 10 minutes or less with a unique jti. The secret stays on your server."
+    },
+    {
+     "icon": "FaUserShield",
+     "heading": "Least privilege",
+     "text": "A dedicated service account at the lowest site role that works. Scope JWTs with scp; grant project permissions to groups, not users."
+    },
+    {
+     "icon": "FaShieldAlt",
+     "heading": "Domain allowlist",
+     "text": "Connected app: list the hosts allowed to embed. Site Extensions settings: allowlist network extension URLs. HTTPS everywhere but localhost."
+    },
+    {
+     "icon": "FaEye",
+     "heading": "Audit and verify",
+     "text": "Webhook URLs are secrets too. Verify events via REST before acting. Review the activity log and Admin Insights for API sign-ins."
+    }
+   ],
+   "notes": "Five rules. A personal access token is tied to the person who made it and inherits their permissions, so when that person leaves, every automation using their token stops; Sam's answer is a service account that owns the tokens. Tokens expire after fifteen days of inactivity by default and have a maximum lifetime set by the site, so build renewal into your calendar. Connected app secrets are the keys to signing anyone in; Tableau allows two at once precisely so you can add a new one, deploy, then delete the old. Least privilege means the automation account is an Explorer that can publish if all it does is refresh and export, and only climbs to Site Administrator Explorer if it manages users. Domain allowlists stop a stolen token being useful from another site, and the extensions allowlist stops unknown pages reading dashboard data. Finally, verify: a webhook payload is a hint, the REST API is the truth."
+  },
+  {
+   "type": "quiz",
+   "question": "A colleague pastes a personal access token into the embed page's JavaScript so the viz loads without a login. What is the best objection?",
+   "options": [
+    "PATs cannot be used from a browser, so it will not work anyway",
+    "Anyone who views the page source now holds a credential with that person's full site permissions; embeds must use a short-lived connected-app JWT minted server-side",
+    "It works, but the viz will be slower",
+    "It is fine as long as the token is for a Viewer account"
+   ],
+   "answer": 1,
+   "explanation": "A PAT is a long-lived credential for server-side REST calls. Shipping it to the browser exposes it to every visitor. Embedding authenticates with a connected-app JWT that lives ten minutes and names one user.",
+   "notes": "Close with the mistake that matters most. A personal access token is a long-lived secret that, through the REST API, can do anything its owner can do: download every workbook, add users, delete content. Putting it in a web page hands it to every visitor and to every proxy and cache between them. Even the Viewer-account variant in option D leaks the ability to download the data behind every view the account can see. The correct design is the one from section three: the server holds the connected app secret, mints a JWT good for a few minutes for the specific viewer, and writes only that JWT into the page. Option A is partly true in that a PAT does not authenticate the tableau-viz element, but the real objection is exposure, not failure. Students sometimes argue the page is internal; remind them that internal pages get saved, forwarded and screenshotted."
+  },
+  {
+   "type": "lab",
+   "title": "Lab 5: embed, automate, query, extend",
+   "summary": "Six short parts, every script with an offline --dry-run: embed the Executive dashboard with a filter and an event, mint a connected-app JWT, run admin chores with tableauserverclient, query lineage with GraphQL, pull region revenue from the VizQL Data Service, build the Selection Summary extension and register a refresh webhook.",
+   "tasks": [
+    "A: embed/index.html with <tableau-viz>, Region filter, selection log; make_jwt.py",
+    "B: tsc_admin.py: list Prod workbooks, PDF, refresh, add Priya to Meridian Viewers, permissions",
+    "C: metadata_query.py: downstream of the certified source; calcs using Line Total",
+    "D: vds_query.py: revenue by region = the five reference values",
+    "E: extension/: manifest.trex + app.js; Water Sports + Camping = 27,315,569.76",
+    "F: webhook.py for DatasourceRefreshSucceeded; describe the receiver"
+   ],
+   "duration": "90 min",
+   "deliverable": "snippets/ scripts run in --dry-run; Meridian-L3-M05.twbx with the extension dashboard",
+   "files": "tableau/level-3/module-05-extensions-embedding-apis/snippets/",
+   "notes": "Hand-off to the lab. Every Python script accepts --dry-run and runs with no network and no Tableau site: it prints the requests it would send and writes sample outputs you can compare to the samples in the lab. Run them with python3 -I so that nothing in the current directory is imported by accident. Students with a Tableau Cloud trial site then set four environment variables and run the same scripts for real. The embed page has a Tableau Public fallback for students without a site: publish the Level 2 capstone to Public and paste the URL. The extension part needs only Tableau Desktop and Python's built-in web server. The webhook part registers the webhook in dry-run and describes the receiver rather than deploying one, because a public HTTPS endpoint is outside the lab's scope. Checkpoints are the reference numbers and the sample outputs."
+  },
+  {
+   "type": "summary",
+   "bullets": [
+    "Nine surfaces, one rule: every call sees what its user may see",
+    "Extensions run inside a dashboard; the manifest and permission prompt govern them",
+    "Embedding API v3 is a web component; connected apps mint 10-minute JWTs per viewer",
+    "tableauserverclient makes REST chores a for loop; GraphQL answers lineage",
+    "VizQL Data Service returns governed numbers with no viz; webhooks replace polling",
+    "Secrets stay server-side: PATs in the environment, app secrets rotated, URLs random"
+   ],
+   "notes": "Six takeaways. The developer surface is wide but coherent: whatever door you open, Tableau evaluates permissions and row-level security for the user behind the call. Extensions are the only code that lives inside a dashboard and they are governed by a manifest you write and a prompt the user sees. Embedding is now a web component plus a signed token; the token is short-lived and names the real viewer. The REST API through tableauserverclient automates the admin UI, and the Metadata API's GraphQL endpoint answers impact questions nothing else can. The VizQL Data Service gives systems the certified numbers directly, and webhooks let Tableau start your pipeline instead of your pipeline watching Tableau. And none of it is safe if the secrets leak: tokens in environment variables, connected app secrets on the server, webhook URLs treated as passwords. Module 6 moves to Pulse and AI, where the metrics you define can also be embedded with the same connected app."
+  },
+  {
+   "type": "resources",
+   "links": [
+    {
+     "label": "Tableau Developer Platform (all APIs)",
+     "url": "https://help.tableau.com/current/api/"
+    },
+    {
+     "label": "Embedding API v3 reference",
+     "url": "https://help.tableau.com/current/api/embedding_api/en-us/index.html"
+    },
+    {
+     "label": "Extensions API (GitHub, samples, tableau.extensions.1.latest.js)",
+     "url": "https://github.com/tableau/extensions-api"
+    },
+    {
+     "label": "tableauserverclient documentation",
+     "url": "https://tableau.github.io/server-client-python/"
+    },
+    {
+     "label": "Metadata API and VizQL Data Service",
+     "url": "https://help.tableau.com/current/api/metadata_api/en-us/index.html"
+    },
+    {
+     "label": "Connected apps (direct trust)",
+     "url": "https://help.tableau.com/current/online/en-us/connected_apps.htm"
+    }
+   ],
+   "notes": "Six links, all on the official developer platform or Tableau's GitHub. The developer platform page is the index for every API in today's map and is where new versions are announced. The Embedding API reference has the full attribute and event list for tableau-viz, including the ones we skipped. The extensions-api repository on GitHub holds the manifest schema, the library file you load from a CDN or copy locally, and a dozen sample extensions you can read for patterns; the DataSummary sample is the grown-up version of our Selection Summary. The tableauserverclient site documents every endpoint wrapper with examples. The Metadata API page includes the schema explorer, GraphiQL, which is the best way to discover field names before writing a query; the VizQL Data Service documentation sits alongside it. Finally, the connected apps page walks through creating one and lists the JWT claims precisely."
+  },
+  {
+   "type": "closing",
+   "title": "Next: Module 6",
+   "text": "Tableau Pulse and AI: metric definitions with goals from Targets, insights and digests, Tableau Agent for authoring, Explain Data, and validating AI output against the reference numbers.",
+   "notes": "That is Module 5. You have embedded a dashboard, signed a viewer in without a password, scripted a week of admin chores, asked the platform what depends on what, pulled governed numbers with no chart, built an extension and arranged for Tableau to call you. Next module we move to Tableau Pulse and the AI features: defining metrics for Revenue, Margin percent, Orders, Online share and Return rate with goals from the Targets table, configuring digests, letting Tableau Agent build charts for review, running Explain Data on the Water Sports anomaly, and most importantly checking every AI-generated number against REFERENCE_NUMBERS. Before then, finish Lab 5 and keep your snippets folder: the capstone in Module 10 reuses the embed page and the admin script as its delivery and automation components."
+  }
+ ]
+}

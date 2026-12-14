@@ -1,0 +1,752 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 3,
+  "module": 2,
+  "title": "Advanced Prep and automation",
+  "subtitle": "Conductor, parameters, incremental refresh, script steps and Python around Prep",
+  "icon": "FaCogs",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 2 of Level 3. In Level 2 you built the meridian_clean flow by hand and ran it from your laptop. That is where most Prep work starts, and where most of it should not stay. Today we turn that flow into a production asset: one that runs on a schedule in Tableau Cloud, adapts to new folders and years through parameters, loads only the new month of sales instead of all 169,502 rows, survives a file whose columns changed, and calls Python to score customers. Then we step outside Prep and use Python directly, with pantab for Hyper files and tableauserverclient for publishing. The module sits between Module 1, where you published the certified Meridian Sales source, and Module 3 on design systems, which will consume what we publish today. Have the Level 2 flow file to hand; the lab opens it."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Prep in production: Conductor, schedules, linked tasks, alerts",
+        "Flows that adapt: parameters, incremental refresh, wildcard unions",
+        "Extending Prep: script steps, database outputs, promotion, performance",
+        "Python around Prep: Hyper API, pantab, tableauserverclient",
+        "Monitoring and failure handling",
+        "Lab 2: the Meridian production flow"
+      ],
+      "notes": "Four lecture sections of roughly fifteen minutes each, then the lab. Section one is about operating a flow on Tableau Cloud with Prep Conductor: publishing, scheduling, chaining flows with linked tasks, reading run history and getting alerts. Section two makes the flow itself smarter: parameters so one flow works in Dev and Prod, incremental refresh so the nightly run processes a month and not five years, and wildcard unions that cope with a folder whose files drift. Section three pushes beyond the standard steps: Python and R script steps, writing straight to a database, versioning and promotion, and an honest comparison with dbt and Fabric pipelines, plus performance habits. Section four leaves the Prep window entirely and shows the Python you need around it. Monitoring runs through all four and gets its own slides at the end."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Prep in production",
+      "kicker": "A flow nobody runs is a flow nobody trusts",
+      "notes": "Sam Kowalczyk, Meridian's data platform lead, has one question about every data asset: who runs it, when, and what happens when it fails. A flow that lives on an analyst's laptop answers none of those. Prep Conductor is the part of Tableau Cloud and Tableau Server that runs published flows on a schedule, chains them, keeps a run history and sends alerts. It is licensed through the Data Management add-on. This section shows where Conductor sits in the Meridian architecture from Module 1, how a flow gets published, and what you get on the flow's page once it is there. Keep the Module 1 diagram in mind: sources, flow, published source, workbooks. Conductor is the clock that makes that chain move on its own."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "The production chain, with the clock attached",
+      "boxes": [
+        {
+          "icon": "FaDatabase",
+          "label": "Sources",
+          "text": "CSV folders, meridian.db, cloud storage"
+        },
+        {
+          "icon": "FaBroom",
+          "label": "Prep flow",
+          "text": "Parameterised, incremental, scripted"
+        },
+        {
+          "icon": "FaClock",
+          "label": "Prep Conductor",
+          "text": "Schedules, linked tasks, run history"
+        },
+        {
+          "icon": "FaCloud",
+          "label": "Published source",
+          "text": "Meridian Sales (Clean), Customers (RFM)"
+        },
+        {
+          "icon": "FaChartBar",
+          "label": "Workbooks",
+          "text": "Certified dashboards, Pulse metrics"
+        }
+      ],
+      "caption": "Conductor runs the flow on Tableau Cloud; the flow writes to a published data source; workbooks never touch the raw files.",
+      "notes": "This is the Module 1 reference architecture with Conductor drawn in. Read it left to right. Sources are whatever the business produces: the sales_monthly folder that Finance drops a file into every month, the SQLite database standing in for the ERP, and in a real company cloud storage or a warehouse. The Prep flow is the recipe you built in Level 2, made production-ready today. Conductor is not a step in the data path; it is the clock and the operator. It decides when the flow runs, runs a second flow when the first succeeds, records each run and raises alerts. The flow writes to a published data source on the site, which Module 1 taught you to certify and describe. Workbooks connect only to that published source. The point of the picture is separation: analysts never connect to raw files, and a schema change in a source is caught in the flow, not in forty dashboards."
+    },
+    {
+      "type": "steps",
+      "title": "Publishing a flow to Tableau Cloud",
+      "steps": [
+        {
+          "heading": "Sign in",
+          "text": "Server → Sign In to the Cloud site with a Creator account"
+        },
+        {
+          "heading": "Fix the inputs",
+          "text": "Cloud cannot read your laptop; embed files, or point inputs at a published source or database"
+        },
+        {
+          "heading": "Publish Flow",
+          "text": "Server → Publish Flow: project (Dev), name, description, credentials"
+        },
+        {
+          "heading": "Set parameters",
+          "text": "Each published run stores its own parameter values, e.g. the Prod InputFolder"
+        },
+        {
+          "heading": "Check the run",
+          "text": "Flow page → Run Now (or a schedule) → Run History shows rows per output"
+        }
+      ],
+      "notes": "Publishing is five moves, and move two is where everyone stumbles. Your flow reads C colon backslash data on your laptop. Tableau Cloud has no idea what that is. When you publish, the dialog shows every file-based input and offers to upload the file with the flow, which Tableau calls an embedded or packaged input. That works for small reference files such as category_managers.csv. For the monthly sales files you want a source Cloud can reach itself: a database it can connect to, a published data source, or cloud storage such as Amazon S3 or Google Drive through the connectors in recent releases. The lab accepts the upload option as a fallback and says so. Move four matters for parameters: the value saved in Prep Builder is your development value; the published flow stores the value for each scheduled task, so Prod can read a different folder without editing the flow."
+    },
+    {
+      "type": "cards",
+      "title": "What Prep Conductor adds",
+      "cards": [
+        {
+          "icon": "FaCalendarAlt",
+          "heading": "Schedules",
+          "text": "Hourly to monthly; full or incremental refresh per task; parameter values saved with the task."
+        },
+        {
+          "icon": "FaRoute",
+          "heading": "Linked tasks",
+          "text": "Run flows in order. Choose whether a failure stops the chain or lets later flows run anyway."
+        },
+        {
+          "icon": "FaHistory",
+          "heading": "Run history",
+          "text": "Every run: start, duration, status, rows written per output, the error text when it fails."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Alerts",
+          "text": "Email on failure to the owner; subscriptions on success. Suspended after repeated failures until fixed."
+        },
+        {
+          "icon": "FaKey",
+          "heading": "Licensing",
+          "text": "Scheduling, linked tasks and alerts need the Data Management add-on. Publish and Run Now do not."
+        }
+      ],
+      "notes": "Five things, and only the first four are features. Schedules are what you expect: pick a cadence, decide whether each run is a full refresh or an incremental one, and store the parameter values the server should use. Linked tasks are the quiet hero. Meridian has a sales flow and a customer-scoring flow that depends on clean sales; a linked task runs the second only after the first finishes, and you choose what a failure in step one means for step two. Run history is where you go first when something looks wrong: it lists every run with its row counts per output and, for failures, the error message, which is usually enough to diagnose a missing column or a locked file. Alerts push that information to you instead of waiting for you to look. The fifth card is the licence reality: all of this is Prep Conductor, part of Data Management. Without it you can still publish a flow and press Run Now, which the lab uses as the fallback."
+    },
+    {
+      "type": "table",
+      "title": "Who can do what, and where",
+      "headers": [
+        "Action",
+        "Requires",
+        "Where in the product"
+      ],
+      "rows": [
+        [
+          "Author and run a flow locally",
+          "Creator licence",
+          "Prep Builder → Run Flow"
+        ],
+        [
+          "Publish a flow",
+          "Creator + Publisher permission on the project",
+          "Prep Builder → Server → Publish Flow"
+        ],
+        [
+          "Run a published flow once",
+          "Creator",
+          "Flow page → Run Now"
+        ],
+        [
+          "Schedule a flow",
+          "Data Management (Prep Conductor)",
+          "Flow page → Scheduled Tasks → New Task"
+        ],
+        [
+          "Chain flows",
+          "Data Management",
+          "Scheduled Tasks → New Linked Task"
+        ],
+        [
+          "Failure emails / subscriptions",
+          "Data Management for scheduled runs",
+          "Flow page → ⋯ → Subscribe; site notification settings"
+        ],
+        [
+          "Edit a flow in the browser",
+          "Creator (web authoring)",
+          "Flow page → Edit"
+        ]
+      ],
+      "caption": "Labels follow Tableau Cloud in 2025 releases; your site's admin may have renamed projects or restricted publishing.",
+      "notes": "Students ask two questions at this point: do I need Data Management, and do I need to be an admin. This table answers both. Authoring and running locally is a Creator feature. Publishing needs a Creator licence and Publisher permission on the target project, which Sam's team grants on Dev and withholds on Prod; promotion to Prod goes through a reviewer, which we cover in section three. Running a published flow once with Run Now works without Data Management, which is why the lab's fallback path still produces a published data source. Everything that involves time, the schedule, the chain and the alert on a scheduled run, is Prep Conductor and therefore Data Management. Web authoring lets a Creator open the flow on the site and edit it in a browser, which is handy for a quick parameter fix but is a different experience from Prep Builder, with no script steps on a site that has no analytics extension configured."
+    },
+    {
+      "type": "quiz",
+      "question": "Sam wants the customer-scoring flow to run only after the nightly sales flow succeeds, and to stop if the sales flow fails. Which Conductor feature does this, and what does it require?",
+      "options": [
+        "Two schedules five minutes apart; a Creator licence",
+        "A linked task with 'stop remaining tasks' on failure; Data Management",
+        "A flow subscription; Publisher permission",
+        "Incremental refresh on the second flow; nothing extra"
+      ],
+      "answer": 1,
+      "explanation": "Linked tasks run flows in sequence with a configurable failure behaviour; they are a Prep Conductor feature, which means the Data Management add-on.",
+      "notes": "Give the room thirty seconds. Option one is what people do without Conductor, and it is fragile: if the sales flow runs long, the scoring flow reads stale data, and nothing stops it when the first fails. Option three confuses notification with orchestration; a subscription tells a person the flow finished, it does not start another flow. Option four is a different feature entirely. The correct answer is the linked task, created from the Scheduled Tasks tab with New Linked Task, where you add flows in order and choose, for each step, whether a failure stops the remaining tasks. Emphasise the licence: linked tasks, like schedules, are Prep Conductor, which is the Data Management add-on. In the lab, students without Data Management run both flows manually in order and note the dependency in the flow description instead."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Flows that adapt",
+      "kicker": "Parameters, incremental refresh and unions that survive drift",
+      "notes": "A production flow meets three kinds of change. The environment changes: the folder is in a different place on the server than on your laptop, and Prod reads a different year than Dev. The data grows: a new month of sales arrives and you do not want to reprocess five years to add it. And the files drift: someone renames a column, or adds one, and the folder you union is no longer uniform. Prep has one answer to each. Parameters handle the environment, incremental refresh handles growth, and the wildcard union with its Mismatched Fields pane handles drift. In the lab you apply all three to the Level 2 flow, and then you break one on purpose to see what drift looks like before it reaches a dashboard."
+    },
+    {
+      "type": "cards",
+      "title": "Flow parameters",
+      "cards": [
+        {
+          "icon": "FaFileAlt",
+          "heading": "String",
+          "text": "Folder paths, file names, table names, text to match. Example: InputFolder = \\\\srv\\data\\L1-core."
+        },
+        {
+          "icon": "FaCalculator",
+          "heading": "Number",
+          "text": "Thresholds and years. Example: RunYear = 2025 in the filter YEAR([OrderDate]) = [RunYear]."
+        },
+        {
+          "icon": "FaCalendarAlt",
+          "heading": "Date",
+          "text": "A cut-off or as-of date used in filters and calculations. Added in a 2023 release; check your version."
+        },
+        {
+          "icon": "FaFolderOpen",
+          "heading": "In input paths",
+          "text": "Settings tab → parameter icon beside the path; the path reads <InputFolder>\\sales_all.csv."
+        },
+        {
+          "icon": "FaFilter",
+          "heading": "In filters, calcs, output names",
+          "text": "Reference as [RunYear] in calculations; output file store_month_<RunYear>.csv."
+        },
+        {
+          "icon": "FaQuestionCircle",
+          "heading": "Prompt at run",
+          "text": "Tick 'Require selection at run time'; Run Flow asks for values. Conductor stores them per task."
+        }
+      ],
+      "notes": "A flow parameter is a named value you set once and reference everywhere, exactly like a workbook parameter but at the flow level. Create one from the Parameters icon on the toolbar: name, type, current value and allowable values, either any value or a list. Three types exist: string, number and, in releases from 2023 onward, date. Where can you use one? In the file path or table name of an input step, through the parameter icon on the Settings tab, which is how one flow reads Dev and Prod folders. In filters and calculated fields, where you type it in square brackets like a field. In output file names and paths, so a yearly run writes store_month_2025 and store_month_2026 without editing anything. The last card is the operational trick: with Require selection at run time ticked, Run Flow pauses and asks for values, and on Conductor each scheduled task stores its own set, so Dev and Prod schedules of the same published flow read different folders."
+    },
+    {
+      "type": "steps",
+      "title": "Incremental refresh in a flow",
+      "steps": [
+        {
+          "heading": "1 Enable on the input",
+          "text": "Input step → Settings → Set up Incremental Refresh → toggle on"
+        },
+        {
+          "heading": "2 Pick the input field",
+          "text": "A date, datetime or number that only grows: Order Date"
+        },
+        {
+          "heading": "3 Pick the output",
+          "text": "Choose the output step and its matching field (Order Date in sales_clean)"
+        },
+        {
+          "heading": "4 Write option Append",
+          "text": "Output step → Write Options → Append to table. Create table would wipe it each run"
+        },
+        {
+          "heading": "5 What a run does",
+          "text": "Reads MAX(Order Date) from the output, keeps input rows strictly greater, appends them"
+        },
+        {
+          "heading": "6 When it resets",
+          "text": "First run, a missing output, Run Flow → Full refresh, or a change to the incremental settings: full load"
+        }
+      ],
+      "notes": "Incremental refresh is configured in two places that must agree. On the input step you switch it on and name the field that identifies new rows; it must be a type that only increases, so Order Date qualifies and OrderLineID as text does not. You then tell Prep which output this input feeds and which field in that output holds the same value. On the output step the write option must be Append to table; with Create table every run would overwrite the file and the incremental logic would have nothing to compare against. At run time Prep reads the largest Order Date already in the output, filters the input to rows strictly greater than it, and appends them. Strictly greater has a consequence: a late row for the last loaded day is skipped, so loading at month boundaries is safer than mid-month. Step six lists what forces a full load. In the lab you run the flow twice and see the second run append zero rows, then drop in a November file and see exactly forty."
+    },
+    {
+      "type": "two_column",
+      "title": "Wildcard unions and schema drift",
+      "left": {
+        "heading": "What the wildcard union does",
+        "bullets": [
+          "Input step → Tables → Union multiple tables",
+          "Pattern: sales_*.csv in the sales_monthly folder",
+          "New files matching the pattern join automatically",
+          "Adds File Paths and Table Names fields",
+          "Columns are matched by name, not position"
+        ]
+      },
+      "right": {
+        "heading": "When a file drifts",
+        "bullets": [
+          "A renamed column becomes a new field, null elsewhere",
+          "The old field is null for that file: silent damage",
+          "Input step shows Mismatched Fields; the union step pane lists them",
+          "Fix: drag the stray field onto its twin to merge",
+          "Better fix: fix the file, and add a null-count check"
+        ]
+      },
+      "notes": "The wildcard union is why the sales_monthly folder is useful. You point one input at the folder with a pattern, and every file that matches is read and stacked. Prep adds File Paths and Table Names so you can always see which file a row came from, which is the first thing to filter on when a number looks wrong. Matching is by column name, and that is also the weak point. Suppose the November file arrives with Store ID, with a space, instead of StoreID. Nothing fails. Prep creates a new field called Store ID that is null for fifty-eight files and keeps StoreID, which is null for the fifty-ninth. Forty rows now have no store, and a dashboard shows a blank bar. The Mismatched Fields pane on the input step, and on the union step when you union steps rather than files, is where this shows up: fields present in some sources and not others. Merging them there fixes the flow; fixing the file fixes the cause. The lab does this drill in Part F."
+    },
+    {
+      "type": "bullets",
+      "title": "Silent drift versus loud failure",
+      "bullets": [
+        "Renamed column in a unioned file → nulls, no error (silent)",
+        "Renamed column used in a join clause or calculation → step error, run fails (loud)",
+        "Changed type (text dates) → nulls after the type change, or a failed DATEPARSE",
+        "Extra column → harmless new field; remove it or it leaks into the output",
+        "Make silent failures loud: a clean step that counts nulls in key fields",
+        "Read run history row counts; 0 new rows on a day you expected 3,000 is a failure"
+      ],
+      "callout": {
+        "heading": "Meridian rule",
+        "text": "Every production flow has at least one field whose null count must be zero, and someone who reads the run history.",
+        "icon": "FaShieldAlt"
+      },
+      "notes": "Students expect broken data to produce an error. Often it produces a number that is quietly wrong, which is worse. Walk through the bullets with the Meridian examples. A renamed column in one unioned file gives nulls and no error. The same rename on the category_managers lookup, which the join clause references, stops the flow with an error naming the missing field, which is the better outcome because somebody has to look. A date column that arrives as text in a new format will either become null when Prep applies the saved type change or make a DATEPARSE fail. An extra column is harmless until it appears in the published source and an analyst builds on it. The defensive habit is to turn silent into loud: a clean step with a calculation such as IF ISNULL([StoreID]) THEN 1 ELSE 0 END, aggregated, lets you spot a non-zero count in the profile pane, and in section four we turn the same check into a script that fails the run. Finally, the cheapest monitor is the row count in run history."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: parameterise and run with prompts",
+      "steps": [
+        "Open Meridian-L2-M02.tfl; Parameters → Create Parameter: InputFolder (String)",
+        "On each input step: Settings → parameter icon → replace the folder in the path",
+        "Create RunYear (Number, current value 2025, Require selection at run time)",
+        "Add Month step → filter YEAR([OrderDate]) = [RunYear]",
+        "Store Month CSV output → name store_month_<RunYear>.csv",
+        "Run Flow → the prompt appears; enter 2025 → 475 rows, $11,815,659.61",
+        "Rerun with 2026 → 400 rows, $10,757,140.20"
+      ],
+      "watch_for": [
+        "The path preview updates when the parameter is inserted",
+        "The prompt dialog lists every parameter marked for selection",
+        "Row counts match REFERENCE_NUMBERS: 2025 = 475 store-months",
+        "Two CSVs now exist, one per RunYear value"
+      ],
+      "notes": "Do this live and slowly; the lab repeats it. Open the Level 2 flow. Create InputFolder as a string with the full path to your L1-core folder, allowable values All. On each file input, open the Settings tab, click the parameter icon beside the file path and insert InputFolder in place of the folder portion; the path preview shows angle brackets around the parameter name. Create RunYear as a number, current value 2025, and tick Require selection at run time so the run prompts. In the Add Month clean step add a filter calculation YEAR([OrderDate]) = [RunYear]; note it filters only the store-month branch, not the customer branch we add later. Rename the CSV output to include the parameter. Run Flow: a dialog asks for RunYear. With 2025 the Store Month output has 475 rows and revenue of 11,815,659.61, which is the 2025 total in the reference numbers. With 2026 you get 400 rows, forty stores times ten months, and 10,757,140.20."
+    },
+    {
+      "type": "quiz",
+      "question": "A flow has incremental refresh on Order Date with Append to table. Finance re-sends the October file with 12 corrected rows dated in October, after November has already been loaded. What happens on the next scheduled incremental run?",
+      "options": [
+        "The 12 rows are appended because they are new",
+        "The 12 rows are ignored; only rows with Order Date after the output's maximum are read",
+        "The output is rebuilt from scratch automatically",
+        "The run fails with a duplicate key error"
+      ],
+      "answer": 1,
+      "explanation": "Incremental refresh keeps only input rows whose incremental field exceeds the current maximum in the output. Corrections to past dates need a full refresh (Run Flow → Full refresh) or a different design.",
+      "notes": "This is the question that separates people who have configured incremental refresh from people who understand it. Prep does not track which rows it has seen. It reads the maximum Order Date present in the output and asks the input for anything larger. Corrected October rows have October dates, which are smaller than the November maximum, so they are invisible to the incremental run. Nothing fails, nothing warns, and the output keeps the wrong October values. Option one is the intuitive wrong answer. Option four cannot happen because Prep enforces no keys on append. The remedies are operational: run a full refresh when a restatement arrives, or design the flow with Replace data on a published source when the history is small enough to reload nightly, which for 169,502 rows it is. Mention that the lab's Part B drill shows the happy path, zero then forty new rows, and that this quiz is the unhappy path they should remember."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Extending Prep",
+      "kicker": "Scripts, databases, promotion and the limits of a visual tool",
+      "notes": "Everything so far used Prep's built-in steps. This section is about the edges. First, script steps: a Python or R function that receives the step's rows as a data frame and returns a new one, which is how Priya's RFM customer scoring gets into the flow without a separate pipeline. Second, writing outputs straight to a database table rather than a Hyper file, which is how Prep feeds systems that are not Tableau. Third, versioning and promotion: how a flow moves from Dev to Prod without someone editing it in place. Fourth, an honest comparison of Prep with dbt and Fabric pipelines, because Sam's team will ask why they should not use those instead. And last, the performance habits that keep a flow with 300,000-row inputs responsive while you author it."
+    },
+    {
+      "type": "cards",
+      "title": "Script steps: Python (TabPy) and R (Rserve)",
+      "cards": [
+        {
+          "icon": "FaCode",
+          "heading": "DataFrame in, DataFrame out",
+          "text": "Prep sends the step's rows as one pandas DataFrame to a function you name; the returned frame becomes the step's output."
+        },
+        {
+          "icon": "FaPlug",
+          "heading": "Two engines",
+          "text": "TabPy for Python, Rserve for R. Prep connects through Help → Settings and Performance → Manage Analytics Extension Connection."
+        },
+        {
+          "icon": "FaFileAlt",
+          "heading": "The contract",
+          "text": "If your function changes columns or types you must define get_output_schema() returning the output's columns with prep_* types."
+        },
+        {
+          "icon": "FaCloud",
+          "heading": "On Conductor",
+          "text": "The site needs an analytics extension configured (Settings → Extensions); TabPy must be reachable from Cloud over HTTPS."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Limits",
+          "text": "One function per step; no flow parameters inside the script; the whole step's data goes over the wire, so aggregate first."
+        }
+      ],
+      "notes": "A script step is a clean step whose logic lives in a Python or R file. Prep serialises the rows arriving at the step into a pandas DataFrame, posts them to TabPy, calls the function you named with that DataFrame as its only argument, and treats whatever DataFrame comes back as the step's output. Column names in the frame are the field names in Prep, spaces included. Before the first run Prep asks the script for its output schema by calling get_output_schema, so it can draw the downstream fields without running your code on real data; if you forget it and your function changes the columns, Prep complains. The cloud card is the one that bites in production: Conductor runs the flow on the site, so the site, not your laptop, must have the analytics extension connection, and a local TabPy on localhost 9004 is invisible to it. The limits card explains the lab's design: we aggregate 169,502 lines to 22,726 customers before the script step, so the DataFrame crossing to TabPy is small."
+    },
+    {
+      "type": "code",
+      "title": "The get_output_schema contract",
+      "language": "python",
+      "code": "import pandas as pd\n\ndef rfm_score(df):\n    out = pd.DataFrame({\"CustomerID\": df[\"CustomerID\"]})\n    # ... score Recency, Frequency, Monetary 1-5, label segment ...\n    out[\"RFM Segment\"] = labels\n    return out            # Prep uses this frame as the step output\n\ndef get_output_schema():\n    return pd.DataFrame({\n        \"CustomerID\":  prep_string(),\n        \"Recency\":     prep_int(),\n        \"Monetary\":    prep_decimal(),\n        \"RFM Segment\": prep_string()})",
+      "explain": [
+        "The function receives the whole step as one DataFrame",
+        "Columns in the returned frame become Prep fields",
+        "get_output_schema lists every output column and type",
+        "prep_string, prep_int, prep_decimal, prep_bool, prep_date, prep_datetime"
+      ],
+      "caption": "Full version in snippets/rfm_score.py; it also runs standalone to print the expected segment counts.",
+      "notes": "Two functions, one contract. The scoring function takes the DataFrame and returns a DataFrame. In the lab version it computes Recency as days since the customer's last order relative to the latest order date in the data, Frequency as distinct orders, Monetary as revenue, ranks each into five equal bands with ties broken by CustomerID so the result is deterministic, and labels segments such as Champions and At Risk. The second function is the contract. Prep calls it first, with no data, to learn the output columns and types. The prep_ helper functions exist only inside Prep's TabPy environment; the lab file defines stand-ins so the same script runs on your machine from the command line and prints the segment counts you check against. Two gotchas. The column names and order you return must match the schema exactly. And dates may arrive as strings depending on version, so the lab script converts with pd.to_datetime before subtracting."
+    },
+    {
+      "type": "code",
+      "title": "Connecting Prep to TabPy",
+      "language": "bash",
+      "code": "# 1. Install and start TabPy: a local Python web server on port 9004\npip install tabpy pandas\ntabpy\n\n# 2. Prep Builder: Help → Settings and Performance\n#    → Manage Analytics Extension Connection\n#    Select: Tableau Python (TabPy) Server\n#    Server: localhost   Port: 9004   (no credentials locally)\n\n# 3. Add a Script step after the aggregate step\n#    Connection type: Tableau Python (TabPy) Server\n#    File name:       snippets/rfm_score.py\n#    Function name:   rfm_score",
+      "explain": [
+        "TabPy runs in the Python that has your libraries (pandas)",
+        "Prep sends the step data to TabPy over HTTP",
+        "Browse to the script file; type the function name exactly",
+        "For Cloud, point the site's Analytics Extension at a hosted TabPy with SSL"
+      ],
+      "notes": "Setting up TabPy takes two minutes and causes thirty minutes of confusion if done in the wrong Python. Install it with pip in the same environment that has pandas, and start it with the tabpy command; it prints the port, 9004 by default, and keeps running in that terminal. In Prep Builder, the connection lives under Help, Settings and Performance, Manage Analytics Extension Connection. Choose the TabPy server type, enter localhost and 9004, and leave credentials empty; a local TabPy without a password file accepts anonymous calls. Then add the script step: plus after the aggregate step, Script, choose the connection type, browse to the file and type the function name. A test run happens on the sample as soon as the step is configured, which is your first check that the schema contract is right. For Conductor the same connection must be configured on the site by an admin under Settings, Extensions, Analytics Extensions, pointing at a TabPy the site can reach with SSL and a username and password."
+    },
+    {
+      "type": "table",
+      "title": "Writing outputs to a database",
+      "headers": [
+        "Output type",
+        "Write options",
+        "Typical use at Meridian"
+      ],
+      "rows": [
+        [
+          "Tableau extract (.hyper)",
+          "Create table, Append to table",
+          "Local development; the Level 2 flow"
+        ],
+        [
+          "CSV / Excel",
+          "Create table (overwrite), Append (CSV)",
+          "Hand-offs to non-Tableau users"
+        ],
+        [
+          "Published data source",
+          "Create table, Append to table, Replace data",
+          "Meridian Sales (Clean), Customers (RFM)"
+        ],
+        [
+          "Database table",
+          "Create table, Append to table, Replace data",
+          "Feed the warehouse: SQL Server, PostgreSQL, Snowflake, Redshift, BigQuery, Oracle, MySQL, Teradata"
+        ],
+        [
+          "Published + database",
+          "One output step each",
+          "Same clean table for Tableau and for Finance's systems"
+        ]
+      ],
+      "caption": "Database output needs write permission on the target; Prep creates the table if it is missing and matches types as best it can.",
+      "notes": "Output steps have grown beyond files. The published data source output is the one you use most in this course: it writes a Hyper extract straight into a project on the site, with Create table for a fresh load, Append to table for incremental, and Replace data to swap the contents while keeping the data source identity, permissions and certification from Module 1 intact. The database output, available since the 2020.3 release, writes to a table in the supported databases listed, with the same three write options. Prep creates the table if it does not exist, mapping its types to the database's nearest equivalents, and you need an account with write permission. This is how Prep feeds something other than Tableau: Finance's reconciliation job reads the clean sales table from SQL Server rather than from a Hyper file. Two output steps off the same clean step give you both at once. In the lab we stay with published data sources because the shared environment has no writable database; the mechanics are identical."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "Versioning and promotion: Dev → Test → Prod",
+      "boxes": [
+        {
+          "icon": "FaCodeBranch",
+          "label": "Dev project",
+          "text": "Analysts publish freely; InputFolder points at Dev data"
+        },
+        {
+          "icon": "FaHistory",
+          "label": "Revision history",
+          "text": "Each publish keeps a version on the site; restore from ⋯ → Revision History"
+        },
+        {
+          "icon": "FaCheck",
+          "label": "Test project",
+          "text": "Reviewer runs it; row counts and null checks against reference numbers"
+        },
+        {
+          "icon": "FaLock",
+          "label": "Prod project",
+          "text": "Locked permissions; only the platform team publishes; schedules live here"
+        },
+        {
+          "icon": "FaExchangeAlt",
+          "label": "Promotion",
+          "text": "Republish with Prod parameters, or Content Migration Tool with Advanced Management"
+        }
+      ],
+      "caption": "Keep the .tfl in git alongside the scripts; the site keeps revisions, git keeps the diff and the review.",
+      "notes": "A flow is code, and it deserves the lifecycle code gets. The simplest workable model on Tableau Cloud is three projects. Dev is where analysts publish whatever they like. Tableau keeps a revision history for flows as it does for workbooks, so an accidental publish can be rolled back from the item's menu. Test is where a reviewer, in the lab that is you wearing a second hat, runs the flow against known data and checks row counts and null counts against the reference numbers. Prod has locked permissions so only Sam's platform team can publish, and the schedules and linked tasks are defined there. How does a flow move? The low-tech way is to republish from Prep Builder into the next project and set the parameters for that environment, which is exactly why the flow is parameterised. Organisations with Advanced Management can use the Content Migration Tool to copy content between projects and sites with mapping rules; check your version's documentation for which content types it supports. Either way, keep the .tfl file and the scripts in a git repository so changes are reviewed."
+    },
+    {
+      "type": "compare",
+      "title": "Prep versus dbt and Fabric pipelines",
+      "left_heading": "Tableau Prep + Conductor",
+      "right_heading": "dbt / Fabric Data Factory pipelines",
+      "rows": [
+        [
+          "Authoring",
+          "Visual flow, profile pane shows the data at every step",
+          "SQL and YAML (dbt), visual or code pipelines (Fabric); no row preview while writing"
+        ],
+        [
+          "Where work runs",
+          "Prep's own engine; limited push-down to the source",
+          "Inside the warehouse; scales with it"
+        ],
+        [
+          "Testing",
+          "Row counts you read; no built-in assertions",
+          "Declared tests: not null, unique, accepted values; fail the run"
+        ],
+        [
+          "Version control",
+          "Site revision history; .tfl in git by discipline",
+          "Git-native, pull requests, CI"
+        ],
+        [
+          "Orchestration",
+          "Schedules and linked tasks",
+          "DAGs with dependencies, retries, triggers"
+        ],
+        [
+          "Best for",
+          "Analyst-owned last mile into Tableau; Hyper and published sources",
+          "Shared enterprise models consumed by many tools"
+        ]
+      ],
+      "notes": "Sam will ask this, so answer it honestly. Prep's strength is the profile pane: you see the data at every step while you build, which no code tool matches, and its outputs land as Hyper or published sources with no extra plumbing. Its weaknesses are the mirror image. Work runs in Prep's engine rather than in the warehouse, so a flow over hundreds of millions of rows is the wrong tool. There are no declared tests; the lab's null-count check is a convention, not a feature, and nothing stops a run on a bad count unless you script it. Version control is by discipline. Orchestration is schedules and linked tasks, not a dependency graph with retries. dbt and Fabric pipelines invert all of this: SQL in git with tests that fail the run, executed in the warehouse, orchestrated as graphs, but with no view of the rows as you write. The honest position for Meridian: warehouse-scale transformations in dbt or Fabric, the analyst-owned last mile into Tableau in Prep, and never the same logic in both."
+    },
+    {
+      "type": "cards",
+      "title": "Keeping Prep fast while you build",
+      "cards": [
+        {
+          "icon": "FaFilter",
+          "heading": "Sampling",
+          "text": "Input → Data Sample: default sample while authoring; counts differ until Run Flow. Use all data only for small inputs."
+        },
+        {
+          "icon": "FaEye",
+          "heading": "Pause data updates",
+          "text": "Toolbar toggle. Make several changes without Prep recomputing the profile after each one; resume to refresh."
+        },
+        {
+          "icon": "FaBolt",
+          "heading": "Extract inputs",
+          "text": "Point inputs at a .hyper or published source rather than a 300,000-row CSV; Prep reads them far faster."
+        },
+        {
+          "icon": "FaListOl",
+          "heading": "Step order",
+          "text": "Filter and remove fields at the input, aggregate before joins, script steps last and on the smallest frame."
+        },
+        {
+          "icon": "FaCompress",
+          "heading": "Field selection",
+          "text": "Untick unused fields on the input step; every field you keep is profiled at every step."
+        }
+      ],
+      "notes": "Prep recomputes the profile pane after every change, so a slow flow is a slow authoring day. Five habits. First, sampling: the input step's Data Sample tab limits rows during design, which is why counts do not match the checkpoints until you run the flow; leave it on for large inputs and know what it means. Second, pause data updates, the toggle on the toolbar: when you have ten renames to make, pause, make them, resume. Third, extract inputs: reading web_sessions.csv with 300,000 rows is slow every time; reading the same table from a Hyper file or a published source is fast, and section four shows how to make that Hyper with Python. Fourth, step order: filter at the input, aggregate before you join, and put script steps as late and as small as possible because the frame crosses to TabPy. Fifth, untick fields you will not use at the input step; a field you keep is profiled at every step downstream. None of these change the result; all of them change how long you wait."
+    },
+    {
+      "type": "quiz",
+      "question": "Your Python script step returns a DataFrame with a new column 'RFM Segment', but Prep shows an error before the flow runs. What is the most likely cause?",
+      "options": [
+        "TabPy cannot run pandas",
+        "get_output_schema() is missing or does not list the new column",
+        "Script steps cannot add columns",
+        "The function must be named main()"
+      ],
+      "answer": 1,
+      "explanation": "When a script changes the output's columns or types, Prep requires get_output_schema() to declare them with prep_* types; the names must match what the function returns.",
+      "notes": "The error appears before any data moves because Prep validates the schema contract first. Option one is false: TabPy runs whatever Python environment you installed it in, and pandas is a dependency. Option three is false: adding, removing and retyping columns is exactly what script steps are for, which is why the schema function exists. Option four invents a convention; the function name is whatever you type into the step. The right answer is the missing or mismatched get_output_schema. Common variants of the same mistake: the schema lists Monetary as prep_int while the function returns floats, or the function returns a column named RFMSegment while the schema says RFM Segment with a space. Tell students that the lab script asserts the two match when run from the command line, so they can catch this on their laptop before Prep does."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Python around Prep",
+      "kicker": "Hyper files, publishing and monitoring from code",
+      "notes": "Sometimes the right tool is not a flow at all. Priya's 300,000-row web sessions file needs to become a Hyper extract and land in the Dev project every night; there is nothing to clean, and a flow would be ceremony. The Hyper API and its pandas wrapper pantab write a .hyper file in a few lines, and tableauserverclient publishes it and triggers a refresh. The same library reads run history and flow runs, which closes the monitoring loop for the flows we scheduled in section one. This section shows the three scripts, all of which the lab runs in a dry-run mode that touches nothing, so students without a Cloud site still see every call."
+    },
+    {
+      "type": "code",
+      "title": "pantab: a DataFrame becomes a .hyper",
+      "language": "python",
+      "code": "import pandas as pd, pantab\n\ndf = pd.read_csv(\"web_sessions.csv\",\n                 parse_dates=[\"SessionStart\"],\n                 dtype={\"CustomerID\": \"string\"})\n\n# write: creates the file and one table in schema \"public\"\npantab.frame_to_hyper(df, \"web_sessions.hyper\",\n                      table=\"web_sessions\")\n\n# read back to verify\ncheck = pantab.frame_from_hyper(\"web_sessions.hyper\",\n                                table=\"web_sessions\")\nprint(len(check))                       # 300000",
+      "explain": [
+        "pantab maps pandas dtypes to Hyper types: string → TEXT, int64 → BIGINT, datetime → TIMESTAMP, bool → BOOLEAN",
+        "The Hyper API underneath can also create tables and COPY from CSV directly",
+        "frame_to_hyper overwrites; table_mode='a' appends",
+        "Open the .hyper in Desktop, or publish it with the next slide"
+      ],
+      "caption": "snippets/build_hyper.py wraps this with explicit types and a --dry-run that prints the schema without writing.",
+      "notes": "The Hyper API is Tableau's library for creating and querying .hyper files from Python, C++, Java and dot NET. Used directly you start a HyperProcess, open a Connection, define a TableDefinition column by column and insert rows or run a COPY FROM a CSV, which is very fast. pantab wraps the common case: a pandas DataFrame in, a Hyper file out, with types mapped automatically. The important line is the dtype argument on read_csv. Pandas guesses types, and a guess of float for CustomerID because of blanks, or object for a date, becomes the wrong Hyper type and a wrong field type in Tableau. The lab script spells every type out. frame_to_hyper creates the file and a table in the public schema; frame_from_hyper reads it back, which is the cheapest possible test. Install with pip install pantab, which brings tableauhyperapi with it. One honest limit: pantab is a community project maintained alongside the Hyper API, so pin its version in a requirements file."
+    },
+    {
+      "type": "code",
+      "title": "tableauserverclient: sign in with a PAT, publish, refresh",
+      "language": "python",
+      "code": "import os, tableauserverclient as TSC\nauth = TSC.PersonalAccessTokenAuth(\n    os.environ[\"TABLEAU_PAT_NAME\"],\n    os.environ[\"TABLEAU_PAT_SECRET\"],\n    site_id=\"meridian-dev\")\nserver = TSC.Server(\"https://10ax.online.tableau.com\",\n                    use_server_version=True)\n\nwith server.auth.sign_in(auth):\n    item = TSC.DatasourceItem(project_id=dev_project.id,\n                              name=\"Meridian Web Sessions\")\n    item = server.datasources.publish(\n        item, \"web_sessions.hyper\", TSC.Server.PublishMode.Overwrite)\n    job = server.datasources.refresh(item)   # returns a JobItem",
+      "explain": [
+        "A PAT comes from My Account Settings → Personal Access Tokens; store it in environment variables",
+        "site_id is the site's content URL, the part after /site/ in the address",
+        "PublishMode: CreateNew, Overwrite, Append",
+        "refresh queues a job; poll it with server.jobs.get_by_id or wait_for_job"
+      ],
+      "caption": "snippets/publish_datasource.py adds project lookup, argument parsing and --dry-run.",
+      "notes": "tableauserverclient, TSC for short, is the Python wrapper for the REST API, and this is the whole publish story in fourteen lines. Authentication uses a personal access token rather than a password: you create one in your account settings, and the script reads the name and secret from environment variables so neither ends up in git. The site id is the content URL of the site, not its display name. Signing in inside a with block signs out automatically. Publishing takes a DatasourceItem carrying the project id and the name, the file path, and a mode: Overwrite replaces an existing source of that name in that project, Append adds rows to its extract, CreateNew fails if it exists. The refresh call queues an extract refresh and returns a job you can poll; for a Hyper you just published it is redundant, but for a published source with a live connection it is the trigger Sam's scheduler calls. The lab script wraps this with argparse and a dry-run mode that prints each REST call it would make, so students without a site see the sequence."
+    },
+    {
+      "type": "table",
+      "title": "Monitoring: what to watch and where",
+      "headers": [
+        "Signal",
+        "Where",
+        "What it tells you"
+      ],
+      "rows": [
+        [
+          "Run status and duration",
+          "Flow page → Run History; TSC server.flow_runs",
+          "Failed, cancelled, or suddenly twice as slow"
+        ],
+        [
+          "Rows written per output",
+          "Run History → run details",
+          "0 new rows on a day you expected 3,000"
+        ],
+        [
+          "Failure email",
+          "Site → Settings → notifications; owner receives on failure",
+          "First alert; includes the error text"
+        ],
+        [
+          "Null counts in key fields",
+          "A check step in the flow; a script that raises",
+          "Silent schema drift made loud"
+        ],
+        [
+          "Extract freshness",
+          "Data source page → last refresh; Catalog data quality warning",
+          "Consumers see a stale source before you do"
+        ],
+        [
+          "Suspended tasks",
+          "Flow page → Scheduled Tasks",
+          "Conductor suspends a task after repeated failures"
+        ]
+      ],
+      "notes": "Monitoring is reading six signals, and the table says where each one lives. Run status is the obvious one; the flow page keeps a history and TSC exposes the same through flow_runs, so a morning script can list yesterday's failures across every flow. Rows written per output is the one experienced operators watch: a flow that succeeds with zero new rows on a day the business shipped three thousand orders has a problem upstream, usually a file that did not arrive. Failure emails go to the flow owner if the site notification setting is on, and they include the error text, which for Prep is usually specific about the field or file. Null counts are your own instrument, built into the flow. Extract freshness is what consumers see; Module 1's Catalog data quality warning is how you tell them a source is stale before they discover it. And Conductor suspends a scheduled task after a run of consecutive failures, which means a flow nobody looks at stops silently; part of the lab's Part F is finding and resuming one."
+    },
+    {
+      "type": "cards",
+      "title": "When a run fails: the playbook",
+      "cards": [
+        {
+          "icon": "FaSearch",
+          "heading": "1 Read the error",
+          "text": "Run History → the failed run. Prep names the step and usually the field or file. Copy the text into the ticket."
+        },
+        {
+          "icon": "FaFolderOpen",
+          "heading": "2 Find the file",
+          "text": "Open the newest file in the input folder. Compare its header to the previous month's. Drift lives in the header."
+        },
+        {
+          "icon": "FaTools",
+          "heading": "3 Fix upstream first",
+          "text": "Ask the producer to resend in the agreed layout. Only if you cannot, merge or rename fields in the flow."
+        },
+        {
+          "icon": "FaSyncAlt",
+          "heading": "4 Rerun deliberately",
+          "text": "Incremental if the output is intact; Full refresh if rows were partly written or history was restated."
+        },
+        {
+          "icon": "FaShieldAlt",
+          "heading": "5 Prevent",
+          "text": "Add the null check for that field, document the layout in the source's description, resume the suspended task."
+        }
+      ],
+      "notes": "Failures in Prep are rarely mysterious; the hard part is doing the steps in order. Start by reading the actual error in run history rather than guessing. Prep tells you which step failed and typically which field it could not find or which file it could not open. Second, go to the data: open the newest file in the input folder and put its header next to last month's; nine times out of ten the difference is a renamed or missing column, which is exactly the drill in the lab. Third, fix the cause where it lives. A flow full of merges and renames to accommodate every producer's whim becomes unreadable; ask the producer to resend in the agreed layout and make the flow accommodate only what you cannot change. Fourth, rerun on purpose: incremental if the output was untouched by the failure, a full refresh if a run wrote some rows before dying or history changed. Fifth, make it not happen again, including resuming the scheduled task Conductor suspended, which people forget."
+    },
+    {
+      "type": "big_idea",
+      "text": "A production flow is a contract: fixed inputs, a schedule, a check that fails loudly, and a person who reads the run history.",
+      "attribution": "Course mantra for Module 2",
+      "notes": "Pause on this sentence; it is the module. Everything today adds one clause to the contract. Parameters and the wildcard union fix what the inputs are and where they live. Conductor's schedule and linked tasks fix when the flow runs and in what order. Incremental refresh fixes how much work each run does. The null-count check and the script step's schema contract are the parts that fail loudly instead of quietly producing a wrong number. And the last clause is a person: run history, alerts and a Python script that lists yesterday's failures mean nothing if nobody is named as the one who looks. When Sam asks whether a data source is production-ready, this sentence is the checklist. If any clause is missing, the honest answer is that it is a prototype, however good the flow looks."
+    },
+    {
+      "type": "quiz",
+      "question": "A nightly flow on Conductor has succeeded every night for three weeks, but Marcus says November's store revenue is missing from the dashboard. Which signal would have caught this first?",
+      "options": [
+        "The flow's failure email",
+        "Rows written per output in Run History",
+        "The workbook's view count",
+        "The TabPy log"
+      ],
+      "answer": 1,
+      "explanation": "A run that succeeds while appending zero rows is the classic silent failure, usually a file that did not arrive or did not match the wildcard pattern. Row counts in Run History, or a scripted check on them, catch it; failure emails do not fire for a successful run.",
+      "notes": "The trap in this question is the word succeeded. Every status is green, so the failure email never fired, option one is out, and nothing in TabPy was involved, so option four is out. View counts tell you people looked, not what they saw. The signal is the row count per output in run history: a nightly incremental run that appends zero rows for a week in November, when the business sells every day, is a problem upstream, and in Meridian's case the usual cause is that Finance saved the file as sales_2026_11.csv with an underscore, which the wildcard pattern sales_*-*.csv does not match, or dropped it into the wrong folder. The lab's monitoring part has students write the row count check with tableauserverclient so that zero new rows on a trading day becomes an alert. Close the section by linking back to the big idea: a check that fails loudly, and a person who reads it."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 2: The Meridian production flow",
+      "summary": "Parameterise the Level 2 flow, add incremental refresh over the sales_monthly folder, score customers with a TabPy script step, publish and schedule on Conductor, build and publish a Hyper from Python, and run a failure drill.",
+      "tasks": [
+        "A: InputFolder and RunYear parameters; run with prompts (475 rows for 2025)",
+        "B: incremental sales_clean: 169,502 → 0 new → 40 new rows from sales_2026-11.csv",
+        "C: rfm_score.py script step via TabPy; 22,726 scored, 3,404 Champions",
+        "D: publish Meridian Customers (RFM) to Prod; daily schedule; linked task after the sales flow",
+        "E: build_hyper.py (300,000 rows) and publish_datasource.py with --dry-run",
+        "F: failure drill: rename a column, read the error, fix, rerun"
+      ],
+      "duration": "90 min",
+      "deliverable": "Meridian-L3-M02.tfl, Meridian-L3-M02-sales.tfl, snippets/, Meridian-L3-M02.twbx",
+      "files": "shared-data/data/L1-core (sales_monthly, sales_all, customers), L3-enterprise/web_sessions.csv, module snippets/",
+      "notes": "Hand off to the lab. Six parts, ninety minutes, and every part has a number to check. Part A is the demo you just watched, done by the students. Part B builds a second flow over the sales_monthly folder with incremental refresh and proves it with three runs: the full load, a second run that appends nothing, and a third after a new November file appears that appends exactly forty rows. Part C adds the script step; the rfm_score.py file in snippets runs from the command line and prints the segment counts the Prep output must match, 3,404 Champions among them. Part D publishes and schedules; students without Data Management run manually and publish by hand, and the lab says so. Part E is pure Python with a dry-run mode, so it works offline. Part F breaks a file on purpose. Remind students to save both flow files and the workbook, and to restore the data folder at the end so Module 3 starts clean."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Prep Conductor (Data Management) schedules, chains and records published flows; Run Now needs no add-on",
+        "Parameters make one flow serve Dev and Prod: paths, filters, calculations, output names, prompted at run",
+        "Incremental refresh appends rows strictly greater than the output's maximum; restatements need a full refresh",
+        "Wildcard unions absorb new files but drift becomes nulls; the Mismatched Fields pane and a null check make it loud",
+        "Script steps hand a DataFrame to TabPy or Rserve; get_output_schema() is the contract",
+        "pantab builds .hyper files from pandas; tableauserverclient publishes, refreshes and reads run history"
+      ],
+      "notes": "Six takeaways. Conductor is the operator: schedules, linked tasks, run history and alerts, all Data Management, with publish and Run Now available to any Creator. Parameters are how the same flow runs in two environments, and prompting at run time plus per-task values on Conductor is how you avoid editing the flow to change a path. Incremental refresh is a comparison against the output's maximum, nothing cleverer, so corrections to the past need a full refresh. Wildcard unions are convenient and quietly dangerous; the pane and the null check are the antidote. Script steps are a DataFrame round trip with a schema contract, and they only run on Conductor if the site has an analytics extension. And when a flow is ceremony, Python with pantab and tableauserverclient does the job in a page. Module 3 picks up the published Customers (RFM) source and builds the design-system dashboards on it."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau Help: Publish a flow to Tableau Server or Tableau Cloud",
+          "url": "https://help.tableau.com/current/prep/en-us/prep_conductor_publish_flow.htm"
+        },
+        {
+          "label": "Tableau Help: Refresh flow data using incremental refresh",
+          "url": "https://help.tableau.com/current/prep/en-us/prep_incremental_refresh.htm"
+        },
+        {
+          "label": "Tableau Help: Create and use parameters in flows",
+          "url": "https://help.tableau.com/current/prep/en-us/prep_parameters.htm"
+        },
+        {
+          "label": "Tableau Help: Use Python and R scripts in your flow",
+          "url": "https://help.tableau.com/current/prep/en-us/prep_scripts.htm"
+        },
+        {
+          "label": "Hyper API documentation and pantab",
+          "url": "https://tableau.github.io/hyper-db/docs/"
+        },
+        {
+          "label": "tableauserverclient (Tableau Server Client, Python)",
+          "url": "https://tableau.github.io/server-client-python/"
+        }
+      ],
+      "notes": "Six links, all primary sources. The Prep help pages on publishing, incremental refresh, parameters and scripts are the authoritative descriptions of the dialogs you used today, and they carry version notes that this deck can only summarise; when a menu label on your release differs from the slide, the help page wins. The Hyper API site documents the Python library underneath pantab, including the SQL you can run against a Hyper file directly, and links to the pantab project. The tableauserverclient site has a sample for almost every REST call, including publishing data sources, triggering refreshes, listing flow runs and managing schedules, which Module 5 returns to in depth. Encourage students to bookmark the TSC samples folder in particular; most monitoring scripts are a sample with a filter added."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 3",
+      "text": "Advanced dashboard design and design systems: a Meridian component library, dynamic zone visibility and templates built on the sources you published today.",
+      "notes": "Thank you. You came in with a flow that ran on a laptop and you leave with one that runs on a schedule, adapts to its environment, loads only what is new, scores customers with Python and tells you when it breaks, plus two scripts that build and publish Hyper files without Prep at all. Module 3 changes gear from plumbing to design: a design-system workbook for Meridian with a palette, type scale and component library, dashboards that switch layout with dynamic zone visibility, and a template you can apply to a new dataset quickly. The data for those dashboards is the certified Meridian Sales source from Module 1 and the Customers (RFM) source you published today, so keep your Cloud project tidy. Before you go, make sure both flow files and the workbook are saved and the sales_monthly folder is back to its original fifty-eight files."
+    }
+  ]
+}

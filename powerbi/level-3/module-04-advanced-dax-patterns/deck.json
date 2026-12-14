@@ -1,0 +1,743 @@
+{
+  "course": "powerbi",
+  "courseTitle": "Power BI",
+  "level": 3,
+  "module": 4,
+  "title": "DAX VII: advanced patterns",
+  "subtitle": "Segmentation, cohorts, baskets, currency, hierarchies and events in progress",
+  "icon": "FaPuzzlePiece",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 4 of Level 3, the last pure-DAX module in the whole Power BI track. You already know the engine: evaluation contexts, CALCULATE, iterators, time intelligence, table functions and calculation groups. Today we stop learning functions and start learning patterns: named, reusable solutions to business questions that every analytics team eventually gets asked. Each pattern follows the same four-part structure, which we will repeat on every slide: the business question, the shape of the model that supports it, the DAX, and a performance note that tells you what will hurt when the data grows. The lab is a joint request from Lena Okafor in Finance and Tomás Reyes in Merchandising, with a side request from Priya Natarajan for the online channel and from Marcus Oyelaran for the store hierarchy. Every number you will compute has been checked with Python over the same CSVs, so you can verify yourself as you go."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Anatomy of a DAX pattern",
+        "Dynamic segmentation and ABC classification",
+        "Running totals without a date",
+        "Cohorts, retention, new/returning/lost customers",
+        "Basket analysis with TREATAS",
+        "Period selectors and currency conversion",
+        "Parent-child hierarchies and events in progress",
+        "Performance notes and Lab 4"
+      ],
+      "notes": "Here is the route for the next hour. We open with the four-part anatomy that every pattern shares, so you can recognise and document patterns you invent yourself later. Section 1 covers segmentation: putting continuous values into bands at query time, the classic ABC or Pareto classification in both a static and a dynamic form, and the running total pattern that has no date to order by. Section 2 is customer behaviour: cohort retention matrices, new, returning and lost customers, and basket analysis. Section 3 is about disconnected tables: a period selector and currency conversion with daily exchange rates. Section 4 is the Employees parent-child hierarchy with the PATH family and the events-in-progress pattern for open orders. We close with one table of performance notes, the lab hand-off and four quizzes along the way. Keep the lab brief open; the sections map one-to-one to lab parts."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Segmentation and classification",
+      "kicker": "Putting values into buckets the model does not have",
+      "notes": "Section 1 is about buckets. Business users think in bands: cheap, mid-range, premium; A products, B products, C products; top ten, next twenty. The data rarely stores those bands, and when it does they are stale a month later. The patterns in this section compute the band at query time, so a slicer or a what-if parameter can move the boundaries and every visual follows. We start with the anatomy slide that frames every pattern in this module, then dynamic segmentation with a disconnected band table, then ABC classification in its two forms, static as a calculated column and dynamic as a measure. We end with the running total that has no date, because the Pareto curve behind ABC is exactly that: a cumulative sum ordered by revenue rather than by time."
+    },
+    {
+      "type": "bullets",
+      "title": "Anatomy of a DAX pattern",
+      "bullets": [
+        "Business question: what is being asked, in the stakeholder's words",
+        "Model shape: which tables, relationships and disconnected tables you need",
+        "DAX: the measure or column, written once and reused",
+        "Performance note: what grows with the data and how to contain it",
+        "Verification: a number you can check with another tool"
+      ],
+      "callout": {
+        "heading": "Why patterns, not functions",
+        "text": "You already know the functions. A pattern is a function combination with a known shape, a known cost and a known set of mistakes.",
+        "icon": "FaPuzzlePiece"
+      },
+      "notes": "Before the first pattern, the frame. Every pattern in this module, and every pattern you will find on daxpatterns.com or in a colleague's model, can be described in four parts. The business question keeps you honest about what is being asked; dynamic segmentation and ABC look similar but answer different questions. The model shape is often the real content of a pattern: many patterns are ninety percent a disconnected table and ten percent DAX. The DAX itself is usually short once the shape is right. The performance note is what separates a pattern that works on the 169,502-row Meridian fact from one that still works on 169 million rows. We add a fifth item for this course: verification. The lab gives you Python-computed numbers for every checkpoint, and in the real world you should always have a second tool that can produce the same number. If you cannot verify a pattern, you cannot trust it."
+    },
+    {
+      "type": "two_column",
+      "title": "Pattern: dynamic segmentation",
+      "left": {
+        "heading": "Business question and model shape",
+        "bullets": [
+          "Tomás: 'How much revenue comes from items under $50, $50–150, $150–500, $500+?'",
+          "A disconnected 'Price Bands' table: Band, Min, Max, Sort",
+          "No relationship: the band is decided when the query runs",
+          "Optional what-if parameter scales Min and Max"
+        ]
+      },
+      "right": {
+        "heading": "How it evaluates",
+        "bullets": [
+          "Iterate the band table with SUMX",
+          "For each band, filter VALUES ( Sales[UnitPrice] ) to the range",
+          "CALCULATE the base measure inside that filter",
+          "Works for any base measure: revenue, units, margin",
+          "Performance: cost = bands × distinct values of the segmented column"
+        ]
+      },
+      "notes": "Dynamic segmentation answers 'how much of X falls into each band of Y' when Y is a numeric column and the bands are not stored. The model shape is a disconnected table with one row per band and its lower and upper bound. Because nothing relates it to Sales, putting Band on the rows of a matrix filters only the band table; the measure has to translate the band into a filter on the fact. That is what SUMX over the band table does: for each visible band, it builds a filter over the distinct unit prices that fall in the range and evaluates the base measure in that filter. The pattern is fully dynamic. Tomás can slice by year or category and the bands recompute. A what-if parameter can multiply Min and Max, so he can test 'what if the premium threshold were $600?'. The cost is proportional to the number of bands times the number of distinct values in the segmented column. Sales[UnitPrice] has only 126 distinct values, so this is instant. Segmenting on a column with a million distinct values would not be."
+    },
+    {
+      "type": "code",
+      "title": "Dynamic segmentation: Revenue by Band",
+      "language": "DAX",
+      "code": "Revenue by Band =\nSUMX (\n    'Price Bands',\n    CALCULATE (\n        [Total Revenue],\n        FILTER (\n            VALUES ( Sales[UnitPrice] ),\n            Sales[UnitPrice] >= 'Price Bands'[Min]\n                && Sales[UnitPrice] < 'Price Bands'[Max]\n        )\n    )\n)",
+      "explain": [
+        "SUMX iterates only the bands visible in the current filter context",
+        "VALUES ( Sales[UnitPrice] ) respects slicers on year, store or category",
+        "Lower bound inclusive, upper bound exclusive: no value lands in two bands",
+        "Grand total = $50,613,219.96 because the bands cover every price"
+      ],
+      "caption": "Lab Part C. All-years result: Under $50 $813,938.62 · $50–150 $6,241,532.23 · $150–500 $24,760,986.62 · $500+ $18,796,762.49.",
+      "notes": "Read the measure from the inside out. VALUES of Sales[UnitPrice] is the list of distinct unit prices in the current filter context, so a year slicer already reduces it. FILTER keeps the prices inside the current band's range; note the row context of SUMX gives us the band's Min and Max. CALCULATE then evaluates Total Revenue with that price list as a filter, which flows to the Sales rows with those prices. SUMX adds the bands up; when one band is on the matrix row, only that band is iterated, so the row shows that band's revenue, and the total row iterates all four. The inclusive-exclusive convention matters: a $50.00 item must land in exactly one band. Use a huge number such as 1,000,000 as the Max of the top band rather than BLANK, because a comparison with BLANK behaves like a comparison with zero. The four results on the caption add up to the grand total exactly, which is your proof that the bands are complete and disjoint. In the lab the band table is entered with Enter data; in production it would come from a configuration file the business owns."
+    },
+    {
+      "type": "compare",
+      "title": "Pattern: ABC (Pareto) classification",
+      "left_heading": "Static: calculated column",
+      "right_heading": "Dynamic: measure",
+      "rows": [
+        [
+          "Question",
+          "Which class is each product, for the catalogue?",
+          "Which class is each product, in this selection?"
+        ],
+        [
+          "Computed",
+          "At refresh, over all data",
+          "At query time, over the filtered data"
+        ],
+        [
+          "Respects slicers",
+          "No: Water Sports 2025 shows the all-time class",
+          "Yes: classes change with year, category, store"
+        ],
+        [
+          "Usable as",
+          "Slicer, axis, legend, RLS, relationships",
+          "Values only; needs a helper for 'count of A products'"
+        ],
+        [
+          "Thresholds",
+          "Fixed in the formula (70 % / 90 %)",
+          "What-if parameter: Tomás moves the A cutoff"
+        ],
+        [
+          "Cost",
+          "Paid once at refresh",
+          "Paid per visual, per cell, per product"
+        ]
+      ],
+      "notes": "ABC classification, also called Pareto analysis, ranks items by a measure, accumulates the share of the total and assigns A to the items that make up the first 70 percent, B to the next 20 and C to the tail. The business question decides the form. If Tomás wants a stable class to put on a slicer, to filter a page, or to drive RLS and relationships, it must be a column, computed at refresh. The column is static: Water Sports products in 2025 still show the all-time class. If he wants to see how the classes shift when he filters to one year or one category, the class must be a measure, recomputed per cell. Measures cannot be slicers or axes, so the dynamic version needs helper measures such as 'A products' that count products whose dynamic class is A. The cost structures differ completely. The column costs seconds at refresh and nothing afterwards. The measure costs a table of all visible products with their revenue in every cell. On 343 products that is trivial; on 300,000 SKUs you would move to the column or to a pre-aggregated table. Reference: A 130, B 96, C 117."
+    },
+    {
+      "type": "code",
+      "title": "Static ABC: calculated column on Products",
+      "language": "DAX",
+      "code": "ABC Class =\nVAR ProductRevenue = CALCULATE ( SUM ( Sales[LineTotal] ) )\nVAR RevenueByProduct =\n    GROUPBY ( Sales, Sales[ProductID],\n        \"@Rev\", SUMX ( CURRENTGROUP (), Sales[LineTotal] ) )\nVAR AllRevenue = SUMX ( RevenueByProduct, [@Rev] )\nVAR Cumulated =\n    SUMX ( FILTER ( RevenueByProduct, [@Rev] >= ProductRevenue ),\n           [@Rev] )\nVAR Share = DIVIDE ( Cumulated, AllRevenue )\nRETURN\n    SWITCH ( TRUE (), Share <= 0.70, \"A\", Share <= 0.90, \"B\", \"C\" )",
+      "explain": [
+        "CALCULATE in a calculated column performs context transition: this product's revenue",
+        "GROUPBY builds revenue per product once, with no context transition",
+        "Cumulated = revenue of every product that sells at least as much as this one",
+        "Result: A 130 products ($35.42M), B 96 ($10.07M), C 117 ($5.13M)"
+      ],
+      "caption": "Lab Part B. The 130th product (Classic Base Layer 510) closes A at 69.98 %; the 226th closes B at 89.87 %.",
+      "notes": "The static column is evaluated once per product row at refresh. The first variable uses CALCULATE to turn the row context into a filter context, so SUM of LineTotal becomes this product's revenue. The second variable builds a small table of revenue per product with GROUPBY and CURRENTGROUP. We deliberately avoid a measure reference or CALCULATE inside an iterator here, because nested row contexts on the same table produce surprising intersections during context transition; GROUPBY has no transition at all, so the code behaves the same way in every version of the engine. Cumulated revenue is the sum over products whose revenue is greater than or equal to this one, which is the cumulative total of the Pareto curve at this product's position; products with identical revenue share a position. Share is the cumulative share, and SWITCH assigns the class. Verify against REFERENCE_NUMBERS: 130 A products, 96 B, 117 C. The column is static by design: the classes are fixed until the next refresh, which is exactly what you want for a slicer."
+    },
+    {
+      "type": "code",
+      "title": "Dynamic ABC: a measure with a what-if threshold",
+      "language": "DAX",
+      "code": "ABC Class (Dynamic) =\nVAR CutA = [ABC A Threshold Value]\nVAR ThisRevenue = [Total Revenue]\nVAR RevenueByProduct =\n    CALCULATETABLE ( ADDCOLUMNS ( VALUES ( Products[ProductID] ),\n                         \"@Rev\", [Total Revenue] ),\n                     ALLSELECTED ( Products ) )\nVAR AllRevenue = SUMX ( RevenueByProduct, [@Rev] )\nVAR Cumulated =\n    SUMX ( FILTER ( RevenueByProduct, [@Rev] >= ThisRevenue ),\n           [@Rev] )\nVAR Share = DIVIDE ( Cumulated, AllRevenue )\nRETURN IF ( HASONEVALUE ( Products[ProductID] ),\n    SWITCH ( TRUE (), Share <= CutA, \"A\", Share <= 0.90, \"B\", \"C\" ) )",
+      "explain": [
+        "ALLSELECTED ( Products ) removes the matrix row but keeps slicers on Products",
+        "Year and store filters stay: Water Sports only gives A 24, B 12, C 13",
+        "CutA comes from a what-if parameter (0.50–0.90, default 0.70)",
+        "At 0.60 the A class has 96 products; at 0.80 it has 171"
+      ],
+      "caption": "Performance: the product table is rebuilt in every cell. Fine for 343 products; precompute for hundreds of thousands.",
+      "notes": "The dynamic version moves the same logic into a measure. The problem to solve is that, on a matrix row for one product, the filter context already contains that product, so a plain ADDCOLUMNS over VALUES of ProductID would see one product. CALCULATETABLE with ALLSELECTED over Products removes the row filter and keeps the filters coming from outside the visual, such as a category slicer, and all filters from other tables such as Dates. That is what makes the measure recompute per year or per category: filtered to Water Sports the classes become A 24, B 12 and C 13; filtered to 2025 they are 130, 97 and 116. The A cutoff comes from a what-if parameter named ABC A Threshold, and the slide shows the B cutoff fixed at 90 percent; the lab adds a second parameter if you want both to move. HASONEVALUE keeps the class blank at totals. Performance: every cell rebuilds a table with one row per visible product and calls Total Revenue for each. With a few hundred products this is milliseconds; with hundreds of thousands DAX Studio will flag it, and the answer is the static column or an aggregation table."
+    },
+    {
+      "type": "code",
+      "title": "Pattern: running total without a date",
+      "language": "DAX",
+      "code": "Product Rank =\nRANKX ( ALLSELECTED ( Products[ProductID] ), [Total Revenue] )\nCumulative Revenue by Rank =\nVAR ThisRevenue = [Total Revenue]\nVAR RevenueByProduct =\n    CALCULATETABLE (\n        ADDCOLUMNS ( VALUES ( Products[ProductID] ),\n                     \"@Rev\", [Total Revenue] ),\n        ALLSELECTED ( Products ) )\nRETURN\n    SUMX ( FILTER ( RevenueByProduct, [@Rev] >= ThisRevenue ),\n           [@Rev] )\nCumulative Share =\nDIVIDE ( [Cumulative Revenue by Rank], [Total Revenue All] )",
+      "explain": [
+        "No date to order by: the ordering column is the measure itself via RANKX",
+        "'At least as much as this one' is the running-total condition",
+        "Ties share a rank (RANKX default Skip) and are summed together",
+        "Top 10 products accumulate $6,881,731.20, 13.60 % of revenue"
+      ],
+      "caption": "With a date, use DATESYTD or a Dates[Date] <= MAX comparison. Without one, rank first, then accumulate over the rank.",
+      "notes": "A running total normally accumulates over time, and you already know the date versions: DATESYTD, or a FILTER over ALL of Dates with Date less than or equal to MAX of Date. The Pareto curve is a running total with no date: products are ordered by revenue, and each point is the sum of all products that sell at least as much. The ordering column is a measure, so RANKX over ALLSELECTED products gives the position, and the cumulative measure sums every product whose revenue is at least this product's. The dynamic ABC measure on the previous slide is this running total divided by the grand total, so once you have one you have the other. Two details. Ties: products with identical revenue get the same rank and are summed together, so the curve is a step at that point; if you need strict ordering add a tiebreaker such as ProductID in the comparison. Second, if you order by a column rather than a measure, say an Employee seniority number, replace the measure comparison with a column comparison and the pattern is the same. Tomás's chart in the lab shows the first ten products delivering 13.6 percent of revenue."
+    },
+    {
+      "type": "quiz",
+      "question": "Tomás wants an 'ABC Class' slicer on his page and also wants the classes to recompute when he filters to 2025 only. What do you tell him?",
+      "options": [
+        "Both are possible with one dynamic measure",
+        "A slicer needs a column, which is static; recomputing needs a measure, which cannot be a slicer. Give him both and explain the difference",
+        "Use a calculation group to make the column dynamic",
+        "Set the column's Summarization to Don't summarize"
+      ],
+      "answer": 1,
+      "explanation": "Slicers, axes and legends need columns, and columns are computed at refresh. Query-time recalculation needs a measure, which cannot be used as a slicer. The usual compromise is a static column for filtering and a dynamic measure in values.",
+      "notes": "This question tests the central distinction of the section. The tempting wrong answers are the calculation group, which transforms measures and cannot make a column dynamic, and the summarization setting, which has nothing to do with when a value is computed. The honest answer to Tomás is that he is asking for two different things and can have both, side by side: a static ABC Class column for his slicer and page filters, computed at refresh over all data, and a dynamic ABC measure in the values area that recomputes under his year filter. Explain the trade-off in his words: the slicer answers 'what is this product's class in our catalogue' and the measure answers 'what is its class in the data I am looking at right now'. Give students a moment to argue for option A; someone usually believes field parameters or visual calculations could do it, and that is a good moment to say that neither can filter other visuals."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Customer behaviour",
+      "kicker": "Cohorts, retention, churn and what sells together",
+      "notes": "Section 2 changes the grain of the question from products to customers. Three patterns. The cohort retention matrix groups customers by the month of their first purchase and asks what share of each cohort came back one, three, six or twelve months later. New, returning and lost customers ask, for any period on the axis, who bought for the first time, who bought again and who stopped. Basket analysis asks which products are bought together in the same order. All three rely on set operations over distinct customer or order IDs, so VALUES, INTERSECT, EXCEPT and TREATAS do the work. All three are also classic performance traps because the sets can be large, so we note the cost each time. Priya Natarajan asked for the first two for her online channel; Tomás asked for the third for Water Sports."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "Pattern: cohort retention matrix",
+      "boxes": [
+        {
+          "icon": "FaUsers",
+          "label": "Customers",
+          "text": "Cohort Month column: first OrderDate, rounded to month"
+        },
+        {
+          "icon": "FaShoppingCart",
+          "label": "Sales",
+          "text": "Related to Customers and Dates as usual"
+        },
+        {
+          "icon": "FaCalendarAlt",
+          "label": "Months Since",
+          "text": "Disconnected table 0..24"
+        },
+        {
+          "icon": "FaCalculator",
+          "label": "Retained Customers",
+          "text": "DISTINCTCOUNT of customers buying in cohort month + offset"
+        },
+        {
+          "icon": "FaTable",
+          "label": "Matrix",
+          "text": "Rows: Cohort Month. Columns: Months Since. Values: Retention %"
+        }
+      ],
+      "caption": "The matrix has 58 cohort rows (one per month with first purchases) × 25 columns. Each cell is one CALCULATE with a date range.",
+      "notes": "Here is the shape of the cohort pattern, which is the content of lab Part A. First, the Customers table gets a calculated column, Cohort Month, which is the first order date of the customer rounded down to the first of the month; customers who never bought get a blank. Second, Sales stays as it is, related to Customers and to Dates. Third, a disconnected table called Months Since holds the integers zero to twenty-four; it is what goes on the matrix columns. Fourth, the Retained Customers measure reads the cohort month from the row, the offset from the column, shifts the cohort month by the offset with EDATE, and counts distinct customers with a sale in that month. Finally, the matrix divides by the cohort size to get a percentage. Every cell is one CALCULATE with a one-month date range over the cohort's customers; 58 cohorts times 25 offsets is 1,450 cells, each cheap because the customer filter is small. The only expensive part is the calculated column, paid at refresh."
+    },
+    {
+      "type": "code",
+      "title": "Cohort retention: column and measures",
+      "language": "DAX",
+      "code": "Cohort Month =                  -- calculated column on Customers\nVAR FirstOrder = CALCULATE ( MIN ( Sales[OrderDate] ) )\nRETURN IF ( NOT ISBLANK ( FirstOrder ),\n    DATE ( YEAR ( FirstOrder ), MONTH ( FirstOrder ), 1 ) )\nRetained Customers =\nVAR CohortStart = SELECTEDVALUE ( Customers[Cohort Month] )\nVAR Offset = SELECTEDVALUE ( 'Months Since'[Months Since] )\nVAR PeriodStart = EDATE ( CohortStart, Offset )\nRETURN CALCULATE ( DISTINCTCOUNT ( Sales[CustomerID] ),\n    DATESBETWEEN ( Dates[Date], PeriodStart,\n                   EOMONTH ( PeriodStart, 0 ) ) )\nCohort Size = CALCULATE ( COUNTROWS ( Customers ),\n                          REMOVEFILTERS ( 'Months Since' ) )\nRetention % = DIVIDE ( [Retained Customers], [Cohort Size] )",
+      "explain": [
+        "CALCULATE in the column converts the customer row into a filter on Sales",
+        "EDATE shifts the cohort month by the offset; EOMONTH gives its last day",
+        "DATESBETWEEN on the marked date table replaces any other Dates filter",
+        "Offset 0 returns the cohort size itself: a built-in check"
+      ],
+      "caption": "Lab Part A. 2024-01 cohort: 164 customers; month 1 = 9 (5.49 %), month 3 = 15 (9.15 %), month 6 = 17 (10.37 %), month 12 = 7 (4.27 %).",
+      "notes": "Three objects. The Cohort Month column uses CALCULATE around MIN of OrderDate: in a calculated column the row context is the customer, CALCULATE turns it into a filter, and the relationship carries it to Sales, so MIN returns that customer's first order. The IF protects the 1,274 customers who never ordered; without it YEAR of BLANK returns 1899 and you get a ghost cohort. Retained Customers takes the cohort month from the matrix row and the offset from the column, computes the target month with EDATE and counts distinct customers with a sale in it. Because the customer filter from the row is still in place, only the cohort's customers are counted. DATESBETWEEN on a marked date table overrides other Dates filters, so a year slicer does not interfere. Cohort Size counts the customers of the cohort regardless of the column. Retention percent divides them. The month zero column must equal cohort size, which is your built-in sanity check. Meridian's synthetic customers come back rarely and irregularly, so the 2024 January cohort shows retention under eleven percent and a rise then fall; that is the data, not a bug."
+    },
+    {
+      "type": "stat",
+      "title": "The 2024-01 cohort, verified with Python",
+      "stats": [
+        {
+          "value": "164",
+          "label": "customers whose first order was in January 2024"
+        },
+        {
+          "value": "9.15 %",
+          "label": "bought again in month 3 (15 customers)"
+        },
+        {
+          "value": "10.37 %",
+          "label": "bought in month 6 (17 customers)"
+        },
+        {
+          "value": "4.27 %",
+          "label": "bought in month 12 (7 customers)"
+        }
+      ],
+      "caption": "Method: pandas; cohort = month of each customer's MIN(OrderDate); months since = whole calendar months; count distinct CustomerID per (cohort, offset).",
+      "notes": "These are the checkpoint numbers for lab Part A, and the slide also shows the verification method, which is as important as the numbers. The computation was done with pandas over sales_all.csv: find each customer's first order date, take its calendar month as the cohort, compute the difference in whole calendar months between each order month and the cohort month, and count distinct customers per cohort and offset. That is exactly what the DAX does, so the numbers must match to the customer. If your matrix shows 164 in the month zero column and 15 in month three for January 2024, every other cell is right too. If month zero does not equal cohort size, your DATESBETWEEN range is wrong, usually because EOMONTH was given the cohort start instead of the shifted period start. Two more reference numbers for orientation: there are 58 cohort months, and the largest cohort is July 2022 with 1,194 customers, because the data begins in 2022 and every customer who bought early is new by definition. Mention to Priya that cohort analysis of the first months of any dataset is biased for exactly this reason."
+    },
+    {
+      "type": "table",
+      "title": "Pattern: new, returning and lost customers",
+      "headers": [
+        "Measure",
+        "Definition for the period on the axis",
+        "DAX core",
+        "2025 value"
+      ],
+      "rows": [
+        [
+          "Active",
+          "Bought at least once in the period",
+          "DISTINCTCOUNT ( Sales[CustomerID] )",
+          "15,233"
+        ],
+        [
+          "New",
+          "Bought in the period and never before it",
+          "EXCEPT ( Now, Before )",
+          "1,892"
+        ],
+        [
+          "Returning",
+          "Bought in the period and at least once before it",
+          "INTERSECT ( Now, Before )",
+          "13,341"
+        ],
+        [
+          "Lost",
+          "Bought before the period but not in it",
+          "EXCEPT ( Before, Now )",
+          "6,210"
+        ],
+        [
+          "Lost (prior period only)",
+          "Bought in the previous period but not in this one",
+          "EXCEPT ( Previous, Now )",
+          "4,341"
+        ]
+      ],
+      "caption": "Now = VALUES ( Sales[CustomerID] ) in the current period; Before = the same with Dates[Date] < MIN ( Dates[Date] ) and Dates filters removed. New = 1,892 matches REFERENCE_NUMBERS.",
+      "notes": "The second customer pattern is a set of definitions before it is a set of measures, and the definitions are where teams disagree, so write them down. Active customers bought at least once in the period on the axis. New customers bought in the period and never before it; this is independent of the axis grain, so a customer is new in 2025 and new in the month of their first order. Returning customers bought in the period and also before it. Lost has two common definitions, and you must pick one with the stakeholder: lost since ever, meaning they bought at some point before the period and not in it, or lost versus the prior period only. The 2025 column shows how much the choice matters: 6,210 versus 4,341. Every measure is built from two sets of customer IDs, the customers of the current period and the customers of everything before it, combined with EXCEPT or INTERSECT. New customers in 2025 equals 1,892, the figure in REFERENCE_NUMBERS, which is your checkpoint for the stretch goal. Active plus lost gives everyone who ever bought up to the end of the period."
+    },
+    {
+      "type": "code",
+      "title": "New, returning and lost: the measures",
+      "language": "DAX",
+      "code": "New Customers =\nVAR PeriodStart = MIN ( Dates[Date] )\nVAR CustomersNow = VALUES ( Sales[CustomerID] )\nVAR CustomersBefore =\n    CALCULATETABLE ( VALUES ( Sales[CustomerID] ),\n        REMOVEFILTERS ( Dates ), Dates[Date] < PeriodStart )\nRETURN COUNTROWS ( EXCEPT ( CustomersNow, CustomersBefore ) )\n\nLost Customers (vs Prior Year) =\nVAR CustomersNow = VALUES ( Sales[CustomerID] )\nVAR CustomersPY = CALCULATETABLE ( VALUES ( Sales[CustomerID] ),\n                      SAMEPERIODLASTYEAR ( Dates[Date] ) )\nRETURN COUNTROWS ( EXCEPT ( CustomersPY, CustomersNow ) )",
+      "explain": [
+        "REMOVEFILTERS ( Dates ) drops the Year filter before the Date < PeriodStart filter applies",
+        "Returning = INTERSECT ( Now, Before ); Lost = EXCEPT ( Before, Now ): same two variables",
+        "Three measures share two sets: the engine computes each set once per cell",
+        "Cost grows with distinct customers per period: 15,233 in 2025 is nothing; 15 million is not"
+      ],
+      "caption": "Stretch goal in the lab. Works for any grain on the axis: year, quarter, month.",
+      "notes": "The code is shorter than the definitions. PeriodStart is the first date of the period on the axis. CustomersNow is the set of distinct customer IDs with sales in the current filter context. CustomersBefore recomputes that set with the Dates filters removed and replaced by Date earlier than PeriodStart; REMOVEFILTERS must be there, because the boolean filter alone would only replace the filter on the Date column and leave the Year filter from the axis in place. New is Now minus Before, Returning is the intersection, Lost since ever is Before minus Now. The alternative lost definition swaps Before for the customers of the same period last year with SAMEPERIODLASTYEAR. Two performance notes. Set operations over a few thousand IDs per cell are cheap; over millions they are the main cost of the visual, and the standard mitigation is a calculated column that stores each customer's first purchase date so that New becomes a simple filter instead of a set difference. Second, these measures are not additive: the total row recomputes over the whole range and is not the sum of the years, which is correct and will be questioned."
+    },
+    {
+      "type": "steps",
+      "title": "Pattern: basket analysis (products bought together)",
+      "steps": [
+        {
+          "heading": "Second product table",
+          "text": "'Products Filter' = copy of Products, disconnected; it drives the slicer"
+        },
+        {
+          "heading": "Find the orders",
+          "text": "Orders containing the chosen product: VALUES ( Sales[OrderID] ) with the product filter moved to Sales"
+        },
+        {
+          "heading": "Apply as a filter",
+          "text": "TREATAS those OrderIDs onto Sales[OrderID] while the matrix row keeps its own product"
+        },
+        {
+          "heading": "Count",
+          "text": "DISTINCTCOUNT of orders now containing both products"
+        },
+        {
+          "heading": "Exclude self",
+          "text": "Blank the row where the row product equals the chosen one"
+        }
+      ],
+      "notes": "Basket analysis needs two independent product filters on the same fact: the chosen product and the companion product. One Products table cannot carry two filters at once, so the pattern starts with a second, disconnected copy, called Products Filter, which feeds the slicer. The chosen product's ID is read with SELECTEDVALUE. Step two finds the orders that contain it: CALCULATETABLE of VALUES of OrderID with the regular Products filter removed and a filter on Sales[ProductID] equal to the chosen ID. Step three applies that set of order IDs as a filter on Sales[OrderID] with TREATAS; the matrix row still filters the real Products table to the companion product, so Sales is now filtered to lines of the companion product inside orders that also contain the chosen one. DISTINCTCOUNT of OrderID counts those orders. Finally, blank out the row where the companion is the chosen product itself, otherwise the top companion is always the product you selected. Expected in the lab: 433 orders contain Expedition Kayak 960, Meridian's top kayak, and the best companion is Ultralight Paddle 510 in six of them."
+    },
+    {
+      "type": "code",
+      "title": "Basket analysis: Products Also Bought",
+      "language": "DAX",
+      "code": "Products Also Bought =\nVAR Chosen = SELECTEDVALUE ( 'Products Filter'[ProductID] )\nVAR OrdersWithChosen =\n    CALCULATETABLE ( VALUES ( Sales[OrderID] ),\n        REMOVEFILTERS ( Products ), Sales[ProductID] = Chosen )\nRETURN\n    IF (\n        NOT ISBLANK ( Chosen )\n            && SELECTEDVALUE ( Products[ProductID] ) <> Chosen,\n        CALCULATE ( DISTINCTCOUNT ( Sales[OrderID] ),\n                    TREATAS ( OrdersWithChosen, Sales[OrderID] ) )\n    )",
+      "explain": [
+        "REMOVEFILTERS ( Products ) lets the variable see every order, not just the row's product",
+        "TREATAS applies a table of IDs as a filter on a column with no relationship",
+        "Equivalent: COUNTROWS ( INTERSECT ( VALUES ( Sales[OrderID] ), OrdersWithChosen ) )",
+        "Performance: a filter on OrderID (108,695 values) is the cost; keep the chosen set small"
+      ],
+      "caption": "Lab Part D. Expedition Kayak 960 (1151): 433 orders; companions Ultralight Paddle 510 (6), then four products tied at 5.",
+      "notes": "The measure follows the steps slide line by line. Chosen is the product selected in the slicer on the disconnected copy. OrdersWithChosen is evaluated once per cell: it removes the filter the matrix row placed on Products, filters Sales to the chosen product and returns its distinct order IDs. In the RETURN, the guard blanks the measure when nothing is selected or when the row is the chosen product itself. The CALCULATE counts distinct orders in the intersection of two filters: the row's companion product, still active on Products, and the chosen product's orders, applied to Sales[OrderID] by TREATAS. The explain list shows the INTERSECT alternative, which computes the same number by intersecting two sets of order IDs; TREATAS is usually faster because it lets the storage engine do the filtering. Performance note: OrderID has 108,695 distinct values, and filtering a high-cardinality fact column is the expensive part of this pattern. It stays fast while the chosen set is a few hundred orders, which it is for any single product; a 'products bought with anything in Water Sports' version would push 20,000 order IDs through TREATAS per cell and would need a bridge table instead."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: Tomás's companion products",
+      "steps": [
+        "Create 'Products Filter' as a calculated table copying Products",
+        "Add a slicer on 'Products Filter'[ProductName]; pick Expedition Kayak 960",
+        "Table visual: Products[ProductName], [Products Also Bought]",
+        "Sort descending; show the Top N filter set to 5",
+        "Switch the slicer to Storm Paddle 160 and watch the list change",
+        "Open Performance analyzer and read the DAX query time"
+      ],
+      "watch_for": [
+        "The chosen product itself is blank in the list",
+        "Ties at 5 orders: Top N keeps all tied rows, so you may see more than 5",
+        "Query time stays under 100 ms on this model",
+        "Slicing by year changes both sets consistently"
+      ],
+      "notes": "This demo is repeated by students in lab Part D, so take it slowly and name every pane. The calculated table is created from the Modeling tab's New table button with a SELECTCOLUMNS over Products; it must stay disconnected, so check Model view and delete any relationship Desktop auto-detects. The slicer uses the copy; the table visual uses the real Products table, and that difference is the whole pattern. When you pick Expedition Kayak 960, the top companion is Ultralight Paddle 510 in six orders, followed by Alpine PFD 270, Classic Dry Bag 600, Classic Sandal 440 and Summit Winter Boot 760 tied at five. Point out that Top N filters keep ties, so the list may show more than five rows, and that this is correct behaviour. Then switch to Storm Paddle 160 so students see the measure respond. Finish in Performance analyzer: copy the query, and note the time; on this model it is tens of milliseconds, which sets a baseline for the performance table at the end of the deck."
+    },
+    {
+      "type": "quiz",
+      "question": "Priya's 'Lost Customers' total row shows 8,450 for 2026 while the yearly values are 4,074, 5,662, 6,210 and 8,450. She says the total should be the sum. What is true?",
+      "options": [
+        "The measure has a bug; wrap it in SUMX over years",
+        "The total is correct: 'lost' is recomputed for the whole range and set measures are not additive",
+        "The total should be the average of the years",
+        "Lost customers cannot be computed without a calculated column"
+      ],
+      "answer": 1,
+      "explanation": "Set-based customer measures are evaluated per filter context. The total row's context is the whole date range, so 'bought before and not in this period' is computed once over that range; summing yearly values would count the same customer several times.",
+      "notes": "A classic conversation to prepare students for. Priya is right that the number is not the sum and wrong that it should be. The total row evaluates the measure in a filter context of all years, so Before is empty when the period starts at the first date in the data and Lost over the whole range is whatever the definition produces there; in the slide's case the grand total equals the latest year only because the range ends in 2026 and the measure uses the Dates filter rather than the axis. The general point is that any measure built from distinct sets, including distinct counts, is non-additive, and this is a feature: summing yearly lost counts would count a customer lost in 2023 who came back in 2024 and left again in 2025 more than once. The wrong options are instructive: SUMX over years would force additivity and produce a meaningless number; averaging is arbitrary; and the calculated column is a valid optimisation but not a requirement. Ask students how they would explain non-additivity to a stakeholder in one sentence."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Disconnected tables for comparison and conversion",
+      "kicker": "Period selectors and currency conversion",
+      "notes": "Section 3 collects two patterns that share a model shape: a small disconnected table whose only job is to carry a user's choice into a measure. You met the idea in Level 2 with the Region Selector and TREATAS. Here it does two bigger jobs. A period selector lets a reader choose which comparison a visual shows, or pick a second, arbitrary date range to compare against, without duplicating visuals. A currency selector lets Lena report in EUR, GBP or CAD using the daily exchange rates in exchange_rates.csv, and we will look carefully at the two ways of attaching the rates, with LOOKUPVALUE or with a relationship, and at the difference between converting each day at its own rate and converting a total at an average rate. That difference is small in percent and large in dollars, and Finance cares."
+    },
+    {
+      "type": "code",
+      "title": "Pattern: period comparison with a disconnected selector",
+      "language": "DAX",
+      "code": "-- 'Period Selector': columns Period (text) and Sort (int)\nRevenue for Period =\nSWITCH (\n    SELECTEDVALUE ( 'Period Selector'[Period], \"Selected period\" ),\n    \"Selected period\",     [Total Revenue],\n    \"Previous year\",       [Revenue PY],\n    \"Rolling 12 months\",   [Revenue Rolling 12M],\n    \"Fiscal year to date\", [Revenue FYTD]\n)\n\n-- 'Comparison Dates' = ALLNOBLANKROW ( Dates ): disconnected copy\nRevenue (Comparison Period) =\nCALCULATE ( [Total Revenue],\n    TREATAS ( VALUES ( 'Comparison Dates'[Date] ), Dates[Date] ) )",
+      "explain": [
+        "Selector form: one visual, the reader picks which existing measure it shows",
+        "Comparison form: a second Dates copy lets the reader pick any range to compare",
+        "TREATAS moves the copy's dates onto the real Dates[Date] column",
+        "Performance: SWITCH evaluates only the chosen branch; TREATAS over 1,826 dates is cheap"
+      ],
+      "caption": "Both forms beat duplicating visuals. A calculation group is the alternative when the switch should apply to every measure at once.",
+      "notes": "Two forms of the same idea. The selector form is a disconnected table with a handful of labels; SELECTEDVALUE reads the label and SWITCH returns the matching existing measure. Readers get one card or one line chart that shows revenue, prior year, rolling twelve months or fiscal year to date depending on a slicer, and Lena's time-intelligence pack from Level 2 is reused rather than rewritten. The comparison form answers a harder request: 'compare this quarter with any period I choose'. The main Dates table filters the visual as usual; a disconnected copy of Dates feeds a second slicer, and the measure moves the copy's selected dates onto the real Date column with TREATAS, so the comparison measure follows the second slicer while everything else follows the first. Keep the copy's columns to what the slicer needs. Performance: SWITCH evaluates only the selected branch, so the cost is that of the chosen measure; TREATAS over a few hundred dates is trivial. When the switch should apply to every measure on a page, a calculation group, which you built in Level 2 Module 7, is the better tool; the selector pattern wins when only one or two measures should respond."
+    },
+    {
+      "type": "compare",
+      "title": "Pattern: currency conversion, two ways to reach the rate",
+      "left_heading": "LOOKUPVALUE in the measure",
+      "right_heading": "Relationship ExchangeRates → Dates",
+      "rows": [
+        [
+          "Model shape",
+          "ExchangeRates stays disconnected",
+          "ExchangeRates[RateDate] many-to-one Dates[Date]"
+        ],
+        [
+          "Pick the currency",
+          "Third LOOKUPVALUE argument from the selector",
+          "CALCULATE filter on ExchangeRates[ToCurrency]"
+        ],
+        [
+          "Per-day rate",
+          "LOOKUPVALUE ( Rate, RateDate, Dates[Date], ToCurrency, Cur )",
+          "CALCULATE ( SELECTEDVALUE ( ExchangeRates[Rate] ), ToCurrency = Cur )"
+        ],
+        [
+          "Average rate",
+          "Needs its own CALCULATE over ExchangeRates anyway",
+          "CALCULATE ( AVERAGE ( ExchangeRates[Rate] ), ToCurrency = Cur ) follows the Dates filter"
+        ],
+        [
+          "Missing days",
+          "Returns BLANK: revenue silently disappears",
+          "Same risk; check with a count of blank rates"
+        ],
+        [
+          "Performance",
+          "One lookup per day per cell; fine for 1,826 days",
+          "Storage-engine join; preferred when the table grows"
+        ]
+      ],
+      "notes": "Currency conversion needs a rate per day and per currency. There are 8,825 rows in exchange_rates.csv: five currencies times 1,765 days from 2022-01-01 to 2026-10-31, all from USD. The measure iterates the visible dates, multiplies each day's revenue by that day's rate and sums. The question is how the measure finds the rate. LOOKUPVALUE keeps the rates table disconnected and does a two-key lookup per day; it is easy to read and fast enough for a few thousand days, which is why the lab starts there. The relationship version relates RateDate to Dates and lets the filter on Dates reach the rates table, so the rate for the current day is SELECTEDVALUE of Rate filtered to the currency, and the average rate over the selected period is simply AVERAGE of Rate in the same filter. The relationship version scales better and gives you the average for free, so it is the production choice. Both share the same failure mode: a missing day returns BLANK and the day's revenue silently vanishes from the converted total. Always ship a 'days without rate' check measure next to a converted measure. In Meridian's data there are no gaps, which you will verify."
+    },
+    {
+      "type": "code",
+      "title": "Currency conversion: Revenue (Selected Currency)",
+      "language": "DAX",
+      "code": "Revenue (Selected Currency) =\nVAR Cur = SELECTEDVALUE ( 'Currency Selector'[Currency], \"USD\" )\nRETURN IF ( Cur = \"USD\", [Total Revenue],\n    SUMX ( VALUES ( Dates[Date] ),\n        [Total Revenue]\n            * LOOKUPVALUE ( ExchangeRates[Rate],\n                ExchangeRates[RateDate], Dates[Date],\n                ExchangeRates[ToCurrency], Cur ) ) )\n\nRevenue (Average Rate) =\nVAR Cur = SELECTEDVALUE ( 'Currency Selector'[Currency], \"USD\" )\nVAR AvgRate = CALCULATE ( AVERAGE ( ExchangeRates[Rate] ),\n                         ExchangeRates[ToCurrency] = Cur )\nRETURN [Total Revenue] * IF ( Cur = \"USD\", 1, AvgRate )",
+      "explain": [
+        "USD has no row in the rates file, so it is handled explicitly with rate 1",
+        "SUMX over VALUES ( Dates[Date] ): one revenue × rate product per day",
+        "Average-rate version needs ExchangeRates related to Dates so the period filter reaches it",
+        "Selector table: USD, EUR, GBP, CAD entered with Enter data"
+      ],
+      "caption": "Lab Part E. 2025 revenue in EUR: $11,815,659.61 × daily rates = €11,309,440.71; × the 2025 average rate 0.954367 = €11,276,473.83.",
+      "notes": "The daily measure first reads the selected currency, defaulting to USD when nothing is selected, and returns the base measure untouched for USD because the rates file has no USD-to-USD row. For any other currency it iterates the dates in the current filter context, evaluates Total Revenue for each day, which works because the SUMX row context on Dates[Date] is turned into a filter by the measure reference, multiplies by that day's rate found by LOOKUPVALUE on date and target currency, and sums the products. The average-rate measure, shown for comparison, multiplies the period's total revenue by the mean of the daily rates in the period; it needs the relationship from ExchangeRates to Dates so that the filter on the year reaches the rates table. The two versions give different answers and the next slide quantifies the difference. One subtlety: SUMX over VALUES of Dates[Date] iterates every date in the period, including days without sales, where Total Revenue is blank and contributes nothing. Format the result with a dynamic format string that switches the currency symbol with the selector; you learned dynamic format strings in Level 2."
+    },
+    {
+      "type": "compare",
+      "title": "Average rate vs daily rate: 2025 revenue",
+      "left_heading": "Average-rate approximation",
+      "right_heading": "Daily-rate conversion",
+      "rows": [
+        [
+          "Method",
+          "2025 USD total × mean of 365 daily rates",
+          "Σ over days of (day revenue × that day's rate)"
+        ],
+        [
+          "EUR",
+          "€11,276,473.83 (rate 0.954367)",
+          "€11,309,440.71 (+€32,966.87, +0.29 %)"
+        ],
+        [
+          "GBP",
+          "£10,074,516.96 (rate 0.852641)",
+          "£10,097,207.28 (+£22,690.32, +0.22 %)"
+        ],
+        [
+          "CAD",
+          "C$15,116,453.14 (rate 1.279358)",
+          "C$15,101,308.74 (−C$15,144.40, −0.10 %)"
+        ],
+        [
+          "Why they differ",
+          "Weights every day equally",
+          "Weights days by revenue: July and December dominate"
+        ],
+        [
+          "Use when",
+          "Management reporting, budgets, quick estimates",
+          "Statutory reporting, reconciliation to transactions"
+        ]
+      ],
+      "notes": "Here is why Lena cares which method you pick. In 2025 Meridian's USD revenue was $11,815,659.61. Converted day by day at that day's EUR rate the total is 11,309,440.71 euros; converted once at the simple average of the 365 daily rates it is 11,276,473.83 euros. The gap is 32,966.87 euros, about 0.29 percent. For GBP the daily method is higher by 22,690.32; for CAD it is lower by 15,144.40. The sign and size depend on whether the rate was high or low on the days revenue was concentrated: Meridian sells most in July and December, so a rate that was strong in those months lifts the daily result above the average-rate result. Neither method is wrong; they answer different questions. Accounting standards for translating income statements generally permit an average rate when rates do not fluctuate significantly, but a reconciliation to transactions needs the daily figure, and the two must be labelled clearly. In the lab you compute both and a Difference measure, and you verify against pandas: the daily computation multiplies each day's summed revenue by the rate for that day; the average computation takes the mean of the 2025 rate rows. Expect agreement to the cent."
+    },
+    {
+      "type": "quiz",
+      "question": "Lena's EUR measure shows a lower total than expected for 2024. 'Days Without Rate' shows 3. What happened and what is the fix?",
+      "options": [
+        "LOOKUPVALUE found two rates for those days; add a FIRSTNONBLANK",
+        "Three dates have no rate row, so revenue × BLANK dropped out; fill the gaps (previous day's rate) or fail loudly",
+        "The relationship to Dates must be bidirectional",
+        "USD days are being skipped; remove the IF"
+      ],
+      "answer": 1,
+      "explanation": "A missing rate makes revenue × rate blank for that day and the day vanishes from the sum. Ship a check measure and fill gaps in Power Query (fill down) or in DAX with the last available rate.",
+      "notes": "This question rehearses the failure mode both conversion methods share. A blank rate multiplied by revenue is blank, SUMX skips blanks, and the converted total is silently short. The symptom is a small, unexplained shortfall, which is the worst kind of error in Finance. The check measure counts dates in the period without a rate row; it should always be on the page or in a test visual. The fix has two acceptable forms: fill the gaps upstream in Power Query with fill-down over a complete calendar, or in DAX take the last available rate on or before the date, which is a LASTNONBLANK over the rates table. The wrong answers are plausible: LOOKUPVALUE does error on duplicate keys, but it would raise an error rather than lower the total; bidirectional filtering is never the answer to a missing-row problem; and the USD branch is correct as written. Note that Meridian's file has no gaps, which is why the lab asks you to write the check measure and prove it reads zero."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Hierarchies and events in progress",
+      "kicker": "Marcus's org chart and Priya's open orders",
+      "notes": "The last section has two unrelated patterns that are both about the model shape more than the DAX. Marcus wants revenue rolled up the management chain: Dana at the top sees everything, each regional manager sees their region, each store manager their store. Employees has ManagerID pointing at another employee, a parent-child relationship that Power BI cannot use directly, so we flatten it with PATH, PATHITEM and PATHLENGTH into level columns, build a hierarchy, and write a measure that assigns a store's revenue to everyone above its manager with PATHCONTAINS. The hierarchy is ragged, so ISINSCOPE hides the repeated levels. Then Priya's question: how many online orders were open, placed but not yet shipped, on any given day? That is the events-in-progress pattern, a two-date filter that the relationship on OrderDate alone cannot express. We finish with a one-table summary of every pattern's performance note."
+    },
+    {
+      "type": "cards",
+      "title": "Pattern: parent-child hierarchies, the PATH family",
+      "cards": [
+        {
+          "icon": "FaRoute",
+          "heading": "PATH",
+          "text": "PATH ( EmployeeID, ManagerID ): 'E0001|E0002|E0003|E0008' for Seattle's store manager"
+        },
+        {
+          "icon": "FaListOl",
+          "heading": "PATHLENGTH",
+          "text": "Number of items in the path: the node's depth. Meridian: 1, 1, 5, 40, 208 employees at depths 1 to 5"
+        },
+        {
+          "icon": "FaSearch",
+          "heading": "PATHITEM",
+          "text": "PATHITEM ( Path, 3 ) returns the third ID. Feeds the Level N columns"
+        },
+        {
+          "icon": "FaCheck",
+          "heading": "PATHCONTAINS",
+          "text": "TRUE if an ID is anywhere in the path. Rolls a store up to every manager above it"
+        },
+        {
+          "icon": "FaEye",
+          "heading": "ISINSCOPE",
+          "text": "TRUE when a level is on the visual's axis. Hides levels deeper than the node"
+        }
+      ],
+      "notes": "Five functions carry the whole pattern. PATH walks ManagerID upward from a row and returns a pipe-separated text of IDs from the root down to the row; it is computed once at refresh and fails loudly if the chain is circular or a ManagerID points nowhere. PATHLENGTH counts the items, which is the depth of the node. Meridian has one CEO at depth 1, one VP at depth 2, five regional managers at depth 3, forty managers at depth 4, thirty-nine store managers plus the e-commerce manager who runs WEB, and 208 associates at depth 5. PATHITEM pulls out the ID at a position and is what fills the Level 1 to Level 5 columns; it returns text by default, and EmployeeID is text, so no conversion is needed. PATHCONTAINS tests whether an ID appears anywhere in a path, which is exactly 'is this manager somewhere above this store'. ISINSCOPE is not a PATH function but is the fifth piece: it tells the measure how deep the user has drilled, so the measure can blank out the levels that a shallow node repeats. You met PATH in Level 2 Modules 1 and 10 for RLS; today it drives a measure."
+    },
+    {
+      "type": "code",
+      "title": "Flattening Employees: Level columns",
+      "language": "DAX",
+      "code": "Path  = PATH ( Employees[EmployeeID], Employees[ManagerID] )\nDepth = PATHLENGTH ( Employees[Path] )\nLevel 1 =\nLOOKUPVALUE ( Employees[FullName], Employees[EmployeeID],\n              PATHITEM ( Employees[Path], 1 ) )\n\nLevel 2 =\nVAR Node = PATHITEM ( Employees[Path], 2 )\nRETURN IF ( ISBLANK ( Node ), Employees[Level 1],\n    LOOKUPVALUE ( Employees[FullName], Employees[EmployeeID], Node ) )\n-- Level 3, 4, 5: same shape, each falling back to the level above\n\nManager Path = LOOKUPVALUE ( Employees[Path],        -- on Stores\n    Employees[EmployeeID], Stores[ManagerEmployeeID] )",
+      "explain": [
+        "Level N shows the name at position N, or repeats the parent when the path is shorter",
+        "Repeating (not blank) keeps the hierarchy browsable; ISINSCOPE hides the repeats",
+        "Stores[Manager Path] is the store manager's full chain of command",
+        "Create the hierarchy Level 1 → Level 5 in Model view or the Data pane"
+      ],
+      "caption": "Lab Part F. Stores needs ManagerEmployeeID from stores_with_managers.csv (merge it in Power Query if your Stores table lacks it).",
+      "notes": "The flattening is five calculated columns on Employees plus one on Stores. Path and Depth you know. Each Level column looks up the name of the ID at its position; when the path is shorter than the level, the column repeats the level above instead of staying blank. That choice matters: a blank level would create a '(Blank)' member in the hierarchy, while repeating the parent keeps the drill path continuous and lets ISINSCOPE recognise the repetition later. The final column lives on Stores: Manager Path is the store manager's own path, found by looking up the manager's row in Employees. Every store's revenue can now be attributed to every ID in that path. Build the hierarchy by dragging Level 2 onto Level 1 in the Data pane, then adding Level 3 to 5, and name it Org Hierarchy. Employees may already be related to Stores through StoreID from Level 2; that relationship filters from Stores to Employees, not the direction we need, so the next measure uses REMOVEFILTERS on Employees and filters Stores directly."
+    },
+    {
+      "type": "code",
+      "title": "Revenue by Manager: PATHCONTAINS + ISINSCOPE",
+      "language": "DAX",
+      "code": "Revenue by Manager =\nVAR BrowseDepth = ISINSCOPE ( Employees[Level 1] )\n    + ISINSCOPE ( Employees[Level 2] )\n    + ISINSCOPE ( Employees[Level 3] )\n    + ISINSCOPE ( Employees[Level 4] )\n    + ISINSCOPE ( Employees[Level 5] )\nVAR NodeID = CALCULATE ( MIN ( Employees[EmployeeID] ),\n                         Employees[Depth] = BrowseDepth )\nVAR Result = CALCULATE ( [Total Revenue], REMOVEFILTERS ( Employees ),\n    FILTER ( ALL ( Stores ),\n             PATHCONTAINS ( Stores[Manager Path], NodeID ) ) )\nRETURN IF ( BrowseDepth = 0, [Total Revenue],\n    IF ( ISBLANK ( NodeID ), BLANK (), Result ) )",
+      "explain": [
+        "BrowseDepth counts how many hierarchy levels are on the axis: 1 at the CEO row, 5 at associates",
+        "Within a node's subtree exactly one employee has Depth = BrowseDepth: the node itself",
+        "No such employee means the user drilled past the node's real depth: return BLANK to hide the row",
+        "PATHCONTAINS keeps every store whose manager chain includes the node"
+      ],
+      "caption": "Marcus Oyelaran (VP) = $50,613,219.96; Catherine King (West) = $9,223,765.26; Benjamin Garcia (Online) = $21,886,208.83.",
+      "notes": "This is the densest measure of the module; walk it slowly. BrowseDepth adds up ISINSCOPE over the five levels, giving the depth the user has expanded to in the matrix. In the current cell, the Employees table is filtered by the level columns to a node and everything below it; among those rows, exactly one has Depth equal to BrowseDepth, the node itself, and MIN of EmployeeID under that filter returns its ID. If no row matches, the user has expanded past the node's real depth into the repeated levels, and the measure returns BLANK, which the matrix hides; that is how ISINSCOPE makes the ragged hierarchy look clean. Otherwise Result removes the Employees filter, because the Level columns would otherwise restrict Stores through the StoreID relationship, and filters Stores to those whose Manager Path contains the node, then evaluates Total Revenue. Dana and Marcus get the whole company, each regional manager gets their region's total, each store manager their store, and associates manage no store so they show blank. Performance: ALL of Stores is 40 rows and PATHCONTAINS is a text search, so this is cheap; with thousands of nodes precompute a node-to-leaf bridge instead."
+    },
+    {
+      "type": "code",
+      "title": "Pattern: events in progress (open orders)",
+      "language": "DAX",
+      "code": "Open Orders =\nVAR AsOf = MAX ( Dates[Date] )\nRETURN\n    COUNTROWS (\n        FILTER ( ALL ( Sales ),\n            Sales[OrderDate] <= AsOf && Sales[ShipDate] > AsOf )\n    )\n\n-- ALL ( Sales ) also ignores Stores and Products slicers.\n-- To keep them, remove only the Dates filter:\nOpen Orders (Respects Slicers) =\nVAR AsOf = MAX ( Dates[Date] )\nRETURN CALCULATE ( COUNTROWS ( Sales ), REMOVEFILTERS ( Dates ),\n    Sales[OrderDate] <= AsOf, Sales[ShipDate] > AsOf )",
+      "explain": [
+        "The Dates relationship filters by OrderDate only; open orders need two date tests at once",
+        "AsOf = MAX ( Dates[Date] ): the last day of the period on the axis",
+        "Store sales ship the same day, so they are never open; both versions agree for WEB",
+        "Performance: a scan of the fact per cell; 365 days × 169,502 rows is fine, 10 years × 100M rows is not"
+      ],
+      "caption": "Lab Part G. Peak for WEB: 353 open lines (207 orders) on 2025-12-07. Average 95.4 open lines per day.",
+      "notes": "An order is in progress on a day if it was placed on or before that day and shipped after it. The model relates Sales to Dates on OrderDate, so putting Date on the axis shows orders placed that day, which is a different question. The pattern removes the relationship's filter and applies both date tests explicitly. The first version, FILTER over ALL of Sales, is simple and correct for Priya's online question, but ALL of Sales also removes every slicer on Stores, Products and Customers, because ALL of a fact table expands to its related dimensions. The second version removes only the Dates filter and adds the two date conditions as CALCULATE filters, so a Stores slicer on WEB still applies. In Meridian's data store sales ship on the order date and are never open, so both versions give the same answer, 353 open order lines on 7 December 2025, which is the pre-Christmas online peak; the distinct order count that day is 207. Performance: each cell scans the fact table for two date comparisons. Over 365 days and 169,502 rows it is fast; at scale, build a daily snapshot table of open orders upstream."
+    },
+    {
+      "type": "table",
+      "title": "Performance notes, one line per pattern",
+      "headers": [
+        "Pattern",
+        "What grows",
+        "Keep it fast"
+      ],
+      "rows": [
+        [
+          "Dynamic segmentation",
+          "Bands × distinct values of segmented column",
+          "Segment low-cardinality columns; precompute for high ones"
+        ],
+        [
+          "ABC static column",
+          "Refresh time only",
+          "Preferred when the class is a slicer or stable"
+        ],
+        [
+          "ABC dynamic measure",
+          "Products per cell, every cell",
+          "OK to a few thousand items; otherwise column or aggregation"
+        ],
+        [
+          "Cohort / retention",
+          "Cohorts × offsets cells, each a DISTINCTCOUNT",
+          "Cohort as a stored column; limit offsets"
+        ],
+        [
+          "New / returning / lost",
+          "Distinct customers per period, set ops",
+          "Store first-purchase date as a column"
+        ],
+        [
+          "Basket (TREATAS on OrderID)",
+          "Size of the chosen order set",
+          "Keep one product selected; bridge table for groups"
+        ],
+        [
+          "Period selector",
+          "Only the chosen branch",
+          "Prefer calculation groups for many measures"
+        ],
+        [
+          "Currency (daily)",
+          "Days × lookups per cell",
+          "Relationship over LOOKUPVALUE as the rates table grows"
+        ],
+        [
+          "Parent-child",
+          "Nodes × PATHCONTAINS text search",
+          "Bridge node→leaf for thousands of nodes"
+        ],
+        [
+          "Events in progress",
+          "Fact scan per period",
+          "Daily snapshot table or two-column filter"
+        ]
+      ],
+      "caption": "Rule: measure before you optimise. Performance analyzer and DAX Studio (Module 5) tell you which pattern actually hurts.",
+      "notes": "This table is the one to keep. Every pattern has a cost that grows with something specific, and knowing what that something is tells you when the pattern will stop working and what to do about it. The left column is the pattern, the middle column names the quantity that grows, and the right column is the standard mitigation. Notice how often the mitigation is 'store it as a column' or 'precompute a table': dynamic patterns trade refresh time for query time, and on a model that is refreshed nightly and queried thousands of times a day, moving work to refresh is almost always right once the data is large. Notice also that the two cheapest patterns are the period selector and the static ABC column, because they add nothing at query time beyond what the base measures cost. The rule at the bottom is the one the exam and the real world both reward: measure before you optimise. Module 5 gives you DAX Studio's server timings, which turn the middle column from an estimate into a number. Until then, Performance analyzer in Desktop is enough to compare two versions of a measure."
+    },
+    {
+      "type": "quiz",
+      "question": "[PL-300 style] A matrix uses an Org Hierarchy built from PATHITEM columns. Expanding the CEO shows the CEO's own name again at level 2 with the full company revenue. Which change fixes it?",
+      "options": [
+        "Replace PATHITEM with PATHLENGTH in the Level columns",
+        "Compare the browse depth from ISINSCOPE with the node's depth and return BLANK when the user has drilled deeper than the node",
+        "Set the Level 2 column's Default summarization to None",
+        "Make the relationship between Employees and Stores bidirectional"
+      ],
+      "answer": 1,
+      "explanation": "The repeated name is the fill-down for a short path. The measure must detect that the browse depth exceeds the node's depth (via ISINSCOPE) and return BLANK so the matrix hides the row.",
+      "notes": "The exam-style question closes the section on the ragged hierarchy. The symptom described, a node's own name repeated beneath it with the same total, is exactly what you see when the Level columns fill down and the measure does not check the browse depth. The fix is the ISINSCOPE pattern: compute how many levels are on the axis, compare with the depth of the node in the current scope, and return BLANK when the user has drilled deeper than the node exists. The matrix hides rows where every measure is blank, so the repeated level disappears. The wrong answers probe common confusions. PATHLENGTH gives the depth and is used by the fix, but it does not replace PATHITEM in the Level columns. Default summarization is about implicit measures on numeric columns and does nothing here. Bidirectional filtering is the reflex answer to any hierarchy problem and is wrong here; the measure already handles the direction with REMOVEFILTERS and a direct filter on Stores. If a student asks about the alternative of leaving the Level columns blank, explain the '(Blank)' member problem from the earlier slide."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 4: Lena's and Tomás's advanced patterns pack",
+      "summary": "Open Meridian-L3-M03.pbip and add seven patterns: cohort retention, ABC classes, price bands, basket affinity, currency conversion, the Employees hierarchy and open orders. Every checkpoint is computed with Python and stated in the lab.",
+      "tasks": [
+        "A: Cohort Month column, Months Since table, Retention % matrix (2024-01: 9.15 % at month 3)",
+        "B: static ABC Class column (130 / 96 / 117) and a dynamic measure with a what-if threshold",
+        "C: Price Bands table and Revenue by Band (sums to $50,613,219.96)",
+        "D: Products Filter table and Products Also Bought for Expedition Kayak 960 (433 orders)",
+        "E: Currency Selector, daily vs average rate: 2025 EUR €11,309,440.71 vs €11,276,473.83",
+        "F + G: Org Hierarchy with Revenue by Manager; Open Orders peak 353 on 2025-12-07"
+      ],
+      "duration": "90 min",
+      "deliverable": "Meridian-L3-M04.pbip",
+      "files": "shared-data/data/L1-core, L2-analyst (employees, stores_with_managers), L3-enterprise (exchange_rates.csv)",
+      "notes": "Hand-off to the lab. Students open the Module 3 file, which already has the full model: Sales, Returns, Targets, Inventory, Employees with its Path column, the Category bridge, Dates, the calculation group and the web sessions aggregation. The lab adds seven patterns in the order the deck taught them, and each part ends with a checkpoint number computed with pandas over the same CSVs, with the method stated so students can reproduce it. Part A is the cohort matrix, Part B the two ABC versions, Part C price bands, Part D basket affinity, Part E currency with the daily and average comparison, Part F the Employees hierarchy and Part G open orders; new, returning and lost customers is the stretch goal. All formulas are in snippets/patterns.dax, and snippets/expected_values.py recomputes every number. Remind students to save as Meridian-L3-M04.pbip in PBIP format, because Module 5 opens the saved model in Tabular Editor and DAX Studio and reads its TMDL files. Point out the rejoining section for anyone without the Module 3 file."
+    },
+    {
+      "type": "summary",
+      "title": "What to remember",
+      "bullets": [
+        "Describe every pattern as question, model shape, DAX and performance note",
+        "Columns are static and filterable; measures are dynamic and non-additive: ABC needs both",
+        "Disconnected tables carry a choice into a measure: bands, offsets, periods, currencies, products",
+        "Set operations (VALUES, INTERSECT, EXCEPT, TREATAS) power cohorts, churn and baskets",
+        "Daily-rate and average-rate conversion differ by 0.3 % on 2025 EUR: label which one you show",
+        "PATH flattens a parent-child hierarchy; ISINSCOPE hides the ragged levels; two-date filters need ALL"
+      ],
+      "notes": "Six takeaways. First, the frame: whenever you build or borrow a pattern, write down its business question, model shape, DAX and performance note, so the next analyst can judge whether it fits. Second, the static-versus-dynamic distinction runs through everything: calculated columns are computed at refresh and can filter, measures are computed per cell and cannot, and most real requests need one of each. Third, the disconnected table is the workhorse of this module; five of the patterns are a small table with no relationship plus a measure that reads the selection. Fourth, customer behaviour is set algebra over distinct IDs, and set measures are non-additive by design. Fifth, currency conversion is a method choice before it is a formula, and the method must be labelled. Sixth, the parent-child pattern flattens with PATH, rolls up with PATHCONTAINS and hides ragged levels with ISINSCOPE, while events in progress need both date columns filtered explicitly. Module 5 puts all of these under DAX Studio's server timings."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "DAX Patterns (SQLBI): ABC classification, segmentation, new and returning customers, basket analysis, currency conversion, parent-child, events in progress",
+          "url": "https://www.daxpatterns.com/patterns/"
+        },
+        {
+          "label": "Microsoft Learn: PATH, PATHITEM, PATHLENGTH, PATHCONTAINS",
+          "url": "https://learn.microsoft.com/dax/path-function-dax"
+        },
+        {
+          "label": "Microsoft Learn: ISINSCOPE",
+          "url": "https://learn.microsoft.com/dax/isinscope-function-dax"
+        },
+        {
+          "label": "Microsoft Learn: TREATAS",
+          "url": "https://learn.microsoft.com/dax/treatas-function"
+        },
+        {
+          "label": "Microsoft Learn: LOOKUPVALUE",
+          "url": "https://learn.microsoft.com/dax/lookupvalue-function-dax"
+        },
+        {
+          "label": "Microsoft Learn: What-if parameters in Power BI Desktop",
+          "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-what-if"
+        }
+      ],
+      "notes": "The DAX Patterns site by SQLBI is the canonical catalogue for everything in this module, and each pattern there has a sample file and a performance discussion that goes deeper than we can in an hour; the versions in this deck are adapted to the Meridian model and simplified where the full pattern handles cases we do not have, such as currencies with inverse rates or hierarchies with thousands of nodes. The Microsoft Learn pages for the PATH family, ISINSCOPE, TREATAS and LOOKUPVALUE are the reference for argument order and data-type behaviour, in particular that PATHITEM returns text unless you ask for an integer and that LOOKUPVALUE raises an error when it finds more than one match. The what-if parameter page documents the GENERATESERIES table and the Value measure that Desktop creates, which the dynamic ABC measure reads. Students preparing for PL-300 should note that the exam covers calculated columns versus measures, TREATAS, PATH and parent-child hierarchies, and the performance implications of iterators."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 5, external tools",
+      "text": "Open Meridian-L3-M04.pbip in Tabular Editor 2 and DAX Studio: generate measure variants with a C# script, run the Best Practice Analyzer, and read server timings for the patterns you built today.",
+      "notes": "That closes the DAX part of the track. Save your lab file as Meridian-L3-M04.pbip, because Module 5 opens exactly that file in Tabular Editor 2 and DAX Studio. There you will write a C# script that generates time-intelligence variants for the base measures, run the Best Practice Analyzer against the model and fix what it flags, and capture server timings for the patterns from today: the dynamic ABC measure and the open-orders measure are the ones that will show the most storage-engine work, and seeing those numbers is the best way to internalise the performance table from this deck. Before next time, make sure Tabular Editor 2, DAX Studio and ALM Toolkit are installed; the Module 5 README lists the versions and download locations. Thank you, and good luck with Lena's and Tomás's pack."
+    }
+  ]
+}

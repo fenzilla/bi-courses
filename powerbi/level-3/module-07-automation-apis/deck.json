@@ -1,0 +1,866 @@
+{
+  "course": "powerbi",
+  "courseTitle": "Power BI",
+  "level": 3,
+  "module": 7,
+  "title": "Automation, APIs and embedding",
+  "subtitle": "REST APIs, service principals, PowerShell and Python, Power Automate, embedding models and the JavaScript SDK",
+  "icon": "FaRobot",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Module 7. For six modules you have built and tuned the Meridian model by hand: clicking Refresh, exporting PDFs, publishing, checking lineage. Today we hand those chores to code. Everything you have clicked in the Fabric portal is backed by a REST API, and once you can call it you can schedule it, chain it, audit it and embed the result into another application. We cover authentication first, because nothing works without it, then the API surface, the PowerShell and Python tooling, Power Automate for the no-code path, embedding models and the JavaScript SDK, and finally limits and security hygiene. The lab is built so that every script runs in a dry-run mode: if your tenant admin has not approved an app registration yet, you still finish with working, tested scripts."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Why automate: the five jobs",
+        "Authentication: Entra apps, service principals, scopes",
+        "The REST API surface and the tooling (PowerShell, Python, fab, Power Automate)",
+        "Embedding models and the JavaScript SDK",
+        "Operations: XMLA/TOM, throttling, security hygiene",
+        "Lab 7: Meridian automation scripts"
+      ],
+      "notes": "Five sections, about sixty-five minutes of lecture. Section 1 is short: it sets out the five jobs automation does for a BI team and introduces the vocabulary (REST, endpoint, token). Section 2 is the longest because authentication is where most students get stuck: we go through the Entra app registration, the difference between delegated and application permissions, the tenant setting and the security group. Section 3 maps the API surface and shows the same refresh call in PowerShell, Python and Power Automate. Section 4 is embedding, from publish to web to app-owns-data with embed tokens. Section 5 covers XMLA and TOM, throttling and secrets. Then the lab."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Why automate",
+      "kicker": "Every click in the portal is an API call you could script",
+      "notes": "Open with a question: what did you do by hand last module? You published a paginated report, set up a subscription, exported a PDF, checked refresh history. Each of those is one HTTP request away. Sam Kowalczyk, Meridian's data platform lead, has a list of chores that eat his week, and Marcus Oyelaran wants a PDF of the West region numbers in his inbox every time a sales alert fires. This section names the five jobs automation does and defines the words we use for the rest of the module: REST API, endpoint, request, response, token. Keep it brisk; the detail comes later."
+    },
+    {
+      "type": "cards",
+      "title": "The five jobs automation does for a BI team",
+      "cards": [
+        {
+          "icon": "FaSyncAlt",
+          "heading": "Refresh orchestration",
+          "text": "Refresh after the warehouse load finishes, not at 06:00 and hope. Retry, alert, chain."
+        },
+        {
+          "icon": "FaFileAlt",
+          "heading": "Exports",
+          "text": "PDF or PPTX of a report, filtered per region, on a schedule or on an event."
+        },
+        {
+          "icon": "FaRocket",
+          "heading": "Provisioning",
+          "text": "Create workspaces, assign capacity, add groups, import PBIX: the same way every time."
+        },
+        {
+          "icon": "FaSearch",
+          "heading": "Auditing",
+          "text": "Scan every workspace: owners, sources, lineage, who viewed what. Feed Module 8."
+        },
+        {
+          "icon": "FaCodeBranch",
+          "heading": "CI/CD",
+          "text": "Deploy from Git, run tests, promote Dev to Prod from a pipeline, not a browser."
+        }
+      ],
+      "notes": "Walk the five cards with a Meridian example each. Refresh orchestration: the nightly load into meridian.db finishes at an unpredictable time, so a fixed 06:00 schedule sometimes refreshes stale data; a script that refreshes when the load completes fixes that. Exports: Marcus wants the executive report filtered to West as a PDF; the export-to-file API does that with a report-level filter. Provisioning: Sam creates three workspaces per project; a script makes them identical. Auditing: the admin scan API inventories every workspace, which Module 8 turns into a governance audit. CI/CD: Module L2-11 used deployment pipelines by hand; the same pipelines have a Deploy API. Ask students which of the five would save them the most time this month."
+    },
+    {
+      "type": "diagram_layers",
+      "title": "The automation stack, top to bottom",
+      "layers": [
+        {
+          "label": "No-code",
+          "items": [
+            "Power Automate connectors",
+            "Scheduled refresh",
+            "Subscriptions"
+          ]
+        },
+        {
+          "label": "Scripts",
+          "items": [
+            "PowerShell MicrosoftPowerBIMgmt",
+            "Python requests + MSAL",
+            "fab CLI"
+          ]
+        },
+        {
+          "label": "APIs",
+          "items": [
+            "Power BI REST API",
+            "Fabric REST API",
+            "XMLA endpoint (TOM, TMSL)"
+          ]
+        },
+        {
+          "label": "Identity",
+          "items": [
+            "Microsoft Entra ID",
+            "App registration",
+            "Tokens and scopes"
+          ]
+        }
+      ],
+      "notes": "Read this diagram bottom-up. Everything rests on identity: an Entra ID token says who is calling and what they may do. Above that sit three API families. The Power BI REST API is the oldest and widest: workspaces, datasets, reports, refresh, export, admin. The Fabric REST API is newer and covers every Fabric item type (lakehouses, notebooks, pipelines) plus semantic models. The XMLA endpoint is not HTTP REST at all; it is the Analysis Services protocol, which tools like Tabular Editor and TOM use to change the model itself. The scripts layer wraps those APIs; you will use PowerShell and Python today. The top layer is no-code: Power Automate calls the same APIs through connectors, so a business user can build the alert-to-email flow without a line of code."
+    },
+    {
+      "type": "bullets",
+      "title": "Vocabulary for the rest of the module",
+      "bullets": [
+        "REST API: a web service you call with HTTP verbs (GET, POST, PATCH, DELETE) on URLs",
+        "Endpoint: one URL, e.g. https://api.powerbi.com/v1.0/myorg/groups (lists workspaces)",
+        "Token: a signed string from Entra ID that proves who you are; sent as a Bearer header",
+        "Scope / permission: what the token lets you do, e.g. Dataset.ReadWrite.All",
+        "Async operation: the API answers 202 Accepted at once; you poll a status URL until done",
+        "Throttling: a 429 Too Many Requests answer with a Retry-After header. Wait, then retry"
+      ],
+      "callout": {
+        "heading": "Groups means workspaces",
+        "text": "The Power BI REST API still calls workspaces 'groups' in every URL. Same thing, older name.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "Define each term once, slowly, because the lab and the quiz use them without explanation. A REST API is just URLs plus verbs: GET reads, POST creates or starts something, PATCH changes, DELETE removes. An endpoint is one of those URLs. The token is the critical idea: every request carries an Authorization header of the form Bearer followed by a long string that Entra ID issued after checking your identity. Scopes are the permissions baked into the token. Async operations matter because refresh and export take minutes: the API does not block, it returns 202 and a URL to poll. Throttling is how the service protects itself; a well-behaved script reads Retry-After and sleeps. The callout saves confusion: 'groups' in URLs means workspaces."
+    },
+    {
+      "type": "quiz",
+      "question": "Sam wants the Meridian model to refresh as soon as the nightly warehouse load finishes, which happens at a different time each night. Which approach fits best?",
+      "options": [
+        "A scheduled refresh at 06:00 in the semantic model settings",
+        "A script at the end of the load job that calls the refresh REST endpoint",
+        "A Power BI subscription that emails the report at 07:00",
+        "Turning on 'Detect data changes' in incremental refresh"
+      ],
+      "answer": 1,
+      "explanation": "Only the REST call can be triggered by the load job itself. A fixed schedule races the load, a subscription does not refresh anything, and detect data changes still runs on a schedule.",
+      "notes": "Give students thirty seconds. The point of the question is event-driven versus time-driven. Option A is what most teams do and it is why 'the numbers were stale this morning' is a common ticket. Option C confuses distribution with refresh. Option D is about which partitions to refresh, not when. The right answer, B, is exactly what Part B of the lab builds: a script the load job can call that triggers the refresh and polls until it completes or fails."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Authentication",
+      "kicker": "An Entra app registration, a token, a scope",
+      "notes": "This is the section that decides whether the lab works. Every API call needs a token from Microsoft Entra ID (the identity service that used to be called Azure Active Directory). To get a token your code needs an identity, and that identity is an app registration. We walk through registering the app, choosing between delegated and application permissions, the tenant setting that lets service principals call Fabric APIs, the security group that scopes that setting, and giving the app access to the workspace. Tell students now that steps 4 and 5 need a Fabric administrator; the lab has an 'if you cannot' path that uses interactive sign-in and dry-run mode."
+    },
+    {
+      "type": "steps",
+      "title": "Setting up a service principal for Meridian",
+      "steps": [
+        {
+          "heading": "1 Register the app",
+          "text": "Entra admin center → App registrations → New registration. Name 'Meridian-BI-Automation'. Note the Application (client) ID and Directory (tenant) ID."
+        },
+        {
+          "heading": "2 Create a secret",
+          "text": "Certificates & secrets → New client secret. Copy the value once; store it in Key Vault, never in a script."
+        },
+        {
+          "heading": "3 Security group",
+          "text": "Entra → Groups → New group, 'PBI-Service-Principals'. Add the app as a member."
+        },
+        {
+          "heading": "4 Tenant setting",
+          "text": "Fabric admin portal → Tenant settings → Developer settings → 'Service principals can use Fabric APIs' → Enabled for the group."
+        },
+        {
+          "heading": "5 Workspace access",
+          "text": "Workspace → Manage access → add the app as Member (Contributor is enough to refresh; Admin for provisioning)."
+        }
+      ],
+      "notes": "Five steps, and only steps 1 to 3 can be done by a normal user in most tenants. Step 1 creates the identity; the two GUIDs you copy are not secret, they appear in every script. Step 2 creates the credential; the secret value is shown once, so copy it into Azure Key Vault or your password manager immediately. Step 3 is good practice rather than a hard requirement: the tenant setting in step 4 can be opened to the whole organisation, but scoping it to a group is what Sam will insist on. Step 4 is the one that stops most students: it needs the Fabric administrator role. The setting was called 'Allow service principals to use Power BI APIs' until 2024; your tenant may show either wording. Step 5 is ordinary workspace access, but note you cannot add a service principal to My workspace, and admin APIs need a separate setting we cover later."
+    },
+    {
+      "type": "compare",
+      "title": "Delegated vs application permissions",
+      "left_heading": "Delegated (a user signs in)",
+      "right_heading": "Application (service principal)",
+      "rows": [
+        [
+          "Who is calling",
+          "A person, through your app",
+          "The app itself, no user present"
+        ],
+        [
+          "How you get the token",
+          "Interactive browser sign-in or device code",
+          "Client ID + secret or certificate"
+        ],
+        [
+          "What it can see",
+          "Whatever that user can see",
+          "Whatever the app was given, workspace by workspace"
+        ],
+        [
+          "Licence",
+          "The user needs Pro/PPU or a capacity",
+          "No licence; workspace must be on capacity for some APIs"
+        ],
+        [
+          "Scopes",
+          "Fine-grained: Report.Read.All, Dataset.ReadWrite.All",
+          "One blanket scope: .../.default; access is set in Fabric"
+        ],
+        [
+          "Typical use",
+          "PowerShell at your desk, Embed for your organisation",
+          "Nightly jobs, CI/CD, Embed for your customers"
+        ]
+      ],
+      "notes": "Delegated means on behalf of a signed-in user: when you run Connect-PowerBIServiceAccount and a browser pops up, the token you get carries your identity and can do only what you can do. Application permissions, used by a service principal, have no user at all: a scheduled job at 02:00 cannot type a password. Two surprises for students. First, service principals do not pick fine-grained scopes; you request the single scope https://analysis.windows.net/powerbi/api/.default and the actual rights come from workspace roles and tenant settings. Adding API permissions to the app registration for a service principal is a common mistake that does nothing. Second, a service principal does not need a licence, but export-to-file and enhanced refresh need the workspace to be on a Fabric, Premium or PPU capacity regardless of who calls."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "How a token flows from your script to the workspace",
+      "boxes": [
+        {
+          "icon": "FaTerminal",
+          "label": "Your script",
+          "text": "Client ID + secret"
+        },
+        {
+          "icon": "FaKey",
+          "label": "Entra ID",
+          "text": "login.microsoftonline.com/{tenant}"
+        },
+        {
+          "icon": "FaShieldAlt",
+          "label": "Access token",
+          "text": "JWT, valid ~1 hour"
+        },
+        {
+          "icon": "FaCloud",
+          "label": "api.powerbi.com",
+          "text": "Authorization: Bearer …"
+        },
+        {
+          "icon": "FaUsers",
+          "label": "Workspace",
+          "text": "Role check, then act"
+        }
+      ],
+      "caption": "The token says who you are. The workspace role and tenant settings say what you may do.",
+      "notes": "Trace one request end to end. Your script presents the client ID and secret to Entra ID at the tenant's token endpoint and asks for the Power BI scope. Entra checks the secret and returns a JSON Web Token, a signed string valid for about an hour. Your script puts that string in the Authorization header of every call to api.powerbi.com. The service validates the signature, checks the tenant setting allows service principals, then checks the workspace role before acting. Three failure points map to three error codes students will see: a wrong secret gives a 401 from Entra; a missing tenant setting or workspace role gives a 401 or 403 from Power BI with 'PowerBINotAuthorizedException'; a right everything but wrong workspace ID gives 404. Tokens expire, so long scripts must refresh them; MSAL handles caching and renewal for you."
+    },
+    {
+      "type": "table",
+      "title": "Which setting unlocks which API",
+      "headers": [
+        "You want to…",
+        "Needs",
+        "Where it is set"
+      ],
+      "rows": [
+        [
+          "List workspaces, refresh, export",
+          "Service principals can use Fabric APIs + workspace role",
+          "Admin portal → Developer settings; workspace Manage access"
+        ],
+        [
+          "Admin scan, activity events",
+          "Service principals can access read-only admin APIs",
+          "Admin portal → Admin API settings"
+        ],
+        [
+          "Scan with DAX and M expressions",
+          "Enhance admin APIs responses with DAX and mashup expressions",
+          "Admin portal → Admin API settings"
+        ],
+        [
+          "Embed for your customers",
+          "Embed content in apps + capacity for production",
+          "Admin portal → Developer settings"
+        ],
+        [
+          "Publish to web",
+          "Publish to web (usually disabled)",
+          "Admin portal → Export and sharing settings"
+        ],
+        [
+          "XMLA read-write (TOM)",
+          "XMLA endpoint = Read Write on the capacity",
+          "Capacity settings → Power BI workloads"
+        ]
+      ],
+      "caption": "Setting names as of 2026; your admin portal may use slightly older wording.",
+      "notes": "Students assume one switch turns on 'the API'. There are several, and knowing which one is missing turns a day of debugging into a two-line email to the admin. Row 1 is the everyday setting. Row 2 matters for the lab's Part F: the admin scan API is read-only and has its own setting, and the service principal must not be in any workspace for it to count as 'admin' calls, though it does not need the Fabric admin role. Row 3 enriches the scan with measure DAX and Power Query M, which Module 8 uses for documentation. Row 4 is embedding. Row 5 is deliberately listed as 'usually disabled' because publish to web makes data public. Row 6 is set per capacity, not per tenant. Settings are renamed from time to time; describe the function to your admin if the label differs."
+    },
+    {
+      "type": "quiz",
+      "question": "Your nightly refresh script uses a service principal. The token is issued fine, but every call to api.powerbi.com returns 401 with 'PowerBINotAuthorizedException'. What is the most likely cause?",
+      "options": [
+        "The client secret is wrong",
+        "The app registration lacks the Dataset.ReadWrite.All API permission",
+        "The tenant setting allowing service principals to use Fabric APIs does not include the app's group",
+        "The workspace is on shared capacity"
+      ],
+      "answer": 2,
+      "explanation": "A wrong secret fails at Entra, before any Power BI call. Fine-grained API permissions are ignored for service principals. Shared capacity would block some APIs, not all. The tenant setting is the usual culprit.",
+      "notes": "This question rehearses the diagnosis path from the token-flow slide. If Entra issued a token, the secret is right, so A is out. B is the trap: students who have used delegated auth expect to add API permissions in the app registration, but service principals ignore them; access comes from tenant settings and workspace roles. D would produce specific errors on export or enhanced refresh, not a blanket 401. C is right, and the fix is either to add the app's security group to the setting or, if it is already there, to wait: tenant setting changes can take up to fifteen minutes to apply."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "The API surface and the tooling",
+      "kicker": "Same calls, four ways: PowerShell, Python, fab, Power Automate",
+      "notes": "Now that we can get a token, what can we call? This section maps the Power BI REST API surface that a BI developer actually uses, then shows the refresh call written four ways so students can pick the tool that fits their team. PowerShell is the Windows default and the module most admins already have. Python with requests and MSAL is portable and fits data engineering pipelines. The Fabric REST API and the fab command-line tool are the direction Microsoft is heading. Power Automate is for the no-code path and for anything triggered by a Power BI alert. We end with a live demo of the refresh script that students repeat in Lab Part B."
+    },
+    {
+      "type": "table",
+      "title": "The Power BI REST API surface you will actually use",
+      "headers": [
+        "Area",
+        "Endpoint (after v1.0/myorg/)",
+        "Verb",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Workspaces",
+          "groups",
+          "GET",
+          "Filter: ?$filter=name eq 'Meridian Analytics (Dev)'"
+        ],
+        [
+          "Refresh",
+          "groups/{g}/datasets/{d}/refreshes",
+          "POST",
+          "202 Accepted; body optional"
+        ],
+        [
+          "Refresh history",
+          "groups/{g}/datasets/{d}/refreshes?$top=1",
+          "GET",
+          "status: Unknown=running, Completed, Failed"
+        ],
+        [
+          "Enhanced refresh",
+          "same POST with JSON body",
+          "POST",
+          "Partitions, retryCount, maxParallelism; needs capacity"
+        ],
+        [
+          "Export to file",
+          "groups/{g}/reports/{r}/ExportTo",
+          "POST",
+          "PDF/PPTX/PNG; filters, pages, bookmarks; poll exports/{id}"
+        ],
+        [
+          "Import PBIX",
+          "groups/{g}/imports?datasetDisplayName=…",
+          "POST",
+          "multipart upload; nameConflict=Overwrite"
+        ],
+        [
+          "Admin scan",
+          "admin/workspaces/getInfo → scanStatus → scanResult",
+          "POST/GET",
+          "Up to 100 workspaces per call; lineage, sources"
+        ],
+        [
+          "Activity events",
+          "admin/activityevents?startDateTime=…",
+          "GET",
+          "One day per call; follow continuationUri"
+        ],
+        [
+          "Capacities",
+          "capacities; groups/{g}/AssignToCapacity",
+          "GET/POST",
+          "Move a workspace between capacities"
+        ]
+      ],
+      "colW": [
+        1.4,
+        3.6,
+        0.8,
+        3.5
+      ],
+      "caption": "{g} = workspace ID, {d} = semantic model ID, {r} = report ID.",
+      "notes": "This table is the reference for the lab; students will come back to it. Point out the pattern: a GET on a collection lists things, a POST on a verb-like URL starts something, and anything slow returns 202 and a place to poll. Refresh history status values are worth memorising: Unknown means in progress, which surprises everyone. Enhanced refresh uses the same URL as plain refresh; adding a JSON body turns it into enhanced refresh, which lets you name partitions, set retries and parallelism, and get detailed per-object status, but requires the workspace on Fabric, Premium or PPU capacity. Export to file also needs capacity. The admin rows are a three-step dance: getInfo returns a scan ID, scanStatus tells you when it is done, scanResult returns the JSON. Activity events are limited to one day per request and are kept for thirty days, so Module 8 archives them nightly."
+    },
+    {
+      "type": "code",
+      "title": "PowerShell: list, find, refresh, poll",
+      "language": "powershell",
+      "code": "Import-Module MicrosoftPowerBIMgmt\nConnect-PowerBIServiceAccount          # browser sign-in (delegated)\n$ws = Get-PowerBIWorkspace -Name 'Meridian Analytics (Dev)'\n$ds = Get-PowerBIDataset -WorkspaceId $ws.Id |\n      Where-Object Name -eq 'Meridian Enterprise Model'\n$url = \"groups/$($ws.Id)/datasets/$($ds.Id)/refreshes\"\nInvoke-PowerBIRestMethod -Url $url -Method Post `\n    -Body '{\"notifyOption\":\"NoNotification\"}'\ndo {\n    Start-Sleep -Seconds 15\n    $h = Invoke-PowerBIRestMethod -Url \"$url`?`$top=1\" -Method Get |\n         ConvertFrom-Json\n} while ($h.value[0].status -eq 'Unknown')\n$h.value[0] | Select-Object status, startTime, endTime",
+      "explain": [
+        "Install once: Install-Module MicrosoftPowerBIMgmt -Scope CurrentUser",
+        "Service principal: add -ServicePrincipal -Credential $cred -Tenant $tenantId",
+        "Invoke-PowerBIRestMethod takes the URL after v1.0/myorg/ and adds the token",
+        "Status 'Unknown' means still running; loop until Completed or Failed"
+      ],
+      "notes": "Fourteen lines that do the whole of Lab Part B. Connect-PowerBIServiceAccount opens a browser for delegated sign-in; with the -ServicePrincipal switch and a PSCredential built from the client ID and secret it signs in as the app instead. Get-PowerBIWorkspace and Get-PowerBIDataset are typed cmdlets, convenient for lookups. Invoke-PowerBIRestMethod is the escape hatch: any endpoint in the table, relative to v1.0/myorg/, with the token added for you. The POST starts the refresh and returns nothing useful; the real information comes from polling refresh history with $top=1. Note the backtick before the dollar sign in the query string so PowerShell does not expand $top as a variable. Service principals can only use notifyOption NoNotification; the mail options need a user. The lab script adds a timeout, a dry-run switch and prints the duration."
+    },
+    {
+      "type": "code",
+      "title": "Python: MSAL client credentials and requests",
+      "language": "python",
+      "code": "import msal, requests\nAUTH = f\"https://login.microsoftonline.com/{TENANT_ID}\"\nSCOPE = [\"https://analysis.windows.net/powerbi/api/.default\"]\napp = msal.ConfidentialClientApplication(\n    CLIENT_ID, authority=AUTH, client_credential=CLIENT_SECRET)\ntok = app.acquire_token_for_client(scopes=SCOPE)\nhdr = {\"Authorization\": f\"Bearer {tok['access_token']}\"}\nbase = \"https://api.powerbi.com/v1.0/myorg\"\nr = requests.post(f\"{base}/groups/{WS}/reports/{RPT}/ExportTo\",\n    headers=hdr, json={\"format\": \"PDF\"})\nexport_id = r.json()[\"id\"]            # 202 Accepted\nstatus = requests.get(f\"{base}/groups/{WS}/reports/{RPT}\"\n    f\"/exports/{export_id}\", headers=hdr).json()[\"status\"]\n# poll until status == 'Succeeded', then GET .../exports/{id}/file",
+      "explain": [
+        "pip install msal requests",
+        "The single .default scope asks for everything the app has been granted",
+        "MSAL caches the token; call acquire_token_for_client before each batch",
+        "Export is async: POST → id → poll status → download the file"
+      ],
+      "notes": "The Python equivalent, aimed at the export-to-file API that Lab Part C uses. MSAL is Microsoft's authentication library; ConfidentialClientApplication is the class for apps that hold a secret. acquire_token_for_client is the client-credentials flow: no user, no browser. The scope string looks odd but it is always the same for the Power BI REST API; for the Fabric REST API it is https://api.fabric.microsoft.com/.default. The export call shows the async pattern in full: POST returns 202 and an export ID, you poll the exports endpoint until status is Succeeded (it passes through NotStarted and Running, with percentComplete), then GET the file endpoint for the bytes. The lab adds a report-level filter so Marcus gets only the West region, a timeout and a dry-run flag that prints each request instead of sending it. Never put the secret in the file; read it from an environment variable or Key Vault."
+    },
+    {
+      "type": "code",
+      "title": "Enhanced refresh: name the partitions, set the retries",
+      "language": "json",
+      "code": "POST groups/{g}/datasets/{d}/refreshes\n{\n  \"type\": \"Full\",\n  \"commitMode\": \"transactional\",\n  \"maxParallelism\": 2,\n  \"retryCount\": 2,\n  \"objects\": [\n    { \"table\": \"Sales\", \"partition\": \"2026Q3\" },\n    { \"table\": \"Sales\", \"partition\": \"2026Q410\" },\n    { \"table\": \"Targets\" }\n  ]\n}\n-- 202 Accepted, Location: .../refreshes/{refreshId}\nGET .../refreshes/{refreshId}   -> status, extendedStatus, objects[]",
+      "explain": [
+        "type: Full, DataOnly, Calculate, ClearValues, Automatic (incremental policy)",
+        "transactional: all or nothing; partialBatch: commit as you go",
+        "Partition names (2026Q3, 2026Q410) come from the Module 3 incremental policy",
+        "Requires Fabric, Premium or PPU capacity; one enhanced refresh at a time per model"
+      ],
+      "notes": "Enhanced refresh is the API version of what you did over XMLA in Module 3, and it is what makes large models operable. The body turns an ordinary refresh request into an enhanced one. Type Full reloads data and recalculates; Automatic applies the incremental refresh policy and is the usual nightly choice; Calculate only rebuilds calculated columns and tables. commitMode transactional means if the Targets partition fails the Sales partitions roll back too, which is what you want for a model Lena signs off on. maxParallelism and retryCount replace hand-written retry loops. The objects list names the partitions created by the Module 3 policy; omit partition to refresh a whole table. The response is richer than plain refresh: GET on the refresh ID returns per-object status and extendedStatus, and you can DELETE it to cancel. Lab Part C sends this body for the 2026 Sales partitions."
+    },
+    {
+      "type": "steps",
+      "title": "Export to file: the async dance",
+      "steps": [
+        {
+          "heading": "1 POST ExportTo",
+          "text": "format PDF or PPTX; powerBIReportConfiguration with pages, defaultBookmark or reportLevelFilters such as Stores/Region eq 'West'."
+        },
+        {
+          "heading": "2 Read the id",
+          "text": "202 Accepted with an export id and status NotStarted. Nothing has been rendered yet."
+        },
+        {
+          "heading": "3 Poll",
+          "text": "GET reports/{r}/exports/{id} every few seconds. status Running shows percentComplete; honour Retry-After."
+        },
+        {
+          "heading": "4 Download",
+          "text": "When status is Succeeded, GET exports/{id}/file. Save the bytes as Meridian-West.pdf."
+        },
+        {
+          "heading": "5 Handle failure",
+          "text": "status Failed: read the error; common causes are a page name typo or a filter on a column that is not in the model."
+        }
+      ],
+      "notes": "Students know export from the File menu; this is the same rendering engine behind an API. Step 1 is where the power is: the report-level filter uses OData syntax, Table/Column eq 'Value', and applies to every page exactly as if Marcus had used the filter pane. You can also export specific pages, apply a bookmark captured in the report, pass a visualName to export one visual, and set identities for RLS so each regional manager gets their own PDF. Step 2 teaches that 202 means 'started', not 'done'. Step 3 is the polling loop; the service tells you how long to wait. Step 4 downloads the file; the response content type is application/pdf. Step 5 covers the errors you will meet: the filter column must exist as Table/Column with those exact names. Export to file needs the workspace on Fabric, Premium or PPU capacity and is throttled per capacity."
+    },
+    {
+      "type": "two_column",
+      "title": "The Fabric REST API and the fab CLI",
+      "left": {
+        "heading": "Fabric REST API",
+        "bullets": [
+          "Base: https://api.fabric.microsoft.com/v1/",
+          "Scope: https://api.fabric.microsoft.com/.default",
+          "workspaces, workspaces/{id}/items: every item type",
+          "semanticModels/{id}/refreshes: refresh via the Fabric API",
+          "Long-running ops: 202 + Location + Retry-After",
+          "Git, deployment pipelines, capacities, admin"
+        ]
+      },
+      "right": {
+        "heading": "fab (Fabric CLI)",
+        "bullets": [
+          "pip install ms-fabric-cli, then fab auth login",
+          "fab ls  → workspaces as 'Name.Workspace'",
+          "fab ls 'Meridian Analytics (Dev).Workspace'",
+          "fab get '…/Meridian Enterprise Model.SemanticModel'",
+          "fab api -X post workspaces/{id}/semanticModels/{id}/refreshes",
+          "Scriptable; -A spn for a service principal"
+        ]
+      },
+      "notes": "The Power BI REST API is mature and will keep working, but new Fabric features land in the Fabric REST API first. Its shape is cleaner: one items endpoint covers lakehouses, notebooks, pipelines and semantic models, and long-running operations follow a consistent 202 plus Location header pattern. Token acquisition is identical to what you saw in Python except for the scope string. The fab CLI is a command-line tool over that API that treats your tenant like a file system: workspaces are folders ending in .Workspace, items are files ending in their type. For anything the CLI has no verb for, fab api sends a raw request with the token handled. We only touch it today; the stretch goal in the lab uses it. Flag that the Fabric API and fab are evolving monthly, so check the Learn page for current item types and the semantic model refresh endpoint's status."
+    },
+    {
+      "type": "steps",
+      "title": "Power Automate: alert → refresh → export → email",
+      "steps": [
+        {
+          "heading": "Trigger",
+          "text": "Power BI connector: 'When a data driven alert is triggered'. Pick the alert from the Meridian Executive dashboard."
+        },
+        {
+          "heading": "Refresh",
+          "text": "Power BI: 'Refresh a dataset'. Workspace Meridian Analytics (Dev), dataset Meridian Enterprise Model."
+        },
+        {
+          "heading": "Wait",
+          "text": "'Delay' 5 minutes. The refresh action only starts the refresh; it does not wait for it."
+        },
+        {
+          "heading": "Export",
+          "text": "Power BI: 'Export To File for Power BI Reports'. Report Meridian Executive, format PDF, report-level filter Stores/Region eq 'West'."
+        },
+        {
+          "heading": "Email",
+          "text": "Office 365 Outlook: 'Send an email (V2)' to Marcus, attach File Content as Meridian-West.pdf."
+        }
+      ],
+      "notes": "This is the same pipeline as the scripts, with no code, and it is the right tool when the trigger is a Power BI event. Data-driven alerts live on dashboard tiles; Module L1-11 created one on the Meridian Executive dashboard for revenue above $50M, and this flow fires when it does. The Refresh a dataset action calls the same refresh endpoint and returns immediately, so without the Delay step the export would render stale data; a more robust flow polls refresh history with the generic 'Invoke an HTTP request' action, which is a stretch goal. Export To File for Power BI Reports has the same options as the API including pages, bookmarks and report-level filters; the matching action for paginated reports takes parameter values instead. The email step attaches the file content. The flow runs under the identity of whoever created the connections, so create it from an account that will still exist next year."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: refresh the Meridian model from PowerShell",
+      "steps": [
+        "Open PowerShell 7; Import-Module MicrosoftPowerBIMgmt",
+        "Connect-PowerBIServiceAccount and sign in",
+        "Get-PowerBIWorkspace -Name 'Meridian Analytics (Dev)' and read the Id",
+        "Run snippets/list_and_refresh.ps1 -WhatIf and read the printed requests",
+        "Run it for real; watch the poll loop print Unknown… Unknown… Completed",
+        "In the portal, open the model's Refresh history and match the entry"
+      ],
+      "watch_for": [
+        "The same request IDs appear in the script output and refresh history",
+        "Status stays 'Unknown' while running; that is normal",
+        "A second POST during a refresh returns 400: one at a time per model",
+        "Duration printed by the script matches start and end times in the portal"
+      ],
+      "notes": "Run the exact script students will use in Part B. Start with the -WhatIf switch so they see what dry-run output looks like before anything is sent; this is also what students without a tenant will see. Then run it live. The poll loop prints the status every fifteen seconds; the Meridian model is small, so expect Completed in under two minutes. Switch to the portal, open the semantic model's settings and refresh history, and show the matching entry with type 'Via API'. If time allows, run the script a second time while a refresh is still running to show the 400 error for concurrent refresh requests; it is the most common failure in production and the reason scripts check history before posting. Close by pointing out the script never printed the token."
+    },
+    {
+      "type": "quiz",
+      "question": "A Python script POSTs to groups/{g}/reports/{r}/ExportTo and gets 202 Accepted. It immediately GETs exports/{id}/file and receives an error. Why?",
+      "options": [
+        "The export needs the PPTX format for the file endpoint to work",
+        "The export is asynchronous; the script must poll exports/{id} until status is Succeeded",
+        "The token has expired",
+        "Export to file requires a delegated token, not a service principal"
+      ],
+      "answer": 1,
+      "explanation": "202 means the job was accepted, not finished. Poll the export status until Succeeded, then download. Service principals are fine for export, and a token issued seconds ago has not expired.",
+      "notes": "The async pattern again, because it is where most beginner scripts break. Walk through why each wrong answer is wrong: format does not matter to the file endpoint; a token lasts about an hour; service principals can call export as long as the workspace is on capacity. The right answer is the polling loop from the steps slide. Mention that the same shape applies to enhanced refresh, admin scans and Fabric long-running operations, so once students have written one polling helper they can reuse it everywhere; the lab's Python snippets share one."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Embedding",
+      "kicker": "From a public iframe to tokens you mint yourself",
+      "notes": "Embedding means showing a Power BI report inside something that is not the Power BI portal: a SharePoint page, Meridian's internal store-manager app, or a product you sell to other companies. There are six ways to do it and they differ enormously in security, licensing and effort. We rank them from the most dangerous to the most powerful, then look at the JavaScript SDK that every custom embedding uses and at the embed token lifecycle, which is where app-owns-data goes wrong. We finish with service principal profiles for multitenant products. The lab builds a secure embed page and a dry-run embed token generator."
+    },
+    {
+      "type": "compare",
+      "title": "Six ways to embed, from dangerous to powerful",
+      "left_heading": "Who can see it",
+      "right_heading": "Licensing and effort",
+      "rows": [
+        [
+          "Publish to web",
+          "Anyone on the internet with the link. No RLS. Public.",
+          "Free; usually disabled by the tenant admin. Never for Meridian data"
+        ],
+        [
+          "Secure embed (iframe)",
+          "Users who sign in and have access to the report",
+          "Pro/PPU or capacity; copy the iframe from File → Embed report"
+        ],
+        [
+          "SharePoint / Teams",
+          "Same sign-in; the page or tab hosts the report",
+          "Same; use the SharePoint Online or Teams option in Embed report"
+        ],
+        [
+          "Embed for your organisation",
+          "Your users, with their own identity (user owns data)",
+          "Users need Pro/PPU or capacity; JavaScript SDK + Entra token"
+        ],
+        [
+          "Embed for your customers",
+          "Anyone your app lets in (app owns data), via embed tokens",
+          "Capacity (F, A or P SKU) for production; SDK + GenerateToken"
+        ],
+        [
+          "Fabric embedded",
+          "Your app's users; Fabric items on an F SKU",
+          "Fabric capacity; the newest option, check what is GA"
+        ]
+      ],
+      "notes": "Read the table top to bottom as a risk ladder. Publish to web creates a public URL with no authentication and no row-level security; Sam will have it disabled and the quiz asks about it. Secure embed is the one-line answer for an intranet: File → Embed report → Website or portal gives an iframe, and viewers must sign in and already have access. SharePoint and Teams are the same idea with a web part or tab. Embed for your organisation, also called user owns data, is custom code where the viewer signs in to Entra and the token carries their identity; RLS works automatically. Embed for your customers, app owns data, is for external users who have no Power BI account: your backend authenticates as a service principal, generates an embed token, and your frontend renders with it; RLS is applied through the identity you put in the token. Fabric embedded extends the model to Fabric items on F capacities; it is new, so verify current support."
+    },
+    {
+      "type": "cards",
+      "title": "Three identities, three embedding architectures",
+      "cards": [
+        {
+          "icon": "FaUsers",
+          "heading": "User owns data",
+          "text": "Viewer signs in to Entra. Token type Aad. Their licence, their RLS. Intranet apps."
+        },
+        {
+          "icon": "FaKey",
+          "heading": "App owns data",
+          "text": "Backend holds a service principal, calls GenerateToken, hands the embed token to the browser. Customers."
+        },
+        {
+          "icon": "FaLayerGroup",
+          "heading": "Fabric embedded",
+          "text": "App owns data for Fabric items on an F SKU. Same SDK, same token endpoint, broader item types."
+        }
+      ],
+      "notes": "Three cards to fix the two words students confuse. User owns data: the person in the browser has a Power BI identity; your JavaScript asks Entra for a token on their behalf (tokenType Aad) and passes it to the SDK. Licensing is per user and RLS uses their email, so a Meridian regional manager sees their region with no extra code. App owns data: the person has no Power BI account at all. Your server authenticates as the service principal, calls the GenerateToken endpoint naming the report, the dataset and optionally an effective identity with roles, and returns a short-lived embed token (tokenType Embed) to the browser. Licensing is by capacity, not per user. Fabric embedded is the same architecture with the Fabric capacity model. Ask: which one is Meridian's store-manager portal? Internal staff with Entra accounts, so user owns data."
+    },
+    {
+      "type": "code",
+      "title": "JavaScript SDK (powerbi-client): embed a report",
+      "language": "javascript",
+      "code": "// <script src=\"https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/\n//   dist/powerbi.min.js\"></script>\nconst models = window['powerbi-client'].models;\nconst config = {\n  type: 'report',\n  tokenType: models.TokenType.Embed,   // or Aad for user-owns-data\n  accessToken: embedToken,             // from your backend\n  embedUrl: embedUrl,                  // from GET reports/{r}\n  id: reportId,\n  settings: { panes: { filters: { visible: false } } }\n};\nconst report = powerbi.embed(document.getElementById('box'), config);\nreport.on('loaded', () => console.log('loaded'));\nreport.on('error', e => console.error(e.detail));",
+      "explain": [
+        "powerbi.embed renders into a container element you size with CSS",
+        "tokenType decides how the token is validated: Embed or Aad",
+        "settings control panes, navigation, layout, locale",
+        "Before the token expires call report.setAccessToken(newToken)"
+      ],
+      "notes": "Every custom embedding, user owns data or app owns data, ends in this call. The powerbi-client library exposes a global powerbi object; embed takes a container element and a config. Type can be report, dashboard, tile, visual or qna. tokenType is the fork: Embed for tokens from GenerateToken, Aad for Entra tokens of the signed-in user. embedUrl and id come from the Get Report API or from the portal; do not hard-code embedUrl patterns because they carry configuration. The settings object hides panes and controls layout; filters can also be set programmatically with report.setFilters, and pages with report.setPage. The events matter for production: loaded and rendered for timing, error for diagnostics. The last explain point is the lifecycle rule: tokens expire, and the SDK will show an error overlay unless you call setAccessToken with a fresh one first. The lab's embed page wires exactly this with a placeholder token and prints the config instead of calling the service when no token is present."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "Embed token lifecycle (app owns data)",
+      "boxes": [
+        {
+          "icon": "FaUserShield",
+          "label": "User logs in",
+          "text": "to your app, not Power BI"
+        },
+        {
+          "icon": "FaServer",
+          "label": "Your backend",
+          "text": "service principal token"
+        },
+        {
+          "icon": "FaKey",
+          "label": "GenerateToken",
+          "text": "report + dataset + identity"
+        },
+        {
+          "icon": "FaGlobe",
+          "label": "Browser",
+          "text": "powerbi.embed(embedToken)"
+        },
+        {
+          "icon": "FaClock",
+          "label": "Before expiry",
+          "text": "fetch new token, setAccessToken"
+        }
+      ],
+      "caption": "Embed tokens are short-lived and scoped to named items. The browser never sees the service principal secret.",
+      "notes": "Follow a Meridian wholesale customer using a hypothetical partner portal. They log in to the portal with the portal's own accounts. The portal backend holds the service principal secret in Key Vault, gets an Entra access token, and calls POST v1.0/myorg/GenerateToken with a body naming the report, the dataset, the target workspace, and an identities array with the customer's username, the RLS roles to apply and the dataset the roles belong to. Power BI returns an embed token with an expiration, typically up to an hour, which the backend passes to the browser along with the embed URL. The browser calls powerbi.embed. Shortly before expiration the page fetches a new token and calls setAccessToken. Two rules: generate one token per page load, not per visual, because token generation is throttled per capacity; and never pass the service principal's Entra token to the browser, because it can do far more than view one report."
+    },
+    {
+      "type": "bullets",
+      "title": "Service principal profiles for multitenant apps",
+      "bullets": [
+        "One service principal, many profiles: each profile owns its own workspaces",
+        "Create: POST profiles {displayName}; use: header X-PowerBI-Profile-Id on every call",
+        "Isolation: a profile cannot see another profile's workspaces, even with the same secret",
+        "Scales past the per-principal workspace limits that a single identity hits",
+        "Pattern: one profile per customer tenant, workspace named after the customer",
+        "Only for Embed for your customers; a user-owns-data app does not need profiles"
+      ],
+      "callout": {
+        "heading": "Why Meridian would care",
+        "text": "If Meridian sold a supplier portal to its 8 brands, one profile per brand keeps NorthForge from ever seeing Summit Ridge data.",
+        "icon": "FaShieldAlt"
+      },
+      "notes": "Profiles solve a problem only software vendors meet: one app serving hundreds of customers from one Power BI tenant. Without profiles, a single service principal is a member of every customer workspace, which hits the limit of workspaces one identity can belong to and makes a bug in your code a cross-customer data leak. A profile is a child identity of the service principal. You create it with the Profiles API, add the profile, not the parent, to the customer's workspace, and send the X-PowerBI-Profile-Id header on every API call including GenerateToken. The service then behaves as if the profile were a separate principal. The callout is hypothetical: Meridian is a retailer, not a vendor, but imagine a supplier portal for its eight brands; a profile per brand is the clean design. This topic appears in DP-600 and PL-300 only lightly; know what profiles are for."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus wants the executive report on the retail intranet (SharePoint Online). Only Meridian employees should see it, each with their regional RLS. Which option is simplest and correct?",
+      "options": [
+        "Publish to web and paste the iframe into the SharePoint page",
+        "The Power BI web part / Embed in SharePoint Online option, so viewers sign in with their own account",
+        "Embed for your customers with an embed token generated by a service principal",
+        "Export to PDF nightly and upload it to a document library"
+      ],
+      "answer": 1,
+      "explanation": "Internal users with Entra accounts and RLS is exactly the user-owns-data case, and SharePoint has a built-in option. Publish to web is public and ignores RLS; app-owns-data is unnecessary complexity; PDFs lose interactivity.",
+      "notes": "A scenario question to cement the ladder. A is dangerous: publish to web ignores RLS and is public. C would work but is the wrong tool: it needs a service principal, capacity and custom code to solve a problem that a built-in web part solves. D is what teams do when they do not know B exists. B is right: the viewer signs in with their own identity, so Catherine King sees West and Luis Brown sees East with no extra configuration. Connect it to Lab Part E, where students create the secure embed iframe from File → Embed report → Website or portal; the SharePoint option sits in the same menu."
+    },
+    {
+      "type": "section",
+      "number": 5,
+      "title": "Operations and hygiene",
+      "kicker": "XMLA and TOM, throttling, secrets, least privilege",
+      "notes": "The last section is what separates a demo script from something Sam will let run in production. We mention XMLA and the Tabular Object Model for the cases the REST API cannot cover, then cover throttling and limits so scripts fail politely, and finish with security hygiene: where secrets live, how much access each identity gets, and how you rotate and audit. Keep the tone practical; the lab's checkpoints include 'the secret is not in the script'."
+    },
+    {
+      "type": "cards",
+      "title": "When REST is not enough: XMLA and TOM",
+      "cards": [
+        {
+          "icon": "FaServer",
+          "heading": "XMLA endpoint",
+          "text": "powerbi://api.powerbi.com/v1.0/myorg/Meridian Analytics (Dev). Analysis Services protocol; read-write needs capacity setting."
+        },
+        {
+          "icon": "FaCode",
+          "heading": "TMSL via Invoke-ASCmd",
+          "text": "SqlServer PowerShell module. Send a JSON refresh or createOrReplace command to the model."
+        },
+        {
+          "icon": "FaCogs",
+          "heading": "TOM (Tabular Object Model)",
+          "text": "Microsoft.AnalysisServices.Tabular from PowerShell or C#. Add measures, partitions, roles in code."
+        },
+        {
+          "icon": "FaTools",
+          "heading": "When to use it",
+          "text": "Model structure changes, partition surgery, bulk metadata. Refresh and export stay on REST."
+        }
+      ],
+      "notes": "A mention, not a deep dive: Module 5 used Tabular Editor over XMLA interactively; this is the same endpoint from a script. XMLA is the protocol Analysis Services speaks, and a Power BI workspace on Fabric, Premium or PPU capacity exposes it at a powerbi:// address. Read access is on by default; read-write is a capacity setting. Invoke-ASCmd from the SqlServer module sends TMSL, a JSON command language, so a refresh command naming specific partitions is a few lines. TOM is the object model underneath: load the Microsoft.AnalysisServices.Tabular assembly in PowerShell, connect, and the model becomes objects you can modify and SaveChanges. Use it when REST has no verb for what you need, such as creating a partition, adding a role or bulk-setting descriptions. For refresh and export stay on REST: it has retries, history and no capacity-setting dependency. Service principals work over XMLA too, with the same tenant setting."
+    },
+    {
+      "type": "table",
+      "title": "Throttling and limits that bite scripts",
+      "headers": [
+        "Call",
+        "Limit (2026, check Learn)",
+        "What to do"
+      ],
+      "rows": [
+        [
+          "Refresh (plain or enhanced)",
+          "Shared capacity: 8 per day incl. schedule. Capacity: no daily cap, one running refresh per model",
+          "Check history before POST; expect 400 if one is running"
+        ],
+        [
+          "Export to file",
+          "Needs capacity; limited concurrent jobs per capacity; large reports take minutes",
+          "Queue exports; poll with Retry-After; keep PDFs under ~50 pages"
+        ],
+        [
+          "Admin APIs (most)",
+          "200 requests per hour per tenant",
+          "Batch; cache results"
+        ],
+        [
+          "Admin scan getInfo",
+          "500 requests per hour; 100 workspaces per request",
+          "Use workspaces/modified to scan only what changed"
+        ],
+        [
+          "Activity events",
+          "200 requests per hour; one day per request; 30-day retention",
+          "Nightly job, archive to a lakehouse"
+        ],
+        [
+          "GenerateToken",
+          "Throttled per capacity SKU",
+          "One token per page load; cache server-side"
+        ],
+        [
+          "Any endpoint",
+          "429 Too Many Requests with Retry-After",
+          "Sleep the stated seconds, then retry with backoff"
+        ]
+      ],
+      "colW": [
+        1.8,
+        3.9,
+        3.6
+      ],
+      "caption": "Numbers change; the per-endpoint Learn page is authoritative.",
+      "notes": "Students write scripts that work once and fail on the hundredth run; this table is why. Refresh on shared capacity is capped at eight a day including the schedule, so an event-driven script on a Pro workspace can lock itself out by lunchtime; on capacity there is no daily cap but only one refresh runs per model and a second POST returns 400. Export is capacity-only and jobs queue. The admin limits matter for Module 8's governance scripts: two hundred calls an hour sounds generous until you loop over every workspace, so use the getInfo endpoint with up to a hundred workspace IDs per call and the modified endpoint to find what changed. Activity events are one day per request and gone after thirty days, so archive them. Embed token generation is throttled per capacity, which is why one token per page load matters. The universal rule is the last row: read Retry-After, sleep, retry with exponential backoff, and log it."
+    },
+    {
+      "type": "cards",
+      "title": "Security hygiene checklist",
+      "cards": [
+        {
+          "icon": "FaLock",
+          "heading": "Secrets in Key Vault",
+          "text": "Never in a script, repo or flow definition. Read at runtime; environment variables for local dev."
+        },
+        {
+          "icon": "FaUserShield",
+          "heading": "Least privilege",
+          "text": "Contributor to refresh, Viewer to export, Admin only for provisioning. One principal per purpose and environment."
+        },
+        {
+          "icon": "FaHistory",
+          "heading": "Rotate and expire",
+          "text": "Secrets expire in 6 to 12 months by policy; certificates beat secrets. Calendar the rotation."
+        },
+        {
+          "icon": "FaEye",
+          "heading": "Audit",
+          "text": "Activity events record every API call with the app ID. Review monthly; alert on admin API use."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Tokens stay server-side",
+          "text": "The browser gets an embed token scoped to one report, never the service principal's token."
+        },
+        {
+          "icon": "FaUsers",
+          "heading": "Group, not individual",
+          "text": "Tenant settings scoped to a security group; adding a new principal is a group change, not a tenant change."
+        }
+      ],
+      "notes": "Six habits, all cheap, all things an auditor asks about. Secrets in Key Vault: the lab scripts read the secret from an environment variable and show where a Key Vault call would go; a secret committed to Git is compromised the moment it is pushed. Least privilege: a refresh job does not need workspace Admin; a Contributor can refresh, a Viewer can export, and separate principals for Dev and Prod mean a Dev script cannot touch Prod. Rotation: Entra lets you cap secret lifetime by policy; certificates are safer than secrets and MicrosoftPowerBIMgmt supports them with -CertificateThumbprint. Audit: every call a service principal makes appears in activity events with the application ID, so Module 8's audit can list exactly what each app did. Tokens stay server-side, as the embed lifecycle slide showed. Groups: Sam adds the next app to PBI-Service-Principals rather than editing a tenant setting again."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 7: Meridian automation scripts",
+      "summary": "Sam wants the refresh, export and inventory chores scripted and Marcus wants his West PDF by email when the alert fires. Every script has a dry-run mode, so you finish even without an app registration.",
+      "tasks": [
+        "Part A: app registration walkthrough (or the 'if you cannot' path)",
+        "Part B: PowerShell list_and_refresh.ps1: find the Dev workspace, refresh, poll, time it",
+        "Part C: Python export_report.py: MSAL token, export West PDF, enhanced refresh of 2026 partitions",
+        "Part D: Power Automate flow: alert → refresh → export → email Marcus",
+        "Part E: secure embed page and app-owns-data page with embed_token.py",
+        "Part F: admin_scan.py writes a JSON inventory of the workspace"
+      ],
+      "duration": "90 min",
+      "deliverable": "snippets/ scripts running in dry-run (and live where possible), Meridian-West.pdf, inventory JSON, flow",
+      "files": "powerbi/level-3/module-07-automation-apis/snippets/",
+      "notes": "Hand off to the lab. Emphasise the dry-run design: every script accepts -WhatIf or --dry-run and prints the exact HTTP requests it would send, so a student without an app registration or a Fabric capacity completes all six parts and checks their output against the sample files in snippets. Students with a tenant run Parts B, C and F for real and should see the same request shapes. Part A is a walkthrough with a clear 'if you cannot' path. Part D is built in the Power Automate portal and needs only a Pro account with the alert from Module L1-11; if that is missing the lab says how to recreate it in two minutes. Part E produces two HTML pages; the secure embed one works for anyone with a published report. Remind students that the stretch goals include the fab CLI and a GitHub Action that runs the refresh nightly."
+    },
+    {
+      "type": "summary",
+      "title": "What to remember",
+      "bullets": [
+        "Every portal click has an API; identity comes from an Entra app registration and a token",
+        "Service principals need the tenant setting, a group and a workspace role, not API permissions",
+        "Refresh, export and scans are async: 202, poll, then read; respect 429 and Retry-After",
+        "PowerShell, Python, fab and Power Automate all call the same endpoints; pick by team and trigger",
+        "Embedding is a ladder from publish to web (public) to app owns data (embed tokens, capacity)",
+        "Secrets in Key Vault, least privilege per principal, one embed token per page, audit everything"
+      ],
+      "notes": "Six takeaways. Read them aloud and link each to where students will use it. The first two are authentication, which is the lab's Part A and the most common support ticket. The third is the async pattern that Parts B, C and F all implement with one shared polling helper. The fourth is a decision students will make at work: PowerShell if the team is Windows admins, Python if it is data engineers, fab if they are Fabric-first, Power Automate if the trigger is a Power BI alert or the author is a business user. The fifth is the embedding ladder and the sixth is hygiene. Module 8 picks up the admin scan and activity events output from Part F and turns it into a governance audit."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Power BI REST API reference",
+          "url": "https://learn.microsoft.com/rest/api/power-bi/"
+        },
+        {
+          "label": "Embed content with service principal and an application secret",
+          "url": "https://learn.microsoft.com/power-bi/developer/embedded/embed-service-principal"
+        },
+        {
+          "label": "Enhanced refresh with the Power BI REST API",
+          "url": "https://learn.microsoft.com/power-bi/connect-data/asynchronous-refresh"
+        },
+        {
+          "label": "Export Power BI report to file (API)",
+          "url": "https://learn.microsoft.com/power-bi/developer/embedded/export-to"
+        },
+        {
+          "label": "Fabric REST API and Fabric CLI",
+          "url": "https://learn.microsoft.com/rest/api/fabric/articles/"
+        },
+        {
+          "label": "Power BI embedded analytics client (JavaScript) playground",
+          "url": "https://playground.powerbi.com/"
+        }
+      ],
+      "notes": "Six links, all Microsoft Learn or Microsoft-run. The REST API reference is the per-endpoint authority for limits and body schemas; when the throttling table in this deck disagrees with it, the reference wins. The service principal article is the one to send to your tenant admin because it lists the tenant settings by their current names. The enhanced refresh page has the full body schema and status values. The export page documents report-level filters, bookmarks and the RLS identities option. The Fabric REST API articles cover the item APIs and link to the fab CLI documentation. The playground lets students try the JavaScript SDK against sample reports with no tenant at all, which makes it the best homework for anyone who could not run Part E live."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 8, Governance and adoption",
+      "text": "You can now script refresh, export, provisioning and inventory, and embed a report securely. Module 8 takes the scan and activity output and turns it into a governance programme for Meridian.",
+      "notes": "Close by connecting forward. The inventory JSON from Part F and the activity events endpoint are the raw material for Module 8, where students run a governance audit of the course workspace, draw a lineage map and write Meridian's BI standards. Suggest two pieces of homework: finish any lab part that was dry-run only once the tenant admin approves the app registration, and spend fifteen minutes in the embedded analytics playground with the JavaScript SDK. Thank the group."
+    }
+  ]
+}

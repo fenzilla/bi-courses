@@ -1,0 +1,852 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 3,
+  "module": 9,
+  "title": "Tableau and Power BI: an honest comparison",
+  "subtitle": "Philosophies, modeling, calculations, interactivity, governance, licensing, performance, AI, and when to pick which",
+  "icon": "FaBalanceScale",
+  "slides": [
+    {
+      "type": "title",
+      "subtitle": "Two good tools, two different theories of how analysis should work",
+      "notes": "Welcome to Module 9. You have spent eight modules going deep on Tableau, and many of you have also done the Power BI course. Today we put the two side by side, honestly. This is not a sales pitch for either. Both platforms are mature, both are market leaders, and both can build every dashboard Meridian has asked for so far. What differs is the theory of analysis each one is built on, and that theory shapes everything downstream: how you model, how you calculate, how you govern, what you pay and where the roadmap is heading. By the end you will be able to translate a pattern from one tool to the other, explain to Dana why the two products feel so different, and defend a platform recommendation for Meridian. Power BI students: read this deck in reverse. Every comparison names the Power BI construct first in your head and the Tableau one on the slide; both directions are intended."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Two philosophies: VizQL versus the semantic model",
+        "Modeling and calculations side by side",
+        "Visuals, interactivity, dashboards versus reports",
+        "Governance, licensing, ecosystems, performance, AI",
+        "Choosing, coexisting and migrating",
+        "Lab 9: rebuild, translate, recommend"
+      ],
+      "notes": "Six parts, about sixty-five minutes. Part one explains why the two tools feel different: Tableau starts from the picture and generates queries; Power BI starts from the model and evaluates measures. Part two puts the modeling layers and the calculation languages next to each other, construct by construct. Part three covers what you see and click: visuals, formatting freedom, actions versus cross-filtering, dashboards versus reports. Part four is the platform view that Sam and Lena care about: governance, licensing shape, ecosystems, performance engines and the AI features both vendors are racing on. Part five is the decision: six scenarios, a coexistence pattern built on a shared semantic layer, and what really happens in a migration. The lab makes it concrete: you rebuild the Power BI Level 1 capstone's Executive summary page in Tableau, write a translation cheat sheet and a one-page recommendation for Meridian."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Two philosophies",
+      "kicker": "Worksheet-first versus model-first",
+      "notes": "Section one. Every argument about Tableau versus Power BI eventually comes down to one difference in where the work starts. Tableau was built around VizQL, a language that turns a drag onto a shelf into a query and a picture at the same time; you think in marks and encodings and the model is whatever the picture needs. Power BI was built around a tabular semantic model inherited from Analysis Services; you think in tables, relationships and measures, and the picture is a projection of the model. Neither is wrong. Each is the right answer to a different question: how do I explore this, versus how do I give two hundred people one consistent number. Keep that frame as we go through the detail, because almost every row in the coming tables is a consequence of it."
+    },
+    {
+      "type": "compare",
+      "title": "The core philosophies",
+      "left_heading": "Tableau: VizQL, worksheet-first",
+      "right_heading": "Power BI: semantic model + DAX, model-first",
+      "rows": [
+        [
+          "Unit of work",
+          "A worksheet: drag a field, get a query and a mark",
+          "A measure: define it once, reuse on every visual"
+        ],
+        [
+          "Where logic lives",
+          "Calculated fields in the workbook or data source",
+          "Measures and columns in the semantic model"
+        ],
+        [
+          "Mental model",
+          "Dimensions and measures, Rows/Columns/Marks shelves",
+          "Tables, relationships, filter context"
+        ],
+        [
+          "Exploration",
+          "Immediate: every drop re-renders",
+          "Deliberate: build the model, then the visual"
+        ],
+        [
+          "Consistency at scale",
+          "Published data sources carry calcs; workbooks can override",
+          "Measures are the single source; thin reports reuse them"
+        ],
+        [
+          "Failure mode",
+          "Twelve workbooks, twelve versions of Margin %",
+          "Model bottleneck: analysts wait for the modeler"
+        ]
+      ],
+      "notes": "Read the rows as consequences of one choice. In Tableau the unit of work is the worksheet. You drag Category to Rows and Line Total to Columns and VizQL writes the GROUP BY and draws the bars in one step; a calculated field is a formula attached to a data source or workbook and it becomes meaningful when it lands on a shelf. In Power BI the unit of work is the measure. You write Total Revenue once in the model and every card, bar and matrix evaluates it under its own filter context. That makes Tableau faster to explore with and Power BI easier to keep consistent across two hundred viewers. The failure modes are mirror images: Tableau shops end up with twelve definitions of Margin % spread across workbooks unless they discipline themselves with published sources, which is exactly what Module 1 taught; Power BI shops end up with a modeling bottleneck where analysts queue for the one person who owns the semantic model. Meridian has lived both: Level 1 Tableau students built calcs per workbook, Level 1 Power BI students built a _Measures table on day seven."
+    },
+    {
+      "type": "two_column",
+      "title": "How each tool answers 'Water Sports share of revenue'",
+      "left": {
+        "heading": "Tableau",
+        "bullets": [
+          "Drag Category to Rows, Line Total to Columns",
+          "Add a quick table calc: Percent of Total",
+          "Or write SUM([Line Total]) / TOTAL(SUM([Line Total]))",
+          "Or an LOD for a fixed denominator",
+          "Result lives on this worksheet (or as a calc)",
+          "Water Sports reads 39.20%"
+        ]
+      },
+      "right": {
+        "heading": "Power BI",
+        "bullets": [
+          "Measure: Total Revenue = SUM(Sales[LineTotal])",
+          "Measure: Revenue % = DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALL(Products[Category])))",
+          "Drop Category and Revenue % on a bar",
+          "Result lives in the model; every visual can use it",
+          "Also available as a visual calculation",
+          "Water Sports reads 39.20%"
+        ]
+      },
+      "notes": "Same question, same answer, different route. In Tableau the fastest path is a quick table calculation: right-click the measure pill, Quick Table Calculation, Percent of Total, and the bar labels show Water Sports at 39.20 percent. You can make it explicit as SUM of Line Total divided by TOTAL of SUM of Line Total, or make the denominator independent of filters with a FIXED level of detail expression. All three are worksheet-centric: the table calc depends on what is on the view. In Power BI the natural path is a measure that divides Total Revenue by Total Revenue with the Category filter removed; it lives in the model, so the Products page, the tooltip page and the executive card all agree. Since 2024 Power BI also has visual calculations, which are Power BI's version of table calcs: a formula that runs over the visual's own result. So each tool now has both patterns; the difference is which one is the default habit. The number is from REFERENCE_NUMBERS: 19,838,886.94 over 50,613,219.96."
+    },
+    {
+      "type": "compare",
+      "title": "Data modeling",
+      "left_heading": "Tableau",
+      "right_heading": "Power BI",
+      "rows": [
+        [
+          "Model layer",
+          "Logical layer: relationships ('noodles') between logical tables; physical layer: joins and unions inside them",
+          "Model view: tables with relationships; one star schema per semantic model"
+        ],
+        [
+          "Cardinality and direction",
+          "Performance options (many-to-many default, referential integrity assumed or not); no filter direction, joins are built per viz",
+          "Cardinality 1:*, *:*, 1:1; single or both filter direction; active and inactive relationships"
+        ],
+        [
+          "Grain handling",
+          "Relationships aggregate at the right grain automatically (Targets vs Sales works)",
+          "Modeler must set grain: bridge tables, USERELATIONSHIP, TREATAS"
+        ],
+        [
+          "Multiple fact tables",
+          "Relate them in the logical layer; blends for cross-data-source",
+          "Conformed dimensions in one star; composite models for cross-source"
+        ],
+        [
+          "Preparation tool",
+          "Tableau Prep Builder flows (visual, Conductor to schedule)",
+          "Power Query in Desktop; dataflows Gen2 in Fabric for reuse"
+        ],
+        [
+          "Where it lives",
+          "Workbook data source or published data source",
+          "Semantic model (pbix / PBIP / TMDL), shared or thin"
+        ]
+      ],
+      "notes": "Both tools model data; they just disagree about who should think about grain. Tableau's logical layer, added in 2020.2, relates tables with noodles and decides the joins at query time based on which fields are on the view, so Targets at store-category-month grain next to Sales at order-line grain works without a bridge table. That is what you built in Level 2 Module 1. The cost is that you cannot see or control filter direction, and the Performance Options dialog for cardinality and referential integrity is easy to ignore until a query is slow. Power BI makes you declare cardinality and direction, warns you about ambiguity, and expects a star schema; Level 2 Power BI students built a Category dimension and a bridge to make Targets work, which is more effort and more control. Preparation follows the same split: Prep Builder is a separate visual flow tool with Conductor for scheduling; Power Query is inside Desktop and becomes a dataflow when you want reuse. Both tools store the model somewhere shareable: a published data source or a shared semantic model, the two halves of the coexistence pattern in section five."
+    },
+    {
+      "type": "table",
+      "title": "Calculations, construct by construct",
+      "headers": [
+        "You want",
+        "Tableau",
+        "Power BI",
+        "Watch out"
+      ],
+      "rows": [
+        [
+          "A per-row value",
+          "Row-level calc: [Quantity]*[Unit Price]*[Discount]",
+          "Calculated column, or SUMX in a measure",
+          "Columns cost memory in VertiPaq; prefer SUMX"
+        ],
+        [
+          "An aggregate",
+          "Aggregate calc: SUM([Line Total])/COUNTD([Order ID])",
+          "Measure: DIVIDE([Total Revenue],[Order Count])",
+          "Tableau mixes agg/non-agg errors; DAX has no such rule"
+        ],
+        [
+          "Across the visible result",
+          "Table calc: WINDOW_SUM, RUNNING_SUM, LOOKUP, RANK",
+          "Visual calculation: RUNNINGSUM, MOVINGAVERAGE, PREVIOUS, RANK",
+          "Both depend on what is on the visual"
+        ],
+        [
+          "Control the grain",
+          "LOD: {FIXED}, {INCLUDE}, {EXCLUDE}",
+          "CALCULATE with filter modifiers; iterators over VALUES",
+          "FIXED ignores most filters; ALL removes them explicitly"
+        ],
+        [
+          "Time comparison",
+          "Table calc on a date axis, or DATEADD in a calc",
+          "Time intelligence: SAMEPERIODLASTYEAR, DATESYTD",
+          "DAX needs a marked date table"
+        ],
+        [
+          "User input",
+          "Parameter (one value) + CASE; parameter action",
+          "What-if parameter (numeric); field parameter (measure swap)",
+          "Field parameters are a table, not a scalar"
+        ]
+      ],
+      "caption": "Every row is a lab construct. The cheat sheet in Part C extends this to fifteen or more.",
+      "notes": "This table is the heart of the module and the seed of your Part C cheat sheet. Row-level calculations in Tableau map to calculated columns in Power BI, but the Power BI habit is to avoid the column and iterate with SUMX, because a column is stored in VertiPaq memory. Aggregate calcs map to measures almost one to one; the Tableau rule that you cannot mix aggregate and non-aggregate in one expression has no DAX equivalent, because DAX always evaluates in a context. Table calcs and visual calculations are the closest cousins of all: both operate over the result the visual already has, both are addressing and partitioning problems, and both are the wrong tool when the number must be reused elsewhere. Level of detail expressions map onto CALCULATE and iterators: FIXED is CALCULATE with ALL on the dimensions you did not fix; INCLUDE is AVERAGEX over VALUES; EXCLUDE is REMOVEFILTERS. Time comparisons: DAX has a function per pattern, Tableau improvises with a table calc or DATEADD. User input splits: a Tableau parameter is a scalar; a Power BI field parameter is a table of field references, which is why it swaps measures so neatly."
+    },
+    {
+      "type": "code",
+      "title": "One pattern, both dialects: first order date per customer",
+      "language": "text",
+      "code": "-- Tableau (row-level result via LOD)\n{ FIXED [Customer ID] : MIN([Order Date]) }\n\n-- Power BI (calculated column on Customers)\nFirst Order Date =\nCALCULATE ( MIN ( Sales[OrderDate] ) )\n\n-- Tableau: new-customer flag per order line\nYEAR([Order Date]) = YEAR({ FIXED [Customer ID] : MIN([Order Date]) })\n\n-- Power BI: same flag as a measure-friendly column\nIs First Year =\nYEAR ( Sales[OrderDate] )\n    = YEAR ( RELATED ( Customers[First Order Date] ) )",
+      "explain": [
+        "FIXED pins the grain to Customer ID regardless of the view",
+        "CALCULATE in a calculated column performs context transition: the row becomes a filter",
+        "RELATED walks the many-to-one relationship back to Customers",
+        "Both give 1,892 customers whose first order was in 2025"
+      ],
+      "caption": "Same answer in both: 11,410 · 5,288 · 2,853 · 1,892 · 1,283 customers by first-order year.",
+      "notes": "Here is the translation that Level 2 students on both sides met. In Tableau, a FIXED level of detail expression computes the minimum order date per customer at its own grain, independent of what is on the worksheet, and you can compare it to the order date on the same row because FIXED results are row-level. In Power BI, the equivalent is a calculated column on Customers: CALCULATE of MIN of Sales OrderDate. The CALCULATE is doing something subtle called context transition: inside a calculated column there is a row context, and CALCULATE turns the current customer row into a filter on Sales, so MIN returns that customer's first order. RELATED then brings the value back to the Sales grain for the flag. Both produce the same cohort counts from REFERENCE_NUMBERS: 11,410 customers first ordered in 2022 and 1,892 in 2025. The lesson for translators: FIXED is not a join and CALCULATE is not a filter; both are grain-control devices, and once you see that, the mapping is mechanical."
+    },
+    {
+      "type": "quiz",
+      "question": "A Tableau analyst writes { EXCLUDE [Category] : SUM([Line Total]) } to get a denominator that ignores the category on the view. Which DAX is the closest equivalent?",
+      "options": [
+        "SUMX ( Products, [Total Revenue] )",
+        "CALCULATE ( [Total Revenue], REMOVEFILTERS ( Products[Category] ) )",
+        "CALCULATE ( [Total Revenue], ALLSELECTED ( ) )",
+        "RELATED ( Products[Category] )"
+      ],
+      "answer": 1,
+      "explanation": "EXCLUDE removes one dimension from the level of detail while keeping other filters; CALCULATE with REMOVEFILTERS (or ALL) on that column does the same in filter-context terms.",
+      "notes": "Give them a minute. The trap is option C: ALLSELECTED removes filters from inside the visual while respecting outer slicers, which is closer to Tableau's TOTAL table calc than to EXCLUDE. EXCLUDE says: compute at a coarser grain by dropping Category, but keep everything else the view filters on. REMOVEFILTERS on Products Category does exactly that: the Year slicer still applies, the Category axis no longer does. Option A iterates products and sums, which is just the total again under the current filters. Option D is a lookup, not an aggregation. If a student asks what FIXED maps to, the answer is CALCULATE with ALL on every dimension except the fixed ones, or more practically a calculated column or a calculated table at that grain."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Building and interacting",
+      "kicker": "Visuals, actions, dashboards and reports",
+      "notes": "Section two is what the stakeholders actually see. Here the stereotypes are mostly true but need qualifying. Tableau gives the author more freedom per mark: any field on any shelf, dual axes, custom shapes, polygon maps, sheet-swapping tricks that the community has refined for fifteen years. Power BI gives the author a catalogue of visuals, each with a rich Format pane, a certified marketplace, and a report model built from pages, bookmarks and buttons that behaves like an application. We will compare the visual layer, then interactivity, then the container model, and finish with a demo that builds the same KPI tile both ways so you can feel the difference rather than just read it."
+    },
+    {
+      "type": "compare",
+      "title": "Visuals and formatting freedom",
+      "left_heading": "Tableau",
+      "right_heading": "Power BI",
+      "rows": [
+        [
+          "Chart construction",
+          "Grammar of graphics: encode any field on any shelf; marks are the primitive",
+          "Visual catalogue: pick a type, fill its field wells"
+        ],
+        [
+          "Unusual charts",
+          "Dual axis, polygons, custom shapes, densification: built from primitives",
+          "Custom visuals from AppSource (Deneb/Vega for grammar-style), or R/Python visuals"
+        ],
+        [
+          "Formatting",
+          "Format pane per sheet; workbook-level theme is limited",
+          "Theme JSON applies to every visual; per-visual Format pane is deep"
+        ],
+        [
+          "Consistency",
+          "Design system by convention (Module 3); templates via .twb",
+          "Theme JSON and report templates (.pbit) enforce it"
+        ],
+        [
+          "Maps",
+          "Built-in geocoding, map layers, spatial functions, custom geocoding",
+          "Azure Maps visual, shape maps, filled maps; spatial functions limited"
+        ],
+        [
+          "Tables",
+          "Text tables are a viz; cross-tabs are limited to 16 columns by default",
+          "Table and matrix visuals with conditional formatting, sparklines, subtotals"
+        ]
+      ],
+      "notes": "Tableau's visual layer is a grammar: Rows, Columns, Color, Size, Shape, Detail, and any mark type. That is why Level 2 could build a bump chart, a Pareto, a Sankey-style flow and a bullet graph from primitives with no add-ins. Power BI's visual layer is a catalogue: a bar chart knows it is a bar chart and exposes bar-chart options. When the catalogue does not have what you want, you reach for a custom visual, with Deneb giving you a Vega-Lite grammar inside Power BI, or for an R or Python visual. Formatting is the mirror image: Power BI's theme JSON, which Level 1 Power BI students wrote in Module 10, restyles every visual at once, while Tableau's workbook formatting is weaker, which is why Module 3 of this course built a design system workbook by convention. Maps are a Tableau strength: built-in geocoding, layers, BUFFER and DISTANCE. Tables are a Power BI strength: the matrix visual with conditional formatting and sparklines is better than Tableau's text table, and Tableau's default 16-column cross-tab limit surprises finance users every time."
+    },
+    {
+      "type": "table",
+      "title": "Interactivity: actions versus report behaviours",
+      "headers": [
+        "Behaviour",
+        "Tableau",
+        "Power BI",
+        "Gap"
+      ],
+      "rows": [
+        [
+          "Click to filter other views",
+          "Filter action (Select / Menu / Hover)",
+          "Cross-filter, default on; Edit interactions to tune",
+          "PBI is on by default; Tableau is opt-in"
+        ],
+        [
+          "Click to highlight",
+          "Highlight action; legend highlighter",
+          "Cross-highlight (default for bars)",
+          "Tableau can target selected fields only"
+        ],
+        [
+          "Jump to detail with context",
+          "Filter action on Menu to another dashboard",
+          "Drill-through page (right-click) with Keep all filters",
+          "Near-equivalent"
+        ],
+        [
+          "Swap a measure",
+          "Parameter action + CASE",
+          "Field parameter slicer",
+          "PBI needs no CASE"
+        ],
+        [
+          "Build a selection set",
+          "Set action (add / remove / assign)",
+          "Slicer on a disconnected table + TREATAS",
+          "No persistent click-to-add in PBI"
+        ],
+        [
+          "Save and restore a state",
+          "Custom views (Cloud); no Desktop reset",
+          "Bookmarks + buttons; Reset bookmark",
+          "Tableau has no reset-all"
+        ],
+        [
+          "Show / hide a region",
+          "Show/hide button; dynamic zone visibility (data-driven)",
+          "Bookmarks + Selection pane (static states)",
+          "PBI visibility is not data-driven"
+        ]
+      ],
+      "caption": "Module 7 of Level 2 found the Tableau gap (no reset); the lab finds the Power BI gaps.",
+      "notes": "Interactivity is where each tool has a hole the other fills. Power BI cross-filters everything by default and you turn interactions off; Tableau filters nothing until you add an action, which is more work and more intent. Drill-through is the real near-equivalent of Tableau's Menu filter action to another dashboard, including the back button. Measure swapping is cleaner in Power BI with a field parameter: no CASE statement, no constant calc on Detail. Set actions have no direct Power BI counterpart; the closest is a slicer over a disconnected table with a TREATAS measure, which gives proportional brushing but not click-a-bar-to-add. Bookmarks are Power BI's trump card: they capture filter state, visibility and sort, and a Reset bookmark does what Level 2 Module 7 documented Tableau Desktop cannot do. Dynamic zone visibility is Tableau's answer in the other direction: a zone can appear based on a data value or parameter, while Power BI visibility is a static bookmark state you must author one at a time. The lab's Part B has you build the Drill-into-set dashboard in Power BI and write down exactly which of these you could not reproduce."
+    },
+    {
+      "type": "two_column",
+      "title": "Dashboards versus reports: the container model",
+      "left": {
+        "heading": "Tableau: workbook → dashboards → sheets",
+        "bullets": [
+          "A sheet is one viz; a dashboard composes sheets and objects",
+          "Containers, floating, device layouts, zone visibility",
+          "Stories: a sequence of story points with captions",
+          "Custom views save a viewer's filter state (Cloud/Server)",
+          "Subscriptions, data-driven alerts, Pulse metrics",
+          "Workbook is the unit of publishing"
+        ]
+      },
+      "right": {
+        "heading": "Power BI: semantic model → report → pages",
+        "bullets": [
+          "A report has pages; each page holds visuals",
+          "Mobile layout per page; bookmarks and buttons",
+          "Service dashboards: pinned tiles from many reports",
+          "Personal bookmarks save a viewer's state",
+          "Subscriptions, alerts on dashboard tiles, Activator",
+          "Report and model publish separately (thin reports)"
+        ]
+      },
+      "notes": "The vocabulary collision is the first thing to warn a stakeholder about. A Tableau dashboard is a composed canvas of sheets; a Power BI dashboard is a Service-only wall of pinned tiles, and the thing that looks like a Tableau dashboard is a Power BI report page. Tableau's hierarchy is workbook, dashboards, sheets, with stories as a presentation layer; Power BI's is semantic model, report, pages, with Service dashboards as a cross-report summary. The publishing unit differs too: a Tableau workbook can embed its data source or connect to a published one, while a Power BI report can be thin, carrying no model and live-connecting to a shared semantic model, which is the Power BI shape of Module 1's reference architecture. Viewer personalisation exists on both: custom views in Tableau Cloud, personal bookmarks in Power BI. Alerts exist on both, with Pulse and Activator as the newer, metric-driven versions. When you write Part D of the lab, be precise with these words; a recommendation that says dashboard when it means report page will confuse Sam."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: the same KPI tile, both ways",
+      "steps": [
+        "Tableau: new sheet, Line Total on Text, fit Entire View, hide title",
+        "Format number as $#,##0,,\"M\": reads $50.6M",
+        "Add YEAR(Order Date) to Filters, show the filter card as a single-value list",
+        "Power BI: new card visual, Total Revenue in Fields, format via Measure tools",
+        "Add a Year slicer; set Edit interactions so one card ignores it",
+        "Compare: Tableau filter card vs Power BI slicer; Tableau sheet vs Power BI visual"
+      ],
+      "watch_for": [
+        "Tableau's tile is a worksheet with its own query; Power BI's card evaluates a measure",
+        "The Power BI number format lives on the measure, Tableau's on the pill",
+        "Edit interactions has no exact Tableau twin: use a FIXED LOD or a second sheet without the filter",
+        "Both read $50,613,219.96 unformatted"
+      ],
+      "notes": "Instructor demo, about seven minutes, with both tools open if you have them, or Tableau live and Power BI from the Level 1 capstone screenshots. Build the Tableau tile the Level 1 way: a sheet with only Line Total on Text, fit to Entire View, title hidden, number format set on the pill. Then the Power BI card: drop Total Revenue, and note that the dollar format came with the measure because formats live in the model. Add a year filter to both and point at the difference in how a tile can ignore it: Power BI's Edit interactions is a per-visual switch; Tableau has no switch, so you either leave the filter off that sheet, use a FIXED LOD, or in a dashboard use a filter action that targets only some sheets. Both show 50,613,219.96 unformatted and 50.6M formatted. The point students should take away is not that one is better; it is that Tableau's tile is a tiny query and Power BI's is a measure evaluation, which is the first slide of the deck made visible."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus wants a button that returns a dashboard to its starting state: measure back to Revenue, no regions selected, Year back to all. Which statement is correct?",
+      "options": [
+        "Both tools do this with one native button",
+        "Power BI does it with a bookmark; Tableau Desktop cannot reset a manual filter card",
+        "Tableau does it with a parameter action; Power BI needs a custom visual",
+        "Neither tool can reset a slicer or filter card"
+      ],
+      "answer": 1,
+      "explanation": "A Power BI bookmark captures slicer and filter state and a button restores it. In Tableau a parameter action resets a parameter and a set action clears a set, but no action changes a filter card; Revert exists only on Cloud/Server/Public.",
+      "notes": "This is the Level 2 Module 7 finding, now framed as a comparison. Students who did Tableau Level 2 documented the limitation on the dashboard itself. In Power BI the Reset bookmark is the standard pattern: capture the clean state with Data ticked, Current page unticked so it works from any page, wire it to a button. Tableau's partial answers are a Reset sheet with a parameter action for the parameter, clearing behaviour on the set action for the set, and the Revert button on Tableau Cloud, Server and Public for everything else. Ask the room which of Marcus's three requirements each tool meets. Then flip it: ask what Tableau does that Power BI's bookmark cannot, and the answer is data-driven zone visibility, where a zone appears because a value changed, not because someone clicked a stored state."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Running the platform",
+      "kicker": "Governance, licensing, ecosystems, performance, AI",
+      "notes": "Section three moves from the analyst's desk to Sam's and Lena's. Governance: how content is organised, permissioned, certified and traced. Licensing: not prices, which change and which you will look up on the vendor pages, but the shape of the licence, because shape decides whether adding a hundred store associates as viewers is cheap or painful. Ecosystems: Tableau is a Salesforce company and Power BI is a Fabric workload, and both facts drive roadmaps. Performance: two excellent engines with different limits. AI: both vendors ship an assistant for authors and a metrics layer for consumers, with different maturity and different gating. Keep notes for Part D of the lab; the criteria matrix in your memo draws on every slide in this section."
+    },
+    {
+      "type": "compare",
+      "title": "Governance and administration",
+      "left_heading": "Tableau Cloud / Server",
+      "right_heading": "Power BI / Fabric",
+      "rows": [
+        [
+          "Organising content",
+          "Sites → projects (nested, locked permissions, project leaders)",
+          "Tenant → workspaces (roles: Admin, Member, Contributor, Viewer)"
+        ],
+        [
+          "Distributing to consumers",
+          "Project permissions; custom views; embedded",
+          "Apps (curated bundle of reports and audiences); sharing links"
+        ],
+        [
+          "Trust signals",
+          "Certified data source badge; data quality warnings",
+          "Endorsement: Promoted / Certified; sensitivity labels"
+        ],
+        [
+          "Lineage and catalogue",
+          "Catalog (Data Management): lineage, impact analysis, descriptions",
+          "Lineage view; Purview hub; OneLake catalog in Fabric"
+        ],
+        [
+          "Central security",
+          "Virtual connections + data policies; data source filters with USERNAME()",
+          "RLS roles with USERPRINCIPALNAME(); OLS; workspace roles"
+        ],
+        [
+          "Lifecycle",
+          "Dev/Prod projects; Content Migration Tool (Advanced Management); REST API",
+          "Deployment pipelines (Dev/Test/Prod); Git integration; PBIP/TMDL"
+        ]
+      ],
+      "notes": "Both platforms have grown real governance in the last five years. Tableau organises content in projects, nested and lockable, and that is where permissions live; Module 7 of this course had you design the project tree and permission templates. Power BI organises in workspaces with four roles and distributes through apps, a curated bundle with audiences, which Level 1 Power BI students built in Module 11. Trust signals are near-identical: a certified badge in Tableau, Promoted or Certified endorsement in Power BI, with Power BI adding sensitivity labels from Purview that follow exported files. Lineage is Catalog in Tableau, part of the Data Management add-on, versus the built-in lineage view and the broader Purview and OneLake catalog story in Fabric. Central security is the module 1 virtual connection with a data policy against RLS roles in the semantic model; same idea, enforced at a different layer. Lifecycle is where Power BI currently leads: deployment pipelines and Git integration with the PBIP text format are built in, while Tableau's Content Migration Tool sits in the Advanced Management add-on and most teams script promotion with the REST API, as you did in Module 5."
+    },
+    {
+      "type": "table",
+      "title": "Licensing shape, not prices",
+      "headers": [
+        "Role",
+        "Tableau",
+        "Power BI / Fabric",
+        "Economics note"
+      ],
+      "rows": [
+        [
+          "Author a model",
+          "Creator (Desktop + Prep + site)",
+          "Free Desktop to author; Pro to publish and share",
+          "Both charge per author; PBI Desktop itself is free"
+        ],
+        [
+          "Explore and edit on the web",
+          "Explorer",
+          "Pro (or PPU for Premium features per user)",
+          "PPU adds paginated reports, larger models, more refreshes"
+        ],
+        [
+          "View only",
+          "Viewer (per seat)",
+          "Pro per seat, or free with Fabric capacity F64+ / Premium",
+          "The crossover: many viewers favour capacity"
+        ],
+        [
+          "Add-ons / tiers",
+          "Data Management, Advanced Management; Standard, Enterprise, Tableau+ editions",
+          "Fabric capacity (F SKUs) unlocks viewers, Copilot, large models, Direct Lake",
+          "Pulse and Agent gated by edition on Cloud"
+        ],
+        [
+          "Embedded",
+          "Embedded Analytics licensing, usage-based options",
+          "Power BI Embedded (A SKUs) or Fabric capacity",
+          "Both bill the host, not the end user"
+        ],
+        [
+          "Bundles",
+          "Salesforce agreements",
+          "Included in Microsoft 365 E5; Pro often already owned",
+          "Check what the estate already pays for"
+        ]
+      ],
+      "caption": "Prices change; look them up on the vendor pages (Resources). The shape is what decides the recommendation.",
+      "notes": "Deliberately no numbers on this slide. Both vendors change list prices, Microsoft announced Pro and PPU increases for 2025, Tableau reshaped editions around Tableau+ in 2024, and anything I print will be wrong by the time you read it. The shape, however, is stable and it decides most recommendations. Tableau sells three roles per seat, Creator, Explorer and Viewer, in Standard, Enterprise and Tableau+ editions, with Data Management and Advanced Management as add-ons or bundled depending on edition. Power BI sells Pro and Premium Per User per seat, and separately Fabric capacity, where at F64 and above viewers no longer need a Pro licence. That creates a crossover: a company with twelve analysts and sixty viewers pays per seat either way; a company with twelve analysts and two thousand viewers is pushed toward capacity on the Microsoft side and toward a Viewer-heavy enterprise agreement on the Tableau side. The bundling row matters most for Meridian: if the company already holds Microsoft 365 E5, Pro licences are already paid for. Part D of the lab asks you to state that assumption explicitly."
+    },
+    {
+      "type": "two_column",
+      "title": "Ecosystems: where each platform lives",
+      "left": {
+        "heading": "Tableau inside Salesforce",
+        "bullets": [
+          "Salesforce Data Cloud and CRM Analytics adjacent",
+          "Tableau Next: agent-first, semantics layer on Data Cloud",
+          "Slack for sharing and Pulse digests",
+          "Open connectors: Snowflake, Databricks, BigQuery, Redshift first class",
+          "Prep, Hyper API, Embedding API v3, REST, Metadata API",
+          "Strong community: Tableau Public, user groups, Iron Viz"
+        ]
+      },
+      "right": {
+        "heading": "Power BI inside Microsoft Fabric",
+        "bullets": [
+          "OneLake, Lakehouse, Warehouse, Direct Lake on the same capacity",
+          "Excel: Analyze in Excel, live connected tables, PivotTables on the model",
+          "Teams and SharePoint embedding; Microsoft 365 Copilot",
+          "Azure Entra ID, Purview, Defender inherited for free",
+          "Power Query everywhere (Excel, dataflows, Fabric)",
+          "Strong community: Microsoft Learn, MVPs, Guy in a Cube"
+        ]
+      },
+      "notes": "The ecosystem question is usually the decider, and it is rarely technical. Tableau is a Salesforce product. That means Data Cloud integration, CRM Analytics next door, Slack as the sharing surface, and Tableau Next, the agent-first rebuild on a Salesforce semantics layer, as the stated roadmap, which Module 6 previewed. It also means Tableau stays vendor-neutral on data: Snowflake, Databricks and BigQuery connectors are first class and Tableau has no lake of its own to push you toward. Power BI is a workload in Microsoft Fabric. That means the same capacity runs your lakehouse, warehouse and semantic models; Direct Lake reads OneLake parquet without import; Excel users can pivot on the governed model; Teams embeds reports; Entra ID, Purview and Defender come with the tenant. Ask which world the company already lives in. A Microsoft 365 shop gets identity, labels, Excel and Teams integration for free with Power BI; a Salesforce shop gets CRM-native analytics with Tableau. Both communities are large and generous; neither is a differentiator."
+    },
+    {
+      "type": "compare",
+      "title": "Performance characteristics",
+      "left_heading": "Tableau",
+      "right_heading": "Power BI",
+      "rows": [
+        [
+          "In-memory engine",
+          "Hyper: columnar, compiles queries, can spill to disk, large extracts fine",
+          "VertiPaq: columnar, dictionary and run-length encoding; model must fit in memory"
+        ],
+        [
+          "Cached mode",
+          "Extract (.hyper), full or incremental, filters and aggregation at extract time",
+          "Import mode, scheduled refresh, incremental refresh policies (RangeStart/RangeEnd)"
+        ],
+        [
+          "Pass-through mode",
+          "Live connection: every interaction is a query to the source",
+          "DirectQuery: every visual is a query; Direct Lake reads parquet in OneLake"
+        ],
+        [
+          "Pre-aggregation",
+          "Aggregated extracts; 'Aggregate data for visible dimensions'",
+          "User-defined and automatic aggregations over DirectQuery"
+        ],
+        [
+          "What slows it",
+          "Many marks, high-cardinality quick filters, blends, string LODs on live",
+          "High-cardinality columns, bi-directional filters, iterator-heavy DAX, many visuals"
+        ],
+        [
+          "Diagnostics",
+          "Performance Recording; Workbook Optimizer; Admin Insights",
+          "Performance Analyzer; DAX Studio; VertiPaq Analyzer; capacity metrics app"
+        ]
+      ],
+      "notes": "Two excellent engines with different shapes. Hyper is Tableau's extract engine: columnar, compiles each query to machine code, and crucially can work with extracts larger than memory because it is a database that spools to disk. VertiPaq is the Analysis Services engine inside Power BI: columnar, aggressively compressed with dictionaries and run-length encoding, and fast precisely because the whole model sits in RAM; model size is bounded by memory and licence tier. The cached modes are extracts and Import; the pass-through modes are live and DirectQuery, with Direct Lake as Fabric's third way, reading Delta parquet in OneLake without a refresh. Pre-aggregation exists on both: aggregated extracts in Tableau, user-defined aggregations in Power BI, both answering the web_sessions problem from Module 1 of this course and Module 9 of Power BI Level 2. The slow-down lists are the honest part. Tableau suffers from too many marks and expensive quick filters; Power BI from high-cardinality columns like OrderLineID and from DAX that iterates when it should aggregate. Both have good diagnostics, and both courses taught them."
+    },
+    {
+      "type": "cards",
+      "title": "AI features in 2026",
+      "cards": [
+        {
+          "icon": "FaBolt",
+          "heading": "Tableau Pulse",
+          "text": "Metric definitions, automated insights, digests by email or Slack. Cloud only; Module 6 built Meridian's five metrics."
+        },
+        {
+          "icon": "FaRobot",
+          "heading": "Tableau Agent",
+          "text": "Einstein-based assistant that builds and explains vizzes and calcs in Desktop and web authoring. Edition-gated."
+        },
+        {
+          "icon": "FaBrain",
+          "heading": "Copilot in Power BI",
+          "text": "Generates report pages, DAX and summaries; chat with a semantic model. Needs Fabric capacity (F2+) or PPU in most tenants."
+        },
+        {
+          "icon": "FaUsers",
+          "heading": "Fabric data agents",
+          "text": "Agents grounded in lakehouses, warehouses and semantic models, callable from Copilot Studio and Teams."
+        },
+        {
+          "icon": "FaExclamationTriangle",
+          "heading": "Shared caveat",
+          "text": "Both produce confident wrong numbers. Validate against REFERENCE_NUMBERS, as Module 6 did. Check data residency and gating."
+        }
+      ],
+      "notes": "Both vendors are shipping AI in two layers: an assistant for authors and an agent or metrics layer for consumers. Tableau Pulse is a metrics layer with automated insights and digests; you defined Meridian's Revenue, Margin %, Orders, Online share and Return rate metrics in Module 6 and validated them against the reference numbers. Tableau Agent is the authoring assistant, built on Einstein, and like Pulse it is gated by Tableau Cloud edition. Copilot in Power BI generates report pages, writes and explains DAX, and summarises visuals, and its consumer face is chatting with a semantic model; the gating is Fabric capacity, with the entry SKU having been lowered over 2025, or Premium Per User, and tenant admins must enable it. Fabric data agents are the equivalent of Tableau Next's agent vision, grounding an agent in Fabric data items and exposing it to Copilot Studio and Teams. The shared caveat is the most important card: both will produce a plausible wrong number if the model or metric definition is ambiguous, and both raise data-residency and licensing questions that Sam must answer before anyone turns them on."
+    },
+    {
+      "type": "quiz",
+      "question": "Meridian expects 12 report authors and about 2,000 store associates who only need to view. Which licensing shape most changes the recommendation?",
+      "options": [
+        "Tableau Creator versus Power BI Pro for the 12 authors",
+        "Tableau Viewer per seat versus Power BI viewers free on Fabric capacity F64 or above",
+        "Prep Builder versus Power Query",
+        "Tableau Explorer versus Power BI Premium Per User"
+      ],
+      "answer": 1,
+      "explanation": "Authors cost per seat on both sides. The viewer population is where the shapes diverge: Tableau bills each Viewer, while Power BI viewers need no licence once the content sits on F64+ (or Premium) capacity.",
+      "notes": "A thinking question, no prices needed. Twelve authors cost roughly the same order of magnitude on either side and will not swing a decision. Two thousand viewers will. Tableau's model is a Viewer seat per person, typically in an enterprise agreement at volume; Power BI's model lets you choose between a Pro seat per viewer and a capacity where viewers are free from F64 upward. Which is cheaper depends on the actual numbers you look up, but the shape tells you the question to ask. Options C and D are real differences that do not move the total much. Remind students that the opposite shape also exists: a company with sixty viewers and no Microsoft estate may find per-seat Tableau simpler and cheaper than any capacity. The memo in Part D must state the viewer count and the existing licences as assumptions before it makes its call."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Choosing, coexisting, migrating",
+      "kicker": "A decision framework, not a verdict",
+      "notes": "Section four turns comparison into decision. First six scenarios where the answer is reasonably clear, so you build intuition. Then the pattern most large organisations actually run: both tools, with a governed semantic layer underneath so the numbers agree. Then a migration method and an honest table of what translates and what does not, because the question Dana will eventually ask is not which is better but what it would cost to move. The lab's Part D is a one-page memo for Meridian and it must make a call. We will give you a model answer that makes a specific recommendation under stated assumptions and shows the conditions under which the opposite call would be right."
+    },
+    {
+      "type": "cards",
+      "title": "When to pick which: six scenarios",
+      "cards": [
+        {
+          "icon": "FaChartLine",
+          "heading": "Exploratory analytics team",
+          "text": "Analysts answering new questions daily, lots of ad-hoc charts and maps. Tableau's worksheet-first flow wins."
+        },
+        {
+          "icon": "FaUsers",
+          "heading": "Thousands of light viewers",
+          "text": "Standard reports to a large workforce already on Microsoft 365. Power BI on capacity, delivered through apps and Teams."
+        },
+        {
+          "icon": "FaCloud",
+          "heading": "Salesforce-centric business",
+          "text": "CRM is the system of record; Data Cloud is coming. Tableau, with Pulse in Slack and Tableau Next on the roadmap."
+        },
+        {
+          "icon": "FaDatabase",
+          "heading": "Building a lakehouse anyway",
+          "text": "The data platform is moving to Fabric or Azure. Power BI with Direct Lake avoids a second copy and a second bill."
+        },
+        {
+          "icon": "FaCalculator",
+          "heading": "Finance-grade metric consistency",
+          "text": "One Margin % across 50 reports, audited. Power BI semantic model and calc groups; Tableau only with strict published sources."
+        },
+        {
+          "icon": "FaGlobe",
+          "heading": "Embedded in a customer product",
+          "text": "Analytics inside your own app for external users. Either: Embedding API v3 vs Power BI Embedded; price the usage model."
+        }
+      ],
+      "notes": "Six scenarios where the balance tips. An exploratory analytics team that answers new questions every day benefits from Tableau's immediacy and map depth; the modeling bottleneck of model-first tools slows them. A large light-viewer population already on Microsoft 365 is Power BI's home turf: apps, Teams embedding, viewers on capacity. A Salesforce-centric business gets CRM-native analytics, Slack delivery and the Tableau Next roadmap. A company already building a lakehouse in Fabric avoids a second data copy and a second bill with Direct Lake. Finance-grade consistency favours Power BI's single semantic model with calculation groups, though Tableau achieves it with disciplined published sources as Module 1 showed; the difference is default versus discipline. Embedded analytics for external customers is a genuine toss-up: both have mature embedding APIs and both bill the host, so the usage model and your developers' stack decide. Notice that none of these says one tool is bad; each says which friction you would rather live with."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "Coexistence: one semantic layer, two front ends",
+      "boxes": [
+        {
+          "icon": "FaDatabase",
+          "label": "Sources",
+          "text": "meridian.db, files, web sessions"
+        },
+        {
+          "icon": "FaBroom",
+          "label": "Transform once",
+          "text": "Prep flow or dataflow; dbt / warehouse views"
+        },
+        {
+          "icon": "FaLayerGroup",
+          "label": "Governed semantic layer",
+          "text": "Warehouse views + metric definitions owned by Analytics"
+        },
+        {
+          "icon": "FaPalette",
+          "label": "Tableau",
+          "text": "Published data source over the views; Creators explore"
+        },
+        {
+          "icon": "FaChartBar",
+          "label": "Power BI",
+          "text": "Semantic model over the same views; apps for viewers"
+        },
+        {
+          "icon": "FaCheck",
+          "label": "Reconcile",
+          "text": "One reference test: $50,613,219.96 in both"
+        }
+      ],
+      "caption": "Both tools read the same conformed views and the same metric definitions; neither tool's model is the source of truth.",
+      "notes": "Most organisations above a few hundred people run both tools, usually by accident of acquisition or departmental purchase. The pattern that makes that sustainable is to push the semantic layer below both tools. Transform once, in Prep or a dataflow or increasingly in dbt against the warehouse, into conformed views with agreed names and grain. Document metric definitions, Revenue is SUM of LineTotal, Margin % is margin over revenue, in a place both teams read. Then build a Tableau published data source over those views for the Creators who explore, and a Power BI semantic model over the same views for the apps that serve viewers. The final box is the discipline that makes it work: a reconciliation test, as simple as both tools showing 50,613,219.96 for all-years revenue and 11,815,659.61 for 2025, run after every change to the views. What you lose is each tool's native modeling richness; what you gain is that a renamed column breaks both tools in the same place and gets fixed once. Module 1's reference architecture was this picture with only the Tableau branch drawn."
+    },
+    {
+      "type": "table",
+      "title": "Migration realities: what translates and what does not",
+      "headers": [
+        "Asset",
+        "Translates?",
+        "How",
+        "Effort"
+      ],
+      "rows": [
+        [
+          "Clean star schema / relationships",
+          "Mostly",
+          "Rebuild relationships; declare cardinality (to PBI) or performance options (to Tableau)",
+          "Low"
+        ],
+        [
+          "Aggregate calcs and measures",
+          "Yes",
+          "Mechanical: SUM/COUNTD ↔ SUM/DISTINCTCOUNT; DIVIDE for safe division",
+          "Low"
+        ],
+        [
+          "LOD ↔ CALCULATE / iterators",
+          "Yes, with thought",
+          "FIXED → column or CALCULATE+ALL; INCLUDE → AVERAGEX over VALUES; EXCLUDE → REMOVEFILTERS",
+          "Medium"
+        ],
+        [
+          "Table calcs ↔ visual calcs",
+          "Partly",
+          "RUNNING_SUM, WINDOW_*, RANK map; complex addressing often becomes a measure",
+          "Medium"
+        ],
+        [
+          "Dashboard layouts and actions",
+          "No",
+          "Redesign per tool: containers vs grid; actions vs bookmarks and drill-through",
+          "High"
+        ],
+        [
+          "Stories, device layouts",
+          "No",
+          "Bookmark navigator; mobile layout",
+          "Medium"
+        ],
+        [
+          "RLS / data policies",
+          "Yes",
+          "USERNAME() filter ↔ RLS role with USERPRINCIPALNAME(); same entitlement table",
+          "Low"
+        ],
+        [
+          "Prep flows ↔ Power Query",
+          "Partly",
+          "Rebuild steps; Prep has no M export, PQ has no .tfl import; push to warehouse views instead",
+          "Medium"
+        ],
+        [
+          "Extract / refresh schedules",
+          "Yes",
+          "Incremental extract ↔ incremental refresh policy; gateway ↔ Bridge",
+          "Low"
+        ],
+        [
+          "Community and skills",
+          "No",
+          "Retraining; this module is the bridge",
+          "High"
+        ]
+      ],
+      "caption": "No vendor tool converts a workbook to a report or back. Budget for redesign, not conversion.",
+      "notes": "The most useful slide for a budget conversation. Models translate well if they were clean: a star schema is a star schema, and both tools accept it. Aggregate calculations are mechanical. LODs and CALCULATE translate with thought, and the deck's section one gave you the mapping. Table calcs and visual calcs translate partly: the simple ones map one to one, while complex addressing and partitioning usually becomes a measure in Power BI or an LOD in Tableau, which is often an improvement. Dashboards do not translate. There is no converter that takes a .twb and emits a .pbix or the reverse, and third-party tools that claim to typically produce a layout you rebuild anyway; plan for redesign using each tool's strengths, with Module 3's design system as the spec. Row-level security translates cleanly because both tools use the same entitlement-table idea. Prep flows and Power Query steps rebuild by hand, which is the argument for pushing transformations into warehouse views where both can read them. The last row is the expensive one: people. Retraining a Tableau team on DAX, or a Power BI team on VizQL, takes months, and this module exists to shorten that."
+    },
+    {
+      "type": "steps",
+      "title": "A migration method that survives contact with reality",
+      "steps": [
+        {
+          "heading": "1. Inventory",
+          "text": "Admin Insights or the activity log: which workbooks are used, by whom, how often. Retire the unused half first."
+        },
+        {
+          "heading": "2. Semantic layer first",
+          "text": "Move definitions into views and a written metric catalogue. Reconcile the reference numbers in both tools."
+        },
+        {
+          "heading": "3. Translate calcs",
+          "text": "Use the cheat sheet: aggregate → measure, FIXED → column/CALCULATE, table calc → visual calc or measure."
+        },
+        {
+          "heading": "4. Redesign, do not port",
+          "text": "Rebuild the top 20 dashboards in the target tool's idiom with the design system; run both for one quarter."
+        },
+        {
+          "heading": "5. Cut over and retrain",
+          "text": "Switch subscriptions and apps; keep read-only access to the old platform for 90 days; train on differences, not basics."
+        }
+      ],
+      "notes": "Five steps, each one informed by a module in this course. Inventory first, with Admin Insights as Module 7 taught, because every migration discovers that half the content has not been opened in a year and the cheapest workbook to migrate is the one you delete. Semantic layer second: before any dashboard moves, the definitions move into warehouse views and a written catalogue, and both tools are reconciled against the reference numbers; this is the coexistence diagram from two slides ago used as a staging post. Translate calculations third using the cheat sheet you write in Part C. Fourth, redesign rather than port: pick the twenty most-used dashboards, rebuild them in the target idiom, grid and bookmarks or containers and actions, apply the design system, and run both platforms side by side for a quarter so numbers can be compared by the people who use them. Fifth, cut over subscriptions and apps, keep the old platform readable for ninety days, and train on what is different rather than from scratch. Expect the people step to take longer than the technology step."
+    },
+    {
+      "type": "big_idea",
+      "text": "Pick the tool for the people who will use it most, then govern the numbers underneath so the choice is reversible.",
+      "attribution": "Module 9 principle",
+      "notes": "If you remember one sentence from today, make it this one. The tool choice is about people: who authors, who explores, who views, what they already know, what else they use all day. Viewers on Teams and Excel will adopt Power BI; analysts who live in exploration will fight for Tableau; a Salesforce sales team will want Pulse in Slack. Pick for the majority and the moment. Then make the choice reversible by owning the numbers below the tool: conformed views, written metric definitions, a reference test that both tools must pass. A company that does that can switch tools in a year; a company whose only definition of Margin % is inside forty workbooks or one semantic model cannot. Part D of the lab asks you to apply exactly this principle to Meridian and make a call you can defend to Dana, Sam and Lena in one page."
+    },
+    {
+      "type": "quiz",
+      "question": "Meridian decides to run Tableau for the analytics team and Power BI for store managers. Which single practice most protects against the two tools showing different revenue?",
+      "options": [
+        "Give every store manager a Tableau Viewer licence as well",
+        "Build both tools' models over the same conformed warehouse views and reconcile a reference number after each change",
+        "Export the Tableau extract and import it into Power BI monthly",
+        "Rebuild every Tableau LOD as a DAX measure"
+      ],
+      "answer": 1,
+      "explanation": "A shared semantic layer below both tools, plus a reconciliation test, is the coexistence pattern. Copying extracts creates a second source of truth with lag; duplicating licences changes nothing about definitions.",
+      "notes": "This checks the coexistence slide. Option A spends money without touching definitions. Option C is the classic anti-pattern: a monthly copy of one tool's cache into the other, guaranteeing a lag and a second place for logic to drift. Option D is translation work that may be necessary but does not by itself ensure agreement; two correct implementations of different definitions still disagree. Option B is the pattern: push the definitions below both tools into warehouse views and a written catalogue, then run a reconciliation test, all-years revenue 50,613,219.96 and 2025 revenue 11,815,659.61, in both tools after every change. Ask students what Meridian's reconciliation test should include beyond revenue: Margin % at 46.02 percent, orders at 108,695, and online share at 43.24 percent are the obvious candidates."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 9: rebuild, translate, recommend",
+      "summary": "Rebuild the Power BI Level 1 capstone's Executive summary page in Tableau from the certified source; optionally rebuild the Tableau Drill-into-set dashboard in Power BI; write a 15-construct translation cheat sheet and a one-page platform memo for Meridian.",
+      "tasks": [
+        "Part A: KPI tiles, trend with YoY, category bar, store map, Store Detail action, Year filter",
+        "Checkpoints: $50,613,219.96 · 46.02% · 108,695 · Water Sports 39.20% · 2025 $11,815,659.61",
+        "Part B (both courses): slicer + TREATAS brushing, field parameter, bookmarks; document the gaps",
+        "Part C: translation-cheatsheet.md with 15+ constructs in both dialects",
+        "Part D: platform-recommendation.md with weighted criteria and a specific call",
+        "Save Meridian-L3-M09.twbx"
+      ],
+      "duration": "90 min (Part B adds 30 for dual-course students)",
+      "deliverable": "Meridian-L3-M09.twbx + translation-cheatsheet.md + platform-recommendation.md",
+      "files": "shared-data/data/L1-core, L2-analyst; powerbi/level-1/module-12-capstone",
+      "notes": "Hand-off. Part A is the Tableau build: open Meridian-L3-M08.twbx or connect to the certified published source from Module 1, and rebuild the Executive summary page from the Power BI Level 1 capstone: five KPI tiles, a revenue trend with a year-over-year table calc, the category bar with percent of total, the store map filtered to physical stores, and a Menu filter action that opens a Store Detail dashboard as the drill-through equivalent, all driven by a Year filter card standing in for the slicer. Every checkpoint is a REFERENCE_NUMBERS value. Part B is for students who have done both courses: rebuild Marcus's Drill-into-set behaviour in Power BI with a disconnected slicer, a field parameter and bookmarks, and write down what you could not reproduce; everyone else reads it. Part C is the cheat sheet, at least fifteen constructs. Part D is the memo: context, options, a weighted criteria matrix, a recommendation and risks, one page. Save as Meridian-L3-M09.twbx."
+    },
+    {
+      "type": "summary",
+      "bullets": [
+        "Tableau is worksheet-first (VizQL); Power BI is model-first (semantic model + DAX): everything else follows",
+        "Relationships vs star schema; LOD vs CALCULATE; table calcs vs visual calcs translate with thought, dashboards do not",
+        "Power BI defaults to cross-filtering and bookmarks; Tableau to explicit actions, sets and data-driven visibility",
+        "Licensing shape, not list price, decides: per-seat viewers vs capacity; check what the estate already owns",
+        "Coexist by governing the semantic layer beneath both tools and reconciling reference numbers",
+        "Pick for the people who use it most; make it reversible"
+      ],
+      "notes": "Six takeaways. One: the philosophies explain the products; worksheet-first versus model-first is the root of every row in every table today. Two: models and calculations translate, with thought, and this deck plus your cheat sheet give the mappings; dashboards and stories do not translate and must be redesigned. Three: interactivity is a mirror; each tool has a gap the other fills, and the honest consultant names both. Four: licensing is about shape, and the viewer population and existing Microsoft or Salesforce agreements decide more than any feature. Five: coexistence is normal and safe if the semantic layer lives below the tools and a reconciliation test runs. Six: choose for people, and make the choice reversible. Next module is the capstone, where you build the whole Tableau platform for Meridian; the memo you write today is the kind of document the capstone's architecture review expects."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau pricing and editions (vendor page)",
+          "url": "https://www.tableau.com/pricing"
+        },
+        {
+          "label": "Power BI pricing (vendor page)",
+          "url": "https://www.microsoft.com/power-platform/products/power-bi/pricing"
+        },
+        {
+          "label": "Microsoft Fabric licences and capacities",
+          "url": "https://learn.microsoft.com/fabric/enterprise/licenses"
+        },
+        {
+          "label": "Tableau help: relationships and the logical layer",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/datasource_relationships_learnmorepage.htm"
+        },
+        {
+          "label": "Microsoft Learn: model relationships in Power BI",
+          "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-relationships-understand"
+        },
+        {
+          "label": "Microsoft Learn: visual calculations",
+          "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-visual-calculations-overview"
+        }
+      ],
+      "notes": "Six links. The two vendor pricing pages are where every number in your memo must come from; quote the date you looked. The Fabric licensing page explains the capacity tiers and the F64 viewer threshold in Microsoft's own words, which change more often than this deck. The Tableau relationships page and the Power BI relationships page are the two modeling philosophies in each vendor's voice, worth reading back to back. The visual calculations page is the Power BI feature most Tableau people have not met and most changes the table-calc translation story. Add the Tableau Pulse and Copilot documentation pages to your own list once you know which editions Meridian holds; both move quickly enough that we have not pinned them here."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 10, the Level 3 capstone",
+      "text": "Meridian Enterprise Analytics: certified sources, scheduled Prep, design-system dashboards, Pulse, embedding, governance and a TabPy risk score, with an architecture document that cites today's memo.",
+      "notes": "That is the comparison. Finish the lab, keep the cheat sheet, and bring the memo to the capstone: its architecture document has a section on platform strategy and your Part D is a draft of it. Power BI students reading this in reverse: your equivalent is the Level 3 Power BI capstone's architecture review, and the same memo serves. Thank you."
+    }
+  ]
+}

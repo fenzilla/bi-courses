@@ -1,0 +1,31 @@
+// ---------------------------------------------------------------
+// Part C: data policy condition (virtual connection "Meridian DB - Retail")
+// Entitlement table : SecurityRegionAccess   columns [Email], [Region]
+// Policy column     : [Store Region]  mapped to Sales.Region and Stores.Region
+// Paste into the Policy Condition box of the data policy editor exactly as below.
+// ---------------------------------------------------------------
+
+USERNAME() = [Email] AND ([Region] = [Store Region] OR [Region] = "All")
+
+
+// ---------------------------------------------------------------
+// Part C fallback (no Data Management): data source filter on the
+// published data source. Entitlement table is cross-joined to Stores
+// in the physical layer (Level 2), fields renamed Security Email /
+// Security Region. Create this Boolean calculated field, then
+// Data Source page -> Filters -> Add -> RLS Allowed -> keep True.
+// ---------------------------------------------------------------
+
+// RLS Allowed
+USERNAME() = [Security Email]
+AND ([Security Region] = [Region] OR [Security Region] = "All")
+
+
+// ---------------------------------------------------------------
+// Stretch goal 2: group-based alternative (no entitlement table).
+// Needs site groups named exactly "Meridian West", "Meridian East", ...
+// and a group "Meridian All" for Dana and Marcus.
+// ---------------------------------------------------------------
+
+ISMEMBEROF("Meridian All")
+OR ISMEMBEROF("Meridian " + [Store Region])

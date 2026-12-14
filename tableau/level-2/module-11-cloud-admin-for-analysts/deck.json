@@ -1,0 +1,832 @@
+{
+ "course": "tableau",
+ "courseTitle": "Tableau",
+ "level": 2,
+ "module": 11,
+ "title": "Tableau Cloud/Server for analysts",
+ "subtitle": "Projects, permissions, published data sources, row-level security and governance you can run yourself",
+ "icon": "FaCloud",
+ "slides": [
+  {
+   "type": "title",
+   "notes": "Welcome to Module 11. For ten modules you have built things in Tableau Desktop. Today the work leaves your laptop. Meridian's analysts publish to Tableau Cloud, and from the moment a workbook lands on a site, questions change: who can see it, who can edit it, which data source is the trusted one, how does it stay fresh, and how do we stop Catherine King in the West from seeing Luis Brown's East numbers? Site administration is Sam Kowalczyk's job, but an analyst who understands projects, permissions, site roles and row-level security publishes content that does not need rescuing. The Certified Data Analyst exam calls this domain Publish and manage, and it is twelve percent of the paper. Everything here applies to Tableau Cloud and to Tableau Server; I will flag the few places they differ."
+  },
+  {
+   "type": "agenda",
+   "items": [
+    "The object model: sites, projects, content",
+    "Site roles, permissions, groups",
+    "Publishing data sources, credentials, refresh and Bridge",
+    "Row-level security: four options and how to test them",
+    "Subscriptions, alerts, custom views, comments, Pulse, Agent",
+    "Certification, lineage, Admin Insights, content lifecycle",
+    "Lab 11: Meridian Analytics Dev/Prod and the RLS data source"
+   ],
+   "notes": "Seven parts, about sixty-five minutes. We start with the object model, because every permission question is really a question about where something sits in the hierarchy. Part two is the permission system itself: site roles cap what a person can ever do, permission rules on content decide what they can do here, and groups keep that manageable. Part three is publishing data sources well: credentials, extract refresh schedules and when Tableau Bridge is unavoidable. Part four is the longest: row-level security, from manual user filters to virtual connections, with the entitlement-table calculation you will build in the lab. Part five is the self-service features your viewers will ask about. Part six is governance: certification, lineage, Admin Insights and stale content. Then the lab."
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "The object model",
+   "kicker": "Where content lives decides who can touch it",
+   "notes": "Section one. When you publish, Tableau asks you for a project, and most people pick the default without thinking. That choice sets the permissions, the owner, the visibility in search and the refresh governance for that content. So we need a clear picture of the containers first: the site, the projects inside it, the content inside projects, and the views inside workbooks. Hold this picture for the rest of the module; every later feature attaches to one of these levels."
+  },
+  {
+   "type": "diagram_layers",
+   "title": "Tableau Cloud and Server, top to bottom",
+   "layers": [
+    {
+     "label": "Server / Cloud tenant",
+     "items": [
+      "Tableau Server: many sites, server admins",
+      "Tableau Cloud: your site (multi-site via Tableau Cloud Manager)"
+     ]
+    },
+    {
+     "label": "Site",
+     "items": [
+      "Users and groups",
+      "Site roles",
+      "Site settings",
+      "Schedules, Bridge, Admin Insights"
+     ]
+    },
+    {
+     "label": "Projects",
+     "items": [
+      "Top-level and nested",
+      "Project leaders",
+      "Locked or customizable permissions"
+     ]
+    },
+    {
+     "label": "Content",
+     "items": [
+      "Workbooks",
+      "Published data sources",
+      "Flows",
+      "Virtual connections",
+      "Pulse metrics"
+     ]
+    },
+    {
+     "label": "Inside a workbook",
+     "items": [
+      "Views (sheets, dashboards, stories)",
+      "Custom views",
+      "Comments, subscriptions, alerts"
+     ]
+    }
+   ],
+   "notes": "Read this top down. A Tableau Server installation can host many sites, and a server administrator sits above them all. Tableau Cloud gives you a site; larger customers manage several sites through Tableau Cloud Manager, but as an analyst you live inside one site. The site holds users, groups and settings, and everything an administrator schedules. Inside the site are projects, which are folders with permissions. Projects can nest. Content lives in projects: workbooks, published data sources, Prep flows, virtual connections and Pulse metric definitions. Inside a workbook are the views, and attached to views are the personal things: custom views, comments, subscriptions and alerts. Meridian has one Cloud site; Sam administers it; you will create the Meridian Analytics project tree in the lab."
+  },
+  {
+   "type": "cards",
+   "title": "Projects: the unit of governance",
+   "cards": [
+    {
+     "icon": "FaFolderOpen",
+     "heading": "Project",
+     "text": "A folder with permissions, a description, an owner and an image. Content inherits its rules at publish time."
+    },
+    {
+     "icon": "FaSitemap",
+     "heading": "Nested projects",
+     "text": "Projects inside projects. Use them for Dev / Prod or team / topic trees, not for one-off folders."
+    },
+    {
+     "icon": "FaUserShield",
+     "heading": "Project leader",
+     "text": "A user or group with full control of a project and everything below it, without being a site admin."
+    },
+    {
+     "icon": "FaExclamationTriangle",
+     "heading": "The Default project",
+     "text": "Where things land when you do not choose. Its permission rules seed every new top-level project. Keep it clean."
+    }
+   ],
+   "notes": "Four things to know about projects. First, a project is more than a folder: it carries permission rules for each content type and a project leader list. Second, nested projects let you build a tree such as Meridian Analytics, with Dev and Prod inside. Third, the project leader role is the delegation tool: Sam can make the analytics team project leaders of Meridian Analytics, and they then manage permissions, certify data sources and move content there without being site administrators. Fourth, the Default project matters more than it looks: its permission rules are copied to new top-level projects, and it is where unplanned publishing ends up. A tidy Default project with tight permissions is the first sign of a well-run site."
+  },
+  {
+   "type": "compare",
+   "title": "Locked vs customizable permissions",
+   "left_heading": "Locked (recommended for Prod)",
+   "right_heading": "Customizable",
+   "rows": [
+    [
+     "Who sets permissions",
+     "The project's rules apply to every item; owners cannot change them",
+     "Content owners can edit permissions on their own workbooks and data sources"
+    ],
+    [
+     "Consistency",
+     "Every workbook in the project has identical rules",
+     "Rules drift as owners tweak individual items"
+    ],
+    [
+     "Nested projects",
+     "Option to apply the lock to all nested projects as well",
+     "Each nested project manages its own"
+    ],
+    [
+     "When to use",
+     "Production, certified content, anything audited",
+     "Sandboxes, personal projects, exploration"
+    ],
+    [
+     "Who can change the setting",
+     "Project leader or administrator",
+     "Project leader or administrator"
+    ]
+   ],
+   "notes": "Every project has one of two permission modes. In a locked project, the permission rules you set on the project are the rules, full stop. Anyone who publishes there gets those rules, and even the workbook owner cannot loosen them. That is what you want for Prod: Marcus's dashboards should never accidentally become visible to a group because a well-meaning analyst clicked Share. In a customizable project the project rules are only the starting point; each owner can edit permissions on their own content. That suits a Dev sandbox. When you lock a project you can choose whether nested projects inherit the lock. In the lab you lock Prod and leave Dev customizable so analysts can experiment. Older documentation calls this Locked to project; the current dialog says Locked and Customizable."
+  },
+  {
+   "type": "table",
+   "title": "Site roles: the ceiling on what a user can ever do",
+   "headers": [
+    "Site role",
+    "Web authoring",
+    "Publish",
+    "Connect to data",
+    "Meridian example"
+   ],
+   "rows": [
+    [
+     "Creator",
+     "Full (new workbooks, data sources, flows, Desktop and Prep)",
+     "Yes",
+     "Yes, new connections",
+     "Analytics team, Sam"
+    ],
+    [
+     "Explorer (can publish)",
+     "Yes, edit and save new content",
+     "Yes",
+     "Published data sources only",
+     "Power users in Finance"
+    ],
+    [
+     "Explorer",
+     "Edit in web if permitted, cannot save new content",
+     "No",
+     "Published data sources only",
+     "Store managers who slice views"
+    ],
+    [
+     "Viewer",
+     "No",
+     "No",
+     "No",
+     "Dana, regional managers, most staff"
+    ],
+    [
+     "Unlicensed",
+     "No access to content",
+     "No",
+     "No",
+     "Left the company, kept for ownership transfer"
+    ],
+    [
+     "Site Administrator Creator / Explorer",
+     "As Creator / Explorer plus site settings",
+     "Yes",
+     "As base role",
+     "Sam"
+    ]
+   ],
+   "caption": "A permission rule can never grant more than the site role allows.",
+   "notes": "Site roles are assigned per user, per site, and they consume licenses. Think of a site role as a ceiling. A Viewer can be granted the Web Edit capability on a workbook and still will not be able to edit, because the Viewer role does not include editing. Creators do everything, including connecting to new data and using Desktop and Prep Builder. Explorer (can publish) can build and save workbooks in the browser but only from published data sources. Plain Explorer can interact richly and web edit when allowed but cannot save new content. Viewers consume: filter, subscribe, comment, set alerts. Unlicensed is for people who have left; their content still needs an owner. The administrator variants add site settings. Dana and the regional managers are Viewers; that is why the RLS data source has to do the security work for them."
+  },
+  {
+   "type": "table",
+   "title": "Permission templates and the capabilities behind them",
+   "headers": [
+    "Template",
+    "Workbook capabilities (summary)",
+    "Data source capabilities",
+    "Typical audience"
+   ],
+   "rows": [
+    [
+     "View",
+     "View, Filter, View and Add Comments, Download Image/PDF, Download Summary Data, Share Customized",
+     "View, Connect",
+     "Viewers, most groups"
+    ],
+    [
+     "Explore",
+     "View plus Download Full Data, Web Edit, Run Explain Data, Download Workbook / Save As",
+     "View, Connect, Download Data Source",
+     "Analysts, power users"
+    ],
+    [
+     "Publish",
+     "Explore plus Overwrite (Save) and Move",
+     "Add Overwrite",
+     "Content authors in a project"
+    ],
+    [
+     "Administer",
+     "Everything, including Delete and Set Permissions",
+     "Everything",
+     "Project leaders, admins"
+    ],
+    [
+     "None / Denied / Custom",
+     "None leaves capabilities unspecified; Denied blocks; Custom picks individually",
+     "Same",
+     "Exceptions only"
+    ]
+   ],
+   "caption": "Rules are set per content type on a project: Projects, Workbooks, Data Sources, Flows, Virtual Connections and more.",
+   "notes": "A permission rule is a group or user plus a template for each content type. Templates are bundles of capabilities. View covers consuming: view, filter, comment, download an image or PDF and summary data, and share a customized view. Explore adds the things that expose data and design: download full data, web edit, Explain Data, and downloading or saving a copy of the workbook. Publish adds overwrite and move, so an author can replace their own work. Administer adds delete and set permissions. Two subtleties. Unspecified is not allowed: if no rule says Allowed, the effective permission is denied. And an explicit Denied beats any Allowed from another group, which is why you deny sparingly. Owners, project leaders and administrators are always allowed regardless of rules."
+  },
+  {
+   "type": "bullets",
+   "title": "Groups: assign to groups, not users",
+   "bullets": [
+    "Create a group per audience: Meridian Viewers, Meridian Analysts, Regional Managers",
+    "Grant permissions to the group; add and remove people, never rules",
+    "Cloud syncs groups from your identity provider (SCIM); Server imports Active Directory groups",
+    "Grant site role on sign in: a minimum role for everyone in the group",
+    "Effective permission = any Allowed, unless any Denied, unless owner / leader / admin",
+    "Check the Effective Permissions view on content before you publish to Prod"
+   ],
+   "callout": {
+    "heading": "Meridian rule",
+    "text": "A permission rule naming an individual user is a bug unless it is a project leader assignment.",
+    "icon": "FaUsers"
+   },
+   "notes": "The single most important habit in this module: permissions go on groups. When Kari Anderson moves from Mountain to Central you change her group membership, not twenty workbooks. Groups can be local, created on the site, or synchronized from your identity provider: Tableau Cloud supports SCIM provisioning from Okta, Entra ID and others; Tableau Server can import Active Directory groups. Groups can also carry a minimum site role so that anyone added gets at least Viewer. When you test, use the Effective Permissions view on a workbook or data source: it shows, per user, what wins after all the rules are combined. The combination logic is simple to state: Allowed from any group wins over unspecified, Denied wins over Allowed, and owners, project leaders and administrators bypass the whole calculation."
+  },
+  {
+   "type": "quiz",
+   "question": "Lena, a Viewer, is in a group that has the Explore template on the Finance project. What can she do with a workbook there?",
+   "options": [
+    "Web edit and download full data, because the template grants it",
+    "View, filter, comment and download summary data, but not web edit",
+    "Nothing: Viewers cannot be given the Explore template",
+    "Overwrite the workbook, because Explore includes Save"
+   ],
+   "answer": 1,
+   "explanation": "A site role is a ceiling. Explore grants Web Edit and Download Full Data, but the Viewer role does not include them, so Lena keeps only the View-level capabilities.",
+   "notes": "Thirty seconds. The trap is answer one: students assume the template is the whole story. Walk through the two-step check: does the site role allow the capability, and then does a permission rule grant it? Only when both say yes does Lena get it. Answer three is also wrong: you can apply any template to any group; Tableau simply caps the result. The practical lesson for Meridian is to decide site roles first, by what each person does, and then templates by what each project is for."
+  },
+  {
+   "type": "section",
+   "number": 2,
+   "title": "Publishing data sources",
+   "kicker": "One trusted source, fresh on a schedule, that viewers never have to think about",
+   "notes": "Section two. In Level 1 you published workbooks with their data embedded. From Level 2 onward the better pattern is a published data source: the model, calculations, aliases and extract live once on the site, and many workbooks connect to it. That separation is what makes certification, lineage and row-level security possible later in this module. Publishing well is three decisions: how the site authenticates to the data, how the extract refreshes, and whether Tableau can reach the data at all."
+  },
+  {
+   "type": "compare",
+   "title": "Embedded vs prompted credentials",
+   "left_heading": "Embedded password",
+   "right_heading": "Prompt user",
+   "rows": [
+    [
+     "Who authenticates",
+     "The publisher's (or a service account's) credentials, stored encrypted on the site",
+     "Each viewer enters their own database credentials"
+    ],
+    [
+     "Scheduled refresh",
+     "Works: the site can connect unattended",
+     "Impossible: nobody is there to type a password"
+    ],
+    [
+     "Row-level security",
+     "Must be done in Tableau (user filters, data policies)",
+     "Can be pushed to the database, if the database has it"
+    ],
+    [
+     "Viewer experience",
+     "Seamless, including Viewers with no database account",
+     "A login dialog; viewers need database accounts"
+    ],
+    [
+     "Meridian choice",
+     "Yes: a service account plus Tableau RLS",
+     "Rare: only for sources with per-user database security"
+    ]
+   ],
+   "notes": "When you publish a data source that needs a login, the publish dialog asks how the site should authenticate. Embedded password stores the credentials encrypted on the site; every query runs as that account, and scheduled refreshes work because nobody has to be present. Prompt user means each viewer types their own credentials when they open a view, which is only useful when the database itself enforces per-user security, and it rules out extract refresh schedules entirely. Meridian embeds a service account and does security in Tableau. Two reminders. Embedding your personal password is a time bomb: when you change it, refreshes fail. And for cloud databases, OAuth with a saved credential is the modern form of embedding; the site refreshes tokens for you. Files such as our CSVs need no credentials at all, which is why the next decision, reaching the file, is the hard one."
+  },
+  {
+   "type": "steps",
+   "title": "Publishing a data source and scheduling its refresh",
+   "steps": [
+    {
+     "heading": "Prepare",
+     "text": "Rename fields, set defaults, hide what nobody needs, add the data source filter you want enforced, create the extract."
+    },
+    {
+     "heading": "Publish",
+     "text": "Server → Publish Data Source → pick the project, name it, write the description, choose authentication."
+    },
+    {
+     "heading": "Schedule",
+     "text": "On the data source page open the Extract Refreshes tab and create a refresh: frequency, time, full or incremental."
+    },
+    {
+     "heading": "Connect",
+     "text": "In Desktop or the browser, connect to the published data source; replace the embedded one in your workbook."
+    },
+    {
+     "heading": "Watch",
+     "text": "Jobs page and extract refresh failure emails; a data quality warning appears automatically on repeated failures."
+    }
+   ],
+   "notes": "The publishing flow in five steps. Prepare means the data source is the product: good names, default formats, hidden technical columns, and any filter you want enforced, because data source filters travel with the published source and cannot be removed by a workbook author. Publish from Desktop's Server menu; the dialog asks for project, name, description, tags, permissions and authentication. Then on the site, the data source page has an Extract Refreshes tab where you create a schedule. Tableau Cloud lets you set custom schedules per data source: hourly, daily, weekly or monthly, with a time window. Tableau Server uses schedules the server administrator defines. Connect your workbooks to the published source and replace the embedded one. Finally watch: the Jobs page lists every refresh, you get a failure email, and the site adds an automatic warning to a data source whose refreshes keep failing."
+  },
+  {
+   "type": "cards",
+   "title": "Tableau Bridge: when Tableau Cloud cannot reach your data",
+   "cards": [
+    {
+     "icon": "FaServer",
+     "heading": "On-premises databases",
+     "text": "SQL Server, Oracle, Postgres behind the firewall: Bridge runs inside the network and pushes to Cloud."
+    },
+    {
+     "icon": "FaFileAlt",
+     "heading": "Local and network files",
+     "text": "CSV, Excel, Access and the Meridian SQLite file on a file share: Cloud cannot read your disk."
+    },
+    {
+     "icon": "FaCloud",
+     "heading": "Not needed",
+     "text": "Cloud databases (Snowflake, BigQuery, Redshift), Google Drive / OneDrive / Box / Dropbox files, published extracts."
+    },
+    {
+     "icon": "FaCogs",
+     "heading": "How it runs",
+     "text": "A Windows client (Bridge pools for teams) kept running by IT. Live queries and extract refreshes both route through it."
+    }
+   ],
+   "notes": "Tableau Cloud lives on the internet. It can connect directly to cloud databases and to files you store in Google Drive, OneDrive, Box or Dropbox, but it cannot open a CSV on your laptop or a SQL Server behind Meridian's firewall. Tableau Bridge solves that: a small Windows client, installed inside your network, maintains an outbound connection to Cloud and executes refreshes and live queries on Cloud's behalf. Sam runs a Bridge pool so no single laptop is a point of failure. Why does this matter to you? Because when you publish an extract built from sales_all.csv, the data goes up fine, but Cloud cannot refresh it later. In the lab you will see the site tell you exactly that. The honest options are: accept a static snapshot, move the files to a cloud drive connector, or ask IT for Bridge. Tableau Server does not have this problem; it sits inside the network already."
+  },
+  {
+   "type": "demo",
+   "title": "Publish Meridian Sales and look at the schedule options",
+   "steps": [
+    "Open Meridian-L2-M10.twbx, Server → Sign In to the Cloud site",
+    "Data → Meridian Sales → Extract Data, then Server → Publish Data Source",
+    "Project: Meridian Analytics / Dev; name; description; Embedded password where asked",
+    "Open the data source page on the site; tour the tabs: Connections, Extract Refreshes, Connected Workbooks",
+    "Extract Refreshes → new refresh; read the Bridge message for a file-based source",
+    "Jobs page: where every refresh shows status and duration"
+   ],
+   "watch_for": [
+    "The publish dialog's Authentication section only appears for sources that need credentials",
+    "Cloud flags file-based sources as needing Bridge",
+    "Connected Workbooks is lineage without Data Management",
+    "The extract was uploaded even though it cannot be refreshed"
+   ],
+   "notes": "Live demo, about six minutes. Sign in from the Server menu first; the publish menus stay greyed out until you do. Create the extract before publishing so the site receives a hyper file rather than a live connection to a file it cannot see. In the publish dialog point at the Dev project and write a real description; students repeat this in Part C of the lab. On the site, open the data source and tour the tabs so students know where Extract Refreshes and Connected Workbooks live. Then try to create a refresh: Cloud will tell you a Bridge client is required for this connection type. That message is the teaching moment. Finish on the Jobs page, which answers the eternal question: did my refresh run, and how long did it take?"
+  },
+  {
+   "type": "quiz",
+   "question": "Marcus wants the Stores dashboard refreshed nightly from a SQL Server inside Meridian's office network. The site is Tableau Cloud. What must be true?",
+   "options": [
+    "Nothing extra: Tableau Cloud connects to any SQL Server with embedded credentials",
+    "The data source must use Prompt user so each viewer authenticates",
+    "A Tableau Bridge client (or pool) runs inside the network and the data source uses embedded credentials",
+    "The workbook must be republished every night"
+   ],
+   "answer": 2,
+   "explanation": "Cloud cannot reach an on-premises database on its own; Bridge provides the path, and an unattended refresh needs stored credentials.",
+   "notes": "Thirty seconds. This question combines the two decisions from this section. Answer one is the common misconception that Cloud is just a server somewhere with network access to your office; it is not. Answer two breaks scheduled refresh entirely because nobody types a password at two in the morning. Answer four is what people do when they do not know about schedules. The correct answer pairs Bridge for reachability with embedded credentials for unattended authentication. If this were Tableau Server inside the network, only the credentials part would matter."
+  },
+  {
+   "type": "section",
+   "number": 3,
+   "title": "Row-level security",
+   "kicker": "Same dashboard, different rows, decided by who is signed in",
+   "notes": "Section three, the heart of the module. Marcus's regional managers should open the same Sales Overview and each see only their region, while Marcus and Dana see everything. We will compare four ways to achieve that, build the calculated-field version you use in the lab, deal with the awkward All rows in the entitlement table, and then learn how to test as another user. One warning up front: row-level security in Tableau is enforced by Tableau Cloud or Server when a user is signed in. Tableau Desktop and Tableau Public do not enforce it, and a workbook downloaded with its data carries all the rows."
+  },
+  {
+   "type": "cards",
+   "title": "Four ways to filter rows by user",
+   "cards": [
+    {
+     "icon": "FaFilter",
+     "heading": "Manual user filter",
+     "text": "Server → Create User Filter: tick users and groups per region by hand. Quick for a demo, unmaintainable for a company."
+    },
+    {
+     "icon": "FaTable",
+     "heading": "Entitlement table + calc",
+     "text": "A table of who may see what, joined to the data; a calculation compares it with USERNAME() or ISMEMBEROF(). Our lab."
+    },
+    {
+     "icon": "FaLock",
+     "heading": "Data source filter",
+     "text": "Not a method but where you put the calc so it is enforced on every connected workbook and cannot be removed by an author."
+    },
+    {
+     "icon": "FaShieldAlt",
+     "heading": "Virtual connection + data policy",
+     "text": "Data Management add-on: one central policy on the connection secures every data source and workbook built from it."
+    }
+   ],
+   "notes": "Four options, in rough order of maturity. A manual user filter is built in Desktop from the Server menu: you pick a field such as Region and tick which users or groups see which members. It becomes a set you drop on the Filters shelf. It works, and it is how the Create User Filter dialog teaches the idea, but every new hire means editing a filter in a workbook. The entitlement table approach moves the mapping into data: a table of Email and Region, joined to the data, with a calculated field that compares the row's email to the signed-in user. That is maintainable by Sam without touching Tableau. The data source filter is where you place that calculation so it is enforced everywhere and no workbook author can delete it. Virtual connections with data policies, part of the Data Management add-on, centralize the same logic above the data source level, so many data sources inherit one policy."
+  },
+  {
+   "type": "compare",
+   "title": "Manual user filter vs entitlement table",
+   "left_heading": "Manual user filter (set)",
+   "right_heading": "Entitlement table + calculated field",
+   "rows": [
+    [
+     "Where the mapping lives",
+     "Inside the workbook or data source, as a set",
+     "In a table Sam maintains, with the data"
+    ],
+    [
+     "Adding a manager",
+     "Edit the set in Desktop, republish",
+     "Insert a row; next refresh picks it up"
+    ],
+    [
+     "Needs a Cloud/Server sign-in to build",
+     "Yes, Desktop must list site users",
+     "No; USERNAME() is just a function"
+    ],
+    [
+     "Works with groups",
+     "Yes, tick a group",
+     "Yes, via ISMEMBEROF('group')"
+    ],
+    [
+     "All-regions users",
+     "Tick every member",
+     "A row with Region = All plus an OR in the calc"
+    ],
+    [
+     "Enforcement",
+     "Filter shelf, or data source filter",
+     "Data source filter (recommended)"
+    ]
+   ],
+   "notes": "Put the two practical options side by side. The manual filter stores the mapping as a set inside the Tableau content, so every change is a Desktop edit and a republish, and you can only create it while signed in to a site because Desktop needs the user list. The entitlement table stores the mapping in data; adding a manager is a row in a CSV or table, and the next refresh applies it. Both support groups: the manual dialog lets you tick a group, and the calculated version uses ISMEMBEROF. The All-regions users are where the entitlement version needs a little thought, which we handle on the next two slides. Both can be enforced as data source filters, and both only matter once published; in Desktop, USERNAME() returns your Desktop sign-in or Windows user and no manual filter is applied unless you choose it."
+  },
+  {
+   "type": "code",
+   "title": "The entitlement calculation",
+   "language": "text",
+   "code": "// Fields from security_region_access (joined to Stores):\n//   [Email], [Entitled Region]      Region comes from Stores\n\n// RLS Filter  (Boolean; add as a Data Source Filter = True)\n[Email] = USERNAME()\nAND (\n    [Entitled Region] = [Region]\n    OR [Entitled Region] = \"All\"\n)\n\n// Group-based alternative, no entitlement table:\nISMEMBEROF(\"Meridian West\") AND [Region] = \"West\"\n\n// Friendly display: USERFULLNAME() -> \"Catherine King\"",
+   "explain": [
+    "USERNAME() returns the signed-in site username; on Tableau Cloud that is the email",
+    "Every row of the joined table carries one entitlement; the calc keeps rows for this user",
+    "The OR clause lets a single All row match every region",
+    "ISMEMBEROF() tests site group membership; USERFULLNAME() is for titles, not security"
+   ],
+   "caption": "User functions are evaluated at query time against the signed-in user, so one extract serves everyone.",
+   "notes": "Here is the calculation you build in Part B. Read it as a row filter: keep the row if its entitlement email is the signed-in user and its entitled region is this store's region, or the entitlement says All. USERNAME() returns the username on the site, and on Tableau Cloud usernames are email addresses, so the entitlement table must store emails exactly as they appear on the site, lower case included. USERFULLNAME() returns the display name, good for a title such as Welcome, Catherine, but never for security because display names are not unique. ISMEMBEROF takes a group name and returns true if the signed-in user belongs to it, which gives you a tableless alternative when regions map to groups. One important property: Tableau evaluates user functions when the query runs, not when the extract is built, so a single published extract serves every user correctly."
+  },
+  {
+   "type": "two_column",
+   "title": "Making the All rows work: join design",
+   "left": {
+    "heading": "The problem",
+    "bullets": [
+     "The entitlement table has one row per manager per region",
+     "Marcus and Dana have Region = All, which matches no store",
+     "A join on Region = Region drops them: they would see nothing",
+     "A relationship on Region has the same gap"
+    ]
+   },
+   "right": {
+    "heading": "The fix used in the lab",
+    "bullets": [
+     "Join the entitlement table to Stores in the physical layer",
+     "Use a join calculation of 1 on both sides: a cross join, 40 × 7 = 280 rows",
+     "The RLS calc then selects exactly the right rows per user",
+     "Alternative: two data source filters, one for exact matches, one for All, combined with OR in a single calc",
+     "Alternative: expand All into five rows upstream, in Prep or SQL"
+    ]
+   },
+   "notes": "The entitlement table has a shape problem. Catherine's row says West, and a join on Region finds her stores. Marcus's row says All, and no store has Region All, so an equality join drops his row and he sees nothing, the opposite of what we want. The lab fixes this with a deliberate cross join: open the Stores logical table in the physical layer, add the entitlement table, and join on a join calculation that is simply the number 1 on both sides. Every store is now paired with every entitlement row, 280 rows, which is harmless at this size. The RLS calculation does the real selection: it keeps a store row only when the entitlement row belongs to the signed-in user and either names that region or says All. If the entitlement table were large, you would instead expand All into one row per region upstream, in Prep or in SQL, and join on Region normally."
+  },
+  {
+   "type": "bullets",
+   "title": "Where RLS is enforced, and how to test it",
+   "bullets": [
+    "Enforced on Tableau Cloud and Server, for signed-in users, in the browser or embedded",
+    "Not enforced in Desktop (USERNAME() is your own account); Public has no users at all",
+    "Download Workbook or Download Full Data exposes every row: restrict those capabilities",
+    "Data source filters cannot be removed by workbook authors; a Filters-shelf filter can",
+    "Test in Desktop with Filter as User (bottom right status bar, after signing in)",
+    "Tableau Server adds Impersonate for server administrators; Cloud does not have it"
+   ],
+   "callout": {
+    "heading": "Sam's checklist",
+    "text": "Data source filter, embedded credentials, View template only, no Download Workbook or Full Data for viewer groups, tested as every entitlement row.",
+    "icon": "FaUserShield"
+   },
+   "notes": "Three enforcement facts. First, row-level security is applied when a signed-in user queries a published data source on Cloud or Server, whether in the browser, in a subscription email, or embedded in a portal. Second, Desktop does not enforce anything: USERNAME() returns whoever Desktop thinks you are, and Tableau Public has no concept of users, so a workbook with RLS published to Public shows all rows to everyone. Third, the extract contains every row, so a user who can download the workbook or the full data gets everything; your permission template has to close that door, which is why Viewers get View and nothing more. For testing, Desktop offers Filter as User in the bottom-right status bar once you are signed in to the site: pick any site user and the view re-queries as them. On Tableau Server, administrators can also impersonate a user in the browser; Tableau Cloud does not offer impersonation, so Filter as User is your tool."
+  },
+  {
+   "type": "demo",
+   "title": "Testing as Catherine, Luis and Marcus",
+   "steps": [
+    "In Desktop, connect to the published Meridian Sales (RLS) data source",
+    "Build Revenue by Region: Region on Rows, SUM(Line Total) on Text",
+    "Status bar → Filter as User → catherine.king@…: one row, West, $9,223,765.26",
+    "Switch to luis.brown@…: East, $8,720,854.58",
+    "Switch to marcus.oyelaran@…: all five regions, $50,613,219.96 total",
+    "Add a sheet with only SUM(Line Total): confirm the filtered total also changes"
+   ],
+   "watch_for": [
+    "The user must exist on the site for Filter as User to list them",
+    "Email case and spelling must match the site username exactly",
+    "Your own account, with no entitlement row, sees nothing: correct behaviour",
+    "A sheet without a Stores field must also be filtered; if it is not, revisit the join"
+   ],
+   "notes": "Live demo, five minutes, and the exact test students run in Part B. Connect to the published data source and build the simplest possible view: Region and revenue. Then use Filter as User. As Catherine the view collapses to one row, West, and the number must match the regional revenue from the reference numbers. Switch to Luis for East, then Marcus for all five regions and the grand total. Point out that your own account, which has no row in the entitlement table, sees nothing, which is the secure default: unknown users get no data. Finish with a sheet that has only the revenue total and no Stores field, and show that it is filtered too. If a student's version is not, the entitlement join is in the wrong place and the lab's fallback steps apply."
+  },
+  {
+   "type": "quiz",
+   "question": "A regional manager opens the published Sales Overview in Tableau Cloud and sees every region. The RLS Filter uses USERNAME(). Which cause is most likely?",
+   "options": [
+    "USERNAME() only works in Tableau Desktop",
+    "The entitlement table stores names such as 'Catherine King' instead of site usernames (emails)",
+    "Row-level security requires the Data Management add-on",
+    "The data source uses an extract, and extracts cannot be filtered per user"
+   ],
+   "answer": 1,
+   "explanation": "USERNAME() returns the site username, the email on Tableau Cloud. If the entitlement column does not match it exactly, no row matches for that user; seeing everything usually means the filter is not applied at all, or was placed on the Filters shelf and removed.",
+   "notes": "Thirty seconds. Answer one is backwards: USERNAME() is useful precisely on Cloud and Server. Answer three confuses the virtual connection option with the basic feature; user functions and data source filters are core. Answer four is a persistent myth: user functions are evaluated at query time, so extracts work fine. The realistic causes are a mismatch between the entitlement column and the site username, or the filter being on the Filters shelf where an author removed it rather than as a data source filter. Ask the class how they would diagnose it: Filter as User in Desktop, and the Effective Permissions page."
+  },
+  {
+   "type": "section",
+   "number": 4,
+   "title": "Self-service features",
+   "kicker": "What your viewers can do without asking you",
+   "notes": "Section four is shorter and more practical. Once content is published, viewers stop emailing you for screenshots and start using the site's own features: scheduled subscriptions, data-driven alerts, custom views, comments and Pulse metrics. Then two things that depend on site role: web authoring and Tableau Agent. Know what each does, who can use it, and where it is, so you can answer Marcus's questions in one sentence."
+  },
+  {
+   "type": "table",
+   "title": "Subscriptions, alerts, custom views, comments, Pulse",
+   "headers": [
+    "Feature",
+    "What it does",
+    "Where",
+    "Who can use it"
+   ],
+   "rows": [
+    [
+     "Subscription",
+     "Emails an image or PDF of a view or workbook on a schedule, or only when data changes",
+     "View toolbar → Watch → Subscriptions",
+     "Viewer and up"
+    ],
+    [
+     "Data-driven alert",
+     "Emails when a measure crosses a threshold you set on a continuous axis",
+     "Select an axis → Watch → Alerts",
+     "Viewer and up"
+    ],
+    [
+     "Custom view",
+     "Saves your filter and parameter state under a name; can be shared and set as your default",
+     "View toolbar → View → Save Custom View",
+     "Viewer and up"
+    ],
+    [
+     "Comment",
+     "Threaded discussion on a view, with an optional snapshot and @mentions",
+     "View toolbar → Comments",
+     "Viewer and up, if View Comments / Add Comments allowed"
+    ],
+    [
+     "Pulse metric",
+     "AI-generated insights digest on a metric built from a published data source (Tableau Cloud)",
+     "Pulse in the left navigation",
+     "All roles follow; Creators / Explorers define"
+    ]
+   ],
+   "caption": "None of these exist on Tableau Public, and all respect row-level security because they run as the subscribed user.",
+   "notes": "Five features, one table. Subscriptions send a view or a whole workbook by email on a schedule you pick, optionally only when the data has changed. Data-driven alerts fire when a measure crosses a threshold: you select a numeric axis, set the condition and the frequency, and Tableau checks after each refresh. Custom views save a filter and parameter state under a name, which is how Catherine gets a West-only view without you building one, and you can set a custom view as your personal default. Comments are threaded, can include a snapshot of the view and can mention colleagues. Pulse is Tableau Cloud's metric layer: a Creator defines a metric such as Revenue from a published data source and everyone follows it in a digest with plain-language insights. All of these run as the signed-in user, so row-level security carries through to the email."
+  },
+  {
+   "type": "two_column",
+   "title": "Web authoring and Tableau Agent by site role",
+   "left": {
+    "heading": "Web authoring",
+    "bullets": [
+     "Creator: new workbooks, new data connections, flows in the browser",
+     "Explorer (can publish): new workbooks from published data sources, save",
+     "Explorer: edit in web when Web Edit is allowed; cannot save new content",
+     "Viewer: no editing; custom views are the substitute",
+     "Desktop and web authoring are near parity; some Desktop-only items remain (e.g., some map and extract options)"
+    ]
+   },
+   "right": {
+    "heading": "Tableau Agent and Pulse",
+    "bullets": [
+     "Tableau Agent (formerly Einstein Copilot): conversational calc and viz help in web authoring",
+     "Available to Creators and Explorers in web authoring on licensed Tableau Cloud sites (Tableau+ / Agentforce add-on)",
+     "Pulse: Cloud only, metrics from published data sources, enabled per site",
+     "Ask Data and legacy Metrics were retired in 2024; Pulse and Agent replace them",
+     "Check with Sam: availability is a license and site setting, not a workbook setting"
+    ]
+   },
+   "notes": "Two things people ask about and both depend on role and license. Web authoring: a Creator can do almost everything in the browser, including connecting to new data; Explorer (can publish) builds from published data sources and saves; plain Explorer can edit a view if the Web Edit capability is allowed but has no Save, so changes are exploration only; Viewers do not edit, which is why custom views exist. Tableau Agent is the conversational assistant inside web authoring and Prep on Tableau Cloud; it suggests calculations and builds vizzes from a request. It needs a licensed site, currently through Tableau+ or the Agentforce add-on, and appears for Creators and Explorers in web authoring. Pulse is Cloud only and is enabled per site. Ask Data and the old Metrics feature were retired in 2024, so if a tutorial mentions them, translate to Pulse. When someone asks whether they have Agent, the answer is to ask Sam, because it is a site and license question."
+  },
+  {
+   "type": "section",
+   "number": 5,
+   "title": "Governance and lifecycle",
+   "kicker": "Trusted sources, visible lineage, and a site that does not rot",
+   "notes": "Section five. A site with two hundred workbooks and thirty versions of Sales data is not self-service, it is a search problem. Governance features exist to tell viewers which source to trust, to show what depends on what before you change it, to warn when data is stale, and to find content nobody uses. Several of these belong to Tableau Catalog, part of the Data Management add-on. I will mark which ones, and the lab has an alternative when your site does not have it."
+  },
+  {
+   "type": "cards",
+   "title": "Certification, lineage and quality warnings",
+   "cards": [
+    {
+     "icon": "FaCheck",
+     "heading": "Certified data source",
+     "text": "A badge plus a note set by project leaders or admins. Certified sources sort first when connecting and in search. Core feature."
+    },
+    {
+     "icon": "FaRoute",
+     "heading": "Lineage (Catalog)",
+     "text": "Database → table → data source → workbook → sheet → owner. Lineage tab on content; External Assets page. Data Management."
+    },
+    {
+     "icon": "FaExclamationTriangle",
+     "heading": "Data quality warning",
+     "text": "Warning, Deprecated, Stale data, Under maintenance, Sensitive data. Shows on the asset and downstream views. Data Management."
+    },
+    {
+     "icon": "FaSyncAlt",
+     "heading": "Refresh-failure warning",
+     "text": "Added automatically when scheduled refreshes keep failing, so viewers know the numbers are old. Core feature."
+    }
+   ],
+   "notes": "Certification is the simplest trust signal: a project leader or administrator marks a data source as certified and adds a note such as Maintained by Analytics, refreshed nightly. Certified sources float to the top when Creators connect to data, and the badge appears everywhere the source is listed. It is a core feature, no add-on. Lineage needs Tableau Catalog, part of Data Management: every data source and workbook gets a Lineage tab that shows the chain from database and table through data source to workbook, sheet and owner, and the External Assets page lists databases and tables the site knows about. Data quality warnings, also Catalog, let you flag an asset as deprecated, stale, under maintenance or sensitive, with high-visibility mode that shows the warning when a viewer opens a dependent view. Separately, and without Catalog, the site adds an automatic warning to a data source whose scheduled refreshes keep failing."
+  },
+  {
+   "type": "steps",
+   "title": "Impact analysis before you rename a field",
+   "steps": [
+    {
+     "heading": "Find the asset",
+     "text": "Open the published data source. The Connected Workbooks tab lists direct dependants even without Catalog."
+    },
+    {
+     "heading": "Read the lineage",
+     "text": "Lineage tab (Catalog): count workbooks, sheets and owners downstream of the data source or the specific field."
+    },
+    {
+     "heading": "Warn",
+     "text": "Set a data quality warning (Under maintenance) and email owners from the lineage panel's owner list."
+    },
+    {
+     "heading": "Change safely",
+     "text": "Rename in Desktop, keep the old field as a hidden alias or recreate it, republish; broken fields show a red exclamation in dependants."
+    },
+    {
+     "heading": "Verify and clear",
+     "text": "Reopen key dependants, then remove the warning. Revision history lets you roll back if something broke."
+    }
+   ],
+   "notes": "A practical use of lineage. Tomás asks you to rename Line Total to Net Revenue in the published data source. Before you touch anything, open the data source on the site. The Connected Workbooks tab, available on every site, shows which workbooks use it. With Catalog, the Lineage tab goes further: pick the field and see every sheet that references it and who owns each workbook, with an email-owners action. Set a data quality warning so viewers know something is in progress. Then make the change in a way that does not break dependants: a renamed field becomes a missing field in connected workbooks, shown with a red exclamation mark, so prefer adding a new field and keeping the old one, or coordinate the rename with the workbook owners. Republish, check the key dashboards, and clear the warning. If it went wrong, revision history restores the previous version of the data source."
+  },
+  {
+   "type": "bullets",
+   "title": "Admin Insights: usage data for the site",
+   "bullets": [
+    "Tableau Cloud creates an Admin Insights project with starter data sources and a workbook",
+    "TS Events (views, publishes, sign-ins), TS Users (roles, last sign-in), Site Content (items, owners)",
+    "Views by traffic answers Marcus's favourite question: who looks at this?",
+    "Stale content: items with no views in the last 90 days are candidates to archive",
+    "Default retention is 90 days; longer with Advanced Management",
+    "Analysts need permission on the project from Sam; Server offers Administrative Views instead"
+   ],
+   "notes": "Tableau Cloud gives every site an Admin Insights project, visible to site administrators, containing published data sources about the site itself: TS Events logs actions such as viewing, publishing and signing in; TS Users describes users, their roles and last sign-in; Site Content lists every workbook and data source with its owner and last access. A starter workbook built on them answers the common questions: traffic to views, publishing activity, login activity, and a stale content view that lists items nobody has opened. Retention is 90 days by default and longer with the Advanced Management add-on. Sam can grant the analytics team permission to the project, and you then build on these sources like any other. On Tableau Server the equivalent is the Administrative Views page and the repository, which administrators can expose. In the lab you either use the real Admin Insights or a sample CSV with the same shape."
+  },
+  {
+   "type": "compare",
+   "title": "Content lifecycle: keep, fix, or retire",
+   "left_heading": "Signals",
+   "right_heading": "Actions",
+   "rows": [
+    [
+     "No views in 90 days",
+     "Admin Insights stale content list",
+     "Tag for review, move to an Archive project, then delete"
+    ],
+    [
+     "Duplicate data sources",
+     "Several 'Sales' sources in search",
+     "Certify the one true source, deprecate the rest with a warning"
+    ],
+    [
+     "Refreshes failing",
+     "Jobs page, failure emails, automatic warning",
+     "Fix credentials or Bridge; suspend the schedule if the source is dead"
+    ],
+    [
+     "Owner left",
+     "Unlicensed user still owns content",
+     "Change owner before removing the user"
+    ],
+    [
+     "Bad publish",
+     "Dashboard broke after an update",
+     "Revision history: preview and restore a previous version"
+    ],
+    [
+     "Too many personal copies",
+     "Save As into shared projects",
+     "Lock Prod; give analysts a Dev or personal space"
+    ]
+   ],
+   "notes": "Finally, lifecycle. Content accumulates, and a site is only as good as what its viewers can find and trust. Match signals to actions. Stale content from Admin Insights gets tagged, moved to an archive project with narrow permissions and deleted after a grace period. Duplicate data sources are solved with one certified source and deprecation warnings on the rest. Failing refreshes show on the Jobs page and in email; fix the cause or suspend the schedule rather than leaving a red warning for months. When someone leaves, change the owner of their content before removing or unlicensing them, because content must always have an owner. A bad publish is where revision history earns its keep: workbooks and data sources keep previous revisions, which you can preview and restore from the content's menu. And too many personal copies in shared projects is a permissions design problem; a locked Prod and an open Dev fix it."
+  },
+  {
+   "type": "quiz",
+   "question": "Which of these requires the Data Management add-on on Tableau Cloud?",
+   "options": [
+    "Certifying a published data source",
+    "Viewing the Lineage tab and setting a data quality warning",
+    "Creating a custom extract refresh schedule",
+    "Locking permissions on a project"
+   ],
+   "answer": 1,
+   "explanation": "Lineage and data quality warnings belong to Tableau Catalog, part of Data Management. Certification, refresh schedules and locked projects are core features.",
+   "notes": "Thirty seconds. Students often assume everything governance-flavoured is an add-on. Certification is core and should be used on every site. Refresh schedules and locked projects are core too. Catalog, which provides lineage, External Assets and data quality warnings, and virtual connections with data policies, plus Prep Conductor for scheduling flows, make up Data Management. The exam likes to test whether you know which side of that line a feature sits on. In the lab, Part D is written so that certification works on any site and lineage is attempted if available."
+  },
+  {
+   "type": "lab",
+   "title": "Lab 11: Meridian Analytics on Tableau Cloud",
+   "summary": "Build the Dev/Prod project tree with groups and templates, publish Meridian Sales (RLS) with an entitlement-table data source filter, test it as each regional manager, publish the workbook with a subscription and alert, certify and document the source, and read usage data. Public/Desktop-only alternatives for every part.",
+   "tasks": [
+    "A: Meridian Analytics → Dev, Prod (locked); groups Meridian Viewers (View) and Meridian Analysts (Explore + Publish on Dev)",
+    "B: cross-join security_region_access to Stores, RLS Filter as a data source filter, publish Meridian Sales (RLS), Filter as User checks",
+    "C: publish the workbook to Dev with embedded credentials; refresh schedule, weekly subscription, an alert",
+    "D: certify, describe, data quality warning; lineage and impact analysis",
+    "E: Admin Insights or snippets/sample_admin_insights.csv: most-viewed view, stale content",
+    "F: parameter-driven Simulate User for Desktop / Public"
+   ],
+   "duration": "80–90 min",
+   "deliverable": "Published data source Meridian Sales (RLS) + Meridian-L2-M11.twbx",
+   "files": "Meridian-L2-M10.twbx; shared-data/data/L2-analyst/security_region_access.csv; snippets/",
+   "notes": "Hand off to the lab. Students need a Tableau Cloud site: a developer or trial site works, and the lab tells them to add the five regional managers, Marcus and Dana as users so Filter as User can find them. Part A is the project tree and groups. Part B is the entitlement join and the RLS Filter as a data source filter, published as Meridian Sales (RLS), tested against the regional revenue figures from the reference numbers. Part C publishes the workbook and sets up a subscription and alert. Part D certifies and documents the source and attempts lineage. Part E uses Admin Insights if the site exposes it, otherwise the sample CSV in snippets. Part F is the Desktop and Public fallback: a Simulate User parameter that demonstrates the same calculation logic. Everything saves to Meridian-L2-M11.twbx, which the capstone opens."
+  },
+  {
+   "type": "summary",
+   "bullets": [
+    "Site roles cap capabilities; permission templates on groups grant them; locked projects keep Prod consistent",
+    "Publish data sources with embedded credentials and a refresh schedule; Bridge when Cloud cannot reach the data",
+    "Row-level security: entitlement table + USERNAME() calc as a data source filter; enforced only on Cloud/Server",
+    "Test as other users with Filter as User; Impersonate exists on Server only",
+    "Viewers help themselves with subscriptions, alerts, custom views, comments and Pulse",
+    "Certify the one true source; use lineage, quality warnings, Admin Insights and revision history to keep the site healthy"
+   ],
+   "notes": "Six takeaways. Permissions are a two-step check: the site role sets the ceiling and the template on a group grants what is allowed, with locked projects keeping production uniform. Publishing a data source well means embedded credentials, a refresh schedule and, on Cloud, Bridge when the data is behind your firewall or on a disk. Row-level security at Meridian is an entitlement table joined to Stores and a USERNAME() calculation enforced as a data source filter, and it only means anything on Cloud or Server. Filter as User is how you test; Impersonate is Server only. Your viewers can help themselves with subscriptions, alerts, custom views, comments and Pulse. And governance is a set of small habits: certify, warn, read lineage before changing, check Admin Insights, and keep revision history as your safety net. Module 12, the capstone, expects all of this published and tested."
+  },
+  {
+   "type": "resources",
+   "links": [
+    {
+     "label": "Tableau Help: Permissions (site roles, templates, locked projects)",
+     "url": "https://help.tableau.com/current/online/en-us/permissions.htm"
+    },
+    {
+     "label": "Tableau Help: Restrict access at the data row level",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/publish_userfilters.htm"
+    },
+    {
+     "label": "Tableau Help: Create a user filter and secure it at the data source level",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/publish_userfilters_create.htm"
+    },
+    {
+     "label": "Tableau Help: Tableau Bridge overview",
+     "url": "https://help.tableau.com/current/online/en-us/to_bridge_scheduling_fundamentals.htm"
+    },
+    {
+     "label": "Tableau Help: Use Admin Insights to create custom views",
+     "url": "https://help.tableau.com/current/online/en-us/adminview_insights.htm"
+    },
+    {
+     "label": "Tableau Certified Data Analyst exam guide",
+     "url": "https://www.tableau.com/learn/certification/certified-data-analyst"
+    }
+   ],
+   "notes": "Six references, all free. The permissions page is the one to bookmark: it has the full capability matrix per content type and the rules for how Allowed and Denied combine. The two row-level security pages cover the manual user filter and the entitlement-table approach, including the data source filter step. The Bridge page explains when Cloud needs Bridge and how pools work. The Admin Insights page lists the fields in each Admin Insights data source, which is handy for Part E of the lab. The exam guide maps the Publish and manage domain; four questions in this module's quiz follow its style."
+  },
+  {
+   "type": "closing",
+   "title": "Next: Module 12, the Level 2 capstone",
+   "text": "Meridian Executive Analytics: a multi-fact model, LODs, advanced table calcs and charts, maps, a forecast, actions, row-level security and a performance-tuned, published, certified deliverable, plus the Certified Data Analyst practice exam.",
+   "notes": "That is Module 11. Before the capstone, make sure your Meridian Sales (RLS) data source is published and tested, that Meridian-L2-M11.twbx opens, and that you know where Permissions, Extract Refreshes and Certification live on your site, because the capstone rubric asks for all three. Module 12 pulls every Level 2 module together into one published, governed deliverable and ends with a thirty-question practice exam mapped to the Certified Data Analyst domains. Publish and manage is twelve percent of that exam; you have just covered it."
+  }
+ ]
+}

@@ -1,0 +1,1343 @@
+{
+ "workspaces": [
+  {
+   "id": "6018366c-f658-f7a7-5ed3-4fe53a096533",
+   "name": "Meridian Analytics (Prod)",
+   "type": "Workspace",
+   "state": "Active",
+   "isOnDedicatedCapacity": true,
+   "capacityId": "a1b2c3d4-ffff-4a4a-9b9b-000000000064",
+   "users": [
+    {
+     "emailAddress": "sam.kowalczyk@meridianoutfitters.example",
+     "groupUserAccessRight": "Admin",
+     "displayName": "Sam Kowalczyk",
+     "identifier": "sam.kowalczyk@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "svc-meridian-bi@meridianoutfitters.example",
+     "groupUserAccessRight": "Admin",
+     "displayName": "Svc-Meridian-Bi",
+     "identifier": "svc-meridian-bi@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "you@meridianoutfitters.example",
+     "groupUserAccessRight": "Member",
+     "displayName": "You",
+     "identifier": "you@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "dana.whitfield@meridianoutfitters.example",
+     "groupUserAccessRight": "Viewer",
+     "displayName": "Dana Whitfield",
+     "identifier": "dana.whitfield@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "marcus.oyelaran@meridianoutfitters.example",
+     "groupUserAccessRight": "Viewer",
+     "displayName": "Marcus Oyelaran",
+     "identifier": "marcus.oyelaran@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "lena.okafor@meridianoutfitters.example",
+     "groupUserAccessRight": "Viewer",
+     "displayName": "Lena Okafor",
+     "identifier": "lena.okafor@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "tomas.reyes@meridianoutfitters.example",
+     "groupUserAccessRight": "Viewer",
+     "displayName": "Tomas Reyes",
+     "identifier": "tomas.reyes@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "priya.natarajan@meridianoutfitters.example",
+     "groupUserAccessRight": "Viewer",
+     "displayName": "Priya Natarajan",
+     "identifier": "priya.natarajan@meridianoutfitters.example",
+     "principalType": "User"
+    }
+   ],
+   "reports": [
+    {
+     "id": "e86c68cd-3e6f-54d4-581d-a689384ef90a",
+     "reportType": "PowerBIReport",
+     "name": "Meridian Executive Overview",
+     "datasetId": "50545214-b0af-b81e-8824-918818fd64f7",
+     "datasetWorkspaceId": "6018366c-f658-f7a7-5ed3-4fe53a096533",
+     "createdBy": "you@meridianoutfitters.example",
+     "modifiedBy": "you@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-11-04T09:12:00Z"
+    },
+    {
+     "id": "38443e4f-57de-014c-4bb3-6ec8030cf05d",
+     "reportType": "PowerBIReport",
+     "name": "Store Performance",
+     "datasetId": "50545214-b0af-b81e-8824-918818fd64f7",
+     "datasetWorkspaceId": "6018366c-f658-f7a7-5ed3-4fe53a096533",
+     "createdBy": "you@meridianoutfitters.example",
+     "modifiedBy": "you@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-10-28T15:31:00Z",
+     "endorsementDetails": {
+      "endorsement": "Promoted"
+     }
+    },
+    {
+     "id": "4138cad2-6c64-107f-089d-8567444fc6f9",
+     "reportType": "PowerBIReport",
+     "name": "Online Channel Analytics",
+     "datasetId": "50545214-b0af-b81e-8824-918818fd64f7",
+     "datasetWorkspaceId": "6018366c-f658-f7a7-5ed3-4fe53a096533",
+     "createdBy": "you@meridianoutfitters.example",
+     "modifiedBy": "you@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-10-15T12:00:00Z"
+    },
+    {
+     "id": "b494d2a8-d595-bf23-4c60-ded1607e39d1",
+     "reportType": "PowerBIReport",
+     "name": "Merchandising Returns",
+     "datasetId": "50545214-b0af-b81e-8824-918818fd64f7",
+     "datasetWorkspaceId": "6018366c-f658-f7a7-5ed3-4fe53a096533",
+     "createdBy": "you@meridianoutfitters.example",
+     "modifiedBy": "you@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-10-20T08:45:00Z"
+    },
+    {
+     "id": "a84e090a-2cdd-3fbe-6abb-3e13e4373a7d",
+     "reportType": "PowerBIReport",
+     "name": "Inventory Health",
+     "datasetId": "50545214-b0af-b81e-8824-918818fd64f7",
+     "datasetWorkspaceId": "6018366c-f658-f7a7-5ed3-4fe53a096533",
+     "createdBy": "you@meridianoutfitters.example",
+     "modifiedBy": "you@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-10-21T17:10:00Z"
+    },
+    {
+     "id": "eebb3167-2a8a-e166-1dc3-5c7f65718ddc",
+     "reportType": "PowerBIReport",
+     "name": "Regional Scorecard",
+     "datasetId": "50545214-b0af-b81e-8824-918818fd64f7",
+     "datasetWorkspaceId": "6018366c-f658-f7a7-5ed3-4fe53a096533",
+     "createdBy": "you@meridianoutfitters.example",
+     "modifiedBy": "you@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-11-02T11:55:00Z",
+     "endorsementDetails": {
+      "endorsement": "Promoted"
+     }
+    },
+    {
+     "id": "068fe849-f98f-7a0d-da23-cea1a9c59a2d",
+     "reportType": "PaginatedReport",
+     "name": "Store P&L (paginated)",
+     "datasetId": "50545214-b0af-b81e-8824-918818fd64f7",
+     "datasetWorkspaceId": "6018366c-f658-f7a7-5ed3-4fe53a096533",
+     "createdBy": "you@meridianoutfitters.example",
+     "modifiedBy": "you@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-10-09T14:00:00Z"
+    },
+    {
+     "id": "2922071d-c437-b057-f91b-60e533a9b4bb",
+     "reportType": "PowerBIReport",
+     "name": "Customer Cohorts",
+     "datasetId": "50545214-b0af-b81e-8824-918818fd64f7",
+     "datasetWorkspaceId": "6018366c-f658-f7a7-5ed3-4fe53a096533",
+     "createdBy": "you@meridianoutfitters.example",
+     "modifiedBy": "you@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-07-30T09:00:00Z"
+    },
+    {
+     "id": "cbe20b11-0362-3ae4-1dd1-d6164ccfbbbf",
+     "reportType": "PowerBIReport",
+     "name": "Promo Code Effectiveness",
+     "datasetId": "50545214-b0af-b81e-8824-918818fd64f7",
+     "datasetWorkspaceId": "6018366c-f658-f7a7-5ed3-4fe53a096533",
+     "createdBy": "priya.natarajan@meridianoutfitters.example",
+     "modifiedBy": "priya.natarajan@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-06-12T10:30:00Z"
+    }
+   ],
+   "datasets": [
+    {
+     "id": "50545214-b0af-b81e-8824-918818fd64f7",
+     "name": "Meridian Enterprise Model",
+     "configuredBy": "sam.kowalczyk@meridianoutfitters.example",
+     "isEffectiveIdentityRequired": false,
+     "isEffectiveIdentityRolesRequired": false,
+     "targetStorageMode": "Abf",
+     "createdDate": "2026-09-02T08:14:00Z",
+     "contentProviderType": "PbixInImportMode",
+     "datasourceUsages": [
+      {
+       "datasourceInstanceId": "67164890-d49d-0ac1-e5b8-063831360a40"
+      },
+      {
+       "datasourceInstanceId": "a9b7e3ea-1d1d-784f-b9db-434b610b1631"
+      },
+      {
+       "datasourceInstanceId": "d45c39a3-9ec3-53c1-62e9-17d310269470"
+      },
+      {
+       "datasourceInstanceId": "1607b1c4-b0f9-1306-3c02-e56756a3e957"
+      },
+      {
+       "datasourceInstanceId": "cef2d301-94df-943c-353a-0106e6c08269"
+      },
+      {
+       "datasourceInstanceId": "99ef936a-c3a8-db56-2886-5529228dc519"
+      }
+     ],
+     "tables": [
+      {
+       "name": "Sales",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Sales\""
+        }
+       ]
+      },
+      {
+       "name": "Products",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Products\""
+        }
+       ]
+      },
+      {
+       "name": "Stores",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Stores\""
+        }
+       ]
+      },
+      {
+       "name": "Customers",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Customers\""
+        }
+       ]
+      },
+      {
+       "name": "Dates",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Dates\""
+        }
+       ]
+      },
+      {
+       "name": "Returns",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Returns\""
+        }
+       ]
+      },
+      {
+       "name": "Targets",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Targets\""
+        }
+       ]
+      },
+      {
+       "name": "Inventory",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Inventory\""
+        }
+       ]
+      },
+      {
+       "name": "Employees",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Employees\""
+        }
+       ]
+      },
+      {
+       "name": "Security",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Security\""
+        }
+       ]
+      },
+      {
+       "name": "Category",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Category\""
+        }
+       ]
+      },
+      {
+       "name": "_Measures",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"_Measures\""
+        }
+       ]
+      },
+      {
+       "name": "Web Sessions",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Web Sessions\""
+        }
+       ]
+      },
+      {
+       "name": "Sessions Agg",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Sessions Agg\""
+        }
+       ]
+      },
+      {
+       "name": "Exchange Rates",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Exchange Rates\""
+        }
+       ]
+      }
+     ],
+     "endorsementDetails": {
+      "endorsement": "Promoted"
+     }
+    }
+   ],
+   "dashboards": [
+    {
+     "id": "efbbf85f-cec5-6a51-2756-064e5c33b37c",
+     "displayName": "Exec Pins",
+     "tiles": [
+      {
+       "id": "260642c1-b54b-1c5a-7cfd-3fcc8142a736",
+       "reportId": "e86c68cd-3e6f-54d4-581d-a689384ef90a",
+       "datasetId": "50545214-b0af-b81e-8824-918818fd64f7"
+      }
+     ]
+    }
+   ],
+   "dataflows": []
+  },
+  {
+   "id": "0b3510b0-b46e-e1da-3170-17a6205738d1",
+   "name": "Meridian Analytics (Test)",
+   "type": "Workspace",
+   "state": "Active",
+   "isOnDedicatedCapacity": true,
+   "capacityId": "a1b2c3d4-ffff-4a4a-9b9b-000000000064",
+   "users": [
+    {
+     "emailAddress": "sam.kowalczyk@meridianoutfitters.example",
+     "groupUserAccessRight": "Admin",
+     "displayName": "Sam Kowalczyk",
+     "identifier": "sam.kowalczyk@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "svc-meridian-bi@meridianoutfitters.example",
+     "groupUserAccessRight": "Admin",
+     "displayName": "Svc-Meridian-Bi",
+     "identifier": "svc-meridian-bi@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "you@meridianoutfitters.example",
+     "groupUserAccessRight": "Member",
+     "displayName": "You",
+     "identifier": "you@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "jordan.lee@meridianoutfitters.example",
+     "groupUserAccessRight": "Viewer",
+     "displayName": "Jordan Lee",
+     "identifier": "jordan.lee@meridianoutfitters.example",
+     "principalType": "User"
+    }
+   ],
+   "reports": [
+    {
+     "id": "d61e17ed-5781-3f85-6165-598cc3a90b68",
+     "reportType": "PowerBIReport",
+     "name": "Meridian Executive Overview",
+     "datasetId": "a4d70dfc-f333-2eb0-5b66-59eab3bfcd5d",
+     "datasetWorkspaceId": "0b3510b0-b46e-e1da-3170-17a6205738d1",
+     "createdBy": "svc-meridian-bi@meridianoutfitters.example",
+     "modifiedBy": "svc-meridian-bi@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-11-03T18:00:00Z"
+    }
+   ],
+   "datasets": [
+    {
+     "id": "a4d70dfc-f333-2eb0-5b66-59eab3bfcd5d",
+     "name": "Meridian Enterprise Model",
+     "configuredBy": "svc-meridian-bi@meridianoutfitters.example",
+     "isEffectiveIdentityRequired": false,
+     "isEffectiveIdentityRolesRequired": false,
+     "targetStorageMode": "Abf",
+     "createdDate": "2026-09-02T09:40:00Z",
+     "contentProviderType": "PbixInImportMode",
+     "datasourceUsages": [
+      {
+       "datasourceInstanceId": "852a5fba-444a-df42-b37f-5722051e2670"
+      },
+      {
+       "datasourceInstanceId": "a9b7e3ea-1d1d-784f-b9db-434b610b1631"
+      },
+      {
+       "datasourceInstanceId": "d45c39a3-9ec3-53c1-62e9-17d310269470"
+      },
+      {
+       "datasourceInstanceId": "1607b1c4-b0f9-1306-3c02-e56756a3e957"
+      },
+      {
+       "datasourceInstanceId": "cef2d301-94df-943c-353a-0106e6c08269"
+      },
+      {
+       "datasourceInstanceId": "99ef936a-c3a8-db56-2886-5529228dc519"
+      }
+     ],
+     "tables": [
+      {
+       "name": "Sales",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Sales\""
+        }
+       ]
+      },
+      {
+       "name": "Products",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Products\""
+        }
+       ]
+      },
+      {
+       "name": "Stores",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Stores\""
+        }
+       ]
+      },
+      {
+       "name": "Customers",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Customers\""
+        }
+       ]
+      },
+      {
+       "name": "Dates",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Dates\""
+        }
+       ]
+      },
+      {
+       "name": "Returns",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Returns\""
+        }
+       ]
+      },
+      {
+       "name": "Targets",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Targets\""
+        }
+       ]
+      },
+      {
+       "name": "Inventory",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Inventory\""
+        }
+       ]
+      },
+      {
+       "name": "Employees",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Employees\""
+        }
+       ]
+      },
+      {
+       "name": "Security",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Security\""
+        }
+       ]
+      },
+      {
+       "name": "Category",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Category\""
+        }
+       ]
+      },
+      {
+       "name": "_Measures",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"_Measures\""
+        }
+       ]
+      },
+      {
+       "name": "Web Sessions",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Web Sessions\""
+        }
+       ]
+      },
+      {
+       "name": "Sessions Agg",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Sessions Agg\""
+        }
+       ]
+      },
+      {
+       "name": "Exchange Rates",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Exchange Rates\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dashboards": [],
+   "dataflows": []
+  },
+  {
+   "id": "cfaf0010-3f58-4ad4-2308-24d215ceb3a1",
+   "name": "Meridian Analytics (Dev)",
+   "type": "Workspace",
+   "state": "Active",
+   "isOnDedicatedCapacity": true,
+   "capacityId": "a1b2c3d4-ffff-4a4a-9b9b-000000000064",
+   "users": [
+    {
+     "emailAddress": "sam.kowalczyk@meridianoutfitters.example",
+     "groupUserAccessRight": "Admin",
+     "displayName": "Sam Kowalczyk",
+     "identifier": "sam.kowalczyk@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "you@meridianoutfitters.example",
+     "groupUserAccessRight": "Admin",
+     "displayName": "You",
+     "identifier": "you@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "jordan.lee@meridianoutfitters.example",
+     "groupUserAccessRight": "Contributor",
+     "displayName": "Jordan Lee",
+     "identifier": "jordan.lee@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "amira.hassan@meridianoutfitters.example",
+     "groupUserAccessRight": "Contributor",
+     "displayName": "Amira Hassan",
+     "identifier": "amira.hassan@meridianoutfitters.example",
+     "principalType": "User"
+    }
+   ],
+   "reports": [
+    {
+     "id": "e7b6c558-6f83-f5be-91b2-3a192b8f6916",
+     "reportType": "PowerBIReport",
+     "name": "Meridian Executive Overview",
+     "datasetId": "9fbd8735-80ed-5503-7ea0-3260d7ef27bb",
+     "datasetWorkspaceId": "cfaf0010-3f58-4ad4-2308-24d215ceb3a1",
+     "createdBy": "you@meridianoutfitters.example",
+     "modifiedBy": "you@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-11-10T16:20:00Z"
+    },
+    {
+     "id": "9062206b-68fc-60bf-2398-05543b51f400",
+     "reportType": "PowerBIReport",
+     "name": "Web Sessions Deep Dive",
+     "datasetId": "9fbd8735-80ed-5503-7ea0-3260d7ef27bb",
+     "datasetWorkspaceId": "cfaf0010-3f58-4ad4-2308-24d215ceb3a1",
+     "createdBy": "you@meridianoutfitters.example",
+     "modifiedBy": "you@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-11-11T13:05:00Z"
+    }
+   ],
+   "datasets": [
+    {
+     "id": "9fbd8735-80ed-5503-7ea0-3260d7ef27bb",
+     "name": "Meridian Enterprise Model",
+     "configuredBy": "you@meridianoutfitters.example",
+     "isEffectiveIdentityRequired": false,
+     "isEffectiveIdentityRolesRequired": false,
+     "targetStorageMode": "Abf",
+     "createdDate": "2026-08-21T16:05:00Z",
+     "contentProviderType": "PbixInImportMode",
+     "datasourceUsages": [
+      {
+       "datasourceInstanceId": "67164890-d49d-0ac1-e5b8-063831360a40"
+      },
+      {
+       "datasourceInstanceId": "a9b7e3ea-1d1d-784f-b9db-434b610b1631"
+      },
+      {
+       "datasourceInstanceId": "d45c39a3-9ec3-53c1-62e9-17d310269470"
+      },
+      {
+       "datasourceInstanceId": "1607b1c4-b0f9-1306-3c02-e56756a3e957"
+      },
+      {
+       "datasourceInstanceId": "cef2d301-94df-943c-353a-0106e6c08269"
+      },
+      {
+       "datasourceInstanceId": "99ef936a-c3a8-db56-2886-5529228dc519"
+      }
+     ],
+     "tables": [
+      {
+       "name": "Sales",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Sales\""
+        }
+       ]
+      },
+      {
+       "name": "Products",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Products\""
+        }
+       ]
+      },
+      {
+       "name": "Stores",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Stores\""
+        }
+       ]
+      },
+      {
+       "name": "Customers",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Customers\""
+        }
+       ]
+      },
+      {
+       "name": "Dates",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Dates\""
+        }
+       ]
+      },
+      {
+       "name": "Returns",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Returns\""
+        }
+       ]
+      },
+      {
+       "name": "Targets",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Targets\""
+        }
+       ]
+      },
+      {
+       "name": "Inventory",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Inventory\""
+        }
+       ]
+      },
+      {
+       "name": "Employees",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Employees\""
+        }
+       ]
+      },
+      {
+       "name": "Security",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Security\""
+        }
+       ]
+      },
+      {
+       "name": "Category",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Category\""
+        }
+       ]
+      },
+      {
+       "name": "_Measures",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"_Measures\""
+        }
+       ]
+      },
+      {
+       "name": "Web Sessions",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Web Sessions\""
+        }
+       ]
+      },
+      {
+       "name": "Sessions Agg",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Sessions Agg\""
+        }
+       ]
+      },
+      {
+       "name": "Exchange Rates",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Exchange Rates\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dashboards": [],
+   "dataflows": []
+  },
+  {
+   "id": "6694f229-359b-1548-81a0-d5b3ffc6e35c",
+   "name": "Finance Sandbox",
+   "type": "Workspace",
+   "state": "Active",
+   "isOnDedicatedCapacity": false,
+   "capacityId": null,
+   "users": [
+    {
+     "emailAddress": "lena.okafor@meridianoutfitters.example",
+     "groupUserAccessRight": "Admin",
+     "displayName": "Lena Okafor",
+     "identifier": "lena.okafor@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "noah.schultz@meridianoutfitters.example",
+     "groupUserAccessRight": "Member",
+     "displayName": "Noah Schultz",
+     "identifier": "noah.schultz@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "dana.whitfield@meridianoutfitters.example",
+     "groupUserAccessRight": "Viewer",
+     "displayName": "Dana Whitfield",
+     "identifier": "dana.whitfield@meridianoutfitters.example",
+     "principalType": "User"
+    }
+   ],
+   "reports": [
+    {
+     "id": "148405df-6aff-8737-683b-4eb172308da6",
+     "reportType": "PowerBIReport",
+     "name": "Finance Margin Pack",
+     "datasetId": "5b11b76f-2670-e098-4f0c-f267329911da",
+     "datasetWorkspaceId": "6694f229-359b-1548-81a0-d5b3ffc6e35c",
+     "createdBy": "lena.okafor@meridianoutfitters.example",
+     "modifiedBy": "lena.okafor@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-10-30T07:50:00Z"
+    },
+    {
+     "id": "b7831712-49eb-2577-11e9-e99196a881fe",
+     "reportType": "PowerBIReport",
+     "name": "Budget Tracker 2026",
+     "datasetId": "8b80eb31-b388-0de0-e9be-9f8881e6187f",
+     "datasetWorkspaceId": "6694f229-359b-1548-81a0-d5b3ffc6e35c",
+     "createdBy": "lena.okafor@meridianoutfitters.example",
+     "modifiedBy": "lena.okafor@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-10-27T09:10:00Z"
+    }
+   ],
+   "datasets": [
+    {
+     "id": "5b11b76f-2670-e098-4f0c-f267329911da",
+     "name": "Finance Sales Copy",
+     "configuredBy": "lena.okafor@meridianoutfitters.example",
+     "isEffectiveIdentityRequired": false,
+     "isEffectiveIdentityRolesRequired": false,
+     "targetStorageMode": "Abf",
+     "createdDate": "2026-03-11T11:20:00Z",
+     "contentProviderType": "PbixInImportMode",
+     "datasourceUsages": [
+      {
+       "datasourceInstanceId": "dc3d716b-f22f-f5fd-25f0-f21231a06a7c"
+      },
+      {
+       "datasourceInstanceId": "a9b7e3ea-1d1d-784f-b9db-434b610b1631"
+      },
+      {
+       "datasourceInstanceId": "d45c39a3-9ec3-53c1-62e9-17d310269470"
+      },
+      {
+       "datasourceInstanceId": "8eac871f-4920-91f2-71f4-7e49e18692e2"
+      }
+     ],
+     "tables": [
+      {
+       "name": "Sales",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Sales\""
+        }
+       ]
+      },
+      {
+       "name": "Products",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Products\""
+        }
+       ]
+      },
+      {
+       "name": "Stores",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Stores\""
+        }
+       ]
+      },
+      {
+       "name": "Budget 2026",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Budget 2026\""
+        }
+       ]
+      },
+      {
+       "name": "Dates",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Dates\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "8b80eb31-b388-0de0-e9be-9f8881e6187f",
+     "name": "Budget Tracker Model",
+     "configuredBy": "lena.okafor@meridianoutfitters.example",
+     "isEffectiveIdentityRequired": false,
+     "isEffectiveIdentityRolesRequired": false,
+     "targetStorageMode": "Abf",
+     "createdDate": "2026-01-09T10:02:00Z",
+     "contentProviderType": "PbixInImportMode",
+     "datasourceUsages": [
+      {
+       "datasourceInstanceId": "8eac871f-4920-91f2-71f4-7e49e18692e2"
+      }
+     ],
+     "tables": [
+      {
+       "name": "Budget 2026",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Budget 2026\""
+        }
+       ]
+      },
+      {
+       "name": "Stores",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Stores\""
+        }
+       ]
+      },
+      {
+       "name": "Dates",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Dates\""
+        }
+       ]
+      }
+     ],
+     "endorsementDetails": {
+      "endorsement": "Promoted"
+     }
+    }
+   ],
+   "dashboards": [],
+   "dataflows": []
+  },
+  {
+   "id": "7cc661e9-7589-ca4a-07c1-5471a4517d6c",
+   "name": "Retail Ops Reports",
+   "type": "Workspace",
+   "state": "Active",
+   "isOnDedicatedCapacity": false,
+   "capacityId": null,
+   "users": [
+    {
+     "emailAddress": "marcus.oyelaran@meridianoutfitters.example",
+     "groupUserAccessRight": "Admin",
+     "displayName": "Marcus Oyelaran",
+     "identifier": "marcus.oyelaran@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "catherine.king@meridianoutfitters.example",
+     "groupUserAccessRight": "Member",
+     "displayName": "Catherine King",
+     "identifier": "catherine.king@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "kari.anderson@meridianoutfitters.example",
+     "groupUserAccessRight": "Member",
+     "displayName": "Kari Anderson",
+     "identifier": "kari.anderson@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "stacie.ross@meridianoutfitters.example",
+     "groupUserAccessRight": "Member",
+     "displayName": "Stacie Ross",
+     "identifier": "stacie.ross@meridianoutfitters.example",
+     "principalType": "User"
+    },
+    {
+     "emailAddress": "luis.brown@meridianoutfitters.example",
+     "groupUserAccessRight": "Member",
+     "displayName": "Luis Brown",
+     "identifier": "luis.brown@meridianoutfitters.example",
+     "principalType": "User"
+    }
+   ],
+   "reports": [
+    {
+     "id": "a9c85101-15d3-542d-08b6-64e518593dfb",
+     "reportType": "PowerBIReport",
+     "name": "Store Dashboard",
+     "datasetId": "a834d580-8281-a6bf-48cb-74a9875a34f2",
+     "datasetWorkspaceId": "7cc661e9-7589-ca4a-07c1-5471a4517d6c",
+     "createdBy": "marcus.oyelaran@meridianoutfitters.example",
+     "modifiedBy": "marcus.oyelaran@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-05-04T15:00:00Z"
+    }
+   ],
+   "datasets": [
+    {
+     "id": "a834d580-8281-a6bf-48cb-74a9875a34f2",
+     "name": "Store Dashboard Data",
+     "configuredBy": "marcus.oyelaran@meridianoutfitters.example",
+     "isEffectiveIdentityRequired": false,
+     "isEffectiveIdentityRolesRequired": false,
+     "targetStorageMode": "Abf",
+     "createdDate": "2025-11-30T13:00:00Z",
+     "contentProviderType": "PbixInImportMode",
+     "datasourceUsages": [
+      {
+       "datasourceInstanceId": "67164890-d49d-0ac1-e5b8-063831360a40"
+      },
+      {
+       "datasourceInstanceId": "d45c39a3-9ec3-53c1-62e9-17d310269470"
+      },
+      {
+       "datasourceInstanceId": "a9b7e3ea-1d1d-784f-b9db-434b610b1631"
+      }
+     ],
+     "tables": [
+      {
+       "name": "Sales",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Sales\""
+        }
+       ]
+      },
+      {
+       "name": "Stores",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Stores\""
+        }
+       ]
+      },
+      {
+       "name": "Products",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Products\""
+        }
+       ]
+      },
+      {
+       "name": "Calendar",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Calendar\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dashboards": [],
+   "dataflows": []
+  },
+  {
+   "id": "92b850ad-7eb7-2f82-63f6-5da874007cb4",
+   "name": "PersonalWorkspace tomas.reyes",
+   "type": "PersonalGroup",
+   "state": "Active",
+   "isOnDedicatedCapacity": false,
+   "capacityId": null,
+   "users": [
+    {
+     "emailAddress": "tomas.reyes@meridianoutfitters.example",
+     "groupUserAccessRight": "Admin",
+     "displayName": "Tomas Reyes",
+     "identifier": "tomas.reyes@meridianoutfitters.example",
+     "principalType": "User"
+    }
+   ],
+   "reports": [
+    {
+     "id": "86fc1635-855c-9ee6-c3a7-db151b451e20",
+     "reportType": "PowerBIReport",
+     "name": "Sales v2 (Tom\u00e1s)",
+     "datasetId": "db522231-e739-7785-cee1-16191248a2a4",
+     "datasetWorkspaceId": "92b850ad-7eb7-2f82-63f6-5da874007cb4",
+     "createdBy": "tomas.reyes@meridianoutfitters.example",
+     "modifiedBy": "tomas.reyes@meridianoutfitters.example",
+     "createdDateTime": "2026-09-02T10:00:00Z",
+     "modifiedDateTime": "2026-11-06T20:14:00Z"
+    }
+   ],
+   "datasets": [
+    {
+     "id": "db522231-e739-7785-cee1-16191248a2a4",
+     "name": "Meridian Sales v2",
+     "configuredBy": "tomas.reyes@meridianoutfitters.example",
+     "isEffectiveIdentityRequired": false,
+     "isEffectiveIdentityRolesRequired": false,
+     "targetStorageMode": "Abf",
+     "createdDate": "2026-06-17T19:48:00Z",
+     "contentProviderType": "PbixInImportMode",
+     "datasourceUsages": [
+      {
+       "datasourceInstanceId": "b3aa75ab-7d19-44ff-0997-4b85f2306d4a"
+      },
+      {
+       "datasourceInstanceId": "a9b7e3ea-1d1d-784f-b9db-434b610b1631"
+      }
+     ],
+     "tables": [
+      {
+       "name": "sales_all",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"sales_all\""
+        }
+       ]
+      },
+      {
+       "name": "products",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"products\""
+        }
+       ]
+      },
+      {
+       "name": "Date",
+       "columns": [],
+       "measures": [],
+       "source": [
+        {
+         "expression": "let Source = ... in #\"Date\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dashboards": [],
+   "dataflows": []
+  }
+ ],
+ "datasourceInstances": [
+  {
+   "datasourceType": "Folder",
+   "connectionDetails": {
+    "path": "C:\\MeridianData\\prod"
+   },
+   "datasourceId": "67164890-d49d-0ac1-e5b8-063831360a40",
+   "gatewayId": "c24f6aa8-3bf3-6a14-7c2f-7ad016edc5d4"
+  },
+  {
+   "datasourceType": "Folder",
+   "connectionDetails": {
+    "path": "C:\\MeridianData\\test"
+   },
+   "datasourceId": "852a5fba-444a-df42-b37f-5722051e2670",
+   "gatewayId": "e941aa79-e6ed-af80-796d-3bc4685ca8af"
+  },
+  {
+   "datasourceType": "File",
+   "connectionDetails": {
+    "path": "C:\\MeridianData\\prod\\products.csv"
+   },
+   "datasourceId": "a9b7e3ea-1d1d-784f-b9db-434b610b1631",
+   "gatewayId": "d0718c1a-fdd9-a78d-18df-f3934223aa56"
+  },
+  {
+   "datasourceType": "File",
+   "connectionDetails": {
+    "path": "C:\\MeridianData\\prod\\stores.csv"
+   },
+   "datasourceId": "d45c39a3-9ec3-53c1-62e9-17d310269470",
+   "gatewayId": "0edca4ec-a92d-04a3-1b94-1f4360908405"
+  },
+  {
+   "datasourceType": "File",
+   "connectionDetails": {
+    "path": "C:\\MeridianData\\prod\\customers.csv"
+   },
+   "datasourceId": "1607b1c4-b0f9-1306-3c02-e56756a3e957",
+   "gatewayId": "844dbc0c-a654-23a9-e744-b24e7f61701e"
+  },
+  {
+   "datasourceType": "Odbc",
+   "connectionDetails": {
+    "connectionString": "dsn=MeridianDB"
+   },
+   "datasourceId": "cef2d301-94df-943c-353a-0106e6c08269",
+   "gatewayId": "8a2ad16e-107a-c806-9b51-c6322463278e"
+  },
+  {
+   "datasourceType": "File",
+   "connectionDetails": {
+    "path": "C:\\Users\\tomas.reyes\\Downloads\\sales_all.csv"
+   },
+   "datasourceId": "b3aa75ab-7d19-44ff-0997-4b85f2306d4a",
+   "gatewayId": null
+  },
+  {
+   "datasourceType": "File",
+   "connectionDetails": {
+    "path": "\\\\mer-fs01\\finance\\sales_all.csv"
+   },
+   "datasourceId": "dc3d716b-f22f-f5fd-25f0-f21231a06a7c",
+   "gatewayId": "95990881-ba9b-e85a-74cd-a9c49436d6f6"
+  },
+  {
+   "datasourceType": "File",
+   "connectionDetails": {
+    "path": "\\\\mer-fs01\\finance\\store_budget_2026_wide.csv"
+   },
+   "datasourceId": "8eac871f-4920-91f2-71f4-7e49e18692e2",
+   "gatewayId": "6d16328f-e0c9-9f3e-dae3-df9c5b507a36"
+  },
+  {
+   "datasourceType": "Web",
+   "connectionDetails": {
+    "url": "https://api.exchangerate.host/latest"
+   },
+   "datasourceId": "99ef936a-c3a8-db56-2886-5529228dc519",
+   "gatewayId": null
+  }
+ ],
+ "_meta": {
+  "generated": "Synthetic sample output of POST /v1.0/myorg/admin/workspaces/getInfo + GET scanResult, lineage=True, datasourceDetails=True, datasetSchema=True, getArtifactUsers=True. Fictional Meridian Outfitters tenant for Power BI Level 3 Module 8.",
+  "scanDate": "2026-11-18T06:00:00Z"
+ }
+}

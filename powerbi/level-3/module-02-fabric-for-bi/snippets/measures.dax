@@ -1,0 +1,19 @@
+// Six measures for the Direct Lake model "Meridian Gold" (Part D).
+// Create them in the web modeling view (select gold_fact_sales → New measure),
+// or in Desktop if you are on the Import fallback. Same DAX in both.
+
+Total Revenue = SUM ( gold_fact_sales[LineTotal] )
+
+Total Cost = SUM ( gold_fact_sales[LineCost] )
+
+Total Margin = SUM ( gold_fact_sales[LineMargin] )
+
+Margin % = DIVIDE ( [Total Margin], [Total Revenue] )
+
+Order Count = DISTINCTCOUNT ( gold_fact_sales[OrderID] )
+
+Units Sold = SUM ( gold_fact_sales[Quantity] )
+
+// Stretch goal 1: FY-to-date, works because gold_dim_date is marked as a date table
+Revenue FYTD =
+TOTALYTD ( [Total Revenue], gold_dim_date[Date], "30/09" )

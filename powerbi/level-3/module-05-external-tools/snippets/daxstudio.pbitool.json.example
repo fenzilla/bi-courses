@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "name": "DAX Studio",
+  "description": "Query and tune the model open in Power BI Desktop",
+  "path": "C:\\Program Files\\DAX Studio\\DaxStudio.exe",
+  "arguments": "\"%server%\" \"%database%\"",
+  "iconData": "data:image/png;base64,iVBORw0KGgo..."
+}

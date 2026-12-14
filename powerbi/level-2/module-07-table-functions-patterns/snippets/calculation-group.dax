@@ -1,0 +1,39 @@
+// Lab 07 Part A: calculation group "Time Calculations", column "Time Calculation"
+// Create in Model view: Model explorer → Calculation groups → New calculation group.
+// Each block below is one calculation item (name, ordinal, expression).
+// Only YoY % has a dynamic format string; the others inherit the measure's format.
+
+// ---- Current (ordinal 0) ----
+SELECTEDMEASURE ()
+
+// ---- PY (ordinal 1) ----
+CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( Dates[Date] ) )
+
+// ---- YoY % (ordinal 2) ----
+// Dynamic format string (enter including the quotes):  "0.0%"
+VAR Cur  = SELECTEDMEASURE ()
+VAR Prev = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( Dates[Date] ) )
+RETURN
+    DIVIDE ( Cur - Prev, Prev )
+
+// ---- YTD (ordinal 3) ----
+CALCULATE ( SELECTEDMEASURE (), DATESYTD ( Dates[Date] ) )
+
+// ---- Rolling 12M (ordinal 4) ----
+CALCULATE (
+    SELECTEDMEASURE (),
+    DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH )
+)
+
+// ---- FYTD (ordinal 5) ---- fiscal year ends 30 September
+CALCULATE ( SELECTEDMEASURE (), DATESYTD ( Dates[Date], "9/30" ) )
+
+// Optional explicit pass-through format string for any non-ratio item:
+// SELECTEDMEASUREFORMATSTRING ()
+
+// Expected (matrix: Dates[Year] rows, Time Calculation columns, Total Revenue values), 2025 row:
+//   Current 11,815,659.61 | PY 10,465,846.94 | YoY % 12.9% | YTD 11,815,659.61
+//   Rolling 12M 11,815,659.61 | FYTD 2,990,922.43 (Q4 2025)
+// With Dates[Date] sliced 2025-01-01..2025-06-30: 2025 YTD 4,921,695.53, YoY % 9.3%
+// With Dates[Date] sliced 2025-11-01..2026-10-31: 2026 Rolling 12M 13,068,366.99
+// Units Sold 2025: Current 49,357 | PY 44,211 | YoY % 11.6%

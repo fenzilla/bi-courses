@@ -1,0 +1,787 @@
+{
+  "course": "tableau",
+  "courseTitle": "Tableau",
+  "level": 3,
+  "module": 4,
+  "title": "Advanced calculations and data scaffolding",
+  "subtitle": "Densification, date scaffolds, dynamic ranges, regular expressions and maintainable calculations",
+  "icon": "FaCalculator",
+  "slides": [
+    {
+      "type": "title",
+      "subtitle": "Densification, date scaffolds, dynamic ranges, regex and maintainable calcs on the Meridian model",
+      "icon": "FaCalculator",
+      "notes": "Welcome to Module 4 of Tableau Level 3. Levels 1 and 2 taught you to compute numbers from rows that exist. Today is about the rows that do not exist: the April with no Camping sales in Portland, the campaign that ran for four weeks but appears in no table, the quarter in which a cohort went quiet. Tableau has two ways to show those gaps. It can pad the view itself, which is called densification, or you can give it real rows with a scaffold table. Knowing which one you are looking at decides whether your filters, your LODs and your zeros behave. We then cover dynamic date ranges with parameters, regular expressions for Meridian's SKUs, promo codes and emails, a retention curve built from a FIXED cohort plus the Dates scaffold, calculations across data sources, and how to write calculations your colleagues can maintain. The lab is Marcus's inventory aging request plus Priya's campaign analysis."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Data densification: domain padding vs domain completion",
+        "Date scaffolds: months with no sales, events in progress, inventory aging",
+        "Dynamic date ranges with parameters and TODAY()",
+        "String parsing with regular expressions and SPLIT",
+        "FIXED LODs with scaffolds, blends and maintainable calcs",
+        "Advanced: a Sankey-style flow from a union scaffold",
+        "Lab 4: Meridian-L3-M04.twbx"
+      ],
+      "notes": "Seven items in about 65 minutes. Section 1 explains what Tableau does on its own when data is missing, so you can recognise padding when you see it. Section 2 is the heart of the module: the Dates table as a scaffold, with the four patterns you will use for years. Section 3 covers parameters and date arithmetic, then regular expressions; both are about making one calculation serve many requests. Section 4 combines everything into a retention curve, looks at calculations across data sources, and ends with the habits that keep a workbook with sixty calculations understandable. The Sankey recipe is marked advanced: understand the densification trick, do not worry about reproducing every step. The lab has six parts and a stretch goal and takes about ninety minutes."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "Data densification",
+      "kicker": "Tableau fills gaps in the view. Know when, and know what it costs you.",
+      "notes": "Densification is Tableau's name for marks that exist in the view but not in the data. You have already met it without the name: a line chart over a continuous date axis draws a straight segment across a month with no sales, and Show Missing Values puts an empty column where a month is absent. This section names the two kinds, domain padding and domain completion, lists exactly which actions trigger them, and shows why a padded cell behaves differently from a real row. The reason this matters at Level 3 is that advanced techniques such as the Sankey chart rely on padding on purpose, while many wrong dashboards rely on it by accident and break the first time a filter is applied."
+    },
+    {
+      "type": "bullets",
+      "title": "Two kinds of densification",
+      "bullets": [
+        "Domain padding: Tableau fills gaps in a date or bin range between the min and max present",
+        "Domain completion: Tableau creates every combination of dimension members in the view",
+        "Padded marks have no underlying rows: SUM is null, row-level calcs cannot run",
+        "Table calculations can see padded cells; LODs and filters cannot",
+        "Padding stops at the data boundary: no March 2022 if the first sale is in June",
+        "Real rows from a scaffold table behave like data because they are data"
+      ],
+      "callout": {
+        "heading": "Meridian example",
+        "text": "Store S038 Portland (ME) sold no Camping in April 2026. The month exists in the calendar and in Marcus's expectations, but in exactly zero rows of sales_all.csv.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "Two mechanisms, one name. Domain padding works on a single field with a natural order: a date, a bin, or a numeric axis. Tableau looks at the smallest and largest value present and fills the values in between. Domain completion works on combinations: when a table calculation addresses several dimensions, Tableau creates every pair, including pairs that never occur in the data, so that the calculation has a complete grid. Both create marks with no rows behind them. That is the sentence to remember. A padded April for Portland and Camping has no Line Total, no Order ID and no Customer ID, so SUM returns null, a row-level IF cannot evaluate and an LOD has nothing to fix. Only table calculations, which run on the finished grid, can touch it. Padding also stops at the data boundary: Tableau never invents a month before the first sale or after the last one."
+    },
+    {
+      "type": "table",
+      "title": "When Tableau pads",
+      "headers": [
+        "Trigger",
+        "What gets created",
+        "Where you turn it on",
+        "Meridian example"
+      ],
+      "rows": [
+        [
+          "Show Missing Values on a discrete date",
+          "Empty cells for dates between min and max",
+          "Right-click the date pill",
+          "Apr 2026 column for Portland × Camping"
+        ],
+        [
+          "Continuous (green) date axis",
+          "Axis spans the range; line connects across the gap",
+          "Pill → Continuous",
+          "Line jumps Mar → May 2026"
+        ],
+        [
+          "Show Missing Values on bins",
+          "Empty bins between first and last",
+          "Right-click the bin pill",
+          "Order value bins with no orders"
+        ],
+        [
+          "Table calc addressing 2+ dimensions",
+          "Every dimension combination (domain completion)",
+          "Edit Table Calculation → Specific Dimensions",
+          "Category × Month running sum"
+        ],
+        [
+          "Show Empty Rows / Columns",
+          "Members with no data in the current view",
+          "Analysis → Table Layout",
+          "Stores with no Water Sports returns"
+        ],
+        [
+          "Union scaffold + bins",
+          "Points along a path that are not in the data",
+          "Bins + Show Missing Values",
+          "49 points per Sankey ribbon"
+        ]
+      ],
+      "caption": "Everything in this table creates marks without rows. Filters, LODs and row-level calcs ignore them.",
+      "notes": "Keep this table handy; it is the checklist for diagnosing a view that shows more marks than your data has rows. Show Missing Values is the one you will toggle most. It is on the date or bin pill's right-click menu and it only works for discrete (blue) date parts and bins, because those have an ordered domain to fill. A continuous date axis pads implicitly: the axis is a number line, and a line mark simply connects the points that exist, which is why a revenue line looks continuous across a month with no sales. Domain completion is the subtle one. It appears when a table calculation is computed along specific dimensions and Tableau needs the full grid; students often meet it as mysterious blank rows that appear only after adding a running total. Show Empty Rows and Columns, under Analysis → Table Layout, is the third trigger: it shows dimension members from the domain even when the current view has no data for them. The last row previews the Sankey recipe."
+    },
+    {
+      "type": "compare",
+      "title": "Padding vs real scaffold rows",
+      "left_heading": "Domain padding (Show Missing Values)",
+      "right_heading": "Scaffold rows (Dates table related to Sales)",
+      "rows": [
+        [
+          "Where the gap comes from",
+          "Tableau fills it in the view",
+          "A real row in dates.csv"
+        ],
+        [
+          "Range covered",
+          "Min to max of the data present",
+          "Every row in the scaffold (Jan 2022 to Dec 2026)"
+        ],
+        [
+          "Showing zero",
+          "Needs a table calc: ZN(LOOKUP(SUM(x), 0))",
+          "ZN(SUM(x)) works"
+        ],
+        [
+          "Filters",
+          "Filter the data and the padded cell disappears",
+          "Filter Sales; the Dates row stays"
+        ],
+        [
+          "LODs and row-level calcs",
+          "Cannot see the padded cell",
+          "Normal"
+        ],
+        [
+          "Cost",
+          "Free",
+          "Row explosion if you over-scaffold"
+        ]
+      ],
+      "notes": "This is the comparison the lab's Part A makes you experience. On the left, padding is convenient and free, but fragile. Because the padded April for Portland and Camping has no rows, a plain ZN(SUM([Line Total])) still shows blank: ZN wraps null, but the cell was never evaluated. You need a table calculation, LOOKUP with offset zero, to force evaluation, and then ZN fills it. Worse, padding depends on the data domain: filter to a single store and the min and max dates shift, so the padded range shrinks or grows. On the right, a scaffold is just data. The Dates table related to Sales on Order Date gives every day from January 2022 to December 2026 whether or not anything sold. A SUM over Sales for a date with no sales is null, ZN turns it into zero, LODs and filters behave normally. The price is rows: a scaffold multiplies, and section two ends with the arithmetic."
+    },
+    {
+      "type": "code",
+      "title": "Making a padded cell show zero",
+      "language": "Tableau",
+      "code": "// Padded cells have no rows: SUM() is never evaluated,\n// so ZN() has nothing to wrap. A table calc runs on the\n// finished grid, padded cells included:\nZN(LOOKUP(SUM([Line Total]), 0))\n// Compute using: Month of Order Date (across)\n\n// On a real scaffold row the plain version is enough:\nZN(SUM([Line Total]))\n\n// Label a scaffold month honestly:\nIF ISNULL(SUM([Line Total])) THEN \"No sales\" ELSE \"Sales\" END",
+      "explain": [
+        "LOOKUP(x, 0) is x on the same cell, but as a table calc",
+        "ZN turns null into 0 after LOOKUP has forced evaluation",
+        "On scaffold rows SUM runs normally, so ZN alone works",
+        "Compute-using direction must be the padded dimension"
+      ],
+      "caption": "The classic trick, and the reason it exists.",
+      "notes": "Type this live if you can. Start with Portland and Camping by month, turn on Show Missing Values, and drop SUM of Line Total on Text: April 2026 is an empty cell. Wrap it in ZN and nothing changes, which surprises everyone. Now replace the field with ZN of LOOKUP of SUM with offset zero. LOOKUP is a table calculation, so Tableau evaluates it on every cell of the grid, padded ones included; the lookup of a padded cell is null, and now ZN has a value to replace. Set compute using to Month of Order Date, across, or the offset refers to the wrong direction. Then show the same month from the Dates scaffold, where ZN of SUM alone reads zero, because the row exists. The third calculation is a label you can put on Color so viewers know a zero is a true no-sales month rather than missing data, a distinction Lena cares about."
+    },
+    {
+      "type": "quiz",
+      "question": "A bar chart shows SUM(Line Total) by Month(Order Date) for one store with Show Missing Values on. One month is blank. Which calculation makes it read $0?",
+      "options": [
+        "ZN(SUM([Line Total]))",
+        "ZN(LOOKUP(SUM([Line Total]), 0)) computed along the month",
+        "{FIXED MONTH([Order Date]) : ZN(SUM([Line Total]))}",
+        "IFNULL([Line Total], 0) at row level"
+      ],
+      "answer": 1,
+      "explanation": "The month is a padded cell with no rows, so only a table calculation can evaluate on it. LOOKUP forces evaluation and ZN replaces the null. The other three run on rows, and there are none.",
+      "notes": "Give thirty seconds. Option A is the trap most people fall into, because ZN looks like it should work. Explain again that ZN wraps the result of SUM, and SUM never ran for a padded cell. Option C is an LOD, which computes from rows before the view is built and cannot know about a padded cell. Option D is row level: there are no rows. Only B operates on the grid after padding. If a student asks why anyone would use padding at all, the answer is speed and convenience: for a quick exploratory line chart, padding is fine. The moment the view feeds a dashboard with filters, or needs a true zero that LODs can use, you want the scaffold from section two."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "Date scaffolds",
+      "kicker": "Give Tableau the rows. The Dates table is the scaffold you already own.",
+      "notes": "A scaffold is a table whose only job is to supply rows: one per day, one per month, one per point along a curve. Meridian's dates.csv, 1,826 rows from 1 January 2022 to 31 December 2026, is already in your Level 2 model, related to Sales on Order Date. In Level 1 you used it for year and fiscal attributes. Here it becomes the backbone of four patterns: months with no sales, events in progress, inventory aging and cumulative customers. All four share one idea: put the Dates field on the shelf, not the Sales date, and let measures from Sales be null where nothing happened. The section ends with the one risk, row explosion, and the arithmetic to keep it under control."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "The Dates scaffold in the Meridian model",
+      "boxes": [
+        {
+          "icon": "FaCalendarAlt",
+          "label": "Dates",
+          "text": "1,826 rows, one per day"
+        },
+        {
+          "icon": "FaExchangeAlt",
+          "label": "Relationship",
+          "text": "Date = Order Date"
+        },
+        {
+          "icon": "FaShoppingCart",
+          "label": "Sales",
+          "text": "169,502 lines, gaps allowed"
+        },
+        {
+          "icon": "FaCalculator",
+          "label": "ZN(SUM)",
+          "text": "null month → 0"
+        },
+        {
+          "icon": "FaChartBar",
+          "label": "View",
+          "text": "Every month, every store"
+        }
+      ],
+      "caption": "Put [Date] from Dates on the shelf. Months with no Sales rows still appear, with null measures you can ZN.",
+      "notes": "Walk left to right. Dates supplies the rows. The relationship on Date equals Order Date tells Tableau how the two tables correspond without joining them physically, so Dates keeps every day even when Sales has nothing to match. When you build a view with Month of Date from the Dates table and SUM of Line Total from Sales, Tableau generates a query that keeps the Dates members and aggregates Sales where it can; a month with no sales returns null, which ZN turns into zero. Critically, the rows are real. A filter on Store equals S038 and Category equals Camping removes Sales rows, not Dates rows, so April 2026 stays on the axis with a zero. Had you put Month of Order Date from Sales on the shelf instead, the filter would have removed the month entirely, and you would be back to padding. That one choice, which table's date is on the shelf, is the whole technique."
+    },
+    {
+      "type": "cards",
+      "title": "Four scaffold patterns",
+      "cards": [
+        {
+          "icon": "FaCalendarAlt",
+          "heading": "Months with no sales",
+          "text": "Dates → Sales on Order Date. Portland × Camping shows 17 months since opening, one of them (Apr 2026) at $0."
+        },
+        {
+          "icon": "FaClock",
+          "heading": "Events in progress",
+          "text": "Join Campaigns to Dates where Start ≤ Date ≤ End. One row per campaign per day: count active, sum revenue."
+        },
+        {
+          "icon": "FaBoxes",
+          "heading": "Inventory aging",
+          "text": "Snapshots × Dates plus a FIXED last-movement date per store × product. 42 combos hold zero units at 2026-10-31."
+        },
+        {
+          "icon": "FaUsers",
+          "heading": "Cumulative customers",
+          "text": "Dates on the axis, RUNNING_SUM of first orders. Flat segments are months with no new customers, not missing data."
+        }
+      ],
+      "notes": "Four patterns, one scaffold. Months with no sales is the base case and the lab's Part A. Events in progress solves a question a plain fact table cannot: on a given day, how many campaigns were running, and what did we sell while they ran? Campaigns are stored as one row with a start and an end; joining them to Dates with an inequality condition explodes each campaign into one row per day, 220 rows for Priya's eight campaigns. Inventory aging combines the scaffold with a FIXED LOD: for each store and product, when was stock last on hand, and how many months ago is that from the anchor date? Cumulative customers is a running sum over the Dates axis so that a month with no new customers shows a flat line rather than a gap. The lab builds the first three in full and the cumulative customer chart appears as a stretch in Module 10."
+    },
+    {
+      "type": "code",
+      "title": "Events in progress: the scaffold join",
+      "language": "Tableau",
+      "code": "// Campaign Days = Campaigns joined to Dates (Data Source page)\n// Logically:  [Start Date] <= [Date] AND [End Date] >= [Date]\n// Entered as two join clauses with the operator drop-down:\n//   Campaigns [Start Date]  <=  Dates [Date]\n//   Campaigns [End Date]    >=  Dates [Date]\n// 8 campaigns x 1,826 days -> 220 rows survive\n\n// Active Campaigns (per day)\nCOUNTD([Campaign ID])\n\n// Relate Campaign Days to Sales on [Date] = [Order Date]\n// Campaign Revenue\nSUM([Line Total])",
+      "explain": [
+        "Inequality joins are allowed within one connection; use the operator drop-down",
+        "Each campaign becomes one row per day it was live",
+        "COUNTD on a day gives concurrent campaigns: Dec 1–7 2025 = 2",
+        "Revenue overlaps are counted once per campaign, by design"
+      ],
+      "caption": "Summer Trail 2026 (22 Jun – 2 Aug) covers $2,324,024.33 of revenue.",
+      "notes": "This is the only new modeling move in the module. On the Data Source page, create a logical table called Campaign Days by dragging Dates onto the canvas and opening it, then double-click to enter the physical layer and join Campaigns. Tableau's join dialog accepts one comparison per clause, and the operator between the two fields is a drop-down: change equals to less-than-or-equal for the first clause and add a second clause with greater-than-or-equal. The logical condition is Start Date at most Date and End Date at least Date. The cross product of eight campaigns and 1,826 days is 14,608 candidate rows; only 220 pass. Relate Campaign Days to Sales on Date equals Order Date and you can answer both of Priya's questions: how many campaigns were live on each day, and how much revenue fell inside each window. Note that Black Friday Week and Holiday Gift Guide overlap for seven days; revenue in those days counts toward both, which is correct per campaign and wrong for a grand total."
+    },
+    {
+      "type": "code",
+      "title": "Inventory aging with a FIXED LOD",
+      "language": "Tableau",
+      "code": "// Last Movement Date: per store x product, the latest\n// month-end on which stock was on hand\n{FIXED [Store ID], [Product ID] :\n    MAX(IF [Units On Hand] > 0 THEN [Snapshot Date] END)}\n\n// Months Since Last Movement ([Anchor Date] = 2026-10-31)\nDATEDIFF('month', [Last Movement Date], [Anchor Date])\n\n// Units at Anchor (closing balance; sum over time is wrong)\nSUM(IF [Snapshot Date] = [Anchor Date] THEN [Units On Hand] END)",
+      "explain": [
+        "The IF inside MAX ignores zero-stock snapshots",
+        "FIXED makes the result a row-level value you can bucket",
+        "2,498 combos at 0 months, 36 at 1, 5 at 2, 1 at 4",
+        "Units at Anchor on 2026-10-31 = 134,219"
+      ],
+      "caption": "Semi-additive fact plus scaffold plus LOD: the Level 2 and Level 3 ideas meet.",
+      "notes": "Inventory snapshots are month-end, semi-additive and dense: 2,540 store-product combinations times 58 month-ends gives 147,320 rows, every combination present every month. Aging asks, for each combination, how long has it sat at zero? The FIXED expression finds the latest snapshot date with units on hand; the IF inside MAX turns zero-stock months into null so they are ignored. Because it is FIXED at store and product, the result is a row-level value, so you can subtract it from the anchor date with DATEDIFF, bucket the result and filter on it. The Dates relationship on Snapshot Date supplies the month axis for the trend of zero-stock combinations, 52 in November 2025 rising to 59 in January and falling to 42 by October 2026. Units at Anchor is the Level 2 closing-balance pattern repeated, because somebody will drop SUM of Units On Hand on a card and get 9,892,629. In the lab, the anchor is a parameter so Marcus can age the stock as of any month-end."
+    },
+    {
+      "type": "demo",
+      "title": "Portland × Camping: the missing April",
+      "steps": [
+        "Open Meridian-L3-M03.twbx; new sheet, Month(Order Date) on Columns, SUM(Line Total) on Text",
+        "Filter Store ID = S038, Category = Camping: 16 months, no April 2026",
+        "Right-click the month pill → Show Missing Values: April appears, blank",
+        "Replace with ZN(LOOKUP(SUM([Line Total]), 0)): April reads $0",
+        "Swap Month(Order Date) for Month(Date) from Dates: 60 months, Jan 2022 to Dec 2026",
+        "Add a Date range filter Jun 2025 to Oct 2026: 17 months, April = $0 with plain ZN(SUM)",
+        "Change the Store filter to S037: the scaffold months stay; padding would have moved"
+      ],
+      "watch_for": [
+        "Which table the date pill comes from (Sales vs Dates)",
+        "ZN alone doing nothing on the padded cell",
+        "The scaffold showing months before the store opened until you filter Dates",
+        "Filters on Sales fields never remove Dates rows"
+      ],
+      "notes": "Perform this slowly; the lab's Part A has students repeat it. The point of step five is the shock of sixty months: the scaffold shows every month in dates.csv, including the three years before Portland opened in June 2025, because Dates rows do not care about Sales filters. That is both the power and the trap. You bound the axis with a filter on a Dates field, Date between June 2025 and October 2026, not with a Sales field. Step seven is the clincher. Change the store to Burlington and the axis stays identical, because the axis comes from Dates. With padding, the axis would have shifted to Burlington's first and last sale. If time allows, show the Has Sales label on Color so April is visibly a true zero. Keep the sheet; Part A of the lab finishes it and saves it as Scaffold vs Padding."
+    },
+    {
+      "type": "table",
+      "title": "Row explosion: do the arithmetic before you scaffold",
+      "headers": [
+        "Scaffold",
+        "Rows",
+        "Arithmetic",
+        "Verdict"
+      ],
+      "rows": [
+        [
+          "Dates alone",
+          "1,826",
+          "one row per day, 2022–2026",
+          "Trivial"
+        ],
+        [
+          "Dates × Campaigns, inequality join",
+          "220",
+          "14,608 candidates, only in-window days survive",
+          "Trivial"
+        ],
+        [
+          "Month-ends × Stores × Products (inventory)",
+          "147,320",
+          "58 × 2,540 combinations present",
+          "Fine"
+        ],
+        [
+          "Dates × Stores × Categories",
+          "511,280",
+          "1,826 × 40 × 7",
+          "Fine in an extract"
+        ],
+        [
+          "Months × Stores × Products",
+          "795,760",
+          "58 × 343 × 40",
+          "Fine, aggregate first"
+        ],
+        [
+          "Dates × Stores × Products",
+          "25,052,720",
+          "1,826 × 343 × 40",
+          "Avoid: 148× the fact table"
+        ],
+        [
+          "Union scaffold for a Sankey",
+          "2 → 49 per ribbon",
+          "Padding, not stored rows",
+          "Trivial"
+        ]
+      ],
+      "caption": "A scaffold multiplies. Scaffold at the grain of the question (month, not day) and filter before you relate.",
+      "notes": "Scaffolds are cheap until they are not. The rule is to multiply the cardinalities before you build. Dates alone is nothing. The campaign join looks like a cross product of 14,608 but the inequality condition keeps only 220 rows, which is the whole point of an inequality join over a full cross join followed by a filter: the database or Hyper does the pruning. Inventory is already a dense scaffold shipped as data, 147,320 rows, and it works because the grain is month-end, not day. The danger row is days times stores times products: twenty-five million rows to answer questions that only need months. If Marcus asks for daily stock aging per product, push back or aggregate; the question's grain is monthly. Two mitigations: scaffold at the coarsest grain that answers the question, and in a relationship model apply data source filters to the dimension tables before Tableau multiplies. The last row is a reminder that the Sankey needs almost no rows: padding, not storage, does the work."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus wants a line of monthly units on hand per store for 2026, including months with no snapshot. Which approach keeps row counts smallest and filters safe?",
+      "options": [
+        "Union Dates with Inventory and use Show Missing Values",
+        "Relate Inventory to Dates on Snapshot Date and put Month(Date) from Dates on the axis",
+        "Cross join Dates × Stores × Products and left join Inventory",
+        "Use a continuous Snapshot Date axis so the line connects gaps"
+      ],
+      "answer": 1,
+      "explanation": "A relationship to Dates supplies every month as a real row without multiplying the fact table; Month(Date) from Dates keeps the axis stable under Sales or Inventory filters. The cross join is 25 million rows; padding and continuous axes are not real rows.",
+      "notes": "Option B is the pattern of this section: supply rows through a relationship, put the scaffold's date on the shelf. Option C is the row-explosion table's warning row; it would work, but at twenty-five million rows for a monthly question. Option A is a common forum answer that confuses scaffolding with padding and does not survive a filter. Option D hides the gap rather than showing it, and Marcus explicitly wants to see the months. Use the question to reinforce the two decisions a scaffold forces: what grain, and which table's date field goes on the shelf."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Dynamic dates and string parsing",
+      "kicker": "One calculation, many questions: parameters, TODAY() and regular expressions",
+      "notes": "Section three covers two tool kits that make a single calculation serve many requests. First, dynamic date ranges. Dana wants the last twelve months, Lena wants fiscal year to date from 1 October, and both want the same period last year next to it. Hard-coding dates means editing the workbook every month; parameters and date arithmetic mean the workbook answers the question for any anchor. Second, string parsing. Meridian's SKU encodes the category, the promo code ends in the discount percentage, the email ends in a domain, and the product name carries a Pro flag. Regular expressions pull each of those out in one line. Both halves share the lab's Part D and Part E."
+    },
+    {
+      "type": "two_column",
+      "title": "Anchor parameter vs TODAY()",
+      "left": {
+        "heading": "Anchor Date parameter",
+        "bullets": [
+          "Reproducible: the same answer tomorrow",
+          "Lets the viewer time-travel to any month-end",
+          "Required when data stops (Meridian ends 2026-10-31)",
+          "Pairs with a Months Back integer parameter",
+          "Default 2026-10-31 in the lab"
+        ]
+      },
+      "right": {
+        "heading": "TODAY() / NOW()",
+        "bullets": [
+          "Live: the view moves with the calendar",
+          "Evaluated at query time, in the server's time zone",
+          "Partial current month unless you truncate",
+          "Breaks extracts refreshed on a schedule less often than daily",
+          "Combine: parameter with a 'Use today' option"
+        ]
+      },
+      "notes": "Both approaches are correct; they answer different needs. A parameter is reproducible and testable. When Lena checks a number against the finance system, both of you can set the anchor to 30 September 2026 and get the same fiscal year. It also lets a viewer answer what the dashboard said three months ago. TODAY is right for an operational view that must always show the latest. Two cautions: TODAY is evaluated when the query runs, on the server's clock, so a dashboard viewed at 11 pm Pacific and 7 am London can disagree on which day it is; and the current month is partial, so a trailing twelve months including today compares eleven full months and a stub against twelve full months last year. Truncate with DATETRUNC to the last complete month, or anchor on the previous month-end. A common hybrid is a string parameter with Use today and Pick a date options, resolved in one calculation."
+    },
+    {
+      "type": "code",
+      "title": "Dynamic range: last N months",
+      "language": "Tableau",
+      "code": "// Parameters: [Anchor Date] (Date, default 2026-10-31)\n//             [Months Back] (Integer, default 12, 1 to 36)\n\n// In Range: last N months ending on the anchor day\n[Order Date] > DATEADD('month', -[Months Back], [Anchor Date])\nAND [Order Date] <= [Anchor Date]\n\n// Revenue In Range\nSUM(IF [In Range] THEN [Line Total] END)\n\n// Anchor 2026-10-31, 12 back -> $13,068,366.99\n// Live variant: replace [Anchor Date] with TODAY()",
+      "explain": [
+        "Strict > on the start excludes 2025-10-31, so the window is Nov 2025 to Oct 2026",
+        "<= on the end includes the anchor day",
+        "Use In Range as a filter or inside an IF for side-by-side measures",
+        "Changing Months Back to 3 gives $3,416,629.92"
+      ],
+      "caption": "Rolling 12 months ending 2026-10-31 = $13,068,366.99, matching REFERENCE_NUMBERS.",
+      "notes": "Read the boundaries carefully; every rolling-window bug lives there. DATEADD month minus twelve from 31 October 2026 is 31 October 2025. We want November 2025 through October 2026, so the start comparison must be strictly greater than, excluding 31 October 2025, while the end is less than or equal, including the anchor day. The result matches the reference rolling twelve months exactly, which is how the lab checks it. The Boolean In Range can be used two ways. As a filter, it removes rows and everything else in the view reflects the window. Inside an IF within SUM, it leaves the rest of the view alone and gives you a measure you can place beside last year's. Point out that Months Back is a parameter, so the same sheet answers three, six or twelve months without editing; three months gives $3,416,629.92, six gives $7,988,364.99."
+    },
+    {
+      "type": "code",
+      "title": "Same period last year and fiscal YTD",
+      "language": "Tableau",
+      "code": "// In Range LY: the same window, one year earlier\n[Order Date] > DATEADD('year', -1,\n    DATEADD('month', -[Months Back], [Anchor Date]))\nAND [Order Date] <= DATEADD('year', -1, [Anchor Date])\n\n// Fiscal Year Start (Meridian FY starts 1 October)\nIF MONTH([Anchor Date]) >= 10\nTHEN MAKEDATE(YEAR([Anchor Date]), 10, 1)\nELSE MAKEDATE(YEAR([Anchor Date]) - 1, 10, 1) END\n\n// In FYTD\n[Order Date] >= [Fiscal Year Start] AND [Order Date] <= [Anchor Date]",
+      "explain": [
+        "LY window ending 2025-10-31 = $11,543,712.01; growth 13.21%",
+        "Anchor 2026-09-30 gives full FY2026 = $12,961,664.15",
+        "Anchor 2026-10-31 gives FY2027 to date = $786,398.48 (October only)",
+        "MAKEDATE(year, month, day) builds a date without string parsing"
+      ],
+      "caption": "Shift the whole window with DATEADD('year', -1, ...); derive the fiscal start from the anchor's month.",
+      "notes": "Same period last year is the same two boundaries wrapped in DATEADD year minus one. Applying the shift to both ends keeps the window the same length, so the comparison is honest: $11,543,712.01 against $13,068,366.99 is 13.21 percent growth. Fiscal year to date needs a fiscal start, and Meridian's year begins on 1 October. If the anchor's month is October or later, the fiscal year started on 1 October of the same calendar year; otherwise it started the year before. MAKEDATE assembles the date from numbers, which is cleaner than concatenating strings and parsing them. Then FYTD is simply from that start to the anchor inclusive. Test with two anchors in the lab: 30 September 2026 returns the complete FY2026, $12,961,664.15, which is the reference number; 31 October 2026 returns FY2027 to date, which is October alone, $786,398.48. Students who get the second number when expecting the first have understood the calculation and misread the fiscal calendar, which is a useful mistake."
+    },
+    {
+      "type": "table",
+      "title": "Regular expression functions in Tableau",
+      "headers": [
+        "Function",
+        "Returns",
+        "Meridian example",
+        "Result"
+      ],
+      "rows": [
+        [
+          "REGEXP_EXTRACT(str, pat)",
+          "First capture group",
+          "REGEXP_EXTRACT([SKU], 'MO-([A-Z]{3})-')",
+          "CAM"
+        ],
+        [
+          "REGEXP_EXTRACT_NTH(str, pat, n)",
+          "nth capture group",
+          "REGEXP_EXTRACT_NTH([SKU], '(\\w+)-(\\w+)-(\\d+)', 3)",
+          "1001"
+        ],
+        [
+          "REGEXP_REPLACE(str, pat, rep)",
+          "String with matches replaced",
+          "REGEXP_REPLACE([Promo Code], '\\d+$', '')",
+          "BF"
+        ],
+        [
+          "REGEXP_MATCH(str, pat)",
+          "TRUE / FALSE",
+          "REGEXP_MATCH([Product Name], '\\bPro\\b')",
+          "TRUE for 32 products"
+        ],
+        [
+          "SPLIT(str, delim, token)",
+          "One token; negative counts from the right",
+          "SPLIT([Email], '@', -1)",
+          "example.com"
+        ],
+        [
+          "CONTAINS / FIND (no regex)",
+          "Boolean / position",
+          "CONTAINS([Product Name], 'Pro')",
+          "Also matches 'Protection'"
+        ]
+      ],
+      "caption": "Patterns use ICU syntax. Capture groups ( ) decide what EXTRACT returns; \\b is a word boundary; $ anchors the end.",
+      "notes": "Five functions carry almost every string-parsing request. REGEXP_EXTRACT returns the text inside the first pair of parentheses, the capture group, not the whole match: the SKU pattern matches MO-CAM- but returns CAM. REGEXP_EXTRACT_NTH chooses which group when a pattern has several. REGEXP_REPLACE strips or rewrites; removing trailing digits from a promo code leaves the family name. REGEXP_MATCH is the Boolean test for filters and flags. SPLIT is not a regular expression function but belongs here because of its negative token: minus one is the last piece, minus two the second from the right, which is exactly what you need for domains and file extensions where the number of earlier pieces varies. The last row is a warning: CONTAINS is simpler and faster but has no word boundaries, so it would also match Protection or Prototype. Tableau uses ICU regular expression syntax; the lab's snippets file has the exact patterns to paste."
+    },
+    {
+      "type": "code",
+      "title": "Regex applied to Meridian strings",
+      "language": "Tableau",
+      "code": "// SKU Category Code: MO-CAM-1001 -> CAM (7 codes, 343 products)\nREGEXP_EXTRACT([SKU], 'MO-([A-Z]{3})-')\n\n// Promo Pct: BF25 -> 25, LOYAL5 -> 5, blank -> NULL\nINT(REGEXP_EXTRACT([Promo Code], '(\\d+)$'))\n\n// Email Domain: last token from the right (3 domains)\nSPLIT([Email], '@', -1)\n\n// Is Pro Product: \\b stops Pro matching inside a word\nREGEXP_MATCH([Product Name], '\\bPro\\b')\n\n// Promo Family: strip the trailing digits\nREGEXP_REPLACE([Promo Code], '\\d+$', '')",
+      "explain": [
+        "Promo Pct equals the Discount column on every promo line: a free data-quality check",
+        "Email domains: mail.example.org 8,014 · example.com 8,010 · inbox.example.net 7,976",
+        "32 Pro products earn $4,191,487.08",
+        "Wrap EXTRACT in INT or DATE to get a typed field"
+      ],
+      "caption": "Each pattern is one line and one field; the lab adds them to a Parsing folder.",
+      "notes": "Four requests, four lines. The SKU pattern returns a three-letter code that maps one-to-one onto Category, 49 CAM, 53 APP and so on, which lets Tomás validate that no product was coded into the wrong category. Promo Pct extracts the trailing digits and casts them to a number; on every line with a promo code it equals the Discount column times one hundred, so a quick check that the two agree on 100 percent of promo lines is a free data-quality test, and in Meridian they do. The email domain uses SPLIT with minus one, so it does not matter how many dots precede the at sign. Is Pro Product uses word boundaries: 32 products start with Pro, and no product name contains Pro inside a longer word, but in real catalogues Protection and Prototype are common, so the boundaries are not optional. Always cast an extracted number with INT or FLOAT; otherwise it sorts as text and 5 lands after 25."
+    },
+    {
+      "type": "steps",
+      "title": "Build a regex you can trust",
+      "steps": [
+        {
+          "heading": "Collect samples",
+          "text": "Pull ten distinct values with a text table before writing a pattern. Include the odd ones and blanks."
+        },
+        {
+          "heading": "Anchor it",
+          "text": "Use ^ and $ or literal context such as 'MO-' so the pattern cannot match somewhere unintended."
+        },
+        {
+          "heading": "Capture only what you need",
+          "text": "Parentheses decide what EXTRACT returns. One group, one job."
+        },
+        {
+          "heading": "Test on the sample",
+          "text": "Put the calc beside the raw field and scan: count distinct results, look for NULLs."
+        },
+        {
+          "heading": "Cast and document",
+          "text": "INT() or DATE() the result, add a comment with an example input and output, file it in a folder."
+        }
+      ],
+      "notes": "Regular expressions fail silently: an extract that matches nothing returns null, not an error, so a wrong pattern looks like missing data. These five steps are the discipline. Start with samples, because the pattern that works for BF25 must also work for LOYAL5 and for a blank. Anchor the pattern to literal context so it cannot match in an unexpected place; in the SKU the literal MO- and the trailing hyphen do that. Capture exactly what you need and nothing more; a second pair of parentheses silently changes what EXTRACT returns. Test by placing the calculation next to the raw field in a text table and counting distinct values: seven category codes for 343 products is right, eight is a bug. Finally cast the type and write the comment with an example input and output; the next analyst will not read the pattern, they will read the example. The lab's snippets file follows this format for every calculation."
+    },
+    {
+      "type": "quiz",
+      "question": "Lena sets the Anchor Date parameter to 2026-10-31. Revenue FYTD shows $786,398.48 instead of the FY2026 total she expected. What happened?",
+      "options": [
+        "The calculation uses > instead of >= on the fiscal start",
+        "October 2026 belongs to FY2027, so FYTD is October alone; set the anchor to 2026-09-30",
+        "TODAY() was evaluated in a different time zone",
+        "The Dates scaffold padded November and December 2026"
+      ],
+      "answer": 1,
+      "explanation": "Meridian's fiscal year starts 1 October, so an anchor of 31 October 2026 is one month into FY2027. The calculation is right; the expectation was wrong. Anchor 2026-09-30 returns FY2026 = $12,961,664.15.",
+      "notes": "This is the lab's Part D checkpoint turned into a question, and it is deliberately about reading dates rather than syntax. $786,398.48 is October 2026 revenue, the first month of FY2027. The calculation did exactly what it should. Option A would change the boundary by a single day and could not shrink twelve months to one. Option C is irrelevant because the anchor is a parameter, not TODAY. Option D confuses padding with a scaffold, and the scaffold would not alter a sum anyway. Use the question to stress that fiscal calendars are where analysts and finance most often talk past each other, and that a parameter whose value both parties can see on the dashboard prevents the argument."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "Putting it together",
+      "kicker": "Retention curves, calculations across sources, and calcs your colleagues can maintain",
+      "notes": "The final section combines the module's pieces. A retention curve needs a FIXED cohort from Level 2, a quarter axis from the Dates scaffold, and a denominator that filters cannot shrink. Then calculations across data sources: when the data cannot live in one source, blending still works, with rules worth knowing. Then the habits that make a workbook with sixty calculated fields something a colleague can inherit: comments, naming, folders and a register. We close with the Sankey-style flow, marked advanced, because it is the most instructive use of deliberate densification you will meet, and because Dana asked for it."
+    },
+    {
+      "type": "steps",
+      "title": "Retention curve recipe",
+      "steps": [
+        {
+          "heading": "Cohort",
+          "text": "DATETRUNC('quarter', First Order Date), the Level 2 FIXED customer-level field."
+        },
+        {
+          "heading": "Cohort size",
+          "text": "{FIXED [Cohort Quarter] : COUNTD([Customer ID])}: a denominator that quarter filters cannot change."
+        },
+        {
+          "heading": "Age",
+          "text": "DATEDIFF('quarter', [Cohort Quarter], [Order Date]) so every cohort starts at 0 on the same axis."
+        },
+        {
+          "heading": "Active",
+          "text": "COUNTD([Customer ID]) per cohort per quarter: a customer counts once however many orders."
+        },
+        {
+          "heading": "Curve",
+          "text": "Retention % = COUNTD / MIN(Cohort Size). Lines by Cohort Quarter, Quarters Since Cohort on Columns."
+        }
+      ],
+      "notes": "A retention curve answers: of the customers acquired in a quarter, what share bought again in each later quarter? Step one reuses First Order Date from Level 2 Module 3, truncated to the quarter. Step two is the subtle one. If the denominator were a plain COUNTD in the view, filtering to quarter three would shrink it to the customers active in quarter three and every curve would read 100 percent; FIXED at the cohort computes the size before dimension filters. Step three converts calendar quarters to age so cohorts overlay on one axis. Step four counts distinct customers, because a customer with three orders in a quarter is still one retained customer. Step five divides. For the 2024-Q1 cohort of 560 customers, 22.9 percent were active in the next quarter, 25.9 the one after, and the curve settles between 18 and 29 percent with a visible seasonal dip every first quarter. The last point, 2026-Q4, is October only and must be labelled partial."
+    },
+    {
+      "type": "code",
+      "title": "Retention: the calculations",
+      "language": "Tableau",
+      "code": "// Cohort Quarter (First Order Date is the Level 2 FIXED field)\nDATETRUNC('quarter', [First Order Date])\n\n// Cohort Size: computed before dimension filters\n{FIXED [Cohort Quarter] : COUNTD([Customer ID])}\n\n// Quarters Since Cohort\nDATEDIFF('quarter', [Cohort Quarter], [Order Date])\n\n// Retention %\nCOUNTD([Customer ID]) / MIN([Cohort Size])\n\n// 2024-Q1 cohort: 560 customers; Q+1 22.9%, Q+2 25.9%, Q+3 27.1%",
+      "explain": [
+        "Scaffold role: Quarter(Date) from Dates keeps every quarter on the axis even if a cohort went silent",
+        "MIN(Cohort Size) returns the single fixed value for the mark",
+        "Cohort sizes for 2024: Q1 560, Q2 845, Q3 737, Q4 711",
+        "Add a Partial flag for quarters after 2026-09-30"
+      ],
+      "caption": "Computed in Python: first order per customer, distinct customers per cohort per quarter.",
+      "notes": "Four fields, in order. Cohort Quarter is a dimension; drag it to Color. Cohort Size is FIXED on that dimension; wrap it in MIN when you use it in the ratio so Tableau has an aggregation, and the MIN of a value that is constant within the mark is the value itself. Quarters Since Cohort is a row-level integer; convert it to a discrete dimension for Columns. Retention percent is the ratio. Where is the scaffold? In Meridian every 2024 cohort has at least one active customer in every later quarter, so no quarter is missing, but in a smaller business a cohort can go silent for a quarter and the mark would vanish; using Quarter of Date from the Dates table on the axis instead of Order Date keeps the quarter as a real row with a zero. The checkpoint values are 560 customers in the 2024-Q1 cohort, 128 of them active in 2024-Q2, which is 22.9 percent. 2026-Q4 is one month of data and must be flagged."
+    },
+    {
+      "type": "compare",
+      "title": "Calculations across data sources: blend vs relationship",
+      "left_heading": "Data blend (two sources)",
+      "right_heading": "Relationship (one source)",
+      "rows": [
+        [
+          "When the join happens",
+          "After aggregation, in the view",
+          "Row level, per view, by Tableau"
+        ],
+        [
+          "Direction",
+          "Left join from the primary source",
+          "Keeps unmatched rows on both sides"
+        ],
+        [
+          "Secondary dimensions",
+          "Must be wrapped in ATTR() or aggregated",
+          "Used normally"
+        ],
+        [
+          "COUNTD, MEDIAN, LODs on the secondary",
+          "Limited; linking fields must be in the view",
+          "Fully supported"
+        ],
+        [
+          "Across published sources",
+          "Yes",
+          "No: one data source"
+        ],
+        [
+          "Meridian use",
+          "Web Sessions (published) beside Sales",
+          "Sales, Dates, Campaigns, Inventory"
+        ]
+      ],
+      "notes": "When a calculation needs two tables, a relationship is the default and a blend is the fallback. A blend joins aggregated results, not rows: Tableau queries each source separately at the level of the linking fields and stitches the results in the view, left-joining from the primary. Consequences follow. A dimension from the secondary source is not a row-level value in the primary, so it must be wrapped in ATTR, which returns the value if it is unique for the mark and an asterisk otherwise. Non-additive aggregates such as COUNTD and MEDIAN from the secondary work only when the linking fields are in the view, and LODs on the secondary are limited, which is the source of the cannot blend the secondary data source error. Blends earn their place when the sources must stay separate: Priya's web sessions are a published source refreshed hourly and Sales is the certified monthly extract. The lab stays within one source; Module 5 blends."
+    },
+    {
+      "type": "bullets",
+      "title": "Blend calculation rules",
+      "bullets": [
+        "Secondary fields in a calc: wrap dimensions in ATTR(), measures in SUM/MIN/MAX",
+        "Example: SUM([Sales].[Line Total]) / SUM([Web Sessions].[Sessions])",
+        "Linking fields (orange chain) match by name or via Data → Edit Blend Relationships",
+        "An asterisk means several secondary values for one mark: add the linking field to the view",
+        "Blended calcs are aggregate-only: no row-level IF on secondary fields",
+        "Prefer a relationship or a Prep flow when you own both tables"
+      ],
+      "callout": {
+        "heading": "Rule of thumb",
+        "text": "If you are writing ATTR() more than twice in one calculation, the data belongs in one source.",
+        "icon": "FaExclamationTriangle"
+      },
+      "notes": "Practical rules for the day you must blend. Every field from the secondary source arrives aggregated, so wrap it: ATTR for dimensions, SUM, MIN or MAX for measures. Revenue per session across Sales and a published Web Sessions source is SUM of Line Total from the primary divided by SUM of Sessions from the secondary, and it is correct only at the level of the linking fields, say month and channel. The linking fields are chosen under Data, Edit Blend Relationships, and the orange chain icon in the Data pane shows which are active for the current sheet. An asterisk appears when a mark has several secondary values, typically because the view is at a finer level than the link; add the linking field to the view or coarsen the question. You cannot write a row-level IF on a secondary field, because there are no rows. The callout is the honest guidance: blends are a bridge, not a model."
+    },
+    {
+      "type": "cards",
+      "title": "Writing calculations your colleagues can maintain",
+      "cards": [
+        {
+          "icon": "FaCode",
+          "heading": "Comment every calc",
+          "text": "// What it returns, an example input → output, who asked. Comments survive copy and paste."
+        },
+        {
+          "icon": "FaFileAlt",
+          "heading": "Name by result",
+          "text": "Revenue In Range, Months Since Last Movement. Never Calculation1, never the formula as the name."
+        },
+        {
+          "icon": "FaFolderOpen",
+          "heading": "Group in folders",
+          "text": "Data pane → Group by Folder: Dates & Ranges, Inventory, Parsing, Retention, Parameters."
+        },
+        {
+          "icon": "FaBook",
+          "heading": "Keep a calc register",
+          "text": "A sheet or doc listing name, formula, type, depends on, used in, owner. The lab snippets file is one."
+        },
+        {
+          "icon": "FaPuzzlePiece",
+          "heading": "One job per calc",
+          "text": "In Range is a Boolean; Revenue In Range uses it. Small calcs are testable and reusable."
+        },
+        {
+          "icon": "FaCheck",
+          "heading": "Test against a number",
+          "text": "Every calc has a checkpoint from REFERENCE_NUMBERS or Python. Write it in the comment."
+        }
+      ],
+      "notes": "A Level 3 workbook has fifty to a hundred calculated fields, and you will not be the only person who opens it. Six habits. Comment inside the calculation with two slashes: what it returns, an example input and output, and who asked for it; comments travel with the field when it is copied to another workbook, descriptions in the Data pane do not. Name by result, in business language, so a pill reads like an answer. Group fields into folders in the Data pane; the lab uses Dates & Ranges, Inventory, Parsing and Retention, with parameters in their own area. Keep a register outside the workbook, one row per field with its formula, dependencies and the sheets that use it; the snippets file in this module is a minimal register and you can generate a fuller one from the workbook XML. Keep each calculation to one job, Booleans separate from measures, so you can test each against a number. And write that number in the comment."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "Advanced: a Sankey-style flow from a union scaffold",
+      "boxes": [
+        {
+          "icon": "FaLayerGroup",
+          "label": "Union",
+          "text": "Sales ∪ Sales with Path = 1 and 49"
+        },
+        {
+          "icon": "FaListOl",
+          "label": "Bins",
+          "text": "Path (size 1) + Show Missing Values"
+        },
+        {
+          "icon": "FaExpand",
+          "label": "Densify",
+          "text": "Tableau pads 47 points per ribbon"
+        },
+        {
+          "icon": "FaChartLine",
+          "label": "Sigmoid",
+          "text": "1 / (1 + e^-t) slides left to right"
+        },
+        {
+          "icon": "FaRoute",
+          "label": "Ribbons",
+          "text": "Category → Channel, sized by revenue"
+        }
+      ],
+      "caption": "Deliberate densification: two real rows per flow, 49 marks per curve. Marked advanced; the stretch goal gives the recipe.",
+      "notes": "The Sankey-style flow is the most famous deliberate use of padding, and the recipe makes everything in section one concrete. You need a smooth curve from each category on the left to each channel on the right, drawn through 49 points, but you have no table of 49 points. So you create a union of the data with itself and add a Path column: 1 for the first copy, 49 for the second. Now each category-channel pair has exactly two rows, at the two ends. Bin Path with size 1, turn on Show Missing Values, and Tableau pads the 47 bins in between as cells on which table calculations can run. INDEX along the bins gives t from 1 to 49, a sigmoid turns t into a smooth 0 to 1, and the curve calculation slides each ribbon from its position in the category stack to its position in the channel stack. Sizes come from revenue shares: Water Sports to Store is $11,359,020.51, the thickest ribbon. Everything is table calculations, so the padded cells participate; nothing is stored."
+    },
+    {
+      "type": "code",
+      "title": "Advanced: the Sankey calculations",
+      "language": "Tableau",
+      "code": "// After the union: [Path] is 1 in copy A and 49 in copy B.\n// Create bins on Path (size 1), put the bin on Columns,\n// right-click -> Show Missing Values. 47 padded cells appear.\n\n// T: INDEX() 1..49 mapped onto -6..+6\n(INDEX() - 25) / 4\n\n// Sigmoid: 0 at the left edge, 1 at the right\n1 / (1 + EXP(1) ^ -[T])\n\n// Curve: slide from the category stack to the channel stack\n[Left Position] + ([Right Position] - [Left Position]) * [Sigmoid]\n// Left/Right Position = RUNNING_SUM of revenue share, per side",
+      "explain": [
+        "Every field here is a table calc, so it runs on the padded bins",
+        "Compute T along Path (bin); positions along Category or Channel",
+        "14 ribbons (7 categories × 2 channels), sized by share of $50.6M",
+        "A real Sankey needs line-width polygons; this is the concept"
+      ],
+      "caption": "Understand the mechanism; the full recipe with compute-using settings is the lab's stretch goal.",
+      "notes": "Read the comments, not just the formulas. The union gives two rows per flow and the bin plus Show Missing Values gives 49 cells. T uses INDEX, a table calculation, so it is evaluated on padded cells; dividing by four and centring on 25 maps 1 to 49 onto roughly minus six to plus six, where the sigmoid is nearly flat at both ends and steep in the middle. The sigmoid is the logistic function, and EXP(1) raised to minus T is e to the minus t. The curve is the position: the left position is each category's cumulative share of revenue in the left stack, the right position is the cumulative share within the channel stack, and the sigmoid interpolates between them. Each of those positions is a RUNNING_SUM table calculation with its own compute-using setting, and getting those settings right is most of the work, which is why the full recipe is the lab's stretch goal rather than a core part. Sizing uses revenue share; Water Sports to Store, 22.4 percent of all revenue, is the widest ribbon."
+    },
+    {
+      "type": "quiz",
+      "question": "A retention % calc uses COUNTD([Customer ID]) / COUNTD({FIXED [Cohort Quarter] : [Customer ID]}) and reads 100% for every quarter once a Quarter filter is applied. Why?",
+      "options": [
+        "COUNTD cannot be used inside FIXED",
+        "The FIXED expression needs an aggregation: {FIXED [Cohort Quarter] : COUNTD([Customer ID])}, then MIN() it in the view",
+        "The Quarter filter removed the Dates scaffold rows",
+        "Retention must be a table calculation"
+      ],
+      "answer": 1,
+      "explanation": "{FIXED dim : [field]} without an aggregation is invalid, and wrapping the whole thing in COUNTD in the view counts only filtered customers. Aggregate inside the LOD so the cohort size is computed before dimension filters, then MIN it.",
+      "notes": "The formula in the question is the mistake students make most often in the lab's Part F. An LOD expression must aggregate the field after the colon; Customer ID alone is not an aggregate. And even once fixed, putting COUNTD outside the braces counts distinct values of the LOD result in the view, which the quarter filter has already reduced. The denominator must be fixed as COUNTD inside the braces, which runs before dimension filters in the order of operations, and then wrapped in MIN in the view because the ratio needs two aggregates. Option A is false; COUNTD is fine inside FIXED. Option C blames the scaffold, which supplies the axis and does not change counts. Option D is a possibility for a different design, but not the cause."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 4: Scaffolds, dynamic ranges, regex and retention",
+      "summary": "Open Meridian-L3-M03.twbx. Use the Dates scaffold to show Portland's missing April, age Marcus's inventory with a FIXED last-movement date, join Priya's eight campaigns to Dates as events in progress, build Anchor Date and Months Back parameters for rolling and fiscal windows, parse SKU, promo code, email and product name with regex, and draw a 2024 quarterly retention curve.",
+      "tasks": [
+        "Part A: Dates scaffold vs Show Missing Values for S038 × Camping (Apr 2026 = $0)",
+        "Part B: inventory aging; 42 combos at zero units on 2026-10-31",
+        "Part C: campaigns.csv joined to Dates; Summer Trail 2026 = $2,324,024.33",
+        "Part D: In Range, LY and FYTD; rolling 12 = $13,068,366.99",
+        "Part E: regex fields; 32 Pro products, 3 email domains",
+        "Part F: 2024-Q1 cohort retention (560 customers, 22.9% in Q+1); stretch Sankey"
+      ],
+      "duration": "90 min",
+      "deliverable": "Meridian-L3-M04.twbx",
+      "files": "shared-data/data/L1-core, L2-analyst; snippets/campaigns.csv, snippets/calcs.txt",
+      "notes": "Hand off to the lab. Six parts in roughly ninety minutes, each ending in a checkpoint computed in Python by a stated method; the values on this slide are the ones to aim for. Students who lack the Module 3 workbook follow the Rejoining section, which rebuilds the Sales, Products, Stores, Customers and Dates relationships in about five minutes. Part C needs the campaigns.csv file from the snippets folder; it is eight invented campaigns and it is the only new data in the module. Every calculation is in snippets/calcs.txt in lab order with comments in the format the maintainability slide prescribed. The stretch goal is the Sankey; make clear it is optional and that understanding the densification mechanism is the learning objective, not pixel-perfect ribbons. Remind students to name fields exactly: Module 5 embeds a dashboard that uses Revenue In Range and the Anchor Date parameter."
+    },
+    {
+      "type": "summary",
+      "title": "Takeaways",
+      "bullets": [
+        "Padding creates marks without rows: only table calcs see them, filters and LODs do not",
+        "A scaffold creates real rows: put the scaffold's date on the shelf and ZN(SUM) just works",
+        "Events in progress = an inequality join of events to Dates; aging = scaffold + FIXED last date",
+        "Anchor Date and Months Back parameters make one calc answer rolling, LY and fiscal questions",
+        "REGEXP_EXTRACT returns the capture group; SPLIT(-1) counts from the right; \\b guards words",
+        "Comment, name by result, folder, register, one job per calc, test against a number"
+      ],
+      "notes": "Six sentences to take away. Densification versus scaffolding is a question of whether the mark has rows behind it; everything else about filters, zeros and LODs follows from that. The Dates table you built in Level 1 is the scaffold for months with no sales, events in progress, inventory aging and retention axes, and the only risk is row explosion, which you now compute before you build. Parameters with careful boundaries make dynamic date windows reproducible and testable; TODAY makes them live, with partial-month and time-zone caveats. Regular expressions pull structure out of codes and names in one line each, as long as you anchor, capture one thing, test on samples and cast the result. And the maintainability habits are what separates a workbook that lasts from one that gets rebuilt. Module 5 takes the workbook you save today and embeds it in a web page with the Embedding API."
+    },
+    {
+      "type": "resources",
+      "links": [
+        {
+          "label": "Tableau Help: Data densification (structure data for analysis)",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/datasource_datastructure.htm"
+        },
+        {
+          "label": "Tableau Help: Show Missing Values (dates and bins)",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/dates_missing.htm"
+        },
+        {
+          "label": "Tableau Help: Join your data (join clauses and operators)",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/joining_tables.htm"
+        },
+        {
+          "label": "Tableau Help: Date functions (DATEADD, DATEDIFF, DATETRUNC, MAKEDATE)",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/functions_functions_date.htm"
+        },
+        {
+          "label": "Tableau Help: Additional functions (REGEXP_EXTRACT, REGEXP_MATCH, SPLIT)",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/functions_functions_additional.htm"
+        },
+        {
+          "label": "Tableau Help: Blend your data",
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/multiple_connections.htm"
+        }
+      ],
+      "notes": "Six references, all official Tableau Help pages. The data structure page explains densification in Tableau's own words and is worth reading once. The Show Missing Values page covers both dates and bins. The joining page documents the join dialog, including the operator drop-down for inequality joins and the cross-database restriction to equality. The date functions page is the authority on DATEADD, DATEDIFF and DATETRUNC boundaries, which is where rolling-window bugs come from. The additional functions page lists the REGEXP family and SPLIT with the note on negative tokens and ICU syntax. The blending page covers linking fields, ATTR and the limitations on non-additive aggregates. Community recipes for the Sankey exist in many variants; use them after you understand the mechanism taught here."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 5",
+      "text": "Extensions, embedding and APIs: embed the Meridian dashboard with the Embedding API, automate with tableauserverclient and query lineage with the Metadata API.",
+      "notes": "Thank you. Save Meridian-L3-M04.twbx with the field names from the lab, because Module 5 embeds the dynamic range dashboard in a web page and drives the Anchor Date parameter from JavaScript through the Embedding API. Module 5 also uses Python with tableauserverclient to publish and refresh what you built, queries the Metadata API for everything downstream of the certified source, and builds a tiny dashboard extension. Before next session, have Python 3 and a code editor ready. If any Part of today's lab is unfinished, the retention curve and the Sankey stretch are the parts to drop; Parts A to D are what Module 5 depends on."
+    }
+  ]
+}

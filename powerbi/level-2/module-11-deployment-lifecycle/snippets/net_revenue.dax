@@ -1,0 +1,6 @@
+// Lab 11 Part B: added on branch feature/net-revenue
+// Expected grand total: $50,613,219.96 - $2,828,135.51 = $47,785,084.45
+Net Revenue = [Total Revenue] - [Refund Amount]
+
+// If your Module 1 model named the refunds measure differently, this is the definition used here:
+Refund Amount = SUM ( Returns[RefundAmount] )

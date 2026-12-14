@@ -1,0 +1,56 @@
+// Lab 07 Part E: table functions in DAX query view (left rail → DAX query view, Run / F5)
+
+// ---- E1: Category x Year grid (35 rows) ----
+EVALUATE
+SUMMARIZECOLUMNS (
+    Products[Category],
+    Dates[Year],
+    "Revenue", [Total Revenue]
+)
+ORDER BY Products[Category], Dates[Year]
+// Water Sports 2025 = 4,634,831.55 ; Accessories 2022 = 461,713.59
+
+// ---- E2: share of all categories (7 rows) ----
+EVALUATE
+ADDCOLUMNS (
+    VALUES ( Products[Category] ),
+    "Rev", [Total Revenue],
+    "Share", DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALL ( Products ) ) )
+)
+ORDER BY [Rev] DESC
+// Water Sports Rev 19,838,886.94, Share 0.3920
+
+// ---- E3: top ten query ----
+EVALUATE
+TOPN (
+    10,
+    ADDCOLUMNS ( VALUES ( Products[ProductName] ), "Rev", [Total Revenue] ),
+    [Rev], DESC
+)
+ORDER BY [Rev] DESC
+// 1 Expedition Paddle 330 803,626.14 ... 10 Storm Kayak 710 615,770.19
+
+// ---- E4: calculated table (Report view → Modeling → New table) ----
+Top 10 Products =
+TOPN (
+    10,
+    ADDCOLUMNS ( VALUES ( Products[ProductName] ), "Rev", [Total Revenue] ),
+    [Rev], DESC
+)
+
+// ---- Lecture extras (optional) ----
+// Grouping only; never add columns inside SUMMARIZE
+EVALUATE
+SUMMARIZE ( Sales, Products[Category], Dates[Year] )
+
+// Every combination, including pairs with no sales
+EVALUATE
+CROSSJOIN ( VALUES ( Products[Category] ), VALUES ( Dates[Year] ) )
+
+// Filtered table
+EVALUATE
+CALCULATETABLE ( Sales, Products[Category] = "Water Sports" )
+
+// Projection with rename
+EVALUATE
+SELECTCOLUMNS ( Products, "Product", Products[ProductName], "Price", Products[ListPrice] )

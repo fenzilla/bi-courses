@@ -1,0 +1,740 @@
+{
+ "course": "tableau",
+ "courseTitle": "Tableau",
+ "level": 3,
+ "module": 8,
+ "title": "Statistics and advanced analytics with TabPy",
+ "subtitle": "Analytics extensions, SCRIPT_ table calculations, deployed models, and how to read what comes back",
+ "icon": "FaBrain",
+ "slides": [
+  {
+   "type": "title",
+   "notes": "Welcome to Module 8. Level 2 Module 9 gave you Tableau's built-in statistics: trend lines, forecasts, clusters and the MODEL_ functions. They are good, and they stop at a wall: you cannot bring your own model, your own library or your own feature engineering. Today we go through that wall with analytics extensions, mainly TabPy, Tableau's Python server. You will learn how a calculation in a worksheet becomes a Python call, why that calculation is a table calculation and what that means for the data the script sees, when to deploy a function versus writing a script inline, and how to put a model into production without making every dashboard wait on a Python process. The lab trains a churn model on Meridian customers and scores them live in a dashboard. It also teaches the most important lesson in the module: the model tells you honestly that it has found nothing, and you learn to say so."
+  },
+  {
+   "type": "agenda",
+   "items": [
+    "The analytics extensions landscape",
+    "TabPy setup and security",
+    "SCRIPT_ functions are table calculations",
+    "Deployed functions vs inline scripts",
+    "Use cases and operationalizing models",
+    "Interpreting outputs responsibly",
+    "Lab 8: churn risk, anomalies and a forecast overlay"
+   ],
+   "notes": "Four lecture sections and the lab hand-off, about 65 minutes. Section one surveys the landscape and installs TabPy securely. Section two is the technical core: the SCRIPT_REAL, SCRIPT_INT, SCRIPT_STR and SCRIPT_BOOL functions, the _arg1 convention, and why addressing and partitioning decide what your Python code receives. Section three lists the use cases that justify the complexity and compares three ways to operationalize a model: live scoring in a visualization, batch scoring in a Prep script step, and precomputed columns. Section four is about judgement: base rates, calibration, drift, explainability, uncertainty, and the privacy consequences of data leaving the Tableau boundary. Each section ends with a quiz question. Priya Natarajan, Head of E-commerce, is the stakeholder: she wants a churn-risk score on every online customer."
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "Analytics extensions and TabPy",
+   "kicker": "Bringing your own model into the view",
+   "notes": "Section one. An analytics extension is a service outside Tableau that a worksheet calculation can call. Tableau sends it data, the service runs code, and the result comes back as values in the view. Tableau ships support for four kinds of service, and TabPy, the open-source Python server maintained by Tableau, is the one you will use. We start with the landscape so you can answer the question Sam Kowalczyk will ask first: what exactly runs where, and who maintains it. Then we install TabPy, lock it down with authentication and HTTPS, and connect Desktop to it. Tableau Cloud can use TabPy too, but only when the server is reachable from the internet, which is a conversation with IT before it is a conversation with Tableau."
+  },
+  {
+   "type": "cards",
+   "title": "The analytics extensions landscape",
+   "cards": [
+    {
+     "icon": "FaCode",
+     "heading": "TabPy",
+     "text": "Tableau's open-source Python server. pip install, port 9004. Inline scripts and deployed functions. The default choice."
+    },
+    {
+     "icon": "FaChartLine",
+     "heading": "Rserve",
+     "text": "The R equivalent. Same SCRIPT_ functions, arguments arrive as .arg1, .arg2. Pick it when the team's models live in R."
+    },
+    {
+     "icon": "FaCloud",
+     "heading": "Einstein Discovery",
+     "text": "Salesforce-hosted predictive models. Needs Salesforce licensing; predictions come back through the same calculations."
+    },
+    {
+     "icon": "FaPlug",
+     "heading": "Analytics Extensions API",
+     "text": "An open REST spec. Build your own service (Java, Go, anything) that answers /info and /evaluate, and Tableau treats it like TabPy."
+    }
+   ],
+   "notes": "Four doors into the same room. TabPy is Python, open source, and the one with the most community material; it is what this module uses. Rserve is the R server; the calculations are identical except the arguments are named .arg1 in R rather than _arg1 in Python, and the connection type in the dialog is Rserve. Einstein Discovery is Salesforce's hosted machine learning; it is a strong option for organizations already on Salesforce and a licensing conversation for everyone else, so we mention it and move on. The fourth door is the one architects should know: the Analytics Extensions API is a published REST specification. Any service that implements its endpoints, chiefly /info and /evaluate, can be registered in Tableau as an extension. Meridian could wrap an existing scoring microservice this way without rewriting it in Python. Whichever door you choose, the Tableau side is the same four functions you will meet in section two."
+  },
+  {
+   "type": "diagram_flow",
+   "title": "What happens when a view calls Python",
+   "boxes": [
+    {
+     "icon": "FaEye",
+     "label": "View renders",
+     "text": "Table calc evaluates after the query"
+    },
+    {
+     "icon": "FaLayerGroup",
+     "label": "Partition built",
+     "text": "Rows at the view's level of detail"
+    },
+    {
+     "icon": "FaExchangeAlt",
+     "label": "HTTPS POST",
+     "text": "Script + _arg lists to TabPy /evaluate"
+    },
+    {
+     "icon": "FaCode",
+     "label": "Python runs",
+     "text": "Your code, your libraries"
+    },
+    {
+     "icon": "FaUndo",
+     "label": "List returns",
+     "text": "One value per row, back into the view"
+    }
+   ],
+   "caption": "Every refresh of the view repeats the round trip. Nothing is cached between renders.",
+   "notes": "Follow one request end to end, because every later rule falls out of this picture. Tableau runs its normal query first and gets the aggregated rows at the view's level of detail. Then the SCRIPT_ calculation runs as a table calculation on those rows, partition by partition. For each partition it packs the arguments into lists, puts your script text and those lists into a JSON body, and POSTs it to the extension's /evaluate endpoint over HTTP or HTTPS. TabPy executes the Python, takes the returned list and sends it back. Tableau lines the list up against the partition rows and draws the marks. Two consequences to hold on to: the data that leaves Tableau is the aggregated data in the view, not the raw table, and every interaction that re-renders the view, a filter click, a parameter change, repeats the whole trip. Section three builds its operating advice on exactly those two facts."
+  },
+  {
+   "type": "steps",
+   "title": "TabPy setup and security, in order",
+   "steps": [
+    {
+     "heading": "Install",
+     "text": "pip install tabpy (Python 3.9+). Run tabpy; it listens on port 9004."
+    },
+    {
+     "heading": "Config file",
+     "text": "tabpy --config=tabpy.conf. Set TABPY_PORT, logging, and TABPY_EVALUATE_ENABLE."
+    },
+    {
+     "heading": "Authentication",
+     "text": "tabpy-user add -u analyst -f users.txt, then TABPY_PWD_FILE in the config. Tableau signs in with those credentials."
+    },
+    {
+     "heading": "HTTPS",
+     "text": "TABPY_TRANSFER_PROTOCOL=https plus TABPY_CERTIFICATE_FILE and TABPY_KEY_FILE. Required for Cloud."
+    },
+    {
+     "heading": "Connect Desktop",
+     "text": "Help → Settings and Performance → Manage Analytics Extension Connection → TabPy, host, port, Test Connection."
+    },
+    {
+     "heading": "Connect Cloud or Server",
+     "text": "Site Settings → Extensions → Analytics Extensions. Cloud needs an endpoint reachable from the internet, with SSL."
+    }
+   ],
+   "notes": "Six steps, and the order matters because the lab does them in this order. Install with pip and start the server; a bare tabpy command gives you an unauthenticated HTTP server on port 9004, fine for your laptop and nothing else. Move to a config file immediately. The two settings to know by name are TABPY_PWD_FILE, which turns on username and password authentication, and TABPY_EVALUATE_ENABLE, which, set to false, refuses inline scripts so the server only runs functions someone deployed on purpose. HTTPS needs a certificate and key file; self-signed is fine for a lab. In Desktop the connection lives under Help → Settings and Performance → Manage Analytics Extension Connection: choose TabPy, enter host and port, tick sign-in and SSL as configured, and use Test Connection. On Tableau Cloud and Server the site administrator configures the same thing under site settings, Extensions, Analytics Extensions, one connection per site per type. Cloud cannot reach localhost: the TabPy host must be on the public internet or behind an allow-listed gateway, over SSL. That is an IT ticket, not a Tableau setting."
+  },
+  {
+   "type": "two_column",
+   "title": "Desktop versus Cloud: who holds the connection",
+   "left": {
+    "heading": "Tableau Desktop",
+    "bullets": [
+     "One connection per Desktop install, set by the author",
+     "localhost:9004 works",
+     "HTTP tolerated for local work",
+     "Connection is not saved in the workbook",
+     "Publishing requires the site to have its own connection"
+    ]
+   },
+   "right": {
+    "heading": "Tableau Cloud and Server",
+    "bullets": [
+     "One connection per site per extension type, set by an admin",
+     "Host must be reachable from Tableau Cloud",
+     "SSL required on Cloud",
+     "Published workbooks use the site's connection, not yours",
+     "Extracts cannot pre-compute SCRIPT_ results"
+    ]
+   },
+   "notes": "Students are regularly surprised the first time a workbook that worked in Desktop publishes and every SCRIPT_ field turns to an error. The connection details are not part of the workbook. Desktop keeps one connection in its own settings; a site keeps one connection per extension type in its settings, configured by an administrator. When you publish, Tableau Cloud or Server uses the site connection. If the site has none, or it points to a different TabPy with different deployed functions, the calculations fail. For Meridian, Sam's team will stand up a TabPy on a server reachable from Tableau Cloud with SSL and authentication, and the same deployed functions you tested locally. One more point: because SCRIPT_ fields are table calculations evaluated at render time, an extract does not store their results. Extracts help the query underneath, not the Python round trip."
+  },
+  {
+   "type": "quiz",
+   "question": "A workbook with SCRIPT_REAL fields works in Desktop against localhost:9004. After publishing to Tableau Cloud the fields show an error. What is the most likely cause?",
+   "options": [
+    "The workbook must be saved as .twbx to carry the Python code",
+    "Tableau Cloud uses the site's analytics extension connection, and none is configured or it cannot reach your TabPy",
+    "SCRIPT_REAL is Desktop-only and must be replaced with MODEL_QUANTILE",
+    "The extract must be refreshed to store the Python results"
+   ],
+   "answer": 1,
+   "explanation": "The connection is not stored in the workbook. Cloud needs its own configured connection to a TabPy reachable from the internet over SSL.",
+   "notes": "Give the room thirty seconds. The answer is the second option. Discuss why each wrong option is wrong: packaging a workbook as .twbx carries data and images, never the extension connection; SCRIPT_REAL works perfectly well on Tableau Cloud once a site connection exists, so swapping to MODEL_QUANTILE throws away the model; and extracts store query results, never table calculation results, so refreshing one changes nothing. The fix is an administrator task: configure the site's analytics extension connection to a TabPy that Tableau Cloud can reach over SSL, with the same deployed functions you tested locally."
+  },
+  {
+   "type": "section",
+   "number": 2,
+   "title": "SCRIPT_ functions are table calculations",
+   "kicker": "Addressing decides what Python sees",
+   "notes": "Section two is the heart of the module. There are four functions: SCRIPT_REAL, SCRIPT_INT, SCRIPT_STR and SCRIPT_BOOL. They differ only in the data type of the list they expect back. All four take a string of Python followed by any number of aggregated expressions, which the script sees as _arg1, _arg2 and so on. And all four are table calculations. If Module 5 of Level 2 taught you anything, it is that a table calculation's result depends entirely on how it is partitioned and addressed, and that is doubly true here because the partition is literally the list your Python receives. We will read one calculation line by line, draw what TabPy gets, and then look at the two ways to package code: inline scripts and deployed functions."
+  },
+  {
+   "type": "code",
+   "title": "Anatomy of a SCRIPT_REAL calculation",
+   "language": "Tableau",
+   "code": "// Z-score of monthly revenue, computed along Table (across)\nSCRIPT_REAL(\n  \"import numpy as np\n   x = np.array(_arg1)\n   return list((x - x.mean()) / x.std())\",\n  SUM([Line Total])\n)",
+   "explain": [
+    "The first argument is Python source, as a Tableau string",
+    "SUM([Line Total]) becomes _arg1: a list, one element per row of the partition",
+    "The script must return a list of the same length",
+    "REAL means floats back; INT, STR and BOOL are the other three"
+   ],
+   "caption": "With 58 months on Columns and one partition, _arg1 is a list of 58 floats.",
+   "notes": "Read it from the inside out. SUM([Line Total]) is an aggregate, as every argument must be; a non-aggregated field here is a compile error, which is why you will see ATTR() wrapped around dimensions in these calculations. Tableau evaluates the aggregate for every row of the partition and hands the results to Python as a list named _arg1. The script runs once per partition, not once per row. It returns a list; Tableau requires the same length as the input, or the field shows an error. The function name sets the return type. SCRIPT_REAL for probabilities, z-scores and forecasts; SCRIPT_INT for cluster labels and counts; SCRIPT_STR for category names or sentiment labels; SCRIPT_BOOL for flags. In the lab this exact calculation runs over 58 monthly totals and July 2026 comes back with z = 2.17, the only month beyond two standard deviations."
+  },
+  {
+   "type": "diagram_flow",
+   "title": "One partition in, one list out",
+   "boxes": [
+    {
+     "icon": "FaTable",
+     "label": "Partition",
+     "text": "58 rows: Jan 2022 to Oct 2026"
+    },
+    {
+     "icon": "FaListOl",
+     "label": "_arg1",
+     "text": "[351772.19, 321318.96, … 786398.48]"
+    },
+    {
+     "icon": "FaCode",
+     "label": "Script",
+     "text": "runs once for this partition"
+    },
+    {
+     "icon": "FaListOl",
+     "label": "return",
+     "text": "[-1.42, -1.50, … -0.23]"
+    },
+    {
+     "icon": "FaChartBar",
+     "label": "Marks",
+     "text": "value i goes to row i"
+    }
+   ],
+   "caption": "Change Compute Using and you change the partition, so you change _arg1 and therefore the answer.",
+   "notes": "This is the picture to keep in your head. The partition is the set of rows the table calculation treats as one group; addressing is the order within it. Tableau builds the argument lists from the partition, calls the script once, and maps the returned list back by position. Now imagine the same calculation with Category on Color and Compute Using left on the default Table (across). The partition is still the whole table, so _arg1 interleaves seven categories' months into one list and the z-scores compare Water Sports Julys with Accessories Februaries. Set Compute Using to Specific Dimensions with only Month ticked and Category unticked, and you get seven partitions, seven calls, seven sets of z-scores computed within each category. The Python did not change. The answer did. Every SCRIPT_ field you write should be followed by a deliberate Compute Using choice, and the lab makes you set it explicitly every time."
+  },
+  {
+   "type": "bullets",
+   "title": "Rules that follow from being a table calculation",
+   "bullets": [
+    "Arguments must be aggregates: SUM, AVG, ATTR, or a FIXED LOD wrapped in an aggregate",
+    "Compute Using sets the partition; the default (Table across) is rarely what you want",
+    "The script runs once per partition; return exactly as many values as it received",
+    "Results exist only in the view: no extract storage, no data source filter, no Pulse",
+    "Every re-render repeats the call; parameter changes and filters are round trips",
+    "Table calc filters apply after the script ran, so hidden rows still shaped the result"
+   ],
+   "callout": {
+    "heading": "Lab pattern",
+    "text": "Churn Risk computed by Customer ID: one partition per customer would be 22,726 calls. One partition with Customer ID as addressing is one call with lists of 22,726. Same answer, very different speed.",
+    "icon": "FaBolt"
+   },
+   "notes": "Six rules, all consequences of the previous two slides. Aggregation: the arguments are computed per row of the view, so they have to be aggregates; a row-level field like Recency Days must become AVG(Recency Days) or ATTR(Recency Days). Compute Using is the partition and must be set on purpose. One call per partition, same-length return. Results live only in the rendered view, which rules out storing them in an extract, filtering a data source by them, or feeding Pulse metrics with them. Every re-render is a network call, which section three turns into an operating decision. And table-calculation filters are applied after the computation, so filtering out a customer in the view does not remove them from the list Python saw. The callout is the performance insight students most often get backwards: computing along Customer ID, with Customer ID as the addressing field, makes one call carrying three lists of 22,726 values. Partitioning by Customer ID would make 22,726 calls of length one, and the view would take minutes."
+  },
+  {
+   "type": "table",
+   "title": "The four functions and their cousins",
+   "headers": [
+    "Function",
+    "Returns",
+    "Typical use",
+    "Watch for"
+   ],
+   "rows": [
+    [
+     "SCRIPT_REAL",
+     "float list",
+     "Probabilities, z-scores, forecasts",
+     "Nulls if the list has None"
+    ],
+    [
+     "SCRIPT_INT",
+     "integer list",
+     "Cluster labels, ranks, counts",
+     "Round in Python, not in Tableau"
+    ],
+    [
+     "SCRIPT_STR",
+     "string list",
+     "Sentiment labels, segment names",
+     "Return str(), not numpy types"
+    ],
+    [
+     "SCRIPT_BOOL",
+     "boolean list",
+     "Anomaly flags, pass/fail",
+     "Return Python bool, not 0/1"
+    ],
+    [
+     "MODEL_EXTENSION_REAL",
+     "float list",
+     "Call a deployed model with named inputs",
+     "Needs a deployed function"
+    ],
+    [
+     "MODEL_QUANTILE / PERCENTILE",
+     "float list",
+     "Built-in linear, rf, gp models",
+     "No custom code; Level 2 Module 9"
+    ]
+   ],
+   "caption": "All six are table calculations. Only the first four carry arbitrary code.",
+   "notes": "The four SCRIPT_ functions differ only by return type, and the Watch for column lists the error each one produces in practice. Python's numpy types do not serialize as Tableau expects, so convert with float(), int(), str() or bool() before returning; the lab's deployed functions do this for you. The two cousins at the bottom connect this module to Level 2. MODEL_EXTENSION_REAL and its INT, STR and BOOL siblings call a deployed function on the extension with named arguments, so the author never writes Python in the calculation; the model name and inputs are all they see. MODEL_QUANTILE and MODEL_PERCENTILE are Tableau's built-in predictive functions, limited to linear, random forest and Gaussian process models fitted on the marks in the view. They are the right tool when a quick fit inside the view is enough, and the wrong one when you need a model trained on history, custom features or a library."
+  },
+  {
+   "type": "compare",
+   "title": "Deployed functions versus inline scripts",
+   "left_heading": "Deployed function (tabpy_client.deploy)",
+   "right_heading": "Inline script in the calculation",
+   "rows": [
+    [
+     "Where the code lives",
+     "On the TabPy server, versioned, with a description",
+     "Inside the calculated field, in every workbook that uses it"
+    ],
+    [
+     "What Tableau sends",
+     "tabpy.query('churn_score', _arg1, _arg2, _arg3)",
+     "The whole Python source, every render"
+    ],
+    [
+     "Who can change it",
+     "Whoever can deploy to the server",
+     "Anyone who can edit the calculation"
+    ],
+    [
+     "Libraries and models",
+     "Loaded once at deploy; trained weights baked in",
+     "Imported on every call; no place to keep a model"
+    ],
+    [
+     "Governance",
+     "TABPY_EVALUATE_ENABLE=false allows only these",
+     "Needs evaluate enabled: arbitrary code from the viz"
+    ],
+    [
+     "Best for",
+     "Production scoring, shared models",
+     "Exploration, one-off statistics, teaching"
+    ]
+   ],
+   "notes": "Two ways to get Python into a view. An inline script puts the source code inside the calculated field. It is perfect for exploration, for the z-score we just read, and for teaching. It is wrong for production: the code is copied into every workbook that needs it, anyone with edit rights can change it, there is nowhere to keep a trained model, and the TabPy server has to accept arbitrary code from the visualization layer. A deployed function is registered on the server once with tabpy_client.deploy, under a name, with a description and a version. Tableau calls it with tabpy.query and the argument lists, and the code is one line. The model weights live in the function, loaded once. Governance follows: set TABPY_EVALUATE_ENABLE to false and the server refuses inline scripts entirely, so the only Python that can run is what someone deployed on purpose and reviewed. The lab does both: inline for the z-score, deployed for churn and the isolation forest."
+  },
+  {
+   "type": "code",
+   "title": "Deploying and calling a function",
+   "language": "Python",
+   "code": "# deploy_churn.py (run once, on the analyst's machine)\nimport tabpy_client\nclient = tabpy_client.Client('http://localhost:9004')\nclient.deploy('churn_score', churn_score,\n              'Churn probability from recency, frequency, monetary',\n              override=True)\n# churn_score(recency, frequency, monetary) -> list of floats\n\n// Tableau calculated field: Churn Risk\nSCRIPT_REAL(\n  \"return tabpy.query('churn_score',\n     _arg1, _arg2, _arg3)['response']\",\n  AVG([Recency Days]), AVG([Frequency]), AVG([Monetary])\n)",
+   "explain": [
+    "deploy registers the Python function under a name; override replaces version n with n+1",
+    "The function must accept lists and return a list of equal length",
+    "tabpy.query returns a dict; ['response'] is the list Tableau needs",
+    "Three aggregates become _arg1, _arg2, _arg3 in that order"
+   ],
+   "notes": "Top half is Python run once from a terminal; bottom half is the Tableau calculation that uses it forever after. tabpy_client.Client points at the server; set_credentials comes next if authentication is on. deploy takes the endpoint name, the function object, a description and override=True so re-deploying creates a new version instead of failing. The function's contract is the same as inline scripts: lists in, one list out, same length. On the Tableau side the calculation shrinks to one line. tabpy.query sends the three argument lists to the named endpoint and gets back a dictionary; the response key holds the list. Argument order is positional: AVG(Recency Days) is _arg1 and must be the function's first parameter. The lab's deploy script has a dry-run mode that prints exactly this call and scores five sample customers locally, so students without a running TabPy can still verify the model."
+  },
+  {
+   "type": "demo",
+   "title": "Demo: a z-score in three minutes",
+   "steps": [
+    "Connect Desktop to TabPy: Help → Settings and Performance → Manage Analytics Extension Connection, Test Connection",
+    "New sheet: MONTH(Order Date) continuous on Columns, SUM(Line Total) on Rows",
+    "Create Revenue Z: the SCRIPT_REAL numpy z-score, drag to Rows as a second axis",
+    "Right-click the pill → Compute Using → Table (across); read July 2026 = 2.17",
+    "Drop Category on Color; watch the values change; set Compute Using → Specific Dimensions → Month only",
+    "Create Anomaly = ABS([Revenue Z]) > 2 and put it on Color"
+   ],
+   "watch_for": [
+    "Test Connection must succeed before any SCRIPT_ field compiles",
+    "Only July 2026 passes 2 with one partition; several months pass once partitioned by Category",
+    "A compile error about aggregation means a bare field slipped in as an argument",
+    "Every Compute Using change fires a new request; watch the status bar"
+   ],
+   "notes": "Perform this live and slowly; the lab's Part C has students repeat it. The point of the demo is the fifth step. With one partition, the z-scores describe each month against all 58, and only July 2026, at 1,667,118.48 dollars, sits beyond two standard deviations; December 2025 is at 1.78 and July 2025 at 1.96. Drop Category on Color and the default partition still spans the whole table, so the list Python receives interleaves seven categories and the numbers become meaningless. Fix the Compute Using and the calculation runs seven times, once per category, and within Water Sports the summer months stand out far more sharply. Ask the room which version Priya wants and let them realize there is no right answer until the question is specific: unusual for the company, or unusual for the category. That is the lesson of the section in one picture."
+  },
+  {
+   "type": "quiz",
+   "question": "SCRIPT_REAL(\"...\", SUM([Line Total])) is on a view with Month on Columns and Category on Color. Compute Using is the default Table (across). How many times does the script run and what does _arg1 hold?",
+   "options": [
+    "Once, with 58 values, one per month",
+    "Seven times, each with 58 values for one category",
+    "Once, with 406 values interleaving all categories and months",
+    "406 times, with one value each"
+   ],
+   "answer": 2,
+   "explanation": "Table (across) makes the whole table one partition: 7 × 58 = 406 marks go to Python in one list. Partition by Category (Specific Dimensions → Month) to get seven calls of 58.",
+   "notes": "This is the commonest real-world bug with SCRIPT_ fields and the reason the section exists. With Table (across), the partition is the whole table: seven categories times fifty-eight months is 406 marks, and they go to Python as one list in whatever order the table lays them out, so a z-score compares Water Sports Julys with Accessories Februaries. The script runs once. To get the per-category answer, set Compute Using to Specific Dimensions with Month ticked and Category unticked, which yields seven partitions and seven calls of fifty-eight values. Make students say out loud what the partition is before they trust any number from an extension."
+  },
+  {
+   "type": "section",
+   "number": 3,
+   "title": "Use cases and operationalizing",
+   "kicker": "Where in the pipeline should the model run?",
+   "notes": "Section three asks two questions. First, what is worth this machinery? A SCRIPT_ call adds a server, a network hop, a security review and a Python dependency to a dashboard, so the use case has to earn it. Second, once you have a model, where does it run: live inside the visualization on every render, in a Prep script step that scores a table on a schedule, or upstream as a precomputed column in the warehouse? The three differ in latency, cost and governance, and the right answer for Meridian's churn score is not the one that is most fun to build. We finish with a recap of the MODEL_ functions so you can tell when the built-ins are enough."
+  },
+  {
+   "type": "table",
+   "title": "Use cases that earn an analytics extension",
+   "headers": [
+    "Use case",
+    "Library",
+    "Returns",
+    "Meridian example"
+   ],
+   "rows": [
+    [
+     "Forecasting",
+     "statsmodels, Prophet",
+     "SCRIPT_REAL point and interval",
+     "Monthly revenue with holiday effects, compared to the built-in forecast"
+    ],
+    [
+     "Clustering",
+     "scikit-learn KMeans, DBSCAN",
+     "SCRIPT_INT label",
+     "Customer groups on RFM with your own scaling"
+    ],
+    [
+     "Classification / scoring",
+     "scikit-learn, LightGBM",
+     "SCRIPT_REAL probability",
+     "Churn risk per customer (the lab)"
+    ],
+    [
+     "Anomaly detection",
+     "numpy, IsolationForest",
+     "SCRIPT_REAL score, SCRIPT_BOOL flag",
+     "Unusual revenue months; unusual store days"
+    ],
+    [
+     "NLP sentiment",
+     "VADER, transformers",
+     "SCRIPT_STR label or REAL score",
+     "Return reasons and review text"
+    ],
+    [
+     "Optimization",
+     "scipy.optimize, PuLP",
+     "SCRIPT_REAL allocation",
+     "Inventory allocation across 39 stores under a budget"
+    ]
+   ],
+   "caption": "If the built-in Analytics pane does it well enough, use the Analytics pane.",
+   "notes": "Six families. Forecasting with statsmodels or Prophet gives you models with holidays, regressors and your own interval method, which Tableau's exponential smoothing does not; the lab compares the two. Clustering with scikit-learn lets you choose the algorithm and the scaling instead of accepting Tableau's k-means. Classification and scoring is the headline case: a model trained on history, deployed once, scoring whatever is in the view. Anomaly detection ranges from a five-line z-score to an isolation forest. NLP sentiment on return reasons or reviews is impossible without an extension. Optimization, allocating inventory or budget under constraints, is a surprisingly good fit because the view already holds the inputs and the answer is one number per row. The caption is the discipline: a trend line, a forecast and MODEL_QUANTILE need no server. Reach for TabPy when the built-in answer is wrong or missing, not when it is merely less interesting."
+  },
+  {
+   "type": "cards",
+   "title": "Three places a model can run",
+   "cards": [
+    {
+     "icon": "FaBolt",
+     "heading": "Live in the viz",
+     "text": "SCRIPT_ or MODEL_EXTENSION_ at render time. Reacts to parameters. Pays the round trip on every interaction."
+    },
+    {
+     "icon": "FaSyncAlt",
+     "heading": "Batch in Prep",
+     "text": "A script step scores the table on a schedule and writes a published source. Scores are a field like any other."
+    },
+    {
+     "icon": "FaDatabase",
+     "heading": "Precomputed upstream",
+     "text": "The data platform writes the score column (dbt, Airflow, a stored procedure). Tableau just reads it."
+    }
+   ],
+   "notes": "Three patterns, and most real deployments use two of them. Live scoring in the visualization is what section two built: the calculation calls the extension while the view renders. It is the only pattern that can react to a parameter the viewer changes, for example the as-of date in the lab, or a what-if input. Batch scoring in Prep uses the script step from Module 2: the flow aggregates customers, sends the table to TabPy once, gets back a scored table and publishes it. Scores become ordinary fields: filterable, extractable, usable in Pulse and data source filters. Precomputed upstream pushes the same idea into the data platform; Tableau never knows a model exists. For Meridian's churn score the honest recommendation is batch, nightly, with the live version kept for Priya's what-if exploration. The next slide puts numbers on why."
+  },
+  {
+   "type": "compare",
+   "title": "Live scoring versus batch or precomputed",
+   "left_heading": "Live in the viz (SCRIPT_ / MODEL_EXTENSION_)",
+   "right_heading": "Batch in Prep or precomputed column",
+   "rows": [
+    [
+     "Latency",
+     "Round trip per render; seconds for 22,726 customers",
+     "Zero at view time; minutes once per schedule"
+    ],
+    [
+     "Cost",
+     "TabPy sized for peak viewers; every click is compute",
+     "One run per refresh; cheapest at scale"
+    ],
+    [
+     "Freshness",
+     "As fresh as the query underneath",
+     "As of the last flow run"
+    ],
+    [
+     "Governance",
+     "Code or endpoint referenced in each workbook; site connection required",
+     "Scored field documented in the published source; lineage in Catalog"
+    ],
+    [
+     "Reusability",
+     "Results trapped in the view: no extracts, filters, Pulse",
+     "A field like any other, everywhere"
+    ],
+    [
+     "Best for",
+     "What-if parameters, exploration, small partitions",
+     "Operational scoring, dashboards for many viewers"
+    ]
+   ],
+   "notes": "Read the rows as the questions Sam Kowalczyk will ask. Latency: a live score pays the network and Python time on every render; the lab measures a few seconds for one call carrying 22,726 customers, acceptable for an analyst, not for a dashboard with two hundred viewers refreshing filters. Cost follows: TabPy must be sized for peak concurrency, whereas a batch run happens once per schedule. Freshness is the live pattern's genuine advantage, but only if the underlying data is fresher than the batch schedule, which for a nightly extract it is not. Governance favors batch decisively: the score is a documented field in a certified published source with lineage in Catalog, instead of code referenced from inside workbooks. Reusability is the clincher: live results cannot be extracted, used in a data source filter or fed to Pulse. So batch for the operational score, live for the what-if. Both can call the same deployed function, which is the point of deploying."
+  },
+  {
+   "type": "code",
+   "title": "Batch scoring in a Prep script step",
+   "language": "Python",
+   "code": "import pandas as pd\ndef churn_batch(df):\n    # df columns: CustomerID, LastOrderDate, Orders, Revenue\n    out = pd.DataFrame({'CustomerID': df['CustomerID'].astype(str)})\n    last = pd.to_datetime(df['LastOrderDate'])\n    out['Recency'] = (last.max() - last).dt.days\n    out['Frequency'] = df['Orders'].astype(int)\n    out['Monetary'] = df['Revenue'].astype(float).round(2)\n    out['Churn Risk'] = score(out[['Recency','Frequency','Monetary']])\n    return out\ndef get_output_schema():\n    return pd.DataFrame({'CustomerID': prep_string(),\n        'Recency': prep_int(), 'Frequency': prep_int(),\n        'Monetary': prep_decimal(), 'Churn Risk': prep_decimal()})",
+   "explain": [
+    "Prep sends the whole step as one DataFrame and calls your function once",
+    "get_output_schema is a contract: the returned columns and types must match exactly",
+    "prep_string, prep_int, prep_decimal, prep_bool exist only inside Prep's TabPy",
+    "Same model weights as the deployed function, so live and batch agree"
+   ],
+   "notes": "This is Module 2's rfm_score.py pattern with the churn model dropped in, and the lab's Part E file is exactly this with the weights loaded from JSON. Prep's script step differs from a SCRIPT_ calculation in two ways. It sends the whole table as a pandas DataFrame and calls the function once, not per partition. And it calls get_output_schema first, before running the flow, to learn the output columns; the function must return exactly those columns with those types or Prep reports a schema error. The prep_ helper functions exist only inside the TabPy process Prep talks to, which is why the standalone version of the file defines stand-ins. The design discipline is on the last explain line: live scoring and batch scoring must load the same weights from the same model file, so that Priya's what-if view and the nightly published source never disagree about a customer."
+  },
+  {
+   "type": "bullets",
+   "title": "MODEL_ functions: what the built-ins do and where they stop",
+   "bullets": [
+    "MODEL_QUANTILE and MODEL_PERCENTILE fit linear, rf or gp models on the marks in view",
+    "Fitted at render time on the partition: no history, no saved model, no custom features",
+    "Predictors must be aggregated; one target; Compute Using decides the training set",
+    "MODEL_EXTENSION_REAL/INT/STR/BOOL call a deployed extension function by name",
+    "Built-ins are enough for 'what should this store earn for its size'",
+    "Not enough for 'will this customer churn': that needs history the view does not hold"
+   ],
+   "callout": {
+    "heading": "Rule of thumb",
+    "text": "If the training data is the marks in the view, use MODEL_. If the training data is history, a library or a saved model, deploy a function.",
+    "icon": "FaLightbulb"
+   },
+   "notes": "A recap of Level 2 Module 9 so students can place the boundary. MODEL_QUANTILE and MODEL_PERCENTILE are real predictive functions: they fit a model and return a quantile or a percentile for each mark. But they fit on the marks in the current partition, at render time, with only three model families, one target, and no way to add features, to persist the fit or to train on more history than the view shows. They answered Marcus's store-size question in Level 2 because the training data, 39 stores and their square footage, was the view. Churn needs history the dashboard does not display: what customers did before an as-of date and whether they came back. That is a model trained elsewhere and deployed. MODEL_EXTENSION_REAL and siblings are the bridge: they call a deployed function by name with named inputs, so authors get deployed-model power with MODEL_ syntax and no Python in the calculation."
+  },
+  {
+   "type": "big_idea",
+   "text": "Deploy the model once, score it where the data lives, and keep the live call for the questions only a human can ask.",
+   "attribution": "Course mantra, Module 8",
+   "notes": "Pause on this before the quiz. One model, deployed once, with its weights in one place. Score in batch for the dashboards everyone opens, because that is where the data lives and where governance can see it. Use the live SCRIPT_ or MODEL_EXTENSION_ call for the what-if: the analyst changing the as-of date, the merchandiser trying a different discount. If you remember one sentence from the operating half of this module, this is it, and the capstone grades you on applying it."
+  },
+  {
+   "type": "quiz",
+   "question": "Priya wants a churn-risk score on a dashboard viewed by 150 account managers every morning, filtered by region. Which pattern should you recommend first?",
+   "options": [
+    "SCRIPT_REAL inline in the dashboard, so it is always fresh",
+    "A Prep script step that scores customers nightly into a published, certified data source",
+    "MODEL_QUANTILE on the dashboard marks",
+    "Ask each account manager to run the Python notebook"
+   ],
+   "answer": 1,
+   "explanation": "Many viewers, operational use, nightly data: batch scoring wins on latency, cost and governance, and the score becomes an ordinary field. Keep a live SCRIPT_ view for what-if work.",
+   "notes": "The answer is the Prep script step. Option A, an inline SCRIPT_REAL on the dashboard, pays the Python round trip on every one of a hundred and fifty viewers' filter clicks every morning, and the result cannot be extracted or reused. Option C, MODEL_QUANTILE, fits on the marks in the view and has no access to the purchase history a churn label needs. Option D is not a deployment at all. Batch scoring nightly writes the score into a published, certified data source where it is an ordinary field with lineage, and the same deployed function can still serve a live what-if view for Priya's own exploration."
+  },
+  {
+   "type": "section",
+   "number": 4,
+   "title": "Interpreting outputs responsibly",
+   "kicker": "A score without its uncertainty is a rumor",
+   "notes": "Section four. Everything so far was mechanics. This section is judgement, and it is where the module's lab delivers its real lesson. The churn model you train in Part A is a correctly built logistic regression on sensible features, and on Meridian's data it has an AUC of 0.50. It cannot tell churners from non-churners at all, because the synthetic generator assigns orders to customers at random; there is no behavioral signal to find. A dashboard that shows those scores as if they meant something is worse than no dashboard. We cover the five checks every model output must pass before it reaches a stakeholder, and then the privacy consequences of sending data to a Python process outside Tableau."
+  },
+  {
+   "type": "cards",
+   "title": "Five checks before a score reaches a dashboard",
+   "cards": [
+    {
+     "icon": "FaBalanceScale",
+     "heading": "Base rate",
+     "text": "52% of labelled customers churned. A model at 50.5% accuracy is worse than always saying 'churn'. Compare to the majority baseline, always."
+    },
+    {
+     "icon": "FaBullseye",
+     "heading": "Calibration",
+     "text": "Does 'risk 0.70' churn 70% of the time? Bin predicted vs observed. AUC ranks; calibration tells you if the number is a probability."
+    },
+    {
+     "icon": "FaHistory",
+     "heading": "Drift",
+     "text": "Trained as of April 2026, scoring October. Re-check feature means and the label rate on every batch; retrain on a schedule."
+    },
+    {
+     "icon": "FaSearch",
+     "heading": "Explainability",
+     "text": "Show the coefficients or feature contributions next to the score. Logistic regression is readable; say so when a model is not."
+    },
+    {
+     "icon": "FaExclamationTriangle",
+     "heading": "Uncertainty",
+     "text": "Never show a score without its interval, its AUC, or its band. A single decimal on a dashboard reads as certainty."
+    }
+   ],
+   "notes": "Five cards, each a check the lab makes you perform. Base rate: the labelled set is 52 percent churners, so the trivial model that calls everyone a churner scores 52 percent accuracy; the trained model's 50.5 percent is a failure, and only comparing to the baseline reveals it. Calibration: AUC tells you whether the model ranks churners above non-churners; calibration tells you whether a 0.7 means 70 percent. Bin the predictions and compare observed rates; a well-calibrated model lies on the diagonal. Drift: the model learned feature distributions as of April 2026 and scores October; recency alone has shifted by six months. Check feature means and the realized label rate on every scoring run and retrain on a schedule. Explainability: a logistic regression has three coefficients you can print on the dashboard; a gradient-boosted model does not, and the dashboard should say which kind it is. Uncertainty: show the interval, the AUC and the band, every time. The title of the section is the rule."
+  },
+  {
+   "type": "stat",
+   "title": "What the Meridian churn model honestly reports",
+   "stats": [
+    {
+     "value": "0.499",
+     "label": "test AUC: no better than a coin flip"
+    },
+    {
+     "value": "50.5%",
+     "label": "test accuracy vs 50.7% for always-predict-majority"
+    },
+    {
+     "value": "52.0%",
+     "label": "churn rate in the 21,829 labelled customers"
+    },
+    {
+     "value": "0.49–0.58",
+     "label": "range of every customer's score: nothing to rank on"
+    }
+   ],
+   "caption": "Computed by snippets/train_churn.py: RFM as of 2026-04-30, churn = no order May–Oct 2026, 80/20 split, logistic regression.",
+   "notes": "These are the lab's numbers and they are the point. The features are the right ones, recency, frequency and monetary value, the same RFM Module 2 built. The label is sound: no order in the six months after the as-of date. The split and the fit are standard. And the result is an AUC of 0.499 on 4,366 held-out customers, accuracy a hair below the majority baseline, and scores packed between 0.49 and 0.58, so the risk histogram is one narrow spike and the top-50 at-risk list is just the top-50 by spend. Meridian's synthetic generator picks the customer for each order uniformly at random, so past behavior genuinely carries no information about future behavior. On real retail data RFM usually does predict churn, with AUCs of 0.7 to 0.8. The skill the lab teaches is recognizing the difference, writing it on the dashboard, and telling Priya that the honest answer is a flat line rather than a ranked list."
+  },
+  {
+   "type": "bullets",
+   "title": "Data privacy when scripts leave the Tableau boundary",
+   "bullets": [
+    "Every SCRIPT_ call sends the partition's values to a process Tableau does not govern",
+    "RLS limits each viewer's call to their rows; the TabPy log may still keep all of them",
+    "Send keys and aggregates, not names and emails: the model needs Customer ID only",
+    "On Cloud the endpoint is on the public internet: TLS, auth and an allow-list, minimum",
+    "TABPY_EVALUATE_ENABLE=false stops ad-hoc code from any author reaching the server",
+    "Document the extension in the source description and the Module 7 governance pack"
+   ],
+   "callout": {
+    "heading": "Ask before you connect",
+    "text": "Where does TabPy run, who can read its logs, what is retained, and does sending customer data there satisfy the policy Sam signed off in Module 7?",
+    "icon": "FaUserShield"
+   },
+   "notes": "Section one showed the round trip; this slide is its security review. The values in the partition travel to a server outside Tableau's permission model. If the view shows customer email next to a score, the email is in the HTTP body and quite possibly in TabPy's log. Design the calculation to need only what the model needs: keys and aggregates. Row-level security still helps, because the partition contains only rows the viewer can see, but the server sees the union of everyone's calls over the day. On Tableau Cloud the extension endpoint is on the internet, so TLS and authentication are not optional, and an allow-list of Tableau's egress addresses is good practice. Setting TABPY_EVALUATE_ENABLE to false closes the largest hole: without it, any author with a calculation editor can run arbitrary Python on your server. Finally, write it down: the analytics extension belongs in the data source description, the governance pack and the certification checklist from Module 7."
+  },
+  {
+   "type": "table",
+   "title": "What leaves Tableau, pattern by pattern",
+   "headers": [
+    "Pattern",
+    "Data sent",
+    "When",
+    "Who sees it",
+    "Control"
+   ],
+   "rows": [
+    [
+     "Live SCRIPT_ in viz",
+     "Partition values at view LOD",
+     "Every render",
+     "TabPy process and logs",
+     "TLS, auth, minimal fields, evaluate off"
+    ],
+    [
+     "Prep script step",
+     "Whole step table",
+     "Each flow run",
+     "TabPy used by Prep / Conductor",
+     "Service account, scheduled, logged once"
+    ],
+    [
+     "Precomputed column",
+     "Nothing from Tableau",
+     "Upstream schedule",
+     "Data platform only",
+     "Platform's own controls"
+    ],
+    [
+     "Einstein Discovery",
+     "Partition values",
+     "Every render",
+     "Salesforce tenant",
+     "Salesforce contract and roles"
+    ]
+   ],
+   "caption": "The further upstream the model runs, the less data crosses a boundary Tableau cannot see.",
+   "notes": "A compact way to brief Sam. Live scoring sends the view's partition on every render to a process Tableau does not govern, so the controls are network and server hygiene plus discipline about which fields are arguments. The Prep script step sends the whole table but does it once per scheduled run, under a service account, with one log entry to review; it is easier to audit precisely because it is boring. A precomputed column sends nothing from Tableau at all; the data platform owns the model and its controls. Einstein Discovery sends partition values to a Salesforce tenant, covered by that contract. The caption generalizes: moving the model upstream reduces the surface. That is a second, independent reason the operating recommendation in section three was batch first, and it is the argument that usually wins with the security team."
+  },
+  {
+   "type": "quiz",
+   "question": "The churn model reports test AUC 0.50 and accuracy 50.5% against a 52% churn rate. Priya asks for the top-50 at-risk list anyway. What is the responsible answer?",
+   "options": [
+    "Deliver the list; the dashboard is built and the scores are between 0 and 1",
+    "Lower the threshold to 0.45 so more customers are flagged",
+    "Explain that the model cannot rank customers better than chance on this data, show the baseline next to the score, and propose features or data that might carry signal",
+    "Switch to MODEL_QUANTILE, which does not report AUC"
+   ],
+   "answer": 2,
+   "explanation": "An AUC of 0.5 means the ranking is random. Report the base rate and the uncertainty, and do not present a ranked list as insight.",
+   "notes": "The responsible answer is the third option. Students will want the first because the build works, and the build working is not the same as the model working. An AUC of 0.50 means the ranking is indistinguishable from shuffling the customer list; the top-50 would be fifty names chosen by noise and spend. Lowering the threshold flags more customers with the same uninformative score. MODEL_QUANTILE does not report AUC but would be no better and would hide the problem. Say what the model found, put the base rate and the AUC on the dashboard, and propose where a real signal might come from: web sessions, returns, promo response, tenure."
+  },
+  {
+   "type": "lab",
+   "title": "Lab 8: churn risk, anomalies and a forecast overlay",
+   "summary": "Priya Natarajan wants a churn-risk score on every customer in a dashboard. You train it in Python, deploy it to TabPy, score it live with SCRIPT_REAL computed by Customer ID, report honestly what it finds, then flag anomalous revenue months and overlay a Python forecast on Tableau's.",
+   "tasks": [
+    "Part A: train_churn.py builds RFM as of 2026-04-30, labels churn, fits logistic regression, reports AUC; deploy_churn.py --dry-run",
+    "Part B: FIXED LODs anchored to an As Of Date parameter; Churn Risk via SCRIPT_REAL computed by Customer ID; dashboard with histogram, top-50, risk by Segment and Tier",
+    "Part C: inline z-score on 58 months (July 2026 flagged); IsolationForest deployed variant",
+    "Part D: forecast_compare.py seasonal forecast unioned with actuals against Tableau's built-in forecast",
+    "Part E: Prep script step batch scoring with get_output_schema",
+    "Record the model's AUC and base rate on the dashboard"
+   ],
+   "duration": "90 minutes (Python parts run offline; viz parts need Desktop + local TabPy)",
+   "deliverable": "Meridian-L3-M08.twbx, churn_model.json, forecast_compare.csv, your TabPy deploy scripts",
+   "files": "Meridian-L3-M06.twbx (Module 7 produced governance/, not a workbook; or the L2 capstone), shared-data/data/L1-core/, snippets/",
+   "notes": "Hand-off. Every Python script runs offline with pandas and numpy only, with scikit-learn and statsmodels used when present, and every deploy script has a dry-run mode that prints the call and scores samples locally. The Tableau parts need Desktop connected to a TabPy on localhost; students without one can still complete Parts A, D and E and read the expected views. Checkpoints: the model metrics, the churn rate in the labelled set, the number of anomaly months, and the top at-risk customer IDs, all printed by the scripts. Insist on the last task: the dashboard must display the AUC and the base rate beside the score. A churn dashboard that hides a 0.50 AUC fails the lab regardless of how well the SCRIPT_ fields work."
+  },
+  {
+   "type": "summary",
+   "bullets": [
+    "Analytics extensions (TabPy, Rserve, Einstein Discovery, the open API) let a view call code outside Tableau; secure the server before you connect",
+    "SCRIPT_REAL/INT/STR/BOOL are table calculations: the partition is the list Python receives, so set Compute Using on purpose",
+    "Deploy functions for production and turn off inline evaluation; keep inline scripts for exploration",
+    "Score in batch (Prep script step or upstream) for operational dashboards; score live for what-if parameters",
+    "MODEL_ functions fit on the marks in view; history, libraries and saved models need a deployed function",
+    "Check base rate, calibration, drift and explainability, and never show a score without its uncertainty; mind what leaves the boundary"
+   ],
+   "notes": "Six takeaways, one per section plus the mantra. If a student can explain why Compute Using changes the answer of a SCRIPT_ field, why batch scoring beats live scoring for a hundred and fifty viewers, and why an AUC of 0.50 means the top-50 list is noise, they have the module. Module 9 steps back from the technology to compare Tableau with Power BI honestly, and the churn model reappears there as an example of how each platform reaches out to Python."
+  },
+  {
+   "type": "resources",
+   "links": [
+    {
+     "label": "Tableau Help: Pass expressions with analytics extensions",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/r_connection_manage.htm"
+    },
+    {
+     "label": "Tableau Help: Table calculation functions (SCRIPT_REAL and friends)",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/functions_functions_tablecalculation.htm"
+    },
+    {
+     "label": "TabPy on GitHub: server, client, configuration and security",
+     "url": "https://github.com/tableau/TabPy"
+    },
+    {
+     "label": "Analytics Extensions API specification",
+     "url": "https://tableau.github.io/analytics-extensions-api/"
+    },
+    {
+     "label": "Tableau Help: Use a script in your flow (Prep script step)",
+     "url": "https://help.tableau.com/current/prep/en-us/prep_scripts.htm"
+    },
+    {
+     "label": "Tableau Help: Predictive modeling functions (MODEL_QUANTILE, MODEL_EXTENSION_)",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/predictions_overview.htm"
+    }
+   ],
+   "notes": "Optional reading for after the lab. The TabPy repository's README and docs folder are the authoritative source for configuration keys such as TABPY_PWD_FILE, TABPY_TRANSFER_PROTOCOL and TABPY_EVALUATE_ENABLE, and for the tabpy-user command that creates the credentials file. The Analytics Extensions API page documents the REST contract Meridian would implement if it ever wraps an existing scoring service instead of running TabPy. The Prep scripts page covers get_output_schema and the prep_ type helpers used in Part E, and the predictive modeling page has the MODEL_EXTENSION_ syntax."
+  },
+  {
+   "type": "closing",
+   "title": "Next: Module 9",
+   "text": "Tableau and Power BI: an honest comparison. VizQL versus the semantic model and DAX, LOD versus filter context, governance, pricing, and when to pick which.",
+   "notes": "End of Module 8. Save Meridian-L3-M08.twbx with the churn dashboard, the anomaly sheet and the forecast overlay, and keep churn_model.json and the deploy scripts in your tabpy folder; the capstone reuses the deployed function. Module 9 steps back from the technology to compare Tableau with Power BI honestly: VizQL against the semantic model and DAX, LOD and table calculations against filter context, governance, pricing and when to choose which. The churn model reappears there as the example of how each platform reaches out to Python, so bring the workbook."
+  }
+ ]
+}

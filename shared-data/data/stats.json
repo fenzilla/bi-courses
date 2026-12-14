@@ -1,0 +1,16 @@
+{
+  "products": 343,
+  "stores": 40,
+  "customers": 24000,
+  "sales_lines": 169502,
+  "orders": 108695,
+  "revenue_total": 50613219.96,
+  "returns": 12937,
+  "inventory_rows": 147320,
+  "employees": 255,
+  "web_sessions": 300000,
+  "date_range": [
+    "2022-01-01",
+    "2026-10-31"
+  ]
+}

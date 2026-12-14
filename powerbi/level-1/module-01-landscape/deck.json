@@ -1,0 +1,417 @@
+{
+  "course": "powerbi",
+  "courseTitle": "Power BI",
+  "level": 1,
+  "module": 1,
+  "title": "The BI landscape and the Power BI ecosystem",
+  "subtitle": "What business intelligence is, what Power BI is made of, and your first look at Meridian's numbers",
+  "icon": "FaChartLine",
+  "slides": [
+    {
+      "type": "title",
+      "notes": "Welcome to Power BI Level 1. This is the first of twelve modules, and it does two jobs. First, it gives you the map: what business intelligence is, what the pieces of Power BI are called, how they fit together, and what you will build over the next twelve weeks. Second, it gets Power BI Desktop installed and running on your machine so that by the end of today's lab you have opened real data and answered a real question. You do not need any Power BI experience. If you have used Excel to add up a column and make a chart, you have every prerequisite. Throughout the course you play the role of a new analyst at Meridian Outfitters, an outdoor-gear retailer. Every lab is a request from one of its managers. Let us get started."
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "What business intelligence is, and why Meridian needs it",
+        "Meet Meridian Outfitters: the company, the people, the data",
+        "The analytics workflow: get, transform, model, calculate, visualize, share",
+        "The Power BI ecosystem: Desktop, Service, Mobile and Fabric",
+        "Licensing: Free, Pro, Premium Per User, Fabric capacity",
+        "Power BI Desktop UI tour",
+        "The course roadmap and Lab 1"
+      ],
+      "notes": "Here is the plan for the hour. We start with the idea of business intelligence itself, because the tool only makes sense once you know the job it does. Then we meet the company whose data we use for the whole course, Meridian Outfitters, including the six stakeholders who will send you work. Next comes the six-step analytics workflow; every later module is one or two steps on that line. The middle of the lecture is about the product: the four parts of Power BI, how Desktop differs from the Service, and what the licences mean in practice. Then we tour the Desktop window so the lab feels familiar. We close with the roadmap for all three levels and hand off to Lab 1, where you install Desktop and build Dana's first revenue card."
+    },
+    {
+      "type": "section",
+      "number": 1,
+      "title": "What BI is, and why Meridian needs it",
+      "kicker": "Turning records into decisions",
+      "notes": "Section one is about the problem, not the tool. Business intelligence, or BI, is the practice of collecting the data a business already produces, shaping it, and presenting it so people can make better decisions faster. Meridian Outfitters has forty stores and a website generating thousands of order lines a day. Today, each manager pulls their own spreadsheet and the numbers never quite agree. The CEO cannot get a single trusted revenue figure without a week of emails. That is the gap BI closes. Keep this picture in mind as we move into the product: every feature we meet exists to make one of these steps faster, more reliable, or easier to share."
+    },
+    {
+      "type": "bullets",
+      "title": "What business intelligence actually is",
+      "bullets": [
+        "Collecting data the business already produces: orders, products, customers, stores",
+        "Cleaning and combining it so the numbers are consistent and trusted",
+        "Summarizing it into measures people care about: revenue, margin, growth",
+        "Presenting it visually so patterns are obvious at a glance",
+        "Sharing one version of the truth with the people who decide",
+        "Refreshing it automatically so it stays current without rework"
+      ],
+      "callout": {
+        "heading": "In one sentence",
+        "text": "BI is the repeatable path from raw records to a decision someone can act on today.",
+        "icon": "FaLightbulb"
+      },
+      "notes": "Let us define the term before we use it for twelve weeks. Business intelligence is a set of practices, not a single product. It starts with data the business already has; Meridian's point-of-sale system records every order line whether or not anyone analyses it. Cleaning and combining means making sure a product called Expedition Kayak in one file and expedition kayak in another are counted as the same thing. Summarizing means turning 169,502 order lines into one number, total revenue, that the CEO can read in a second. Presenting means choosing a chart that shows the summer peak rather than hiding it in a table. Sharing and refreshing are what separate BI from a one-off spreadsheet: the report is built once and stays current. Power BI gives you a tool for each of these steps, and the course walks them in order."
+    },
+    {
+      "type": "stat",
+      "title": "Meridian Outfitters at a glance",
+      "stats": [
+        { "value": "40", "label": "stores: 39 physical in four US regions, plus the online store" },
+        { "value": "343", "label": "products across 7 categories and 8 brands" },
+        { "value": "24,000", "label": "loyalty customers" },
+        { "value": "$50.6M", "label": "revenue, Jan 2022 to Oct 2026" }
+      ],
+      "caption": "Fictional, synthetic data: every student has identical files, so every answer key matches.",
+      "notes": "Meet the company. Meridian Outfitters is a fictional US outdoor-gear retailer. It runs thirty-nine physical stores across four regions, West, Mountain, Central and East, and one online store with the ID WEB. It sells 343 products in seven categories: Camping, Hiking, Climbing, Water Sports, Apparel, Footwear and Accessories. About thirty percent of sales are its own house brand, also called Meridian. There are 24,000 customers in the loyalty programme. Total revenue from January 2022 to October 2026 is just over fifty million dollars; the exact figure you will see in the lab is $50,613,219.96. Everything is synthetic and generated with a fixed seed, so your numbers will match the answer key to the cent. There are also planted patterns to discover: a summer peak for Camping and Water Sports, a November to December peak for Apparel, roughly twelve percent annual growth, and an online share that climbs from about thirty-six to forty-nine percent."
+    },
+    {
+      "type": "cards",
+      "title": "The stakeholders who will send you work",
+      "cards": [
+        { "icon": "FaUserShield", "heading": "Dana Whitfield, CEO", "text": "Wants the executive view: one trusted revenue number, trends, no surprises. Today's request." },
+        { "icon": "FaStore", "heading": "Marcus Oyelaran, VP Retail Ops", "text": "Store performance, targets versus actuals, inventory." },
+        { "icon": "FaShoppingCart", "heading": "Priya Natarajan, Head of E-commerce", "text": "The online channel, web sessions, promo codes." },
+        { "icon": "FaBoxes", "heading": "Tomás Reyes, Merchandising Director", "text": "Products, categories, brands, returns." },
+        { "icon": "FaBalanceScale", "heading": "Lena Okafor, Finance Controller", "text": "Margin, fiscal year (starts 1 October), targets, currency." },
+        { "icon": "FaServer", "heading": "Sam Kowalczyk, IT / Data Platform", "text": "Refresh, gateways, security, governance. Hands you the raw files." }
+      ],
+      "notes": "You are the new analyst on Meridian's analytics team, and these six people are your internal customers. Each lab in the course is framed as a request from one of them, so learn the names. Dana Whitfield, the CEO, wants the executive summary and sends today's request: a first look at total revenue. Marcus Oyelaran runs retail operations and cares about store performance against targets. Priya Natarajan owns the website and the promo codes. Tomás Reyes runs merchandising, so he thinks in categories, brands and returns. Lena Okafor in Finance will insist on fiscal years that start on the first of October, which becomes important in Module 6. Sam Kowalczyk leads the data platform; he hands you the raw extracts in Module 2 and reappears when we publish and refresh in Module 11. Treating requests as coming from a real person is a habit worth building: it forces you to ask what decision the report supports."
+    },
+    {
+      "type": "table",
+      "title": "Where Meridian's data lives today",
+      "headers": ["File", "Rows", "What it is", "First used"],
+      "rows": [
+        ["sales_all.csv", "169,502", "Order lines: the fact table (revenue is LineTotal)", "Module 1 (today)"],
+        ["products.csv", "343", "Product dimension: category, brand, cost, price", "Module 2"],
+        ["stores.csv", "40", "Store dimension: region, format, coordinates", "Module 2"],
+        ["customers.csv", "24,000", "Customer dimension: tier, segment, region", "Module 2"],
+        ["dates.csv", "1,826", "Ready-made date table, 2022 to 2026", "Module 2"],
+        ["sales_monthly/", "58 files", "Same sales data, one file per month", "Module 2"],
+        ["meridian_core.xlsx", "5 sheets", "Excel workbook with the same tables", "Module 2"],
+        ["messy/, customers_regional/", "various", "Deliberately dirty extracts for cleaning labs", "Modules 3 and 4"]
+      ],
+      "caption": "All in shared-data/data/L1-core. Copy the folder to your machine before the lab.",
+      "notes": "This is the Level 1 data set, and it lives in one folder: shared-data, data, L1-core. The file you use today is sales_all.csv, with 169,502 rows, one per order line. A single order can have one to four lines, so there are fewer orders than lines: 108,695. The column named LineTotal is revenue, already net of discount, and summing it gives the total you saw on the previous slide. The other files are the dimensions, the descriptive tables that give the sales lines their context: which product, which store, which customer, which date. We load those in Module 2. The sales_monthly folder holds the same data split into fifty-eight monthly files, which is how real extracts usually arrive. The messy folder and the three regional customer files are intentionally dirty; they are the raw material for the Power Query modules. Ask students to copy the whole L1-core folder to a local path, for example C:\\Meridian\\data, before the lab starts."
+    },
+    {
+      "type": "diagram_flow",
+      "title": "The analytics workflow",
+      "boxes": [
+        { "icon": "FaDatabase", "label": "Get", "text": "Connect to files, databases, services" },
+        { "icon": "FaBroom", "label": "Transform", "text": "Clean and shape with Power Query" },
+        { "icon": "FaProjectDiagram", "label": "Model", "text": "Relate tables into a star schema" },
+        { "icon": "FaCalculator", "label": "Calculate", "text": "Write measures in DAX" },
+        { "icon": "FaChartBar", "label": "Visualize", "text": "Build report pages" },
+        { "icon": "FaShareAlt", "label": "Share", "text": "Publish, refresh, secure" }
+      ],
+      "caption": "Every Power BI project walks this line left to right. So does this course: Modules 2 to 11 are these six steps in order.",
+      "notes": "This diagram is the spine of the whole course, so take a minute on it. Get means connecting to where data lives; today that is a CSV file, later an Excel workbook, a folder, a web page, a database. Transform is cleaning and reshaping in Power Query, which is Modules 3 and 4. Model means relating the tables to each other so a filter on Products also filters Sales; that is Modules 5 and 6. Calculate is writing measures in DAX, the formula language, in Module 7. Visualize is building pages of charts, Modules 8 to 10. Share means publishing to the Power BI Service, scheduling refresh and controlling who sees what, Module 11. Today's lab deliberately runs the whole line in miniature: you get one file, skip transform and model because one table needs neither, let Power BI calculate a sum for you, visualize it as a card and a column chart, and save. In Module 12 you do the whole line properly for the capstone."
+    },
+    {
+      "type": "quiz",
+      "question": "Dana asks for a single trusted total revenue figure that updates every morning without anyone re-running a spreadsheet. Which part of the BI definition is she really asking for?",
+      "options": [
+        "Visualizing: she needs a better chart",
+        "Sharing and refreshing: one version of the truth that stays current",
+        "Collecting: Meridian does not yet record its orders",
+        "Modeling: she needs more tables"
+      ],
+      "answer": 1,
+      "explanation": "Meridian already records orders and the chart type is not the issue. Dana's pain is that the number differs by spreadsheet and goes stale. A published report with scheduled refresh is the BI answer.",
+      "notes": "Give students about thirty seconds. The point of the question is to connect a vague business request to the specific part of the workflow it needs. Dana is not asking for prettier visuals and she certainly is not asking for more data collection; the orders exist. Her problem is trust and timeliness, which map to the share and refresh end of the workflow. Many first-time analysts hear every request as a visualization request. Training yourself to ask which step is actually broken saves weeks. If someone picks option A, ask them whether a nicer chart of a disputed number would satisfy a CEO. If someone picks option D, note that modeling can help consistency, but on its own it does not address the daily refresh part of the request."
+    },
+    {
+      "type": "section",
+      "number": 2,
+      "title": "The Power BI ecosystem",
+      "kicker": "Desktop, Service, Mobile, Fabric, and what each licence buys",
+      "notes": "Section two is about the product family. Power BI is not one application; it is a set of pieces that each do a part of the workflow. The confusion most beginners have is which piece they are in at any moment, and why something that works in one is missing in another. We will cover the four main pieces, go deep on the Desktop versus Service distinction because that is the one you hit daily, place Microsoft Fabric around them, and then translate the licence names into plain English. You will not need to buy anything for Level 1: Desktop is free, and the few Service steps in Module 11 are marked optional and work with a free Fabric trial."
+    },
+    {
+      "type": "diagram_layers",
+      "title": "The pieces of Power BI",
+      "layers": [
+        { "label": "Consume", "items": ["Power BI Mobile (iOS, Android)", "Browser", "Teams, PowerPoint, Excel"] },
+        { "label": "Share and govern", "items": ["Power BI Service (app.powerbi.com)", "Workspaces, apps, refresh, security"] },
+        { "label": "Build", "items": ["Power BI Desktop (Windows, free)", "Power BI Report Builder (paginated)"] },
+        { "label": "Platform", "items": ["Microsoft Fabric: OneLake, Lakehouse, Warehouse, Dataflows", "Your sources: files, databases, APIs"] }
+      ],
+      "notes": "Read this from the bottom up. At the base are your data sources and, increasingly, Microsoft Fabric, the analytics platform that Power BI now sits inside; its storage layer is called OneLake. The build layer is Power BI Desktop, a free Windows application where you connect, transform, model, calculate and design. That is where you spend eleven of the twelve Level 1 modules. Report Builder is a separate free tool for paginated, print-style reports; it appears in Level 3. The share-and-govern layer is the Power BI Service, the website at app.powerbi.com, where you publish, organize content in workspaces, schedule refresh and control access. The top layer is consumption: people read reports in a browser, in the Power BI Mobile app, inside Teams, or embedded in PowerPoint and Excel. When someone says 'Power BI', ask which layer they mean. Nine times out of ten, a beginner's question is really about the boundary between Desktop and Service, which is the next slide."
+    },
+    {
+      "type": "compare",
+      "title": "Power BI Desktop vs Power BI Service",
+      "left_heading": "Desktop",
+      "right_heading": "Service",
+      "rows": [
+        ["What it is", "Free Windows application", "Website: app.powerbi.com, part of Fabric"],
+        ["Main job", "Build: connect, clean, model, DAX, design", "Share: publish, organize, refresh, secure"],
+        ["Where files live", ".pbix on your disk", "Workspaces in the cloud"],
+        ["Data refresh", "Manual (Home, Refresh)", "Scheduled, via gateway for on-premises sources"],
+        ["Collaboration", "One author at a time", "Many viewers, roles, apps, comments"],
+        ["Cost", "Free, no sign-in needed to build", "Free tier is personal only; sharing needs Pro, PPU or capacity"]
+      ],
+      "notes": "This is the distinction you will use every day. Power BI Desktop is an application you install on Windows. It is free and you can build complete reports without ever signing in. Everything you make is saved in a .pbix file on your disk, which contains the queries, the model, the data itself and the report pages. Refresh in Desktop is a button you click. The Power BI Service is the cloud website. You publish a .pbix to it, and from then on the Service holds the semantic model and the report. The Service adds everything about sharing: workspaces, roles, apps, scheduled refresh, security, comments, subscriptions. The Service has a free tier, but it is personal: you can publish to your own My workspace and look at it yourself, nothing more. Sharing with Dana requires a paid licence or a Fabric capacity. For Level 1, Desktop is home. We visit the Service only in Module 11, and those steps are optional."
+    },
+    {
+      "type": "bullets",
+      "title": "Microsoft Fabric in one slide",
+      "bullets": [
+        "Fabric is Microsoft's all-in-one analytics platform; Power BI is its reporting workload",
+        "OneLake: a single cloud data lake shared by every Fabric workload",
+        "Other workloads: Data Factory (pipelines), Lakehouse, Warehouse, notebooks, Real-Time",
+        "The Power BI Service and the Fabric portal are the same website now",
+        "In Desktop you meet it as the OneLake catalog button on the Home ribbon",
+        "Level 1 does not need Fabric; Level 3 is built on it"
+      ],
+      "icon": "FaCloud",
+      "notes": "You will hear the word Fabric constantly, so here is the minimum you need. In 2023 Microsoft folded Power BI into a larger platform called Microsoft Fabric. Fabric adds data engineering and data warehousing tools, a shared storage layer called OneLake, and a single licensing model based on capacity units. The Power BI Service did not go away; the website at app.powerbi.com is now the Fabric portal with Power BI as one of several workloads, and the familiar Power BI experience is still there. In Desktop, Fabric shows up as the OneLake catalog button on the Home ribbon, which lets you browse semantic models, lakehouses and warehouses you have access to. None of that is required in Level 1, where every source is a file. Level 3 of this course is built on Fabric: you land Meridian's raw files in a Lakehouse and connect Power BI to it. For now, when you see Fabric in a menu, know it is the cloud platform and move on."
+    },
+    {
+      "type": "cards",
+      "title": "Licensing in plain English",
+      "cards": [
+        { "icon": "FaEye", "heading": "Free", "text": ["Build in Desktop; publish only to My workspace", "Cannot share", "Can view content in F64+ capacity workspaces"] },
+        { "icon": "FaUsers", "heading": "Pro", "text": ["Per user, about $14/month (2025 list price)", "Publish, share, build apps", "1 GB models, 8 refreshes/day"] },
+        { "icon": "FaRocket", "heading": "Premium Per User (PPU)", "text": ["Per user, about $24/month", "Premium features: 100 GB models, 48 refreshes, pipelines", "Viewers also need PPU"] },
+        { "icon": "FaServer", "heading": "Fabric capacity", "text": ["Organization pays for compute: F SKUs F2 to F2048", "All Fabric workloads", "F64 and up: free users can view"] }
+      ],
+      "notes": "Licensing confuses everyone, so here is the plain version. Free: anyone with a work or school account can use Desktop and publish to their own My workspace, but cannot share with anyone. The one exception is that free users can view content in a workspace on a Fabric capacity of F64 or larger. Pro: a per-user licence, roughly fourteen dollars a month at the 2025 list price; check Microsoft's pricing page because it changes. Pro is what lets you publish to shared workspaces, share reports and build apps. Both the author and each viewer need Pro unless the workspace is on a large capacity. Premium Per User, PPU, is a bigger per-user licence that unlocks the Premium feature set: much larger models, more refreshes, paginated reports and deployment pipelines. Viewers of PPU content need PPU too. Fabric capacity moves the cost from people to compute: the organization buys an F SKU and, from F64 upward, free users can read. Note that the older Premium per capacity P SKUs have been retired in favour of F SKUs. Authors still need Pro to publish to capacity workspaces."
+    },
+    {
+      "type": "big_idea",
+      "text": "Desktop is where you build. The Service is where you share. The licence decides who can look.",
+      "attribution": "The one sentence to remember from Section 2",
+      "notes": "If you remember one sentence from this section, make it this one. Desktop is the free authoring tool and the .pbix file is your work product. The Service is the cloud, and publishing is the act of moving a .pbix there. The licence does not change what you can build; it changes who can see the result and how big or how fresh it can be. A common beginner mistake is to assume that because Desktop was free, sharing will be too, and then to discover on the day of the demo that Dana cannot open the link. Another is to assume you need to buy something to learn: you do not. Every Level 1 lab except parts of Module 11 runs in free Desktop on your own machine. Pause here for questions about licences; there are usually a few."
+    },
+    {
+      "type": "quiz",
+      "question": "Marcus wants to open your report on his phone in the Power BI Mobile app. You have a Free licence and he has a Free licence. The workspace is not on a Fabric capacity. What happens?",
+      "options": [
+        "It works: Mobile is free for everyone",
+        "It works, but only for reports under 1 GB",
+        "It does not work: with Free licences you can only publish to My workspace and cannot share",
+        "It works if you export to PDF first"
+      ],
+      "answer": 2,
+      "explanation": "The Mobile app is free to download, but it only shows content you have permission to see. Sharing requires the author and the viewer to have Pro or PPU, or the workspace to sit on an F64+ capacity.",
+      "notes": "This question tests the boundary that trips up most new teams. The Power BI Mobile app costs nothing, which leads people to assume mobile viewing is free. The app simply shows what the Service lets you see, and with two Free licences and no capacity, the Service lets you share nothing. Option B confuses the Pro model-size limit with a sharing rule. Option D is a workaround, not sharing: a PDF is a static snapshot, so it answers a different question. The correct answer is C. The fix in practice is either a Pro licence for both of you, or asking Sam in IT whether the organization has a Fabric capacity of F64 or larger, in which case Marcus could view for free once the workspace is assigned to it."
+    },
+    {
+      "type": "section",
+      "number": 3,
+      "title": "Power BI Desktop UI tour",
+      "kicker": "Views, ribbon, panes, and the Get data button",
+      "notes": "Section three is the practical heart of the lecture: a guided tour of the Power BI Desktop window so that the lab feels familiar rather than foreign. Desktop is updated every month, so small things move, but the overall layout has been stable for years: a ribbon across the top, a column of view icons on the left, a canvas in the middle, and panes stacked on the right. We will name each view, each ribbon tab and each pane, and point out the single most important button for Module 2, Get data. If you are following along live, open Desktop now; if you are reading the notes later, the image slide and the lab screenshots stand in for the demo."
+    },
+    {
+      "type": "image",
+      "title": "Power BI Desktop: the window at a glance",
+      "image": "Power BI Desktop in Report view with sales_all loaded: ribbon across the top with Home, Insert, Modeling, View, Optimize and Help tabs; the view icons down the left edge (Report, Table, Model, DAX query); a blank report canvas in the middle with page tabs along the bottom; the Filters, Visualizations and Data panes stacked on the right, with sales_all expanded in the Data pane.",
+      "bullets": [
+        "Ribbon (top): Home, Insert, Modeling, View, Optimize, Help",
+        "View icons (left): Report view, Table view, Model view, DAX query view",
+        "Canvas (center) and page tabs (bottom): where visuals live",
+        "Filters pane: visual, page and report-level filters",
+        "Visualizations pane: pick a visual type, then build and format it",
+        "Data pane: your tables and fields; drag from here onto visuals"
+      ],
+      "notes": "Instructors: replace this placeholder with a screenshot of your own Desktop after loading sales_all.csv. Walk the window clockwise. Across the top is the ribbon, with tabs for Home, Insert, Modeling, View, Optimize and Help; when you select a visual or a field, extra context tabs appear, such as Format or Column tools. Down the left edge are the view icons; the top one, Report view, is where you build pages. The large empty area in the middle is the canvas, and the tabs along its bottom edge are report pages, like worksheets in Excel. On the right, three panes stack side by side: Filters, where you restrict what a visual, a page or the whole report shows; Visualizations, a grid of icons for every visual type with build and format controls beneath; and Data, a list of your tables and their fields. The core gesture of Power BI is dragging a field from the Data pane onto the canvas or into a visual. If a pane is missing, the View tab has toggles to show it again."
+    },
+    {
+      "type": "two_column",
+      "title": "The four views and the ribbon",
+      "left": {
+        "heading": "Views (left edge)",
+        "bullets": [
+          "Report view: canvas, pages, visuals; where you live in Level 1",
+          "Table view: the loaded rows of one table, like a read-only spreadsheet",
+          "Model view: tables as boxes, relationships as lines (Module 5)",
+          "DAX query view: run DAX queries to test measures (Module 7)",
+          "A TMDL view may also appear; it is a preview feature, ignore it for now"
+        ]
+      },
+      "right": {
+        "heading": "Ribbon tabs (top)",
+        "bullets": [
+          "Home: Get data, Transform data, Refresh, New visual, New measure, Publish",
+          "Insert: visuals, text boxes, shapes, buttons, images, new page",
+          "Modeling: relationships, measures, calculated tables, date table",
+          "View: themes, page layout, pane toggles, mobile layout",
+          "Optimize and Help: performance tools and documentation"
+        ]
+      },
+      "notes": "Two things to memorize. First, the views. Report view is the design surface and the default. Table view, which older material calls Data view, shows the actual rows of whichever table you select on the right, so you can confirm that 169,502 lines really loaded. Model view shows tables as boxes with relationship lines between them; with one table it looks empty, and it comes alive in Module 5. DAX query view lets you write and run DAX queries against your model without building a visual; we touch it in Module 7. Depending on your release you may see a fifth icon for TMDL view, a preview scripting view that we do not use. Second, the ribbon. Home carries the everyday buttons: Get data, Transform data, Refresh, New visual, New measure and Publish. Insert adds things to a page. Modeling holds relationships, measures and the date table settings. View controls themes, page size and which panes are open. Optimize has Performance analyzer and query-reduction options, and Help links to documentation and the About box where you check your version."
+    },
+    {
+      "type": "steps",
+      "title": "Getting data: from the Get data button to a loaded table",
+      "steps": [
+        { "heading": "Home, Get data", "text": "The main button opens the full connector gallery; its dropdown lists common sources such as Excel workbook, Text/CSV, Web and SQL Server." },
+        { "heading": "Choose a connector", "text": "Today: Text/CSV. The OneLake catalog button beside it browses Fabric items instead; not needed in Level 1." },
+        { "heading": "Preview dialog", "text": "Shows the first 200 rows, the detected delimiter, file origin and data types. Check the columns look right." },
+        { "heading": "Load or Transform data", "text": "Load brings the table in as is. Transform data opens Power Query first (Module 3). Today we Load." },
+        { "heading": "Table appears in the Data pane", "text": "Expand sales_all to see its 13 fields. Numeric fields show a sigma icon; those are the ones you can sum." }
+      ],
+      "notes": "This is the path you will take in every module, so let us rehearse it. On the Home tab the Get data button has two halves: clicking the main part opens the full gallery of connectors, over a hundred of them; clicking the small arrow shows a short list of common ones, including Text/CSV, Excel workbook, Web and SQL Server. Next to it sits the OneLake catalog button, which browses semantic models, lakehouses and warehouses in Fabric; you will not need it until Level 3. Pick Text/CSV, choose the file, and a preview dialog appears showing the first two hundred rows plus three dropdowns: file origin, which is the text encoding, the delimiter, and how many rows to use for data type detection. The two important buttons are Load and Transform data. Load imports the table as it is. Transform data opens the Power Query editor first, which is Module 3's whole topic. After loading, the table appears in the Data pane; expand it and you see the fields, with a sigma symbol marking numeric columns that Power BI will summarize by default."
+    },
+    {
+      "type": "bullets",
+      "title": "Three habits that make the UI make sense",
+      "bullets": [
+        "Tick a field or drag it: Power BI picks a default visual and a default aggregation",
+        "Numeric fields default to Sum: 'Sum of LineTotal' is revenue without writing a formula",
+        "Dates get an automatic Year, Quarter, Month, Day hierarchy (Auto date/time)",
+        "Select a visual, then use the Visualizations pane's Format view to change how it looks",
+        "Right-click almost anything for the relevant actions: rename, delete, duplicate",
+        "File, Options and settings, Options holds the defaults you will tune later"
+      ],
+      "callout": {
+        "heading": "Watch the display units",
+        "text": "A card shows 50.61M by default. Set Display units to None in the format settings to see $50,613,219.96.",
+        "icon": "FaExclamationTriangle"
+      },
+      "notes": "A few behaviours explain most of what beginners find surprising. First, Power BI is drag-and-drop with smart defaults: tick a field and it creates a visual for you, usually a table for text and a column chart for numbers. Second, numeric columns are summarized by default, and the default summarization is Sum. That means dragging LineTotal onto the canvas gives you 'Sum of LineTotal', which is exactly Dana's total revenue, with no formula at all. These are called implicit measures; in Module 7 you write explicit ones. Third, date columns automatically become a hierarchy of Year, Quarter, Month and Day, which is why a column chart of LineTotal by OrderDate shows one bar per year straight away. Module 6 explains why we eventually turn this feature off, but today it is a gift. Fourth, formatting lives in the Visualizations pane: select a visual and click the Format view, the paintbrush icon. The callout matters for the lab: cards abbreviate large numbers to millions, so you will change Display units to None and set the column's format to currency to see the exact figure."
+    },
+    {
+      "type": "demo",
+      "title": "Demo: Dana's first look at revenue",
+      "steps": [
+        "Home, Get data, Text/CSV; open sales_all.csv; click Load",
+        "In the Data pane expand sales_all; select LineTotal and set its Format to Currency (Column tools tab)",
+        "Click a blank area of the canvas, choose the Card visual, drag LineTotal into it",
+        "Format view: Callout value, Display units None, 2 decimal places; read $50,613,219.96",
+        "Click blank canvas, choose Clustered column chart; X-axis OrderDate, Y-axis LineTotal",
+        "Hover a bar: 2025 shows $11,815,659.61",
+        "Double-click the page tab, rename it Revenue overview; File, Save as, Meridian-L1-M01.pbix"
+      ],
+      "watch_for": [
+        "The card reads 50.61M until Display units is set to None",
+        "OrderDate lands as a Date hierarchy; the top level is Year, so you see five bars",
+        "If the chart shows one bar per day, the Date hierarchy was not used",
+        "Table view bottom-left should report 169,502 rows"
+      ],
+      "notes": "Perform this live, slowly, narrating each click; students repeat it in the lab. Load the CSV with the default options. Before building anything, select LineTotal in the Data pane, open the Column tools tab that appears on the ribbon, and set Format to Currency so every visual shows dollars. Click an empty part of the canvas, choose the Card visual from the Visualizations pane, and drag LineTotal onto it. Two things to point out: the field well reads Sum of LineTotal, and the card displays 50.61M. Open the Format view, find the Callout value section, set Display units to None and the decimal places to two, and the exact $50,613,219.96 appears. Next, click empty canvas again, choose Clustered column chart, put OrderDate on the X-axis and LineTotal on the Y-axis. Because of Auto date/time, OrderDate arrives as a hierarchy and the chart shows one bar per year, five bars, with 2026 lower because it only covers January to October. Hover 2025 and read $11,815,659.61. Finish by renaming the page and saving. Note the Card visual: recent releases also offer a newer card visual; either works, but the format settings are named differently, so the lab uses the classic one."
+    },
+    {
+      "type": "quiz",
+      "question": "You dragged LineTotal onto the canvas and Power BI created a visual labelled 'Sum of LineTotal'. You did not write any formula. What is this called?",
+      "options": [
+        "A calculated column",
+        "An implicit measure created from the field's default summarization",
+        "A DAX query",
+        "A Power Query step"
+      ],
+      "answer": 1,
+      "explanation": "Numeric fields carry a default summarization, Sum for LineTotal. Power BI aggregates on the fly, creating an implicit measure. Explicit measures, written in DAX, arrive in Module 7.",
+      "notes": "This checks that students can name what just happened on screen. The sum was produced by the field's default summarization, which you can see as the sigma icon in the Data pane and change from the Column tools tab. Because no formula was written, it is called an implicit measure. A calculated column, option A, is a new column added to the table with a DAX formula and stored row by row; we meet it in Module 7 and discuss why it is usually the wrong tool for totals. A DAX query, option C, is something you type in DAX query view to return a table of results. A Power Query step, option D, happens before the data is loaded. The practical reason to know the term: in Module 7 you will replace implicit measures with explicit ones called Total Revenue, and understanding the difference is on the PL-300 exam."
+    },
+    {
+      "type": "section",
+      "number": 4,
+      "title": "The course roadmap",
+      "kicker": "Three levels, one company, one growing file",
+      "notes": "The last section zooms out to the whole programme so you know where today fits. The Power BI course has three levels. Level 1, this one, makes you a report builder: twelve modules that take you from a blank Desktop to a published, well-modeled, interactive report. Level 2 makes you an analyst and modeler, aimed at the PL-300 certification: real DAX, multiple fact tables, security, deployment. Level 3 is enterprise and Fabric: shared models, lakehouses, automation, governance. All three use the same Meridian company and data, so the business context never resets; only the questions get harder. We will look at the three levels, then the twelve modules of Level 1, then how to get the most out of the labs."
+    },
+    {
+      "type": "diagram_layers",
+      "title": "Three levels of the Power BI course",
+      "layers": [
+        { "label": "Level 3: Enterprise, ~30 h", "items": ["Fabric Lakehouse and Direct Lake", "Incremental refresh", "Paginated reports, APIs, governance, Copilot"] },
+        { "label": "Level 2: Analyst, ~35 h", "items": ["Modeling II, advanced Power Query", "DAX II to VI: CALCULATE, iterators, time intelligence", "Performance, row-level security, deployment pipelines"] },
+        { "label": "Level 1: Report builder, ~30 h", "items": ["Get and clean data, star schema, date table", "First DAX measures, core visuals, interactivity", "Design, publishing, capstone report"] }
+      ],
+      "notes": "Read this from the bottom. Level 1, where you are now, is about thirty hours: twelve modules of roughly one hour of lecture and one to one and a half hours of lab. By the end you can take raw files, clean them, build a star schema with a proper date table, write a dozen measures, design a multi-page interactive report, and publish it. The Level 2 data adds returns, monthly targets at a different grain, inventory snapshots and an employee hierarchy, and the modules go deep on DAX, performance and security; it is aimed at the Microsoft PL-300 Power BI Data Analyst certification. Level 3 moves onto Microsoft Fabric: a lakehouse holding Meridian's raw files, a shared semantic model, incremental refresh on three hundred thousand web sessions, paginated reports, automation and governance. You do not need to decide now how far to go. Level 1 stands alone and ends in a capstone you can show an employer."
+    },
+    {
+      "type": "steps",
+      "title": "Level 1, module by module",
+      "steps": [
+        { "heading": "Modules 1 and 2: Get", "text": "Today's landscape and first visual; then connecting to CSV, Excel, a folder of 58 files and the web." },
+        { "heading": "Modules 3 and 4: Transform", "text": "Power Query: clean Tomás's messy product export, then conform three regional customer files into one." },
+        { "heading": "Modules 5 and 6: Model", "text": "Build the Meridian star schema, then a proper date table with Lena's fiscal year." },
+        { "heading": "Module 7: Calculate", "text": "DAX: the first twelve measures, from Total Revenue to Average Order Value ($465.64)." },
+        { "heading": "Modules 8 to 10: Visualize", "text": "Core visuals for Marcus, interactivity and drill-through, then design and storytelling with a Meridian theme." },
+        { "heading": "Modules 11 and 12: Share", "text": "Publish, dashboards, apps and refresh; then the capstone: a four-page Meridian Sales Performance report." }
+      ],
+      "notes": "Here is Level 1 mapped onto the workflow from Section 1. Modules 1 and 2 are the Get step; today you load one file, and next week Sam hands you all the raw extracts including a folder of fifty-eight monthly files that you combine in one query. Modules 3 and 4 are Transform: you clean a deliberately messy product export from Tomás, then stitch three regional customer files with different layouts into one 24,000-row table for Priya. Modules 5 and 6 are Model: the star schema, then a date table that respects Lena's October fiscal year. Module 7 is Calculate: twelve DAX measures, including an average order value of $465.64 that you will verify against the answer key. Modules 8 to 10 are Visualize: a sales overview for Marcus, drill-through and bookmarks, then design principles and a theme. Modules 11 and 12 are Share: publishing to the Service and the capstone. Each lab saves a .pbix that the next lab opens, so the file you save today is the seed of everything."
+    },
+    {
+      "type": "bullets",
+      "title": "How to get the most out of the labs",
+      "bullets": [
+        "Labs are cumulative: Lab N opens Meridian-L1-M(N-1).pbix, so save with the exact name",
+        "Every lab has a Rejoining note telling you how to start cold if you lose a file",
+        "Checkpoints give an exact number to verify; stop and fix before moving on",
+        "Numbers come from REFERENCE_NUMBERS.md; your data is identical to the answer key",
+        "Screenshots are placeholders; follow the written steps, never the picture",
+        "The quiz after each module is a knowledge check, not a test; use it to find gaps"
+      ],
+      "callout": {
+        "heading": "Set up once",
+        "text": "Copy shared-data/data/L1-core to a short local path such as C:\\Meridian\\data and save all .pbix files in C:\\Meridian\\work.",
+        "icon": "FaFolderOpen"
+      },
+      "notes": "A few practical rules make the course run smoothly. The labs chain: each one opens the file the previous one saved, so use the exact file names given, Meridian-L1-M01.pbix today. If a file goes missing or you join late, every lab has a Rejoining section that tells you precisely which files to load to start cold. Checkpoints are the heart of the labs: at the end of each part you get a number, such as total revenue of $50,613,219.96 or 2025 revenue of $11,815,659.61, and your screen should match it exactly, because your data is identical to the data the answer key was computed from. When it does not match, stop and use the troubleshooting table before continuing; a wrong number carried forward is painful to find later. Screenshot placeholders describe what you should see, but the written steps are authoritative. Finally, set up folders once: data in one short path, work files in another. Long paths with spaces and OneDrive sync folders cause avoidable problems with file connectors."
+    },
+    {
+      "type": "quiz",
+      "question": "You finished Lab 1 and saved your file as Dana-revenue.pbix. What is the problem?",
+      "options": [
+        "None; any name is fine",
+        "Lab 2 expects to open Meridian-L1-M01.pbix, so the chain breaks unless you rename it",
+        ".pbix files cannot contain hyphens",
+        "The file must be saved in the Power BI Service"
+      ],
+      "answer": 1,
+      "explanation": "Labs are cumulative and open the previous module's file by its exact name. Rename the file, or next week use the Rejoining instructions. Hyphens are fine, and Level 1 files live on your disk, not in the Service.",
+      "notes": "A light question to close, but it reinforces the one habit that saves the most time. Each lab opens the previous file by name, so a creative file name means hunting next week. The fix is trivial, rename the file, and the Rejoining section of every lab is the safety net if you cannot. Option C is false; hyphens, underscores and spaces are all legal in .pbix names, though we avoid spaces for tidiness. Option D confuses Desktop with the Service: in Level 1, your work lives on your own disk until Module 11, when you publish for the first time. If there is time, ask students where they plan to keep their files and steer them away from deep OneDrive paths."
+    },
+    {
+      "type": "lab",
+      "title": "Lab 1: Dana's first look at revenue",
+      "summary": "Install Power BI Desktop, tour the window, load sales_all.csv, build a revenue card and a revenue-by-year column chart, rename the page and save.",
+      "tasks": [
+        "Install Power BI Desktop from the Microsoft Store (Mac users: see the lab for VM and cloud options)",
+        "Tour the four views, the ribbon tabs and the three panes",
+        "Home, Get data, Text/CSV: load sales_all.csv (169,502 rows)",
+        "Card: Sum of LineTotal = $50,613,219.96 with Display units None",
+        "Clustered column chart: LineTotal by OrderDate year (5 bars)",
+        "Rename the page Revenue overview and save as Meridian-L1-M01.pbix"
+      ],
+      "duration": "60 to 75 min",
+      "deliverable": "Meridian-L1-M01.pbix",
+      "files": "shared-data/data/L1-core/sales_all.csv",
+      "notes": "Hand off to the lab. Dana Whitfield, the CEO, has asked for a first look at total revenue, and that is exactly what the demo built. The lab repeats the demo at your own pace with checkpoints after each part. Part A is installation; allow fifteen minutes and expect it to be the slowest part for Mac users, who need a Windows virtual machine or a cloud Windows desktop, both described in the lab. Part B is the UI tour, which mirrors Section 3. Part C loads the CSV and checks the row count. Part D builds the card and the chart, with the exact yearly values to verify against. Part E renames the page and saves with the name Module 2 expects. Fast finishers have stretch goals: a units card, a distinct count of orders and a chart by promo code, each with a reference value. Instructors should circulate during installation and check that everyone's card reads $50,613,219.96 before the session ends."
+    },
+    {
+      "type": "summary",
+      "title": "What to take away from Module 1",
+      "bullets": [
+        "BI is the repeatable path from raw records to a trusted decision; Meridian needs one revenue number",
+        "The workflow is get, transform, model, calculate, visualize, share; Level 1 walks it in order",
+        "Desktop builds, the Service shares, Fabric is the platform underneath, the licence decides who sees",
+        "Desktop has four views, six ribbon tabs and three panes; Get data on Home is your starting point",
+        "Numeric fields sum by default, dates become hierarchies: your first visuals need no formulas",
+        "Labs chain through Meridian-L1-MXX.pbix files with exact checkpoints to verify"
+      ],
+      "notes": "Let us recap. Business intelligence is a practice: collect, clean, summarize, present, share, refresh, done repeatably. Meridian's problem is a classic one, forty stores and no single trusted number, and the course is the story of fixing it. The six-step workflow is the spine of both the product and the syllabus. Power BI is a family: Desktop for building, the Service for sharing, Mobile for reading, Fabric as the platform underneath, and licences that govern who can view. The Desktop window has four views on the left, six ribbon tabs across the top and three panes on the right, and Home, Get data is the beginning of every project. Smart defaults mean your first revenue card and year chart need no formula at all. And the labs chain, so save with the exact name and trust the checkpoints. Next week Sam hands you the full set of raw files."
+    },
+    {
+      "type": "resources",
+      "links": [
+        { "label": "Microsoft Learn: What is Power BI?", "url": "https://learn.microsoft.com/power-bi/fundamentals/power-bi-overview" },
+        { "label": "Microsoft Learn: Get Power BI Desktop", "url": "https://learn.microsoft.com/power-bi/fundamentals/desktop-get-the-desktop" },
+        { "label": "Microsoft Learn: Power BI Desktop tour (Report, Table, Model views)", "url": "https://learn.microsoft.com/power-bi/fundamentals/desktop-what-is-desktop" },
+        { "label": "Microsoft Learn: Power BI licensing for users", "url": "https://learn.microsoft.com/power-bi/fundamentals/service-features-license-type" },
+        { "label": "Microsoft Learn: What is Microsoft Fabric?", "url": "https://learn.microsoft.com/fabric/fundamentals/microsoft-fabric-overview" },
+        { "label": "Power BI monthly release notes (what changed in the UI)", "url": "https://learn.microsoft.com/power-bi/fundamentals/desktop-latest-update" }
+      ],
+      "notes": "These are optional readings, all on Microsoft Learn and all free. The overview page is a ten-minute read that repeats today's ecosystem section in Microsoft's own words. The Get Power BI Desktop page is the official installation guide, including the direct download for machines without the Microsoft Store. The Desktop tour page walks the same views and panes we covered, with current screenshots, which is useful because the product changes monthly and our slides may lag a release or two. The licensing page is the authoritative source when a colleague asks what Pro or PPU actually permits; prices live on the separate pricing page. The Fabric overview is for the curious; nothing in Level 1 depends on it. The monthly release notes are worth bookmarking: when a button looks different from the lab, the answer is almost always there."
+    },
+    {
+      "type": "closing",
+      "title": "Next: Module 2, Getting data",
+      "text": "Sam hands over the raw extracts. You connect to CSV, Excel, a folder of 58 monthly files and more, and learn Load versus Transform. Bring Meridian-L1-M01.pbix.",
+      "notes": "That is Module 1. Before next session, make sure Power BI Desktop is installed and that your Meridian-L1-M01.pbix opens and shows the revenue card. If the installation did not work on your machine, especially on a Mac, sort it out this week rather than at the start of Module 2, and ask for help early. Next time Sam Kowalczyk from IT hands over the complete set of raw extracts: the product, store, customer and date files, the Excel workbook, and a folder of fifty-eight monthly sales files that you will combine in a single query. You will learn the connector gallery, the Navigator window, and the difference between Load and Transform data. Thank you, and enjoy the lab."
+    }
+  ]
+}

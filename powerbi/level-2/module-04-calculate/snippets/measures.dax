@@ -1,0 +1,182 @@
+// =====================================================================
+// Power BI Level 2 - Module 04: DAX III - CALCULATE and filter modifiers
+// All measures live in the _Measures table. Copy one block at a time
+// into Table tools -> New measure (or Home -> New measure).
+// Expected values are for the whole model with no filters unless stated.
+// Table names assume the Module 01 model: Sales, Returns, Targets,
+// Inventory, Products, Stores, Customers, Dates, Category, Employees.
+// =====================================================================
+
+// ---------- Part A: the % of total family ----------
+
+// Expected: $50,613,219.96 on every Products[Category] row
+Revenue All Categories =
+CALCULATE ( [Total Revenue], ALL ( Products[Category] ) )
+
+// Expected: Water Sports 39.20%, Camping 14.77%, Accessories 5.54%
+// Ignores every filter in the model, including slicers
+% of Total Revenue =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], REMOVEFILTERS () )
+)
+
+// Expected on Subcategory rows: Kayaks 24.72% of Water Sports,
+// Sleeping Bags 22.26% of Camping. On Category rows: 100.00%
+% of Category (parent) =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], ALLEXCEPT ( Products, Products[Category] ) )
+)
+
+// Expected with a Category slicer = Camping, Hiking, Climbing:
+// Camping 41.71%, Climbing 31.09%, Hiking 27.19% (sum 100%)
+% of Visual Total =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], ALLSELECTED () )
+)
+
+// ---------- Part B: boolean filters and KEEPFILTERS ----------
+
+// Expected: $21,886,208.83
+Online Revenue =
+CALCULATE ( [Total Revenue], Stores[Channel] = "Online" )
+
+// Expected: $28,727,011.13
+Store Revenue =
+CALCULATE ( [Total Revenue], Stores[Channel] = "Store" )
+
+// Expected: 43.24% all years; 36.04 / 39.77 / 43.37 / 45.65 / 49.00% by year
+Online Share % =
+DIVIDE ( [Online Revenue], [Online Revenue] + [Store Revenue] )
+
+// Expected: $19,838,886.94 whatever the Category slicer says (overwrite)
+Water Sports Revenue =
+CALCULATE ( [Total Revenue], Products[Category] = "Water Sports" )
+
+// Expected: $19,838,886.94 with no slicer or when Water Sports is selected;
+// BLANK when the Category slicer excludes Water Sports (intersect)
+Water Sports Revenue (Keep) =
+CALCULATE (
+    [Total Revenue],
+    KEEPFILTERS ( Products[Category] = "Water Sports" )
+)
+
+// ---------- Part C: USERELATIONSHIP and CROSSFILTER ----------
+
+// Expected: equals Total Revenue for physical stores (same-day shipping).
+// WEB, Sep 2026: $648,018.47 vs $601,959.21 by order date (+$46,059.26).
+// WEB, Nov 2026: $34,992.01 with no order-date revenue at all.
+Revenue by Ship Date =
+CALCULATE (
+    [Total Revenue],
+    USERELATIONSHIP ( Sales[ShipDate], Dates[Date] )
+)
+
+// Expected: Revenue by Ship Date - Total Revenue; WEB Sep 2026 = $46,059.26
+Ship vs Order Difference =
+[Revenue by Ship Date] - [Total Revenue]
+
+// Expected on Products[Category] rows: Water Sports $22,656,032.00,
+// Camping $8,439,453.00, Accessories $3,158,291.00 (plain Target Revenue
+// shows $57,267,737.00 on every row because the filter cannot climb
+// from Products to Category through a single-direction relationship)
+Target Revenue via Products =
+CALCULATE (
+    [Target Revenue],
+    CROSSFILTER ( Products[Category], 'Category'[Category], Both )
+)
+
+// Expected: $50,613,219.96 on every Products[Category] row
+Revenue Ignoring Products =
+CALCULATE (
+    [Total Revenue],
+    CROSSFILTER ( Sales[ProductID], Products[ProductID], None )
+)
+
+// ---------- Part D: ranking and top N ----------
+
+// Expected: Water Sports 1, Camping 2, Climbing 3, Apparel 4,
+// Hiking 5, Footwear 6, Accessories 7 (Hiking and Footwear differ by $857.62)
+Category Rank =
+RANKX ( ALL ( Products[Category] ), [Total Revenue] )
+
+// Expected #1 per region: Central = Meridian Grand Rapids ($823,480.17),
+// Mountain = Meridian Colorado Springs ($811,368.66),
+// East = Meridian Boston ($802,016.83), West = Meridian Flagstaff ($784,552.54),
+// Online = meridianoutfitters.com (the only store in its region)
+Store Rank in Region =
+RANKX ( ALLEXCEPT ( Stores, Stores[Region] ), [Total Revenue] )
+
+// Expected: $6,881,731.20 (13.60% of all revenue)
+Top 10 Products Revenue =
+CALCULATE (
+    [Total Revenue],
+    TOPN ( 10, ALL ( Products ), [Total Revenue] )
+)
+
+// Expected: 13.60%
+Top 10 Products Share % =
+DIVIDE ( [Top 10 Products Revenue], CALCULATE ( [Total Revenue], REMOVEFILTERS ( Products ) ) )
+
+// Optional: requires the what-if parameter "Top N" (Modeling -> New parameter
+// -> Numeric range, 1 to 20, step 1, default 10), which creates [Top N Value].
+// Expected: N = 5 -> $3,660,872.27; N = 10 -> $6,881,731.20; N = 20 -> $12,040,102.87
+Top N Products Revenue =
+CALCULATE (
+    [Total Revenue],
+    TOPN ( [Top N Value], ALL ( Products ), [Total Revenue] )
+)
+
+// ---------- Part E: target attainment for physical stores ----------
+
+// Expected: 88.38% all years (targets run to Dec 2026, actuals stop in Oct 2026);
+// by year 86.97 / 88.85 / 91.36 / 93.93 / 81.17%. Already exists from Module 01; shown for rejoiners.
+Attainment % =
+DIVIDE ( [Total Revenue], [Target Revenue] )
+
+// Expected: 85.51% all years; by year 83.16 / 85.04 / 88.28 / 91.85 / 79.03%
+Attainment % (Stores only) =
+DIVIDE (
+    CALCULATE ( [Total Revenue], Stores[Channel] = "Store" ),
+    CALCULATE ( [Target Revenue], Stores[Channel] = "Store" )
+)
+
+// ---------- Stretch goals ----------
+
+// With a Channel slicer = Store: West 32.11%, East 30.36%, Central 21.34%,
+// Mountain 16.19% (denominator = store revenue $28,727,011.13)
+% of Region Total (keep other Stores filters) =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], ALL ( Stores[Region] ) )
+)
+
+// Same slicer: West 18.22%, East 17.23%, Central 12.11%, Mountain 9.19%
+// (denominator = $50,613,219.96 because ALL ( Stores ) also removes Channel)
+% of Region Total (all Stores filters removed) =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], ALL ( Stores ) )
+)
+
+// Blank the rank on the total row
+Category Rank (safe) =
+IF (
+    ISINSCOPE ( Products[Category] ),
+    RANKX ( ALL ( Products[Category] ), [Total Revenue] )
+)
+
+// Calculated table (Modeling -> New table). Expected: 7 rows
+Online Categories =
+CALCULATETABLE (
+    VALUES ( Products[Category] ),
+    Stores[Channel] = "Online"
+)
+
+// Measure built on CALCULATETABLE. Expected: 7 (every category sells online)
+Online Category Count =
+COUNTROWS (
+    CALCULATETABLE ( VALUES ( Products[Category] ), Stores[Channel] = "Online" )
+)
