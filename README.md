@@ -1,5 +1,18 @@
 # Meridian Outfitters Analytics Academy
 
+**Want to take the course? You don't need anything on this page.**
+
+| | |
+|---|---|
+| 🌐 **Take it online** | **[Open the course website](https://fenzilla.github.io/bi-courses/)**: start page, every module, lab and quiz, readable on a phone or laptop |
+| ⬇️ **Take it offline** | **[Download a level as one zip](https://fenzilla.github.io/bi-courses/downloads/)**: slides, labs, quizzes and data; unzip and open `START-HERE.html` |
+
+You need no GitHub account and no programming. Install the free [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) (Windows) or [Tableau Public](https://www.tableau.com/products/public/download) (Windows and Mac), then follow the website's *Start here* page.
+
+---
+
+## About the course
+
 Two exhaustive, lab-driven course series built around one fictional company, **Meridian Outfitters** (an outdoor-gear retailer with 39 stores, an online channel and five years of sales data):
 
 | Course | Levels | Modules | What you leave with |
@@ -18,10 +31,10 @@ Every module ships the same four things so the course works **instructor-led or 
 
 Labs are cumulative: each lab opens the file saved by the previous one and every level ends in a graded capstone. Each lab also explains how to rejoin cold.
 
-## Start here
+## For instructors and contributors
 
-- Instructors: read a level's `README.md` (syllabus, schedules, grading, exam mapping), then the module `README.md`s.
-- Students: `powerbi/level-1/README.md`, `tableau/level-1/README.md` 
+- The website and the zip bundles are generated from this repository by `tools/site/build.py`; the GitHub Action in `.github/workflows/pages.yml` rebuilds and republishes them on every push, so editing a `lab.md` or `deck.json` here is all it takes to update the course.
+- A level's `README.md` is its syllabus (schedules, grading, exam mapping); `CURRICULUM.md` is the design document.
 - Data: `shared-data/DATA_DICTIONARY.md` describes every file; `shared-data/REFERENCE_NUMBERS.md` holds the answer-key values; `shared-data/generator/` regenerates everything.
 
 ## Repository layout
@@ -30,14 +43,18 @@ Labs are cumulative: each lab opens the file saved by the previous one and every
 shared-data/          data generator, CSV/XLSX/SQLite/GeoJSON files, data dictionary, reference numbers
 powerbi/level-{1,2,3}/module-XX-slug/   README.md, deck.json, *-slides.pptx, lab.md, quiz.md, snippets/
 tableau/level-{1,2,3}/module-XX-slug/   same
-tools/                deck renderer (build_deck.js, build_all.js)
+tools/                deck renderer (build_deck.js, build_all.js); tools/site/ website and bundle builder
 docs/                 authoring guide, deck spec, source credits
 templates/            lab and quiz templates
 ```
 
-## Building the decks
+## Building the decks and the website
 
 ```bash
+pip install markdown pymdown-extensions
+python3 tools/site/build.py              # writes _site/ (website + zip bundles)
+python3 -m http.server -d _site 8000     # preview at http://localhost:8000
+
 cd tools && npm install
 node build_all.js            # renders every deck.json to <module>-slides.pptx
 python3 check_repo.py        # inventory and structure check (run from tools/ or repo root)

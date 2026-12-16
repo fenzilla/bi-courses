@@ -4,3 +4,5 @@ tools/package-lock.json
 *.pdf
 __pycache__/
 **/deck.pptx
+_site/
+__pycache__/
