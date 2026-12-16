@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck spec format (`deck.json`) · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="home">
+<header class="top"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../index.html">Start here</a><a href="../powerbi/index.html">Power BI</a><a href="../tableau/index.html">Tableau</a><a href="../data/index.html">Data</a><a href="../downloads/index.html">Downloads</a><a href="index.html">For instructors</a></nav></header>
+<div class="layout no-sidebar"><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Start here</a> / <a href="index.html">For instructors</a> / Deck spec format (`deck.json`)</nav><article class="content"><h1 id="deck-spec-format-deckjson">Deck spec format (<code>deck.json</code>)</h1>
+<p>Every module folder contains a <code>deck.json</code>. <code>tools/build_deck.js</code> renders it to <code>&lt;module&gt;-slides.pptx</code>.<br />
+Render one: <code>node tools/build_deck.js powerbi/level-1/module-05/deck.json</code>. Render all: <code>node tools/build_all.js</code>.</p>
+<h2 id="top-level">Top level</h2>
+<pre class="highlight"><code class="language-json">{
+  "course": "powerbi | tableau | claude",
+  "courseTitle": "Power BI",            // shown in footer
+  "level": 1, "module": 5,
+  "title": "Data modeling fundamentals",
+  "subtitle": "One line under the title",
+  "icon": "FaProjectDiagram",          // react-icons name (Fa*, Md*, Bi*, Tb*), used on title slide
+  "slides": [ ... ]
+}</code></pre>
+<h2 id="slide-types">Slide types</h2>
+<p>Every slide object has <code>"type"</code> and <strong>must</strong> have <code>"notes"</code> (speaker notes: 60–200 words, written as what the instructor would say; self-paced students read these as the lecture). Keep text short; the renderer shrinks fonts to fit but will not go below readable sizes, so respect the limits below.</p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>fields</th>
+<th>limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td><code>subtitle?</code>, <code>icon?</code></td>
+<td>first slide of every deck</td>
+</tr>
+<tr>
+<td><code>agenda</code></td>
+<td><code>items[]</code></td>
+<td>4–10 items</td>
+</tr>
+<tr>
+<td><code>section</code></td>
+<td><code>number</code>, <code>title</code>, <code>kicker?</code></td>
+<td>use 3–6 per deck</td>
+</tr>
+<tr>
+<td><code>bullets</code></td>
+<td><code>title</code>, <code>bullets[]</code> (string or <code>{text, level:1}</code>), optional ONE of <code>callout {heading, text, icon?}</code>, <code>icon</code>, <code>image</code> (placeholder description)</td>
+<td>≤6 bullets, ≤90 chars each</td>
+</tr>
+<tr>
+<td><code>two_column</code></td>
+<td><code>title</code>, <code>left {heading, bullets[]}</code>, <code>right {heading, bullets[]}</code></td>
+<td>≤6 bullets per side</td>
+</tr>
+<tr>
+<td><code>cards</code></td>
+<td><code>title</code>, <code>cards[] {icon, heading, text (string or string[])}</code></td>
+<td>2–6 cards; text ≤140 chars</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td><code>title</code>, <code>steps[] {heading, text}</code></td>
+<td>3–5 horizontal, 6–8 vertical</td>
+</tr>
+<tr>
+<td><code>compare</code></td>
+<td><code>title</code>, <code>left_heading</code>, <code>right_heading</code>, <code>rows[]</code> (2-tuple or 3-tuple with row label first)</td>
+<td>≤6 rows</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>title</code>, <code>headers[]</code>, <code>rows[][]</code>, <code>caption?</code>, <code>colW?</code></td>
+<td>≤6 cols, ≤10 rows</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td><code>title</code>, <code>language</code>, <code>code</code> (use \n), <code>explain[]?</code>, <code>caption?</code></td>
+<td>≤14 lines, ≤70 chars/line</td>
+</tr>
+<tr>
+<td><code>stat</code></td>
+<td><code>title</code>, <code>stats[] {value, label}</code>, <code>caption?</code></td>
+<td>2–4 stats</td>
+</tr>
+<tr>
+<td><code>big_idea</code></td>
+<td><code>text</code>, <code>attribution?</code></td>
+<td>≤140 chars</td>
+</tr>
+<tr>
+<td><code>demo</code></td>
+<td><code>title</code>, <code>steps[]</code>, <code>watch_for[]</code></td>
+<td>≤7 steps, ≤4 watch items</td>
+</tr>
+<tr>
+<td><code>quiz</code></td>
+<td><code>question</code>, <code>options[]</code>, <code>answer</code> (0-based), <code>explanation</code></td>
+<td>3–4 options; renders question + answer slides</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td><code>title</code>, <code>image</code> (what the screenshot should show), <code>bullets[]?</code></td>
+<td>placeholder for an instructor screenshot</td>
+</tr>
+<tr>
+<td><code>diagram_flow</code></td>
+<td><code>title</code>, <code>boxes[] {icon, label, text?}</code>, <code>caption?</code></td>
+<td>3–6 boxes</td>
+</tr>
+<tr>
+<td><code>diagram_star</code></td>
+<td><code>title</code>, <code>center {label, text?}</code>, <code>satellites[] {label, text?}</code>, <code>caption?</code></td>
+<td>3–6 satellites</td>
+</tr>
+<tr>
+<td><code>diagram_layers</code></td>
+<td><code>title</code>, <code>layers[] {label, items[]}</code></td>
+<td>3–6 layers, top first</td>
+</tr>
+<tr>
+<td><code>lab</code></td>
+<td><code>title</code>, <code>summary</code>, <code>tasks[]</code>, <code>duration</code>, <code>deliverable</code>, <code>files</code></td>
+<td>hand-off slide, ≤6 tasks</td>
+</tr>
+<tr>
+<td><code>summary</code></td>
+<td><code>title?</code>, <code>bullets[]</code></td>
+<td>3–6 takeaways</td>
+</tr>
+<tr>
+<td><code>resources</code></td>
+<td><code>links[] {label, url}</code></td>
+<td>≤6</td>
+</tr>
+<tr>
+<td><code>closing</code></td>
+<td><code>title</code>, <code>text</code></td>
+<td>last slide</td>
+</tr>
+</tbody>
+</table>
+<h2 id="required-deck-shape-2545-rendered-slides">Required deck shape (25–45 rendered slides)</h2>
+<ol>
+<li><code>title</code></li>
+<li><code>agenda</code></li>
+<li>For each topic (3–6 topics): <code>section</code> → 3–6 content slides mixing types (never three <code>bullets</code> in a row) → optionally a <code>demo</code> → a <code>quiz</code></li>
+<li><code>lab</code> hand-off</li>
+<li><code>summary</code></li>
+<li><code>resources</code></li>
+<li><code>closing</code></li>
+</ol>
+<p>Icons: any name from react-icons <code>fa</code> (FaDatabase, FaChartBar, FaTable, FaFilter, FaProjectDiagram, FaCalculator, FaLightbulb, FaBroom, FaCogs, FaLock, FaCloud, FaUsers, FaMapMarkedAlt, FaClock, FaLayerGroup, FaExchangeAlt, FaSearch, FaCode, FaRobot, FaBolt, FaCheck, FaExclamationTriangle, FaBook, FaTools, FaPlug, FaSitemap, FaServer, FaKey, FaRocket, FaEye, FaChartLine, FaChartPie, FaTachometerAlt, FaGlobe, FaFileAlt, FaMobileAlt, FaPalette, FaQuestionCircle, FaShareAlt, FaSyncAlt, FaHistory, FaBalanceScale, FaRoute, FaBrain, FaTerminal, FaFolderOpen, FaCalendarAlt, FaStore, FaShoppingCart, FaBoxes, FaUndo, FaBullseye, FaMemory, FaMicrochip, FaShieldAlt, FaUserShield, FaCodeBranch, FaGitAlt, FaPuzzlePiece, FaListOl, FaCompress, FaExpand), <code>md</code> (MdDashboard, MdInsights, MdTimeline, MdOutlineSecurity, MdCompareArrows), <code>bi</code> (BiData, BiGitMerge), <code>tb</code> (TbBrandTableau, TbChartDots).</p></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

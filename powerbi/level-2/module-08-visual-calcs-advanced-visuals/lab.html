@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Visual calculations and advanced visuals · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li class="current"><a href="index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 08</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-08-visual-calcs-advanced-visuals-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-08-marcuss-analytics-page">Lab 08: Marcus's Analytics page</h1>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 08<br />
+<strong>Time:</strong> 85 minutes (Parts A–E; stretch goals optional)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "Don't just show me the numbers. Show me which months carry the year, where online revenue really comes from, what gets returned and why, where the trend looks odd, and what the next six months look like."<br />
+<strong>You will build:</strong> an <strong>Analytics</strong> report page combining visual calculations on a monthly matrix, a decomposition tree, a key influencers visual on a new <code>Was Returned</code> flag, a smart narrative, anomaly detection and a forecast on the monthly revenue line, a clustered scatter with a play axis, a small-multiples line chart, a Card (new) with reference labels and conditional-formatting icons on attainment.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M07.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M08.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: only <code>Meridian-L2-M07.pbix</code>. To rejoin: <code>shared-data/data/L1-core/</code> (products, stores, customers, dates, sales_all) and <code>shared-data/data/L2-analyst/</code> (returns, targets_monthly).</li>
+<li>Snippets: <code>snippets/visual-calculations.dax</code>, <code>snippets/returned-flag.dax</code>, <code>snippets/dynamic-titles.dax</code>, <code>snippets/rejoin-measures.dax</code>.</li>
+<li>Concepts from the lecture this lab exercises, in order (slide titles quoted): visual calculations and the reset argument ("What a visual calculation is", "The visual matrix and its axes", "Adding a visual calculation", "Running totals and previous values", "Rank, percent of parent, and the hierarchy", "Lookups and the templates", "Visual calculation or model measure?", "Running total and rank on the Meridian matrix"), decomposition tree ("Decomposition tree"), key influencers ("Key influencers"), smart narrative and anomaly detection ("Smart narrative and anomaly detection"), forecasting ("Forecasting in the Analytics pane"), clustering and play axis ("Scatter chart: clustering and the play axis"), small multiples ("Small multiples"), Card (new) and reference labels ("The new card and the new slicer"), conditional formatting with fx ("Conditional formatting with the fx dialog", "Conditional formatting options and where they apply"), dynamic titles ("Dynamic titles and subtitles bound to measures"). Q&amp;A ("Setting up the Q&amp;A visual") and custom visuals ("Custom visuals: certified, uncertified, organizational") are stretch goals.</li>
+<li>Measures assumed to exist, by the names earlier modules gave them: <code>Total Revenue</code>, <code>Units Sold</code>, <code>Margin %</code> (Level 1), <code>Target Revenue</code>, <code>Attainment %</code> (Module 01), <code>Revenue PY</code>, <code>Revenue YoY %</code> (Module 06). If any is missing, create it from <code>snippets/rejoin-measures.dax</code>.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>New file. <strong>Home → Get data → Text/CSV</strong> for <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code>, <code>sales_all.csv</code> (L1-core) and <code>returns.csv</code>, <code>targets_monthly.csv</code> (L2-analyst). Name the tables Products, Stores, Customers, Dates, Sales, Returns, Targets.</li>
+<li>In <strong>Model view</strong> relate Sales→Products (ProductID), Sales→Stores (StoreID), Sales→Customers (CustomerID), Sales→Dates (OrderDate→Date); Returns→Products, Returns→Stores, Returns→Customers, Returns→Dates (ReturnDate→Date); Targets→Stores (StoreID), Targets→Dates (TargetDate→Date). Do <strong>not</strong> relate Returns to Sales (Part C depends on this).</li>
+<li>Mark Dates as a date table (<strong>Table tools → Mark as date table</strong>, column Date). Sort <code>Dates[MonthName]</code> by <code>MonthNumber</code> (<strong>Column tools → Sort by column</strong>).</li>
+<li>Paste the measures from <code>snippets/rejoin-measures.dax</code> one at a time via <strong>Modeling → New measure</strong>.</li>
+<li>Checkpoint: a card with <code>Total Revenue</code> reads <strong>$50,613,219.96</strong>.</li>
+</ol>
+<hr />
+<h2 id="part-a-visual-calculations-on-the-monthly-matrix-20-min">Part A: Visual calculations on the monthly matrix (≈20 min)</h2>
+<ol>
+<li><strong>Insert → New page</strong>. Rename it <strong>Analytics</strong> (double-click the page tab).</li>
+<li>Add a <strong>Matrix</strong> visual. Rows: <code>Dates[Year]</code>, then <code>Dates[MonthName]</code> below it. Values: <code>Total Revenue</code>.</li>
+<li>In the visual header click the <strong>Expand all down one level in the hierarchy</strong> icon (forked arrow) so every month is visible under its year.</li>
+<li>Confirm months are in calendar order (Jan, Feb, Mar…). If they are alphabetical, select <code>Dates[MonthName]</code> in the Data pane and set <strong>Column tools → Sort by column → MonthNumber</strong>. <code>PREVIOUS</code> reads the row above, so the order must be right.</li>
+<li>With the matrix selected, click <strong>Home → New visual calculation</strong>. The visual calculations edit mode opens: the matrix on top, a formula bar, and a data grid underneath.</li>
+<li>In the formula bar type the running total and press <strong>Enter</strong>.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Running Total = RUNNINGSUM ( [Total Revenue] )</code></pre>
+<ol start="7">
+<li>Scroll the grid to the last row (2026, October). The running total equals the grand total.</li>
+<li>Add a second calculation with <strong>Home → New visual calculation</strong> (you stay in edit mode):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">MoM Change % =
+DIVIDE (
+    [Total Revenue] - PREVIOUS ( [Total Revenue] ),
+    PREVIOUS ( [Total Revenue] )
+)</code></pre>
+<ol start="9">
+<li>With <em>MoM Change %</em> selected in the grid, open the <strong>Format</strong> pane → <strong>Visual calculation</strong> (or the field's format options in the Data pane) and set the format to <strong>Percentage</strong>, 2 decimals.</li>
+<li>Add the rank. First the plain version so you can see the difference:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Rank All Months = RANK ( DENSE, ROWS, ORDERBY ( [Total Revenue], DESC ) )</code></pre>
+<ol start="11">
+<li>Check: July 2026 is rank <strong>1</strong> of all 58 months and July 2025 is rank <strong>2</strong>. This ranks the whole ROWS axis.</li>
+<li>Now make it restart at each year. Add the reset argument, which tells RANK to restart at the highest level of the rows hierarchy (Year):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Rank in Year =
+RANK ( DENSE, ROWS, ORDERBY ( [Total Revenue], DESC ), HIGHESTPARENT )</code></pre>
+<p>If your Desktop build highlights the reset argument as an error, choose the <strong>Rank</strong> template from the <strong>New visual calculation</strong> drop-down and let IntelliSense show where the reset keyword (<code>HIGHESTPARENT</code>) goes in that build's signature. As a fallback check, add a Year slicer set to 2025 and confirm the ranks below.</p>
+<ol start="13">
+<li>Check: within 2025, July = <strong>1</strong>, December = <strong>2</strong>, August = <strong>3</strong>, February = <strong>12</strong>.</li>
+<li>Add the share of the parent (year) total and format it as Percentage:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">% of Year = DIVIDE ( [Total Revenue], COLLAPSE ( [Total Revenue], ROWS ) )</code></pre>
+<ol start="15">
+<li>Add the three-month moving average and format it as Currency:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">3M Moving Avg = MOVINGAVERAGE ( [Total Revenue], 3 )</code></pre>
+<ol start="16">
+<li>Click <strong>Back to report</strong>. Optionally hide <em>Rank All Months</em> from the visual (the eye icon next to the field in the visual's Data list) now that <em>Rank in Year</em> exists.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: visual calculations edit mode with the grid showing Year, MonthName, Total Revenue, Running Total, MoM Change %, Rank in Year, % of Year and 3M Moving Avg for 2025.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> The <em>Running Total</em> on the last row (2026, Oct) reads <strong>$50,613,219.96</strong>. The 2025 December row of a running total that restarts per year (<code>RUNNINGSUM([Total Revenue], HIGHESTPARENT)</code>, optional) reads <strong>$11,815,659.61</strong>. For July 2025: <em>MoM Change %</em> = <strong>18.49 %</strong>, <em>Rank in Year</em> = <strong>1</strong>, <em>% of Year</em> = <strong>13.46 %</strong>. <em>3M Moving Avg</em> for December 2025 = <strong>$996,974.14</strong> (average of Oct–Dec 2025). Method: pandas, monthly SUM of <code>LineTotal</code>, cumulative sum, pct_change, dense rank descending within year, rolling(3).mean().</p>
+</blockquote>
+<h2 id="part-b-decomposition-tree-10-min">Part B: Decomposition tree (≈10 min)</h2>
+<ol>
+<li>Add a <strong>Decomposition tree</strong> visual (the tree icon in the Visualizations pane).</li>
+<li><strong>Analyze</strong>: <code>Total Revenue</code>. <strong>Explain by</strong>: <code>Stores[Region]</code>, <code>Stores[StoreName]</code>, <code>Products[Category]</code>, <code>Products[Brand]</code> (in that order).</li>
+<li>Click the <strong>+</strong> next to the root node and choose <strong>High value</strong> (the light-bulb option). The AI split picks the field whose top node is largest and expands it.</li>
+<li>Keep clicking <strong>+</strong> → <strong>High value</strong> on the top node until Brand is reached. Hover the light bulb on each header to see that it was an AI split.</li>
+<li>Write down the path and the four values; you will put them in the smart narrative in Part D.</li>
+<li>Hover a level header and click the <strong>lock</strong> icon on the Region level so consumers cannot change the first split.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: decomposition tree with Online → meridianoutfitters.com → Water Sports → Meridian expanded, light-bulb icons on each level header.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> The High value path is <strong>Online $21,886,208.83 → meridianoutfitters.com $21,886,208.83 → Water Sports $8,479,866.43 → Meridian $2,588,861.44</strong>. Method: pandas, Sales joined to Stores and Products, SUM of <code>LineTotal</code> grouped by Region; then filtered to Region = Online and grouped by StoreName, Category and Brand successively, taking the largest at each step. Note the store level adds nothing for Online (one store), which is a good moment to explain that the AI split still has to pass through it because it is in the Explain by list.</p>
+</blockquote>
+<h2 id="part-c-key-influencers-on-returns-15-min">Part C: Key influencers on returns (≈15 min)</h2>
+<p>Returns is a second fact table related to Products, Stores, Customers and Dates, <strong>not</strong> to Sales. Key influencers needs the outcome and the candidate drivers at the same grain, so we add a flag column to Sales that looks up whether each order line has a return.</p>
+<ol>
+<li>Select the <strong>Sales</strong> table in the Data pane. <strong>Modeling → New column</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Was Returned =
+NOT ISBLANK (
+    LOOKUPVALUE (
+        Returns[ReturnID],
+        Returns[OrderLineID], Sales[OrderLineID]
+    )
+)</code></pre>
+<ol start="2">
+<li>Add a second column for the discount band (discounts take the values 0, 5, 10, 15, 20, 25 and 30 %):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Discount Band =
+SWITCH (
+    TRUE (),
+    Sales[Discount] = 0, "0%",
+    Sales[Discount] &lt;= 0.10, "1-10%",
+    Sales[Discount] &lt;= 0.20, "11-20%",
+    "21-30%"
+)</code></pre>
+<ol start="3">
+<li>Verify the flag: add a temporary <strong>Table</strong> visual with <code>Sales[Was Returned]</code>, then drag <code>Sales[OrderLineID]</code> into Values and set its aggregation to <strong>Count</strong>. True = <strong>12,937</strong>, False = <strong>156,565</strong> (169,502 lines in total). Delete the table afterwards.</li>
+<li>Add a <strong>Key influencers</strong> visual. <strong>Analyze</strong>: <code>Sales[Was Returned]</code>. <strong>Explain by</strong>: <code>Products[Category]</code>, <code>Products[Brand]</code>, <code>Stores[Channel]</code>, <code>Sales[Discount Band]</code>.</li>
+<li>In the visual header, set <strong>What influences Was Returned to be</strong> → <strong>True</strong>.</li>
+<li>Read the left panel. Click the top influencer bubble to see the right-hand chart comparing return rate by Category with the overall average line.</li>
+<li>Click the <strong>Top segments</strong> tab and open the first segment to see its size and return rate.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: key influencers with "Category is Footwear" and "Category is Apparel" at the top of the list, both increasing the likelihood of True by about 2×.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> The top two influencers are <strong>Category is Footwear</strong> and <strong>Category is Apparel</strong>, each roughly <strong>2×</strong> the likelihood of a return. Underlying rates: overall <strong>7.63 %</strong> of order lines returned; Footwear <strong>15.49 %</strong>, Apparel <strong>13.65 %</strong> (REFERENCE_NUMBERS, Returns by category). Brand (6.9–8.2 %), Channel (Online 7.60 %, Store 7.65 %) and Discount Band (7.4–7.7 %) barely differ, so they rank low or are omitted. The visual's "x times" figure comes from its own model (comparing each value with all other values), so expect approximately 2.0–2.2× for Footwear, not an exact match to 15.49 / 7.63.</p>
+</blockquote>
+<h2 id="part-d-narrative-anomalies-forecast-clustered-scatter-25-min">Part D: Narrative, anomalies, forecast, clustered scatter (≈25 min)</h2>
+<h3 id="smart-narrative">Smart narrative</h3>
+<ol>
+<li><strong>Insert → Smart narrative</strong>. A text box appears summarising the page.</li>
+<li>Click into the text at the end and type "Revenue changed by ". Then click <strong>+ Value</strong> in the text box toolbar.</li>
+<li>In the value box type <code>Revenue YoY %</code> (or select the measure <code>[Revenue YoY %]</code>), click <strong>Review</strong>, confirm the value, then <strong>Save</strong>. Finish the sentence: " versus the prior year."</li>
+<li>Add a sentence of your own from Part B: "The largest online category is Water Sports." (static text is fine here).</li>
+<li>Add a <strong>Slicer</strong> with <code>Dates[Year]</code> to the page (single select, or the new <strong>Slicer (new)</strong> in button style if your version has it) and select <strong>2025</strong>. The narrative's YoY value should now read <strong>12.90 %</strong>; select <strong>2026</strong> and it reads <strong>-8.96 %</strong>.</li>
+</ol>
+<h3 id="anomaly-detection">Anomaly detection</h3>
+<ol start="6">
+<li>Add a <strong>Line chart</strong>. X-axis: <code>Dates[Date]</code> (set the axis type to <strong>Continuous</strong>) or <code>Dates[YearMonth]</code>; Y-axis: <code>Total Revenue</code>. Make sure the X-axis shows months: in the X-axis well use the Date hierarchy down to Month, or use <code>YearMonth</code>. No legend.</li>
+<li>Open the <strong>Analytics</strong> pane (the magnifier icon), expand <strong>Find anomalies</strong>, click <strong>+ Add</strong>.</li>
+<li>Set <strong>Sensitivity</strong> to <strong>80 %</strong>. Under <strong>Explain by</strong> add <code>Products[Category]</code>.</li>
+<li>Click any flagged point. The <strong>Anomalies</strong> pane opens with possible explanations ranked by strength.</li>
+<li>Remove the Year slicer's effect on this chart if you want the full 58 months: <strong>Format → Edit interactions</strong> with the slicer selected, set the line chart to <strong>None</strong>.</li>
+</ol>
+<h3 id="forecast">Forecast</h3>
+<ol start="11">
+<li>Duplicate the line chart (<strong>Ctrl+C</strong>, <strong>Ctrl+V</strong>) and on the copy remove the anomaly detection (Analytics → Find anomalies → delete).</li>
+<li><strong>Analytics → Forecast → + Add</strong>. Set <strong>Forecast length</strong> = <strong>6</strong> (points = months), <strong>Ignore last</strong> = <strong>0</strong>, <strong>Seasonality</strong> = <strong>12</strong> points, <strong>Confidence interval</strong> = <strong>95 %</strong>. <strong>Apply</strong>.</li>
+<li>Hover the forecast points for Nov 2026 to Apr 2027 and note that the band widens.</li>
+<li>Bind the title: <strong>Format → General → Title → Text → fx</strong>. Create the measure first via <strong>Modeling → New measure</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Analytics Title =
+"Monthly revenue — " &amp; SELECTEDVALUE ( Dates[Year], "all years" )</code></pre>
+<pre class="highlight"><code class="language-dax">Analytics Subtitle =
+VAR _yoy = [Revenue YoY %]
+RETURN
+    IF (
+        ISBLANK ( _yoy ),
+        "No prior year for comparison",
+        FORMAT ( _yoy, "+0.0%;-0.0%" ) &amp; " versus prior year"
+    )</code></pre>
+<p>In the fx dialog choose <strong>Field value</strong> → <code>[Analytics Title]</code>. Turn on <strong>Subtitle</strong> and bind it to <code>[Analytics Subtitle]</code> the same way.</p>
+<h3 id="clustered-scatter-with-a-play-axis">Clustered scatter with a play axis</h3>
+<ol start="15">
+<li>Add a <strong>Scatter chart</strong>. <strong>Values</strong> (details): <code>Stores[StoreID]</code>. <strong>X-axis</strong>: <code>Units Sold</code>. <strong>Y-axis</strong>: <code>Margin %</code>. <strong>Play axis</strong>: <code>Dates[Year]</code>.</li>
+<li>Filter the visual to physical stores: in the <strong>Filters</strong> pane add <code>Stores[Channel]</code> = <strong>Store</strong> on this visual.</li>
+<li>Click the <strong>…</strong> (More options) in the visual header → <strong>Automatically find clusters</strong>. Set <strong>Number of clusters</strong> = <strong>3</strong>. <strong>OK</strong>. A new field <code>StoreID (clusters)</code> appears in the Stores table and in the <strong>Legend</strong> well.</li>
+<li>Press the <strong>play</strong> button under the chart to animate 2022 → 2026. Pause on 2025 and click one bubble to trace its path.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: scatter chart with three coloured clusters, play axis slider at 2025, one store's trail highlighted.</em></p>
+<p>✅ <strong>Checkpoint D:</strong> With the Year slicer on 2026 the forecast chart's title reads <strong>"Monthly revenue — 2026"</strong> and its subtitle <strong>"-9.0% versus prior year"</strong> (reference YoY -8.96 %). The narrative's YoY value for 2025 is <strong>12.90 %</strong>. The scatter: all physical stores sit between about <strong>45 % and 47.3 %</strong> margin in 2025, so the clusters separate mainly on units (2025 units per store range <strong>433 to 797</strong>); the three newest stores (S037 Burlington, S038 Portland ME, S039 Tampa) sit at the low-units end. Method: pandas, SUM of Quantity and (LineTotal−LineCost)/LineTotal per StoreID for Channel = Store, 2025. Anomaly and cluster membership are algorithm outputs and will not be identical on every machine; what you check is that the visuals run and the band/clusters appear.</p>
+</blockquote>
+<h2 id="part-e-small-multiples-card-new-conditional-formatting-icons-15-min">Part E: Small multiples, Card (new), conditional-formatting icons (≈15 min)</h2>
+<h3 id="small-multiples">Small multiples</h3>
+<ol>
+<li>Add a <strong>Line chart</strong>. X-axis: <code>Dates[YearMonth]</code> (or the Date hierarchy to Month); Y-axis: <code>Total Revenue</code>; <strong>Small multiples</strong>: <code>Products[Category]</code>.</li>
+<li><strong>Format → Small multiples → Layout</strong>: <strong>Rows</strong> = 2, <strong>Columns</strong> = 4, so all seven panels show.</li>
+<li>Toggle <strong>Format → Y-axis → Scale → Shared / Independent</strong> and observe the difference: shared shows Water Sports dwarfing the rest; independent reveals that Apparel and Accessories peak in Nov–Dec while Camping and Water Sports peak in summer.</li>
+</ol>
+<h3 id="card-new-with-reference-labels">Card (new) with reference labels</h3>
+<ol start="4">
+<li>Add a <strong>Card (new)</strong> visual. <strong>Data</strong>: <code>Total Revenue</code>.</li>
+<li>In the <strong>Reference labels</strong> well (below Data), add <strong>Title</strong>: type a text or use a measure; <strong>Value</strong>: <code>Revenue PY</code>; <strong>Detail</strong>: <code>Revenue YoY %</code>.</li>
+<li><strong>Format → Reference labels → Title → Text</strong>: "Prior year". Set <strong>Layout</strong> to one callout.</li>
+<li>With the Year slicer on <strong>2026</strong>, read the card.</li>
+</ol>
+<h3 id="conditional-formatting-icons-on-attainment">Conditional formatting icons on attainment</h3>
+<ol start="8">
+<li>Add a <strong>Table</strong>. Columns: <code>Stores[StoreName]</code>, <code>Stores[StoreID]</code> (keeps the two Portlands apart), <code>Total Revenue</code>, <code>Target Revenue</code>, <code>Attainment %</code>.</li>
+<li>Select the table. <strong>Format → Cell elements</strong>. In <strong>Series</strong> choose <code>Attainment %</code>, turn on <strong>Icons</strong>, click <strong>fx</strong>.</li>
+<li><strong>Format style</strong> = <strong>Rules</strong>. <strong>Based on field</strong> = <code>Attainment %</code>. Create three rules, top to bottom: <code>&gt;= 1</code> <strong>Number</strong> → green circle; <code>&gt;= 0.9</code> and <code>&lt; 1</code> <strong>Number</strong> → amber triangle; <code>&lt; 0.9</code> <strong>Number</strong> → red diamond. <strong>Icon layout</strong>: Left of data. <strong>OK</strong>.</li>
+<li>With the Year slicer on <strong>2025</strong>, sort by <em>Attainment %</em> and count the colours.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: table of 40 stores with amber and red icons next to Attainment %, sorted ascending, S038 at the top at 54.17 %.</em></p>
+<p>✅ <strong>Checkpoint E:</strong> With the Year slicer on <strong>2026</strong>, the Card (new) shows <strong>$10,757,140.20</strong> with reference label <strong>$11,815,659.61</strong> and <strong>-8.96 %</strong>. With the slicer on <strong>2025</strong>, the icons show <strong>0 green, 35 amber, 5 red</strong>: the red stores are <strong>S038 (54.17 %), S029 (87.29 %), S039 (88.89 %), S022 (89.11 %), S023 (89.42 %)</strong>. No store reached 100 % of its 2025 target (best: S010 Salt Lake City at 97.53 %), and overall 2025 attainment is <strong>93.93 %</strong> (REFERENCE_NUMBERS). The absence of green is the finding Marcus takes to Lena. Method: pandas, SUM of LineTotal / SUM of TargetRevenue per StoreID for 2025.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Tidy the page: give each visual a title, align them, and put the Year slicer top-left.</li>
+<li>Save as <code>Meridian-L2-M08.pbix</code>.</li>
+<li>What you built: five visual calculations on a hierarchy matrix with a per-year reset; a decomposition tree with AI splits; a <code>Was Returned</code> flag and a key influencers visual; a smart narrative with a dynamic value; anomaly detection, a 6-month forecast with yearly seasonality and measure-bound titles; a clustered scatter with a play axis; small multiples; a Card (new) with reference labels; rule-based icons on attainment.</li>
+<li>What's next: Module 9 opens this file, runs Performance Analyzer and DAX Studio on the Analytics page, and shows which of today's visuals are expensive.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Q&amp;A setup.</strong> Add a <strong>Q&amp;A</strong> visual (<strong>Insert → Q&amp;A</strong>). In <strong>Model view</strong>, select the <code>Total Revenue</code> measure and in <strong>Properties → Synonyms</strong> add <code>sales, turnover, takings</code>. Open the visual's <strong>Q&amp;A setup</strong> (gear icon) → <strong>Teach Q&amp;A</strong> and type "show big stores revenue"; when "big stores" is not understood, define it as <code>Stores[Format]</code> is <code>Flagship</code>. Under <strong>Suggested questions</strong> add "total revenue by region 2025". — <em>Answer:</em> Asking "turnover by region 2025" now returns a bar chart whose Online bar is <strong>$5,393,310.76</strong> (REFERENCE_NUMBERS, Revenue by channel and year, 2025 Online); "big stores revenue" filters to Flagship stores.</li>
+<li><strong>Certified custom visual.</strong> <strong>Insert → More visuals → From AppSource</strong>, filter <strong>Certified</strong>, search <strong>Bullet Chart</strong> (Microsoft) and <strong>Add</strong>. Build one with <strong>Value</strong> = <code>Total Revenue</code>, <strong>Target value</strong> = <code>Target Revenue</code>, filtered to 2025. — <em>Answer:</em> The bar stops short of the target marker; with 2025 selected the bar is 93.93 % of the target. Check the blue certified badge on the visual's AppSource page and explain to Sam why that matters (no external calls; renders in PDF export).</li>
+<li><strong>Running total that restarts per year.</strong> Add <code>Running Total YTD = RUNNINGSUM([Total Revenue], HIGHESTPARENT)</code> to the Part A matrix. — <em>Answer:</em> December 2025 reads <strong>$11,815,659.61</strong>; June 2025 reads <strong>$4,921,695.53</strong> (matches the Module 6 YTD checkpoint).</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>MoM Change %</em> compares the wrong months (e.g. April vs August)</td>
+<td><code>MonthName</code> sorted alphabetically</td>
+<td>Select <code>Dates[MonthName]</code> → <strong>Column tools → Sort by column → MonthNumber</strong></td>
+</tr>
+<tr>
+<td><em>Rank in Year</em> ranks across all 58 months</td>
+<td>Reset argument missing or rejected</td>
+<td>Add <code>HIGHESTPARENT</code> as the reset; or use the <strong>Rank</strong> template and follow IntelliSense; verify with a 2025 slicer (July = 1)</td>
+</tr>
+<tr>
+<td>New visual calculation button is greyed out</td>
+<td>No visual selected, or the visual type does not support visual calculations (e.g. Card (new), slicer)</td>
+<td>Select the matrix first; use matrix, table, bar/line charts</td>
+</tr>
+<tr>
+<td><code>Was Returned</code> is False for every row</td>
+<td>Returns loaded with a different <code>OrderLineID</code> format, or the Returns table has a relationship to Sales that filters the lookup</td>
+<td>Check sample values match <code>SO-######-n</code>; LOOKUPVALUE ignores relationships, so verify the column names in the formula</td>
+</tr>
+<tr>
+<td>Key influencers says "Not enough data" or rejects a field</td>
+<td>A measure in Explain by with a categorical target; or the visual is filtered to too few rows</td>
+<td>Use columns only; remove visual-level filters</td>
+</tr>
+<tr>
+<td>Forecast / Find anomalies not offered in the Analytics pane</td>
+<td>X-axis is categorical, a legend is present, or the axis is not a date</td>
+<td>Set X-axis type to Continuous on <code>Dates[Date]</code> (or a date hierarchy at Month), remove the legend</td>
+</tr>
+<tr>
+<td>Clusters option missing from the … menu</td>
+<td>Scatter has no Details field or has a Legend field already</td>
+<td>Put <code>Stores[StoreID]</code> in Values/Details; clear the Legend before clustering</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-dax">-- Part A: visual calculations (Home -&gt; New visual calculation on the matrix)
+Running Total = RUNNINGSUM ( [Total Revenue] )
+
+MoM Change % =
+DIVIDE (
+    [Total Revenue] - PREVIOUS ( [Total Revenue] ),
+    PREVIOUS ( [Total Revenue] )
+)
+
+Rank All Months = RANK ( DENSE, ROWS, ORDERBY ( [Total Revenue], DESC ) )
+
+Rank in Year =
+RANK ( DENSE, ROWS, ORDERBY ( [Total Revenue], DESC ), HIGHESTPARENT )
+
+% of Year = DIVIDE ( [Total Revenue], COLLAPSE ( [Total Revenue], ROWS ) )
+
+3M Moving Avg = MOVINGAVERAGE ( [Total Revenue], 3 )
+
+-- Stretch 3
+Running Total YTD = RUNNINGSUM ( [Total Revenue], HIGHESTPARENT )
+
+-- Part C: calculated columns on Sales
+Was Returned =
+NOT ISBLANK (
+    LOOKUPVALUE (
+        Returns[ReturnID],
+        Returns[OrderLineID], Sales[OrderLineID]
+    )
+)
+
+Discount Band =
+SWITCH (
+    TRUE (),
+    Sales[Discount] = 0, "0%",
+    Sales[Discount] &lt;= 0.10, "1-10%",
+    Sales[Discount] &lt;= 0.20, "11-20%",
+    "21-30%"
+)
+
+-- Part D: title measures
+Analytics Title =
+"Monthly revenue — " &amp; SELECTEDVALUE ( Dates[Year], "all years" )
+
+Analytics Subtitle =
+VAR _yoy = [Revenue YoY %]
+RETURN
+    IF (
+        ISBLANK ( _yoy ),
+        "No prior year for comparison",
+        FORMAT ( _yoy, "+0.0%;-0.0%" ) &amp; " versus prior year"
+    )</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Running Total (Oct 2026) $50,613,219.96; per-year running total Dec 2025 $11,815,659.61; Jul 2025 MoM 18.49 %, Rank in Year 1, % of Year 13.46 %; 3M Moving Avg Dec 2025 $996,974.14</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Online $21,886,208.83 → meridianoutfitters.com → Water Sports $8,479,866.43 → Meridian $2,588,861.44</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Top influencers Footwear and Apparel (~2×); return rate 7.63 % overall, Footwear 15.49 %, Apparel 13.65 %; 12,937 True lines</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Title "Monthly revenue — 2026", subtitle "-9.0% versus prior year"; narrative YoY 2025 = 12.90 %; store margins 45–47.3 %, 2025 units 433–797</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Card 2026: $10,757,140.20 / PY $11,815,659.61 / -8.96 %; 2025 icons 0 green, 35 amber, 5 red (S038, S029, S039, S022, S023)</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-07-table-functions-patterns/index.html">← L2 · 07 DAX VI — table functions, calculation groups and field parameters</a><a class="pn next" href="../module-09-performance/index.html">L2 · 09 Performance tuning →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

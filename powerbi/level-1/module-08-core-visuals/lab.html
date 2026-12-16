@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Core visuals · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li class="current"><a href="index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 08</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-08-core-visuals-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-08-marcuss-sales-overview">Lab 08: Marcus's Sales Overview</h1>
+<p><strong>Course:</strong> Power BI · Level 1 · Module 08<br />
+<strong>Time:</strong> 75–90 minutes (Part A ≈ 35 min, Part B ≈ 40 min, Part C ≈ 10 min)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "I want one place where I can see how sales are doing overall, by month, by category and by store, and then a second page that lets me dig into products. I need to be able to pick a year and a region."<br />
+<strong>You will build:</strong> a two-page report, <strong>Overview</strong> and <strong>Products</strong>, using the core visuals from the Module 8 lecture, formatted and filtered.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M07.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M08.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: only <code>Meridian-L1-M07.pbix</code>. No new data is loaded in this lab.</li>
+<li>Concepts from the lecture this lab exercises, in the order you will use them:<ul>
+<li>Choosing a visual by question type (the "Six kinds of question" and "Question to visual: the reference mapping" slides)</li>
+<li>The Visualizations pane and field wells; card visuals (the "The Visualizations pane" and "One number, three visuals" slides)</li>
+<li>Bar vs column; line chart with a date hierarchy (the "Bar or column?", "Lines, areas and the combo chart" and "Demo: revenue by month as a line chart" slides)</li>
+<li>Donut charts and when they are acceptable (the "Pie, donut and treemap: use sparingly" slide)</li>
+<li>Table vs matrix; stepped layout; slicer styles (the "Table vs matrix", "Building the Category by Year matrix" and "Slicer styles" slides)</li>
+<li>Bubble map and data categories (the "Map visuals" and "Data categories" slides)</li>
+<li>Format pane; titles, data labels, axes, legends, gridlines; conditional formatting (the "Anatomy of the Format pane", "Five formatting elements on every chart" and "Conditional formatting on tables and matrices" slides)</li>
+<li>Filter scopes and types, including Top N (the "Three filter scopes" and "Four filter types" slides)</li>
+</ul>
+</li>
+<li>Your model must have these measures in the <code>_Measures</code> table from Module 7: <strong>Total Revenue, Total Cost, Gross Margin, Margin %, Units Sold, Order Count, Line Count, Average Order Value, Lines per Order, Average Discount, Customer Count, Revenue per Customer</strong>.</li>
+<li>Module 9 opens the file you save here and expects two pages named exactly <strong>Overview</strong> and <strong>Products</strong>. Spell them that way.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Power BI Desktop and load <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code> and <code>sales_all.csv</code> from <code>shared-data/data/L1-core/</code> with <strong>Home → Get data → Text/CSV</strong> (five separate queries, <strong>Load</strong> each).</li>
+<li>In <strong>Model view</strong>, create the four relationships: <code>Sales[ProductID] → Products[ProductID]</code>, <code>Sales[StoreID] → Stores[StoreID]</code>, <code>Sales[CustomerID] → Customers[CustomerID]</code>, <code>Sales[OrderDate] → Dates[Date]</code>. All many-to-one, single direction.</li>
+<li>Select the Dates table and use <strong>Table tools → Mark as date table</strong> on <code>Dates[Date]</code>. Turn off auto date/time in <strong>File → Options and settings → Options → Current file → Data load</strong>.</li>
+<li>In the Dates table, select <code>MonthName</code> and set <strong>Column tools → Sort by column → MonthNumber</strong>. Create a hierarchy: right-click <code>Dates[Year]</code> → <strong>Create hierarchy</strong>, then drag <code>Quarter</code> and <code>MonthName</code> into it. Rename it <strong>Calendar</strong>, the name Module 6 gave it.</li>
+<li>Create a measure table: <strong>Home → Enter data</strong>, one column, name it <code>_Measures</code>, <strong>Load</strong>. Then create at least these measures (right-click <code>_Measures</code> → <strong>New measure</strong>):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Total Revenue = SUM ( Sales[LineTotal] )
+Total Cost = SUM ( Sales[LineCost] )
+Gross Margin = [Total Revenue] - [Total Cost]
+Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
+Units Sold = SUM ( Sales[Quantity] )
+Order Count = DISTINCTCOUNT ( Sales[OrderID] )
+Average Discount = AVERAGE ( Sales[Discount] )</code></pre>
+<ol start="6">
+<li>Format <code>Total Revenue</code>, <code>Total Cost</code> and <code>Gross Margin</code> as Currency with 2 decimals, <code>Margin %</code> and <code>Average Discount</code> as Percentage with 2 decimals, <code>Units Sold</code> and <code>Order Count</code> as Whole number with thousands separator. Save as <code>Meridian-L1-M07.pbix</code> and continue.</li>
+</ol>
+<hr />
+<h2 id="part-a-the-overview-page-35-min">Part A: the Overview page (≈35 min)</h2>
+<h3 id="a1-set-up-the-page-and-the-four-cards">A1. Set up the page and the four cards</h3>
+<ol>
+<li>Open <code>Meridian-L1-M07.pbix</code>. In <strong>Report view</strong>, double-click the tab of the first page at the bottom of the canvas and rename it <strong>Overview</strong>. (If you have leftover visuals from Module 7 on it, delete them or add a new page with the <strong>+</strong> button and rename that one.)</li>
+<li>Click an empty part of the canvas so nothing is selected. In the <strong>Visualizations</strong> pane, click the <strong>Card</strong> icon. (Use the classic card; if your release shows both <strong>Card</strong> and <strong>Card (new)</strong>, either is fine, but use the same one for all four.)</li>
+<li>In the <strong>Data</strong> pane, expand <code>_Measures</code> and tick <strong>Total Revenue</strong>. It lands in the card's <strong>Fields</strong> well.</li>
+<li>Repeat steps 2–3 three more times to make cards for <strong>Gross Margin</strong>, <strong>Margin %</strong> and <strong>Order Count</strong>. Line the four cards up in a row across the top of the page.</li>
+<li>Select the Total Revenue card. Open <strong>Format visual</strong> (the paintbrush icon in the Visualizations pane) → <strong>Visual → Callout value</strong> and set <strong>Display units</strong> to <strong>Millions</strong> and <strong>Value decimal places</strong> to <strong>2</strong>. Do the same for the Gross Margin card. Leave Margin % and Order Count on <strong>Auto</strong>.</li>
+<li>With each card selected, go to <strong>Format visual → General → Title</strong>, turn Title <strong>On</strong>, and type a title: <code>Total Revenue</code>, <code>Gross Margin</code>, <code>Margin %</code>, <code>Orders</code>. Then under <strong>Visual → Category label</strong>, turn the category label <strong>Off</strong> so the title is the only label.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: four cards across the top reading $50.61M, $23.29M, 46.02% and 108,695.</em></p>
+<p>✅ <strong>Checkpoint A1:</strong> With nothing selected and no slicers yet, the cards read <strong>$50.61M</strong>, <strong>$23.29M</strong>, <strong>46.02%</strong> and <strong>108,695</strong> (SUM of LineTotal, SUM of LineTotal − SUM of LineCost, their ratio, DISTINCTCOUNT of OrderID). Hover a card to see the full value <strong>$50,613,219.96</strong> in the tooltip.</p>
+</blockquote>
+<h3 id="a2-revenue-by-month-the-line-chart-repeat-of-the-demo">A2. Revenue by month: the line chart (repeat of the demo)</h3>
+<ol start="7">
+<li>Click an empty part of the canvas, then click the <strong>Line chart</strong> icon.</li>
+<li>Tick <strong>Total Revenue</strong> in <code>_Measures</code>. It lands in <strong>Y-axis</strong>.</li>
+<li>In the <strong>Data</strong> pane, expand <strong>Dates</strong> and drag the <strong>Calendar</strong> hierarchy (Year &gt; Quarter &gt; MonthName, built in Module 6) into the <strong>X-axis</strong> well. The chart shows five points, one per year.<ul>
+<li><em>If the hierarchy is missing:</em> drag <code>Dates[Year]</code>, then <code>Dates[Quarter]</code>, then <code>Dates[MonthName]</code> into <strong>X-axis</strong> in that order. Three fields in one well behave as a hierarchy.</li>
+</ul>
+</li>
+<li>In the visual header (hover the top-right of the chart), click the <strong>Expand all down one level in the hierarchy</strong> icon (the forked arrow) <strong>twice</strong>. The axis now shows 58 month points, from 2022 Qtr 1 Jan to 2026 Qtr 4 Oct.</li>
+<li>Open <strong>Format visual → Visual → X-axis</strong>. Look at <strong>Type</strong>. If <strong>Continuous</strong> is offered, select it so months are spaced by time; if only <strong>Categorical</strong> is available (this happens when the expanded level is a text column such as MonthName), leave it as Categorical. Either is acceptable for this lab; the checkpoint is the same.</li>
+<li>Still in <strong>X-axis</strong>, turn <strong>Title</strong> off. Under <strong>Y-axis</strong>, set <strong>Display units</strong> to <strong>Millions</strong> and <strong>Value decimal places</strong> to <strong>1</strong>; turn the Y-axis <strong>Title</strong> off.</li>
+<li>Under <strong>Visual → Gridlines</strong>, set the horizontal gridline <strong>Color</strong> to a light gray. Under <strong>Visual → Legend</strong>, turn Legend <strong>Off</strong> (there is one series).</li>
+<li>Under <strong>General → Title</strong>, type <code>Revenue by month, 2022 to 2026</code>.</li>
+<li>Resize the chart so it spans the left two-thirds of the page under the cards.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a line with a summer hump and a December spike each year; the highest point is July 2025.</em></p>
+<p>✅ <strong>Checkpoint A2:</strong> Hover the July 2025 point. The tooltip shows <strong>Total Revenue $1,590,105.83</strong> (SUM of LineTotal for OrderDate in July 2025). The Jan 2024 point is <strong>$409,789.24</strong>.</p>
+</blockquote>
+<h3 id="a3-revenue-by-category-the-clustered-bar">A3. Revenue by category: the clustered bar</h3>
+<ol start="16">
+<li>Click an empty part of the canvas, then click the <strong>Clustered bar chart</strong> icon (horizontal bars).</li>
+<li>Tick <strong>Total Revenue</strong> (→ <strong>X-axis</strong>) and then expand <strong>Products</strong> and tick <strong>Category</strong> (→ <strong>Y-axis</strong>).</li>
+<li>Hover the visual header and click <strong>More options (…) → Sort axis</strong>. Make sure <strong>Total Revenue</strong> is the sort field and the order is <strong>Sort descending</strong>. Water Sports should be the top bar.</li>
+<li><strong>Format visual → Visual → Data labels</strong>: turn <strong>On</strong>; set <strong>Display units</strong> to <strong>Millions</strong> and <strong>Value decimal places</strong> to <strong>1</strong>.</li>
+<li><strong>Visual → X-axis</strong>: turn the whole X-axis <strong>Off</strong> (the labels now carry the values). <strong>Visual → Y-axis → Title</strong>: off. <strong>Visual → Gridlines</strong>: off.</li>
+<li><strong>General → Title</strong>: <code>Revenue by category</code>.</li>
+<li>Place the bar chart to the right of the line chart.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: seven horizontal bars, Water Sports longest at $19.8M, Accessories shortest at $2.8M.</em></p>
+<p>✅ <strong>Checkpoint A3:</strong> With no filters, hover the <strong>Water Sports</strong> bar: <strong>$19,838,886.94</strong>. The full set (SUM of LineTotal by Products[Category]) is:</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Water Sports</td>
+<td>$19,838,886.94</td>
+</tr>
+<tr>
+<td>Camping</td>
+<td>$7,476,682.82</td>
+</tr>
+<tr>
+<td>Climbing</td>
+<td>$5,572,667.55</td>
+</tr>
+<tr>
+<td>Apparel</td>
+<td>$5,172,548.28</td>
+</tr>
+<tr>
+<td>Hiking</td>
+<td>$4,873,910.96</td>
+</tr>
+<tr>
+<td>Footwear</td>
+<td>$4,873,053.34</td>
+</tr>
+<tr>
+<td>Accessories</td>
+<td>$2,805,470.07</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a4-revenue-by-store-city-the-bubble-map">A4. Revenue by store city: the bubble map</h3>
+<ol start="23">
+<li>First, confirm the data categories. In the <strong>Data</strong> pane, select <code>Stores[City]</code>. On the ribbon, <strong>Column tools → Data category</strong>: set to <strong>City</strong>. Select <code>Stores[State]</code> and set <strong>Data category</strong> to <strong>State or Province</strong>. Select <code>Stores[Country]</code> and set it to <strong>Country</strong>. (Module 5 may have already set these; a small globe icon beside the column name means it is done.)</li>
+<li>Click an empty part of the canvas, then click the <strong>Map</strong> icon (the bubble map, not Filled map).</li>
+<li>Drag <code>Stores[State]</code> into the <strong>Location</strong> well, then drag <code>Stores[City]</code> into <strong>Location</strong> <em>below</em> State. Two fields make a location hierarchy. State above City matters here: Meridian has a Portland store in Oregon (S002) and another in Maine (S038), and a City-only map would merge them into one bubble.</li>
+<li>Tick <strong>Total Revenue</strong>; it lands in <strong>Bubble size</strong>.</li>
+<li>In the visual header, click <strong>Expand all down one level in the hierarchy</strong> once so bubbles are drawn per city rather than per state.</li>
+<li>The online store <code>WEB</code> is recorded with Meridian's head-office address in Denver, CO, so without a filter it would add $21.9M to the Denver bubble and dwarf every store. Exclude it. With the map selected, open the <strong>Filters</strong> pane (the arrow at the right edge of the canvas). Under <strong>Filters on this visual</strong>, drag <code>Stores[Channel]</code> from the Data pane into the <strong>Add data fields here</strong> box, keep <strong>Basic filtering</strong>, and tick <strong>Store</strong> only.</li>
+<li>Drag <code>Stores[StoreName]</code> into the <strong>Tooltips</strong> well so a hover names the store.</li>
+<li><strong>General → Title</strong>: <code>Revenue by store</code>. Place the map below the line chart, filling the lower left.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: bubbles over 39 US cities, two separate Portland bubbles, and a modest Denver bubble (the WEB store excluded).</em></p>
+<p>✅ <strong>Checkpoint A4:</strong> Hover the <strong>Grand Rapids</strong> bubble: <strong>$823,480.17</strong>, the largest physical store (SUM of LineTotal by StoreID = S025). Hover <strong>Denver</strong>: it should show only the physical store's revenue, <strong>$781,737.50</strong> (Meridian Denver, S013; Module 9 uses this store for its drill-through test), not $21.9M. If it shows a huge Denver bubble or a single Portland bubble, see Troubleshooting.</p>
+</blockquote>
+<h3 id="a5-year-and-region-slicers">A5. Year and Region slicers</h3>
+<ol start="31">
+<li>Click an empty part of the canvas, then click the <strong>Slicer</strong> icon. Tick <code>Dates[Year]</code>. It arrives as a <strong>Between</strong> range slider.</li>
+<li><strong>Format visual → Visual → Slicer settings → Options → Style</strong>: choose <strong>Dropdown</strong>. Under <strong>Slicer settings → Selection</strong>, turn <strong>Single select</strong> <strong>On</strong> and <strong>Show "Select all" option</strong> <strong>Off</strong>.</li>
+<li><strong>General → Title</strong>: on, text <code>Year</code>. Resize to a single line and place it at the top-right of the page, beside the cards.</li>
+<li>Click an empty part of the canvas, click <strong>Slicer</strong> again, and tick <code>Stores[Region]</code>. It appears as a vertical <strong>List</strong> with five values: Central, East, Mountain, Online, West.</li>
+<li>Keep the List style. Under <strong>Selection</strong>, leave <strong>Multi-select with Ctrl</strong> on and turn <strong>Show "Select all" option</strong> <strong>On</strong>. <strong>General → Title</strong>: <code>Region</code>. Place it under the Year slicer, to the right of the bar chart.</li>
+<li>Test: in the Year dropdown choose <strong>2025</strong>. Every visual on the page changes. Clear it with the eraser icon in the slicer header.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Overview page with four cards, line chart, bar chart, map, a Year dropdown and a Region list.</em></p>
+<p>✅ <strong>Checkpoint A5:</strong> With <strong>Year = 2025</strong> selected in the dropdown and no Region selected, the Total Revenue card reads <strong>$11.82M</strong> and its tooltip reads <strong>$11,815,659.61</strong> (SUM of LineTotal for Year 2025). Hover the Water Sports bar: <strong>$4,634,831.55</strong> (2025 revenue by category). With Year cleared and <strong>Region = Online</strong> selected, the Total Revenue card reads <strong>$21,886,208.83</strong> and the map is empty (WEB is filtered out of the map by its visual-level filter).</p>
+</blockquote>
+<ol start="37">
+<li>Clear both slicers. <strong>File → Save</strong> (keep the name for now; you will Save As at the end).</li>
+</ol>
+<hr />
+<h2 id="part-b-the-products-page-40-min">Part B: the Products page (≈40 min)</h2>
+<h3 id="b1-new-page-and-the-category-by-year-matrix">B1. New page and the Category by Year matrix</h3>
+<ol start="38">
+<li>Click the <strong>+</strong> tab at the bottom of the canvas to add a page. Double-click its tab and rename it <strong>Products</strong>.</li>
+<li>Click the <strong>Matrix</strong> icon in the Visualizations pane.</li>
+<li>Drag <code>Products[Category]</code> into <strong>Rows</strong>, then <code>Products[Subcategory]</code> into <strong>Rows</strong> below it.</li>
+<li>Drag <code>Dates[Year]</code> into <strong>Columns</strong>.</li>
+<li>Tick <strong>Total Revenue</strong> and then <strong>Margin %</strong> so both appear in <strong>Values</strong>, in that order.</li>
+<li>In the visual header, click <strong>Expand all down one level in the hierarchy</strong> once. Every category now shows its five subcategories.</li>
+<li><strong>Format visual → Visual → Row headers → Options</strong>: turn <strong>Stepped layout</strong> <strong>Off</strong>. Category and Subcategory now sit in two separate columns.</li>
+<li><strong>Visual → Row subtotals</strong>: leave <strong>On</strong> so each Category has a total row. <strong>Visual → Column subtotals</strong>: leave <strong>On</strong> so a <strong>Total</strong> column appears at the right.</li>
+<li><strong>Visual → Values</strong>: set <strong>Font size</strong> to 10 if the matrix is cramped. <strong>Visual → Specific column</strong>: not needed.</li>
+<li>Add data bars. <strong>Format visual → Visual → Cell elements</strong>. In the <strong>Series</strong> dropdown choose <strong>Total Revenue</strong>. Turn <strong>Data bars</strong> <strong>On</strong>. Click the <strong>fx</strong> button beside it; in the dialog leave <strong>Show bar only</strong> unticked and the colors on defaults; click <strong>OK</strong>.</li>
+<li><strong>General → Title</strong>: <code>Revenue and margin by category, subcategory and year</code>. Resize the matrix to fill the left half of the page.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a matrix with Category and Subcategory as two separate columns, years 2022–2026 across the top, each year showing Total Revenue with a blue data bar and Margin %.</em></p>
+<p>✅ <strong>Checkpoint B1:</strong> The cell <strong>Water Sports × 2025 × Total Revenue</strong> (the Water Sports subtotal row) reads <strong>$4,634,831.55</strong>. The row grand total under <strong>Total</strong> reads <strong>$50,613,219.96</strong>. The 2025 column total is <strong>$11,815,659.61</strong>. Grand-total Margin % reads <strong>46.02%</strong>.</p>
+</blockquote>
+<h3 id="b2-top-10-products-bar-with-a-top-n-filter">B2. Top 10 products bar with a Top N filter</h3>
+<ol start="49">
+<li>Click an empty part of the canvas, then click <strong>Clustered bar chart</strong>.</li>
+<li>Tick <strong>Total Revenue</strong> (→ X-axis) and <code>Products[ProductName]</code> (→ Y-axis). The chart tries to show all 343 products.</li>
+<li>With the chart selected, open the <strong>Filters</strong> pane. Under <strong>Filters on this visual</strong>, find the <strong>ProductName</strong> card (it is already there because ProductName is in the visual). Open its <strong>Filter type</strong> dropdown and choose <strong>Top N</strong>.</li>
+<li>Set <strong>Show items</strong>: <strong>Top</strong>, <strong>10</strong>. Drag <strong>Total Revenue</strong> from <code>_Measures</code> into the <strong>By value</strong> box. Click <strong>Apply filter</strong>.</li>
+<li>Sort descending by Total Revenue (<strong>… → Sort axis → Total Revenue</strong>, <strong>Sort descending</strong>) if it is not already.</li>
+<li><strong>Visual → Data labels</strong>: On, Display units <strong>Thousands</strong>, 0 decimals. <strong>Visual → X-axis</strong>: Off. <strong>Visual → Y-axis → Title</strong>: Off. <strong>Gridlines</strong>: Off.</li>
+<li><strong>General → Title</strong>: <code>Top 10 products by revenue</code>. Place it top-right.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: ten horizontal bars, Expedition Paddle 330 on top at $804K.</em></p>
+<p>✅ <strong>Checkpoint B2:</strong> With no slicers (this page has none), the ten bars are, top to bottom (SUM of LineTotal by ProductName, top 10):</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>ProductName</th>
+<th>Total Revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Expedition Paddle 330</td>
+<td>$803,626.14</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Thermal Dry Bag 270</td>
+<td>$760,446.93</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Storm Paddle 160</td>
+<td>$751,826.08</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Summit PFD 410</td>
+<td>$682,404.39</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Expedition Kayak 960</td>
+<td>$662,568.73</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Expedition Kayak 220</td>
+<td>$660,685.28</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Storm Dry Bag 630</td>
+<td>$655,480.60</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Trail Kayak 330</td>
+<td>$644,974.96</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Alpine PFD 270</td>
+<td>$643,947.90</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Storm Kayak 710</td>
+<td>$615,770.19</td>
+</tr>
+</tbody>
+</table>
+<p>All ten are Water Sports products, which is itself a finding for Marcus.</p>
+<h3 id="b3-brand-donut">B3. Brand donut</h3>
+<ol start="56">
+<li>Click an empty part of the canvas, then click <strong>Donut chart</strong>.</li>
+<li>Tick <code>Products[Brand]</code> (→ <strong>Legend</strong>) and <strong>Total Revenue</strong> (→ <strong>Values</strong>). Eight slices appear, which is the upper limit from the lecture.</li>
+<li><strong>Format visual → Visual → Detail labels</strong>: On. Set <strong>Label contents</strong> to <strong>Category, percent of total</strong>. Set <strong>Display units</strong> to Millions if values are shown.</li>
+<li><strong>Visual → Legend</strong>: Off (the labels already name each brand). <strong>General → Title</strong>: <code>Revenue by brand</code>.</li>
+<li>Place it under the Top 10 bar, on the right.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a donut with eight slices; Meridian is the largest at 31.6%.</em></p>
+<p>✅ <strong>Checkpoint B3:</strong> Hover each slice (SUM of LineTotal by Brand):</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Brand</th>
+<th>Total Revenue</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meridian</td>
+<td>$15,987,709.41</td>
+<td>31.59%</td>
+</tr>
+<tr>
+<td>NorthForge</td>
+<td>$7,770,625.62</td>
+<td>15.35%</td>
+</tr>
+<tr>
+<td>Summit Ridge</td>
+<td>$6,675,922.57</td>
+<td>13.19%</td>
+</tr>
+<tr>
+<td>Cascadia Gear</td>
+<td>$5,383,729.93</td>
+<td>10.64%</td>
+</tr>
+<tr>
+<td>TrailWorks</td>
+<td>$4,702,297.92</td>
+<td>9.29%</td>
+</tr>
+<tr>
+<td>Granite Peak</td>
+<td>$3,866,329.75</td>
+<td>7.64%</td>
+</tr>
+<tr>
+<td>Blue Fjord</td>
+<td>$3,619,840.49</td>
+<td>7.15%</td>
+</tr>
+<tr>
+<td>Aurora</td>
+<td>$2,606,764.27</td>
+<td>5.15%</td>
+</tr>
+</tbody>
+</table>
+<p>(Shares are each brand's revenue ÷ $50,613,219.96; the percent labels on the donut round to one decimal.)</p>
+<h3 id="b4-subcategory-detail-table">B4. Subcategory detail table</h3>
+<ol start="61">
+<li>Click an empty part of the canvas, then click <strong>Table</strong>.</li>
+<li>Tick, in this order: <code>Products[Subcategory]</code>, <strong>Units Sold</strong>, <strong>Total Revenue</strong>, <strong>Average Discount</strong>. They land in <strong>Columns</strong> in that order.</li>
+<li>Click the <strong>Total Revenue</strong> column header once to sort descending by revenue.</li>
+<li><strong>Format visual → Visual → Style presets</strong>: choose <strong>Minimal</strong> (or leave Default). <strong>Visual → Column headers</strong>: set <strong>Font size</strong> 10, <strong>Bold</strong>. <strong>Visual → Totals</strong>: On.</li>
+<li><strong>General → Title</strong>: <code>Subcategory detail</code>. Place it under the matrix, filling the bottom of the page. It has 35 rows and will scroll; that is expected for a detail table.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a four-column table sorted by Total Revenue with a totals row.</em></p>
+<p>✅ <strong>Checkpoint B4:</strong> The <strong>Total</strong> row reads <strong>Units Sold 210,224</strong>, <strong>Total Revenue $50,613,219.96</strong>, <strong>Average Discount 7.29%</strong> (SUM of Quantity, SUM of LineTotal, AVERAGE of Discount over all 169,502 lines). The table has <strong>35</strong> rows plus the total.</p>
+</blockquote>
+<h3 id="b5-formatting-pass">B5. Formatting pass</h3>
+<ol start="66">
+<li>On each page, select every visual in turn and check the five elements from the lecture: <strong>Title</strong> (on, plain English), <strong>Data labels</strong> (on for bars and cards, off for the line), <strong>Axes</strong> (display units set, value axis starting at zero), <strong>Legend</strong> (off where there is one series), <strong>Gridlines</strong> (light or off).</li>
+<li>On the <strong>Overview</strong> page, drag visuals so nothing overlaps and the cards align along the top. Use <strong>View → Gridlines</strong> and <strong>Snap to grid</strong> on the ribbon to help.</li>
+<li>Return to each page and confirm the page names read exactly <strong>Overview</strong> and <strong>Products</strong>.</li>
+</ol>
+<hr />
+<h2 id="part-c-save-and-verify-10-min">Part C: save and verify (≈10 min)</h2>
+<ol start="69">
+<li>On <strong>Overview</strong>, select <strong>Year = 2025</strong> and check the Total Revenue card once more: <strong>$11,815,659.61</strong> in the tooltip. Clear the slicer.</li>
+<li>On <strong>Products</strong>, confirm the matrix grand total is <strong>$50,613,219.96</strong> and the Top 10 bar starts with Expedition Paddle 330.</li>
+<li><strong>File → Save as</strong> → <code>Meridian-L1-M08.pbix</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> The file saves with two pages, <strong>Overview</strong> (4 cards, line, bar, map, 2 slicers = 9 visuals) and <strong>Products</strong> (matrix, bar, donut, table = 4 visuals).</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L1-M08.pbix</code>.</li>
+<li>What you built:<ul>
+<li>An <strong>Overview</strong> page answering Marcus's four questions: how are we doing (cards), how is it trending (line by month), which category leads (sorted bar), where do sales come from (bubble map), with Year and Region slicers.</li>
+<li>A <strong>Products</strong> page with a cross-tab matrix (stepped layout off, data bars), a self-maintaining Top 10 bar (Top N filter), a brand donut and a subcategory detail table.</li>
+<li>A formatting pass on every visual and a visual-level filter that keeps the online store off the map.</li>
+</ul>
+</li>
+<li>What's next: Module 9 opens this file and makes the visuals interact: a Store detail drill-through page, a product tooltip page, navigation buttons, a reset bookmark, synced slicers, and Edit interactions so the slicer stops filtering the cards.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li>
+<p><strong>Combo chart.</strong> On <strong>Overview</strong> (or a scratch page), add a <strong>Line and clustered column chart</strong>. X-axis: the <strong>Calendar</strong> hierarchy, expanded to month (twice). Column y-axis: <strong>Units Sold</strong>. Line y-axis: <strong>Margin %</strong>. In <strong>Format visual → Visual → Secondary y-axis</strong>, turn <strong>Title</strong> on. Title the visual <code>Units and margin by month</code>. — <em>Answer:</em> The columns show the same seasonal shape as the revenue line (peak July 2025); the Margin % line is almost flat, between roughly 45% and 47% every month, because Meridian's margin is stable at 46.02% overall. Yearly Margin % runs 45.92% (2022), 45.93%, 46.01%, 46.09%, 46.11% (2026). Units Sold total is <strong>210,224</strong>; 2025 units are <strong>49,357</strong>.</p>
+</li>
+<li>
+<p><strong>KPI visual.</strong> Add a <strong>KPI</strong> visual: <strong>Value</strong> = Total Revenue, <strong>Trend axis</strong> = <code>Dates[Year]</code>, <strong>Target</strong> = a new measure that fixes a target. Create it in <code>_Measures</code>:</p>
+<pre class="highlight"><code class="language-dax">Revenue Target (fixed) = 12000000</code></pre>
+<p>— <em>Answer:</em> The KPI colors its value by comparing the <strong>last point on the trend axis</strong> to the target. With Year as the trend axis the last point is 2026 ($10,757,140.20, January to October only), which is below $12M, so the value shows red. Add a visual-level Basic filter Year = 2025 and the last point becomes 2025 ($11,815,659.61): still red against $12M, green if you change the target measure to <code>11000000</code>. Real targets arrive in Level 2 with <code>targets_monthly.csv</code>.</p>
+</li>
+<li>
+<p><strong>Exact map placement.</strong> Replace the map's Location fields with <strong>Latitude</strong> = <code>Stores[Latitude]</code> and <strong>Longitude</strong> = <code>Stores[Longitude]</code> (set their Data categories to Latitude and Longitude first). — <em>Answer:</em> All 39 stores plot exactly with no geocoding; Portland lands in Oregon. The WEB filter is still needed because WEB carries the Denver head-office coordinates and would inflate the Denver bubble.</p>
+</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clicking a visual icon changed an existing visual instead of adding a new one</td>
+<td>A visual was still selected</td>
+<td>Click an empty area of the canvas first, then click the icon</td>
+</tr>
+<tr>
+<td>The line chart shows only five points and the expand icon is greyed out</td>
+<td>The Calendar hierarchy is not on the X-axis, or a single field was used</td>
+<td>Drag the hierarchy (or Year, Quarter, MonthName together) into X-axis; the forked arrow then becomes active</td>
+</tr>
+<tr>
+<td><strong>Continuous</strong> is not offered under X-axis → Type</td>
+<td>The expanded level is a text column (MonthName)</td>
+<td>Leave Categorical; it is acceptable here. Continuous needs a date or number at the leaf level</td>
+</tr>
+<tr>
+<td>Months appear alphabetically (Apr, Aug, Dec…)</td>
+<td>MonthName is not sorted by MonthNumber</td>
+<td>Select <code>Dates[MonthName]</code> → <strong>Column tools → Sort by column → MonthNumber</strong></td>
+</tr>
+<tr>
+<td>One huge Denver bubble (~$22M)</td>
+<td>WEB store not excluded; its address is Denver</td>
+<td>Add the visual-level filter Channel = Store</td>
+</tr>
+<tr>
+<td>Only one Portland bubble, or a bubble in the wrong state</td>
+<td>City data category missing, or State not above City in Location</td>
+<td>Set Data category City / State or Province; put State above City in Location and expand one level</td>
+</tr>
+<tr>
+<td>The Top N filter option is missing from the dropdown</td>
+<td>The field card is under Page or All pages, or the field is a measure</td>
+<td>Top N is only on column cards under <strong>Filters on this visual</strong>; use ProductName, not Total Revenue, as the filtered field</td>
+</tr>
+<tr>
+<td>Cards show wrong numbers after you finish</td>
+<td>A slicer selection is still active</td>
+<td>Click the eraser icon in each slicer's header</td>
+</tr>
+<tr>
+<td>Matrix shows only categories, no subcategories</td>
+<td>Hierarchy not expanded</td>
+<td>Click <strong>Expand all down one level in the hierarchy</strong> in the visual header</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (only needed if you rejoined or did the stretch goals):</p>
+<pre class="highlight"><code class="language-dax">Total Revenue = SUM ( Sales[LineTotal] )
+Total Cost = SUM ( Sales[LineCost] )
+Gross Margin = [Total Revenue] - [Total Cost]
+Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
+Units Sold = SUM ( Sales[Quantity] )
+Order Count = DISTINCTCOUNT ( Sales[OrderID] )
+Average Discount = AVERAGE ( Sales[Discount] )
+Revenue Target (fixed) = 12000000</code></pre>
+<p>Visual configuration summary:</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Visual</th>
+<th>Wells</th>
+<th>Filters / formatting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overview</td>
+<td>Card ×4</td>
+<td>Total Revenue; Gross Margin; Margin %; Order Count</td>
+<td>Display units Millions on the two currency cards; titles on</td>
+</tr>
+<tr>
+<td>Overview</td>
+<td>Line chart</td>
+<td>Y: Total Revenue; X: Calendar hierarchy expanded to Month</td>
+<td>Legend off; Y display units Millions; title <code>Revenue by month, 2022 to 2026</code></td>
+</tr>
+<tr>
+<td>Overview</td>
+<td>Clustered bar</td>
+<td>X: Total Revenue; Y: Category</td>
+<td>Sort descending; data labels in $M</td>
+</tr>
+<tr>
+<td>Overview</td>
+<td>Map</td>
+<td>Location: State, City; Bubble size: Total Revenue; Tooltips: StoreName</td>
+<td>Visual filter Channel = Store; data categories City / State or Province</td>
+</tr>
+<tr>
+<td>Overview</td>
+<td>Slicer</td>
+<td>Dates[Year]</td>
+<td>Dropdown, single select, title <code>Year</code></td>
+</tr>
+<tr>
+<td>Overview</td>
+<td>Slicer</td>
+<td>Stores[Region]</td>
+<td>List, Select all on, title <code>Region</code></td>
+</tr>
+<tr>
+<td>Products</td>
+<td>Matrix</td>
+<td>Rows: Category, Subcategory; Columns: Year; Values: Total Revenue, Margin %</td>
+<td>Stepped layout off; data bars on Total Revenue; subtotals on</td>
+</tr>
+<tr>
+<td>Products</td>
+<td>Clustered bar</td>
+<td>X: Total Revenue; Y: ProductName</td>
+<td>Visual filter Top 10 ProductName by Total Revenue</td>
+</tr>
+<tr>
+<td>Products</td>
+<td>Donut</td>
+<td>Legend: Brand; Values: Total Revenue</td>
+<td>Detail labels: category and percent</td>
+</tr>
+<tr>
+<td>Products</td>
+<td>Table</td>
+<td>Subcategory, Units Sold, Total Revenue, Average Discount</td>
+<td>Sorted by Total Revenue; totals on</td>
+</tr>
+</tbody>
+</table>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Cards: $50,613,219.96 · $23,292,778.06 · 46.02% · 108,695</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>July 2025 = $1,590,105.83; Jan 2024 = $409,789.24</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Water Sports = $19,838,886.94 (no filter); seven values as tabled</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Grand Rapids = $823,480.17; Denver = $781,737.50</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Year 2025: Total Revenue = $11,815,659.61; Water Sports 2025 = $4,634,831.55; Region Online: $21,886,208.83</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Water Sports × 2025 = $4,634,831.55; grand total $50,613,219.96; 2025 column $11,815,659.61; Margin % 46.02%</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Top 10 list as tabled; #1 Expedition Paddle 330 = $803,626.14</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Meridian = $15,987,709.41 (31.59%); Aurora = $2,606,764.27 (5.15%)</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>Totals: 210,224 units · $50,613,219.96 · 7.29%; 35 rows</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Two pages, Overview (9 visuals) and Products (4 visuals), saved as Meridian-L1-M08.pbix</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-07-dax-first-measures/index.html">← L1 · 07 DAX I — calculated columns and measures</a><a class="pn next" href="../module-09-interactivity/index.html">L1 · 09 Interactivity →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

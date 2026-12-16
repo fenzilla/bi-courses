@@ -1,0 +1,82 @@
+// =====================================================================
+// Power BI Level 1 - Module 07: DAX I - calculated columns and measures
+// All measures live in the _Measures table. Copy one block at a time
+// into Modeling -> New measure (or Table tools -> New measure).
+// Expected values are for the whole model with no filters applied.
+// =====================================================================
+
+// ---------- Part B: core totals ----------
+
+// Expected: $50,613,219.96
+Total Revenue =
+SUM ( Sales[LineTotal] )
+
+// Expected: $27,320,441.90
+Total Cost =
+SUM ( Sales[LineCost] )
+
+// Expected: $23,292,778.06
+Gross Margin =
+[Total Revenue] - [Total Cost]
+
+// Expected: 46.02%
+Margin % =
+DIVIDE ( [Gross Margin], [Total Revenue] )
+
+// ---------- Part C: counts ----------
+
+// Expected: 210,224
+Units Sold =
+SUM ( Sales[Quantity] )
+
+// Expected: 108,695 (one order has 1-4 lines, so we count OrderID once)
+Order Count =
+DISTINCTCOUNT ( Sales[OrderID] )
+
+// Expected: 169,502 (one row per order line)
+Line Count =
+COUNTROWS ( Sales )
+
+// Expected: 22,726 (of 24,000 customers in the Customers table)
+Customer Count =
+DISTINCTCOUNT ( Sales[CustomerID] )
+
+// ---------- Part D: ratios with DIVIDE ----------
+
+// Expected: $465.64
+Average Order Value =
+DIVIDE ( [Total Revenue], [Order Count] )
+
+// Expected: 1.56
+Lines per Order =
+DIVIDE ( [Line Count], [Order Count] )
+
+// Expected: 7.29% (simple average of the Discount column across lines)
+Average Discount =
+AVERAGE ( Sales[Discount] )
+
+// Expected: $2,227.11
+Revenue per Customer =
+DIVIDE ( [Total Revenue], [Customer Count] )
+
+// ---------- Part E: a calculated column (Sales table, not _Measures) ----------
+// Table view -> select Sales -> Table tools -> New column
+// Stored per row at refresh. Sum of this column = Gross Margin = $23,292,778.06
+
+Line Margin =
+Sales[LineTotal] - Sales[LineCost]
+
+// ---------- Stretch goals ----------
+
+// Expected: $240.76
+Average Unit Price =
+DIVIDE ( [Total Revenue], [Units Sold] )
+
+// Expected: $3,982,066.65
+// SUMX walks Sales row by row, evaluates the expression per row, then sums.
+// Discount is stored as a fraction (0.10 = 10%).
+Discount Amount =
+SUMX (
+    Sales,
+    Sales[Quantity] * Sales[UnitPrice] * Sales[Discount]
+)

@@ -1,0 +1,189 @@
+{
+  "page": 2,
+  "page_size": 20,
+  "total_pages": 5,
+  "total_records": 100,
+  "next": "events?page=3",
+  "data": [
+    {
+      "EventID": "EV-1021",
+      "StoreID": "S010",
+      "StoreName": "Meridian Salt Lake City",
+      "EventDate": "2026-02-12",
+      "EventType": "Guided Hike",
+      "Attendees": 81,
+      "Cost": 300.0
+    },
+    {
+      "EventID": "EV-1022",
+      "StoreID": "S032",
+      "StoreName": "Meridian Richmond",
+      "EventDate": "2026-02-15",
+      "EventType": "Demo Day",
+      "Attendees": 35,
+      "Cost": 1363.78
+    },
+    {
+      "EventID": "EV-1023",
+      "StoreID": "S023",
+      "StoreName": "Meridian St. Louis",
+      "EventDate": "2026-02-17",
+      "EventType": "Trail Cleanup",
+      "Attendees": 12,
+      "Cost": 1277.64
+    },
+    {
+      "EventID": "EV-1024",
+      "StoreID": "S030",
+      "StoreName": "Meridian Pittsburgh",
+      "EventDate": "2026-02-19",
+      "EventType": "Clinic",
+      "Attendees": 75,
+      "Cost": 2005.64
+    },
+    {
+      "EventID": "EV-1025",
+      "StoreID": "S026",
+      "StoreName": "Meridian Columbus",
+      "EventDate": "2026-02-21",
+      "EventType": "Clinic",
+      "Attendees": 33,
+      "Cost": 1226.13
+    },
+    {
+      "EventID": "EV-1026",
+      "StoreID": "S033",
+      "StoreName": "Meridian Asheville",
+      "EventDate": "2026-02-22",
+      "EventType": "Trail Cleanup",
+      "Attendees": 77,
+      "Cost": 1457.48
+    },
+    {
+      "EventID": "EV-1027",
+      "StoreID": "S032",
+      "StoreName": "Meridian Richmond",
+      "EventDate": "2026-02-24",
+      "EventType": "Trail Cleanup",
+      "Attendees": 95,
+      "Cost": 2076.71
+    },
+    {
+      "EventID": "EV-1028",
+      "StoreID": "S010",
+      "StoreName": "Meridian Salt Lake City",
+      "EventDate": "2026-02-27",
+      "EventType": "Trail Cleanup",
+      "Attendees": 90,
+      "Cost": 939.38
+    },
+    {
+      "EventID": "EV-1029",
+      "StoreID": "S016",
+      "StoreName": "Meridian Bozeman",
+      "EventDate": "2026-03-01",
+      "EventType": "Launch Party",
+      "Attendees": 110,
+      "Cost": 2036.97
+    },
+    {
+      "EventID": "EV-1030",
+      "StoreID": "S003",
+      "StoreName": "Meridian Bend",
+      "EventDate": "2026-03-03",
+      "EventType": "Demo Day",
+      "Attendees": 50,
+      "Cost": 2479.59
+    },
+    {
+      "EventID": "EV-1031",
+      "StoreID": "S019",
+      "StoreName": "Meridian Austin",
+      "EventDate": "2026-03-04",
+      "EventType": "Gear Swap",
+      "Attendees": 94,
+      "Cost": 902.76
+    },
+    {
+      "EventID": "EV-1032",
+      "StoreID": "S026",
+      "StoreName": "Meridian Columbus",
+      "EventDate": "2026-03-06",
+      "EventType": "Demo Day",
+      "Attendees": 10,
+      "Cost": 1675.93
+    },
+    {
+      "EventID": "EV-1033",
+      "StoreID": "S006",
+      "StoreName": "Meridian Los Angeles",
+      "EventDate": "2026-03-09",
+      "EventType": "Guided Hike",
+      "Attendees": 42,
+      "Cost": 1562.45
+    },
+    {
+      "EventID": "EV-1034",
+      "StoreID": "S027",
+      "StoreName": "Meridian New York",
+      "EventDate": "2026-03-11",
+      "EventType": "Demo Day",
+      "Attendees": 118,
+      "Cost": 2158.14
+    },
+    {
+      "EventID": "EV-1035",
+      "StoreID": "S020",
+      "StoreName": "Meridian Dallas",
+      "EventDate": "2026-03-12",
+      "EventType": "Trail Cleanup",
+      "Attendees": 117,
+      "Cost": 1371.22
+    },
+    {
+      "EventID": "EV-1036",
+      "StoreID": "S026",
+      "StoreName": "Meridian Columbus",
+      "EventDate": "2026-03-15",
+      "EventType": "Clinic",
+      "Attendees": 28,
+      "Cost": 1717.3
+    },
+    {
+      "EventID": "EV-1037",
+      "StoreID": "S031",
+      "StoreName": "Meridian Philadelphia",
+      "EventDate": "2026-03-17",
+      "EventType": "Gear Swap",
+      "Attendees": 54,
+      "Cost": 1859.27
+    },
+    {
+      "EventID": "EV-1038",
+      "StoreID": "S028",
+      "StoreName": "Meridian Albany",
+      "EventDate": "2026-03-19",
+      "EventType": "Gear Swap",
+      "Attendees": 31,
+      "Cost": 1980.79
+    },
+    {
+      "EventID": "EV-1039",
+      "StoreID": "S028",
+      "StoreName": "Meridian Albany",
+      "EventDate": "2026-03-20",
+      "EventType": "Clinic",
+      "Attendees": 14,
+      "Cost": 2474.86
+    },
+    {
+      "EventID": "EV-1040",
+      "StoreID": "S032",
+      "StoreName": "Meridian Richmond",
+      "EventDate": "2026-03-23",
+      "EventType": "Guided Hike",
+      "Attendees": 56,
+      "Cost": 1939.95
+    }
+  ]
+}

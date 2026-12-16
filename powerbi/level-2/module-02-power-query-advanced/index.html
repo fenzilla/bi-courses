@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Query advanced — M, functions, folding, dataflows · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li class="current"><a href="index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / Module 02</nav><article class="content"><h1 id="module-02-power-query-advanced-m-functions-folding-dataflows">Module 02: Power Query advanced — M, functions, folding, dataflows</h1><div class="steps"><a class="step" href="module-02-power-query-advanced-slides.pptx" download><span class="step-n">1</span><span class="step-verb">Watch</span><span class="step-title">Slides (PowerPoint) ⬇</span><span class="step-hint">Download the deck; the speaker notes are the lecture.</span></a><a class="step" href="lab.html"><span class="step-n">2</span><span class="step-verb">Do</span><span class="step-title">Lab</span><span class="step-hint">Hands-on, step by step, with checkpoints.</span></a><a class="step" href="quiz.html"><span class="step-n">3</span><span class="step-verb">Check</span><span class="step-title">Quiz</span><span class="step-hint">Check yourself; answers are hidden until you reveal them.</span></a></div><p class="bundle-note">Prefer offline? <a href="../../../downloads/Meridian-PowerBI-Level-2.zip">Download all of Level 2</a> (slides, labs, quizzes and data in one zip).</p>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 02<br />
+<strong>Estimated time:</strong> 60–70 min lecture + 90 min lab<br />
+<strong>Stakeholder:</strong> Sam Kowalczyk, IT / Data Platform lead</p>
+<h2 id="where-this-fits-in-the-meridian-story">Where this fits in the Meridian story</h2>
+<p>Level 1 used Power Query through its dialogs. Module 1 of Level 2 added Returns, Targets, Inventory and Employees to the model (<code>Meridian-L2-M01.pbix</code>). Before the course moves into five modules of DAX, this module makes the data preparation layer production-grade, which is Sam's concern: three analysts have written the same trim-and-proper-case logic nine different ways, the <code>sales_monthly</code> folder load silently produces null rows when a legacy-format file lands in it, and nothing in the model is ready for incremental refresh. You write M directly, package the cleaning logic as two documented functions (<code>fnCleanText</code>, <code>fnParseDate</code>), make the folder combine tolerant with a schema-normalising function, create the <code>RangeStart</code>/<code>RangeEnd</code> parameters with a half-open filter on Sales, record and read Query Diagnostics, and (optionally) watch query folding against <code>meridian.db</code> over ODBC. Module 3 opens the result (<code>Meridian-L2-M02.pbix</code>) and expects the two parameters and both functions to be present; Level 3 switches the incremental refresh policy on.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>By the end of this module you can:</p>
+<ol>
+<li><strong>Read</strong> any generated step in the Advanced Editor: <code>let</code>/<code>in</code>, <code>#"..."</code> identifiers, comma rules, list/record/table literals, type ascriptions, and <strong>rewrite</strong> the <code>each</code>/<code>_</code> shorthand in its explicit form.</li>
+<li><strong>Define</strong> a custom function with typed parameters, <strong>document</strong> it with <code>Documentation.*</code> metadata via <code>Value.ReplaceType</code>, and <strong>invoke</strong> it over a column with Add Column → Invoke Custom Function.</li>
+<li><strong>Handle</strong> errors deliberately: <strong>distinguish</strong> step errors from cell errors and <strong>choose</strong> between <code>try ... otherwise</code>, the <code>try</code> record (<code>HasError</code>), <code>Table.ReplaceErrorValues</code>, and Keep/Remove Errors.</li>
+<li><strong>Predict and verify</strong> query folding: <strong>classify</strong> sources as foldable or not, <strong>read</strong> the step folding indicators and View Native Query, <strong>identify</strong> the common folding breakers, and <strong>use</strong> Query Diagnostics to see where refresh time goes.</li>
+<li><strong>Prepare</strong> a fact table for incremental refresh by creating <code>RangeStart</code>/<code>RangeEnd</code> Date/Time parameters and a half-open filter that compares correctly against a Date column.</li>
+<li><strong>Explain</strong> dataflows Gen1 vs Gen2, privacy levels and the Formula.Firewall error, environment parameters, and when <code>Table.Buffer</code>/<code>List.Buffer</code> helps or hurts.</li>
+</ol>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Level 1 complete, in particular Module 3 (cleaning), Module 4 (append/merge, parameters, Combine Files and the odd file) and the capstone; Level 2 Module 1 complete with <code>Meridian-L2-M01.pbix</code> saved. The lab explains how to rejoin without it.</li>
+<li>Power BI Desktop, latest monthly release. Part F of the lab additionally needs the 64-bit SQLite ODBC driver; it is optional.</li>
+<li>The <code>shared-data/data/</code> folder on your machine (<code>L1-core/</code> and <code>database/meridian.db</code>).</li>
+</ul>
+<h2 id="files-in-this-module">Files in this module</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>README.md</code></td>
+<td>This overview</td>
+</tr>
+<tr>
+<td><code>deck.json</code></td>
+<td>Lecture deck spec: 36 slide objects, 40 rendered slides (4 quizzes). Render with <code>node tools/build_deck.js powerbi/level-2/module-02-power-query-advanced/deck.json</code></td>
+</tr>
+<tr>
+<td><code>module-02-power-query-advanced-slides.pptx</code></td>
+<td>Rendered deck (the speaker notes are the lecture)</td>
+</tr>
+<tr>
+<td><code>lab.md</code></td>
+<td>Lab 2: Parts A–E required, Part F optional, three stretch goals, checkpoints, troubleshooting and answer key</td>
+</tr>
+<tr>
+<td><code>quiz.md</code></td>
+<td>12-question knowledge check (4 PL-300-style) with answer key</td>
+</tr>
+<tr>
+<td><code>snippets/fnCleanText.m</code>, <code>fnCleanText_documented.m</code></td>
+<td>The cleaning function, short and documented forms</td>
+</tr>
+<tr>
+<td><code>snippets/fnParseDate.m</code>, <code>Test_fnParseDate.m</code></td>
+<td>Three-format date parser and its test list</td>
+</tr>
+<tr>
+<td><code>snippets/fnNormalizeSales.m</code></td>
+<td>Schema normaliser inserted into Transform Sample File</td>
+</tr>
+<tr>
+<td><code>snippets/RangeFilter.m</code></td>
+<td>The half-open <code>RangeStart</code>/<code>RangeEnd</code> filter step</td>
+</tr>
+<tr>
+<td><code>snippets/PartF_ODBC.m</code></td>
+<td>SQLite ODBC connection string</td>
+</tr>
+<tr>
+<td><code>snippets/Stretch.m</code></td>
+<td>Buffer experiment, Formula.Firewall demo, acronym-aware fnCleanText</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>deck.pptx</code>, where present, is an earlier render of the same deck and can be deleted.</p>
+<h2 id="data-used">Data used</h2>
+<table>
+<thead>
+<tr>
+<th>Path (under <code>shared-data/data/</code>)</th>
+<th>Rows</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>L1-core/products.csv</code> (in the model)</td>
+<td>343</td>
+<td><code>fnCleanText</code> on ProductName; 9 names contain the acronym PFD</td>
+</tr>
+<tr>
+<td><code>L1-core/customers.csv</code> (in the model)</td>
+<td>24,000</td>
+<td><code>fnCleanText</code> on City (15,185 distinct, already clean)</td>
+</tr>
+<tr>
+<td><code>L1-core/customers_regional/customers_west.csv</code></td>
+<td>10,465</td>
+<td>ISO dates</td>
+</tr>
+<tr>
+<td><code>L1-core/customers_regional/customers_central.csv</code></td>
+<td>5,483</td>
+<td><code>MM/DD/YYYY</code> dates → <code>fnParseDate</code></td>
+</tr>
+<tr>
+<td><code>L1-core/customers_regional/customers_east.csv</code></td>
+<td>8,052</td>
+<td><code>dd-Mon-yyyy</code> dates → <code>fnParseDate</code></td>
+</tr>
+<tr>
+<td><code>L1-core/sales_monthly/</code> (58 files)</td>
+<td>169,502</td>
+<td>Existing Sales source; <code>RangeStart</code>/<code>RangeEnd</code> filter</td>
+</tr>
+<tr>
+<td><code>L1-core/messy/sales_2024-07_legacy_format.csv</code></td>
+<td>3,593</td>
+<td>Copied into the folder to break and then fix the combine</td>
+</tr>
+<tr>
+<td><code>database/meridian.db</code></td>
+<td>Sales 169,502</td>
+<td>Part F: folding indicators and View Native Query over ODBC</td>
+</tr>
+</tbody>
+</table>
+<p>Key numbers (computed with Python from the CSVs and the SQLite database; see the lab's answer key): with the legacy file in the folder the combine shows <strong>173,095</strong> rows (169,502 + 3,593) and, once normalised, July 2024 doubles to <strong>7,186</strong> lines and revenue to <strong>$51,926,732.55</strong>; removing the file restores <strong>169,502</strong> and <strong>$50,613,219.96</strong>. The RangeStart/RangeEnd filter leaves 169,502 unchanged; a 2025-only window gives <strong>39,694</strong>. Regional JoinDate spans 2012-01-01 to 2026-10-30 with <strong>1,345</strong> customers joining in 2026. WEB sales lines = <strong>73,590</strong> across <strong>343</strong> products.</p>
+<h2 id="deliverable">Deliverable</h2>
+<p><code>Meridian-L2-M02.pbix</code> containing <code>fnCleanText</code>, <code>fnParseDate</code> and <code>fnNormalizeSales</code> as function queries, <code>RangeStart</code> and <code>RangeEnd</code> Date/Time parameters, a <code>FilterRange</code> step on Sales, a load-disabled <code>Lab2 Staging</code> group, and no diagnostics queries. Total Revenue still $50,613,219.96.</p><nav class="prevnext"><a class="pn prev" href="../module-01-modeling-advanced/index.html">← L2 · 01 Modeling II — multiple facts and tricky relationships</a><a class="pn next" href="../module-03-evaluation-context/index.html">L2 · 03 DAX II — evaluation context →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

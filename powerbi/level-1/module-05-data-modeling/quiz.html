@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Data modeling fundamentals · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li class="current"><a href="index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 05</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-05-data-modeling-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-05-knowledge-check-data-modeling-fundamentals">Module 05 knowledge check: Data modeling fundamentals</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[PL-300]</strong> are written in the style of the Microsoft PL-300 exam (Model the data: design and implement a data model).</p>
+<ol>
+<li>
+<p>In a Power BI model with no relationships, you place <code>Products[Category]</code> and <code>Sales[LineTotal]</code> in a table visual. What do you see?</p>
+<ul>
+<li>A. An error saying the tables are not related</li>
+<li>B. Seven category rows, each showing the grand total of LineTotal</li>
+<li>C. Seven category rows with correct values, because Power BI matches column names</li>
+<li>D. A single row with the grand total</li>
+</ul>
+</li>
+<li>
+<p>Which of the following best describes a <strong>fact</strong> table?</p>
+<ul>
+<li>A. A table with one row per thing, such as a product or a store</li>
+<li>B. A table of events or transactions with numeric values to aggregate and foreign keys to other tables</li>
+<li>C. A table that only contains dates</li>
+<li>D. Any table with more than 100,000 rows</li>
+</ul>
+</li>
+<li>
+<p>True or false: Meridian's <code>StoreBudget2026</code> table (one row per store per month, 480 rows) is a dimension table because it contains StoreID.</p>
+</li>
+<li>
+<p>What is the <strong>grain</strong> of Meridian's <code>Sales</code> table?</p>
+<ul>
+<li>A. One row per order</li>
+<li>B. One row per product</li>
+<li>C. One row per order line (one product on one order)</li>
+<li>D. One row per day</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You create a relationship between <code>Sales[ProductID]</code> (169,502 rows, values repeat) and <code>Products[ProductID]</code> (343 rows, values unique). Which cardinality should the relationship have?</p>
+<ul>
+<li>A. One-to-one</li>
+<li>B. Many-to-many</li>
+<li>C. Many-to-one, with Sales on the many side</li>
+<li>D. Many-to-one, with Products on the many side</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> A report has a slicer on <code>Dates[Year]</code>. The <code>Sales</code>→<code>Dates</code> relationship is many-to-one with cross-filter direction <strong>Single</strong>. A second visual lists <code>Products[ProductName]</code> with no measure. When the user selects 2025 in the slicer, what happens to the product list?</p>
+<ul>
+<li>A. It shows only products sold in 2025</li>
+<li>B. It is unchanged and shows all 343 products</li>
+<li>C. It shows blank</li>
+<li>D. It shows products sold in any year except 2025</li>
+</ul>
+</li>
+<li>
+<p>True or false: Power BI allows more than one active relationship between the same two tables as long as they use different columns.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You need to relate <code>Sales[ShipDate]</code> to <code>Dates[Date]</code> in a model that already has an active <code>Sales[OrderDate]</code>→<code>Dates[Date]</code> relationship. Which approach should you take?</p>
+<ul>
+<li>A. Set both relationships to cross-filter direction Both</li>
+<li>B. Create the ShipDate relationship as inactive and activate it in a measure with USERELATIONSHIP when needed</li>
+<li>C. Duplicate the Sales table and relate the copy on ShipDate</li>
+<li>D. Change the existing relationship to many-to-many</li>
+</ul>
+</li>
+<li>
+<p>Which statement about <strong>autodetected relationships</strong> is correct?</p>
+<ul>
+<li>A. They are always correct because Power BI checks the data values</li>
+<li>B. They are created from matching column names and types and must be reviewed in Manage relationships</li>
+<li>C. They are created only for date columns</li>
+<li>D. They cannot be deleted</li>
+</ul>
+</li>
+<li>
+<p>You drag <code>Products[ProductID]</code> into a card visual and it shows "Sum of ProductID" with a large, meaningless total. Which model setting fixes this for every future visual?</p>
+<ul>
+<li>A. Change the column's data type to Text</li>
+<li>B. Set the column's Summarize by (default summarization) to None / Don't summarize</li>
+<li>C. Hide the column in report view</li>
+<li>D. Set the column's format to Whole number</li>
+</ul>
+</li>
+<li>
+<p>A column chart by <code>Dates[MonthName]</code> shows April, August, December, February... in that order. Which setting fixes it?</p>
+<ul>
+<li>A. Set MonthName's data category to Month</li>
+<li>B. Set MonthName's Sort by column to MonthNumber</li>
+<li>C. Change the relationship direction to Both</li>
+<li>D. Replace MonthName with MonthShort</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Marcus wants a map of Meridian's 39 physical stores coloured by revenue. When you build it in a later module, Meridian Portland (S038, Maine) appears in Oregon, merged with the other Meridian Portland (S002). Which model change in Module 5 prevents this, and what else should you set on the same table? (2–3 sentences)</p>
+</li>
+<li>
+<p><strong>Scenario.</strong> Tomás sends a 7-row CSV mapping each Category to a category manager and asks you to show the manager's name next to each category in reports. Should you load it as a dimension table related to Products, or merge it into Products in Power Query? Explain in terms of star vs snowflake. (2–3 sentences)</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>Without a relationship, no filter reaches Sales, so each category row sums all 169,502 lines: $50,613,219.96 seven times. Power BI gives no error.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>B</td>
+<td>Facts record events with aggregatable numbers and foreign keys; dimensions have one row per thing. Row count and date content are not the definition.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>False</td>
+<td>It records a measurable amount per store per month, so it is a fact at the store-month grain. Having a foreign key (StoreID) is exactly what facts do.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>C</td>
+<td>Each Sales row is one order line (OrderLineID is unique); orders repeat across 1–4 lines. 169,502 lines, 108,695 orders.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>C</td>
+<td>ProductID repeats in Sales and is unique in Products, so Sales is the many side and Products the one side.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>B</td>
+<td>Single direction sends the filter from Dates (one) into Sales (many) and stops; it cannot travel from Sales back out to Products.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>False</td>
+<td>Only one active relationship is allowed between two tables; any second one is inactive (dashed line).</td>
+</tr>
+<tr>
+<td>8</td>
+<td>B</td>
+<td>The standard role-playing-date pattern: an inactive relationship activated per measure with USERELATIONSHIP (Module 6). Both direction and many-to-many do not solve the one-active-path rule.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>B</td>
+<td>Autodetect guesses from names and types; it can be wrong or miss columns with different names (OrderDate vs Date). Review and delete freely.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>B</td>
+<td>Default summarization set to None stops numeric IDs summing in every visual. Changing type or hiding are workarounds; format does not affect aggregation.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B</td>
+<td>Sort by column orders a text column by a numeric helper with exactly one value per name. Data category and direction do not affect sort order.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>—</td>
+<td>Model answer: set Stores[City] to data category City (and State to State or Province, Country to Country) so the map disambiguates Portland, OR from Portland, ME. Also set Latitude and Longitude to their categories and to Summarize by None so the map can plot exact coordinates and never adds them up.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>—</td>
+<td>Model answer: merge it into Products in Power Query. A separate 7-row table related to Products would create a snowflake (Sales → Products → CategoryManager), adding a hop to every filter for a single column. Flattening small lookups into the dimension keeps the star schema that Power BI is designed for, which is exactly what Module 4 did with CategoryManager and why Module 5 disables its load.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-04-power-query-intermediate/index.html">← L1 · 04 Power Query intermediate</a><a class="pn next" href="../module-06-date-tables/index.html">L1 · 06 Date tables and time basics →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

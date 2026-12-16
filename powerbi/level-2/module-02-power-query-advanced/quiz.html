@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Power Query advanced — M, functions, folding, dataflows · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li class="current"><a href="index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 02</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-02-power-query-advanced-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-02-knowledge-check-power-query-advanced">Module 02 knowledge check: Power Query advanced</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[PL-300]</strong> are written in the style of the PL-300 exam (domain: <em>Prepare the data</em>, with one from <em>Model the data</em> on incremental refresh prerequisites).</p>
+<ol>
+<li>
+<p>In the Advanced Editor, a query reads <code>let A = ..., B = ..., C = ... in C</code>. Which statement is true?</p>
+<ul>
+<li>A. <code>C</code> must be the last step and the only one that can refer to <code>B</code></li>
+<li>B. Each step is separated by a comma, the last step has no comma, and <code>in</code> names the value the query returns</li>
+<li>C. <code>in</code> introduces the data source the query reads from</li>
+<li>D. Steps are evaluated top to bottom whether or not the final result depends on them</li>
+</ul>
+</li>
+<li>
+<p>True or false: in <code>Table.TransformColumns(t, {{"Price", each _ * 1.1}})</code> the underscore refers to the whole current row.</p>
+</li>
+<li>
+<p>Which M literal is a <strong>record</strong>?</p>
+<ul>
+<li>A. <code>{"Camping", "Hiking"}</code></li>
+<li>B. <code>[Category = "Camping", Rows = 49]</code></li>
+<li>C. <code>#table({"A"}, {{1}})</code></li>
+<li>D. <code>type text</code></li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You create a query that returns <code>(t as nullable text) as nullable text =&gt; Text.Proper(Text.Trim(t))</code> and want to apply it to the <code>ProductName</code> column of the Products query with no hand-written M. What do you use?</p>
+<ul>
+<li>A. Transform → Format → Capitalize Each Word</li>
+<li>B. Add Column → Invoke Custom Function, choosing the function and mapping <code>t</code> to <code>ProductName</code></li>
+<li>C. Home → Merge Queries with the function query</li>
+<li>D. Transform → Run Python script</li>
+</ul>
+</li>
+<li>
+<p><code>fnParseDate</code> tries <code>yyyy-MM-dd</code>, then <code>MM/dd/yyyy</code>, then <code>dd-MMM-yyyy</code>, with the last attempt not wrapped in <code>try</code>. A row contains <code>31/12/2025</code>. What is the result in that cell?</p>
+<ul>
+<li>A. 31 December 2025</li>
+<li>B. 12 July 2025</li>
+<li>C. null</li>
+<li>D. An error value; the table still previews and the other rows are unaffected</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> After applying a custom function to a column, 40 rows show <em>Error</em>. You need the table to load with those 40 values replaced by null and no rows lost. Which is the most direct approach?</p>
+<ul>
+<li>A. Home → Remove Rows → Remove Errors on the column</li>
+<li>B. Transform → Replace Errors on the column, entering <code>null</code></li>
+<li>C. Home → Keep Rows → Keep Errors</li>
+<li>D. Close &amp; Apply; Power BI loads error cells as blanks automatically</li>
+</ul>
+</li>
+<li>
+<p>True or false: a <strong>step error</strong> (yellow banner, warning triangle on the step) and a <strong>cell error</strong> (Error shown in one cell) are both handled by Transform → Replace Errors.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> Against an Azure SQL table you apply, in order: filter <code>Region = "West"</code>, Add Index Column, Remove Columns, Group By <code>Category</code>. Refresh is slow. Which change restores the most folding?</p>
+<ul>
+<li>A. Move the Group By step before the filter</li>
+<li>B. Replace Remove Columns with Choose Columns</li>
+<li>C. Move the Add Index Column step to the end, or remove it</li>
+<li>D. Add Table.Buffer after the filter</li>
+</ul>
+</li>
+<li>
+<p>Which of these sources can fold query steps?</p>
+<ul>
+<li>A. A CSV file in a folder</li>
+<li>B. An Excel workbook</li>
+<li>C. A SQL Server or Azure SQL database</li>
+<li>D. A JSON file from Web.Contents</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Sam reports that a dataflow-fed query is slow and asks you to prove where the time goes and whether any step is sent to the source. Which tool do you use and what do you look at? (2–3 sentences)</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You are preparing a Sales table for incremental refresh. <code>OrderDate</code> is a Date column. Which filter step is correct?</p>
+<ul>
+<li>A. Two Date parameters <code>Start</code> and <code>End</code>, and <code>[OrderDate] &gt;= Start and [OrderDate] &lt;= End</code></li>
+<li>B. Two Date/Time parameters <code>RangeStart</code> and <code>RangeEnd</code>, and <code>[OrderDate] &gt;= Date.From(RangeStart) and [OrderDate] &lt; Date.From(RangeEnd)</code></li>
+<li>C. Two Date/Time parameters <code>RangeStart</code> and <code>RangeEnd</code>, and <code>[OrderDate] &gt;= RangeStart and [OrderDate] &lt;= RangeEnd</code></li>
+<li>D. A single Date/Time parameter <code>RefreshFrom</code> and <code>[OrderDate] &gt;= RefreshFrom</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Lena's finance model filters a database table by a list of cost-centre codes that comes from an Excel file. The refresh fails with <em>Formula.Firewall: Query 'Costs' (step 'Filtered Rows') references other queries or steps, so it may not directly access a data source. Please rebuild this data combination.</em> Explain what happened and give two acceptable fixes. (2–3 sentences)</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>A <code>let</code> expression is a comma-separated list of named steps (no trailing comma) followed by <code>in</code> and the returned expression. Steps may reference any earlier step, and unused steps are not evaluated (M is lazy).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>False</td>
+<td><code>Table.TransformColumns</code> calls the function once per <strong>cell</strong>, so <code>_</code> is the cell value. It is the whole row in <code>Table.AddColumn</code> and <code>Table.SelectRows</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td>Square brackets with named fields make a record. A is a list, C a table, D a type literal.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B</td>
+<td>Invoke Custom Function on the Add Column tab lists function queries and maps each parameter to a column or a value; it generates <code>Table.AddColumn(..., each fn([ProductName]))</code>. Option A changes case but does not use your function.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>D</td>
+<td><code>MM/dd/yyyy</code> cannot read 31 as a month, so all three attempts fail; because the last <code>Date.FromText</code> is not wrapped in <code>try</code>, the cell holds an error. That is a cell error, not a step error, so the rest of the table is fine.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>B</td>
+<td>Replace Errors (<code>Table.ReplaceErrorValues</code>) swaps error values for the value you supply and keeps every row. A and C change the row set; D is wrong: rows with errors in loaded columns are <strong>removed</strong> on load and reported.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>False</td>
+<td>Replace Errors only handles cell errors. A step error means the step expression itself failed (missing file, renamed column, firewall) and must be fixed at the step or the source.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>C</td>
+<td>Folding stops at the first untranslatable step and never resumes. Add Index Column cannot be expressed in SQL, so Remove Columns and Group By run locally. Moving or removing it lets everything fold. Table.Buffer would stop folding itself.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>C</td>
+<td>Only sources with a query language fold. Files (CSV, Excel, JSON) are read in full and every step runs in the mashup engine.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>—</td>
+<td>Model answer: use Query Diagnostics (Tools → Start Diagnostics, refresh the preview, Stop Diagnostics, or Diagnose Step on one step). In the Aggregated table sort by Exclusive Duration to see which operations cost the most, and read the Data Source Query column: a native query there means the step folded, an empty column means it ran locally. The step folding indicators in Applied Steps and View Native Query give the same folding answer without timings.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B</td>
+<td>Parameters must be named exactly RangeStart and RangeEnd and be Date/Time. The filter must be half-open (<code>&gt;=</code> and <code>&lt;</code>) so no row falls in two partitions, and a Date column must be compared with <code>Date.From(parameter)</code> because M will not compare Date with DateTime (option C also uses <code>&lt;=</code>).</td>
+</tr>
+<tr>
+<td>12</td>
+<td>—</td>
+<td>Model answer: the filter would fold the Excel-sourced codes into the SQL sent to the database, which sends data from one source to another; the two sources have no compatible privacy levels, so the data privacy firewall blocks the combination. Fixes: set both sources to Organizational under Data source settings → Edit Permissions → Privacy Level; or restructure so each source is read in its own staging query and the filter happens in a third query that references both. Do not use "Always ignore Privacy Level settings": it affects only the local machine and the error returns in the Service.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-01-modeling-advanced/index.html">← L2 · 01 Modeling II — multiple facts and tricky relationships</a><a class="pn next" href="../module-03-evaluation-context/index.html">L2 · 03 DAX II — evaluation context →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

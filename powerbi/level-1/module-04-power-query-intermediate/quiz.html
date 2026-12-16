@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Power Query intermediate · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li class="current"><a href="index.html">04 · Power Query intermediate</a></li><li><a href="../module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 04</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-04-power-query-intermediate-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-04-knowledge-check-power-query-intermediate">Module 04 knowledge check: Power Query intermediate</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[PL-300]</strong> are written in the style of the PL-300 exam (domain: <em>Prepare the data</em>).</p>
+<ol>
+<li>
+<p>You have three queries with the same kind of rows (one customer per row) and want one tall table. Which operation do you use?</p>
+<ul>
+<li>A. Merge Queries with Full Outer join</li>
+<li>B. Append Queries</li>
+<li>C. Group By</li>
+<li>D. Create relationships in Model view</li>
+</ul>
+</li>
+<li>
+<p>True or false: Append Queries matches columns by their position (first column to first column), so the column names do not need to agree.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You merge <code>Products</code> (343 rows) with a <code>CategoryManager</code> lookup (7 rows, one per category) on <code>Category</code> using a Left Outer join and expand <code>Manager</code>. The result has 343 rows but 49 <code>Manager</code> values are null. What is the most likely cause?</p>
+<ul>
+<li>A. Left Outer drops unmatched rows, so the nulls are from the lookup side</li>
+<li>B. One category value is spelled or spaced differently in the lookup than in Products</li>
+<li>C. The lookup must be the first table in a Left Outer merge</li>
+<li>D. Enter Data tables cannot be used in merges</li>
+</ul>
+</li>
+<li>
+<p>Which join kind returns only the rows of the first table that have <strong>no</strong> match in the second table?</p>
+<ul>
+<li>A. Inner</li>
+<li>B. Full Outer</li>
+<li>C. Left Anti</li>
+<li>D. Right Anti</li>
+</ul>
+</li>
+<li>
+<p>After a merge, each cell of the new column shows the word "Table". What do you do next?</p>
+<ul>
+<li>A. Change the column type to Text</li>
+<li>B. Click the expand (double-arrow) icon in the column header and choose the columns you need</li>
+<li>C. Delete the column; the merge has already copied the data</li>
+<li>D. Run Close &amp; Apply; the tables are expanded on load</li>
+</ul>
+</li>
+<li>
+<p>The East file has <code>loyalty_tier_code</code> as a whole number (0–3). You build a conditional column with the rule <em>if loyalty_tier_code equals "1" then Bronze</em> and so on, but every row falls to the Else value. Why?</p>
+<ul>
+<li>A. Conditional columns cannot read number columns</li>
+<li>B. You compared a number column to the text "1"; the rule never matches</li>
+<li>C. The Else branch always wins when there are more than three rules</li>
+<li>D. The column must be renamed <code>LoyaltyTier</code> first</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> Central's <code>Joined</code> column holds text such as <code>03/02/2012</code> meaning 2 March 2012. Which approach produces correct dates on any machine regardless of its Windows regional settings?</p>
+<ul>
+<li>A. Change Type → Date</li>
+<li>B. Change Type → Using Locale → Date, English (United States)</li>
+<li>C. Change the operating system's region to United States and refresh</li>
+<li>D. Set the type to Text and format it as a date in the visual</li>
+</ul>
+</li>
+<li>
+<p>Which M expression returns <code>Andrew</code> from the text <code>Evans, Andrew</code> in column <code>customer_name</code>?</p>
+<ul>
+<li>A. <code>Text.BeforeDelimiter([customer_name], ",")</code></li>
+<li>B. <code>Text.Trim(Text.AfterDelimiter([customer_name], ","))</code></li>
+<li>C. <code>Text.Proper([customer_name])</code></li>
+<li>D. <code>Text.Split([customer_name], " ")</code></li>
+</ul>
+</li>
+<li>
+<p>True or false: a query with <strong>Enable load</strong> unticked still runs whenever another query references it, but it does not create a table in the data model.</p>
+</li>
+<li>
+<p>You created <code>SalesByStore</code> as a <strong>Reference</strong> of <code>Sales</code> and added a Group By. Later you add a filter to <code>Sales</code>. What happens to <code>SalesByStore</code>?</p>
+<ul>
+<li>A. Nothing; a Reference is an independent copy</li>
+<li>B. It picks up the filter, because its first step is the <code>Sales</code> query</li>
+<li>C. It shows an error until you rebuild the Group By</li>
+<li>D. Power Query converts it to a Duplicate automatically</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> Which statement about query folding is correct?</p>
+<ul>
+<li>A. Steps on a CSV file fold as long as they come before any custom column</li>
+<li>B. If <strong>View Native Query</strong> is greyed out for a step, that step is not being translated to the source's native query</li>
+<li>C. Folding happens only in DirectQuery mode</li>
+<li>D. Adding an index column is the best first step to enable folding</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Sam from IT copies <code>sales_2024-07_legacy_format.csv</code> into the <code>sales_monthly</code> folder "for safekeeping". Your Sales query refreshes with no errors, but the model now has 3,593 extra rows with null <code>OrderID</code> and null <code>LineTotal</code>. Explain in 2–3 sentences what happened and what you would do about it.</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>Same kind of rows stacked vertically is an append; merge adds columns, Group By summarises, relationships do not stack rows.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>False</td>
+<td>Append matches by column <strong>name</strong>; differently named columns end up side by side with nulls.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td>Left Outer keeps every product; a null Manager means that product's Category found no equal key, almost always a spelling, casing or trailing-space difference.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>C</td>
+<td>Left Anti = first-table rows with no partner; Right Anti is the reverse; Inner keeps only matches.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>B</td>
+<td>A merge produces a nested table column that must be expanded; untick the prefix option while you are there.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>B</td>
+<td>Comparisons must agree on type; compare the whole-number column to the number 1, not the text "1".</td>
+</tr>
+<tr>
+<td>7</td>
+<td>B</td>
+<td>Using Locale writes the culture into the step (equivalent to <code>Date.FromText(..., "en-US")</code>), so the query is portable.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>B</td>
+<td>After the comma comes <code>" Andrew"</code> with a leading space; <code>Text.Trim</code> removes it. A returns the last name.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>True</td>
+<td>Disabled load only stops the query becoming a model table; dependants still evaluate it.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>B</td>
+<td>A Reference starts from the output of the original, so upstream changes flow through. A Duplicate would not.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B</td>
+<td>View Native Query is enabled only while every step up to that point folds; files never fold; folding applies to Import refresh too; index columns break folding.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>—</td>
+<td>Model answer: Combine Files applies the sample file's structure to every file, so the legacy file's <code>Order No</code>, <code>Qty</code> and <code>Net Amount</code> columns were dropped and the expected <code>OrderID</code>, <code>Quantity</code>, <code>LineTotal</code> came back null for its 3,593 rows; no error is raised. Because the legacy file duplicates July 2024, which <code>sales_2024-07.csv</code> already covers, filter it out of the file list (e.g. remove rows where <code>Name</code> contains "legacy") before the Combine step, and confirm the row count returns to 169,502. If the odd file held unique data, conform it in a separate query and append it instead of editing Transform Sample File.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-03-power-query-essentials/index.html">← L1 · 03 Power Query essentials</a><a class="pn next" href="../module-05-data-modeling/index.html">L1 · 05 Data modeling fundamentals →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

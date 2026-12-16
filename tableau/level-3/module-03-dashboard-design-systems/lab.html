@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Advanced dashboard design and design systems · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li class="current"><a href="index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 03</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-03-dashboard-design-systems-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-03-the-meridian-design-system">Lab 03: The Meridian design system</h1>
+<p><strong>Course:</strong> Tableau · Level 3 · Module 03<br />
+<strong>Time:</strong> 90–95 minutes (Parts A–E ≈ 85 min; Part F ≈ 10 min and may be finished as homework). Part E is timed: the goal is under 30 minutes.<br />
+<strong>Stakeholder request:</strong> Dana Whitfield, CEO, asks: "Make every Meridian dashboard recognisably ours, make sure anyone can read them, and prove the next one takes an afternoon, not a week." Priya Natarajan, Head of E-commerce, supplies the proof case: "I need a Web Sessions Overview by Friday."<br />
+<strong>You will build:</strong> a palette family in <code>Preferences.tps</code>; a component library workbook <code>Meridian-Design-System.twbx</code> (KPI tile with ▲▼, header, four chart templates, a Tokens sheet, an 8-px grid); a <strong>Meridian Template</strong> dashboard (1400 × 900) with Overview / Products / Stores tabs via parameter actions and dynamic zone visibility, a collapsible filter pane, a role-based analyst zone and an empty-state zone; an accessibility pass with computed WCAG contrast ratios; a <strong>Web Sessions Overview</strong> built from the template by Replace Data Source; and <code>design-system.md</code>.<br />
+<strong>Start from:</strong> <code>Meridian-L3-M01.twbx</code> (the Module 1 workbook on the <strong>Meridian Sales (Certified)</strong> published source) or see <em>Rejoining</em> below. Module 2 produced flows and scripts, not a workbook.<br />
+<strong>Save as:</strong> <code>Meridian-L3-M03.twbx</code> (the design-system workbook; also kept as <code>Meridian-Design-System.twbx</code>), <code>Meridian-Web-Sessions.twbx</code>, <code>design-system.md</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>shared-data/data/L1-core/sales_all.csv</code>, <code>products.csv</code>, <code>stores.csv</code>, <code>dates.csv</code> (only if rejoining); <code>shared-data/data/L3-enterprise/web_sessions.csv</code> (Part E); this module's <code>snippets/</code>: <code>Preferences.tps</code>, <code>calculations.txt</code>, <code>contrast_check.py</code>, <code>swap_palette.py</code>, <code>design-system-template.md</code>.</li>
+<li>Python 3 on your machine for the XML check (Part A), the contrast script (Part D) and the stretch goal. No extra packages.</li>
+<li>Concepts from the lecture this lab exercises, in order: the four layers and tokens (slides "The four layers of a dashboard design system", "Color tokens", "Type scale and spacing grid", "Choosing the color family", demo); the component library (slide "The component library workbook"); dynamic zone visibility patterns and their calcs ("Dynamic zone visibility patterns", "Visibility calcs for the Meridian Template", "Layout container mastery", demo "the tab row"); Replace Data Source ("Applying a template to new data"); accessibility ("Accessibility compliance checklist", "Contrast ratios"); performance budgets; UX testing; the three templates.</li>
+<li>Tableau Desktop 2025.x (Creator). Dynamic zone visibility needs 2022.3+. <code>ISMEMBEROF</code> only returns true when you are signed in to Tableau Cloud/Server and belong to the group; Part C gives a Desktop fallback. Tableau Public works for everything except the group check and publishing to a locked project.</li>
+<li>Keyboard note: in Desktop, Show/Hide and Navigation buttons respond to <strong>Alt + click</strong> outside presentation mode (<strong>F7</strong>); parameter actions respond to a plain click.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>You need a workbook on the Meridian sales model with <code>Margin %</code>. Minimum rebuild, about 8 minutes:</p>
+<ol>
+<li><strong>Connect → Text file</strong> → <code>sales_all.csv</code>. In the logical layer drag in <code>products.csv</code> (relate <code>ProductID</code>), <code>stores.csv</code> (<code>StoreID</code>) and <code>dates.csv</code> (<code>OrderDate</code> = <code>Date</code>). Tableau names fields with spaces (<code>Line Total</code>, <code>Order Date</code>, <code>Order ID</code>, <code>Store Name</code>). <strong>Data → Extract</strong>.</li>
+<li>Calculated field <strong>Margin %</strong>: <code>(SUM([Line Total]) - SUM([Line Cost])) / SUM([Line Total])</code>.</li>
+<li>Sanity check on a blank sheet: <code>SUM(Line Total)</code> reads <strong>$50,613,219.96</strong>; <code>COUNTD(Order ID)</code> reads <strong>108,695</strong>.</li>
+<li>Save as <code>Meridian-L3-M01.twbx</code> and continue. (If you have the Module 1 certified published source on your Cloud site, connect to that instead: <strong>Connect → Tableau Server</strong>.)</li>
+</ol>
+<hr />
+<h2 id="part-a-the-palette-family-in-preferencestps-8-min">Part A: The palette family in <code>Preferences.tps</code> (≈8 min)</h2>
+<p>Tokens first. Level 1 gave you one categorical palette; the design system needs three palette types in one file.</p>
+<ol>
+<li>
+<p>Open <code>snippets/Preferences.tps</code> in a text editor. It contains three <code>&lt;color-palette&gt;</code> elements inside <code>&lt;workbook&gt;&lt;preferences&gt;</code>:<br />
+    <pre class="highlight"><code class="language-xml">&lt;?xml version='1.0'?&gt;
+&lt;workbook&gt;
+  &lt;preferences&gt;
+    &lt;color-palette name="Meridian" type="regular"&gt;
+      &lt;color&gt;#2C5F2D&lt;/color&gt; &lt;color&gt;#97BC62&lt;/color&gt; &lt;color&gt;#50808E&lt;/color&gt; &lt;color&gt;#E8893E&lt;/color&gt;
+      &lt;color&gt;#D9C7A3&lt;/color&gt; &lt;color&gt;#6D2E46&lt;/color&gt; &lt;color&gt;#028090&lt;/color&gt; &lt;color&gt;#36454F&lt;/color&gt;
+    &lt;/color-palette&gt;
+    &lt;color-palette name="Meridian Green" type="ordered-sequential"&gt;
+      &lt;color&gt;#EDF4E8&lt;/color&gt; &lt;color&gt;#CDDBC9&lt;/color&gt; &lt;color&gt;#ADC2AA&lt;/color&gt; &lt;color&gt;#8CAA8A&lt;/color&gt;
+      &lt;color&gt;#6C916B&lt;/color&gt; &lt;color&gt;#4C784C&lt;/color&gt; &lt;color&gt;#1B3D1C&lt;/color&gt;
+    &lt;/color-palette&gt;
+    &lt;color-palette name="Meridian Amber-Slate" type="ordered-diverging"&gt;
+      &lt;color&gt;#B85C1C&lt;/color&gt; &lt;color&gt;#E8893E&lt;/color&gt; &lt;color&gt;#EEBD95&lt;/color&gt; &lt;color&gt;#F4F1EC&lt;/color&gt;
+      &lt;color&gt;#A2B8BD&lt;/color&gt; &lt;color&gt;#50808E&lt;/color&gt; &lt;color&gt;#2F4F5A&lt;/color&gt;
+    &lt;/color-palette&gt;
+  &lt;/preferences&gt;
+&lt;/workbook&gt;</code></pre><br />
+<code>regular</code> is categorical (the eight Level 1 brand colors: forest, moss, slate, amber, sand, berry, teal, charcoal). <code>ordered-sequential</code> is one hue from light (low) to dark (high); step 6 is the brand forest green and step 7 a darker anchor so the ramp has range. <code>ordered-diverging</code> runs amber (below center) through a warm neutral <code>#F4F1EC</code> to slate (above center); it never uses red–green.</p>
+</li>
+<li>
+<p>Validate the XML before Tableau sees it. From the repo root:<br />
+    <pre class="highlight"><code class="language-bash">python3 -c "import xml.dom.minidom as m; m.parse('tableau/level-3/module-03-dashboard-design-systems/snippets/Preferences.tps'); print('valid')"</code></pre><br />
+<code>valid</code> means well-formed. Any error message means Tableau would ignore the whole file silently.</p>
+</li>
+<li>
+<p>Copy the file to your <strong>My Tableau Repository</strong> folder (<code>Documents\My Tableau Repository</code> on Windows, <code>~/Documents/My Tableau Repository</code> on macOS). If a <code>Preferences.tps</code> already exists there (it does if you did Level 1 Module 10), replace its <code>&lt;color-palette name="Meridian"&gt;</code> block with all three blocks from this file; keep one <code>&lt;preferences&gt;</code> element.</p>
+</li>
+<li>Quit and restart Tableau Desktop. Preferences are read at startup only.</li>
+<li>Open <code>Meridian-L3-M01.twbx</code>, <strong>File → Save As</strong> <code>Meridian-Design-System.twbx</code>. On any sheet with <code>Category</code> on Color click the Color card → <strong>Edit Colors…</strong> and open the <strong>Select Color Palette</strong> dropdown.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Edit Colors dialog's palette dropdown listing Meridian, Meridian Green and Meridian Amber-Slate under the built-in palettes.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> The dropdown lists <strong>Meridian</strong>, <strong>Meridian Green</strong> and <strong>Meridian Amber-Slate</strong>. Choosing <strong>Meridian Green</strong> on a measure shows the <strong>Stepped Color</strong> and <strong>Reversed</strong> options (only ordered palettes have them). If any palette is missing, re-run step 2; if all three are missing, the file is in the wrong folder or has the wrong extension (<code>.tps.txt</code>).</p>
+</blockquote>
+<h2 id="part-b-the-component-library-workbook-20-min">Part B: The component library workbook (≈20 min)</h2>
+<p>Every component is a worksheet with its title hidden, fit <strong>Entire View</strong>, and its format choices written down. Formulas are in <code>snippets/calculations.txt</code>.</p>
+<h3 id="b1-workbook-tokens">B1. Workbook tokens</h3>
+<ol start="6">
+<li><strong>Format → Workbook</strong>. Under <strong>Fonts</strong> set <strong>All</strong> to <strong>Tableau Book 10</strong> (the Body token). Under <strong>Lines</strong> set <strong>Gridlines</strong> to <strong>Off</strong> and <strong>Zero Lines</strong> to <strong>Off</strong>. Leave axis rulers on.</li>
+<li>In the Data pane right-click <code>Category</code> → <strong>Default Properties → Color…</strong> → <strong>Meridian</strong> → <strong>Assign Palette</strong> → <strong>OK</strong>. Repeat for <code>Region</code>. Right-click <code>Line Total</code> → <strong>Default Properties → Number Format…</strong> → <strong>Currency (Custom)</strong>, 0 decimals (the table format token). Cards use a display-unit format later.</li>
+<li>Create the parameters from <code>calculations.txt</code>: <strong>Selected Year</strong> (Integer, list 2022–2026, current <strong>2025</strong>), <strong>Active Tab</strong> (String, list <code>Overview</code>, <code>Products</code>, <code>Stores</code>, current <strong>Overview</strong>), <strong>Show Filters</strong> (Boolean, current <strong>False</strong>), <strong>Preview Role</strong> (String, list <code>Viewer</code>, <code>Analyst</code>, current <strong>Viewer</strong>). Right-click the Data pane → <strong>Create Parameter…</strong> for each.</li>
+</ol>
+<h3 id="b2-kpi-tile-with">B2. KPI tile with ▲▼</h3>
+<ol start="9">
+<li>
+<p><strong>Analysis → Create Calculated Field</strong>, one per line below (names before <code>=</code>). The tile compares the selected year with the one before it, so the same sheet serves any year.<br />
+    <pre class="highlight"><code class="language-text">Revenue Selected Year = SUM(IF YEAR([Order Date]) = [Selected Year] THEN [Line Total] END)
+Revenue Prior Year    = SUM(IF YEAR([Order Date]) = [Selected Year] - 1 THEN [Line Total] END)
+Revenue YoY %         = ([Revenue Selected Year] - [Revenue Prior Year]) / [Revenue Prior Year]
+KPI Arrow Revenue     = IF [Revenue YoY %] &gt;= 0 THEN "▲" ELSE "▼" END
+KPI Direction Revenue = [Revenue YoY %] &gt;= 0</code></pre><br />
+    Build the Orders and Margin % versions the same way (<code>COUNTD([Order ID])</code> for orders; the margin tile shows the change in percentage points, <code>Margin Delta pts</code>, see the snippet).</p>
+</li>
+<li>
+<p>New worksheet <strong>KPI Revenue</strong>. Mark type <strong>Text</strong>. Drag <code>Revenue Selected Year</code>, <code>KPI Arrow Revenue</code> and <code>Revenue YoY %</code> onto <strong>Text</strong>; drag <code>KPI Direction Revenue</code> onto <strong>Color</strong>. Click <strong>Text → …</strong> and lay out three lines: line 1 <code>Revenue</code> (Tableau Book 10, grey <code>#5F6B6E</code>); line 2 <code>&lt;AGG(Revenue Selected Year)&gt;</code> (Tableau Semibold <strong>28</strong>); line 3 <code>&lt;AGG(KPI Arrow Revenue)&gt; &lt;AGG(Revenue YoY %)&gt; vs prior year</code> (Tableau Book 10). Center-align. Right-click <code>Revenue Selected Year</code> on the Text shelf → <strong>Format…</strong> → Numbers <strong>Currency (Custom)</strong>, 1 decimal, Display Units <strong>Millions</strong>, suffix <code>M</code>. Format <code>Revenue YoY %</code> as Percentage, 1 decimal.</p>
+</li>
+<li>Edit Colors on <code>KPI Direction Revenue</code>: <strong>True</strong> = forest <code>#2C5F2D</code>, <strong>False</strong> = amber <code>#E8893E</code>. (Color is a redundant cue; the arrow and the sign carry the meaning for color-blind readers.)</li>
+<li>Right-click the title → <strong>Hide Title</strong>. Fit <strong>Entire View</strong>. Right-click the sheet → <strong>Format…</strong> → Shading: worksheet <strong>white</strong>, no borders. Duplicate the sheet twice as <strong>KPI Orders</strong> and <strong>KPI Margin %</strong> and swap the fields.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B1:</strong> With Selected Year = <strong>2025</strong>, KPI Revenue reads <strong>$11.8M</strong> (<strong>$11,815,659.61</strong> in the tooltip) with <strong>▲ 12.9%</strong> in forest; KPI Orders reads <strong>25,485 ▲ 11.5%</strong> (22,860 in 2024); KPI Margin % reads <strong>46.1% ▲ 0.1 pts</strong> (46.09 vs 46.01). Change Selected Year to <strong>2026</strong>: Revenue <strong>$10.8M ▼ −9.0%</strong> in amber (2026 is January–October only; −8.96%).</p>
+</blockquote>
+<h3 id="b3-header-component">B3. Header component</h3>
+<ol start="13">
+<li>New worksheet <strong>Header</strong>. Create <code>Header Title = "Meridian Outfitters · Sales Overview · " + STR([Selected Year])</code> and <code>As Of Caption = "Source: Meridian Sales (Certified). Data through " + STR(MAX([Order Date])) + ". Design system v1.0"</code>. Mark type Text; <code>Header Title</code> on Text in <strong>Tableau Semibold 20</strong>, charcoal <code>#36454F</code>, left-aligned; <code>As Of Caption</code> on a second line in <strong>Tableau Book 9</strong>, grey <code>#5F6B6E</code>. Hide title, Entire View. This is the Display token and the Caption token in one sheet.</li>
+</ol>
+<h3 id="b4-chart-templates">B4. Chart templates</h3>
+<ol start="14">
+<li><strong>Trend Monthly</strong>: <code>Order Date</code> on Columns as continuous <strong>Month</strong> (right-click → Month, the green one), <code>SUM(Line Total)</code> on Rows. Mark type Line, color forest <code>#2C5F2D</code>, size one notch above thinnest. Right-click the axis → <strong>Edit Axis</strong> → title blank; <strong>Format</strong> → axis numbers <code>$#,##0.0,,"M"</code>. Hide title. Caption (<strong>Worksheet → Show Caption</strong>): <code>Monthly revenue, all channels.</code></li>
+<li><strong>Ranked Category</strong>: <code>Category</code> on Rows, <code>SUM(Line Total)</code> on Columns, sort descending (toolbar sort or right-click pill → <strong>Sort → Field</strong>). Single color charcoal <code>#36454F</code> (one measure, no color encoding needed). Labels on (<strong>Label → Show mark labels</strong>), <code>$#,##0.0,,"M"</code>. Hide the axis (right-click → untick <strong>Show Header</strong>) since labels carry the value. Caption: <code>Revenue by category, ranked.</code></li>
+<li><strong>Category x Year</strong>: <code>YEAR(Order Date)</code> on Columns, <code>Category</code> on Rows, <code>SUM(Line Total)</code> on Color <strong>and</strong> on Text. Mark type <strong>Square</strong> (a highlight table). Color card → <strong>Edit Colors…</strong> → <strong>Meridian Green</strong>, tick <strong>Stepped Color</strong>, 7 steps. Text format <code>$#,##0,"K"</code>. Caption: <code>Revenue by category and year; darker is higher.</code></li>
+<li><strong>Store Map</strong>: double-click <code>Latitude</code> and <code>Longitude</code> (Stores), <code>Store Name</code> on Detail, <code>Region</code> on Color (Meridian palette follows from step 7), <code>SUM(Line Total)</code> on Size. Color card: <strong>Opacity 75%</strong>, <strong>Border</strong> white. Right-click the map → <strong>Map Layers</strong>, uncheck everything but <strong>Base</strong> and <strong>Coastlines</strong> (quiet background). Caption: <code>39 physical stores, sized by revenue, colored by region.</code></li>
+<li>Hide the title and set Entire View on every chart sheet. Right-click each sheet tab → <strong>Color</strong> → forest for the component sheets so they stand out in the tab strip.</li>
+</ol>
+<h3 id="b5-the-tokens-sheet-and-the-8-px-grid">B5. The Tokens sheet and the 8-px grid</h3>
+<ol start="19">
+<li>New worksheet <strong>Tokens</strong>. Documentation rows do not exist in the sales model, so give them a tiny source of their own: in a text editor create <code>tokens.csv</code> with three columns <code>Token,Value,Usage</code> and one row for every color (name, hex, usage), the four type sizes, the spacing values (unit 8, gutter 16, header 72, tab row 40, KPI row 120, canvas 1400 × 900) and the number formats (about 25 rows). <strong>Data → New Data Source → Text file</strong> → <code>tokens.csv</code>. On the new sheet put <code>Token</code>, <code>Value</code>, <code>Usage</code> on Rows, mark type Text, and hide the Abc column (right-click its header → <strong>Hide</strong>). Rename the sheet <strong>Tokens</strong>.</li>
+<li>Swatches: duplicate the sheet as <strong>Swatches</strong>, keep only color rows (filter <code>Usage</code> contains <code>color</code>), mark type <strong>Square</strong>, <code>Value</code> (the hex) on Color → <strong>Edit Colors…</strong> and set each member to its own hex by double-clicking the swatch. Now the swatch shows the color next to its name. (This sheet is documentation; it uses its own small source and does not affect the sales model.)</li>
+<li><strong>File → Save</strong> (<code>Meridian-Design-System.twbx</code>). Also <strong>Save As</strong> <code>Meridian-L3-M03.twbx</code>; keep working in <code>Meridian-L3-M03.twbx</code> and copy back to the library name at the end.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the library workbook's sheet strip: KPI Revenue, KPI Orders, KPI Margin %, Header, Trend Monthly, Ranked Category, Category x Year, Store Map, Tokens, Swatches.</em></p>
+<p>✅ <strong>Checkpoint B2:</strong> Ranked Category's first bar is <strong>Water Sports $19.8M</strong> (<strong>$19,838,886.94</strong>, 39.20%). Category x Year's darkest cell is <strong>Water Sports × 2025 = $4,634,831.55</strong> and its lightest is <strong>Accessories × 2022 = $461,713.59</strong>. Trend Monthly peaks at <strong>July 2025 = $1,590,105.83</strong>. Store Map shows <strong>39</strong> marks (WEB has no coordinates).</p>
+</blockquote>
+<h2 id="part-c-the-meridian-template-dashboard-22-min">Part C: The Meridian Template dashboard (≈22 min)</h2>
+<h3 id="c1-frame-and-header">C1. Frame and header</h3>
+<ol start="22">
+<li><strong>Dashboard → New Dashboard</strong>. Size → <strong>Fixed</strong>, <strong>1400 × 900</strong>. Rename <strong>Meridian Template</strong>. Untick <strong>Dashboard → Show Title</strong> (the Header sheet is the title).</li>
+<li>Drag a <strong>Vertical</strong> container onto the empty canvas; it fills the page. In the <strong>Layout</strong> tab (left pane) select it and set <strong>Outer Padding</strong> 8 on all sides. In the <strong>Item hierarchy</strong> at the bottom of the Layout tab, double-click its name and rename it <strong>Page</strong>.</li>
+<li>Into <strong>Page</strong> drop a <strong>Horizontal</strong> container; rename it <strong>Header Row</strong>. In the Layout tab type <strong>72</strong> into its height box, which fixes the height (Tableau drops the automatic sizing when you type a value; the container's arrow ▾ menu also shows <strong>Fixed Height</strong> ticked). Drop <strong>Header</strong> into it. Right-click the Header object → <strong>Fit → Entire View</strong> if not already.</li>
+<li>Below Header Row drop another <strong>Horizontal</strong> container, rename <strong>Tab Row</strong>, fixed height <strong>40</strong>.</li>
+<li>Below that a <strong>Vertical</strong> container, rename <strong>Body</strong>. Leave its height flexible; it absorbs the rest of the 900 px.</li>
+</ol>
+<h3 id="c2-tab-row-with-parameter-actions-and-dynamic-zone-visibility">C2. Tab row with parameter actions and dynamic zone visibility</h3>
+<ol start="27">
+<li>
+<p>Create the tab calcs:<br />
+    <pre class="highlight"><code class="language-text">Tab Label Overview = "Overview"
+Tab Label Products = "Products"
+Tab Label Stores   = "Stores"
+Is Active Overview = [Tab Label Overview] = [Active Tab]
+Show Overview = [Active Tab] = "Overview"
+Show Products = [Active Tab] = "Products"
+Show Stores   = [Active Tab] = "Stores"</code></pre><br />
+    and <code>Is Active Products</code>, <code>Is Active Stores</code> likewise.</p>
+</li>
+<li>
+<p>Worksheet <strong>Tab Overview</strong>: mark type <strong>Text</strong>, <code>Tab Label Overview</code> on <strong>Text</strong> (Tableau Semibold 12, centered), <code>Is Active Overview</code> on <strong>Color</strong>. Edit Colors: <strong>True</strong> = forest <code>#2C5F2D</code>, <strong>False</strong> = caption grey <code>#5F6B6E</code> (both pass 4.5:1 on white, see Part D). Right-click the sheet → <strong>Format…</strong> → Shading white; add a bottom border in forest for the active state only if your version supports per-mark borders, otherwise rely on the color and weight contrast. Hide title, Entire View. Duplicate as <strong>Tab Products</strong> and <strong>Tab Stores</strong>, swapping the two fields.</p>
+</li>
+<li>Drop the three tab sheets into <strong>Tab Row</strong>; select the container → arrow ▾ → <strong>Distribute Contents Evenly</strong>. Inner padding 0, outer padding 0 on the tab sheets so they touch; 8 between row and body comes from the Body's outer padding.</li>
+<li>Into <strong>Body</strong>, drop three <strong>Vertical</strong> containers one above the other; rename <strong>Overview Content</strong>, <strong>Products Content</strong>, <strong>Stores Content</strong>. Set Body's outer padding to 8.</li>
+<li>Fill <strong>Overview Content</strong>: a <strong>Horizontal</strong> container <strong>KPI Row</strong>, fixed height <strong>120</strong>, with <strong>KPI Revenue</strong>, <strong>KPI Orders</strong>, <strong>KPI Margin %</strong>, distributed evenly, outer padding 8 each; below it a <strong>Horizontal</strong> container with <strong>Trend Monthly</strong> (left, 60%) and <strong>Ranked Category</strong> (right).</li>
+<li>Fill <strong>Products Content</strong>: <strong>Category x Year</strong> on top and a duplicate of <strong>Ranked Category</strong> filtered to the Selected Year below (duplicate the sheet, rename <strong>Ranked Category (Year)</strong>, add <code>YEAR(Order Date)</code> to Filters and tick <strong>Show Parameter</strong>... instead use a filter condition <code>YEAR([Order Date]) = [Selected Year]</code> as a boolean calc <strong>In Selected Year</strong> on Filters = True).</li>
+<li>Fill <strong>Stores Content</strong>: <strong>Store Map</strong> (left, 60%) and a new <strong>Ranked Stores</strong> sheet: <code>Store ID</code> <strong>then</strong> <code>Store Name</code> on Rows (two stores are both named Meridian Portland, S002 in Oregon and S038 in Maine; ranking by name alone would merge them into a false $997,094.71 leader), <code>SUM(Line Total)</code> on Columns, sorted descending by <code>SUM(Line Total)</code>; <code>Channel</code> on Filters = <strong>Store</strong> (WEB would otherwise dwarf the bars at $21,886,208.83); <strong>Top 10</strong> via a <code>Store ID</code> filter → <strong>Top</strong> tab → By field, Top 10 by Line Total, Sum; charcoal bars; caption <code>Top 10 physical stores by revenue, all years</code>.</li>
+<li>Visibility: select <strong>Overview Content</strong> (click any sheet inside it → arrow ▾ → <strong>Select Container: Vertical</strong>, or click it in the Item hierarchy). In the <strong>Layout</strong> tab tick <strong>Control visibility using value</strong> and pick <strong>Show Overview</strong>. Do the same for Products Content → <strong>Show Products</strong> and Stores Content → <strong>Show Stores</strong>. Two containers vanish.</li>
+<li><strong>Dashboard → Actions… → Add Action → Change Parameter…</strong>. Name <code>Tab: Overview</code>; Source Sheets: <strong>Tab Overview</strong> only; Run action on <strong>Select</strong>; Target Parameter <strong>Active Tab</strong>; Source Field <strong>Tab Label Overview</strong>, Aggregation <strong>None</strong>; Clearing the selection will <strong>Keep current value</strong>. <strong>OK</strong>. Repeat for <code>Tab: Products</code> and <code>Tab: Stores</code>.</li>
+<li>Click <strong>Products</strong> in the tab row. Overview Content disappears, Products Content appears, and the Products tab turns forest. Click <strong>Overview</strong> to return.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Meridian Template with the Products tab active (forest), the highlight table and the ranked bar for 2025 showing, and the Layout pane's Item hierarchy reading Page › Header Row, Tab Row, Body › Overview Content, Products Content, Stores Content.</em></p>
+<p>✅ <strong>Checkpoint C1:</strong> On the <strong>Stores</strong> tab, Ranked Stores lists <strong>S025 Meridian Grand Rapids $823,480.17</strong> first and <strong>S006 Meridian Los Angeles $782,301.61</strong> tenth. If <strong>Meridian Portland $997,094.71</strong> is first, <code>Store ID</code> is missing from Rows (two stores share the name); if WEB <strong>$21,886,208.83</strong> is first, the <code>Channel</code> = Store filter is missing. The map shows 39 marks. Clicking a tab and then clicking empty canvas does <strong>not</strong> reset the tab (clearing = Keep current value).</p>
+</blockquote>
+<h3 id="c3-collapsible-filter-pane-keyboard-reachable">C3. Collapsible filter pane (keyboard-reachable)</h3>
+<ol start="37">
+<li>Worksheet <strong>Filter Toggle</strong>: <code>Filter Toggle Label = IF [Show Filters] THEN "Hide filters" ELSE "Show filters" END</code> on Text, <code>Filter Toggle Value = NOT [Show Filters]</code> on <strong>Detail</strong>. Mark type Text, Tableau Book 10, forest text, hide title, Entire View. Drop it at the right end of <strong>Header Row</strong> with a fixed width of <strong>120</strong>.</li>
+<li>At the bottom of the Dashboard pane choose <strong>Floating</strong> and drag a <strong>Vertical</strong> container to about <strong>x 1080, y 120, w 300, h 320</strong> (Layout tab). Rename <strong>Filter Pane</strong>. Background white, border 1 px <code>#CDDBC9</code>, inner padding 16.</li>
+<li>From <strong>Ranked Category</strong>'s arrow ▾ → <strong>Filters → Region</strong>; drag the filter card into Filter Pane. Do the same for <strong>Format</strong> (Stores). Right-click each card → <strong>Apply to Worksheets → All Using This Data Source</strong>. In the Layout tab select Filter Pane → <strong>Control visibility using value</strong> → <strong>Show Filters</strong>. The pane disappears (Show Filters is False).</li>
+<li><strong>Add Action → Change Parameter</strong>: name <code>Toggle filters</code>, source <strong>Filter Toggle</strong>, run on Select, target <strong>Show Filters</strong>, source field <strong>Filter Toggle Value</strong>, aggregation None, clearing <strong>Keep current value</strong>. Click <strong>Show filters</strong>: the pane appears and the label flips to <strong>Hide filters</strong>. This works with a plain click and with keyboard focus plus Enter, unlike a Show/Hide button, which needs the mouse in Desktop (Alt + click). Also add the <strong>Selected Year</strong> parameter control to the pane (arrow ▾ → <strong>Parameters → Selected Year</strong>).</li>
+</ol>
+<h3 id="c4-role-based-analyst-zone">C4. Role-based analyst zone</h3>
+<ol start="41">
+<li>Create <code>Show Analyst Zone = ISMEMBEROF("Meridian Analysts") OR [Preview Role] = "Analyst"</code>. New worksheet <strong>Detail Table</strong>: <code>Store Name</code> on Rows, <code>Category</code> on Columns, <code>SUM(Line Total)</code> on Text, <strong>Analysis → Totals → Show Row Grand Totals</strong> and <strong>Column Grand Totals</strong>. Caption: <code>Detail: revenue by store and category. Analysts only.</code></li>
+<li>In <strong>Body</strong>, below Stores Content, add a <strong>Vertical</strong> container <strong>Analyst Zone</strong>, fixed height <strong>240</strong>, drop Detail Table in it, and set <strong>Control visibility using value → Show Analyst Zone</strong>. It vanishes (Preview Role = Viewer).</li>
+<li>Add the <strong>Preview Role</strong> parameter control to Filter Pane. Switch it to <strong>Analyst</strong>: the detail table appears at the bottom of every tab. On Tableau Cloud, create a group <strong>Meridian Analysts</strong> (Users → Groups) and add yourself; sign in from Desktop (<strong>Server → Sign In</strong>) and the <code>ISMEMBEROF</code> half becomes true. <strong>Server → Filter as User</strong> lets you preview as another site user. Before publishing, remove the Preview Role control from the dashboard so viewers cannot flip it; the calc still works because the parameter stays at Viewer.</li>
+<li>If <code>Show Analyst Zone</code> does not appear in the visibility dropdown in your version (user functions are session constants and are normally accepted), wrap it: <code>{ FIXED : MAX(ISMEMBEROF("Meridian Analysts")) } OR [Preview Role] = "Analyst"</code>.</li>
+</ol>
+<h3 id="c5-empty-state-zone">C5. Empty-state zone</h3>
+<ol start="45">
+<li>Right-click the <strong>Region</strong> filter pill on any sheet that has it → <strong>Add to Context</strong> (the pill turns grey). Do the same for <strong>Format</strong>. A FIXED expression is computed after context filters, which is what makes the next calc respond to the user's filters.</li>
+<li>
+<p>Create:<br />
+    <pre class="highlight"><code class="language-text">No Rows  = { FIXED : COUNT([Order ID]) } = 0
+Has Rows = NOT [No Rows]
+Show Overview Content = [Show Overview] AND [Has Rows]
+Show Products Content = [Show Products] AND [Has Rows]
+Show Stores Content   = [Show Stores]   AND [Has Rows]
+Empty State Text = "No sales match the current filters. Clear Region or Format to continue."</code></pre></p>
+</li>
+<li>
+<p>Worksheet <strong>Empty State</strong>: <code>Empty State Text</code> on Text, Tableau Book 12, charcoal, centered, hide title, Entire View. Add a <strong>Vertical</strong> container <strong>Empty Zone</strong> at the top of <strong>Body</strong>, drop Empty State in it, visibility field <strong>No Rows</strong>. Change the three content containers' visibility fields to <strong>Show Overview Content</strong>, <strong>Show Products Content</strong>, <strong>Show Stores Content</strong>.</p>
+</li>
+<li>Test: open the filter pane, set <strong>Format</strong> to <strong>Flagship</strong> only, then <strong>Region</strong> to <strong>Online</strong> only. The WEB store's format is Online, so no row has both. Every chart container hides and the Empty State message shows. Clear Region: the charts return.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the template with the filter pane open, Format = Flagship and Region = Online, and only the header, tabs and the empty-state sentence visible.</em></p>
+<p>✅ <strong>Checkpoint C2:</strong> With Preview Role = Analyst and no filters, Detail Table's grand total reads <strong>$50,613,219.96</strong>; with Format = Flagship + Region = Online the empty-state sentence shows and the KPI row is hidden; with Region = West only, KPI Revenue (2025) reads <strong>$1,985,814.16</strong>. If the empty state never appears, the filters are not context filters (step 45).</p>
+</blockquote>
+<h2 id="part-d-accessibility-pass-10-min">Part D: Accessibility pass (≈10 min)</h2>
+<ol start="49">
+<li>
+<p>Run the contrast script from the repo root:<br />
+    <pre class="highlight"><code class="language-bash">python3 tableau/level-3/module-03-dashboard-design-systems/snippets/contrast_check.py</code></pre><br />
+    It implements WCAG 2.1: relative luminance <strong>L = 0.2126 R + 0.7152 G + 0.0722 B</strong>, each sRGB channel linearised as <code>c/12.92</code> if <code>c ≤ 0.03928</code> else <code>((c + 0.055)/1.055)^2.4</code>; contrast = <strong>(L₁ + 0.05) / (L₂ + 0.05)</strong> with the lighter color on top. Thresholds: <strong>4.5:1</strong> normal text, <strong>3:1</strong> large text (≥ 18 pt, or 14 pt bold) and non-text marks, <strong>7:1</strong> AAA.</p>
+</li>
+<li>
+<p>Copy the output into your notes. On white: forest <strong>7.55:1</strong>, moss <strong>2.17:1</strong>, slate <strong>4.36:1</strong>, amber <strong>2.60:1</strong>, sand <strong>1.66:1</strong>, berry <strong>9.86:1</strong>, teal <strong>4.67:1</strong>, charcoal <strong>9.90:1</strong>; caption grey <code>#5F6B6E</code> <strong>5.50:1</strong>. Sequential steps 1–7: 1.12, 1.44, 1.90, 2.55, 3.56, 5.12, 12.13. Diverging steps 1–7: 4.58, 2.60, 1.70, 1.13, 2.07, 4.36, 8.80. Conclusions for <code>design-system.md</code>: only <strong>forest, berry, teal and charcoal</strong> may carry text on white; <strong>slate</strong> may color marks (≥ 3:1) but not text; <strong>moss, amber and sand</strong> fail even the mark threshold on white, so they appear only as the 2nd, 4th and 5th categorical hues next to labelled bars, never alone on white and never as text. The KPI "down" state is amber on the arrow only; the number itself stays charcoal.</p>
+</li>
+<li>Font audit: <strong>Format → Workbook</strong> shows All = 10. Open <strong>Format → Font</strong> on each component and confirm nothing is below <strong>9</strong> (the Header caption is 9; everything else 10 or more). Fix any 8-pt axis you find.</li>
+<li>Alt text and captions: every chart sheet already has a caption from Part B (<strong>Worksheet → Show Caption</strong>); captions are read by screen readers via View Data and appear in exports. For the dashboard's image or logo object, if you add one, open its settings (arrow ▾ → <strong>Edit Image…</strong>) and fill <strong>Alt text</strong>. If your Desktop version offers <strong>Worksheet → Accessibility → Edit Alt Text…</strong> (2023.x and newer), write one sentence per chart there as well, e.g. <code>Line chart of monthly revenue from January 2022 to October 2026, peaking in July 2025 at $1.59M.</code></li>
+<li>Keyboard test in Desktop presentation mode (<strong>F7</strong>): press <strong>Tab</strong> until the Trend Monthly sheet has focus, <strong>Enter</strong> to enter it, arrow keys to move between marks (the tooltip reads the value), <strong>Esc</strong> to leave. Tab to <strong>Filter Toggle</strong> and press <strong>Enter</strong>: the filter pane opens, which is why the toggle is a parameter action and not a Show/Hide button. Press <strong>Ctrl + Shift + Enter</strong> on a focused sheet: the <strong>View Data</strong> window opens, the screen-reader path to the numbers. Record pass/fail per step.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> <code>contrast_check.py</code> prints <strong>9.90:1</strong> for charcoal <code>#36454F</code> and <strong>2.17:1</strong> for moss <code>#97BC62</code> on white; <code>#333333</code>, the Level 1 text color, would be 12.63:1 (REFERENCE_NUMBERS says ≈ 12.6:1, same formula). Your keyboard test opens the filter pane without the mouse.</p>
+</blockquote>
+<h2 id="part-e-apply-the-template-to-web-sessions-in-under-30-minutes-25-min-timed">Part E: Apply the template to web sessions in under 30 minutes (≈25 min, timed)</h2>
+<p>Start a timer. Priya wants a <strong>Web Sessions Overview</strong>. The template was built on sales; web sessions have no cost and no coordinates, so two components change and the rest re-map.</p>
+<ol start="54">
+<li><strong>File → Save As</strong> <code>Meridian-Web-Sessions.twbx</code> (never retarget the library itself).</li>
+<li><strong>Data → New Data Source → Text file</strong> → <code>shared-data/data/L3-enterprise/web_sessions.csv</code>. On the Data Source page confirm <code>Converted</code> and <code>Added To Cart</code> are <strong>Boolean</strong> and <code>Session Start</code> is <strong>Date &amp; Time</strong>. <strong>Data → web_sessions → Extract Data… → Extract</strong> (300,000 rows live from CSV would break the 3-second budget).</li>
+<li><strong>Data → Replace Data Source…</strong>. Current: <strong>Meridian Sales (Certified)</strong> (or your local extract); Replacement: <strong>web_sessions</strong>. <strong>OK</strong>. Every sheet now points at web sessions and most pills show a red <strong>!</strong> because no field names match.</li>
+<li>
+<p>Re-map the six template fields. In the Data pane, each missing field is listed in red; right-click it → <strong>Replace References…</strong> and pick the equivalent:</p>
+<table>
+<thead>
+<tr>
+<th>Template field</th>
+<th>Web sessions field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Order Date</code></td>
+<td><code>Session Start</code></td>
+</tr>
+<tr>
+<td><code>Line Total</code></td>
+<td><code>Revenue Attributed</code></td>
+</tr>
+<tr>
+<td><code>Order ID</code></td>
+<td><code>Session ID</code></td>
+</tr>
+<tr>
+<td><code>Category</code></td>
+<td><code>Landing Category</code></td>
+</tr>
+<tr>
+<td><code>Region</code></td>
+<td><code>Channel</code></td>
+</tr>
+<tr>
+<td><code>Store Name</code></td>
+<td><code>Device</code></td>
+</tr>
+</tbody>
+</table>
+<p>After each replacement the red mark disappears from every sheet that used the field.</p>
+</li>
+<li>
+<p>Components with no equivalent: <code>Line Cost</code> has none, so open <strong>Margin % Selected Year</strong>, replace its formula with <code>SUM(IF YEAR([Session Start]) = [Selected Year] THEN INT([Converted]) END) / COUNTD(IF YEAR([Session Start]) = [Selected Year] THEN [Session ID] END)</code> and rename it <strong>Conversion Rate Selected Year</strong>; do the same for the prior-year version; the Margin tile is now a <strong>Conversion</strong> tile (relabel line 1 of its text). Delete <strong>Store Map</strong> from Stores Content (there are no coordinates); on <strong>Ranked Stores</strong> remove the red <code>Store ID</code> pill from Rows and the Top 10 filter (devices have no ID and there are only three), so the sheet now ranks <code>Device</code> and fills the container; rename the tab calc <code>Tab Label Stores = "Devices"</code> and <code>Show Stores = [Active Tab] = "Devices"</code> and update the Active Tab parameter list. Remove the <strong>Format</strong> filter from the pane (no such field); keep <strong>Region</strong>, now <strong>Channel</strong>.</p>
+</li>
+<li>Retitle: <code>Header Title = "Meridian Outfitters · Web Sessions Overview · " + STR([Selected Year])</code>; KPI line 1 <code>Sessions</code>, <code>Conversion</code>, <code>Attributed revenue</code>; captions reworded. Set <strong>Selected Year</strong> to <strong>2026</strong> and its list to 2025–2026. Rename the dashboard <strong>Web Sessions Overview</strong>.</li>
+<li>Stop the timer and write the time in <code>design-system.md</code>. <strong>Save</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Web Sessions Overview, Overview tab, Selected Year 2026: Sessions 132,251 ▼ −21.2%, Conversion 6.3% ▼ −0.1 pts, Attributed revenue $1.8M ▼ −23.1%, monthly session trend and ranked landing categories.</em></p>
+<p>✅ <strong>Checkpoint E:</strong> With <strong>no year filter</strong> (drop <code>Session ID</code> on a blank sheet): <strong>COUNTD(Session ID) = 300,000</strong>, <code>SUM(INT(Converted)) / COUNTD(Session ID)</code> = <strong>6.38%</strong>, <code>SUM(Revenue Attributed)</code> = <strong>$4,042,829.24</strong> (all three from REFERENCE_NUMBERS web tables). On the dashboard with Selected Year = <strong>2026</strong>: Sessions <strong>132,251</strong> vs 167,749 in 2025 (<strong>▼ −21.2%</strong>, 2026 is Jan–Oct), Conversion <strong>6.33%</strong> vs 6.43% (<strong>▼ −0.1 pts</strong>), Attributed revenue <strong>$1,757,592.24</strong> vs $2,285,237.00 (<strong>▼ −23.1%</strong>). Ranked (landing) categories: <strong>Camping 43,046 sessions</strong> first, Footwear 42,499 last; Devices tab: <strong>Mobile 174,078</strong>, Desktop 105,078, Tablet 20,844; the trend's highest month is <strong>December 2025, 18,391 sessions, $250,336.86</strong>. Target time: <strong>under 30 minutes</strong>.</p>
+</blockquote>
+<h2 id="part-f-design-systemmd-10-min-finish-as-homework-if-needed">Part F: <code>design-system.md</code> (≈10 min; finish as homework if needed)</h2>
+<ol start="61">
+<li>Copy <code>snippets/design-system-template.md</code> to your module folder as <code>design-system.md</code> and complete every table: the eight colors with their contrast ratios and the "may carry text?" column from Part D; the type scale and spacing tokens; the component table (sheet name, inputs, format notes); the three templates with audience, canvas and performance budget (Overview &lt; 3 s / 6 sheets / 2,000 marks; Operational &lt; 5 s / 8 / 5,000; Detail &lt; 10 s / 10 / 20,000).</li>
+<li>Write at least six usage rules and six do/don't pairs. Starters: <em>Do</em> assign palettes with Default Properties; <em>Don't</em> color single-measure bars by category. <em>Do</em> copy a component sheet and Replace Data Source; <em>Don't</em> rebuild a KPI tile. <em>Do</em> keep filters in context when an empty state is used; <em>Don't</em> use Show/Hide buttons as the only way to reach filters. <em>Do</em> set the diverging center explicitly; <em>Don't</em> use red–green for status.</li>
+<li>Record Part E's time and the UX test plan from the lecture (5-second test questions, three tasks, heuristic review) as the next step before publishing.</li>
+</ol>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save <code>Meridian-L3-M03.twbx</code> (design-system workbook with the Meridian Template) and copy it to <code>Meridian-Design-System.twbx</code> for the shared library; keep <code>Meridian-Web-Sessions.twbx</code> and <code>design-system.md</code>. On Tableau Cloud, publish the library to a project named <strong>Design System</strong> with permissions locked to the project and only the analytics team able to edit.</li>
+<li>What you built: a three-palette <code>Preferences.tps</code>; a library of nine component sheets plus Tokens documentation; a 1400 × 900 template with parameter-action tabs, a keyboard-reachable filter pane, a role-based analyst zone with a Desktop fallback and an empty-state zone; computed WCAG contrast ratios and an accessibility checklist; a second product built from the template in under 30 minutes; and the documentation that lets the team do the same.</li>
+<li>What's next: Module 4 (advanced calculations and scaffolding) drops densified, scaffolded and REGEXP-driven sheets into these templates.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Swap a palette across every sheet by editing the .twb XML.</strong> Save a copy of the Level 1 workbook as <code>.twb</code> (<strong>File → Save As</strong>, type <em>Tableau Workbook</em>), then run <code>python3 snippets/swap_palette.py Meridian-L1-M10-copy.twb Meridian-L1-M10-meridian.twb --from "Tableau 20" --to "Meridian" --tps snippets/Preferences.tps</code> and open the result in Desktop. — <em>Answer:</em> the script changes only the <code>palette</code> attribute of <code>&lt;encoding type="palette"&gt;</code> elements and appends the three <code>&lt;color-palette&gt;</code> definitions to <code>&lt;preferences&gt;</code> so the workbook renders on Cloud without the <code>.tps</code>; it prints how many encodings changed (one per sheet that colored by a dimension with Tableau 20) and writes a <code>.bak</code>. Sheets whose colors were assigned per member (<code>&lt;map to="#..."&gt;</code> children) keep their explicit mapping; those must be re-assigned in Desktop. Never run it on the library file itself.</li>
+<li><strong>Device layout for the Overview tab.</strong> <strong>Dashboard → Device Preview → Add Tablet Layout</strong>; set it to <strong>Fit all</strong> and remove the Filter Toggle and Analyst Zone from the tablet layout. — <em>Answer:</em> the KPI row stays on top, the trend and ranked bar stack vertically; hidden objects still load (performance budget counts them), and dynamic zone visibility still works because the parameter is shared.</li>
+<li><strong>Operational template sketch.</strong> Duplicate the Meridian Template as <strong>Operational Template</strong>, replace the KPI row with store attainment tiles from <code>targets_monthly.csv</code> (Module 2 of Level 2) and add a phone-sized separate dashboard (<strong>Fixed 375 × 812</strong>) with one KPI column. — <em>Answer:</em> the 2026 attainment to date is <strong>94.03%</strong> overall and <strong>Portland ME (S038) 54.17%</strong> was the worst store in 2025 (REFERENCE_NUMBERS, Level 2 capstone); status shows as shape ▲▼ plus color, never color alone.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Palettes missing from Edit Colors</td>
+<td><code>Preferences.tps</code> has an XML error, wrong folder, or <code>.tps.txt</code> extension; Tableau not restarted</td>
+<td>Re-run the Python one-liner in step 2; check the folder and extension; restart Tableau</td>
+</tr>
+<tr>
+<td><code>Show Overview</code> not offered under Control visibility using value</td>
+<td>Field is not boolean, or depends on the view (uses SUM without FIXED)</td>
+<td>Use exactly <code>[Active Tab] = "Overview"</code>; parameters, constants, FIXED LODs and user functions qualify</td>
+</tr>
+<tr>
+<td>Tab resets to Overview when clicking empty canvas</td>
+<td>Change Parameter action's clearing behaviour is not Keep current value</td>
+<td>Edit the action; set Clearing the selection will: <strong>Keep current value</strong></td>
+</tr>
+<tr>
+<td>Empty-state zone never appears</td>
+<td>Region/Format filters are not context filters, so <code>{FIXED : COUNT(...)}</code> ignores them</td>
+<td>Right-click each filter pill → <strong>Add to Context</strong> (grey pill)</td>
+</tr>
+<tr>
+<td>Analyst zone hidden although you are in the group</td>
+<td><code>ISMEMBEROF</code> is false in Desktop when not signed in; group name misspelt</td>
+<td><strong>Server → Sign In</strong>, or set Preview Role = Analyst; check the group name on the site</td>
+</tr>
+<tr>
+<td>After Replace Data Source, fields still red</td>
+<td>Names differ between sources (none match here)</td>
+<td>Right-click each red field → <strong>Replace References…</strong> and choose the equivalent (table in step 57)</td>
+</tr>
+<tr>
+<td>KPI shows <code>#,##0</code> instead of <code>$11.8M</code></td>
+<td>Number format set on the field, not on the pill on Text</td>
+<td>Right-click the pill on the Text shelf → <strong>Format…</strong> → Currency (Custom), Display Units Millions</td>
+</tr>
+<tr>
+<td>Floating filter pane sits behind the body</td>
+<td>Floating object order</td>
+<td>Layout tab → select Filter Pane → arrow ▾ → <strong>Floating Order → Bring to Front</strong></td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (also in <code>snippets/calculations.txt</code>):</p>
+<pre class="highlight"><code class="language-text">-- Parameters: Selected Year (Integer, 2022–2026, 2025); Active Tab (String: Overview|Products|Stores, Overview);
+--             Show Filters (Boolean, False); Preview Role (String: Viewer|Analyst, Viewer)
+
+Revenue Selected Year = SUM(IF YEAR([Order Date]) = [Selected Year] THEN [Line Total] END)
+Revenue Prior Year    = SUM(IF YEAR([Order Date]) = [Selected Year] - 1 THEN [Line Total] END)
+Revenue YoY %         = ([Revenue Selected Year] - [Revenue Prior Year]) / [Revenue Prior Year]
+Orders Selected Year  = COUNTD(IF YEAR([Order Date]) = [Selected Year] THEN [Order ID] END)
+Orders Prior Year     = COUNTD(IF YEAR([Order Date]) = [Selected Year] - 1 THEN [Order ID] END)
+Orders YoY %          = ([Orders Selected Year] - [Orders Prior Year]) / [Orders Prior Year]
+Margin % Selected Year = (SUM(IF YEAR([Order Date]) = [Selected Year] THEN [Line Total] END)
+
+                          - SUM(IF YEAR([Order Date]) = [Selected Year] THEN [Line Cost] END))
+                         / SUM(IF YEAR([Order Date]) = [Selected Year] THEN [Line Total] END)
+Margin % Prior Year    = same with [Selected Year] - 1
+Margin Delta pts       = ([Margin % Selected Year] - [Margin % Prior Year]) * 100
+KPI Arrow Revenue      = IF [Revenue YoY %] &gt;= 0 THEN "▲" ELSE "▼" END      (Orders, Margin likewise)
+KPI Direction Revenue  = [Revenue YoY %] &gt;= 0
+
+Header Title  = "Meridian Outfitters · Sales Overview · " + STR([Selected Year])
+As Of Caption = "Source: Meridian Sales (Certified). Data through " + STR(MAX([Order Date])) + ". Design system v1.0"
+
+Tab Label Overview = "Overview"      Tab Label Products = "Products"      Tab Label Stores = "Stores"
+Is Active Overview = [Tab Label Overview] = [Active Tab]                   (Products, Stores likewise)
+Show Overview = [Active Tab] = "Overview"   Show Products = [Active Tab] = "Products"   Show Stores = [Active Tab] = "Stores"
+In Selected Year   = YEAR([Order Date]) = [Selected Year]
+
+Filter Toggle Label = IF [Show Filters] THEN "Hide filters" ELSE "Show filters" END
+Filter Toggle Value = NOT [Show Filters]
+
+Show Analyst Zone = ISMEMBEROF("Meridian Analysts") OR [Preview Role] = "Analyst"
+   (fallback: { FIXED : MAX(ISMEMBEROF("Meridian Analysts")) } OR [Preview Role] = "Analyst")
+
+No Rows  = { FIXED : COUNT([Order ID]) } = 0
+Has Rows = NOT [No Rows]
+Show Overview Content = [Show Overview] AND [Has Rows]      (Products, Stores likewise)
+Empty State Text = "No sales match the current filters. Clear Region or Format to continue."
+
+-- Part E (web sessions)
+Conversion Rate Selected Year = SUM(IF YEAR([Session Start]) = [Selected Year] THEN INT([Converted]) END)
+                                / COUNTD(IF YEAR([Session Start]) = [Selected Year] THEN [Session ID] END)
+Header Title = "Meridian Outfitters · Web Sessions Overview · " + STR([Selected Year])</code></pre>
+<p>Actions: <code>Tab: Overview</code>, <code>Tab: Products</code>, <code>Tab: Stores</code> (Change Parameter → Active Tab, source field the tab's label, None, Keep current value); <code>Toggle filters</code> (Change Parameter → Show Filters, source field Filter Toggle Value, None, Keep current value).</p>
+<p>Replace References map (Part E): Order Date → Session Start; Line Total → Revenue Attributed; Order ID → Session ID; Category → Landing Category; Region → Channel; Store Name → Device.</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Three palettes listed: Meridian, Meridian Green, Meridian Amber-Slate; ordered ones offer Stepped Color</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>2025: Revenue $11,815,659.61 ▲ 12.9%; Orders 25,485 ▲ 11.5%; Margin 46.09% ▲ 0.1 pts. 2026: $10,757,140.20 ▼ −9.0%</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Water Sports $19,838,886.94 first; Water Sports × 2025 $4,634,831.55 darkest; Accessories × 2022 $461,713.59 lightest; July 2025 $1,590,105.83; 39 map marks</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>S025 Grand Rapids $823,480.17 first physical store; S006 Los Angeles $782,301.61 tenth (Portland merged = $997,094.71 is the Store ID mistake); tab does not reset on deselect</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Detail grand total $50,613,219.96; Flagship + Online → empty state; West only, 2025 revenue $1,985,814.16</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Charcoal 9.90:1, forest 7.55:1, teal 4.67:1, slate 4.36:1, moss 2.17:1, amber 2.60:1, sand 1.66:1, berry 9.86:1 on white; <code>#333333</code> 12.63:1</td>
+</tr>
+<tr>
+<td>E</td>
+<td>300,000 sessions; 6.38%; $4,042,829.24. 2026: 132,251 (▼ −21.2% vs 167,749), 6.33% (vs 6.43%), $1,757,592.24 (▼ −23.1% vs $2,285,237.00). Camping 43,046; Mobile 174,078; Dec 2025 18,391 / $250,336.86</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-02-advanced-prep/index.html">← L3 · 02 Advanced Prep and automation</a><a class="pn next" href="../module-04-advanced-calculations/index.html">L3 · 04 Advanced calculations and data scaffolding →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

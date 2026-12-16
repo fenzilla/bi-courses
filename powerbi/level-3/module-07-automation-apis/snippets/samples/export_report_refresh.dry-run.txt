@@ -1,0 +1,65 @@
+DRY RUN: nothing will be sent
+
+GET https://api.powerbi.com/v1.0/myorg/groups?$filter=name eq 'Meridian Analytics (Dev)'
+Authorization: Bearer <token>
+  200 OK (dry-run)
+
+GET https://api.powerbi.com/v1.0/myorg/groups/a1b2c3d4-0000-4000-8000-000000000007/reports
+Authorization: Bearer <token>
+  200 OK (dry-run)
+
+workspace=a1b2c3d4-0000-4000-8000-000000000007
+report=e9f0a1b2-0000-4000-8000-00000000000e
+dataset=d5e6f7a8-0000-4000-8000-00000000000d
+
+POST https://api.powerbi.com/v1.0/myorg/groups/a1b2c3d4-0000-4000-8000-000000000007/datasets/d5e6f7a8-0000-4000-8000-00000000000d/refreshes
+Authorization: Bearer <token>
+{
+  "type": "Full",
+  "commitMode": "transactional",
+  "maxParallelism": 2,
+  "retryCount": 2,
+  "objects": [
+    {
+      "table": "Sales",
+      "partition": "2026Q1"
+    },
+    {
+      "table": "Sales",
+      "partition": "2026Q2"
+    },
+    {
+      "table": "Sales",
+      "partition": "2026Q3"
+    },
+    {
+      "table": "Sales",
+      "partition": "2026Q410"
+    },
+    {
+      "table": "Sales",
+      "partition": "2026Q411"
+    }
+  ]
+}
+  202 Accepted (dry-run)
+  Location: https://api.powerbi.com/v1.0/myorg/groups/a1b2c3d4-0000-4000-8000-000000000007/datasets/d5e6f7a8-0000-4000-8000-00000000000d/refreshes/f3a4b5c6-0000-4000-8000-00000000000f
+
+GET https://api.powerbi.com/v1.0/myorg/groups/a1b2c3d4-0000-4000-8000-000000000007/datasets/d5e6f7a8-0000-4000-8000-00000000000d/refreshes/f3a4b5c6-0000-4000-8000-00000000000f
+Authorization: Bearer <token>
+  200 OK (dry-run) status=Unknown
+
+GET https://api.powerbi.com/v1.0/myorg/groups/a1b2c3d4-0000-4000-8000-000000000007/datasets/d5e6f7a8-0000-4000-8000-00000000000d/refreshes/f3a4b5c6-0000-4000-8000-00000000000f
+Authorization: Bearer <token>
+  200 OK (dry-run) status=Unknown
+
+GET https://api.powerbi.com/v1.0/myorg/groups/a1b2c3d4-0000-4000-8000-000000000007/datasets/d5e6f7a8-0000-4000-8000-00000000000d/refreshes/f3a4b5c6-0000-4000-8000-00000000000f
+Authorization: Bearer <token>
+  200 OK (dry-run) status=Completed
+
+Enhanced refresh Completed (Completed)
+  Sales/2026Q1: Completed
+  Sales/2026Q2: Completed
+  Sales/2026Q3: Completed
+  Sales/2026Q410: Completed
+  Sales/2026Q411: Completed

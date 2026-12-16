@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Level of Detail expressions II · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li class="current"><a href="index.html">04 · Level of Detail expressions II</a></li><li><a href="../module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../module-10-performance/index.html">10 · Performance</a></li><li><a href="../module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 04</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-04-lod-expressions-2-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-04-knowledge-check-level-of-detail-expressions-ii">Module 04 knowledge check: Level of Detail expressions II</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[TDA]</strong> are written in the style of the Tableau Certified Data Analyst exam (domain: Explore and analyze data — create calculations, including LOD expressions; Connect to and transform data — the data model).</p>
+<ol>
+<li>
+<p>In <code>{FIXED [Subcategory] : MAX({FIXED [Subcategory], [Product Name] : SUM([Line Total])})}</code>, which part is evaluated first?</p>
+<ul>
+<li>A. The outer FIXED on Subcategory</li>
+<li>B. The MAX aggregation</li>
+<li>C. The inner FIXED on Subcategory and Product Name</li>
+<li>D. Whatever is on the view's shelves</li>
+</ul>
+</li>
+<li>
+<p>True or false: <code>{FIXED [Store ID], YEAR([Order Date]) : SUM([Line Total])}</code> is invalid because a date part cannot be used as an LOD dimension.</p>
+</li>
+<li>
+<p><strong>[TDA]</strong> You show <code>AVG([Lines per Order])</code> where <code>Lines per Order = {FIXED [Order ID] : COUNT([Order Line ID])}</code> on an empty sheet and get 1.98 instead of the true average basket of 1.56. What is the cause?</p>
+<ul>
+<li>A. COUNT should be COUNTD</li>
+<li>B. The FIXED value repeats on every line, so AVG weights each order by its number of lines</li>
+<li>C. Tableau caps AVG at two decimals</li>
+<li>D. The extract is stale</li>
+</ul>
+</li>
+<li>
+<p>Which expression gives the correct average lines per order on a single-mark sheet?</p>
+<ul>
+<li>A. <code>AVG({FIXED [Order ID] : COUNT([Order Line ID])})</code></li>
+<li>B. <code>COUNT([Order Line ID]) / COUNTD([Order ID])</code></li>
+<li>C. <code>SUM([Lines per Order]) / COUNT([Order Line ID])</code></li>
+<li>D. <code>COUNTD([Order Line ID]) / COUNT([Order ID])</code></li>
+</ul>
+</li>
+<li>
+<p><strong>[TDA]</strong> A bar chart of Water Sports subcategories has a Region filter (not in context) set to Online. <code>SUM([Line Total]) / SUM({FIXED [Category] : SUM([Line Total])})</code> on the Kayaks bar reads 10.57%, while <code>SUM([Line Total]) / SUM({EXCLUDE [Subcategory] : SUM([Line Total])})</code> reads 24.73%. Why do they differ?</p>
+<ul>
+<li>A. EXCLUDE always returns a larger number than FIXED</li>
+<li>B. FIXED is evaluated before dimension filters, so its denominator is all Water Sports; EXCLUDE is evaluated after, so its denominator is online Water Sports only</li>
+<li>C. The FIXED expression is missing [Subcategory]</li>
+<li>D. The Region filter is being ignored by both; the difference is rounding</li>
+</ul>
+</li>
+<li>
+<p>Which single change makes the FIXED version in question 5 also read 24.73%?</p>
+<ul>
+<li>A. Replace SUM with ATTR</li>
+<li>B. Add Region to context (right-click the filter → Add to Context)</li>
+<li>C. Convert the filter to a measure filter</li>
+<li>D. Turn the bar chart into a text table</li>
+</ul>
+</li>
+<li>
+<p>True or false: a table calculation such as <code>RUNNING_SUM(SUM([Line Total]))</code> can be placed inside a FIXED expression.</p>
+</li>
+<li>
+<p><strong>[TDA]</strong> Lena wants each customer's lifetime revenue as a value she can bin into bands and also use as a filter. Which approach is required?</p>
+<ul>
+<li>A. A Percent of Total table calculation</li>
+<li>B. <code>{INCLUDE [Customer ID] : SUM([Line Total])}</code></li>
+<li>C. <code>{FIXED [Customer ID] : SUM([Line Total])}</code>, because only FIXED produces a row-level value</li>
+<li>D. <code>{EXCLUDE [Customer ID] : SUM([Line Total])}</code></li>
+</ul>
+</li>
+<li>
+<p>Which expression counts customers who ever bought Camping <em>and</em> ever bought Water Sports?</p>
+<ul>
+<li>A. Filter Category to Camping and Water Sports and use COUNTD([Customer ID])</li>
+<li>B. <code>COUNTD(IF [Category] = "Camping" AND [Category] = "Water Sports" THEN [Customer ID] END)</code></li>
+<li>C. <code>COUNTD(IF {FIXED [Customer ID] : SUM(IF [Category]="Camping" THEN 1 END)} &gt; 0 AND {FIXED [Customer ID] : SUM(IF [Category]="Water Sports" THEN 1 END)} &gt; 0 THEN [Customer ID] END)</code></li>
+<li>D. <code>{FIXED [Category] : COUNTD([Customer ID])}</code></li>
+</ul>
+</li>
+<li>
+<p><strong>[TDA]</strong> In the Module 1 model (Sales and Returns as base tables sharing Products, Stores, Customers and Dates; Targets at store × category × month), <code>{FIXED [Customer ID] : SUM([Target Revenue])}</code> returns the same value for every customer. What is happening?</p>
+<ul>
+<li>A. Targets has no relationship path to Customers, so the LOD is unrelated and returns one repeated value</li>
+<li>B. SUM must be replaced by AVG for target fields</li>
+<li>C. The LOD needs INCLUDE</li>
+<li>D. The Customer ID field is a string in one table and a number in the other</li>
+</ul>
+</li>
+<li>
+<p>True or false: a parameter can be referenced inside the braces of a FIXED expression, for example <code>{FIXED [Customer ID] : SUM(IF [Line Total] &gt;= [CLV Threshold] / 10 THEN 1 END)}</code>.</p>
+</li>
+<li>
+<p><strong>[TDA]</strong> Which statement about LOD performance is correct?</p>
+<ul>
+<li>A. INCLUDE and EXCLUDE are computed once and cached regardless of the view</li>
+<li>B. FIXED is computed once per distinct key as a sub-query and joined back; INCLUDE and EXCLUDE are re-queried when the view changes; extracts make all of them faster</li>
+<li>C. Nested LODs are free because Tableau merges them into one query</li>
+<li>D. A FIXED on Order Line ID is the cheapest LOD because the key is unique</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Tomás builds <code>Share Who Ever Returned = COUNTD(IF [Ever Returned] THEN [Customer ID] END) / COUNTD([Customer ID])</code> and gets 39.5%. You build the same calculation and get 41.7%. Both workbooks use the same data. Explain the most likely cause and which number answers "what share of our buyers has ever returned something". (2–3 sentences)</p>
+</li>
+<li>
+<p><strong>Scenario.</strong> Priya's dashboard shows each store's revenue as a percent of its region using <code>SUM([Line Total]) / SUM({FIXED [Region] : SUM([Line Total])})</code>. When she filters the dashboard to 2025, the percentages within each region no longer add up to 100%. Explain why and give two different fixes, one keeping FIXED and one changing the keyword. (3–4 sentences)</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>C</td>
+<td>The inner LOD is computed first at Subcategory × Product Name and attached to every row; the outer MAX then runs over those row-level values per subcategory.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>False</td>
+<td>Date parts such as <code>YEAR([Order Date])</code> are legal LOD dimensions; the result here is one value per store-year.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td>A FIXED result is repeated on each row of its key, so averaging across sales lines weights a four-line order four times (1.98 vs 1.56).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B</td>
+<td>Total lines divided by distinct orders: 169,502 / 108,695 = 1.56. A and C are row-weighted; D has the operands reversed.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>B</td>
+<td>Order of operations: context filters → FIXED → dimension filters → INCLUDE/EXCLUDE. The Region filter shrinks the EXCLUDE denominator ($8,479,866.43) but not the FIXED one ($19,838,886.94).</td>
+</tr>
+<tr>
+<td>6</td>
+<td>B</td>
+<td>A context filter is applied before FIXED, so the FIXED total becomes online Water Sports and both expressions agree.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>False</td>
+<td>Table calculations run last in the order of operations and cannot appear inside an LOD; an LOD can, however, be used inside a table calculation.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>C</td>
+<td>Only FIXED yields a row-level value usable as a dimension, bin or filter; INCLUDE/EXCLUDE results are aggregated by the view and table calcs cannot be filtered on in that way.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>C</td>
+<td>Each FIXED flag tests, per customer across all their rows, whether any line matched; AND-ing them gives customers who did both (8,513). A counts "either"; B can never be true on one row; D counts customers per category.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A</td>
+<td>Targets has no Customer ID and no path to Customers, so Tableau cannot split the measure by customer and returns the total ($57,267,737) for every key.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>True</td>
+<td>A parameter is a single constant at query time, so it is valid anywhere inside an LOD; changing it re-runs the LOD query.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>B</td>
+<td>FIXED is a one-time sub-query per key; INCLUDE/EXCLUDE depend on the view's level so they re-query; Hyper extracts materialise the sub-queries quickly. D is the most expensive key, not the cheapest.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>—</td>
+<td>Model answer: the two denominators use different copies of Customer ID. Tomás's <code>COUNTD([Customer ID])</code> comes from the Customers dimension table, which contributes all 24,000 customers including 1,274 who never bought (9,483 / 24,000 = 39.5%); yours comes from the Sales table and counts only buyers (9,483 / 22,726 = 41.7%). "Share of buyers" is 41.7%, so use the Sales table's field or state explicitly that the base is all customers.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>—</td>
+<td>Model answer: FIXED is evaluated before dimension filters, so the Region denominator stays all-years while the numerators are 2025 only, and the percentages fall short of 100%. Fix 1, keeping FIXED: make the Year filter a context filter so it runs before the LOD, or add <code>YEAR([Order Date])</code> to the FIXED dimension list. Fix 2, changing the keyword: use <code>{EXCLUDE [Store Name] : SUM([Line Total])}</code> as the denominator, which is evaluated after dimension filters and gives the region total for the filtered year. (A Percent of Total table calc computed along Store Name is a third valid option.)</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-03-lod-expressions-1/index.html">← L2 · 03 Level of Detail expressions I</a><a class="pn next" href="../module-05-advanced-table-calcs/index.html">L2 · 05 Advanced table calculations →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

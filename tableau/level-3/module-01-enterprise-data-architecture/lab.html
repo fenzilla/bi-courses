@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Enterprise data architecture · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li class="current"><a href="index.html">01 · Enterprise data architecture</a></li><li><a href="../module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 01</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-01-enterprise-data-architecture-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-1-meridian-sales-certified">Lab 1: Meridian Sales (Certified)</h1>
+<p><strong>Course:</strong> Tableau · Level 3 · Module 01<br />
+<strong>Time:</strong> 90 minutes (Part A ≈ 30 min, Part B ≈ 15 min, Part C ≈ 25 min, Part D ≈ 10 min, Part E ≈ 10 min)<br />
+<strong>Stakeholder request:</strong> Sam Kowalczyk, IT / Data Platform lead, asks: "Before three more analysts start building on the Sales model, make it a product: one certified published source everyone connects to, security enforced once above the data sources, a refresh that only loads what is new, and a page that tells me who owns it and what breaks if we change it."<br />
+<strong>You will build:</strong> the certified published data source <strong>Meridian Sales (Certified)</strong> in <code>Meridian Analytics/Prod</code> (curated names, 15 field comments, six folders, hidden technical fields, default properties, an incremental extract on Order Date), a verified incremental refresh that adds 20 November 2026 rows, a virtual connection <strong>Meridian DB - Retail</strong> with a regional <strong>data policy</strong> (or the data source filter fallback), a Catalog lineage and impact-analysis check, a data quality warning, and <code>data-source-spec.md</code>.<br />
+<strong>Start from:</strong> <code>Meridian-L2-Capstone.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L3-M01.twbx</code> (connected to the published source) plus <code>data-source-spec.md</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>Meridian-L2-Capstone.twbx</code>; <code>shared-data/data/L1-core/sales_monthly/</code> (the 58 files your Sales union reads); <code>shared-data/data/database/meridian.db</code>; <code>shared-data/data/L2-analyst/security_region_access.csv</code>; this module's <code>snippets/</code> folder (<code>new_rows_2026-11.csv</code>, <code>policy_condition.txt</code>, <code>field_comments.md</code>, <code>load_entitlements.py</code>, <code>data-source-spec-template.md</code>).</li>
+<li>A <strong>Tableau Cloud</strong> site where you are a site administrator (your Level 2 trial site is fine), with the project tree <code>Meridian Analytics</code> → <code>Dev</code>, <code>Prod</code> from Level 2 Module 11. If it is missing, create it now: <strong>Explore → New → Project</strong> <code>Meridian Analytics</code>, then inside it two projects <code>Dev</code> and <code>Prod</code>.</li>
+<li>Tableau Desktop 2025.x signed in to that site (<strong>Server → Sign In</strong>). Virtual connections need Desktop 2021.4 or later.</li>
+<li><strong>Data Management add-on</strong> (virtual connections, data policies, Catalog lineage and data quality warnings). Check: on the site, <strong>New</strong> shows <strong>Virtual Connection</strong>, and a data source page shows a <strong>Lineage</strong> tab. Without it, Part C uses the fallback and Part D uses the parts marked <em>core</em>.</li>
+<li>A database Tableau Cloud can reach, for the virtual connection (Part C). <code>meridian.db</code> is a SQLite file on your laptop and Tableau Cloud cannot open it directly. Options, best first: (1) a SQL endpoint your instructor provides; (2) your own PostgreSQL / MySQL / Snowflake trial, loaded with <code>snippets/load_entitlements.py --target &lt;url&gt;</code>; (3) Tableau Bridge with an ODBC/JDBC SQLite driver on your machine, if your site has a Bridge pool; (4) the fallback in C-alt.</li>
+<li>Fields this lab assumes in your <strong>Meridian Sales</strong> data source (names with spaces, from Level 2): <code>Order ID</code>, <code>Order Line ID</code>, <code>Order Date</code>, <code>Ship Date</code>, <code>Customer ID</code>, <code>Product ID</code>, <code>Store ID</code>, <code>Quantity</code>, <code>Unit Price</code>, <code>Discount</code>, <code>Line Total</code>, <code>Line Cost</code>, <code>Promo Code</code>; <code>Category</code>, <code>Subcategory</code>, <code>Brand</code>, <code>Product Name</code>; <code>Region</code>, <code>State</code>, <code>City</code>, <code>Store Name</code>; <code>Target Date</code>, <code>Target Revenue</code>; <code>Return ID</code>, <code>Return Date</code>, <code>Reason</code>, <code>Condition</code>, <code>Refund Amount</code>, <code>Return Quantity</code>; <code>Security Email</code>, <code>Security Region</code> and the data source filter <code>RLS Allowed</code>.</li>
+<li>Concepts from the lecture this lab exercises, in order: the product checklist and curation demo (slides "The product checklist for a published data source" and "Curating Meridian Sales in Desktop" → Part A), extract levers and incremental refresh ("Extract strategy: the levers and when to pull them", "Meridian numbers behind the strategy" → Parts A and B), virtual connections, data policies, the entitlement join and the Filter as User demo ("What a virtual connection gives you", "Building a virtual connection and a data policy", "The data policy condition", "Policy-table joins: making the All rows work", "Testing the policy as Catherine and Luis" → Part C), Catalog lineage, impact analysis, quality warnings and the certification workflow ("Catalog: lineage, impact analysis, quality warnings, certification", "The Meridian certification workflow" → Parts D and E), naming and lifecycle ("Naming conventions and project taxonomy", "Data source lifecycle: Dev → Prod → deprecation" → Part E).</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>Follow <code>tableau/level-3/starter/README.md</code> (about 30 minutes on top of the 20-minute Level 2 starter). It rebuilds the Level 2 model: Sales union, Products, Stores (with the cross-joined entitlement table), Customers, Dates, Returns, Targets with the Category bridge, Inventory, Employees, the <code>RLS Allowed</code> data source filter and the handful of calculations this lab mentions. Check 169,502 rows and $50,613,219.96 before you begin.</p>
+<hr />
+<h2 id="part-a-make-meridian-sales-a-product-and-publish-it-30-min">Part A: Make Meridian Sales a product and publish it (≈30 min)</h2>
+<h3 id="a1-save-rename-set-defaults-8-min">A1. Save, rename, set defaults (≈8 min)</h3>
+<ol>
+<li>Open <code>Meridian-L2-Capstone.twbx</code>. <strong>File → Save As</strong> → <code>Meridian-L3-M01.twbx</code>.</li>
+<li>Open any worksheet. In the Data pane, confirm the data source is <strong>Meridian Sales</strong> (local, extract icon). If it is already a published source from Level 2, right-click it → <strong>Create Local Copy</strong> and work on the copy.</li>
+<li>Rename for business readers (right-click field → <strong>Rename</strong>): <code>Line Cost</code> → <code>Cost</code>; <code>Quantity</code> → <code>Units</code>; <code>Target Revenue</code> → <code>Target</code>; <code>Refund Amount</code> → <code>Refund</code>; <code>Return Quantity</code> → <code>Units Returned</code>. Leave <code>Line Total</code> as it is for now: Part D renames it after an impact analysis.</li>
+<li>Default number formats (right-click field → <strong>Default Properties → Number Format</strong>): <code>Line Total</code>, <code>Cost</code>, <code>Unit Price</code>, <code>Target</code>, <code>Refund</code> → <strong>Currency (Custom)</strong>, 2 decimals. <code>Discount</code> → <strong>Percentage</strong>, 2 decimals. <code>Units</code>, <code>Units Returned</code> → <strong>Number (Custom)</strong>, 0 decimals, thousands separator.</li>
+<li>Default aggregations (<strong>Default Properties → Aggregation</strong>): <code>Unit Price</code> → <strong>Average</strong>; <code>Discount</code> → <strong>Average</strong>; <code>Square Feet</code> → <strong>Sum</strong>. Everything else stays <strong>Sum</strong>.</li>
+<li>Default properties on the three Level 1 calculations: <code>Gross Margin</code> → Currency 2 dp; <code>Margin %</code> → Percentage 2 dp; <code>Average Order Value</code> → Currency 2 dp (they should already be set; check).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Default Properties → Number Format dialog for Line Total set to Currency (Custom), 2 decimal places.</em></p>
+</blockquote>
+<h3 id="a2-comments-on-15-key-fields-6-min">A2. Comments on 15 key fields (≈6 min)</h3>
+<ol start="7">
+<li>Open <code>snippets/field_comments.md</code>. For each of the 15 fields, right-click the field → <strong>Default Properties → Comment…</strong>, paste the comment, <strong>OK</strong>. (Use the current names: <code>Cost</code>, <code>Units</code>, <code>Target</code>, <code>Refund</code>.)</li>
+<li>Hover <code>Line Total</code> in the Data pane. The comment appears as a tooltip. That tooltip is what every Creator on the site will see.</li>
+</ol>
+<h3 id="a3-folders-5-min">A3. Folders (≈5 min)</h3>
+<ol start="9">
+<li>Click the ▼ at the top of the Data pane (next to the search box) → <strong>Group by Folder</strong>. If the option is missing, see <em>Troubleshooting</em>.</li>
+<li>Right-click any field → <strong>Folders → Create Folder…</strong> → <code>Keys</code>. Repeat for <code>Dates</code>, <code>Money</code>, <code>Geography</code>, <code>Returns</code>, <code>Targets</code>.</li>
+<li>Drag fields into folders:<ul>
+<li><strong>Keys:</strong> <code>Order ID</code>, <code>Order Line ID</code>, <code>Customer ID</code>, <code>Product ID</code>, <code>Store ID</code>, <code>Return ID</code>, <code>Employee ID</code></li>
+<li><strong>Dates:</strong> <code>Order Date</code>, <code>Ship Date</code>, <code>Return Date</code>, <code>Target Date</code>, <code>Snapshot Date</code>, <code>Date</code>, <code>Year</code>, <code>Quarter</code>, <code>Year Quarter</code>, <code>Month Name</code>, <code>Month Short</code>, <code>Year Month</code>, <code>Day Name</code>, <code>Is Weekend</code>, <code>Fiscal Year</code>, <code>Fiscal Quarter</code></li>
+<li><strong>Money:</strong> <code>Line Total</code>, <code>Cost</code>, <code>Unit Price</code>, <code>Discount</code>, <code>Units</code>, <code>Gross Margin</code>, <code>Margin %</code>, <code>Average Order Value</code></li>
+<li><strong>Geography:</strong> <code>Region</code>, <code>State</code>, <code>City</code>, <code>Country</code>, <code>Store Name</code>, <code>Channel</code>, <code>Format</code>, <code>Latitude</code>, <code>Longitude</code></li>
+<li><strong>Returns:</strong> <code>Reason</code>, <code>Condition</code>, <code>Refund</code>, <code>Units Returned</code></li>
+<li><strong>Targets:</strong> <code>Target</code>, <code>Category (Category)</code> (the bridge table's field), <code>Month</code><br />
+Leave product and customer attributes in their tables' default grouping or add folders <code>Products</code> and <code>Customers</code> if you have time.</li>
+</ul>
+</li>
+</ol>
+<h3 id="a4-hide-technical-fields-3-min">A4. Hide technical fields (≈3 min)</h3>
+<ol start="12">
+<li>Right-click each of these → <strong>Hide</strong>: <code>Path</code>, <code>Table Name</code> (from the union), <code>Security Email</code>, <code>Security Region</code> (the RLS data source filter keeps working on hidden fields), <code>Date Key</code>, <code>Month Number</code>, <code>Day Of Week</code>, <code>Manager Employee ID</code>, <code>Weight_g</code>, <code>Manager ID</code>. Do <strong>not</strong> use <em>Hide All Unused Fields</em>: a published product must keep fields that future workbooks will need.</li>
+<li>Check the Data pane menu ▼ → <strong>Show Hidden Fields</strong> is unticked so you see what an author sees.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A4:</strong> On a scratch sheet, <code>COUNT(Order Line ID)</code> = <strong>169,502</strong> and <code>SUM(Line Total)</code> = <strong>$50,613,219.96</strong> (format now shows the currency). The Data pane shows six folders; hovering <code>Line Total</code> shows its comment; <code>Path</code> and <code>Security Email</code> are not listed.</p>
+</blockquote>
+<h3 id="a5-incremental-extract-on-order-date-4-min">A5. Incremental extract on Order Date (≈4 min)</h3>
+<ol start="14">
+<li>Go to the <strong>Data Source</strong> tab. Top right, make sure <strong>Extract</strong> is selected, then click <strong>Edit</strong> next to it.</li>
+<li>In the Extract Data dialog: <strong>Data Storage</strong> = <strong>Logical Tables</strong> (incremental refresh and extract filters need this). Leave <strong>Aggregation</strong> unticked and <strong>Number of Rows: All rows</strong>.</li>
+<li>
+<p>Tick <strong>Incremental refresh</strong>. <strong>Table:</strong> <code>Sales</code>. <strong>Identify new rows using column:</strong> <code>Order Date</code>. This is the "new-rows column": Tableau remembers the maximum Order Date in the extract (2026-10-31) and on the next incremental refresh appends only rows with a later date.<br />
+    Why <code>Order Date</code> and not <code>Order Line ID</code>? The column must be one Tableau can compare with "greater than" reliably; a date is, a text key like <code>SO-208696-1</code> is not safe. Caveat for the spec: a row that arrives later with an <em>older</em> Order Date is never picked up by an incremental refresh, which is why the product also gets a monthly full refresh.</p>
+</li>
+<li>
+<p><strong>OK</strong>. If Tableau asks to create the extract now, let it. Click a worksheet tab to trigger the extract creation if needed.</p>
+</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Extract Data dialog with Logical Tables, Incremental refresh ticked, Table Sales, column Order Date.</em></p>
+</blockquote>
+<h3 id="a6-publish-to-prod-and-certify-4-min">A6. Publish to Prod and certify (≈4 min)</h3>
+<ol start="18">
+<li>
+<p><strong>Server → Publish Data Source → Meridian Sales</strong>. Project: <strong>Meridian Analytics / Prod</strong>. Name: <code>Meridian Sales (Certified)</code>. Description:<br />
+    <pre class="highlight"><code class="language-text">Meridian order-line sales 2022-01-01 onward with Products, Stores, Customers, Dates,
+Returns, Targets (store x category x month), Inventory snapshots and Employees.
+Grain: one row per order line (169,502 at 2026-10-31). Revenue = SUM(Line Total).
+Row-level security by region (entitlement table). Incremental extract on Order Date.
+Owner: &lt;your name&gt;. Spec: data-source-spec.md in the Meridian Analytics repo.</code></pre><br />
+    Tags: <code>sales</code>, <code>certified</code>, <code>level3</code>. Tick <strong>Update workbook to use the published data source</strong>. <strong>Publish</strong>.</p>
+</li>
+<li>
+<p>The site opens the data source page. Check <strong>About</strong>: the description is there; <strong>Connections</strong> lists your files; the <strong>Extract Refreshes</strong> tab exists but, because the extract is built from files on your laptop, the site will tell you it cannot schedule a refresh without Bridge. That is expected; Part B refreshes from Desktop.</p>
+</li>
+<li>
+<p>Certify: on the data source page, <strong>Actions (…) → Data Labels → Certification</strong> (older sites: <strong>… → Certify</strong>). Tick <strong>Certified</strong> and write the note:<br />
+    <pre class="highlight"><code class="language-text">Certified by Analytics on &lt;date&gt;. Criteria: row count 169,502 and revenue $50,613,219.96 match
+REFERENCE_NUMBERS; 15 key fields commented; six folders; technical fields hidden; RLS tested as 7 users;
+incremental refresh on Order Date verified. Contact: &lt;your email&gt;.</code></pre></p>
+</li>
+<li>
+<p>Back in Desktop, the Data pane now shows <strong>Meridian Sales (Certified)</strong> with the published (server) icon, and your sheets still render. The editable copy of the product now lives on the site: whenever you need to change it (Parts B and D) you <strong>Download</strong> the <code>.tdsx</code> from the data source page, edit it in Desktop and republish. <strong>File → Save</strong>.</p>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A6:</strong> On the site, <code>Meridian Analytics / Prod</code> lists <strong>Meridian Sales (Certified)</strong> with the green certified badge; <strong>Connect to Data → Tableau Server</strong> in Desktop lists it first with the badge; the description shows in the connect dialog. In the workbook, <code>SUM(Line Total)</code> still reads <strong>$50,613,219.96</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="part-b-verify-incremental-refresh-with-20-november-rows-15-min">Part B: Verify incremental refresh with 20 November rows (≈15 min)</h2>
+<p>The site cannot refresh a file-based extract on a schedule without Bridge, so you verify the behaviour in Desktop and republish. The logic (new rows identified by Order Date) is identical to what a scheduled refresh runs.</p>
+<ol start="22">
+<li>Copy <code>snippets/new_rows_2026-11.csv</code> into <code>shared-data/data/L1-core/sales_monthly/</code> and rename the copy <strong><code>sales_2026-11.csv</code></strong> so it matches the union's wildcard <code>sales_*.csv</code>. Do not edit the file. It holds <strong>20 order lines, 14 orders, dated 2026-11-03 to 2026-11-29</strong>, all with valid Customer, Product and Store keys, revenue <strong>$12,602.67</strong>, cost $6,048.24, 33 units.</li>
+<li>On the site, open <strong>Meridian Sales (Certified)</strong> → <strong>Actions (…) → Download</strong>. Save <code>Meridian Sales (Certified).tdsx</code> into your lab folder and double-click it: Desktop opens it as a new workbook connected to your files.</li>
+<li>In that workbook: <strong>Data → Meridian Sales (Certified) → Extract → Refresh (Incremental)</strong>. Watch the progress dialog: it reads the union, filters Order Date &gt; 2026-10-31 and appends.</li>
+<li><strong>Data → Meridian Sales (Certified) → Extract → History…</strong>. The last entry is an <strong>Incremental</strong> refresh with <strong>20 rows added</strong>. Close.</li>
+<li>Scratch sheet: <code>COUNT(Order Line ID)</code> and <code>SUM(Line Total)</code>. Then drag <code>Order Date</code> to Filters → <strong>Month / Year → November 2026</strong> and read the Nov figures.</li>
+<li>Republish: <strong>Server → Publish Data Source</strong> → same project <code>Prod</code>, same name <code>Meridian Sales (Certified)</code>. Tableau warns the name exists; choose to <strong>overwrite</strong>. This creates revision 2 and keeps the certification badge (check it; re-certify if your site clears it).</li>
+<li>Back in <code>Meridian-L3-M01.twbx</code>: <strong>Data → Meridian Sales (Certified) → Refresh</strong>. Numbers update.</li>
+<li>On the site: data source page → <strong>Actions (…) → Revision History</strong>. Two revisions. (Stretch goal 3 restores revision 1.)</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B:</strong> <code>COUNT(Order Line ID)</code> = <strong>169,522</strong> (169,502 + 20); <code>SUM(Line Total)</code> = <strong>$50,625,822.63</strong> (50,613,219.96 + 12,602.67); <code>COUNTD(Order ID)</code> = <strong>108,709</strong>. Filtered to November 2026: <strong>20 lines, 14 orders, $12,602.67</strong>, <code>SUM(Cost)</code> <strong>$6,048.24</strong>, <code>SUM(Units)</code> <strong>33</strong>. By region, Nov 2026: West $1,609.94 · Mountain $2,449.93 · Central $2,173.47 · East $1,462.93 · Online $4,906.40.</p>
+</blockquote>
+<p>Method for these values: pandas over <code>new_rows_2026-11.csv</code>, LineTotal = round(Quantity × UnitPrice × (1 − Discount), 2), joined to <code>stores.csv</code> for Region; added to the REFERENCE_NUMBERS grand totals.</p>
+<hr />
+<h2 id="part-c-virtual-connection-with-a-regional-data-policy-25-min">Part C: Virtual connection with a regional data policy (≈25 min)</h2>
+<p><strong>Needs Data Management and a reachable database.</strong> If you have neither, do <strong>C-alt</strong> instead (≈10 min) and come back to C when you can.</p>
+<h3 id="c1-users-and-the-entitlement-table-5-min">C1. Users and the entitlement table (≈5 min)</h3>
+<ol start="30">
+<li>Site: <strong>Users → Add Users → Enter email addresses</strong>. Add the seven people from <code>security_region_access.csv</code> as <strong>Viewer</strong> if they are not there from Level 2: <code>catherine.king@</code>, <code>kari.anderson@</code>, <code>stacie.ross@</code>, <code>luis.brown@</code>, <code>benjamin.garcia@</code>, <code>marcus.oyelaran@</code>, <code>dana.whitfield@</code> (all <code>…@meridianoutfitters.example</code>). They never need to sign in; <strong>Filter as User</strong> only needs them to exist. Usernames on Tableau Cloud are the emails, which is what <code>USERNAME()</code> returns.</li>
+<li>Put the entitlement table in the database. From the repo root, with a <strong>copy</strong> of <code>meridian.db</code> in a working folder:<br />
+    <pre class="highlight"><code class="language-bash">cp shared-data/data/database/meridian.db work/meridian.db
+python3 tableau/level-3/module-01-enterprise-data-architecture/snippets/load_entitlements.py --db work/meridian.db
+# and, if you are using your own SQL database for the virtual connection:
+python3 tableau/level-3/module-01-enterprise-data-architecture/snippets/load_entitlements.py --db work/meridian.db --target postgresql://user:password@host/meridian</code></pre><br />
+    The script prints <code>SecurityRegionAccess loaded: 7 rows</code> and <code>vw_SalesDetail: 169,502 rows, revenue 50,613,219.96</code>. With <code>--target</code> it copies five tables: <strong>Sales</strong> (the view <code>vw_SalesDetail</code>, which carries <code>Region</code>, <code>Category</code>, <code>Subcategory</code>, <code>Brand</code>, <code>Channel</code>), <strong>Stores</strong>, <strong>Products</strong>, <strong>Dates</strong>, <strong>SecurityRegionAccess</strong>. The view matters: a data policy needs a column to map in <em>every</em> protected table, and the raw <code>Sales</code> table has <code>StoreID</code> but no <code>Region</code>.</li>
+</ol>
+<h3 id="c2-create-the-virtual-connection-6-min">C2. Create the virtual connection (≈6 min)</h3>
+<ol start="32">
+<li>Site: <strong>New → Virtual Connection</strong>. Choose your connector (PostgreSQL, MySQL, Snowflake, or the ODBC/JDBC connector routed through Bridge). Enter the server, database and the <strong>service account</strong> credentials. These credentials are stored in the connection and never shown to analysts. <strong>Sign In</strong>.</li>
+<li>In the editor's <strong>Tables</strong> tab, tick <strong>Sales</strong> (or <code>vw_SalesDetail</code> if you connected to the SQLite copy), <strong>Stores</strong>, <strong>Products</strong>, <strong>Dates</strong>, <strong>SecurityRegionAccess</strong>. Leave each as <strong>Live</strong> for now (the editor also offers <strong>Extract</strong> per table with a schedule; that is the "extract once" option from the lecture).</li>
+<li>For <strong>SecurityRegionAccess</strong>, switch its <strong>Visible</strong> setting off, so no analyst can build on the entitlement table.</li>
+<li>Name the connection <code>Meridian DB - Retail</code> (top left).</li>
+</ol>
+<h3 id="c3-the-data-policy-8-min">C3. The data policy (≈8 min)</h3>
+<ol start="36">
+<li>Open the <strong>Data Policies</strong> tab → <strong>New policy</strong> (the + button). Name it <code>Regional access</code>.</li>
+<li><strong>Add tables to the policy</strong>: tick <strong>Sales</strong> and <strong>Stores</strong>. A table left out of every policy is served unfiltered, so the fact table must be here, not only Stores.</li>
+<li><strong>Add entitlement table</strong> → <strong>SecurityRegionAccess</strong>.</li>
+<li><strong>Policy columns</strong>: drag the <code>Region</code> column from <strong>Sales</strong> into the policy column area and name the policy column <code>Store Region</code>. Then map <strong>Stores → Region</strong> to the same policy column <code>Store Region</code>. (A policy column is one name that points at a column in each protected table; the condition refers to the name.)</li>
+<li>
+<p>In <strong>Policy Condition</strong>, paste the first condition from <code>snippets/policy_condition.txt</code>, exactly:<br />
+    <pre class="highlight"><code class="language-text">USERNAME() = [Email] AND ([Region] = [Store Region] OR [Region] = "All")</code></pre><br />
+<code>[Email]</code> and <code>[Region]</code> are columns of the entitlement table; <code>[Store Region]</code> is the policy column. The <code>OR</code> clause is what makes Dana's and Marcus's <code>All</code> rows work without a join you have to write.</p>
+</li>
+<li>
+<p>Read the preview the editor shows for the policy table. Then <strong>Publish</strong> (top right) → project <strong>Meridian Analytics / Prod</strong> → <strong>Publish</strong>.</p>
+</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the data policy editor with Sales and Stores under the policy, SecurityRegionAccess as entitlement table, policy column Store Region mapped twice, and the condition in the box.</em></p>
+</blockquote>
+<h3 id="c4-test-with-filter-as-user-6-min">C4. Test with Filter as User (≈6 min)</h3>
+<ol start="42">
+<li>Desktop, new workbook: <strong>Connect → To a Server → Tableau Server</strong>, sign in, open the <strong>Virtual Connections</strong> list (or search), choose <strong>Meridian DB - Retail</strong>. Drag <strong>Sales</strong> to the canvas. Drag <strong>Stores</strong> onto it and relate on <strong>Store ID = Store ID</strong>; <strong>Products</strong> on <strong>Product ID</strong>; <strong>Dates</strong> on <strong>Order Date = Date</strong>. Rename the data source <code>Meridian Sales (VC)</code>.</li>
+<li>Sheet: <code>Region</code> (from Stores) on <strong>Rows</strong>, <code>SUM(Line Total)</code> on <strong>Text</strong>; add a Grand Total (<strong>Analysis → Totals → Show Column Grand Totals</strong>). As yourself you see five regions and <strong>$50,613,219.96</strong> (your own email is not in the entitlement table; a site administrator is not restricted by data policies, which is itself worth noting in the spec).</li>
+<li>Status bar (bottom right) → <strong>Filter as User</strong> → <code>catherine.king@meridianoutfitters.example</code>. Only <strong>West</strong> remains.</li>
+<li>Switch to <code>luis.brown@meridianoutfitters.example</code>. Only <strong>East</strong>.</li>
+<li>Switch to <code>marcus.oyelaran@meridianoutfitters.example</code>: all five regions. Then <strong>Filter as User → (none)</strong>.</li>
+<li>Publish this data source too: <strong>Server → Publish Data Source → Meridian Sales (VC)</strong> → <code>Meridian Analytics / Prod</code>, description "Live on virtual connection Meridian DB - Retail; row-level security by data policy Regional access. Not certified: database copy for Part C, no Returns/Targets." Keep this workbook as <code>Meridian-L3-M01-VC.twbx</code> (optional).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> With <strong>Filter as User</strong> = Catherine King: one row, <strong>West $9,223,765.26</strong>. Luis Brown: one row, <strong>East $8,720,854.58</strong>. Marcus Oyelaran: five rows, grand total <strong>$50,613,219.96</strong>. (The database copy has no November rows, so these are the REFERENCE_NUMBERS values exactly.) Full table for the spec: Kari Anderson <strong>Mountain $4,652,022.13</strong>; Stacie Ross <strong>Central $6,130,369.16</strong>; Benjamin Garcia <strong>Online $21,886,208.83</strong>; Dana Whitfield all <strong>$50,613,219.96</strong>.</p>
+</blockquote>
+<h3 id="c-alt-fallback-without-data-management-the-same-rule-as-a-data-source-filter-10-min">C-alt. Fallback without Data Management: the same rule as a data source filter (≈10 min)</h3>
+<p>Your <strong>Meridian Sales (Certified)</strong> source already carries the Level 2 rule. Verify it and document it as the enforcement point.</p>
+<ul>
+<li>
+<p>In <code>Meridian-L3-M01.twbx</code>, Data pane → right-click <strong>Meridian Sales (Certified)</strong> → <strong>Create Local Copy</strong> (so you can see the filter). <strong>Data Source</strong> tab → <strong>Filters: Edit</strong> shows <code>RLS Allowed</code> = True. The calculation (second block in <code>snippets/policy_condition.txt</code>):<br />
+    <pre class="highlight"><code class="language-text">// RLS Allowed
+USERNAME() = [Security Email]
+AND ([Security Region] = [Region] OR [Security Region] = "All")</code></pre></p>
+</li>
+<li>
+<p>Delete the local copy again (right-click → <strong>Close</strong>) and build the same Region × <code>SUM(Line Total)</code> sheet on the published source. <strong>Filter as User</strong> as Catherine, Luis and Marcus.</p>
+</li>
+<li>Expected values <strong>after Part B</strong> (the certified source now includes the 20 November rows): Catherine King <strong>West $9,225,375.20</strong>; Luis Brown <strong>East $8,722,317.51</strong>; Kari Anderson <strong>Mountain $4,654,472.06</strong>; Stacie Ross <strong>Central $6,132,542.63</strong>; Benjamin Garcia <strong>Online $21,891,115.23</strong>; Marcus and Dana <strong>$50,625,822.63</strong>.</li>
+<li>Difference to note in the spec: this rule protects one published data source; a data policy would protect every data source built on the connection.</li>
+</ul>
+<hr />
+<h2 id="part-d-catalog-lineage-impact-analysis-quality-warning-10-min">Part D: Catalog: lineage, impact analysis, quality warning (≈10 min)</h2>
+<p><em>Lineage and data quality warnings need Data Management (Catalog). Steps marked <strong>core</strong> work on every site.</em></p>
+<ol start="48">
+<li><strong>core</strong> Publish the workbook so it appears downstream: in <code>Meridian-L3-M01.twbx</code>, <strong>Server → Publish Workbook</strong> → project <code>Meridian Analytics / Dev</code>, name <code>Meridian L3 M01</code>, <strong>Show sheets as tabs</strong> ticked, <strong>Publish</strong>.</li>
+<li><strong>core</strong> Site → <code>Prod</code> → <strong>Meridian Sales (Certified)</strong> → <strong>Connected Workbooks</strong> tab: <code>Meridian L3 M01</code> is listed. This is impact analysis without Catalog: direct dependants only.</li>
+<li><strong>Lineage</strong> tab. Read the chain left to right: the <strong>files</strong> (or database and tables) → the data source → <strong>Workbooks (1)</strong> → <strong>Sheets (n)</strong> → <strong>Owners (1)</strong>. Click <strong>Workbooks</strong> to see <code>Meridian L3 M01</code>; click <strong>Fields</strong> and find <code>Line Total</code>.</li>
+<li>Impact analysis for the rename: with <code>Line Total</code> selected, the right pane shows the sheets and workbooks that use it. Note the count for the spec. The <strong>Email owners</strong> action is where you would notify authors; you are the only owner, so skip sending.</li>
+<li>Make the change as a release: open the downloaded <code>Meridian Sales (Certified).tdsx</code> workbook from Part B, rename <code>Line Total</code> → <code>Revenue</code>, update its comment (first line of comment 1 in <code>field_comments.md</code> already says "Renamed Revenue from revision 2"), <strong>Server → Publish Data Source</strong> → overwrite. In <code>Meridian-L3-M01.twbx</code>, <strong>Data → Refresh</strong>: the field now shows as <code>Revenue</code>. Tableau renames change the field's caption, not its internal name, so connected sheets keep working; a <em>removed</em> or <em>hidden</em> field is what breaks dependants with a red exclamation mark. The impact analysis is still the habit: titles, tooltips and people's vocabulary still say Line Total.</li>
+<li>Data quality warning: data source page → <strong>Actions (…) → Data Labels → Data Quality Warning</strong> (older sites: <strong>… → Quality Warning</strong>). Type <strong>Warning</strong>, message <code>Nov 2026 partial: 20 test rows loaded on &lt;date&gt;; month not complete.</code> Tick <strong>Enable high visibility</strong>. <strong>Save</strong>.</li>
+<li>Observe where it surfaces: (a) the yellow warning icon on the data source in the Prod list and on its page; (b) in Desktop, <strong>Connect → Tableau Server</strong>: the warning icon next to the source; (c) open <code>Meridian L3 M01</code> on the site → any view → toolbar <strong>Data Details</strong>: the warning appears at the top of the pane, and in high-visibility mode a banner shows when the view opens.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> Lineage shows <strong>1 workbook</strong>, your sheet count, <strong>1 owner</strong> under the certified source; <code>Line Total</code>/<code>Revenue</code> is used by at least the sheets you built; the quality warning is visible in <strong>Data Details</strong> on the published view and in Desktop's connect list. The site's revision history for the source shows <strong>3 revisions</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="part-e-write-the-product-spec-10-min">Part E: Write the product spec (≈10 min)</h2>
+<ol start="55">
+<li>Copy <code>snippets/data-source-spec-template.md</code> to your lab folder as <code>data-source-spec.md</code>.</li>
+<li>Fill every section. Minimums: owner and backup; the grain table with Sales <strong>169,522</strong> (after Part B) and the other logical tables; refresh = incremental on <code>Order Date</code>, full on the first Sunday of the month, runs from Desktop until Bridge is available; the six folders and the hidden fields list; default properties; security = data policy <code>Regional access</code> on <code>Meridian DB - Retail</code> (or the <code>RLS Allowed</code> data source filter) with the test table from Checkpoint C / C-alt; certification criteria ticked; known issues: <em>Nov 2026 partial (20 test rows)</em>, <em>incremental refresh misses late rows with older Order Date</em>, <em>site administrators are not filtered by the policy</em>, <em>Targets have no product grain; Inventory is semi-additive</em>; change log revisions 1–3.</li>
+<li>Paste the Identity and Refresh sections into the site description if they fit (<strong>About → Edit</strong>).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> <code>data-source-spec.md</code> has no empty section; the test table lists seven users with expected and observed values.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save <code>Meridian-L3-M01.twbx</code>. It is connected to <strong>Meridian Sales (Certified)</strong>; Module 3 opens it (Module 2 is a Prep lab that starts from the Level 2 flow <code>Meridian-L2-M02.tfl</code>).</li>
+<li>Put the shared data back: delete <code>sales_2026-11.csv</code> from <code>sales_monthly/</code>, run <strong>Extract → Refresh (Full)</strong> on the downloaded <code>.tdsx</code> and republish (revision 4, back to 169,502 rows and $50,613,219.96 so the product matches REFERENCE_NUMBERS), then remove the quality warning. In the same revision 4, restore the Level 2 captions that every later lab writes: <code>Revenue</code> → <code>Line Total</code>, <code>Cost</code> → <code>Line Cost</code>, <code>Target</code> → <code>Target Revenue</code> (keep the comments; <code>Units</code>, <code>Refund</code> and <code>Units Returned</code> may stay renamed, but Modules 3–10 and <code>REFERENCE_NUMBERS.md</code> write <code>[Line Total]</code>, <code>[Line Cost]</code> and <code>[Target Revenue]</code>). The rename-as-a-release in Part D was the lesson; the product keeps the names the rest of the course uses. Record all of it in the change log.</li>
+<li>What you built: a certified, documented published data source with an incremental extract; a verified incremental refresh (+20 rows, +$12,602.67); a virtual connection with a data policy (or its fallback) tested as regional managers; a lineage and impact-analysis check; a one-page product spec.</li>
+<li>What's next: Module 2 moves upstream to Prep Conductor, flow parameters and incremental flows, and publishes a <code>.hyper</code> with the Hyper API; it starts from the Level 2 flow and publishes <em>Meridian Sales (Clean)</em> and <em>Meridian Customers (RFM)</em> into <code>Prod</code> beside the certified source. Module 3 reopens <code>Meridian-L3-M01.twbx</code>.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Aggregated executive extract.</strong> From the downloaded <code>.tdsx</code>, <strong>Extract → Edit → Aggregate data for visible dimensions</strong> with only <code>Store ID</code>, <code>Store Name</code>, <code>Region</code> and <code>MONTH(Order Date)</code> used on a sheet; publish as <code>Meridian Sales (Store Month)</code> to <code>Prod</code>. — <em>Answer:</em> <strong>2,214</strong> rows (40 stores × months with sales; Level 2 Module 10 value); <code>SUM(Line Total)</code> still <strong>$50,613,219.96</strong> (or $50,625,822.63 while the November file is in place).</li>
+<li><strong>Group-based policy.</strong> Create site groups <code>Meridian West</code>, <code>Meridian East</code>, <code>Meridian Central</code>, <code>Meridian Mountain</code>, <code>Meridian Online</code>, <code>Meridian All</code>; add the managers; replace the policy condition with the third block in <code>policy_condition.txt</code>. — <em>Answer:</em> <code>ISMEMBEROF("Meridian All") OR ISMEMBEROF("Meridian " + [Store Region])</code>; Catherine (in Meridian West) still sees <strong>$9,223,765.26</strong>; no entitlement table is needed, but every new region means a new group.</li>
+<li><strong>Roll back.</strong> Site → data source → <strong>Revision History</strong> → preview revision 1 → <strong>Restore</strong>. — <em>Answer:</em> <code>COUNT(Order Line ID)</code> returns to <strong>169,502</strong>; the restore itself becomes the newest revision, so nothing is lost; restore the latest again afterwards.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Incremental refresh</strong> is greyed out in the Extract Data dialog</td>
+<td>Data Storage is Physical Tables, or Aggregation / Top N is ticked</td>
+<td>Choose <strong>Logical Tables</strong>, untick aggregation and row limits, then tick Incremental refresh</td>
+</tr>
+<tr>
+<td>Refresh (Incremental) adds <strong>0 rows</strong></td>
+<td>The new file is not named <code>sales_*.csv</code>, is outside <code>sales_monthly/</code>, or its dates are not later than 2026-10-31</td>
+<td>Check the file name and folder; the wildcard union only sees matching names; run <strong>Extract → History</strong> to confirm</td>
+</tr>
+<tr>
+<td><strong>Filter as User</strong> is missing from the status bar</td>
+<td>Desktop is not signed in to the site, or the data source is not connected through the site</td>
+<td><strong>Server → Sign In</strong>; for the VC test, connect via <strong>Tableau Server → Virtual Connections</strong></td>
+</tr>
+<tr>
+<td>Filter as User lists no managers</td>
+<td>They are not users on the site</td>
+<td><strong>Users → Add Users</strong> with the exact emails from <code>security_region_access.csv</code></td>
+</tr>
+<tr>
+<td>Cannot find <strong>Certification</strong> or the badge does not appear</td>
+<td>You are not a project leader / administrator on <code>Prod</code>, or the menu is under a different label on your release</td>
+<td>Make yourself project leader on <code>Meridian Analytics</code>; look under <strong>Data Labels</strong></td>
+</tr>
+<tr>
+<td><strong>Group by Folder</strong> is not offered in the Data pane menu</td>
+<td>Some multi-table (relationship) sources show fields by table only</td>
+<td>Document the intended folders in the spec and put folder names in field comments; create the folders when you publish a single-table or aggregated extract</td>
+</tr>
+<tr>
+<td><strong>New → Virtual Connection</strong> is missing, or the connector is not listed</td>
+<td>No Data Management add-on, or the database type is not supported for virtual connections / needs Bridge</td>
+<td>Use <strong>C-alt</strong>; or load the tables into a supported cloud database with <code>load_entitlements.py --target</code></td>
+</tr>
+<tr>
+<td>Policy column cannot be mapped to <strong>Sales</strong></td>
+<td>You exposed the raw <code>Sales</code> table, which has no <code>Region</code> column</td>
+<td>Expose <code>vw_SalesDetail</code> (named Sales by the loader script) or switch to a <code>Store ID</code> policy column with a store-grain entitlement table</td>
+</tr>
+<tr>
+<td>Regional manager sees <strong>all</strong> regions in the VC test</td>
+<td>Sales is not in the policy, or the entitlement email differs from the site username (case, domain)</td>
+<td>Add Sales to the policy's tables; compare the Users page email with the entitlement row</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-text">// Part C, data policy condition (virtual connection editor)
+USERNAME() = [Email] AND ([Region] = [Store Region] OR [Region] = "All")
+
+// Part C-alt, data source filter calculation on the published source (from Level 2)
+// RLS Allowed
+USERNAME() = [Security Email]
+AND ([Security Region] = [Region] OR [Security Region] = "All")
+
+// Stretch 2, group-based policy condition
+ISMEMBEROF("Meridian All") OR ISMEMBEROF("Meridian " + [Store Region])
+
+// Reference calculations already in the source (Level 1), with default formats
+// Gross Margin          SUM([Line Total]) - SUM([Cost])          Currency 2 dp
+// Margin %              [Gross Margin] / SUM([Line Total])       Percentage 2 dp
+// Average Order Value   SUM([Line Total]) / COUNTD([Order ID])   Currency 2 dp</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A4</td>
+<td>169,502 lines · $50,613,219.96 · six folders · comment tooltip on Line Total · Path and Security Email hidden</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>Certified badge on <code>Meridian Sales (Certified)</code> in <code>Meridian Analytics/Prod</code>; listed first in Desktop's connect dialog</td>
+</tr>
+<tr>
+<td>B</td>
+<td>169,522 lines · $50,625,822.63 · 108,709 orders · Nov 2026: 20 lines, 14 orders, $12,602.67, cost $6,048.24, 33 units · Extract History: Incremental, 20 rows added</td>
+</tr>
+<tr>
+<td>C (virtual connection, database copy without Nov rows)</td>
+<td>Catherine King West $9,223,765.26 · Luis Brown East $8,720,854.58 · Kari Anderson Mountain $4,652,022.13 · Stacie Ross Central $6,130,369.16 · Benjamin Garcia Online $21,886,208.83 · Marcus / Dana $50,613,219.96</td>
+</tr>
+<tr>
+<td>C-alt (published source after Part B)</td>
+<td>Catherine $9,225,375.20 · Luis $8,722,317.51 · Kari $4,654,472.06 · Stacie $6,132,542.63 · Benjamin $21,891,115.23 · Marcus / Dana $50,625,822.63</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Lineage: 1 workbook, 1 owner; warning visible in Data Details and Desktop connect list; 3 revisions</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Spec complete; 7-user test table filled</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>2,214 Store × Month rows</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../../level-2/module-12-capstone/index.html">← L2 · 12 Level 2 capstone — Meridian Executive Analytics</a><a class="pn next" href="../module-02-advanced-prep/index.html">L3 · 02 Advanced Prep and automation →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

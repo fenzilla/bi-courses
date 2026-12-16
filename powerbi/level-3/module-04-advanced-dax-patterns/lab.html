@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: DAX VII — advanced patterns · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li class="current"><a href="index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 04</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-04-advanced-dax-patterns-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-04-lenas-and-tomass-advanced-patterns-pack">Lab 04: Lena's and Tomás's advanced patterns pack</h1>
+<p><strong>Course:</strong> Power BI · Level 3 · Module 04<br />
+<strong>Time:</strong> 90 minutes (Parts A–G; the stretch goals are extra)<br />
+<strong>Stakeholder request:</strong> Lena Okafor, Finance Controller, asks: "Report 2025 revenue in euros using the daily rates, and tell me how far off the average-rate shortcut is." Tomás Reyes, Merchandising Director, asks: "Give me ABC classes for the catalogue, revenue by price band, and what people buy together with our best kayak." Priya Natarajan adds a cohort retention matrix and a daily count of open online orders; Marcus Oyelaran wants revenue rolled up his management chain.<br />
+<strong>You will build:</strong> a cohort retention matrix (Part A), static and dynamic ABC classification (Part B), dynamic price-band segmentation (Part C), a basket-affinity measure (Part D), currency conversion with a selector and a daily-vs-average comparison (Part E), the Employees ragged hierarchy with <code>Revenue by Manager</code> (Part F) and an events-in-progress measure for open WEB orders (Part G).<br />
+<strong>Start from:</strong> <code>Meridian-L3-M03.pbip</code> (the Module 1 model with incremental refresh on <code>Sales</code>, <code>fnGetPages</code> and <code>StoreEvents</code> from Module 3; or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L3-M04.pbip</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>shared-data/data/L3-enterprise/exchange_rates.csv</code> (Part E). If your <code>Stores</code> table has no <code>ManagerEmployeeID</code> column, also <code>shared-data/data/L2-analyst/stores_with_managers.csv</code> (Part F).</li>
+<li>All formulas are in <code>snippets/patterns.dax</code>, in lab order. <code>snippets/expected_values.py</code> recomputes every checkpoint number with pandas; run it from the repo root with <code>python3 powerbi/level-3/module-04-advanced-dax-patterns/snippets/expected_values.py</code> if you want to see the method.</li>
+<li>Concepts from the lecture this lab exercises, in order: cohort retention ("Pattern: cohort retention matrix", "Cohort retention: column and measures", "The 2024-01 cohort, verified with Python"), ABC static vs dynamic and the running total without a date ("Pattern: ABC (Pareto) classification" through "Pattern: running total without a date"), dynamic segmentation ("Pattern: dynamic segmentation", "Dynamic segmentation: Revenue by Band"), basket analysis ("Pattern: basket analysis (products bought together)", "Basket analysis: Products Also Bought", "Demo: Tomás's companion products"), currency conversion ("Pattern: currency conversion, two ways to reach the rate", "Currency conversion: Revenue (Selected Currency)", "Average rate vs daily rate: 2025 revenue"), parent-child hierarchies ("Pattern: parent-child hierarchies, the PATH family", "Flattening Employees: Level columns", "Revenue by Manager: PATHCONTAINS + ISINSCOPE"), events in progress ("Pattern: events in progress (open orders)"), new/returning/lost customers ("Pattern: new, returning and lost customers", "New, returning and lost: the measures"; stretch).</li>
+<li>Measures reused from earlier modules: <code>Total Revenue</code>, <code>Order Count</code>, and Lena's time-intelligence pack (<code>Revenue PY</code>, <code>Revenue Rolling 12M</code>, <code>Revenue FYTD</code>).</li>
+<li>Your <code>Dates</code> table must be marked as a date table. Several measures rely on that (DATESBETWEEN, SAMEPERIODLASTYEAR).</li>
+<li><strong>How the expected values were computed.</strong> Every number in a checkpoint comes from pandas over the CSVs in <code>shared-data/data/</code>, using the same definitions as the DAX: revenue = SUM(LineTotal); a customer's cohort = calendar month of their MIN(OrderDate); "months since" = whole calendar months between order month and cohort month; ABC = products sorted by revenue descending, cumulative share ≤ 0.70 → A, ≤ 0.90 → B, else C; price bands on <code>Sales[UnitPrice]</code>, lower bound inclusive, upper bound exclusive; basket companions = distinct OrderIDs containing both products; daily conversion = Σ over days of (day's revenue × that day's rate), average-rate = year revenue × mean of that year's daily rates; <code>Revenue by Manager</code> = sum of revenue of stores whose manager's path contains the employee; open orders on day d = order lines with OrderDate ≤ d and ShipDate &gt; d.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li><strong>Home → Get data → Text/CSV</strong>: load <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code>, <code>sales_all.csv</code> from <code>shared-data/data/L1-core/</code>, <code>employees.csv</code> and <code>stores_with_managers.csv</code> from <code>shared-data/data/L2-analyst/</code>. Rename the queries <code>Products</code>, <code>Stores</code>, <code>Customers</code>, <code>Dates</code>, <code>Sales</code>, <code>Employees</code>, <code>StoresWithManagers</code>. (Use <code>stores_with_managers.csv</code> <em>as</em> your <code>Stores</code> table instead if you prefer; it is <code>stores.csv</code> plus <code>ManagerEmployeeID</code>.)</li>
+<li><strong>Model view</strong>: <code>Sales[ProductID]→Products[ProductID]</code>, <code>Sales[StoreID]→Stores[StoreID]</code>, <code>Sales[CustomerID]→Customers[CustomerID]</code>, <code>Sales[OrderDate]→Dates[Date]</code>, all many-to-one, single direction. Do not relate <code>Employees</code> to anything for this lab.</li>
+<li>Select <code>Dates</code> → <strong>Table tools → Mark as date table</strong> → <code>Date</code>. <strong>File → Options and settings → Options → Current file → Data Load</strong>: untick <strong>Auto date/time</strong>.</li>
+<li><strong>Home → Enter data</strong>, name the table <code>_Measures</code>, <strong>Load</strong>. Select it and create:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Total Revenue = SUM ( Sales[LineTotal] )
+Order Count = DISTINCTCOUNT ( Sales[OrderID] )
+Revenue PY = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+Revenue Rolling 12M =
+CALCULATE ( [Total Revenue], DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH ) )
+Revenue FYTD = CALCULATE ( [Total Revenue], DATESYTD ( Dates[Date], "9/30" ) )</code></pre>
+<ol start="5">
+<li>Select <code>Employees</code> → <strong>Table tools → New column</strong>: <code>Path = PATH ( Employees[EmployeeID], Employees[ManagerID] )</code>.</li>
+<li>Check: a card with <code>Total Revenue</code> reads <strong>$50,613,219.96</strong>. <strong>File → Save as</strong>, choose <em>Power BI project files (</em>.pbip)*, name it <code>Meridian-L3-M03.pbip</code>.</li>
+</ol>
+<hr />
+<h2 id="part-a-cohort-retention-matrix-15-min">Part A: Cohort retention matrix (≈15 min)</h2>
+<h3 id="a1-the-cohort-column">A1. The cohort column</h3>
+<ol>
+<li>In <strong>Report view</strong>, open the <strong>Data</strong> pane and select the <code>Customers</code> table.</li>
+<li><strong>Table tools → New column</strong>. Enter:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Cohort Month =
+VAR FirstOrder = CALCULATE ( MIN ( Sales[OrderDate] ) )
+RETURN
+    IF (
+        NOT ISBLANK ( FirstOrder ),
+        DATE ( YEAR ( FirstOrder ), MONTH ( FirstOrder ), 1 )
+    )</code></pre>
+<ol start="3">
+<li>With the new column selected, <strong>Column tools → Format</strong> → choose a custom format <code>mmm yyyy</code> (type it into the Format box) so the column displays as <em>Jan 2024</em>. Leave the data type as Date.</li>
+<li>In the Data pane, note that the 1,274 customers who never ordered have a blank <code>Cohort Month</code>. That is intended; the <code>IF</code> prevents them from forming a ghost "Dec 1899" cohort.</li>
+</ol>
+<h3 id="a2-the-months-since-table">A2. The Months Since table</h3>
+<ol start="5">
+<li><strong>Modeling → New table</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Months Since =
+SELECTCOLUMNS ( GENERATESERIES ( 0, 24, 1 ), "Months Since", [Value] )</code></pre>
+<ol start="6">
+<li>In <strong>Model view</strong>, confirm that <code>Months Since</code> has no relationship to any table. It must stay disconnected.</li>
+</ol>
+<h3 id="a3-the-measures">A3. The measures</h3>
+<ol start="7">
+<li>Select <code>_Measures</code> → <strong>Table tools → New measure</strong>, three times:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Cohort Size =
+CALCULATE ( COUNTROWS ( Customers ), REMOVEFILTERS ( 'Months Since' ) )</code></pre>
+<pre class="highlight"><code class="language-dax">Retained Customers =
+VAR CohortStart = SELECTEDVALUE ( Customers[Cohort Month] )
+VAR Offset = SELECTEDVALUE ( 'Months Since'[Months Since] )
+VAR PeriodStart = EDATE ( CohortStart, Offset )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( Sales[CustomerID] ),
+        DATESBETWEEN ( Dates[Date], PeriodStart, EOMONTH ( PeriodStart, 0 ) )
+    )</code></pre>
+<pre class="highlight"><code class="language-dax">Retention % =
+DIVIDE ( [Retained Customers], [Cohort Size] )</code></pre>
+<ol start="8">
+<li>Format <code>Retention %</code> as Percentage, 2 decimals.</li>
+</ol>
+<h3 id="a4-the-matrix">A4. The matrix</h3>
+<ol start="9">
+<li>Add a new report page named <strong>Cohorts</strong>. Insert a <strong>Matrix</strong>. Rows: <code>Customers[Cohort Month]</code>. Columns: <code>'Months Since'[Months Since]</code>. Values: <code>Retention %</code>.</li>
+<li>The row header shows the date column; because <code>Cohort Month</code> is a date, the matrix may build a date hierarchy. If it does, click the field in the Rows well and choose the plain <strong>Cohort Month</strong> value rather than the hierarchy.</li>
+<li>In the Filters pane, add <code>Customers[Cohort Month]</code> → <strong>Advanced filtering → is not blank</strong> so the never-ordered customers' blank row disappears.</li>
+<li>Temporarily add <code>Retained Customers</code> to Values and read the row for <strong>Jan 2024</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: matrix with cohort months on rows, 0–24 on columns, the Jan 2024 row showing 164 in column 0.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> For the <strong>Jan 2024</strong> cohort: column 0 = <strong>164</strong> (equals <code>Cohort Size</code>); month 1 = <strong>9</strong> (<strong>5.49 %</strong>); month 3 = <strong>15</strong> (<strong>9.15 %</strong>); month 6 = <strong>17</strong> (<strong>10.37 %</strong>); month 12 = <strong>7</strong> (<strong>4.27 %</strong>). Method: pandas, distinct CustomerID per (cohort month, whole months since cohort). There are 58 cohort rows; the largest cohort is Jul 2022 with 1,194 customers. If column 0 is not equal to Cohort Size, the EOMONTH argument is wrong (it must be <code>PeriodStart</code>, not <code>CohortStart</code>).</p>
+</blockquote>
+<ol start="13">
+<li>Remove <code>Retained Customers</code> from Values again, and apply <strong>Conditional formatting → Background color</strong> on <code>Retention %</code> (Format visual → Cell elements) to get the heat-map look. Add a text box: "Retention is the share of a cohort's customers who bought in month N after their first purchase."</li>
+</ol>
+<h2 id="part-b-abc-classification-static-and-dynamic-20-min">Part B: ABC classification, static and dynamic (≈20 min)</h2>
+<h3 id="b1-the-static-column">B1. The static column</h3>
+<ol>
+<li>Select <code>Products</code> → <strong>Table tools → New column</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">ABC Class =
+VAR ProductRevenue = CALCULATE ( SUM ( Sales[LineTotal] ) )
+VAR RevenueByProduct =
+    GROUPBY (
+        Sales,
+        Sales[ProductID],
+        "@Rev", SUMX ( CURRENTGROUP (), Sales[LineTotal] )
+    )
+VAR AllRevenue = SUMX ( RevenueByProduct, [@Rev] )
+VAR Cumulated =
+    SUMX ( FILTER ( RevenueByProduct, [@Rev] &gt;= ProductRevenue ), [@Rev] )
+VAR Share = DIVIDE ( Cumulated, AllRevenue )
+RETURN
+    SWITCH ( TRUE (), Share &lt;= 0.70, "A", Share &lt;= 0.90, "B", "C" )</code></pre>
+<ol start="2">
+<li>Why GROUPBY and not a measure inside an iterator: in a calculated column you are already in a row context on <code>Products</code>; iterating <code>Products</code> again and calling a measure would stack two row contexts on the same table, and context transition would intersect them. <code>GROUPBY</code> with <code>CURRENTGROUP</code> has no context transition, so the revenue-per-product table is built exactly once and cannot be affected by the outer row.</li>
+<li>New page <strong>ABC</strong>. Insert a <strong>Table</strong> visual: <code>Products[ABC Class]</code>, <code>Products[ProductID]</code> (set to <strong>Count</strong>), <code>Total Revenue</code>. Sort by <code>ABC Class</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B1:</strong> <strong>A = 130</strong> products ($35,418,868.13), <strong>B = 96</strong> ($10,066,782.20), <strong>C = 117</strong> ($5,127,569.63). These match the ABC section of <code>REFERENCE_NUMBERS.md</code>. The 130th product by revenue (Classic Base Layer 510) closes class A at a cumulative 69.98 %; the 226th (Granite Winter Boot 720) closes B at 89.87 %. Method: products sorted by revenue descending; cumulative share thresholds 0.70 / 0.90.</p>
+</blockquote>
+<ol start="4">
+<li>Add a slicer on <code>Products[ABC Class]</code> to the page. Add a slicer on <code>Dates[Year]</code> and select <strong>2025</strong>. Note that the counts per class do <strong>not</strong> change: the column is static, computed over all data at refresh.</li>
+</ol>
+<h3 id="b2-the-what-if-threshold">B2. The what-if threshold</h3>
+<ol start="5">
+<li><strong>Modeling → New parameter → Numeric range</strong>. Name <code>ABC A Threshold</code>, Data type <strong>Decimal number</strong>, Minimum <code>0.5</code>, Maximum <code>0.9</code>, Increment <code>0.05</code>, Default <code>0.7</code>. Keep <strong>Add slicer to this page</strong> ticked. <strong>Create</strong>.</li>
+<li>Desktop creates a table <code>ABC A Threshold</code> with a column of the same name and a measure <code>ABC A Threshold Value</code>. Open the measure and confirm it reads <code>SELECTEDVALUE ( 'ABC A Threshold'[ABC A Threshold], 0.7 )</code>.</li>
+</ol>
+<h3 id="b3-the-dynamic-measure">B3. The dynamic measure</h3>
+<ol start="7">
+<li>Select <code>_Measures</code> → <strong>New measure</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">ABC Class (Dynamic) =
+VAR CutA = [ABC A Threshold Value]
+VAR CutB = 0.90
+VAR ThisRevenue = [Total Revenue]
+VAR RevenueByProduct =
+    CALCULATETABLE (
+        ADDCOLUMNS ( VALUES ( Products[ProductID] ), "@Rev", [Total Revenue] ),
+        ALLSELECTED ( Products )
+    )
+VAR AllRevenue = SUMX ( RevenueByProduct, [@Rev] )
+VAR Cumulated =
+    SUMX ( FILTER ( RevenueByProduct, [@Rev] &gt;= ThisRevenue ), [@Rev] )
+VAR Share = DIVIDE ( Cumulated, AllRevenue )
+RETURN
+    IF (
+        HASONEVALUE ( Products[ProductID] ),
+        SWITCH ( TRUE (), Share &lt;= CutA, "A", Share &lt;= CutB, "B", "C" )
+    )</code></pre>
+<pre class="highlight"><code class="language-dax">A Products (Dynamic) =
+COUNTROWS ( FILTER ( VALUES ( Products[ProductID] ), [ABC Class (Dynamic)] = "A" ) )</code></pre>
+<ol start="8">
+<li>Insert a second <strong>Table</strong>: <code>Products[ProductName]</code>, <code>Products[ABC Class]</code>, <code>ABC Class (Dynamic)</code>, <code>Total Revenue</code>, sorted by <code>Total Revenue</code> descending. Insert a <strong>Card</strong> with <code>A Products (Dynamic)</code>.</li>
+<li>Clear all slicers. The card reads <strong>130</strong> and the two class columns agree for every product.</li>
+<li>Move the <code>ABC A Threshold</code> slider to <strong>0.60</strong>: the card reads <strong>96</strong>. At <strong>0.80</strong> it reads <strong>171</strong>. Put it back to 0.70.</li>
+<li>Select <strong>2025</strong> in the Year slicer: the dynamic classes are now computed on 2025 revenue only; the static column does not move.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B2:</strong> With the threshold at 0.70 and no other filters, <code>A Products (Dynamic)</code> = <strong>130</strong>. At 0.60 → <strong>96</strong>; at 0.80 → <strong>171</strong>. With a slicer on <code>Products[Category]</code> = Water Sports (threshold 0.70) the dynamic split of the 49 Water Sports products is <strong>A 24, B 12, C 13</strong>. With Year = 2025 and no category filter: <strong>A 130, B 97, C 116</strong>. Method: same cumulative-share rule applied to the filtered revenue.</p>
+</blockquote>
+<h3 id="b4-the-running-total-without-a-date">B4. The running total without a date</h3>
+<ol start="12">
+<li>Three more measures on <code>_Measures</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Product Rank =
+RANKX ( ALLSELECTED ( Products[ProductID] ), [Total Revenue] )</code></pre>
+<pre class="highlight"><code class="language-dax">Total Revenue All =
+CALCULATE ( [Total Revenue], ALLSELECTED ( Products ) )</code></pre>
+<pre class="highlight"><code class="language-dax">Cumulative Revenue by Rank =
+VAR ThisRevenue = [Total Revenue]
+VAR RevenueByProduct =
+    CALCULATETABLE (
+        ADDCOLUMNS ( VALUES ( Products[ProductID] ), "@Rev", [Total Revenue] ),
+        ALLSELECTED ( Products )
+    )
+RETURN
+    SUMX ( FILTER ( RevenueByProduct, [@Rev] &gt;= ThisRevenue ), [@Rev] )</code></pre>
+<pre class="highlight"><code class="language-dax">Cumulative Share =
+DIVIDE ( [Cumulative Revenue by Rank], [Total Revenue All] )</code></pre>
+<ol start="13">
+<li>Add <code>Product Rank</code> and <code>Cumulative Share</code> to the product table from step 8. Format <code>Cumulative Share</code> as Percentage, 2 decimals.</li>
+<li>Insert a <strong>Line chart</strong>: X-axis <code>Products[ProductName]</code> (sorted by <code>Product Rank</code> ascending via the visual's <strong>... → Sort axis</strong>), Y-axis <code>Cumulative Share</code>. You get the Pareto curve.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B3:</strong> Rank 1 is Expedition Paddle 330 ($803,626.14). The first <strong>10</strong> products accumulate <strong>$6,881,731.20</strong> = <strong>13.60 %</strong>. At rank <strong>130</strong> the cumulative share is <strong>69.98 %</strong>, at rank <strong>226</strong> it is <strong>89.87 %</strong>, which is exactly where classes A and B end.</p>
+</blockquote>
+<h2 id="part-c-dynamic-price-band-segmentation-10-min">Part C: Dynamic price-band segmentation (≈10 min)</h2>
+<ol>
+<li><strong>Modeling → New table</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Price Bands =
+DATATABLE (
+    "Band", STRING, "Min", DOUBLE, "Max", DOUBLE, "Sort", INTEGER,
+    {
+        { "Under $50", 0, 50, 1 },
+        { "$50–150", 50, 150, 2 },
+        { "$150–500", 150, 500, 3 },
+        { "$500+", 500, 1000000, 4 }
+    }
+)</code></pre>
+<ol start="2">
+<li>Select <code>'Price Bands'[Band]</code> → <strong>Column tools → Sort by column → Sort</strong>. Confirm in <strong>Model view</strong> that the table is disconnected.</li>
+<li>Two measures on <code>_Measures</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue by Band =
+SUMX (
+    'Price Bands',
+    CALCULATE (
+        [Total Revenue],
+        FILTER (
+            VALUES ( Sales[UnitPrice] ),
+            Sales[UnitPrice] &gt;= 'Price Bands'[Min]
+                &amp;&amp; Sales[UnitPrice] &lt; 'Price Bands'[Max]
+        )
+    )
+)</code></pre>
+<pre class="highlight"><code class="language-dax">Lines by Band =
+SUMX (
+    'Price Bands',
+    CALCULATE (
+        COUNTROWS ( Sales ),
+        FILTER (
+            VALUES ( Sales[UnitPrice] ),
+            Sales[UnitPrice] &gt;= 'Price Bands'[Min]
+                &amp;&amp; Sales[UnitPrice] &lt; 'Price Bands'[Max]
+        )
+    )
+)</code></pre>
+<ol start="4">
+<li>New page <strong>Price bands</strong>. Insert a <strong>Table</strong>: <code>'Price Bands'[Band]</code>, <code>Lines by Band</code>, <code>Revenue by Band</code>. Turn on the <strong>Total</strong> row.</li>
+<li>Add a slicer on <code>Dates[Year]</code>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: four-row table with a total of 169,502 lines and $50,613,219.96.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> All years: Under $50 = <strong>19,217</strong> lines / <strong>$813,938.62</strong>; $50–150 = <strong>52,156</strong> / <strong>$6,241,532.23</strong>; $150–500 = <strong>80,341</strong> / <strong>$24,760,986.62</strong>; $500+ = <strong>17,788</strong> / <strong>$18,796,762.49</strong>. Totals <strong>169,502</strong> and <strong>$50,613,219.96</strong>, proving the bands are complete and disjoint. With Year = 2025: $196,350.21 / $1,481,743.62 / $5,713,516.64 / $4,424,049.14 (total $11,815,659.61). Method: band test on <code>Sales[UnitPrice]</code> with lower bound inclusive, upper exclusive. <code>Sales[UnitPrice]</code> has only 126 distinct values, which is why this iterator is instant.</p>
+</blockquote>
+<h2 id="part-d-basket-affinity-15-min">Part D: Basket affinity (≈15 min)</h2>
+<ol>
+<li><strong>Modeling → New table</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Products Filter =
+SELECTCOLUMNS (
+    Products,
+    "ProductID", Products[ProductID],
+    "ProductName", Products[ProductName],
+    "Category", Products[Category],
+    "Subcategory", Products[Subcategory]
+)</code></pre>
+<ol start="2">
+<li><strong>Model view</strong>: if Desktop auto-created a relationship from <code>Products Filter</code> to anything, delete it. The table must be disconnected; it exists only to carry the slicer selection.</li>
+<li>Two measures on <code>_Measures</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Orders with Selected Product =
+VAR Chosen = SELECTEDVALUE ( 'Products Filter'[ProductID] )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( Sales[OrderID] ),
+        REMOVEFILTERS ( Products ),
+        Sales[ProductID] = Chosen
+    )</code></pre>
+<pre class="highlight"><code class="language-dax">Products Also Bought =
+VAR Chosen = SELECTEDVALUE ( 'Products Filter'[ProductID] )
+VAR OrdersWithChosen =
+    CALCULATETABLE (
+        VALUES ( Sales[OrderID] ),
+        REMOVEFILTERS ( Products ),
+        Sales[ProductID] = Chosen
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( Chosen )
+            &amp;&amp; SELECTEDVALUE ( Products[ProductID] ) &lt;&gt; Chosen,
+        CALCULATE (
+            DISTINCTCOUNT ( Sales[OrderID] ),
+            TREATAS ( OrdersWithChosen, Sales[OrderID] )
+        )
+    )</code></pre>
+<ol start="4">
+<li>New page <strong>Basket</strong>. Insert a <strong>Slicer</strong> on <code>'Products Filter'[Category]</code> and a second slicer on <code>'Products Filter'[ProductName]</code> (the first narrows the second). Set both to single select (<strong>Format → Slicer settings → Selection → Single select</strong>).</li>
+<li>Insert a <strong>Card</strong> with <code>Orders with Selected Product</code>.</li>
+<li>Insert a <strong>Table</strong>: <code>Products[ProductName]</code>, <code>Products[Category]</code>, <code>Products Also Bought</code>. Sort by <code>Products Also Bought</code> descending.</li>
+<li>In the slicers choose <strong>Water Sports → Expedition Kayak 960</strong>, Meridian's top kayak by revenue ($662,568.73).</li>
+<li>In the Filters pane, on the table visual, set <code>Products[ProductName]</code> → <strong>Top N → Top 5 by <code>Products Also Bought</code></strong>. Top N keeps ties, so you may see more than five rows; that is correct.</li>
+<li>Open <strong>View → Performance analyzer → Start recording → Refresh visuals</strong> and note the DAX query time of the table (tens of milliseconds on this model). Stop recording.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: slicer set to Expedition Kayak 960, card showing 433, table led by Ultralight Paddle 510 with 6.</em></p>
+<p>✅ <strong>Checkpoint D:</strong> <code>Orders with Selected Product</code> = <strong>433</strong>. Companions: <strong>Ultralight Paddle 510 = 6</strong> orders, then <strong>Alpine PFD 270, Classic Dry Bag 600, Classic Sandal 440 and Summit Winter Boot 760 tied at 5</strong>. The selected kayak itself shows blank. In total 244 distinct products appear in a basket with it. Method: for each other product, count distinct OrderIDs that contain both ProductIDs. (Two product names in the catalogue are duplicated across different ProductIDs; if you happen to pick one of them, <code>SELECTEDVALUE</code> returns blank and the table empties. Slice on <code>ProductID</code> instead for those.)</p>
+</blockquote>
+<ol start="10">
+<li>Switch the product slicer to <strong>Storm Paddle 160</strong> and watch the table change. Then select <strong>2025</strong> in a <code>Dates[Year]</code> slicer: both the card and the companions recompute within 2025 only, because <code>VALUES ( Sales[OrderID] )</code> respects the date filter.</li>
+</ol>
+<h2 id="part-e-currency-conversion-with-a-selector-15-min">Part E: Currency conversion with a selector (≈15 min)</h2>
+<h3 id="e1-load-the-rates">E1. Load the rates</h3>
+<ol>
+<li><strong>Home → Get data → Text/CSV</strong> → <code>shared-data/data/L3-enterprise/exchange_rates.csv</code> → <strong>Transform Data</strong>. Rename the query <code>ExchangeRates</code>. Confirm types: <code>RateDate</code> Date, <code>FromCurrency</code> and <code>ToCurrency</code> Text, <code>Rate</code> Decimal Number. <strong>Close &amp; Apply</strong>. The table has <strong>8,825</strong> rows (5 currencies × 1,765 days, 2022-01-01 to 2026-10-31, all from USD).</li>
+<li><strong>Model view</strong>: create the relationship <code>ExchangeRates[RateDate]</code> → <code>Dates[Date]</code> (many-to-one, single direction). This is needed by the average-rate measure; the daily measure uses LOOKUPVALUE and would work without it.</li>
+</ol>
+<h3 id="e2-the-selector">E2. The selector</h3>
+<ol start="3">
+<li><strong>Modeling → New table</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Currency Selector =
+DATATABLE ( "Currency", STRING, { { "USD" }, { "EUR" }, { "GBP" }, { "CAD" } } )</code></pre>
+<p>(Or <strong>Home → Enter data</strong> with the same four rows.) Keep it disconnected.</p>
+<h3 id="e3-the-measures">E3. The measures</h3>
+<ol start="4">
+<li>On <code>_Measures</code>, create:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue (Selected Currency) =
+VAR Cur = SELECTEDVALUE ( 'Currency Selector'[Currency], "USD" )
+RETURN
+    IF (
+        Cur = "USD",
+        [Total Revenue],
+        SUMX (
+            VALUES ( Dates[Date] ),
+            [Total Revenue]
+
+                * LOOKUPVALUE (
+                    ExchangeRates[Rate],
+                    ExchangeRates[RateDate], Dates[Date],
+                    ExchangeRates[ToCurrency], Cur
+                )
+        )
+    )</code></pre>
+<pre class="highlight"><code class="language-dax">Revenue (Average Rate) =
+VAR Cur = SELECTEDVALUE ( 'Currency Selector'[Currency], "USD" )
+VAR AvgRate =
+    CALCULATE ( AVERAGE ( ExchangeRates[Rate] ), ExchangeRates[ToCurrency] = Cur )
+RETURN
+    [Total Revenue] * IF ( Cur = "USD", 1, AvgRate )</code></pre>
+<pre class="highlight"><code class="language-dax">Conversion Difference =
+[Revenue (Selected Currency)] - [Revenue (Average Rate)]</code></pre>
+<pre class="highlight"><code class="language-dax">Days Without Rate =
+VAR Cur = SELECTEDVALUE ( 'Currency Selector'[Currency], "USD" )
+RETURN
+    IF (
+        Cur &lt;&gt; "USD",
+        COUNTROWS (
+            FILTER (
+                VALUES ( Dates[Date] ),
+                NOT ISBLANK ( [Total Revenue] )
+                    &amp;&amp; ISBLANK (
+                        LOOKUPVALUE (
+                            ExchangeRates[Rate],
+                            ExchangeRates[RateDate], Dates[Date],
+                            ExchangeRates[ToCurrency], Cur
+                        )
+                    )
+            )
+        )
+    )</code></pre>
+<ol start="5">
+<li>USD has no row in the rates file (everything is <em>from</em> USD), which is why both measures handle it explicitly with a rate of 1.</li>
+<li>Select <code>Revenue (Selected Currency)</code> → <strong>Measure tools → Format → Dynamic</strong> (the Format dropdown's <em>Dynamic</em> option) and paste this format-string expression, so the symbol follows the selector:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">SWITCH (
+    SELECTEDVALUE ( 'Currency Selector'[Currency], "USD" ),
+    "EUR", "€#,##0.00",
+    "GBP", "£#,##0.00",
+    "CAD", "C$#,##0.00",
+    "$#,##0.00"
+)</code></pre>
+<h3 id="e4-the-page">E4. The page</h3>
+<ol start="7">
+<li>New page <strong>Currency</strong>. Slicer on <code>'Currency Selector'[Currency]</code> (single select). Slicer on <code>Dates[Year]</code>. Four cards: <code>Revenue (Selected Currency)</code>, <code>Revenue (Average Rate)</code>, <code>Conversion Difference</code>, <code>Days Without Rate</code>.</li>
+<li>Select <strong>EUR</strong> and <strong>2025</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: cards reading €11,309,440.71, €11,276,473.83, €32,966.87 and 0.</em></p>
+<p>✅ <strong>Checkpoint E:</strong> Year 2025, EUR: <code>Revenue (Selected Currency)</code> = <strong>€11,309,440.71</strong>; <code>Revenue (Average Rate)</code> = <strong>€11,276,473.83</strong> (2025 mean EUR rate 0.954367); <code>Conversion Difference</code> = <strong>€32,966.87</strong> (+0.29 %); <code>Days Without Rate</code> = <strong>0</strong>. GBP: <strong>£10,097,207.28</strong> vs <strong>£10,074,516.96</strong> (+£22,690.32). CAD: <strong>C$15,101,308.74</strong> vs <strong>C$15,116,453.14</strong> (−C$15,144.40). USD shows $11,815,659.61 in both. Method (pandas): daily = Σ over the 365 days of (that day's SUM(LineTotal) × that day's USD→EUR rate); average = 2025 USD revenue × mean of the 365 daily EUR rates. Expect agreement to the cent; a difference of a few cents is floating-point rounding. The sign of the difference depends on whether the rate was high on the heavy-revenue days (July, December).</p>
+</blockquote>
+<ol start="9">
+<li>Explain the result to Lena in a text box: "Daily conversion weights each day's rate by that day's revenue; the average rate weights every day equally. The gap is 0.29 % for 2025, €32,966.87."</li>
+</ol>
+<h2 id="part-f-employees-ragged-hierarchy-15-min">Part F: Employees ragged hierarchy (≈15 min)</h2>
+<h3 id="f1-level-columns">F1. Level columns</h3>
+<ol>
+<li>Select <code>Employees</code>. Confirm the <code>Path</code> column exists (Level 2 Module 01 created it and the Level 3 starter recreates it for the Store Manager role; if it is missing, create <code>Path = PATH ( Employees[EmployeeID], Employees[ManagerID] )</code>). Create the following calculated columns one by one (<strong>Table tools → New column</strong>):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Depth =
+PATHLENGTH ( Employees[Path] )</code></pre>
+<pre class="highlight"><code class="language-dax">Level 1 =
+LOOKUPVALUE ( Employees[FullName], Employees[EmployeeID], PATHITEM ( Employees[Path], 1 ) )</code></pre>
+<pre class="highlight"><code class="language-dax">Level 2 =
+VAR Node = PATHITEM ( Employees[Path], 2 )
+RETURN
+    IF (
+        ISBLANK ( Node ),
+        Employees[Level 1],
+        LOOKUPVALUE ( Employees[FullName], Employees[EmployeeID], Node )
+    )</code></pre>
+<p>Repeat for <code>Level 3</code>, <code>Level 4</code>, <code>Level 5</code>, changing the position number and the fallback (<code>Level 3</code> falls back to <code>Employees[Level 2]</code>, and so on). The full text is in <code>snippets/patterns.dax</code>.</p>
+<ol start="2">
+<li>Check in <strong>Table view</strong>: Dana Whitfield's row reads <em>Dana Whitfield</em> in all five levels; Heidi Lee (Store Manager, Seattle) reads <em>Dana Whitfield · Marcus Oyelaran · Catherine King · Heidi Lee · Heidi Lee</em>; an associate under her has five different names. <code>Depth</code> distribution: 1, 1, 5, 40, 208 employees at depths 1 to 5.</li>
+<li>In the <strong>Data</strong> pane, drag <code>Level 2</code> onto <code>Level 1</code> to create a hierarchy; add <code>Level 3</code>, <code>Level 4</code>, <code>Level 5</code>. Rename the hierarchy <strong>Org Hierarchy</strong>.</li>
+</ol>
+<h3 id="f2-the-stores-chain-of-command">F2. The store's chain of command</h3>
+<ol start="4">
+<li>Select <code>Stores</code>. If it has no <code>ManagerEmployeeID</code> column: <strong>Home → Transform data</strong>, select the <code>Stores</code> query, <strong>Home → Merge queries</strong> with <code>StoresWithManagers</code> (or load <code>stores_with_managers.csv</code> first) on <code>StoreID</code>, expand only <code>ManagerEmployeeID</code>, <strong>Close &amp; Apply</strong>.</li>
+<li><strong>New column</strong> on <code>Stores</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Manager Path =
+LOOKUPVALUE ( Employees[Path], Employees[EmployeeID], Stores[ManagerEmployeeID] )</code></pre>
+<p>For WEB this is <code>E0001|E0002|E0007|E0248</code> (CEO → VP → Regional Manager Online → E-commerce Manager).</p>
+<h3 id="f3-the-measure">F3. The measure</h3>
+<ol start="6">
+<li>On <code>_Measures</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Browse Depth =
+ISINSCOPE ( Employees[Level 1] ) + ISINSCOPE ( Employees[Level 2] )
+    + ISINSCOPE ( Employees[Level 3] ) + ISINSCOPE ( Employees[Level 4] )
+    + ISINSCOPE ( Employees[Level 5] )</code></pre>
+<pre class="highlight"><code class="language-dax">Revenue by Manager =
+VAR BrowseDepth = [Browse Depth]
+VAR NodeID =
+    CALCULATE ( MIN ( Employees[EmployeeID] ), Employees[Depth] = BrowseDepth )
+VAR Result =
+    CALCULATE (
+        [Total Revenue],
+        REMOVEFILTERS ( Employees ),
+        FILTER ( ALL ( Stores ), PATHCONTAINS ( Stores[Manager Path], NodeID ) )
+    )
+RETURN
+    IF ( BrowseDepth = 0, [Total Revenue], IF ( ISBLANK ( NodeID ), BLANK (), Result ) )</code></pre>
+<p>How it works: in any matrix cell the Level columns filter <code>Employees</code> to one node and everything below it. Exactly one of those rows has <code>Depth</code> equal to the browse depth, the node itself, so <code>NodeID</code> is the node. If the user has expanded past the node's real depth (into the repeated names), no row matches, <code>NodeID</code> is blank and the measure returns BLANK, which hides the row. <code>REMOVEFILTERS ( Employees )</code> matters if your model relates <code>Employees[StoreID]</code> to <code>Stores</code>: without it the Level filter would also restrict <code>Stores</code>.</p>
+<ol start="7">
+<li>New page <strong>Org</strong>. Insert a <strong>Matrix</strong>: Rows = <strong>Org Hierarchy</strong>, Values = <code>Revenue by Manager</code>. Turn on <strong>Row headers → +/- icons</strong> and expand the CEO, then the VP.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: matrix showing Dana Whitfield → Marcus Oyelaran → five regional managers with their totals, no repeated names.</em></p>
+<p>✅ <strong>Checkpoint F:</strong> Dana Whitfield and Marcus Oyelaran (VP) = <strong>$50,613,219.96</strong>. Regional managers: Catherine King (West) <strong>$9,223,765.26</strong>, Luis Brown (East) <strong>$8,720,854.58</strong>, Stacie Ross (Central) <strong>$6,130,369.16</strong>, Kari Anderson (Mountain) <strong>$4,652,022.13</strong>, Benjamin Garcia (Online) <strong>$21,886,208.83</strong>; these are the region totals from <code>REFERENCE_NUMBERS.md</code>. One level down, Heidi Lee (Seattle, S001) = <strong>$772,687.47</strong> and Alyssa Melendez (E-commerce Manager, WEB) = <strong>$21,886,208.83</strong>. Expanding Dana's row does <strong>not</strong> show "Dana Whitfield" again underneath, and associates (who manage no store) do not appear. Method: sum of revenue of every store whose manager's path contains the employee.</p>
+</blockquote>
+<ol start="8">
+<li>Add <code>Depth</code> (<strong>Max</strong>) temporarily to Values to see that the hidden rows are exactly those where Browse Depth would exceed the node's depth. Remove it again.</li>
+</ol>
+<h2 id="part-g-events-in-progress-open-web-orders-10-min">Part G: Events in progress, open WEB orders (≈10 min)</h2>
+<ol>
+<li>On <code>_Measures</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Open Orders =
+VAR AsOf = MAX ( Dates[Date] )
+RETURN
+    COUNTROWS (
+        FILTER ( ALL ( Sales ), Sales[OrderDate] &lt;= AsOf &amp;&amp; Sales[ShipDate] &gt; AsOf )
+    )</code></pre>
+<pre class="highlight"><code class="language-dax">Open Orders (Respects Slicers) =
+VAR AsOf = MAX ( Dates[Date] )
+RETURN
+    CALCULATE (
+        COUNTROWS ( Sales ),
+        REMOVEFILTERS ( Dates ),
+        Sales[OrderDate] &lt;= AsOf,
+        Sales[ShipDate] &gt; AsOf
+    )</code></pre>
+<pre class="highlight"><code class="language-dax">Open Order Count =
+VAR AsOf = MAX ( Dates[Date] )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( Sales[OrderID] ),
+        REMOVEFILTERS ( Dates ),
+        Sales[OrderDate] &lt;= AsOf,
+        Sales[ShipDate] &gt; AsOf
+    )</code></pre>
+<ol start="2">
+<li>New page <strong>Open orders</strong>. Slicer on <code>Stores[StoreID]</code> set to <strong>WEB</strong>. Slicer on <code>Dates[Year]</code> set to <strong>2025</strong>. <strong>Line chart</strong>: X-axis <code>Dates[Date]</code> (continuous, not the hierarchy), Y-axis <code>Open Orders (Respects Slicers)</code>.</li>
+<li>Add a <strong>Table</strong>: <code>Dates[Date]</code>, <code>Open Orders</code>, <code>Open Orders (Respects Slicers)</code>, <code>Open Order Count</code>, sorted by <code>Open Orders (Respects Slicers)</code> descending.</li>
+<li>Note that the two line-count measures agree. <code>ALL ( Sales )</code> ignores the WEB slicer, but store sales ship on the order date (<code>ShipDate = OrderDate</code>) and so are never "open"; the only open lines are WEB lines. On a dataset where stores also had ship lags, only the second measure would be correct for the WEB page.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: line chart of 2025 with the spike in early December; table topped by 2025-12-07.</em></p>
+<p>✅ <strong>Checkpoint G:</strong> Peak day <strong>2025-12-07</strong>: <strong>353</strong> open order lines (<strong>207</strong> distinct orders). For orientation: 2025-07-15 shows 132 lines / 87 orders; the average over 2022–2026 is 95.4 open lines per day. 7,265 of the 73,590 WEB lines ship the same day and never count as open. Method: for each day d, count WEB lines with OrderDate ≤ d and ShipDate &gt; d.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>File → Save as</strong> → <em>Power BI project files (</em>.pbip)* → <code>Meridian-L3-M04.pbip</code>. Module 5 reads this project's TMDL files in Tabular Editor.</li>
+<li>What you built: a cohort retention matrix; static and dynamic ABC classes with a what-if threshold and a Pareto curve; price-band segmentation; a basket-affinity measure on a disconnected product copy; EUR/GBP/CAD conversion with daily and average rates and a gap check; the Employees <code>Org Hierarchy</code> with <code>Revenue by Manager</code>; and an open-orders measure.</li>
+<li>What's next: Module 05 opens <code>Meridian-L3-M04.pbip</code> in Tabular Editor 2 and DAX Studio, generates measure variants with a C# script, runs the Best Practice Analyzer and reads server timings for the measures you wrote today.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>New, returning and lost customers by year.</strong> Create <code>Active Customers</code>, <code>New Customers</code>, <code>Returning Customers</code>, <code>Lost Customers</code> and <code>Lost Customers (vs Prior Year)</code> from <code>snippets/patterns.dax</code> (section <em>Stretch</em>) and put them in a table by <code>Dates[Year]</code>. — <em>Answer for 2025:</em> Active <strong>15,233</strong>; New <strong>1,892</strong> (matches "customers whose first order was in 2025" in <code>REFERENCE_NUMBERS.md</code>); Returning <strong>13,341</strong>; Lost (bought before 2025, not in 2025) <strong>6,210</strong>; Lost vs prior year only <strong>4,341</strong>. 2026 (Jan–Oct): 14,276 / 1,283 / 12,993 / 8,450 / 5,928. The total row is not the sum of the years: set measures are non-additive.</li>
+<li><strong>Period selector.</strong> Build <code>Period Selector</code> and <code>Revenue for Period</code> (the "Pattern: period comparison with a disconnected selector" slide; formulas at the end of <code>snippets/patterns.dax</code>) and drive one card from a slicer. — <em>Answer:</em> with Year = 2025 the card reads $11,815,659.61 for <em>Selected period</em>, $10,465,846.94 for <em>Previous year</em>, $11,815,659.61 for <em>Rolling 12 months</em> (Dec 2025 is the last month in context) and $2,990,922.43 for <em>Fiscal year to date</em> (Oct–Dec 2025 = Q4 2025 in FY2026).</li>
+<li><strong>Second what-if for ABC.</strong> Add a numeric-range parameter <code>ABC B Threshold</code> (0.80–0.95, step 0.05, default 0.90) and replace <code>VAR CutB = 0.90</code> with <code>[ABC B Threshold Value]</code>. — <em>Answer:</em> at A = 0.70, B = 0.80 the dynamic classes are A 130, B 41, C 172 (171 products reach 80 %).</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cohort matrix column 0 ≠ Cohort Size</td>
+<td><code>EOMONTH</code> was given <code>CohortStart</code>, or <code>Dates</code> is not marked as a date table</td>
+<td>Use <code>EOMONTH ( PeriodStart, 0 )</code>; mark <code>Dates</code> as date table</td>
+</tr>
+<tr>
+<td>A "Dec 1899" cohort row appears</td>
+<td><code>Cohort Month</code> without the <code>IF ( NOT ISBLANK ... )</code> guard</td>
+<td>Add the guard; filter the matrix to <code>Cohort Month is not blank</code></td>
+</tr>
+<tr>
+<td><code>ABC Class</code> column shows "A" for every product</td>
+<td>Nested context transition (a measure called inside an iterator over <code>Products</code>)</td>
+<td>Use the <code>GROUPBY</code> version from the lab, which has no context transition</td>
+</tr>
+<tr>
+<td><code>ABC Class (Dynamic)</code> is blank for all rows</td>
+<td><code>HASONEVALUE</code> false because the table shows <code>ProductName</code> without <code>ProductID</code> and two names are duplicated, or the what-if measure was deleted</td>
+<td>Add <code>ProductID</code> to the visual or use <code>HASONEVALUE ( Products[ProductName] )</code>; recreate the parameter</td>
+</tr>
+<tr>
+<td><code>Revenue by Band</code> total ≠ $50,613,219.96</td>
+<td>Top band <code>Max</code> is BLANK (compares as 0) or band bounds overlap</td>
+<td>Use a large number for the top <code>Max</code>; keep lower inclusive, upper exclusive</td>
+</tr>
+<tr>
+<td><code>Products Also Bought</code> is blank everywhere</td>
+<td><code>Products Filter</code> was auto-related to <code>Products</code>, or nothing is selected in the slicer</td>
+<td>Delete the relationship in Model view; make the slicer single-select</td>
+</tr>
+<tr>
+<td><code>Revenue (Selected Currency)</code> lower than expected</td>
+<td>Missing rate rows (check <code>Days Without Rate</code>), or <code>RateDate</code> loaded as Date/Time</td>
+<td>Fix the type in Power Query; fill gaps with the previous day's rate</td>
+</tr>
+<tr>
+<td><code>Revenue (Average Rate)</code> equals revenue × the all-years average</td>
+<td>The <code>ExchangeRates → Dates</code> relationship is missing or inactive</td>
+<td>Create <code>ExchangeRates[RateDate] → Dates[Date]</code>, many-to-one, active</td>
+</tr>
+<tr>
+<td>Org matrix shows "Dana Whitfield" again under Dana</td>
+<td><code>Revenue by Manager</code> missing the <code>ISBLANK ( NodeID )</code> branch</td>
+<td>Use the full measure; check <code>Depth</code> exists</td>
+</tr>
+<tr>
+<td>Regional managers show blank in the Org matrix</td>
+<td><code>Stores[Manager Path]</code> blank because <code>ManagerEmployeeID</code> is missing</td>
+<td>Merge <code>stores_with_managers.csv</code> into <code>Stores</code></td>
+</tr>
+<tr>
+<td>Open Orders is identical on every day</td>
+<td><code>Dates[Date]</code> used as a hierarchy, so <code>MAX ( Dates[Date] )</code> is the whole year</td>
+<td>Switch the axis field to the plain <code>Date</code> value</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (also in <code>snippets/patterns.dax</code>):</p>
+<pre class="highlight"><code class="language-dax">-- Part A
+Cohort Month =                                    -- column on Customers
+VAR FirstOrder = CALCULATE ( MIN ( Sales[OrderDate] ) )
+RETURN IF ( NOT ISBLANK ( FirstOrder ), DATE ( YEAR ( FirstOrder ), MONTH ( FirstOrder ), 1 ) )
+
+Months Since = SELECTCOLUMNS ( GENERATESERIES ( 0, 24, 1 ), "Months Since", [Value] )
+
+Cohort Size = CALCULATE ( COUNTROWS ( Customers ), REMOVEFILTERS ( 'Months Since' ) )
+
+Retained Customers =
+VAR CohortStart = SELECTEDVALUE ( Customers[Cohort Month] )
+VAR Offset = SELECTEDVALUE ( 'Months Since'[Months Since] )
+VAR PeriodStart = EDATE ( CohortStart, Offset )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( Sales[CustomerID] ),
+        DATESBETWEEN ( Dates[Date], PeriodStart, EOMONTH ( PeriodStart, 0 ) )
+    )
+
+Retention % = DIVIDE ( [Retained Customers], [Cohort Size] )
+
+-- Part B
+ABC Class =                                       -- column on Products
+VAR ProductRevenue = CALCULATE ( SUM ( Sales[LineTotal] ) )
+VAR RevenueByProduct =
+    GROUPBY ( Sales, Sales[ProductID], "@Rev", SUMX ( CURRENTGROUP (), Sales[LineTotal] ) )
+VAR AllRevenue = SUMX ( RevenueByProduct, [@Rev] )
+VAR Cumulated = SUMX ( FILTER ( RevenueByProduct, [@Rev] &gt;= ProductRevenue ), [@Rev] )
+VAR Share = DIVIDE ( Cumulated, AllRevenue )
+RETURN SWITCH ( TRUE (), Share &lt;= 0.70, "A", Share &lt;= 0.90, "B", "C" )
+
+ABC A Threshold = GENERATESERIES ( 0.5, 0.9, 0.05 )                     -- generated by New parameter
+ABC A Threshold Value = SELECTEDVALUE ( 'ABC A Threshold'[ABC A Threshold], 0.7 )
+
+ABC Class (Dynamic) =
+VAR CutA = [ABC A Threshold Value]
+VAR CutB = 0.90
+VAR ThisRevenue = [Total Revenue]
+VAR RevenueByProduct =
+    CALCULATETABLE (
+        ADDCOLUMNS ( VALUES ( Products[ProductID] ), "@Rev", [Total Revenue] ),
+        ALLSELECTED ( Products )
+    )
+VAR AllRevenue = SUMX ( RevenueByProduct, [@Rev] )
+VAR Cumulated = SUMX ( FILTER ( RevenueByProduct, [@Rev] &gt;= ThisRevenue ), [@Rev] )
+VAR Share = DIVIDE ( Cumulated, AllRevenue )
+RETURN
+    IF ( HASONEVALUE ( Products[ProductID] ),
+        SWITCH ( TRUE (), Share &lt;= CutA, "A", Share &lt;= CutB, "B", "C" ) )
+
+A Products (Dynamic) =
+COUNTROWS ( FILTER ( VALUES ( Products[ProductID] ), [ABC Class (Dynamic)] = "A" ) )
+
+Product Rank = RANKX ( ALLSELECTED ( Products[ProductID] ), [Total Revenue] )
+Total Revenue All = CALCULATE ( [Total Revenue], ALLSELECTED ( Products ) )
+
+Cumulative Revenue by Rank =
+VAR ThisRevenue = [Total Revenue]
+VAR RevenueByProduct =
+    CALCULATETABLE (
+        ADDCOLUMNS ( VALUES ( Products[ProductID] ), "@Rev", [Total Revenue] ),
+        ALLSELECTED ( Products )
+    )
+RETURN SUMX ( FILTER ( RevenueByProduct, [@Rev] &gt;= ThisRevenue ), [@Rev] )
+
+Cumulative Share = DIVIDE ( [Cumulative Revenue by Rank], [Total Revenue All] )
+
+-- Part C
+Price Bands =
+DATATABLE ( "Band", STRING, "Min", DOUBLE, "Max", DOUBLE, "Sort", INTEGER,
+    { { "Under $50", 0, 50, 1 }, { "$50–150", 50, 150, 2 },
+      { "$150–500", 150, 500, 3 }, { "$500+", 500, 1000000, 4 } } )
+
+Revenue by Band =
+SUMX ( 'Price Bands',
+    CALCULATE ( [Total Revenue],
+        FILTER ( VALUES ( Sales[UnitPrice] ),
+            Sales[UnitPrice] &gt;= 'Price Bands'[Min] &amp;&amp; Sales[UnitPrice] &lt; 'Price Bands'[Max] ) ) )
+
+Lines by Band =
+SUMX ( 'Price Bands',
+    CALCULATE ( COUNTROWS ( Sales ),
+        FILTER ( VALUES ( Sales[UnitPrice] ),
+            Sales[UnitPrice] &gt;= 'Price Bands'[Min] &amp;&amp; Sales[UnitPrice] &lt; 'Price Bands'[Max] ) ) )
+
+-- Part D
+Products Filter =
+SELECTCOLUMNS ( Products, "ProductID", Products[ProductID], "ProductName", Products[ProductName],
+    "Category", Products[Category], "Subcategory", Products[Subcategory] )
+
+Orders with Selected Product =
+VAR Chosen = SELECTEDVALUE ( 'Products Filter'[ProductID] )
+RETURN CALCULATE ( DISTINCTCOUNT ( Sales[OrderID] ), REMOVEFILTERS ( Products ), Sales[ProductID] = Chosen )
+
+Products Also Bought =
+VAR Chosen = SELECTEDVALUE ( 'Products Filter'[ProductID] )
+VAR OrdersWithChosen =
+    CALCULATETABLE ( VALUES ( Sales[OrderID] ), REMOVEFILTERS ( Products ), Sales[ProductID] = Chosen )
+RETURN
+    IF ( NOT ISBLANK ( Chosen ) &amp;&amp; SELECTEDVALUE ( Products[ProductID] ) &lt;&gt; Chosen,
+        CALCULATE ( DISTINCTCOUNT ( Sales[OrderID] ), TREATAS ( OrdersWithChosen, Sales[OrderID] ) ) )
+
+-- Part E
+Currency Selector = DATATABLE ( "Currency", STRING, { { "USD" }, { "EUR" }, { "GBP" }, { "CAD" } } )
+
+Revenue (Selected Currency) =
+VAR Cur = SELECTEDVALUE ( 'Currency Selector'[Currency], "USD" )
+RETURN
+    IF ( Cur = "USD", [Total Revenue],
+        SUMX ( VALUES ( Dates[Date] ),
+            [Total Revenue]
+
+                * LOOKUPVALUE ( ExchangeRates[Rate],
+                    ExchangeRates[RateDate], Dates[Date], ExchangeRates[ToCurrency], Cur ) ) )
+
+Revenue (Average Rate) =
+VAR Cur = SELECTEDVALUE ( 'Currency Selector'[Currency], "USD" )
+VAR AvgRate = CALCULATE ( AVERAGE ( ExchangeRates[Rate] ), ExchangeRates[ToCurrency] = Cur )
+RETURN [Total Revenue] * IF ( Cur = "USD", 1, AvgRate )
+
+Conversion Difference = [Revenue (Selected Currency)] - [Revenue (Average Rate)]
+
+Days Without Rate =
+VAR Cur = SELECTEDVALUE ( 'Currency Selector'[Currency], "USD" )
+RETURN
+    IF ( Cur &lt;&gt; "USD",
+        COUNTROWS ( FILTER ( VALUES ( Dates[Date] ),
+            NOT ISBLANK ( [Total Revenue] )
+                &amp;&amp; ISBLANK ( LOOKUPVALUE ( ExchangeRates[Rate],
+                    ExchangeRates[RateDate], Dates[Date], ExchangeRates[ToCurrency], Cur ) ) ) ) )
+
+-- Part F (columns on Employees, then Stores)
+Depth = PATHLENGTH ( Employees[Path] )
+Level 1 = LOOKUPVALUE ( Employees[FullName], Employees[EmployeeID], PATHITEM ( Employees[Path], 1 ) )
+Level 2 =
+VAR Node = PATHITEM ( Employees[Path], 2 )
+RETURN IF ( ISBLANK ( Node ), Employees[Level 1],
+    LOOKUPVALUE ( Employees[FullName], Employees[EmployeeID], Node ) )
+-- Level 3, 4, 5: same with positions 3, 4, 5 and fallbacks Level 2, 3, 4
+Manager Path = LOOKUPVALUE ( Employees[Path], Employees[EmployeeID], Stores[ManagerEmployeeID] )
+
+Browse Depth =
+ISINSCOPE ( Employees[Level 1] ) + ISINSCOPE ( Employees[Level 2] ) + ISINSCOPE ( Employees[Level 3] )
+    + ISINSCOPE ( Employees[Level 4] ) + ISINSCOPE ( Employees[Level 5] )
+
+Revenue by Manager =
+VAR BrowseDepth = [Browse Depth]
+VAR NodeID = CALCULATE ( MIN ( Employees[EmployeeID] ), Employees[Depth] = BrowseDepth )
+VAR Result =
+    CALCULATE ( [Total Revenue], REMOVEFILTERS ( Employees ),
+        FILTER ( ALL ( Stores ), PATHCONTAINS ( Stores[Manager Path], NodeID ) ) )
+RETURN IF ( BrowseDepth = 0, [Total Revenue], IF ( ISBLANK ( NodeID ), BLANK (), Result ) )
+
+-- Part G
+Open Orders =
+VAR AsOf = MAX ( Dates[Date] )
+RETURN COUNTROWS ( FILTER ( ALL ( Sales ), Sales[OrderDate] &lt;= AsOf &amp;&amp; Sales[ShipDate] &gt; AsOf ) )
+
+Open Orders (Respects Slicers) =
+VAR AsOf = MAX ( Dates[Date] )
+RETURN CALCULATE ( COUNTROWS ( Sales ), REMOVEFILTERS ( Dates ),
+    Sales[OrderDate] &lt;= AsOf, Sales[ShipDate] &gt; AsOf )
+
+Open Order Count =
+VAR AsOf = MAX ( Dates[Date] )
+RETURN CALCULATE ( DISTINCTCOUNT ( Sales[OrderID] ), REMOVEFILTERS ( Dates ),
+    Sales[OrderDate] &lt;= AsOf, Sales[ShipDate] &gt; AsOf )</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Jan 2024 cohort: 164; month 1 = 9 (5.49 %), month 3 = 15 (9.15 %), month 6 = 17 (10.37 %), month 12 = 7 (4.27 %)</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>A 130 ($35,418,868.13) · B 96 ($10,066,782.20) · C 117 ($5,127,569.63)</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Dynamic A count: 130 at 0.70, 96 at 0.60, 171 at 0.80; Water Sports A 24 / B 12 / C 13; 2025 only A 130 / B 97 / C 116</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Top 10 products = $6,881,731.20 = 13.60 %; cumulative share 69.98 % at rank 130, 89.87 % at rank 226</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Lines 19,217 / 52,156 / 80,341 / 17,788; revenue $813,938.62 / $6,241,532.23 / $24,760,986.62 / $18,796,762.49; totals 169,502 and $50,613,219.96</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Expedition Kayak 960: 433 orders; Ultralight Paddle 510 = 6; Alpine PFD 270, Classic Dry Bag 600, Classic Sandal 440, Summit Winter Boot 760 = 5</td>
+</tr>
+<tr>
+<td>E</td>
+<td>2025 EUR: daily €11,309,440.71 vs average-rate €11,276,473.83, difference €32,966.87; GBP £10,097,207.28 vs £10,074,516.96; CAD C$15,101,308.74 vs C$15,116,453.14; Days Without Rate = 0</td>
+</tr>
+<tr>
+<td>F</td>
+<td>VP $50,613,219.96; West $9,223,765.26; East $8,720,854.58; Central $6,130,369.16; Mountain $4,652,022.13; Online $21,886,208.83; Heidi Lee $772,687.47</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Peak 2025-12-07: 353 open lines, 207 open orders</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>2025: Active 15,233 · New 1,892 · Returning 13,341 · Lost 6,210 (vs prior year 4,341)</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-03-incremental-refresh-advanced-m/index.html">← L3 · 03 Incremental refresh and advanced Power Query</a><a class="pn next" href="../module-05-external-tools/index.html">L3 · 05 Tabular Editor, DAX Studio and the external-tools ecosystem →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

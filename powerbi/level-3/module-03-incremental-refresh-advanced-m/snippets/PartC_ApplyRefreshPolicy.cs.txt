@@ -1,0 +1,6 @@
+// Part C — Tabular Editor 2 C# script (Advanced Scripting tab) equivalent of
+// right-click Sales → Apply Refresh Policy. Creates the partitions the policy
+// describes WITHOUT loading data. Run while connected to the workspace over XMLA
+// (Premium / PPU / Fabric capacity, XMLA endpoint = Read Write). Then File → Save
+// to push the change to the service.
+Model.Tables["Sales"].ApplyRefreshPolicy();

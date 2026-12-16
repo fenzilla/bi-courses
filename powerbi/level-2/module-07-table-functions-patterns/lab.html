@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: DAX VI — table functions, calculation groups and field parameters · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li class="current"><a href="index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 07</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-07-table-functions-patterns-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-07-lenas-time-calculations-danas-selectors">Lab 07: Lena's time calculations, Dana's selectors</h1>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 07<br />
+<strong>Time:</strong> 90 minutes (Parts A–E; stretch goals extra)<br />
+<strong>Stakeholder request:</strong> Lena Okafor, Finance Controller, asks: "Your Module 6 pack gives me prior year, YTD and rolling 12 for revenue. Marcus wants the same five views of units and Tomás wants them for returns. I don't want forty-five measures; I want one switch." Dana Whitfield, CEO, adds: "And on my page, let me choose the measure and the breakdown myself."<br />
+<strong>You will build:</strong> a calculation group <code>Time Calculations</code> (6 items with a dynamic format string), two field parameters (<code>Measure Selector</code>, <code>Dimension Selector</code>), a what-if parameter <code>Discount Scenario</code> driving <code>Projected Revenue</code>, a disconnected <code>Region Selector</code> table used through TREATAS, and three table-function queries in DAX query view plus a <code>Top 10 Products</code> calculated table.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M06.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M07.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>
+<p>Files needed: none to load if you have <code>Meridian-L2-M06.pbix</code>. All formulas are in <code>snippets/</code> for copying:<br />
+<code>snippets/calculation-group.dax</code>, <code>snippets/field-parameters.dax</code>, <code>snippets/what-if.dax</code>, <code>snippets/treatas.dax</code>, <code>snippets/table-functions.dax</code>, <code>snippets/stretch.dax</code>, <code>snippets/expected_values.py</code>.</p>
+</li>
+<li>
+<p>Concepts from the lecture this lab exercises, in order (slide titles quoted): calculation groups ("What a calculation group is", "Authoring in Power BI Desktop", "The Time Calculations group", "Format string expressions", "Pitfalls", "Building the group live"), field parameters ("Field parameters, step by step", "How a field parameter is stored"), what-if parameters ("What-if parameters"), disconnected tables and TREATAS ("Three calculated tables for Meridian", "Dimension tables from DAX", "TREATAS: a virtual relationship", "TREATAS in a measure", "Physical relationship or TREATAS?"), table functions in DAX query view ("Where a table expression can live", "The four you already know", "SUMMARIZE groups; ADDCOLUMNS adds", "SUMMARIZECOLUMNS: the query engine's workhorse", "The rest of the toolbox", "CALCULATETABLE and TOPN together", "Reading tables in DAX query view").</p>
+</li>
+<li>Measures you will reuse from earlier modules: <code>Total Revenue</code>, <code>Gross Margin</code>, <code>Margin %</code>, <code>Units Sold</code>, <code>Order Count</code>, <code>Return Count</code>, and the Module 6 pack (<code>Revenue PY</code>, <code>Revenue YoY %</code>, <code>Revenue YTD</code>, <code>Revenue FYTD</code>, <code>Revenue Rolling 12M</code>).</li>
+<li>Your <code>Dates</code> table must be marked as a date table and run at least to 2026-10-31. The Module 6 file's <code>Dates</code> runs to 2026-12-31 (the Level 1 and starter table does too); two checkpoints below say what that changes, and Module 6's Checkpoint C4 explained the same effect for <code>Revenue Rolling 12M</code>.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li><strong>Home → Get data → Text/CSV</strong>: load <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code>, <code>sales_all.csv</code> from <code>shared-data/data/L1-core/</code> and <code>returns.csv</code> from <code>shared-data/data/L2-analyst/</code>. Rename queries <code>Products</code>, <code>Stores</code>, <code>Customers</code>, <code>Dates</code>, <code>Sales</code>, <code>Returns</code>.</li>
+<li><strong>Model view</strong>: relationships <code>Sales[ProductID]→Products[ProductID]</code>, <code>Sales[StoreID]→Stores[StoreID]</code>, <code>Sales[CustomerID]→Customers[CustomerID]</code>, <code>Sales[OrderDate]→Dates[Date]</code>, <code>Returns[ProductID]→Products[ProductID]</code>, <code>Returns[ReturnDate]→Dates[Date]</code>. Single direction.</li>
+<li>Select <code>Dates</code> → <strong>Table tools → Mark as date table</strong> → <code>Date</code>. <strong>File → Options and settings → Options → Current file → Data Load</strong>: untick <strong>Auto date/time</strong>.</li>
+<li><strong>Home → Enter data</strong>, name <code>_Measures</code>, <strong>Load</strong>. Select <code>_Measures</code> and create:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Total Revenue = SUM ( Sales[LineTotal] )
+Total Cost = SUM ( Sales[LineCost] )
+Gross Margin = [Total Revenue] - [Total Cost]
+Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
+Units Sold = SUM ( Sales[Quantity] )
+Order Count = DISTINCTCOUNT ( Sales[OrderID] )
+Return Count = COUNTROWS ( Returns )
+Revenue PY = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+Revenue YoY % = DIVIDE ( [Total Revenue] - [Revenue PY], [Revenue PY] )
+Revenue YTD = CALCULATE ( [Total Revenue], DATESYTD ( Dates[Date] ) )
+Revenue FYTD = CALCULATE ( [Total Revenue], DATESYTD ( Dates[Date], "9/30" ) )
+Revenue Rolling 12M =
+CALCULATE (
+    [Total Revenue],
+    DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH )
+)</code></pre>
+<p>Format <code>Total Revenue</code>, <code>Total Cost</code>, <code>Gross Margin</code> and the time measures as Currency, 2 decimals; <code>Margin %</code> and <code>Revenue YoY %</code> as Percentage, 2 decimals; counts as Whole number. Check: a card with <code>Total Revenue</code> reads <strong>$50,613,219.96</strong> and <code>Return Count</code> reads <strong>12,937</strong>.</p>
+<hr />
+<h2 id="part-a-the-time-calculations-calculation-group-30-min">Part A: The <code>Time Calculations</code> calculation group (≈30 min)</h2>
+<h3 id="a1-create-the-group">A1. Create the group</h3>
+<ol>
+<li>Switch to <strong>Model view</strong> (left rail).</li>
+<li>In the <strong>Data</strong> pane, open the <strong>Model</strong> tab (the Model explorer). You see headings such as <em>Calculation groups</em>, <em>Measures</em>, <em>Tables</em>. (If <em>Calculation groups</em> is missing, check <strong>File → Options and settings → Options → Preview features</strong> and enable the calculation groups authoring option, then restart Desktop.)</li>
+<li>Right-click <strong>Calculation groups → New calculation group</strong>.</li>
+<li>Desktop warns that it will set the model's <strong>Discourage implicit measures</strong> property to <em>Yes</em>. Click <strong>Yes</strong>. From now on, dragging a bare numeric column such as <code>Sales[LineTotal]</code> into a visual gives an error; use explicit measures.</li>
+<li>A new table appears with one column and one default calculation item. In the <strong>Properties</strong> pane rename the table to <code>Time Calculations</code> and its column to <code>Time Calculation</code>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Model explorer with "Time Calculations" under Calculation groups, expanded to show Calculation items.</em></p>
+</blockquote>
+<h3 id="a2-add-the-six-items">A2. Add the six items</h3>
+<ol start="6">
+<li>Expand <code>Time Calculations</code> in the Model explorer. Select the default item, rename it <code>Current</code> in the Properties pane, and in the formula bar replace its expression with:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">SELECTEDMEASURE ()</code></pre>
+<ol start="7">
+<li>Right-click <strong>Calculation items → New calculation item</strong>. Name it <code>PY</code> and enter:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( Dates[Date] ) )</code></pre>
+<ol start="8">
+<li>New calculation item <code>YoY %</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">VAR Cur  = SELECTEDMEASURE ()
+VAR Prev = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( Dates[Date] ) )
+RETURN
+    DIVIDE ( Cur - Prev, Prev )</code></pre>
+<ol start="9">
+<li>With <code>YoY %</code> selected, find <strong>Dynamic format string</strong> in the Properties pane (it may be labelled <em>Format string expression</em>). Turn it on and enter the expression (including the quotes):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">"0.0%"</code></pre>
+<ol start="10">
+<li>New calculation item <code>YTD</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">CALCULATE ( SELECTEDMEASURE (), DATESYTD ( Dates[Date] ) )</code></pre>
+<ol start="11">
+<li>New calculation item <code>Rolling 12M</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">CALCULATE (
+    SELECTEDMEASURE (),
+    DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH )
+)</code></pre>
+<ol start="12">
+<li>New calculation item <code>FYTD</code> (Meridian's fiscal year ends 30 September):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">CALCULATE ( SELECTEDMEASURE (), DATESYTD ( Dates[Date], "9/30" ) )</code></pre>
+<ol start="13">
+<li>Set the <strong>Ordinal</strong> of each item in the Properties pane: Current 0, PY 1, YoY % 2, YTD 3, Rolling 12M 4, FYTD 5.</li>
+</ol>
+<h3 id="a3-use-the-group-in-a-matrix">A3. Use the group in a matrix</h3>
+<ol start="14">
+<li><strong>Report view</strong>. Insert a new page named <code>Time Calculations</code>.</li>
+<li>Add a <strong>Matrix</strong> visual. <strong>Rows:</strong> <code>Dates[Year]</code>. <strong>Columns:</strong> <code>'Time Calculations'[Time Calculation]</code>. <strong>Values:</strong> <code>Total Revenue</code>.</li>
+<li>Read the 2025 row.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the matrix with Year rows and six Time Calculation columns; the YoY % column formatted as percentages while the others show currency.</em></p>
+<p>✅ <strong>Checkpoint A1:</strong> 2025 row: Current <strong>$11,815,659.61</strong>, PY <strong>$10,465,846.94</strong>, YoY % <strong>12.9%</strong> (REFERENCE_NUMBERS: 12.90), YTD <strong>$11,815,659.61</strong> (at year level YTD is the full year), FYTD <strong>$2,990,922.43</strong> (Oct–Dec 2025 = Q4 2025, because at the 2025 row the last date in context is 31 Dec 2025 and the fiscal year restarted on 1 Oct). 2022 PY is blank (no 2021 data).</p>
+<p>If your <code>Dates</code> table ends on 2026-12-31 (the Module 6 file), the 2026 row shows YTD and Rolling 12M both equal to <strong>$10,757,140.20</strong>, because the last date in context is 31 Dec 2026 and both windows then cover all of 2026. That is correct behaviour, not a bug; step 17 shows the true rolling figure.</p>
+</blockquote>
+<ol start="17">
+<li>Add a slicer on <code>Dates[Date]</code> (slider, <em>Between</em>) to the page. Set it to <strong>2025-01-01 → 2025-06-30</strong>. The 2025 row's YTD column now reads <strong>$4,921,695.53</strong> and YoY % reads <strong>9.3%</strong> (YTD vs same period 2024 = $4,503,952.28 → 9.28 %). Then set the slicer to <strong>2025-11-01 → 2026-10-31</strong>: the 2026 row's Rolling 12M reads <strong>$13,068,366.99</strong>.</li>
+<li>Clear the slicer (hover → eraser icon).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A2:</strong> With the slicer at 2025-01-01 → 2025-06-30, 2025 YTD = <strong>$4,921,695.53</strong> and YoY % = <strong>9.3%</strong>. With the slicer at 2025-11-01 → 2026-10-31, 2026 Rolling 12M = <strong>$13,068,366.99</strong>. Method: SUM of LineTotal for OrderDate in the window.</p>
+</blockquote>
+<h3 id="a4-apply-the-group-to-other-measures">A4. Apply the group to other measures</h3>
+<ol start="19">
+<li>Drag <code>Units Sold</code> into <strong>Values</strong> next to <code>Total Revenue</code>. Without writing any DAX, the matrix now shows PY, YoY %, YTD, Rolling 12M and FYTD for units too.</li>
+<li>Read the 2025 row for Units Sold: Current <strong>49,357</strong>, PY <strong>44,211</strong>, YoY % <strong>11.6%</strong> (49,357 ÷ 44,211 − 1 = 11.64 %). Note the YoY % column is formatted as a percentage for both measures because the format string expression belongs to the item, while PY shows currency for revenue and a whole number for units because those items inherit the measure's format.</li>
+<li>Replace <code>Units Sold</code> with <code>Margin %</code>. 2025 Current reads <strong>46.09%</strong>, PY <strong>46.01%</strong>, and YoY % reads <strong>0.2%</strong>: the <em>relative</em> change of a ratio (46.09 ÷ 46.01 − 1), not the 0.08-point difference Lena might expect. This is pitfall 4 from the lecture; if Lena wants points, that needs a separate "vs PY (pts)" item. Remove <code>Margin %</code> from the matrix when done.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A3:</strong> Units Sold 2025 with the YoY % item = <strong>11.6%</strong> (REFERENCE_NUMBERS units 2025 = 49,357; 2024 = 44,211).</p>
+</blockquote>
+<h3 id="a5-which-module-6-measures-can-retire">A5. Which Module 6 measures can retire?</h3>
+<ol start="22">
+<li>Build a second matrix next to the first: <strong>Rows</strong> <code>Dates[Year]</code>, <strong>Values</strong> <code>Revenue PY</code>, <code>Revenue YoY %</code>, <code>Revenue YTD</code>, <code>Revenue Rolling 12M</code>, <code>Revenue FYTD</code>. Every cell matches the calculation group matrix.</li>
+<li><strong>Do not delete the Module 6 measures.</strong> Discuss with your neighbour (or note in a text box on the page) why you might keep them:<ul>
+<li>A KPI card or a conditional-formatting rule needs a single value such as <code>Revenue YoY %</code>; a calculation group item has to be selected through a slicer or an axis.</li>
+<li>A measure can be referenced inside other DAX directly; referencing an item means <code>CALCULATE ( [Total Revenue], 'Time Calculations'[Time Calculation] = "YoY %" )</code>, which hides logic in a string.</li>
+<li>Existing reports and Module 8–12 labs use the measures by name.</li>
+<li>The group wins when the <em>same</em> variant must exist for many measures. Lena's five variants × nine measures = 45 potential measures replaced by 6 items.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="part-b-field-parameters-15-min">Part B: Field parameters (≈15 min)</h2>
+<ol start="24">
+<li>Insert a new page named <code>Dana</code>.</li>
+<li><strong>Modeling → New parameter → Fields.</strong></li>
+<li>In the dialog: <strong>Name</strong> <code>Measure Selector</code>. In the <strong>Fields</strong> list, expand <code>_Measures</code> and tick <code>Total Revenue</code>, <code>Gross Margin</code>, <code>Units Sold</code>, <code>Order Count</code>, <code>Return Count</code> (in that order; drag in the right-hand list to reorder if needed). Leave <strong>Add slicer to this page</strong> ticked. Click <strong>Create</strong>.</li>
+<li>A slicer appears and a new table <code>Measure Selector</code> is in the Data pane. Select it and read its DAX in the formula bar; it looks like the first block in <code>snippets/field-parameters.dax</code> (three values per row, built with <code>NAMEOF</code>).</li>
+<li><strong>Modeling → New parameter → Fields</strong> again. <strong>Name</strong> <code>Dimension Selector</code>. Tick <code>Products[Category]</code>, <code>Stores[Region]</code>, <code>Products[Brand]</code>, <code>Customers[Segment]</code>. <strong>Create</strong>.</li>
+<li>Add a <strong>Clustered bar chart</strong>. <strong>Y-axis:</strong> drag the <code>Dimension Selector</code> field (the column with the parameter icon). <strong>X-axis:</strong> drag the <code>Measure Selector</code> field.</li>
+<li>In the <code>Measure Selector</code> slicer select <em>Total Revenue</em>; in the <code>Dimension Selector</code> slicer select <em>Region</em>. The chart shows Online <strong>$21,886,208.83</strong> at the top, then West <strong>$9,223,765.26</strong>.</li>
+<li>Select <em>Return Count</em> and <em>Category</em>: Footwear <strong>3,836</strong> leads, then Apparel <strong>3,785</strong>.</li>
+<li>Add groups: select the <code>Measure Selector</code> table and extend its DAX so every row has a fourth value, <code>"Sales"</code> for the first four and <code>"Returns"</code> for Return Count (second block in <code>snippets/field-parameters.dax</code>). Press Enter. A new column appears; rename it <code>Group</code> (right-click → Rename). In the slicer's <strong>Field</strong> well put <code>Group</code> above <code>Measure Selector</code>; the slicer now shows two expandable headings.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the bar chart with both slicers; Dimension Selector on Category, Measure Selector on Return Count, Footwear on top.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> Measure Selector = Total Revenue, Dimension Selector = Region → Online bar <strong>$21,886,208.83</strong>. Measure Selector = Return Count, Dimension Selector = Category → Footwear <strong>3,836</strong>, Apparel <strong>3,785</strong> (REFERENCE_NUMBERS, Returns by category).</p>
+</blockquote>
+<hr />
+<h2 id="part-c-what-if-parameter-discount-scenario-15-min">Part C: What-if parameter <code>Discount Scenario</code> (≈15 min)</h2>
+<ol start="33">
+<li>Stay on the <code>Dana</code> page (or add a page <code>Scenario</code>). <strong>Modeling → New parameter → Numeric range.</strong></li>
+<li><strong>Name</strong> <code>Discount Scenario</code>; <strong>Data type</strong> Decimal number; <strong>Minimum</strong> <code>0</code>; <strong>Maximum</strong> <code>0.3</code>; <strong>Increment</strong> <code>0.01</code>; <strong>Default</strong> <code>0.1</code>. Leave <strong>Add slicer to this page</strong> ticked. <strong>Create</strong>.</li>
+<li>Select the <code>Discount Scenario</code> table in the Data pane and read the two generated objects (first two blocks in <code>snippets/what-if.dax</code>):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Discount Scenario = GENERATESERIES ( 0, 0.3, 0.01 )</code></pre>
+<pre class="highlight"><code class="language-dax">Discount Scenario Value = SELECTEDVALUE ( 'Discount Scenario'[Discount Scenario], 0.1 )</code></pre>
+<ol start="36">
+<li>Select the column <code>'Discount Scenario'[Discount Scenario]</code> → <strong>Column tools → Format → Percentage</strong>, 0 decimals. The slider now reads 0 % to 30 %.</li>
+<li>Select <code>_Measures</code> and create:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Projected Revenue =
+SUMX (
+    Sales,
+    Sales[Quantity] * Sales[UnitPrice] * ( 1 - [Discount Scenario Value] )
+)</code></pre>
+<pre class="highlight"><code class="language-dax">Revenue Delta vs Actual = [Projected Revenue] - [Total Revenue]</code></pre>
+<p>Format both as Currency, 2 decimals.</p>
+<ol start="38">
+<li>Add two cards: <code>Projected Revenue</code> and <code>Revenue Delta vs Actual</code>. Move the slider to <strong>10 %</strong>.</li>
+<li>Verify the number independently. Open a terminal in the repo and run <code>python3 powerbi/level-2/module-07-table-functions-patterns/snippets/expected_values.py</code>, or type:</li>
+</ol>
+<pre class="highlight"><code class="language-python">import pandas as pd
+s = pd.read_csv("shared-data/data/L1-core/sales_all.csv")
+gross = (s.Quantity * s.UnitPrice).sum()        # 54,595,408.07
+print(round(gross * 0.9, 2), round(gross * 0.9 - s.LineTotal.sum(), 2))</code></pre>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> Slider at 10 %: <code>Projected Revenue</code> = <strong>$49,135,867.26</strong>; <code>Revenue Delta vs Actual</code> = <strong>−$1,477,352.70</strong>. Method: SUM(Quantity × UnitPrice) over all 169,502 lines = $54,595,408.07 (gross, undiscounted), × 0.9; actual revenue (SUM of LineTotal) = $50,613,219.96. The projection is <em>below</em> actual because the real average line discount is 7.29 %, less than 10 %. At 0 % the projection equals the gross <strong>$54,595,408.07</strong>; at 30 % it is <strong>$38,216,785.65</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="part-d-treatas-with-a-disconnected-region-selector-10-min">Part D: TREATAS with a disconnected <code>Region Selector</code> (≈10 min)</h2>
+<ol start="40">
+<li><strong>Modeling → New table</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Region Selector = VALUES ( Stores[Region] )</code></pre>
+<ol start="41">
+<li><strong>Model view</strong>: confirm <code>Region Selector</code> has <strong>no</strong> relationship line. If Desktop auto-created a relationship to <code>Stores</code>, right-click the line → <strong>Delete</strong>. The table must stay disconnected.</li>
+<li>Select <code>_Measures</code> and create:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue for Selected Regions =
+CALCULATE (
+    [Total Revenue],
+    TREATAS ( VALUES ( 'Region Selector'[Region] ), Stores[Region] )
+)</code></pre>
+<ol start="43">
+<li>Insert a page <code>Regions</code>. Add a <strong>slicer</strong> on <code>'Region Selector'[Region]</code> (list style). Add two cards: <code>Total Revenue</code> and <code>Revenue for Selected Regions</code>.</li>
+<li>Select <strong>West</strong> and <strong>East</strong> (Ctrl+click) in the slicer. <code>Total Revenue</code> does not move (the table is disconnected); <code>Revenue for Selected Regions</code> reads <strong>$17,944,619.84</strong>.</li>
+<li>For comparison add a second slicer on <code>Stores[Region]</code> and a third card with <code>Total Revenue</code>. Select West and East in it: the card reads the same <strong>$17,944,619.84</strong>, but every other visual on the page using <code>Stores</code> or <code>Sales</code> also changes. That is the difference: a physical relationship filters everything; TREATAS filters only the measures that use it.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> West + East selected in <code>Region Selector</code> → <code>Revenue for Selected Regions</code> = <strong>$17,944,619.84</strong> ($9,223,765.26 + $8,720,854.58, REFERENCE_NUMBERS); <code>Total Revenue</code> still <strong>$50,613,219.96</strong>. With nothing selected both cards are equal.</p>
+</blockquote>
+<hr />
+<h2 id="part-e-table-functions-in-dax-query-view-15-min">Part E: Table functions in DAX query view (≈15 min)</h2>
+<ol start="46">
+<li>Click <strong>DAX query view</strong> in the left rail. Delete any sample text.</li>
+<li>Type and run (<strong>Run</strong> or F5) the Category × Year grid:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">EVALUATE
+SUMMARIZECOLUMNS (
+    Products[Category],
+    Dates[Year],
+    "Revenue", [Total Revenue]
+)
+ORDER BY Products[Category], Dates[Year]</code></pre>
+<p>The grid has 35 rows. Find Water Sports 2025: <strong>4,634,831.55</strong>; Accessories 2022: <strong>461,713.59</strong>.</p>
+<ol start="48">
+<li>Replace the query with the share table:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">EVALUATE
+ADDCOLUMNS (
+    VALUES ( Products[Category] ),
+    "Rev", [Total Revenue],
+    "Share", DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALL ( Products ) ) )
+)
+ORDER BY [Rev] DESC</code></pre>
+<p>Seven rows; Water Sports Rev <strong>19,838,886.94</strong>, Share <strong>0.3920</strong> (39.20 %).</p>
+<ol start="49">
+<li>Replace with the top-ten query and run it:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">EVALUATE
+TOPN (
+    10,
+    ADDCOLUMNS ( VALUES ( Products[ProductName] ), "Rev", [Total Revenue] ),
+    [Rev], DESC
+)
+ORDER BY [Rev] DESC</code></pre>
+<p>First row Expedition Paddle 330, <strong>803,626.14</strong>; tenth row Storm Kayak 710, <strong>615,770.19</strong>.</p>
+<ol start="50">
+<li>Make it a calculated table: <strong>Report view → Modeling → New table</strong> and enter:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Top 10 Products =
+TOPN (
+    10,
+    ADDCOLUMNS ( VALUES ( Products[ProductName] ), "Rev", [Total Revenue] ),
+    [Rev], DESC
+)</code></pre>
+<ol start="51">
+<li>Add a <strong>Table</strong> visual with <code>'Top 10 Products'[ProductName]</code> and <code>'Top 10 Products'[Rev]</code>, sorted by Rev descending. Note that a slicer on <code>Dates[Year]</code> does <em>not</em> change it: calculated tables are computed at refresh, outside any filter context. (Module 04's measure <code>Top 10 Products Revenue</code>, $6,881,731.20, is the same ten products summed and <em>does</em> respond to slicers; the capstone asks you to remove this teaching table from the model, so you may delete it after the checkpoint.)</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> SUMMARIZECOLUMNS grid: 35 rows, Water Sports 2025 = <strong>4,634,831.55</strong>. Share query: Water Sports <strong>39.20 %</strong>. <code>Top 10 Products</code>: 10 rows, Expedition Paddle 330 <strong>$803,626.14</strong> first, Storm Kayak 710 <strong>$615,770.19</strong> tenth (REFERENCE_NUMBERS, Top 10 products).</p>
+</blockquote>
+<hr />
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>File → Save as</strong> <code>Meridian-L2-M07.pbix</code>.</li>
+<li>What you built: a six-item <code>Time Calculations</code> calculation group with a dynamic format string that replaces per-measure time-intelligence variants; <code>Measure Selector</code> and <code>Dimension Selector</code> field parameters driving one chart; a <code>Discount Scenario</code> what-if parameter with <code>Projected Revenue</code> and <code>Revenue Delta vs Actual</code>; a disconnected <code>Region Selector</code> applied through TREATAS; a <code>Top 10 Products</code> calculated table and two verified queries.</li>
+<li>What's next: Module 8 opens <code>Meridian-L2-M07.pbix</code> and adds visual calculations and advanced visuals to Marcus's analytics page; the calculation group and field parameters stay in use through the Level 2 capstone.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>A second calculation group and precedence.</strong> Create a calculation group <code>Currency</code> with column <code>Unit</code> and two items: <code>USD</code> = <code>SELECTEDMEASURE ()</code> (ordinal 0) and <code>K</code> = <code>SELECTEDMEASURE () / 1000</code> (ordinal 1) with dynamic format string <code>"#,0.0 \K"</code>. Put a slicer on <code>'Currency'[Unit]</code> next to the Part A matrix and select <code>K</code>. Set <code>Currency</code> <strong>Precedence</strong> to 20 and <code>Time Calculations</code> to 10, then swap them and compare.<br />
+<em>Answer:</em> with Currency at the higher precedence (applied first, as the inner transformation), 2025 Current reads <strong>11,815.7 K</strong> and YoY % still reads <strong>12.9%</strong>, because the ratio of two scaled values is unchanged. With Time Calculations at the higher precedence, YoY % is computed first and <em>then</em> divided by 1000, so the cell reads <strong>0.0%</strong> (0.0129 %). Whichever direction your build shows, the rule to remember is: scaling and currency conversion must be applied <em>inside</em> ratio calculations, so give that group the precedence that makes it run first. Formulas in <code>snippets/stretch.dax</code>.</li>
+<li>
+<p><strong>GROUPBY with CURRENTGROUP.</strong> In DAX query view, run:</p>
+<pre class="highlight"><code class="language-dax">EVALUATE
+GROUPBY (
+    ADDCOLUMNS ( Sales, "Cat", RELATED ( Products[Category] ) ),
+    [Cat],
+    "Rev", SUMX ( CURRENTGROUP (), Sales[LineTotal] )
+)
+ORDER BY [Rev] DESC</code></pre>
+<p><em>Answer:</em> seven rows matching the Part E share query: Water Sports <strong>19,838,886.94</strong>, Camping <strong>7,476,682.82</strong>, …, Accessories <strong>2,805,470.07</strong>. GROUPBY is the right tool when the table you group only exists inside your expression (here, Sales with a category column added); SUMX over CURRENTGROUP () aggregates each group's rows.<br />
+3. <strong>Top 3 products per category with GENERATE.</strong> Run:</p>
+<pre class="highlight"><code class="language-dax">EVALUATE
+GENERATE (
+    VALUES ( Products[Category] ),
+    TOPN ( 3,
+        ADDCOLUMNS ( VALUES ( Products[ProductName] ), "Rev", [Total Revenue] ),
+        [Rev], DESC )
+)
+ORDER BY Products[Category], [Rev] DESC</code></pre>
+<p><em>Answer:</em> 21 rows (7 categories × 3). For Water Sports the three are Expedition Paddle 330 (<strong>803,626.14</strong>), Thermal Dry Bag 270 (<strong>760,446.93</strong>) and Storm Paddle 160 (<strong>751,826.08</strong>), the top three overall. The second argument is evaluated once per category row of the first, which is what makes GENERATE a correlated join.</p>
+</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Calculation groups" is not in the Model explorer</td>
+<td>Older Desktop release, or the preview option is off</td>
+<td>Update Desktop; check <strong>Options → Preview features</strong>; restart</td>
+</tr>
+<tr>
+<td>A visual shows an error after Part A: implicit measure not allowed</td>
+<td>Creating the group set <em>Discourage implicit measures</em></td>
+<td>Replace <em>Sum of LineTotal</em> (or any bare column) with the explicit measure</td>
+</tr>
+<tr>
+<td>YoY % shows as currency, e.g. $0.13</td>
+<td>Format string expression not set on the item, or set without quotes</td>
+<td>Select the <code>YoY %</code> item; dynamic format string = <code>"0.0%"</code> including the quotes</td>
+</tr>
+<tr>
+<td>Matrix shows items in the wrong order</td>
+<td>Ordinals not set</td>
+<td>Set Ordinal 0–5 in the Properties pane for each item</td>
+</tr>
+<tr>
+<td><code>Revenue for Selected Regions</code> always equals <code>Total Revenue</code></td>
+<td><code>Region Selector</code> got an auto-created relationship, or the slicer is on <code>Stores[Region]</code></td>
+<td>Delete the relationship in Model view; point the slicer at <code>'Region Selector'[Region]</code></td>
+</tr>
+<tr>
+<td><code>Projected Revenue</code> does not move with the slider</td>
+<td>Slider is a list slicer with multiple values, or the Value measure default is used</td>
+<td>Slicer style <em>Single value</em>; check <code>Discount Scenario Value</code> returns the selection</td>
+</tr>
+<tr>
+<td>SUMMARIZECOLUMNS error: "can't be used in this context"</td>
+<td>Pasted inside a measure</td>
+<td>Use it only in DAX query view or a calculated table</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-dax">-- Part A: calculation group "Time Calculations", column "Time Calculation"
+-- Item Current (ordinal 0)
+SELECTEDMEASURE ()
+
+-- Item PY (ordinal 1)
+CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( Dates[Date] ) )
+
+-- Item YoY % (ordinal 2); dynamic format string:  "0.0%"
+VAR Cur  = SELECTEDMEASURE ()
+VAR Prev = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( Dates[Date] ) )
+RETURN
+    DIVIDE ( Cur - Prev, Prev )
+
+-- Item YTD (ordinal 3)
+CALCULATE ( SELECTEDMEASURE (), DATESYTD ( Dates[Date] ) )
+
+-- Item Rolling 12M (ordinal 4)
+CALCULATE (
+    SELECTEDMEASURE (),
+    DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH )
+)
+
+-- Item FYTD (ordinal 5)
+CALCULATE ( SELECTEDMEASURE (), DATESYTD ( Dates[Date], "9/30" ) )
+
+-- Part B: generated by Modeling → New parameter → Fields, then extended with a Group column
+Measure Selector = {
+    ( "Total Revenue", NAMEOF ( '_Measures'[Total Revenue] ), 0, "Sales" ),
+    ( "Gross Margin",  NAMEOF ( '_Measures'[Gross Margin] ),  1, "Sales" ),
+    ( "Units Sold",    NAMEOF ( '_Measures'[Units Sold] ),    2, "Sales" ),
+    ( "Order Count",   NAMEOF ( '_Measures'[Order Count] ),   3, "Sales" ),
+    ( "Return Count",  NAMEOF ( '_Measures'[Return Count] ),  4, "Returns" )
+}
+
+Dimension Selector = {
+    ( "Category", NAMEOF ( 'Products'[Category] ), 0 ),
+    ( "Region",   NAMEOF ( 'Stores'[Region] ),     1 ),
+    ( "Brand",    NAMEOF ( 'Products'[Brand] ),    2 ),
+    ( "Segment",  NAMEOF ( 'Customers'[Segment] ), 3 )
+}
+
+-- Part C
+Discount Scenario = GENERATESERIES ( 0, 0.3, 0.01 )
+
+Discount Scenario Value = SELECTEDVALUE ( 'Discount Scenario'[Discount Scenario], 0.1 )
+
+Projected Revenue =
+SUMX (
+    Sales,
+    Sales[Quantity] * Sales[UnitPrice] * ( 1 - [Discount Scenario Value] )
+)
+
+Revenue Delta vs Actual = [Projected Revenue] - [Total Revenue]
+
+-- Part D
+Region Selector = VALUES ( Stores[Region] )
+
+Revenue for Selected Regions =
+CALCULATE (
+    [Total Revenue],
+    TREATAS ( VALUES ( 'Region Selector'[Region] ), Stores[Region] )
+)
+
+-- Part E (DAX query view)
+EVALUATE
+SUMMARIZECOLUMNS ( Products[Category], Dates[Year], "Revenue", [Total Revenue] )
+ORDER BY Products[Category], Dates[Year]
+
+EVALUATE
+ADDCOLUMNS (
+    VALUES ( Products[Category] ),
+    "Rev", [Total Revenue],
+    "Share", DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALL ( Products ) ) )
+)
+ORDER BY [Rev] DESC
+
+-- Part E (calculated table)
+Top 10 Products =
+TOPN (
+    10,
+    ADDCOLUMNS ( VALUES ( Products[ProductName] ), "Rev", [Total Revenue] ),
+    [Rev], DESC
+)</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>2025: Current $11,815,659.61 · PY $10,465,846.94 · YoY % 12.9% · FYTD $2,990,922.43; 2022 PY blank</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Slicer 2025-01-01→06-30: 2025 YTD $4,921,695.53, YoY % 9.3%; slicer 2025-11-01→2026-10-31: 2026 Rolling 12M $13,068,366.99</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Units Sold 2025 YoY % = 11.6% (49,357 vs 44,211)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Revenue × Region: Online $21,886,208.83; Return Count × Category: Footwear 3,836, Apparel 3,785</td>
+</tr>
+<tr>
+<td>C</td>
+<td>10 %: Projected Revenue $49,135,867.26; Delta −$1,477,352.70 (gross $54,595,408.07 × 0.9 − $50,613,219.96)</td>
+</tr>
+<tr>
+<td>D</td>
+<td>West + East: $17,944,619.84; Total Revenue unchanged at $50,613,219.96</td>
+</tr>
+<tr>
+<td>E</td>
+<td>35 rows; Water Sports 2025 4,634,831.55; share 39.20 %; Top 10 first $803,626.14, tenth $615,770.19</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>2025 Current 11,815.7 K; YoY % 12.9% when Currency has the higher precedence</td>
+</tr>
+<tr>
+<td>Stretch 2</td>
+<td>Water Sports 19,838,886.94 … Accessories 2,805,470.07</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-06-time-intelligence/index.html">← L2 · 06 DAX V — time intelligence</a><a class="pn next" href="../module-08-visual-calcs-advanced-visuals/index.html">L2 · 08 Visual calculations and advanced visuals →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI Level 2: Analyst (Modeler and DAX) — PL-300 readiness · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../index.html">Start here</a><a href="../index.html">Power BI</a><a href="../../tableau/index.html">Tableau</a><a href="../../data/index.html">Data</a><a href="../../downloads/index.html">Downloads</a><a href="../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="index.html">Level overview and syllabus</a></p><ol><li><a href="module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="module-10-security/index.html">10 · Security</a></li><li><a href="module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Start here</a> / <a href="../index.html">Power BI</a> / Level 2</nav><article class="content"><h1 id="power-bi-level-2-analyst-modeler-and-dax-pl-300-readiness">Power BI Level 2: Analyst (Modeler and DAX) — PL-300 readiness</h1><div class="level-start"><a class="btn" href="module-01-modeling-advanced/index.html">Start Module 01 →</a><a class="btn ghost" href="../../downloads/Meridian-PowerBI-Level-2.zip">Download Level 2 (zip)</a></div>
+<p><strong>Audience:</strong> completed Level 1 (or equivalent: can load, clean, model and visualise a star schema and write SUM / COUNTROWS / DIVIDE measures).<br />
+<strong>Outcome:</strong> build a multi-fact semantic model, write production DAX (evaluation context, CALCULATE, iterators, time intelligence, calculation groups), analyse with visual calculations and AI visuals, tune, secure and deploy it, then prove it in a graded capstone and sit the PL-300 with confidence.<br />
+<strong>Time:</strong> 12 modules × (60–70 min lecture + 85–90 min lab + 15 min quiz) ≈ 32 hours, plus a 6–8 hour capstone and a 60-minute practice exam.<br />
+<strong>Tools:</strong> Power BI Desktop (free, current monthly release, Windows only); a Microsoft Fabric trial, Pro or PPU workspace for Modules 10–12 (offline alternatives are provided and graded equally); DAX Studio (free, optional, Module 9); Tabular Editor 2 (free, optional, Modules 10–11); Git for Windows (Module 11); Python 3 with pandas (optional, to recompute checkpoints).<br />
+<strong>Data:</strong> <code>shared-data/data/L1-core/</code> and <code>shared-data/data/L2-analyst/</code>. Every number in every lab is in <code>shared-data/REFERENCE_NUMBERS.md</code> (its last section collects the extra values Level 2 authors computed).</p>
+<p>The level continues the Level 1 story: you are the analyst on the team at <strong>Meridian Outfitters</strong>, and the Level 1 model you built for Dana now has to carry returns, targets, inventory and the store organisation, be secured for five regional managers, run fast, and live in source control. Each lab is a request from a named stakeholder, and each lab opens the file the previous lab saved.</p>
+<h2 id="syllabus">Syllabus</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Module folder</th>
+<th>Title</th>
+<th>Lecture covers</th>
+<th>Lab (stakeholder) → deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><a href="module-01-modeling-advanced/index.html">module-01-modeling-advanced</a></td>
+<td>Modeling II: multiple facts and tricky relationships</td>
+<td>Multi-fact stars and conformed dimensions; grain; bridge tables vs native many-to-many; bidirectional risks; snowflake, degenerate, junk, role-playing dimensions; SCD; surrogate keys; the blank row; PATH preview</td>
+<td>Marcus (Retail Ops) adds returns, targets, stock and the org chart. <code>Returns</code>, <code>Targets</code>, <code>Category</code> (DISTINCT), <code>Employees</code> (+ <code>Path</code>, <code>Level</code>), <code>Inventory</code>; Return Count 12,937, Attainment % 2025 = 93.93%, naive stock 9,892,629 → <code>Meridian-L2-M01.pbix</code></td>
+</tr>
+<tr>
+<td>02</td>
+<td><a href="module-02-power-query-advanced/index.html">module-02-power-query-advanced</a></td>
+<td>Power Query advanced: M, functions, folding, dataflows</td>
+<td>let/in, lists, records, tables; custom functions and documentation; try/otherwise, cell vs step errors; query folding, indicators, View Native Query; Query Diagnostics; incremental refresh prerequisites; dataflows; privacy levels; Table.Buffer</td>
+<td>Sam (IT) wants one cleaning function. <code>fnCleanText</code>, <code>fnParseDate</code>, <code>fnNormalizeSales</code>; the legacy file survives the folder combine (173,095 → 169,502); <code>RangeStart</code>/<code>RangeEnd</code> with a half-open filter → <code>Meridian-L2-M02.pbix</code></td>
+</tr>
+<tr>
+<td>03</td>
+<td><a href="module-03-evaluation-context/index.html">module-03-evaluation-context</a></td>
+<td>DAX II: evaluation context</td>
+<td>Row context vs filter context; why SUM in a calculated column returns the grand total; RELATED / RELATEDTABLE; context transition; the hidden CALCULATE in measures; EARLIER vs VAR; DAX query view</td>
+<td>Tomás (Merchandising) wants lifetime product revenue and first-order dates. Predict-then-build columns; the four-measure context inspector (Camping × 2025 = 5,277 lines); AVERAGEX traps ($147,560.41) → <code>Meridian-L2-M03.pbix</code></td>
+</tr>
+<tr>
+<td>04</td>
+<td><a href="module-04-calculate/index.html">module-04-calculate</a></td>
+<td>DAX III: CALCULATE and filter modifiers</td>
+<td>The four steps of CALCULATE; boolean vs table filters; ALL, ALLEXCEPT, ALLSELECTED, REMOVEFILTERS, VALUES, KEEPFILTERS; % of total patterns; USERELATIONSHIP; CROSSFILTER; RANKX; TOPN; common mistakes</td>
+<td>Marcus wants shares and ranks that survive slicers. <code>% of Total Revenue</code> (Water Sports 39.20%), <code>Online Share %</code>, <code>Revenue by Ship Date</code>, <code>Category Rank</code>, <code>Top 10 Products Revenue</code> $6,881,731.20, <code>Attainment % (Stores only)</code> 85.51% → <code>Meridian-L2-M04.pbix</code></td>
+</tr>
+<tr>
+<td>05</td>
+<td><a href="module-05-iterators-variables/index.html">module-05-iterators-variables</a></td>
+<td>DAX IV: iterators and variables</td>
+<td>SUMX / AVERAGEX / MEDIANX / MAXX / CONCATENATEX; context transition inside iterators; VAR/RETURN and scoping; weighted averages; replacing calculated columns; DIVIDE, COALESCE; DAX formatting</td>
+<td>Lena (Finance) and Priya (E-commerce) want discounts and an order profile. <code>Discount Amount</code> $3,982,066.65, <code>Average Order Value (X)</code> $465.64, <code>Median Order Value</code> $294.98, <code>Orders over $1,000</code> 12,367; the VAR-outside-CALCULATE bug → <code>Meridian-L2-M05.pbix</code></td>
+</tr>
+<tr>
+<td>06</td>
+<td><a href="module-06-time-intelligence/index.html">module-06-time-intelligence</a></td>
+<td>DAX V: time intelligence</td>
+<td>Date table requirements; shifting (DATEADD, SAMEPERIODLASTYEAR, PARALLELPERIOD); accumulating (DATESYTD, TOTALYTD with "9/30"); DATESINPERIOD rolling 12; partial periods; semi-additive measures (LASTNONBLANK, LASTNONBLANKVALUE); averages over months</td>
+<td>Lena wants one agreed set of time comparisons. <code>Revenue PY</code>, <code>Revenue YoY %</code>, <code>Revenue YTD</code> ($4,921,695.53 at Jun 2025), <code>Revenue FYTD</code> ($12,961,664.15), <code>Revenue Rolling 12M</code> ($13,068,366.99), <code>Revenue PY (to date)</code> (2026 is +13.18%, not −8.96%), <code>Units On Hand</code> 134,219 → <code>Meridian-L2-M06.pbix</code></td>
+</tr>
+<tr>
+<td>07</td>
+<td><a href="module-07-table-functions-patterns/index.html">module-07-table-functions-patterns</a></td>
+<td>DAX VI: table functions, calculation groups, field parameters</td>
+<td>SUMMARIZE, SUMMARIZECOLUMNS, ADDCOLUMNS, GROUPBY, CROSSJOIN, GENERATE, TOPN; calculated tables; TREATAS; calculation groups in Model view; field parameters; what-if parameters; dynamic format strings; DAX UDFs (preview)</td>
+<td>Lena wants "one switch", Dana wants to choose. <code>Time Calculations</code> group (six items), <code>Measure Selector</code> / <code>Dimension Selector</code>, <code>Discount Scenario</code> → <code>Projected Revenue</code> $49,135,867.26 at 10%, <code>Region Selector</code> with TREATAS → <code>Meridian-L2-M07.pbix</code></td>
+</tr>
+<tr>
+<td>08</td>
+<td><a href="module-08-visual-calcs-advanced-visuals/index.html">module-08-visual-calcs-advanced-visuals</a></td>
+<td>Visual calculations and advanced visuals</td>
+<td>RUNNINGSUM, MOVINGAVERAGE, PREVIOUS, RANK, COLLAPSE; decomposition tree; key influencers; smart narrative; anomaly detection; forecasting; clustering and play axis; small multiples; Card (new); conditional formatting with fx; dynamic titles; custom visuals</td>
+<td>Marcus wants an <strong>Analytics</strong> page that explains the numbers. <code>Sales[Was Returned]</code> via LOOKUPVALUE; key influencers (Footwear, Apparel ≈ 2×); 6-month forecast; attainment icons (0 green, 35 amber, 5 red in 2025) → <code>Meridian-L2-M08.pbix</code></td>
+</tr>
+<tr>
+<td>09</td>
+<td><a href="module-09-performance/index.html">module-09-performance</a></td>
+<td>Performance tuning</td>
+<td>The three clocks; VertiPaq storage and cardinality; Performance Analyzer; DAX Studio Server Timings and VertiPaq Analyzer; FE vs SE; CallbackDataID; six anti-patterns; report hygiene; Optimize ribbon; aggregations preview</td>
+<td>Marcus says the page "takes forever". Six slow-but-correct measures replaced by fast twins with identical numbers; the model shrunk; an Apply all slicers button → <code>Meridian-L2-M09.pbix</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="module-10-security/index.html">module-10-security</a></td>
+<td>Security</td>
+<td>The six security layers; static and dynamic RLS with USERPRINCIPALNAME; hierarchy RLS with PATHCONTAINS; the direction problem; View as; workspace roles bypass RLS; OLS and masking; sensitivity labels; RLS performance and audit</td>
+<td>Sam wants the model locked down. Hidden <code>Security Region Access</code> table; roles <code>Region Manager</code> (dynamic, "All" handled), <code>Store Manager</code> (Heidi Lee = $772,687.47), <code>Executive</code>; published and tested → <code>Meridian-L2-M10.pbix</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="module-11-deployment-lifecycle/index.html">module-11-deployment-lifecycle</a></td>
+<td>Deployment and lifecycle management</td>
+<td>PBIP and TMDL; Git for BI developers; Fabric workspace Git integration; deployment pipelines and rules; shared models and thin reports; endorsement; lineage and impact analysis; refresh monitoring; the XMLA endpoint (capacity only, read-only by default)</td>
+<td>Sam wants source control and a Dev → Test → Prod path. PBIP in Git, <code>Net Revenue</code> $47,785,084.45 on a feature branch, pipeline with a <code>DataFolder</code> rule, thin report, certification, lineage → <code>Meridian-L2-M11.pbip</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="module-12-capstone/index.html">module-12-capstone</a></td>
+<td>Level 2 capstone: Meridian Executive Analytics</td>
+<td>Brief, rubric, build order, performance budget, pitfalls, presenting; the PL-300 exam, domain mapping and a study plan</td>
+<td>Dana wants the Monday pack. Five secured pages on the full model, ≥25 verified measures, calculation group, visual calcs, dynamic RLS with an eight-user test matrix, performance budget, PBIP in Git with a Dev → Test pipeline, six-finding memo, model document → <code>Meridian-L2-Capstone.pbip</code>; then <code>practice-exam.md</code> (30 questions)</td>
+</tr>
+</tbody>
+</table>
+<p>Each module folder holds <code>README.md</code> (overview, objectives, file list), <code>deck.json</code> (the lecture, rendered to <code>module-XX-&lt;slug&gt;-slides.pptx</code>), <code>lab.md</code>, <code>quiz.md</code> and a <code>snippets/</code> folder with the DAX, M and scripts to copy. Module 12 replaces the lab and quiz with <code>project-brief.md</code>, <code>rubric.md</code>, <code>solution-walkthrough.md</code> and <code>practice-exam.md</code>. <a href="curriculum.html"><code>CURRICULUM.md</code></a> is the one-page planning version of this table.</p>
+<h2 id="prerequisites-and-setup">Prerequisites and setup</h2>
+<ol>
+<li><strong>Level 1 complete</strong>, or the equivalent skills. The file chain starts from <code>Meridian-L1-Capstone.pbix</code>.</li>
+<li><strong>No Level 1 file?</strong> Follow <a href="starter/index.html"><code>starter/README.md</code></a>: about 20 minutes to rebuild the five-table star, the DAX <code>Dates</code> table (2022-01-01 to 2026-12-31, marked, fiscal year from 1 October, <code>Calendar</code> hierarchy), the inactive <code>ShipDate</code> relationship and the twelve core measures (Total Revenue … Revenue per Customer, including Line Count) in <code>_Measures</code>. Save it as <code>Meridian-L1-Capstone.pbix</code> and Lab 1 is true to the letter. The starter does not rebuild Level 1's pages, theme, <code>DataFolder</code> parameter or the Module 10 <code>Online Revenue</code> / <code>Online Share</code> measures; the labs say what to do when one of those is missing.</li>
+<li><strong>Data.</strong> Copy <code>shared-data/data/L1-core/</code> and <code>shared-data/data/L2-analyst/</code> to a short local path (for example <code>C:\Meridian\data\</code>). Module 2 Part F optionally uses <code>shared-data/data/database/meridian.db</code> with the 64-bit SQLite ODBC driver; Module 9 stretch 2 touches <code>L3-enterprise/web_sessions.csv</code>.</li>
+<li><strong>Desktop.</strong> Power BI Desktop, any 2026 monthly release, from the Microsoft Store (Windows 10/11 64-bit; Mac users need a Windows VM or cloud desktop). Module 7 needs calculation-group authoring in Model view and Module 8 needs visual calculations, both generally available in 2025+ releases.</li>
+<li><strong>Service access (Modules 10–12).</strong> A work or school account with a Fabric trial, Pro or PPU workspace. Start the trial a week before Module 10 (<strong>app.powerbi.com</strong> → account manager → <strong>Start trial</strong>). Deployment pipelines, Git integration and the XMLA endpoint need capacity (a Fabric trial is enough); a Pro workspace on shared capacity has no XMLA endpoint, and on capacity it is read-only until an admin enables read-write. Every service step has an offline alternative worth the same marks.</li>
+<li><strong>Optional tools.</strong> DAX Studio (daxstudio.org) for Module 9; Tabular Editor 2 (tabulareditor.com) for Module 10 Part E and Module 11 stretch 2; Git for Windows and a text editor (VS Code) for Module 11; Python 3 with pandas to rerun <code>module-07-table-functions-patterns/snippets/expected_values.py</code> or recompute any checkpoint.</li>
+<li><strong>Rendering the decks (instructors).</strong> From the repository root: <code>node tools/build_all.js powerbi/level-2</code> (Node.js required). The speaker notes are the full lecture script.</li>
+</ol>
+<h2 id="the-file-chain-and-what-each-module-expects">The file chain and what each module expects</h2>
+<p>Labs are cumulative: Lab N opens <code>Meridian-L2-M(N−1).pbix</code> and saves <code>Meridian-L2-MN.pbix</code>; Module 11 saves as a Power BI Project (<code>Meridian-L2-M11.pbip</code>) and the capstone continues as <code>Meridian-L2-Capstone.pbip</code>. Every lab has a <strong>Rejoining</strong> section that rebuilds the minimum from the CSVs, so a missed week never blocks the next one. Names matter: later modules look for these exactly, and the capstone brief (section 2.2a) lists the whole inheritance in one table.</p>
+<table>
+<thead>
+<tr>
+<th>After module</th>
+<th>Tables and columns in the model</th>
+<th>Measures in <code>_Measures</code> (new)</th>
+<th>Other objects later modules rely on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1 / starter</td>
+<td><code>Sales</code>, <code>Products</code>, <code>Stores</code>, <code>Customers</code>, DAX <code>Dates</code> (marked, 1,826 rows, <code>Calendar</code> hierarchy, FiscalYear), inactive <code>Sales[ShipDate]</code> → <code>Dates[Date]</code></td>
+<td>Total Revenue, Total Cost, Gross Margin, Margin %, Units Sold, Order Count, Line Count, Customer Count, Average Order Value, Lines per Order, Average Discount, Revenue per Customer (a capstone file also has Online Revenue, Online Share and three title measures)</td>
+<td><code>_Measures</code>; auto date/time off</td>
+</tr>
+<tr>
+<td>01</td>
+<td><code>Returns</code> (12,937), <code>Targets</code> (16,800), <code>Category</code> (7, <code>DISTINCT ( Products[Category] )</code>), <code>Employees</code> (255, + <code>Path</code>, <code>Level</code>), <code>Inventory</code> (147,320); <code>Stores</code> reloaded from <code>stores_with_managers.csv</code></td>
+<td>Return Count, Refund Amount, Return Rate, Target Revenue, Attainment %, Employee Count, Units On Hand (naive, do not use)</td>
+<td>Returns, Targets and Inventory relate only to dimensions (never Returns → Sales); Products → Category ← Targets; pages Returns, Targets, Org, Inventory</td>
+</tr>
+<tr>
+<td>02</td>
+<td>—</td>
+<td>—</td>
+<td>function queries <code>fnCleanText</code>, <code>fnParseDate</code>, <code>fnNormalizeSales</code>; parameters <code>RangeStart</code>, <code>RangeEnd</code> (Date/Time); <code>FilterRange</code> step on Sales; load-disabled <code>Lab2 Staging</code> group</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>Sales[Category]</code>, <code>Products[Product Revenue]</code> (and optional <code>Product Revenue X</code>), <code>Customers[First Order Date]</code>, <code>Customers[Order Count]</code></td>
+<td>Customer Rows, Rows In Context, Categories In Context, Is Category Filtered, Selected Year, Avg Line Revenue, Avg Product Revenue, Avg Customer Revenue</td>
+<td>pages Lab 3 and Inspector</td>
+</tr>
+<tr>
+<td>04</td>
+<td>—</td>
+<td>Revenue All Categories, % of Total Revenue, % of Category (parent), % of Visual Total, Online Revenue (if not from L1), Store Revenue, Online Share %, Water Sports Revenue, Water Sports Revenue (Keep), Revenue by Ship Date, Ship vs Order Difference, Target Revenue via Products, Revenue Ignoring Products, Category Rank, Store Rank in Region, Top 10 Products Revenue, Top 10 Products Share %, Attainment % (Stores only)</td>
+<td>pages Shares, Channel, Ship date, Ranks, Attainment</td>
+</tr>
+<tr>
+<td>05</td>
+<td>—</td>
+<td>Discount Amount, Gross Revenue, Discount %, Average Order Value (X), Median Order Value, Max Order Value, Average Basket Lines, Weighted Avg Discount, Revenue of Orders over $1,000, Orders over $1,000, Average Product Revenue, Top 3 Categories; Margin %, Discount % and Average Order Value (X) refactored with VAR</td>
+<td><code>Store Revenue</code> confirmed (from Module 04)</td>
+</tr>
+<tr>
+<td>06</td>
+<td>—</td>
+<td>Revenue PY, Revenue YoY, Revenue YoY %, Revenue Prev Month, Revenue MoM %, Revenue YTD, Revenue YTD PY, Revenue YTD YoY %, Revenue FYTD, Revenue QTD, Revenue MTD, Revenue Rolling 12M, Revenue PY (to date), Revenue YoY % (to date), Units On Hand, Units On Hand (LASTDATE), Units On Hand (LNBV), Avg Monthly Revenue</td>
+<td>naive stock measure deleted; page Time Intelligence; display folder Time Intelligence</td>
+</tr>
+<tr>
+<td>07</td>
+<td>calculation group <code>Time Calculations</code> (Current, PY, YoY %, YTD, Rolling 12M, FYTD); field parameters <code>Measure Selector</code>, <code>Dimension Selector</code>; what-if <code>Discount Scenario</code>; disconnected <code>Region Selector</code>; teaching table <code>Top 10 Products</code></td>
+<td>Projected Revenue, Revenue Delta vs Actual, Revenue for Selected Regions (+ generated Discount Scenario Value)</td>
+<td><em>Discourage implicit measures</em> is on; pages Time Calculations, Dana, Regions</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>Sales[Was Returned]</code> (LOOKUPVALUE on OrderLineID), <code>Sales[Discount Band]</code>, <code>Stores[StoreID (clusters)]</code></td>
+<td>Analytics Title, Analytics Subtitle</td>
+<td>page <strong>Analytics</strong> with visual calculations, decomposition tree, key influencers, narrative, anomaly detection, forecast</td>
+</tr>
+<tr>
+<td>09</td>
+<td>money columns as Fixed decimal; <code>Customers[BirthDate]</code> and unused columns removed (<code>Email</code> kept for Module 10); optional Option 2 moves <code>Was Returned</code> to Power Query and drops <code>Sales[OrderLineID]</code></td>
+<td>Top Product Revenue, Discounted Revenue (six <code>Bad …</code> measures created and deleted)</td>
+<td>page Operations Overview with an Apply all slicers button; <code>perf_before.json</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>hidden, unrelated <code>Security Region Access</code> (7 rows)</td>
+<td>(Who Am I created and deleted)</td>
+<td>roles <strong>Region Manager</strong>, <strong>Store Manager</strong>, <strong>Executive</strong>; optional OLS on <code>Customers[Email]</code>; published to <strong>Meridian Dev</strong></td>
+</tr>
+<tr>
+<td>11</td>
+<td>—</td>
+<td>Net Revenue</td>
+<td><code>Meridian-L2-M11.pbip</code> in Git (<code>.gitignore</code> excludes <code>.pbi/cache.abf</code>); description on Total Revenue; pipeline <strong>Meridian Analytics</strong> (Dev/Test/Prod) with a <code>DataFolder</code> rule; thin report <strong>Meridian Exec (thin)</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td>model audited: teaching tables removed, zero bidirectional relationships</td>
+<td>≥25 measures incl. new Refund % of Revenue, Net Margin %, Target Revenue To Date, Attainment % To Date, Inventory Value at Cost, Lines Below Reorder Point, Promo Revenue %, New Customers, Returning Customers</td>
+<td><code>Meridian-L2-Capstone.pbip</code>: pages Executive summary · Sales vs target · Products &amp; returns · Inventory · Customers; RLS test matrix; <code>PerformanceAnalyzer.json</code>; memo; model document</td>
+</tr>
+</tbody>
+</table>
+<p>Three naming rules keep the chain intact: <strong>Returns is never related to Sales</strong> (Module 1 explains why; Module 8 uses <code>LOOKUPVALUE</code> instead); <strong><code>Average Order Value</code> is Level 1's DIVIDE measure and <code>Average Order Value (X)</code> is Module 5's iterator</strong> (both read $465.64); and <strong><code>Discount Amount</code> is the SUMX of Quantity × UnitPrice × Discount, $3,982,066.65</strong> (gross − net, $3,982,188.11, is explained as a rounding variant, never used as the answer).</p>
+<h2 id="schedules">Schedules</h2>
+<h3 id="12-week-cadence-one-module-per-week-about-253-hours-per-week">12-week cadence (one module per week, about 2.5–3 hours per week)</h3>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Module</th>
+<th>Session plan</th>
+<th>Homework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>01</td>
+<td>Starter check (15 min, for students without the Level 1 file) · lecture (65) · lab Parts A–B</td>
+<td>Lab Parts C–D, quiz 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>02</td>
+<td>Lecture · lab Parts A–C</td>
+<td>Lab Parts D–E (F optional), quiz 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>03</td>
+<td>Lecture · lab Parts A–B (predictions on paper)</td>
+<td>Lab Parts C–E, quiz 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>04</td>
+<td>Lecture · lab Parts A–B</td>
+<td>Lab Parts C–E, quiz 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>05</td>
+<td>Lecture · lab Parts A–C</td>
+<td>Lab Parts D–E, quiz 5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>06</td>
+<td>Lecture · lab Parts A–C</td>
+<td>Lab Parts D–F, quiz 6; start the Fabric trial</td>
+</tr>
+<tr>
+<td>7</td>
+<td>07</td>
+<td>Lecture · lab Parts A–B</td>
+<td>Lab Parts C–E, quiz 7</td>
+</tr>
+<tr>
+<td>8</td>
+<td>08</td>
+<td>Lecture · lab Parts A–C</td>
+<td>Lab Parts D–E, quiz 8; install DAX Studio</td>
+</tr>
+<tr>
+<td>9</td>
+<td>09</td>
+<td>Lecture · lab Parts A–C</td>
+<td>Lab Parts D–E, quiz 9</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10</td>
+<td>Lecture · lab Parts A–D</td>
+<td>Lab Parts E–F (or the questions at the end of F), quiz 10</td>
+</tr>
+<tr>
+<td>11</td>
+<td>11</td>
+<td>Lecture · lab Parts A–B (Desktop and Git)</td>
+<td>Lab Parts C–F or their offline alternatives, quiz 11; read the capstone brief</td>
+</tr>
+<tr>
+<td>12</td>
+<td>12</td>
+<td>Capstone launch deck (40 min) · model audit and measures (2 h) · pair check of values</td>
+<td>Finish the capstone within two weeks; sit the practice exam before the final session; presentations in a follow-up session</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-week-cadence-two-modules-per-week-about-56-hours-per-week-two-evenings-or-one-full-day">6-week cadence (two modules per week, about 5–6 hours per week; two evenings or one full day)</h3>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Modules</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>01 + 02</td>
+<td>Run the starter recipe before the first session for anyone without <code>Meridian-L1-Capstone.pbix</code>; Lab 2 Part F is optional and needs the ODBC driver</td>
+</tr>
+<tr>
+<td>2</td>
+<td>03 + 04</td>
+<td>The two conceptual DAX modules; insist on the written predictions in Lab 3, they are what makes Lab 4 easy</td>
+</tr>
+<tr>
+<td>3</td>
+<td>05 + 06</td>
+<td>Iterators then time intelligence; check Checkpoint C4 of Lab 6 ($13,068,366.99 and the 2026-12-31 explanation) before Module 7, which builds on it</td>
+</tr>
+<tr>
+<td>4</td>
+<td>07 + 08</td>
+<td>Calculation groups and the Analytics page; Module 8 needs a 2025+ Desktop release; start the Fabric trial this week</td>
+</tr>
+<tr>
+<td>5</td>
+<td>09 + 10</td>
+<td>Performance then security; students without DAX Studio follow the <em>Without DAX Studio</em> steps; Lab 10 Part F needs the workspace</td>
+</tr>
+<tr>
+<td>6</td>
+<td>11 + 12</td>
+<td>PBIP and pipeline, then the capstone launch; the capstone is finished as homework over the following two weeks, followed by the practice exam</td>
+</tr>
+</tbody>
+</table>
+<p>Self-paced learners: budget about 3 hours per module and 8 hours for the capstone, in order. Modules 3, 4 and 6 are the ones not to rush; everything after them assumes you can predict a filter context.</p>
+<h2 id="grading">Grading</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Weight</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quizzes (Modules 1–11)</td>
+<td>20%</td>
+<td>12–14 questions each, answer key in <code>quiz.md</code>; 4–6 per quiz are marked <strong>[PL-300]</strong> exam style. Best 10 of 11 count.</td>
+</tr>
+<tr>
+<td>Labs (Modules 1–11)</td>
+<td>40%</td>
+<td>A lab is complete when its checkpoints match the answer key and the saved file opens with the expected objects; the Checkpoint boxes and the answer-key table in each <code>lab.md</code> are the marking scheme. Stretch goals are optional and earn no extra credit.</td>
+</tr>
+<tr>
+<td>Capstone (Module 12)</td>
+<td>30%</td>
+<td>100-point rubric in <code>module-12-capstone/rubric.md</code>: Model 20 · DAX measures 25 · Time intelligence &amp; semi-additive 10 · Visuals &amp; analytics 15 · Security 10 · Performance &amp; lifecycle 10 · Memo &amp; documentation 10. Passing 70, distinction 85. A grader checks a submission in about 20 minutes with <code>solution-walkthrough.md</code>.</td>
+</tr>
+<tr>
+<td>Practice exam (Module 12)</td>
+<td>10%</td>
+<td><code>practice-exam.md</code>: 30 PL-300-style questions, sat once under a 60-minute limit and self-marked from the key. Marked on completion and an honest score sheet submitted with the capstone, not on the score itself; its purpose is to tell the student whether to book the exam.</td>
+</tr>
+</tbody>
+</table>
+<p>Modules 10–12 accept the <strong>offline alternative</strong> (written plans and the documented UI paths) at full marks for students who cannot get a Fabric or Pro workspace.</p>
+<h2 id="pl-300-mapping">PL-300 mapping</h2>
+<p>Level 2 completes the PL-300 outline that Level 1 began. Exam-style quiz questions are marked <strong>[PL-300]</strong>; the capstone's <code>practice-exam.md</code> has 30 questions tagged by domain (8 Prepare · 8 Model · 8 Visualize · 6 Manage).</p>
+<table>
+<thead>
+<tr>
+<th>PL-300 domain</th>
+<th>Skill</th>
+<th>Covered in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prepare the data</strong> (25–30%)</td>
+<td>Connect to sources; folding and native queries; profiling; cleaning; combining files; parameters; incremental refresh prerequisites; dataflows; privacy levels; Query Diagnostics</td>
+<td>Level 1 Modules 2–4; <strong>Level 2 Module 2</strong> (M, functions, folding, diagnostics, RangeStart/RangeEnd)</td>
+</tr>
+<tr>
+<td><strong>Model the data</strong> (25–30%)</td>
+<td>Star schema, multiple facts, bridge tables, many-to-many, role-playing dimensions, cardinality and direction, hierarchies, date tables</td>
+<td><strong>Module 1</strong> (model), <strong>Module 4</strong> (USERELATIONSHIP, CROSSFILTER), <strong>Module 6</strong> (date table requirements)</td>
+</tr>
+<tr>
+<td></td>
+<td>Calculated tables and columns; evaluation context; CALCULATE and filter modifiers; iterators; variables; DAX query view</td>
+<td><strong>Modules 3, 4, 5, 7</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>Time intelligence; semi-additive measures; calculation groups; field parameters; what-if parameters</td>
+<td><strong>Modules 6, 7</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>Optimise model performance: remove columns, data types, cardinality, Performance Analyzer, DAX Studio, aggregations (concept)</td>
+<td><strong>Module 9</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>Row-level security (static, dynamic, hierarchy), object-level security (concept), View as</td>
+<td><strong>Module 10</strong></td>
+</tr>
+<tr>
+<td><strong>Visualize and analyze the data</strong> (25–30%)</td>
+<td>Visuals, formatting, conditional formatting, small multiples, Card (new), slicers; accessibility and design</td>
+<td>Level 1 Modules 8–10; <strong>Module 8</strong> (conditional formatting with measures, dynamic titles)</td>
+</tr>
+<tr>
+<td></td>
+<td>AI visuals (decomposition tree, key influencers, smart narrative, Q&amp;A), Analytics pane (anomaly detection, forecast, clustering), visual calculations</td>
+<td><strong>Module 8</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>Identify patterns and trends; share of total, ranking, top N, running totals, moving averages</td>
+<td><strong>Modules 4, 8</strong></td>
+</tr>
+<tr>
+<td><strong>Manage and secure Power BI</strong> (15–20%)</td>
+<td>Workspaces and roles; publishing; apps; sharing; endorsement; lineage and impact analysis; refresh, gateways, failure notifications; sensitivity labels</td>
+<td>Level 1 Module 11; <strong>Module 11</strong> (endorsement, lineage, refresh monitoring), <strong>Module 10</strong> (labels, workspace roles vs RLS)</td>
+</tr>
+<tr>
+<td></td>
+<td>Deployment pipelines and rules; PBIP, TMDL and Git integration; XMLA endpoint and licensing; RLS assignment and testing in the Service</td>
+<td><strong>Modules 10, 11</strong></td>
+</tr>
+</tbody>
+</table>
+<p>What the course does not cover and the exam may still ask: paginated reports, Power BI Report Server, Excel-centric features (Analyze in Excel is mentioned in Module 10 only), the mobile app beyond Level 1, and Dataverse / Azure-specific connectors. Level 3 covers DirectQuery, composite models, user-defined aggregations and Fabric items, which the PL-300 touches only lightly.</p>
+<h2 id="the-meridian-cast">The Meridian cast</h2>
+<p>Keep these names and roles exactly when you extend the course.</p>
+<table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Role</th>
+<th>Asks for (Level 2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dana Whitfield</td>
+<td>CEO</td>
+<td>the selector page (Module 7) and the executive pack (Module 12)</td>
+</tr>
+<tr>
+<td>Marcus Oyelaran</td>
+<td>VP Retail Operations</td>
+<td>returns, targets, stock, the org chart (Module 1); shares and ranks (Module 4); the Analytics page (Module 8); the slow report (Module 9); inventory in the capstone</td>
+</tr>
+<tr>
+<td>Priya Natarajan</td>
+<td>Head of E-commerce</td>
+<td>the order profile (Module 5); revenue by ship date (Module 4); online share and promos in the capstone</td>
+</tr>
+<tr>
+<td>Tomás Reyes</td>
+<td>Merchandising Director</td>
+<td>product revenue and first-order dates (Module 3); returns by category; Net Revenue (Module 11)</td>
+</tr>
+<tr>
+<td>Lena Okafor</td>
+<td>Finance Controller</td>
+<td>discounts and auditable ratios (Module 5); the time-intelligence pack (Module 6); the "one switch" calculation group (Module 7); margin after refunds in the capstone</td>
+</tr>
+<tr>
+<td>Sam Kowalczyk</td>
+<td>IT / Data Platform lead</td>
+<td>reusable Power Query functions (Module 2); security (Module 10); source control and the pipeline (Module 11)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-use-this-course">How to use this course</h2>
+<h3 id="instructors">Instructors</h3>
+<ul>
+<li><strong>Before the cohort:</strong> render the decks, run the starter recipe and Lab 1 yourself on a clean Windows machine with a current Desktop release, and confirm your tenant allows Fabric trials, workspace creation, deployment pipelines and Git integration (Module 11's README has a note on labels that move). Decide which cadence you run and send the Prerequisites section two weeks ahead.</li>
+<li><strong>Each session:</strong> the deck's speaker notes are the lecture; <code>demo</code> slides are live demonstrations the lab then repeats. Every deck has 4–6 quiz slides for in-class checks. Hand off with the <code>lab</code> slide. Labs reference lecture content by quoted slide title, so you can find the slide quickly if a student asks where something was taught.</li>
+<li><strong>During labs:</strong> the Checkpoint boxes are your walk-round tool; if a number differs, the Troubleshooting table in the same lab names the likely cause. Students who lose a file use the Rejoining section rather than your time. Every checkpoint value is in <code>shared-data/REFERENCE_NUMBERS.md</code>, including the Level 2 section at the end.</li>
+<li><strong>Keeping the chain intact:</strong> the file-chain table above and the capstone brief's section 2.2a list what each module expects. If you rename an object in one module, change it in every later module, in <code>CURRICULUM.md</code> and here.</li>
+<li><strong>Grading:</strong> quizzes self-mark from the answer key; labs are checked against the answer-key table; the capstone uses the rubric and the 20-minute grading walkthrough; the practice exam is marked on completion. <code>solution-walkthrough.md</code> is for graders only until students have submitted.</li>
+<li><strong>Numbers:</strong> quote only values from <code>REFERENCE_NUMBERS.md</code>. If a new one is needed, compute it from the CSVs with the stated method and add it to the Level 2 section there.</li>
+</ul>
+<h3 id="self-paced-learners">Self-paced learners</h3>
+<ul>
+<li>Read each module's <code>README.md</code>, then the deck's speaker notes (open the <code>.pptx</code> in PowerPoint's Notes view, or read <code>deck.json</code>), then do the lab, then the quiz. The notes are the lecture; you miss nothing by not having an instructor.</li>
+<li>Do the modules in order and keep every <code>Meridian-L2-MXX.pbix</code>; name them exactly, because the next lab opens them by name. Save under the new name at the start of each lab (<strong>File → Save as</strong>) so the previous one is never overwritten.</li>
+<li>Verify every Checkpoint before moving on. A wrong number early (a missing relationship, a mis-named measure) surfaces as confusing errors three modules later; the Troubleshooting tables are written for exactly that.</li>
+<li>Write your predictions down in Lab 3 and keep a results table in Lab 9. Both labs are about reasoning, and the numbers alone do not teach it.</li>
+<li>If you cannot get a Fabric or Pro workspace, do Modules 1–9 in full and the offline alternatives in Modules 10–12; you lose nothing in the grading.</li>
+<li>Stretch goals are optional. Do them when a module felt easy.</li>
+<li>Finish with the capstone, write the memo and the model document, fill in the self-check, sit the practice exam under time, and only then read the solution walkthrough. Level 3 opens your capstone project on day one.</li>
+</ul></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

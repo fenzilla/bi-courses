@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Paginated reports · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li class="current"><a href="index.html">06 · Paginated reports</a></li><li><a href="../module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 06</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-06-paginated-reports-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-06-the-meridian-store-pl-paginated-report">Lab 06: The Meridian Store P&amp;L (paginated report)</h1>
+<p><strong>Course:</strong> Power BI · Level 3 · Module 06<br />
+<strong>Time:</strong> 90 minutes (Parts A–C ≈ 55 min; Parts D–F ≈ 35 min; stretch goals extra)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "Every store manager should get a one-page P&amp;L for their store on the first working day of the month: revenue, cost, margin, target and attainment by category, colour-coded, as a PDF in their inbox. The numbers must match the executive report exactly."<br />
+<strong>You will build:</strong> a paginated report <code>Meridian-Store-PnL.rdl</code> on the published <strong>Meridian Enterprise Model</strong> with Store and Month parameters, a formatted matrix with conditional colours, header and footer; exported to PDF and Excel; published; two subscriptions; embedded in the executive report as a paginated report visual; and a row-level security test.<br />
+<strong>Start from:</strong> the items Module 05 Part H published to <strong>Meridian Analytics (Dev)</strong>: the semantic model <strong>Meridian Enterprise Model</strong> (from <code>Meridian-L3-M05.pbip</code>) and the thin report <strong>Meridian Executive</strong> (<code>Meridian-Executive.pbix</code>). No <code>.pbip</code> is opened or changed in this lab (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-Store-PnL.rdl</code> (local file) and the published report <strong>Meridian Store P&amp;L</strong></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Software: <strong>Power BI Report Builder</strong> (free; Part A step 1 installs it). Power BI Desktop for Part E.</li>
+<li>Workspace: the Fabric trial / Pro / PPU workspace holding <strong>Meridian Enterprise Model</strong>. Parts D–F need it; Parts A–C only need read access to the model.</li>
+<li>Files: no CSVs are loaded in this lab; everything is read from the semantic model. Expected values below were computed from <code>shared-data/data/L1-core/sales_all.csv</code>, <code>products.csv</code> and <code>shared-data/data/L2-analyst/targets_monthly.csv</code> (method stated at each checkpoint).</li>
+<li>Snippets: <code>snippets/datasets.dax</code> (every DAX query), <code>snippets/expressions.txt</code> (every expression), <code>snippets/Meridian-Store-PnL.rdl</code> (a skeleton to rejoin from).</li>
+<li>Concepts from the lecture this lab exercises, in order: interactive vs paginated ("Interactive vs paginated reports", "Classic paginated use cases"); Report Builder tour and data sources ("Power BI Report Builder tour", "Data sources a paginated report can read"); DAX datasets and parameters ("A DAX dataset with parameters", "Parameters: from prompt to query", "Demo: a parameterised dataset on the Meridian model"); tablix, groups and totals ("The tablix family", "Groups, totals, sorting and filters"); expressions and conditional formatting ("Expressions: Visual Basic, one line at a time", "Conditional formatting is just an expression on a property"); page setup ("Page setup for print"); exports ("Export formats and what changes"); publishing and subscriptions ("Publishing requirements, as documented in 2026", "Subscriptions with parameter values"); the paginated report visual ("The paginated report visual inside a Power BI report"); RLS ("Row-level security on a semantic-model-backed paginated report").</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>You need a published semantic model that has the tables <code>Stores</code>, <code>Dates</code> (with <code>YearMonth</code> text column), <code>Category</code> (the one-column bridge table from Level 2 Module 01) and <code>Targets</code>, and the measures <strong>Total Revenue</strong>, <strong>Total Cost</strong>, <strong>Gross Margin</strong>, <strong>Target Revenue</strong> and <strong>Attainment %</strong>. Any Level 3 project (<code>Meridian-L3-M05.pbip</code> ideally, otherwise <code>Meridian-L2-Capstone.pbip</code> from the starter, or any Level 2 file from Module 01 onward) has all of them: open it in Desktop, <strong>Home → Publish</strong> to <strong>Meridian Analytics (Dev)</strong>, then in the Service rename the semantic model to <strong>Meridian Enterprise Model</strong> (More options → Settings → name). If you also lack the executive report for Part E, follow Module 05 Part H steps 69–70 (a one-page thin report saved as <code>Meridian-Executive.pbix</code> and published as <strong>Meridian Executive</strong>); it takes five minutes.</p>
+<p>If you fall behind in Parts A–B, open <code>snippets/Meridian-Store-PnL.rdl</code> in Report Builder and re-point its data source at your model (<strong>Report Data → Data Sources → MeridianEnterpriseModel → right-click → Data Source Properties → Build</strong>). It contains the two datasets, both parameters, and the finished matrix.</p>
+<hr />
+<h2 id="part-a-report-builder-data-source-datasets-and-parameters-25-min">Part A: Report Builder, data source, datasets and parameters (≈25 min)</h2>
+<h3 id="a1-install-and-open-report-builder">A1. Install and open Report Builder</h3>
+<ol>
+<li>Download <strong>Microsoft Power BI Report Builder</strong> from the Microsoft Download Center (search "Power BI Report Builder download"; it is a free <code>.msi</code>). Install with the defaults. It is a separate program from Power BI Desktop.</li>
+<li>Open <strong>Power BI Report Builder</strong>. On the start screen choose <strong>Blank Report</strong>. If the start screen does not appear, <strong>File → New → Blank Report</strong>.</li>
+<li><strong>View</strong> tab: make sure <strong>Report Data</strong>, <strong>Properties</strong>, <strong>Grouping</strong> (the Row Groups / Column Groups panes) and <strong>Ruler</strong> are ticked.</li>
+<li><strong>File → Save As</strong>, name the file <code>Meridian-Store-PnL.rdl</code> in your module folder. Save often; Report Builder has no autosave.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Report Builder with an empty design surface, Report Data pane on the left showing Built-in Fields, Parameters, Images, Data Sources, Data Sets.</em></p>
+</blockquote>
+<h3 id="a2-data-source-the-published-semantic-model">A2. Data source: the published semantic model</h3>
+<ol start="5">
+<li>In the <strong>Report Data</strong> pane, right-click <strong>Data Sources → Add Power BI Semantic Model Connection</strong> (older builds: <strong>Add Data Source → Power BI Dataset</strong>). If prompted, sign in with the account that can see your workspace.</li>
+<li>In the picker, select your workspace and <strong>Meridian Enterprise Model</strong>, then <strong>Select</strong>. A data source appears under Data Sources; rename it <code>MeridianEnterpriseModel</code> (right-click → <strong>Data Source Properties → Name</strong>) so expressions and the skeleton file match.</li>
+</ol>
+<h3 id="a3-dataset-storelist">A3. Dataset <code>StoreList</code></h3>
+<ol start="7">
+<li>Right-click <strong>Datasets → Add Dataset</strong>. Name: <code>StoreList</code>. Choose <strong>Use a dataset embedded in my report</strong>, Data source: <code>MeridianEnterpriseModel</code>. Click <strong>Query Designer</strong>.</li>
+<li>The Query Designer opens in drag-and-drop mode. Click the <strong>design mode</strong> toolbar button (the icon with a pencil, tooltip <em>Design Mode</em>) to get a text editor and paste:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">EVALUATE
+SUMMARIZECOLUMNS (
+    Stores[StoreID],
+    Stores[StoreName],
+    Stores[Region]
+)
+ORDER BY Stores[StoreID]</code></pre>
+<ol start="9">
+<li>Click the <strong>!</strong> (Run) button on the designer toolbar. 40 rows appear (39 stores plus WEB). Click <strong>OK</strong>, then <strong>OK</strong> again in Dataset Properties. Expand StoreList in Report Data: three fields, <strong>StoreID</strong>, <strong>StoreName</strong>, <strong>Region</strong>.</li>
+</ol>
+<h3 id="a4-dataset-monthlist">A4. Dataset <code>MonthList</code></h3>
+<ol start="10">
+<li><strong>Datasets → Add Dataset</strong>, name <code>MonthList</code>, same data source, <strong>Query Designer → design mode</strong>, paste, run, OK:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">EVALUATE
+SUMMARIZECOLUMNS (
+    Dates[YearMonth],
+    FILTER ( VALUES ( Dates[Date] ), Dates[Date] &lt;= DATE ( 2026, 10, 31 ) )
+)
+ORDER BY Dates[YearMonth] DESC</code></pre>
+<p>58 rows, 2026-10 first. The filter stops the list at the last month with sales; the Dates table runs to December 2026.</p>
+<h3 id="a5-dataset-pnl-with-two-parameters">A5. Dataset <code>PnL</code> with two parameters</h3>
+<ol start="11">
+<li><strong>Datasets → Add Dataset</strong>, name <code>PnL</code>, same data source, <strong>Query Designer → design mode</strong>, paste:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">EVALUATE
+SUMMARIZECOLUMNS (
+    Category[Category],
+    FILTER ( VALUES ( Stores[StoreID] ), Stores[StoreID] = @Store ),
+    FILTER ( VALUES ( Dates[YearMonth] ), Dates[YearMonth] = @YearMonth ),
+    "Revenue",    [Total Revenue],
+    "Cost",       [Total Cost],
+    "Margin",     [Gross Margin],
+    "Target",     [Target Revenue],
+    "Attainment", [Attainment %]
+)
+ORDER BY Category[Category]</code></pre>
+<p><strong>Why <code>Category[Category]</code> and not <code>Products[Category]</code>:</strong> in the Meridian model only the <code>Category</code> bridge table has a relationship to <code>Targets</code>. Grouping by <code>Products[Category]</code> would split Revenue correctly but put the whole store-month target (<strong>$19,609</strong> for Seattle, December 2025) on every row, and Attainment would be wrong everywhere. This is the Level 2 Module 01 trap again, in a different tool.</p>
+<ol start="12">
+<li>Click <strong>!</strong> to run. The designer prompts for the two parameters because the query contains <code>@Store</code> and <code>@YearMonth</code>: enter <code>S001</code> and <code>2025-12</code>, run, and seven category rows appear. Click <strong>OK</strong>.</li>
+<li>Back in <strong>Dataset Properties</strong>, open the <strong>Parameters</strong> tab. Report Builder has created two query-parameter mappings:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Parameter Name</th>
+<th>Parameter Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Store</code></td>
+<td><code>[@Store]</code></td>
+</tr>
+<tr>
+<td><code>YearMonth</code></td>
+<td><code>[@YearMonth]</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>[@Store]</code> is the Report Builder shorthand for <code>=Parameters!Store.Value</code>. Do not change these. Click <strong>OK</strong>. Under <strong>Parameters</strong> in Report Data two report parameters now exist, <strong>Store</strong> and <strong>YearMonth</strong>.</p>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Dataset Properties → Parameters tab showing Store → [@Store] and YearMonth → [@YearMonth].</em></p>
+</blockquote>
+<h3 id="a6-configure-the-parameters">A6. Configure the parameters</h3>
+<ol start="14">
+<li>Right-click <strong>Parameters → Store → Parameter Properties</strong>.<ul>
+<li><strong>General</strong>: Prompt <code>Store</code>, Data type <strong>Text</strong>, leave <em>Allow multiple values</em> unticked.</li>
+<li><strong>Available Values</strong>: <strong>Get values from a query</strong>; Dataset <code>StoreList</code>, Value field <code>StoreID</code>, Label field <code>StoreName</code>.</li>
+<li><strong>Default Values</strong>: <strong>Specify values → Add</strong>, type <code>S001</code>. Click <strong>OK</strong>.</li>
+</ul>
+</li>
+<li>Right-click <strong>Parameters → YearMonth → Parameter Properties</strong>.<ul>
+<li><strong>General</strong>: Prompt <code>Month (YYYY-MM)</code>, Data type <strong>Text</strong>.</li>
+<li><strong>Available Values</strong>: <strong>Get values from a query</strong>; Dataset <code>MonthList</code>, Value field <code>YearMonth</code>, Label field <code>YearMonth</code>.</li>
+<li><strong>Default Values</strong>: <strong>Specify values → Add</strong>, type <code>2025-12</code>. Click <strong>OK</strong>.</li>
+</ul>
+</li>
+<li>Right-click <strong>PnL → Dataset Properties → Query → Query Designer</strong> and run the query again. Because both parameters now have defaults, no prompt appears and the seven Seattle rows load immediately. <strong>OK</strong>, <strong>OK</strong>, <strong>Save</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A:</strong> The <code>PnL</code> dataset preview for the defaults (S001, 2025-12) returns <strong>7 rows</strong>. Apparel shows Revenue <strong>4778.76</strong>, Target <strong>4429</strong> and Attainment <strong>1.0790</strong> (rounded). <code>StoreList</code> returns <strong>40</strong> rows and <code>MonthList</code> <strong>58</strong>. Method for the expected values: pandas over <code>sales_all.csv</code> joined to <code>products.csv</code>, filtered to <code>StoreID = "S001"</code> and <code>OrderDate</code> in December 2025, SUM of LineTotal and LineCost by Category; targets = <code>targets_monthly.csv</code> rows for S001, 2025, month 12; attainment = revenue ÷ target.</p>
+</blockquote>
+<h2 id="part-b-the-matrix-formatting-header-and-footer-30-min">Part B: The matrix, formatting, header and footer (≈30 min)</h2>
+<h3 id="b1-insert-the-matrix">B1. Insert the matrix</h3>
+<ol start="17">
+<li><strong>Insert → Matrix → Insert Matrix</strong> (not the wizard), then click on the design surface near the top left of the body. An empty matrix with <em>Rows</em>, <em>Columns</em>, <em>Data</em> placeholders appears.</li>
+<li>Drag <code>PnL → Category</code> from Report Data onto the <strong>Rows</strong> cell. Drag <code>Revenue</code> onto the <strong>Data</strong> cell. A row group <strong>Category</strong> appears in the Row Groups pane; a column group <strong>ColumnGroup</strong> appears in Column Groups.</li>
+<li>We want fixed measure columns, not a data-driven column group. In the <strong>Column Groups</strong> pane, right-click <strong>ColumnGroup → Delete Group → Delete group only</strong>. The column header row stays.</li>
+<li>Add the other measures: right-click the <strong>Revenue</strong> data cell → <strong>Insert Column → Right</strong>, and in the new cell click the small field-picker icon and choose <strong>Cost</strong>. Repeat for <strong>Margin</strong>, <strong>Target</strong>, <strong>Attainment</strong>, in that order. Type the header texts <code>Revenue</code>, <code>Cost</code>, <code>Margin</code>, <code>Target</code>, <code>Attainment</code> into the header row and <code>Category</code> into the top-left cell.</li>
+<li>Click <strong>Run</strong> (Home tab). The parameter bar shows <em>Store: Meridian Seattle</em> and <em>Month (YYYY-MM): 2025-12</em> and seven unformatted rows. Click <strong>Design</strong> to return.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: preview with the parameter bar and the seven raw rows, Attainment displayed as decimals such as 1.07897.</em></p>
+</blockquote>
+<h3 id="b2-totals-and-formats">B2. Totals and formats</h3>
+<ol start="22">
+<li>In the <strong>Row Groups</strong> pane, right-click the <strong>Category</strong> group → <strong>Add Total → After</strong>. A <em>Total</em> row appears with <code>=Sum(Fields!Revenue.Value)</code> and friends. Read the Attainment total: it is <code>=Sum(Fields!Attainment.Value)</code>, which adds seven percentages.</li>
+<li>Click the Attainment total cell, and in the <strong>Properties</strong> pane set <strong>Value</strong> to the ratio of sums (or right-click → <strong>Expression</strong>):</li>
+</ol>
+<pre class="highlight"><code class="language-vb">=IIF(Sum(Fields!Target.Value) = 0, 0, Sum(Fields!Revenue.Value) / Sum(Fields!Target.Value))</code></pre>
+<ol start="24">
+<li>Select the five Revenue, Cost, Margin, Target cells plus their totals (Ctrl-click). In <strong>Properties → Number → Format</strong> type:</li>
+</ol>
+<pre class="highlight"><code class="language-text">$#,##0</code></pre>
+<ol start="25">
+<li>Select the Attainment cell and its total; <strong>Format</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">0.0%</code></pre>
+<ol start="26">
+<li>Select all numeric cells and set <strong>Alignment → TextAlign</strong> to <strong>Right</strong>. Select the header row and total row and set <strong>Font → FontWeight</strong> to <strong>Bold</strong>. Optional: header <strong>Fill → BackgroundColor</strong> <code>#1F3A5F</code> with <strong>Font → Color</strong> <code>White</code>.</li>
+<li><strong>Run</strong>. Seattle's December 2025 P&amp;L now reads as currency and percentages.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B1:</strong> With the default parameters the matrix shows (computed by the method in Checkpoint A; formats applied):</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Revenue</th>
+<th>Cost</th>
+<th>Margin</th>
+<th>Target</th>
+<th>Attainment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accessories</td>
+<td>$1,606</td>
+<td>$860</td>
+<td>$746</td>
+<td>$1,806</td>
+<td>88.9%</td>
+</tr>
+<tr>
+<td>Apparel</td>
+<td>$4,779</td>
+<td>$2,449</td>
+<td>$2,329</td>
+<td>$4,429</td>
+<td>107.9%</td>
+</tr>
+<tr>
+<td>Camping</td>
+<td>$3,042</td>
+<td>$1,615</td>
+<td>$1,427</td>
+<td>$2,936</td>
+<td>103.6%</td>
+</tr>
+<tr>
+<td>Climbing</td>
+<td>$2,817</td>
+<td>$1,547</td>
+<td>$1,269</td>
+<td>$2,911</td>
+<td>96.8%</td>
+</tr>
+<tr>
+<td>Footwear</td>
+<td>$2,591</td>
+<td>$1,374</td>
+<td>$1,218</td>
+<td>$2,910</td>
+<td>89.1%</td>
+</tr>
+<tr>
+<td>Hiking</td>
+<td>$1,099</td>
+<td>$653</td>
+<td>$445</td>
+<td>$1,281</td>
+<td>85.8%</td>
+</tr>
+<tr>
+<td>Water Sports</td>
+<td>$3,290</td>
+<td>$1,543</td>
+<td>$1,747</td>
+<td>$3,336</td>
+<td>98.6%</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>$19,223</strong></td>
+<td><strong>$10,041</strong></td>
+<td><strong>$9,182</strong></td>
+<td><strong>$19,609</strong></td>
+<td><strong>98.0%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Unrounded: revenue 19,222.81; cost 10,041.02; margin 9,181.79; attainment 0.9803. If the Total attainment reads <strong>670.6%</strong>, step 23 was skipped (the seven ratios sum to 6.706). If every Target cell reads $19,609, the query groups by <code>Products[Category]</code>.</p>
+</blockquote>
+<h3 id="b3-conditional-formatting">B3. Conditional formatting</h3>
+<ol start="28">
+<li>Click the Attainment <strong>data</strong> cell (not the total). <strong>Properties → Fill → BackgroundColor → Expression</strong> (choose <em>Expression</em> from the dropdown) and paste:</li>
+</ol>
+<pre class="highlight"><code class="language-vb">=IIF(Fields!Attainment.Value &gt;= 0.95, "LightGreen", IIF(Fields!Attainment.Value &gt;= 0.85, "Khaki", "LightCoral"))</code></pre>
+<ol start="29">
+<li>Click the Attainment <strong>total</strong> cell and give its BackgroundColor the same logic over sums:</li>
+</ol>
+<pre class="highlight"><code class="language-vb">=IIF(Sum(Fields!Revenue.Value) / Sum(Fields!Target.Value) &gt;= 0.95, "LightGreen", IIF(Sum(Fields!Revenue.Value) / Sum(Fields!Target.Value) &gt;= 0.85, "Khaki", "LightCoral"))</code></pre>
+<ol start="30">
+<li><strong>Run</strong>. Seattle shows four green cells (Apparel, Camping, Climbing, Water Sports) and three khaki (Accessories, Footwear, Hiking); the total is green. Now change the Store parameter to <strong>Meridian Colorado Springs</strong> (S015) and click <strong>View Report</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B2:</strong> Colorado Springs, December 2025, shows all three colours: Climbing <strong>85.0%</strong> is LightCoral (0.8498 is just under 0.85), Apparel <strong>89.0%</strong> is Khaki, and Accessories, Camping, Footwear, Hiking and Water Sports are LightGreen. Total revenue <strong>$24,834</strong> against target <strong>$25,341</strong>, attainment <strong>98.0%</strong>. Same method as Checkpoint A for S015.</p>
+</blockquote>
+<h3 id="b4-page-header-and-footer">B4. Page header and footer</h3>
+<ol start="31">
+<li><strong>Insert → Header → Add Header</strong>. A page header band appears above the body. <strong>Insert → Text Box</strong>, draw it across the top of the header, right-click → <strong>Expression</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-vb">="Meridian Outfitters - Store P&amp;L: " &amp; Lookup(Parameters!Store.Value, Fields!StoreID.Value, Fields!StoreName.Value, "StoreList")</code></pre>
+<p><code>Lookup</code> finds the row of <code>StoreList</code> whose StoreID equals the parameter and returns its StoreName; a header cannot use <code>Fields!</code> on its own because it is outside every dataset. (<code>=Parameters!Store.Label</code> gives the same text because the parameter's label field is StoreName; the Lookup version also lets you fetch Region.) Set <strong>FontSize</strong> 14pt, <strong>FontWeight</strong> Bold.</p>
+<ol start="32">
+<li>A second text box under it:</li>
+</ol>
+<pre class="highlight"><code class="language-vb">="Month: " &amp; Parameters!YearMonth.Value &amp; "    Store: " &amp; Parameters!Store.Value &amp; "    Printed " &amp; Format(Now(), "yyyy-MM-dd HH:mm")</code></pre>
+<ol start="33">
+<li><strong>Insert → Footer → Add Footer</strong>. A text box at the right of the footer, <strong>TextAlign</strong> Right:</li>
+</ol>
+<pre class="highlight"><code class="language-vb">="Page " &amp; Globals!PageNumber &amp; " of " &amp; Globals!TotalPages</code></pre>
+<ol start="34">
+<li>A text box at the left of the footer with plain text: <code>Source: Meridian Enterprise Model (certified semantic model)</code>.</li>
+<li>Click outside the body, then <strong>Report Properties</strong> (right-click the grey area around the page → <strong>Report Properties → Page Setup</strong>): Orientation <strong>Landscape</strong>, Paper <strong>Letter</strong>, margins <strong>1 in</strong> left/right, <strong>0.75 in</strong> top/bottom. Check that the body width (Properties of the Body → Size → Width) is at most 9 in; the matrix is about 7.1 in wide.</li>
+<li><strong>Run</strong>, then <strong>Save</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: preview showing the header "Meridian Outfitters - Store P&amp;L: Meridian Seattle", the coloured matrix and the footer "Page 1 of 1".</em></p>
+<p>✅ <strong>Checkpoint B3:</strong> Preview is exactly one page for any store; the header names the store from the StoreList dataset, the footer reads <strong>Page 1 of 1</strong>. Change Store to <strong>Meridian Denver</strong> (S013): the header updates and the total row reads <strong>$21,093</strong> revenue, <strong>$22,240</strong> target, <strong>94.8%</strong> (Khaki). Method as Checkpoint A, for S013.</p>
+</blockquote>
+<h2 id="part-c-export-to-pdf-and-excel-10-min">Part C: Export to PDF and Excel (≈10 min)</h2>
+<ol start="37">
+<li>In preview (<strong>Run</strong>), open the <strong>Export</strong> dropdown on the toolbar and choose <strong>PDF</strong>. Save as <code>Meridian-Store-PnL-S001-2025-12.pdf</code> and open it.</li>
+<li>Export again, this time <strong>Excel</strong>, and open the workbook.</li>
+<li>Record the differences in a short note (three or four bullets). Expect: the PDF is a faithful page with header and footer; the Excel file has the header and footer text in cells above and below the grid (footer often in the sheet's page footer, visible only in Page Layout view or print preview), the numbers are numeric cells with the <code>$#,##0</code> and <code>0.0%</code> number formats applied, the background colours survive, column widths follow your text box widths, and <code>Now()</code> is a fixed value, not a formula.</li>
+<li>Export <strong>CSV</strong> as well and open it in a text editor: only the data rows and the total, column headers from the text box names, no formatting or colours, and the Attainment values as decimals. This is the "data renderer" family from the lecture.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> The PDF is <strong>1 page</strong>. The Excel workbook has <strong>1 sheet</strong> whose Apparel revenue cell contains the number <strong>4778.76</strong> displayed as <strong>$4,779</strong>. The CSV has <strong>8 data lines</strong> (7 categories + Total) plus a header line.</p>
+</blockquote>
+<h2 id="part-d-publish-and-subscribe-15-min">Part D: Publish and subscribe (≈15 min)</h2>
+<blockquote>
+<p>If you have no workspace with paginated report permission, read this part and answer the two questions at its end.</p>
+</blockquote>
+<ol start="41">
+<li><strong>File → Publish</strong>. Sign in if asked, pick <strong>Meridian Analytics (Dev)</strong> (the workspace holding Meridian Enterprise Model), and set the name to <strong>Meridian Store P&amp;L</strong> (the Service name; the local file stays <code>Meridian-Store-PnL.rdl</code>), <strong>Publish</strong>.</li>
+<li>In the Power BI service, open the workspace. The item appears with the paginated report icon. Click it: the report renders in the browser with the parameter bar at the top. Because the data source is a semantic model in the same tenant, no credentials need to be set, but check <strong>… → Manage → Data source credentials</strong> once; it should show your model with <em>Authenticated</em> status.</li>
+<li>Set Store to <strong>Meridian Seattle</strong>, Month <strong>2025-12</strong>, <strong>View report</strong>. Compare with Checkpoint B1.</li>
+<li><strong>Subscribe to report</strong> (toolbar). Click <strong>Add new subscription</strong>: recipient <strong>you</strong>; Subject <code>Store P&amp;L - Seattle - 2025-12</code>. In the <strong>Report parameters</strong> section choose <strong>Set current parameter values</strong> (wording may differ slightly) and set Store = <strong>Meridian Seattle</strong>, Month = <strong>2025-12</strong>. Attachment format <strong>PDF</strong>. Frequency: for the lab choose <strong>Daily</strong>, a time five minutes from now, so you can see it arrive; in production Marcus wants <strong>Monthly</strong> on the 1st. <strong>Save and close</strong>.</li>
+<li>Add a <strong>second subscription</strong>: Subject <code>Store P&amp;L - Denver - 2025-12</code>, Store = <strong>Meridian Denver</strong> (S013), Month 2025-12, format <strong>Excel</strong>, same schedule.</li>
+<li>Wait for the two emails. Open both attachments: Seattle's PDF matches Checkpoint B1; Denver's Excel shows the Checkpoint B3 total.</li>
+<li>Edit both subscriptions to <strong>Monthly</strong>, day 1, 07:00, or delete them if this is a shared tenant.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> Two subscriptions exist on the report, with different parameter values and formats, and the two emails contain different stores. The subscription list shows the parameter values you set.</p>
+</blockquote>
+<p><em>Questions if you could not publish:</em> (1) In a Pro workspace, who can open this report? (2) Marcus wants all 39 store managers served; what are the two documented ways to do it without 39 hand-made subscriptions? (Answers in the key.)</p>
+<h2 id="part-e-embed-in-the-executive-report-10-min">Part E: Embed in the executive report (≈10 min)</h2>
+<ol start="48">
+<li>In Power BI Desktop, open <code>Meridian-Executive.pbix</code>, the thin report on <strong>Meridian Enterprise Model</strong> from Module 05 Part H. Add a page named <strong>Store P&amp;L</strong>.</li>
+<li><strong>Visualizations → Paginated report</strong> (a built-in visual, the icon with a page and a folded corner; scroll the pane if you do not see it). Click <strong>Connect to report</strong>, pick <strong>Meridian Analytics (Dev)</strong> and <strong>Meridian Store P&amp;L</strong>, <strong>Set parameters</strong>.</li>
+<li>In the parameter mapping dialog, map <strong>Store</strong> to the field <code>Stores[StoreID]</code> (drag the field into the visual's <strong>Parameters</strong> well first; it appears in the dropdown) and <strong>YearMonth</strong> to <code>Dates[YearMonth]</code>. Click <strong>See report</strong>.</li>
+<li>Add a <strong>Slicer</strong> on <code>Stores[StoreName]</code> (single select) and a <strong>Slicer</strong> on <code>Dates[YearMonth]</code> (single select, or a dropdown). Select <strong>Meridian Seattle</strong> and <strong>2025-12</strong>: the visual renders the P&amp;L.</li>
+<li>Format pane → <strong>Paginated report</strong> section: turn <strong>Toolbar</strong> on so viewers can export, and <strong>Auto-apply filters</strong> on so the visual re-renders when the slicer changes. Select <strong>Meridian Denver</strong>: the visual shows Denver's page.</li>
+<li><strong>File → Save</strong>, then <strong>Home → Publish</strong> the executive report to the same workspace, replacing <strong>Meridian Executive</strong>. Open it in the browser, change the slicer, and use the visual's toolbar to export the P&amp;L to PDF.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> With Seattle and 2025-12 selected, the embedded visual shows the same total row as Checkpoint B1 (<strong>$19,223 / 98.0%</strong>). With two stores selected the visual asks for a single value, because the Store parameter does not allow multiple values.</p>
+</blockquote>
+<h2 id="part-f-row-level-security-behaviour-10-min">Part F: Row-level security behaviour (≈10 min)</h2>
+<p>The model carries the Level 2 roles <strong>Region Manager</strong> (dynamic, from <code>security_region_access.csv</code>), <strong>Store Manager</strong> and <strong>Executive</strong>.</p>
+<ol start="54">
+<li>If you have a test account that is a member of <strong>Region Manager</strong> and a workspace <strong>Viewer</strong> (for example the account mapped to Kari Anderson, Mountain), sign in as that account in a private browser window and open <strong>Meridian Store P&amp;L</strong>. The <strong>Store</strong> parameter list contains only the six Mountain stores (S013 Denver among them); choosing it renders normally. Typing another store's ID into the URL (<code>&amp;rp:Store=S001</code>) renders an <strong>empty matrix</strong>, because the DAX query returns no rows for a store the role cannot see.</li>
+<li>Open the executive report as the same account: the paginated report visual follows the slicer, which itself only lists Mountain stores.</li>
+<li>If you have no test account, write down the expected behaviour (steps 54–55) and the subscription nuance: the subscription you created in Part D runs as <strong>you</strong>. If you subscribed Kari to Seattle's P&amp;L, she would receive Seattle's figures, because the render uses the owner's identity, not the recipient's.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> As a Mountain Region Manager, <code>StoreList</code> returns <strong>6</strong> stores and the P&amp;L for S001 is empty; as yourself (workspace Admin/Member) it returns <strong>40</strong> and renders every store. Physical stores per region come from REFERENCE_NUMBERS (Mountain 6).</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save <code>Meridian-Store-PnL.rdl</code>; keep <strong>Meridian Store P&amp;L</strong> published in <strong>Meridian Analytics (Dev)</strong>, with monthly subscriptions for S001 and S013, and the <strong>Store P&amp;L</strong> page in <strong>Meridian Executive</strong>. The model project <code>Meridian-L3-M05.pbip</code> is unchanged; Module 9 reopens it.</li>
+<li>What you built: a parameterised paginated report over the certified model using only model measures; formatted, colour-coded, with header, footer and totals computed as ratios of sums; delivered by subscription, embedded in an interactive report, and respecting RLS.</li>
+<li>What's next: Module 07 scripts the same workspace: it refreshes <strong>Meridian Enterprise Model</strong>, exports <strong>Meridian Executive</strong> to PDF from Python and PowerShell (the export-to-file REST API renders paginated reports with parameter values too, which is how 39 store PDFs would be produced), and a Power Automate flow emails the export after refresh.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>12-month revenue sparkline per category.</strong> Add dataset <code>Trend12</code> (in <code>snippets/datasets.dax</code>): it returns Category × YearMonth × Revenue for the twelve months ending at <code>@YearMonth</code>. Insert a second <strong>Matrix</strong> on <code>Trend12</code> with <code>Category</code> on Rows; delete the automatic column group; in the data cell right-click → <strong>Insert → Sparkline</strong> (Line). In the sparkline's chart data, set <strong>Values</strong> = <code>Sum(Fields!Revenue.Value)</code> and <strong>Category Groups</strong> = <code>YearMonth</code>. Align it beside the P&amp;L matrix (or place it in a new column of the P&amp;L matrix using a nested matrix inside a rectangle). — <em>Answer:</em> for Seattle, December 2025, Water Sports peaks at <strong>$18,656.24</strong> in July 2025 and has <strong>no sales</strong> in January and November 2025, so its sparkline has two gaps (set the chart's <strong>EmptyPoint</strong> behaviour or use <code>=IIF(IsNothing(...), 0, ...)</code> if you want zeros); Camping peaks in June at <strong>$4,660.36</strong>. Method: pandas SUM of LineTotal by Category × month for S001 in 2025.</li>
+<li><strong>One page per store with a List and a multi-value parameter.</strong> Add a parameter <strong>Stores</strong> (Text, <strong>Allow multiple values</strong>, available values from StoreList, default S001 and S013) and dataset <code>PnLMulti</code> from the snippets, which filters with <code>PATHCONTAINS ( @Stores, Stores[StoreID] )</code>. In <code>PnLMulti</code>'s <strong>Dataset Properties → Parameters</strong>, set the value of <code>Stores</code> to <code>=Join(Parameters!Stores.Value, "|")</code> so the DAX query receives one pipe-delimited string. Insert a <strong>List</strong> on <code>PnLMulti</code>, group it on <code>StoreID</code> (<strong>Row Groups → Details → Group Properties → Group on <code>Fields!StoreID.Value</code></strong>), tick <strong>Page Breaks → Between each instance of a group</strong> and <strong>Reset page number</strong>, and place a text box <code>=Fields!StoreName.Value</code> and a copy of the matrix (bound to <code>PnLMulti</code>) inside the list. — <em>Answer:</em> with the default two stores the preview is <strong>2 pages</strong>, Seattle total <strong>$19,223 / 98.0%</strong> then Denver <strong>$21,093 / 94.8%</strong>; with all 40 stores selected it is 40 pages. The drag-and-drop Query Designer generates a different construct (<code>RSCustomDaxFilter</code>) for multi-value parameters; the Join + PATHCONTAINS pattern is the hand-written equivalent documented by Microsoft and the community, and it needs the parameter to be joined with a character that never appears in a StoreID.</li>
+<li><strong>Indicator instead of colours.</strong> Insert a sixth column with an <strong>Indicator</strong> (3 traffic lights) on Attainment with ranges 0–0.85 red, 0.85–0.95 yellow, 0.95+ green. — <em>Answer:</em> same bands as the IIF; set the indicator's <strong>States Measurement Unit</strong> to <em>Numeric</em> so the ranges are not percentages of the column's min/max.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every Target cell shows $19,609 and attainment is wrong</td>
+<td>Query groups by <code>Products[Category]</code>; only the <code>Category</code> bridge filters Targets</td>
+<td>Use <code>Category[Category]</code> in SUMMARIZECOLUMNS (step 11)</td>
+</tr>
+<tr>
+<td>Total attainment shows 670.6%</td>
+<td>Add Total wrote <code>Sum(Fields!Attainment.Value)</code></td>
+<td>Replace with <code>Sum(Revenue) / Sum(Target)</code> (step 23)</td>
+</tr>
+<tr>
+<td>"The expression references the field 'StoreName' which does not exist in the dataset" in the header</td>
+<td><code>Fields!</code> used in a page header without a dataset scope</td>
+<td>Use <code>Lookup(..., "StoreList")</code>, <code>Parameters!Store.Label</code> or <code>ReportItems!</code> (step 31)</td>
+</tr>
+<tr>
+<td>Every page is followed by a blank page in the PDF</td>
+<td>Body wider than page width minus margins</td>
+<td>Report Properties → Page Setup: landscape, 1 in margins; body ≤ 9 in (step 35)</td>
+</tr>
+<tr>
+<td>Query Designer says the parameter has no value / prompts every time</td>
+<td>Parameter has no default, or Parameters tab mapping missing</td>
+<td>Set defaults (steps 14–15); check Dataset Properties → Parameters shows <code>[@Store]</code></td>
+</tr>
+<tr>
+<td>Publish fails or the item cannot be opened by colleagues</td>
+<td>Workspace or licence does not allow paginated reports for that user</td>
+<td>Pro workspace: viewers need Pro; F64+/P capacity: free viewers allowed; check the Microsoft Learn requirements page</td>
+</tr>
+<tr>
+<td>Paginated report visual shows a parameter prompt instead of the report</td>
+<td>More than one value in the mapped field, or no mapping</td>
+<td>Single-select slicer; map both parameters (steps 50–51)</td>
+</tr>
+<tr>
+<td>Subscription email says the attachment could not be created</td>
+<td>Export too large or timed out</td>
+<td>Reduce rows (filter in DAX), avoid detail dumps; check the documented attachment limit</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All queries and expressions used in this lab, in order (also in <code>snippets/</code>):</p>
+<pre class="highlight"><code class="language-dax">-- StoreList
+EVALUATE
+SUMMARIZECOLUMNS ( Stores[StoreID], Stores[StoreName], Stores[Region] )
+ORDER BY Stores[StoreID]
+
+-- MonthList
+EVALUATE
+SUMMARIZECOLUMNS (
+    Dates[YearMonth],
+    FILTER ( VALUES ( Dates[Date] ), Dates[Date] &lt;= DATE ( 2026, 10, 31 ) )
+)
+ORDER BY Dates[YearMonth] DESC
+
+-- PnL  (parameters: Store → [@Store], YearMonth → [@YearMonth])
+EVALUATE
+SUMMARIZECOLUMNS (
+    Category[Category],
+    FILTER ( VALUES ( Stores[StoreID] ), Stores[StoreID] = @Store ),
+    FILTER ( VALUES ( Dates[YearMonth] ), Dates[YearMonth] = @YearMonth ),
+    "Revenue",    [Total Revenue],
+    "Cost",       [Total Cost],
+    "Margin",     [Gross Margin],
+    "Target",     [Target Revenue],
+    "Attainment", [Attainment %]
+)
+ORDER BY Category[Category]</code></pre>
+<pre class="highlight"><code class="language-vb">' Total attainment (ratio of sums)
+=IIF(Sum(Fields!Target.Value) = 0, 0, Sum(Fields!Revenue.Value) / Sum(Fields!Target.Value))
+
+' Formats (Format property)
+$#,##0
+0.0%
+
+' Attainment background colour (data cell)
+=IIF(Fields!Attainment.Value &gt;= 0.95, "LightGreen", IIF(Fields!Attainment.Value &gt;= 0.85, "Khaki", "LightCoral"))
+
+' Attainment background colour (total cell)
+=IIF(Sum(Fields!Revenue.Value) / Sum(Fields!Target.Value) &gt;= 0.95, "LightGreen", IIF(Sum(Fields!Revenue.Value) / Sum(Fields!Target.Value) &gt;= 0.85, "Khaki", "LightCoral"))
+
+' Header
+="Meridian Outfitters - Store P&amp;L: " &amp; Lookup(Parameters!Store.Value, Fields!StoreID.Value, Fields!StoreName.Value, "StoreList")
+="Month: " &amp; Parameters!YearMonth.Value &amp; "    Store: " &amp; Parameters!Store.Value &amp; "    Printed " &amp; Format(Now(), "yyyy-MM-dd HH:mm")
+
+' Footer
+="Page " &amp; Globals!PageNumber &amp; " of " &amp; Globals!TotalPages
+
+' Stretch 2: multi-value parameter passed to DAX
+=Join(Parameters!Stores.Value, "|")</code></pre>
+<p>Part D questions: (1) In a Pro workspace every viewer needs a Pro licence (free users can view only on Premium P or Fabric F64+ capacity). (2) A multi-value Store parameter with a list grouped on StoreID and a page break per group gives one PDF with 39 pages for one subscription; or automate per-store exports with the export-to-file REST API / Power Automate (Module 07). Power BI has no data-driven subscriptions in the Reporting Services sense.</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+<th>Source / method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>PnL preview 7 rows; Apparel 4778.76 / 4429 / 1.0790; StoreList 40 rows; MonthList 58</td>
+<td>pandas: SUM(LineTotal), SUM(LineCost) by Category for S001, Dec 2025; targets_monthly S001/2025/12; 40 stores; 58 months 2022-01 → 2026-10</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Seattle total $19,223 / $10,041 / $9,182 / $19,609 / 98.0% (19,222.81 / 10,041.02 / 9,181.79 / 0.9803); category rows as tabled</td>
+<td>same</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Colorado Springs (S015): Climbing 85.0% coral, Apparel 89.0% khaki, rest green; total $24,834 / $25,341 / 98.0%</td>
+<td>same method for S015</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>1 page; Denver (S013) total $21,093 / $22,240 / 94.8%</td>
+<td>same method for S013</td>
+</tr>
+<tr>
+<td>C</td>
+<td>PDF 1 page; Excel 1 sheet, Apparel cell 4778.76; CSV 8 data lines</td>
+<td>export observation</td>
+</tr>
+<tr>
+<td>D</td>
+<td>2 subscriptions, different stores and formats</td>
+<td>service observation</td>
+</tr>
+<tr>
+<td>E</td>
+<td>embedded visual total $19,223 / 98.0% for Seattle; prompt with 2 stores selected</td>
+<td>as B1</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Region Manager (Mountain): 6 stores in list, S001 renders empty; Admin: 40</td>
+<td>REFERENCE_NUMBERS physical stores per region</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>Water Sports S001 2025 peak $18,656.24 (Jul), no sales Jan and Nov; Camping peak $4,660.36 (Jun)</td>
+<td>pandas SUM(LineTotal) by Category × month</td>
+</tr>
+<tr>
+<td>Stretch 2</td>
+<td>2 pages for S001 + S013; 40 pages for all stores</td>
+<td>as B1/B3</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-05-external-tools/index.html">← L3 · 05 Tabular Editor, DAX Studio and the external-tools ecosystem</a><a class="pn next" href="../module-07-automation-apis/index.html">L3 · 07 Automation, APIs and embedding →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

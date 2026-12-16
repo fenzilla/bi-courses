@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Automation, APIs and embedding · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li class="current"><a href="index.html">07 · Automation, APIs and embedding</a></li><li><a href="../module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 07</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-07-automation-apis-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-7-meridian-automation-scripts">Lab 7: Meridian automation scripts</h1>
+<p><strong>Course:</strong> Power BI · Level 3 · Module 07<br />
+<strong>Time:</strong> 90 minutes (Part A ≈ 15 min, B ≈ 15, C ≈ 20, D ≈ 15, E ≈ 15, F ≈ 10). Every part has a <strong>dry-run</strong> path that needs no tenant, no app registration and no capacity.<br />
+<strong>Stakeholder request:</strong> Sam Kowalczyk, IT / Data Platform lead, asks: "I want the Meridian refresh, the West PDF for Marcus and the workspace inventory scripted and runnable from a job, not from someone's browser, and I want the report on the intranet without anyone emailing pbix files around." Marcus Oyelaran adds: "When the revenue alert fires, I want the West PDF in my inbox."<br />
+<strong>You will build:</strong> a PowerShell refresh script, a Python export and enhanced-refresh script, a Python embed-token generator, a Python admin-scan inventory script (all with dry-run modes), a Power Automate flow, and two embedding pages.<br />
+<strong>Start from:</strong> the <strong>Meridian Analytics (Dev)</strong> workspace as left by Lab 6: semantic model <strong>Meridian Enterprise Model</strong> and report <strong>Meridian Executive</strong> (both published in Module 05 Part H), paginated report <strong>Meridian Store P&amp;L</strong> (Module 06), and the <code>Sales</code> partitions created by Module 3's incremental refresh policy (or see <em>Rejoining</em> below). No <code>.pbip</code> changes in this lab.<br />
+<strong>Save as:</strong> a folder <code>Meridian-L3-M07-scripts/</code> containing your copies of <code>snippets/</code> plus the outputs (<code>Meridian-West.pdf</code>, <code>inventory.json</code>, dry-run logs). Module 8 starts from the same workspace and reuses <code>inventory.json</code>.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Software: <strong>PowerShell 7</strong> (or Windows PowerShell 5.1) with the <code>MicrosoftPowerBIMgmt</code> module (<code>Install-Module MicrosoftPowerBIMgmt -Scope CurrentUser</code>); <strong>Python 3.10+</strong>; for full mode <code>pip install msal requests</code>; a browser. Parts B, C and F run in dry-run mode with nothing but PowerShell and plain Python installed.</li>
+<li>Accounts, by part. <strong>Dry-run only:</strong> none. <strong>Interactive (your own account):</strong> a Power BI account that is a member of Meridian Analytics (Dev); enough for Part B live and Parts D and E step 1. <strong>Service principal:</strong> Part A completed with a Fabric administrator's help; needed for Parts C, E step 2 and F live. <strong>Capacity:</strong> Parts C (export to file, enhanced refresh) and E step 2 (embed tokens for production) need the workspace on a Fabric trial, Fabric, Premium or PPU capacity.</li>
+<li>Files needed: everything in <code>powerbi/level-3/module-07-automation-apis/snippets/</code>. Copy the folder to <code>Meridian-L3-M07-scripts/</code> and work there. The expected dry-run outputs are in <code>snippets/samples/</code>.</li>
+<li>Concepts from the lecture this lab exercises, in order: app registration and tenant settings ("Setting up a service principal for Meridian" through "Which setting unlocks which API"), PowerShell refresh and polling ("The Power BI REST API surface you will actually use", "PowerShell: list, find, refresh, poll", "Demo: refresh the Meridian model from PowerShell"), Python token and export ("Python: MSAL client credentials and requests", "Export to file: the async dance"), enhanced refresh ("Enhanced refresh: name the partitions, set the retries"), Power Automate ("Power Automate: alert → refresh → export → email"), embedding models and the JavaScript SDK ("Six ways to embed, from dangerous to powerful" through "Embed token lifecycle (app owns data)"), admin scan (the "Admin scan" row of the API surface table), limits and hygiene ("Throttling and limits that bite scripts", "Security hygiene checklist").</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-workspace">Rejoining if you don't have the previous workspace</h3>
+<ol>
+<li>In the Fabric portal create a workspace <strong>Meridian Analytics (Dev)</strong> (on your trial capacity if you have one: <strong>Workspace settings → License info → Trial</strong>).</li>
+<li>Open <code>Meridian-L3-M05.pbip</code> (Module 6 produced an <code>.rdl</code>, not a new project; any Level 3 <code>.pbip</code> will do) in Power BI Desktop and <strong>Home → Publish</strong> to that workspace.</li>
+<li>In the workspace, the semantic model and the report are both named after the project. Rename them as Module 05 Part H did: open the semantic model's <strong>Settings</strong> (More options (...) → Settings) and set the name to <strong>Meridian Enterprise Model</strong>; for the report use <strong>More options (...) → Settings</strong> and the name <strong>Meridian Executive</strong>. If you would rather not rename, every script takes <code>--workspace</code>/<code>--report</code> or <code>-WorkspaceName</code>/<code>-DatasetName</code> parameters.</li>
+<li>Confirm the report has a page with a <strong>Total Revenue</strong> card and that the model contains <code>Stores[Region]</code>. The paginated report is not needed in this lab.</li>
+</ol>
+<hr />
+<h2 id="part-a-register-the-app-or-the-if-you-cannot-path-15-min">Part A: Register the app, or the "if you cannot" path (≈15 min)</h2>
+<p>Everything that runs without a person signed in needs an identity: an <strong>Entra app registration</strong> whose <strong>service principal</strong> is allowed to call Fabric APIs and is a member of the workspace. Steps 1–3 need only an ordinary account in most tenants; steps 4 and 5 need a <strong>Fabric administrator</strong> (step 4) and a workspace Admin (step 5).</p>
+<ol>
+<li>Open the <strong>Microsoft Entra admin center</strong> (entra.microsoft.com) → <strong>Identity → Applications → App registrations → New registration</strong>. Name: <code>Meridian-BI-Automation</code>. Supported account types: <strong>Accounts in this organizational directory only</strong>. Leave Redirect URI empty. Click <strong>Register</strong>.</li>
+<li>On the app's <strong>Overview</strong> page copy the <strong>Application (client) ID</strong> and the <strong>Directory (tenant) ID</strong> into a text file <code>config.env</code> (see step 7 for the format). These two GUIDs are not secrets.</li>
+<li><strong>Certificates &amp; secrets → Client secrets → New client secret</strong>. Description <code>lab7</code>, expiry <strong>90 days</strong> (shortest offered is fine for a lab; Sam's policy at Meridian is 6 months). Click <strong>Add</strong> and copy the <strong>Value</strong> column immediately into your password manager or Azure Key Vault. It is shown once. Do <strong>not</strong> paste it into any script.</li>
+<li>Do <strong>not</strong> add anything under <strong>API permissions</strong>. Service principals do not use the fine-grained Power BI permissions; access comes from the next two steps (the "Delegated vs application permissions" slide).</li>
+<li><strong>Entra admin center → Groups → New group</strong>: type <strong>Security</strong>, name <code>PBI-Service-Principals</code>, <strong>Members → add</strong> the <code>Meridian-BI-Automation</code> app. Click <strong>Create</strong>.</li>
+<li><strong>Fabric administrator step.</strong> Fabric portal → <strong>Settings (gear) → Admin portal → Tenant settings → Developer settings → Service principals can use Fabric APIs</strong> (older tenants show <em>Allow service principals to use Power BI APIs</em>) → <strong>Enabled</strong> → <strong>Specific security groups</strong> → <code>PBI-Service-Principals</code> → <strong>Apply</strong>. For Part F also enable <strong>Admin API settings → Service principals can access read-only admin APIs</strong> for the same group, and the two <strong>Enhance admin APIs responses with ...</strong> settings. Changes take up to 15 minutes to apply.</li>
+<li><strong>Workspace step.</strong> Open <strong>Meridian Analytics (Dev) → Manage access → Add people or groups</strong>, type <code>Meridian-BI-Automation</code>, role <strong>Member</strong>, <strong>Add</strong>. (Contributor is enough to refresh; Member lets the app read everything it needs for export and embed.)</li>
+<li>Create <code>config.env</code> in your scripts folder with the two GUIDs only. Never commit a secret:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">PBI_TENANT_ID=00000000-0000-0000-0000-000000000000
+PBI_CLIENT_ID=00000000-0000-0000-0000-000000000000
+# PBI_CLIENT_SECRET is set in the shell from Key Vault / your password manager, never stored here</code></pre>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the app's Overview page with Application (client) ID and Directory (tenant) ID visible, and the Manage access pane of the workspace listing Meridian-BI-Automation as Member.</em></p>
+</blockquote>
+<p><strong>If you cannot</strong> (no Entra rights, or your admin has not approved yet): do steps 1–3 if allowed, otherwise skip them; write <code>config.env</code> with the placeholder GUIDs <code>a1b2c3d4-0000-4000-8000-000000000007</code> for both values; and run every script in this lab in <strong>dry-run</strong> mode (<code>-WhatIf</code> in PowerShell, <code>--dry-run</code> in Python). Part B can also run <strong>interactively</strong> with your own account. Send your admin the Microsoft Learn page <em>Embed Power BI content with service principal and an application secret</em> (Resources slide) with the two setting names from step 6; that is the whole request.</p>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A:</strong> <code>config.env</code> contains two 36-character GUIDs and <strong>no secret</strong>. In full mode, <strong>Manage access</strong> lists <code>Meridian-BI-Automation</code> with role <strong>Member</strong>, and under <strong>Tenant settings</strong> the developer setting shows <strong>Enabled for 1 security group</strong>. In the "if you cannot" path, both GUIDs are the placeholder and you have written down the two tenant setting names to send to your admin.</p>
+</blockquote>
+<h2 id="part-b-powershell-list-find-refresh-poll-15-min">Part B: PowerShell: list, find, refresh, poll (≈15 min)</h2>
+<ol>
+<li>Open <strong>PowerShell 7</strong>. <code>cd</code> to your scripts folder. If scripts are blocked: <code>Set-ExecutionPolicy -Scope Process RemoteSigned</code>.</li>
+<li>Open <code>list_and_refresh.ps1</code> in an editor and read the seven numbered sections. Note that it uses <code>[CmdletBinding(SupportsShouldProcess)]</code>, which is what gives it <code>-WhatIf</code>.</li>
+<li><strong>Dry run first:</strong> <code>.\list_and_refresh.ps1 -WhatIf</code>. Read the output: every request it would send is printed as <code>VERB https://api.powerbi.com/v1.0/myorg/...</code> with an <code>Authorization: Bearer &lt;token&gt;</code> line and a simulated response.</li>
+<li>Count the requests: one <code>GET groups</code>, one <code>GET groups/{id}/datasets</code>, one <code>GET .../refreshes?$top=1</code> (the "is one already running?" check), one <code>POST .../refreshes</code> with the body below, and three polling <code>GET</code>s whose simulated status goes <code>Unknown</code>, <code>Unknown</code>, <code>Completed</code>.</li>
+</ol>
+<pre class="highlight"><code class="language-json">{"notifyOption":"NoNotification"}</code></pre>
+<ol start="5">
+<li><strong>Interactive run (own account):</strong> <code>.\list_and_refresh.ps1</code>. A browser opens; sign in. The workspace table now lists the real workspaces you belong to. The script finds <strong>Meridian Analytics (Dev)</strong> and <strong>Meridian Enterprise Model</strong>, posts the refresh (<code>202 Accepted</code>) and polls every 15 seconds.</li>
+<li><strong>Service principal run (after Part A):</strong></li>
+</ol>
+<pre class="highlight"><code class="language-powershell">$env:PBI_CLIENT_SECRET = Read-Host -AsSecureString 'Client secret' | ConvertFrom-SecureString -AsPlainText
+.\list_and_refresh.ps1 -ServicePrincipal -TenantId &lt;tenant guid&gt; -ClientId &lt;client guid&gt;</code></pre>
+<ol start="7">
+<li>While it polls, open the semantic model in the portal → <strong>More options (...) → Refresh history</strong>. The newest row shows type <strong>Via API</strong> and status <strong>In progress</strong>, then <strong>Completed</strong>.</li>
+<li>When the loop ends the script prints <code>Refresh Completed (ViaApi); started …; duration mm:ss</code>. Compare with the start and end time columns in refresh history.</li>
+<li>Run the script a second time immediately after starting a refresh (live mode) to see the protective check fire: <em>A refresh is already running for this model</em> (or, if you remove the check, the service's own <code>400</code> response). One refresh at a time per model.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the PowerShell window with the polling lines ending in status=Completed, next to the portal's Refresh history showing the same Via API entry.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> Dry run: the output shows <strong>3</strong> workspaces (Dev, Test, Prod), <strong>7</strong> printed requests (1 + 1 + 1 + 1 POST + 3 polls), the last line reads <code>Refresh Completed (ViaApi); started 2026-11-19T07:30:00Z; duration 01:42</code>, and the string <code>Bearer &lt;token&gt;</code> appears but no real token ever does. Live: refresh history shows a <strong>Via API</strong> entry whose duration matches the script's printed duration to the second.</p>
+</blockquote>
+<h2 id="part-c-python-msal-token-export-the-west-pdf-enhanced-refresh-20-min">Part C: Python: MSAL token, export the West PDF, enhanced refresh (≈20 min)</h2>
+<p>Export to file and enhanced refresh are <strong>capacity features</strong>. Dry-run works for everyone; live mode needs Part A and a workspace on a Fabric trial/Fabric/Premium/PPU capacity.</p>
+<ol>
+<li>Open <code>export_report.py</code>. Find the three pieces from the lecture: <code>acquire_token_for_client</code> with the scope <code>https://analysis.windows.net/powerbi/api/.default</code> (the "Python: MSAL client credentials and requests" slide), the <code>ExportTo</code> body with a <strong>report-level filter</strong> ("Export to file: the async dance"), and <code>ENHANCED_REFRESH_BODY</code> ("Enhanced refresh: name the partitions, set the retries"). Notice <code>import msal</code> and <code>import requests</code> sit inside functions so a dry run needs neither.</li>
+<li><strong>Dry run the export:</strong> <code>python3 export_report.py --dry-run</code>. Read the printed <code>POST .../reports/{r}/ExportTo</code> and its body:</li>
+</ol>
+<pre class="highlight"><code class="language-json">{
+  "format": "PDF",
+  "powerBIReportConfiguration": {
+    "reportLevelFilters": [ { "filter": "Stores/Region eq 'West'" } ]
+  }
+}</code></pre>
+<ol start="3">
+<li>Follow the polling: three <code>GET .../exports/{id}</code> calls with <code>status=NotStarted</code>, <code>Running</code>, <code>Succeeded</code>, then <code>GET .../exports/{id}/file</code>, then <code>Dry run: would save 0 bytes to Meridian-West.pdf</code>. Compare your output with <code>samples/export_report.dry-run.txt</code>; they should be identical.</li>
+<li><strong>Dry run the enhanced refresh:</strong> <code>python3 export_report.py --dry-run --refresh-partitions</code>. The POST body names five <code>Sales</code> partitions (<code>2026Q1</code>, <code>2026Q2</code>, <code>2026Q3</code>, <code>2026Q410</code>, <code>2026Q411</code>: Power BI's Year / YearQn / YearQnMM scheme from Module 3, as they stand after a November 2026 refresh), <code>commitMode</code> <code>transactional</code>, <code>retryCount</code> 2, <code>maxParallelism</code> 2. The response is <code>202</code> with a <code>Location</code> header, and the script polls <code>GET .../refreshes/{refreshId}</code> until <code>Completed</code>, then prints per-partition status. Compare with <code>samples/export_report_refresh.dry-run.txt</code>.</li>
+<li>Partition names depend on the date of the last refresh (a January 2027 refresh would show <code>2026</code> and <code>2027Q101</code> instead). If your Module 3 partitions are named differently (check in Tabular Editor 2: <strong>File → Open → From DB</strong>, expand Sales → Partitions), edit the <code>partition</code> values in <code>ENHANCED_REFRESH_BODY</code> (and in <code>enhanced_refresh_body.json</code>, the same body as a standalone file for Postman or <code>Invoke-PowerBIRestMethod -Body</code>).</li>
+<li><strong>Live run:</strong> set the three environment variables, then export:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">export PBI_TENANT_ID=&lt;tenant guid&gt; PBI_CLIENT_ID=&lt;client guid&gt;
+read -s PBI_CLIENT_SECRET &amp;&amp; export PBI_CLIENT_SECRET      # typed, not stored
+python3 export_report.py --region West --out Meridian-West.pdf</code></pre>
+<p>(PowerShell: <code>$env:PBI_TENANT_ID = '...'</code> etc.) The export takes 20–90 seconds for the Meridian report; the script sleeps 5 seconds between polls.</p>
+<ol start="7">
+<li>Open <code>Meridian-West.pdf</code>. Every page is filtered to the West region: the <strong>Total Revenue</strong> card reads <strong>$9,223,765.26</strong> and the order count <strong>19,901</strong> (REFERENCE_NUMBERS, revenue by region). If the PDF shows the unfiltered $50,613,219.96, the filter column name is wrong for your model: it must be <code>Table/Column</code> exactly as in the model.</li>
+<li><strong>Live enhanced refresh:</strong> <code>python3 export_report.py --refresh-partitions</code>. In the portal's refresh history the entry's type is <strong>Via Enhanced API</strong>. If the service replies <code>400</code> naming a partition, fix the names (step 5).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the first page of Meridian-West.pdf with the Total Revenue card showing $9,223,765.26.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> Dry run: <code>diff</code> (or <code>fc</code> on Windows) between your output and <code>samples/export_report.dry-run.txt</code> is empty; the export log has <strong>7</strong> requests and the refresh log <strong>6</strong>. Live: <code>Meridian-West.pdf</code> exists, Total Revenue on it is <strong>$9,223,765.26</strong>, and refresh history shows one <strong>Via Enhanced API</strong> entry with status Completed.</p>
+</blockquote>
+<h2 id="part-d-power-automate-alert-refresh-export-email-marcus-15-min">Part D: Power Automate: alert → refresh → export → email Marcus (≈15 min)</h2>
+<p>Needs a Power BI account (Pro or trial) and a Power Automate licence included with Microsoft 365. The export action, like the API, needs the workspace on capacity; without it, build the flow anyway and replace step 7 with a <em>Send an email</em> containing the report link.</p>
+<ol>
+<li><strong>The alert.</strong> In the workspace open the <strong>Meridian Executive</strong> dashboard. If there is none: open the <strong>Meridian Executive</strong> report, hover the <strong>Total Revenue</strong> card → <strong>Pin visual</strong> → <strong>New dashboard</strong> named <code>Meridian Executive</code> → <strong>Pin</strong>. On the dashboard tile → <strong>More options (...) → Manage alerts → Add alert rule</strong>: condition <strong>Above</strong>, threshold <code>50000000</code>, frequency <strong>At most once an hour</strong>, <strong>Save and close</strong>. Total Revenue is $50,613,219.96, so the alert fires after the next refresh.</li>
+<li>Go to <strong>make.powerautomate.com → My flows → New flow → Automated cloud flow</strong>. Name <code>Meridian alert to West PDF</code>. Search the trigger <strong>When a data driven alert is triggered</strong> (Power BI connector). <strong>Create</strong>.</li>
+<li>In the trigger, <strong>Alert Id</strong>: pick <code>Total Revenue</code> (the alert from step 1). Sign in to the Power BI connection if asked; the flow runs as this account from now on.</li>
+<li><strong>+ New step → Power BI → Refresh a dataset</strong>. Workspace <strong>Meridian Analytics (Dev)</strong>, Dataset <strong>Meridian Enterprise Model</strong>. This action starts the refresh and returns immediately (the "Power Automate: alert → refresh → export → email" slide).</li>
+<li><strong>+ New step → Schedule → Delay</strong>: Count <code>5</code>, Unit <code>Minute</code>. (Stretch 1 replaces this with a real poll.)</li>
+<li><strong>+ New step → Power BI → Export To File for Power BI Reports</strong>. Workspace <strong>Meridian Analytics (Dev)</strong>, Report <strong>Meridian Executive</strong>, Export Format <strong>PDF</strong>. Open <strong>Show advanced options</strong> and set the report-level filter field to <code>Stores/Region eq 'West'</code> (the field is labelled <em>Report Level Filters</em> or similar; it takes the same OData string as the API). Leave pages and bookmark empty.</li>
+<li><strong>+ New step → Office 365 Outlook → Send an email (V2)</strong>. To: Marcus's address (use your own in the lab). Subject: <code>Meridian West region: revenue alert</code>. Body: <code>The revenue alert fired. The refreshed West region report is attached.</code> <strong>Show advanced options → Attachments Name</strong>: <code>Meridian-West.pdf</code>; <strong>Attachments Content</strong>: pick <strong>File Content</strong> from the Export To File step's dynamic content.</li>
+<li><strong>Save</strong>. Then <strong>Test → Manually</strong>, and trigger the alert by refreshing the semantic model (Part B script, or <strong>Refresh now</strong> on the model). Alerts fire only when data changes or on the first evaluation after creation; if nothing happens within an hour, use <strong>Run</strong> on the trigger step's test pane, or temporarily lower the threshold and raise it again.</li>
+<li>Open <strong>Run history</strong>. Each of the five steps shows a green check. Open the email: <code>Meridian-West.pdf</code> is attached and shows the West numbers.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the flow designer with five steps: When a data driven alert is triggered, Refresh a dataset, Delay, Export To File for Power BI Reports, Send an email (V2).</em></p>
+<p>✅ <strong>Checkpoint D:</strong> The flow has exactly <strong>5</strong> steps (1 trigger + 4 actions) and its latest run shows <strong>5</strong> green checks; the email has one attachment named <code>Meridian-West.pdf</code> whose Total Revenue card reads <strong>$9,223,765.26</strong>. Without capacity: 4 steps (no export) and an email with the report link; the run shows 4 checks.</p>
+</blockquote>
+<h2 id="part-e-embedding-secure-embed-then-app-owns-data-with-an-embed-token-15-min">Part E: Embedding: secure embed, then app-owns-data with an embed token (≈15 min)</h2>
+<p><strong>Step 1: secure embed (Embed for your organisation, no code).</strong></p>
+<ol>
+<li>In the portal open the <strong>Meridian Executive</strong> report → <strong>File → Embed report → Website or portal</strong>. A dialog shows a link and an <code>&lt;iframe&gt;</code> snippet whose <code>src</code> is <code>https://app.powerbi.com/reportEmbed?reportId=...&amp;autoAuth=true&amp;ctid=...</code>.</li>
+<li>Copy the <code>&lt;iframe&gt;</code>. Open <code>embed.html</code> in an editor and replace the placeholder <code>&lt;iframe ...&gt;</code> with it (keep <code>class="frame"</code> and the <code>title</code> attribute if you like; the <code>src</code> is what matters).</li>
+<li>Open <code>embed.html</code> in your browser (double-click). Sign in if prompted. The report renders inside the page; only people with access to the report can see it, and the Level 2 Module 10 RLS roles (<strong>Region Manager</strong>, <strong>Store Manager</strong>, <strong>Executive</strong>) apply. Try it from a browser profile where you are not signed in: you get a sign-in prompt, not data. That is the difference from <strong>Publish to web</strong>, which is public and ignores RLS (the "Six ways to embed, from dangerous to powerful" slide).</li>
+</ol>
+<p><strong>Step 2: app owns data (Embed for your customers).</strong></p>
+<ol start="4">
+<li>Open <code>embed_token.py</code> and find the <code>GenerateToken</code> body builder (<code>build_body</code>): <code>reports</code>, <code>datasets</code>, <code>targetWorkspaces</code>, <code>lifetimeInMinutes</code>, and the optional <code>identities</code> block for RLS (the "Embed token lifecycle (app owns data)" slide).</li>
+<li><strong>Dry run:</strong> <code>python3 embed_token.py --dry-run --username catherine.king@meridianoutfitters.example --role "Region Manager" 2&gt; request.log &gt; embed-config.json</code>. The request (on stderr, now in <code>request.log</code>) is <code>POST https://api.powerbi.com/v1.0/myorg/GenerateToken</code> with the body below; stdout is the JSON the browser needs and nothing else (no service principal token).</li>
+</ol>
+<pre class="highlight"><code class="language-json">{
+  "reports": [ { "id": "e9f0a1b2-0000-4000-8000-00000000000e", "allowEdit": false } ],
+  "datasets": [ { "id": "d5e6f7a8-0000-4000-8000-00000000000d" } ],
+  "targetWorkspaces": [ { "id": "a1b2c3d4-0000-4000-8000-000000000007" } ],
+  "lifetimeInMinutes": 60,
+  "identities": [ { "username": "catherine.king@meridianoutfitters.example",
+                    "roles": ["Region Manager"],
+                    "datasets": ["d5e6f7a8-0000-4000-8000-00000000000d"] } ]
+}</code></pre>
+<ol start="6">
+<li>Compare <code>request.log</code> with <code>samples/embed_token.dry-run.txt</code> and <code>embed-config.json</code> with <code>samples/embed-config.dry-run.json</code>. Open <code>embed-app-owns-data.html</code> in your browser <strong>without changing it</strong>. Because the token is the dry-run placeholder, the page does not call Power BI; the log box prints the exact configuration it would pass to <code>powerbi.embed()</code> (the "JavaScript SDK (powerbi-client): embed a report" slide): <code>type: "report"</code>, <code>tokenType: 1</code> (the SDK's <code>TokenType.Embed</code>), <code>embedUrl</code>, <code>id</code>, <code>permissions: 0</code> (Read) and <code>settings</code>.</li>
+<li><strong>Live (Part A done, workspace on capacity):</strong> get the real IDs (<code>Get-PowerBIReport -WorkspaceId</code> in PowerShell, or from the report URL), then <code>python3 embed_token.py --workspace-id ... --report-id ... --dataset-id ... --username &lt;an email in security_region_access.csv&gt; --role "Region Manager" &gt; embed-config.json</code>. Paste the JSON over <code>EMBED_CONFIG</code> in <code>embed-app-owns-data.html</code>, open the page: the report renders filtered to that manager's region, and the log shows <code>loaded</code> then <code>rendered</code>. Without a capacity, the token is still issued (development mode) but embedding is limited; that is fine for the lab.</li>
+<li>Read <code>scheduleTokenRefresh</code> in the HTML: two minutes before <code>expiration</code> it fetches a new token and calls <code>report.setAccessToken</code>. In a real app <code>fetchFreshToken</code> calls your backend, which runs the logic of <code>embed_token.py</code>; the browser never sees the service principal's secret or Entra token.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: embed.html showing the Meridian Executive report inside the intranet-styled page after sign-in.</em></p>
+<p>✅ <strong>Checkpoint E:</strong> <code>embed.html</code> shows the report after sign-in (or a sign-in prompt when signed out). The dry-run <code>request.log</code> matches <code>samples/embed_token.dry-run.txt</code>; <code>embed-config.json</code> has exactly <strong>4</strong> keys (<code>reportId</code>, <code>embedUrl</code>, <code>embedToken</code>, <code>expiration</code>); the app-owns-data page's log shows <code>"tokenType": 1</code> and <code>"permissions": 0</code>. Live: the embedded report for <code>catherine.king@…</code> shows Total Revenue <strong>$9,223,765.26</strong> (West).</p>
+</blockquote>
+<h2 id="part-f-admin-scan-inventory-10-min">Part F: Admin scan inventory (≈10 min)</h2>
+<p>The scan API is the raw material for Module 8's governance audit. Live mode needs the <strong>read-only admin APIs</strong> tenant setting from Part A step 6.</p>
+<ol>
+<li>Open <code>admin_scan.py</code>. The three calls: <code>POST admin/workspaces/getInfo?lineage=True&amp;datasourceDetails=True&amp;datasetSchema=True&amp;datasetExpressions=True</code> with a body of up to 100 workspace IDs → <code>202</code> with a scan id; <code>GET admin/workspaces/scanStatus/{id}</code> until <code>Succeeded</code>; <code>GET admin/workspaces/scanResult/{id}</code>. Then <code>to_inventory</code> flattens the result.</li>
+<li><strong>Dry run:</strong> <code>python3 admin_scan.py --dry-run --out inventory.json</code>. The three requests print; <code>samples/scan_result_sample.json</code> stands in for the scan result; <code>inventory.json</code> is written.</li>
+<li>Open <code>inventory.json</code>. Per workspace: <code>users</code> with roles (note the <code>App</code> principal <code>Meridian-BI-Automation</code> as Member), <code>semanticModels</code> with owner, endorsement, sensitivity label flag, table and measure counts, <code>measuresWithoutDescription</code>, refresh schedule and data sources (an ODBC source <code>dsn=meridian</code> behind a gateway), <code>reports</code> with type (<code>PowerBIReport</code> and <code>PaginatedReport</code>), <code>dashboards</code>. The <code>summary</code> block lists uncertified models and service principals with access.</li>
+<li><code>diff inventory.json samples/inventory_expected.json</code> (Windows: <code>fc</code>). No differences.</li>
+<li><strong>Live:</strong> get the workspace ID (<code>(Get-PowerBIWorkspace -Name 'Meridian Analytics (Dev)').Id</code>), set the three environment variables, then <code>python3 admin_scan.py --workspace-id &lt;guid&gt; --out inventory.json</code>. The scan takes a few seconds. If the result lacks <code>tables</code> or <code>measures</code>, your admin has not enabled the two <em>Enhance admin APIs responses</em> settings; the script still writes the inventory with counts of 0.</li>
+<li>Keep <code>inventory.json</code> in your scripts folder; Lab 8 opens it.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> Dry run: the console ends with <code>Wrote inventory.json: 1 workspace(s), 1 semantic model(s), 2 report(s); uncertified models: none</code>; <code>inventory.json</code> lists <strong>3</strong> users, <strong>4</strong> tables, <strong>3</strong> measures and <strong>2</strong> measures without a description (<code>Total Cost</code>, <code>Margin %</code>); the file is byte-identical to <code>samples/inventory_expected.json</code>. Live: one workspace, the semantic model <code>Meridian Enterprise Model</code>, and at least the <code>Meridian Executive</code> report.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save everything in <code>Meridian-L3-M07-scripts/</code>: the five scripts, two HTML pages, <code>enhanced_refresh_body.json</code>, <code>config.env</code> (no secret), your dry-run logs, <code>inventory.json</code> and, if live, <code>Meridian-West.pdf</code>.</li>
+<li>What you built: an identity for automation (or the request to get one); refresh, export, embed-token and inventory scripts that all print their requests before they send them; a no-code flow that reacts to a Power BI alert; a secure intranet embed and an app-owns-data page with token renewal.</li>
+<li>What's next: Module 8 (Governance and adoption) runs the admin scan and activity events across a tenant, reads <code>inventory.json</code> from <code>Meridian-L3-M07-scripts/</code>, and turns the findings into Meridian's BI standards. The model project is still <code>Meridian-L3-M05.pbip</code>; Module 8 adds two descriptions to it.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Replace the Delay in the Part D flow with a real poll.</strong> After <em>Refresh a dataset</em>, add a <strong>Do until</strong> loop: inside it, <strong>Power BI → Invoke an HTTP request</strong> (or the HTTP action if your licence includes it) with method <code>GET</code> and URL <code>https://api.powerbi.com/v1.0/myorg/groups/{workspaceId}/datasets/{datasetId}/refreshes?$top=1</code>, then a 30-second <strong>Delay</strong>; loop condition: <code>body('Invoke_an_HTTP_request')?['value'][0]?['status']</code> is not equal to <code>Unknown</code>. Set the loop limit to 60 iterations. — <em>Answer:</em> the flow now proceeds to the export within one poll interval of the refresh finishing instead of a fixed five minutes; refresh history shows the export's render time just after the refresh's end time. <code>Unknown</code> is the in-progress status; <code>Completed</code> or <code>Failed</code> ends the loop, and a <em>Condition</em> on <code>Failed</code> should skip the export and email Sam instead.</li>
+<li><strong>Nightly refresh from GitHub Actions.</strong> Copy <code>snippets/github-action-nightly-refresh.yml</code> to <code>.github/workflows/nightly-refresh.yml</code> in a repository containing <code>snippets/list_and_refresh.ps1</code>. Add repository secrets <code>PBI_TENANT_ID</code>, <code>PBI_CLIENT_ID</code>, <code>PBI_CLIENT_SECRET</code>. Run it with <strong>Run workflow</strong> and <code>dry_run</code> ticked first. — <em>Answer:</em> the dry-run job log shows the same seven requests as Checkpoint B and the <code>What if:</code> line from <code>ShouldProcess</code>; untick <code>dry_run</code> and the live job ends with <code>Refresh Completed (ViaApi)</code>. The cron <code>30 10 * * *</code> is 02:30 Pacific (standard time); GitHub cron is always UTC. If the refresh fails, the script exits 1, the job fails, and GitHub emails the repository owner: free failure alerting.</li>
+<li><strong>The same calls with the fab CLI.</strong> <code>pip install ms-fabric-cli</code>, then:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">fab auth login                                            # interactive; -A spn + env vars for a service principal
+fab ls                                                    # workspaces, listed as "Name.Workspace"
+fab ls "Meridian Analytics (Dev).Workspace"               # items: ...SemanticModel, ...Report
+fab get "Meridian Analytics (Dev).Workspace/Meridian Enterprise Model.SemanticModel" -q id
+fab api -X get  workspaces                                # raw Fabric REST call, token handled for you
+fab api -X post "workspaces/&lt;ws id&gt;/semanticModels/&lt;model id&gt;/refreshes"</code></pre>
+<p>— <em>Answer:</em> <code>fab ls</code> shows the three Meridian workspaces; the <code>-q id</code> query prints the semantic model's GUID, the same GUID <code>Get-PowerBIDataset</code> returned in Part B; the final <code>fab api</code> call returns <code>202</code> and a refresh appears in refresh history. The Fabric CLI and the semantic-model refresh endpoint of the Fabric REST API are still evolving (some verbs are preview): if a command is rejected, run <code>fab --help</code> and <code>fab api --help</code> and check the Fabric REST API reference for the current path.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Install-Module</code> fails or <code>Import-Module MicrosoftPowerBIMgmt</code> says not found</td>
+<td>Execution policy, or module installed for another PowerShell edition</td>
+<td><code>Set-ExecutionPolicy -Scope Process RemoteSigned</code>; install with <code>-Scope CurrentUser</code> from the same PowerShell (5.1 vs 7) you run the script in</td>
+</tr>
+<tr>
+<td><code>401 Unauthorized</code> with <code>PowerBINotAuthorizedException</code> on every call, token issued fine</td>
+<td>Service principal not covered by the <em>Service principals can use Fabric APIs</em> tenant setting, or not yet a workspace member; settings take up to 15 min</td>
+<td>Part A steps 6–7; wait 15 minutes; check the app is in <code>PBI-Service-Principals</code></td>
+</tr>
+<tr>
+<td><code>400</code> on <code>POST .../refreshes</code></td>
+<td>A refresh is already running (one at a time per model), or 8 refreshes/day used on a shared-capacity workspace</td>
+<td>Wait for <code>Completed</code> in refresh history; move the workspace to trial capacity for unlimited API refreshes</td>
+</tr>
+<tr>
+<td>Export: <code>400</code>/<code>404</code> or a PDF with unfiltered totals</td>
+<td>Report-level filter column not <code>Table/Column</code> exactly as in the model, or the report is not in the named workspace</td>
+<td>Use <code>Stores/Region eq 'West'</code>; check <code>--workspace</code> and <code>--report</code> names</td>
+</tr>
+<tr>
+<td>Export or enhanced refresh: error mentions capacity / feature not available</td>
+<td>Workspace on shared (Pro) capacity</td>
+<td><strong>Workspace settings → License info → Trial</strong> (or Fabric/Premium/PPU), then retry</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: No module named 'msal'</code> in live mode</td>
+<td>Packages not installed (dry-run never needs them)</td>
+<td><code>pip install msal requests</code>; or run with <code>--dry-run</code></td>
+</tr>
+<tr>
+<td>Admin scan <code>401</code> while refresh works</td>
+<td><em>Service principals can access read-only admin APIs</em> not enabled for the group</td>
+<td>Part A step 6, second setting</td>
+</tr>
+<tr>
+<td><code>embed.html</code> shows "This content isn't available"</td>
+<td>Placeholder IDs still in the <code>src</code>, or no access to the report</td>
+<td>Re-copy the iframe from <strong>File → Embed report → Website or portal</strong>; check workspace access</td>
+</tr>
+<tr>
+<td>Flow run fails at <em>Export To File</em> with a licensing or capacity error</td>
+<td>Same capacity requirement as the API</td>
+<td>Move the workspace to capacity, or replace the step with an email containing the report link (Part D note)</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All request bodies used in this lab, in order:</p>
+<pre class="highlight"><code class="language-json">// Part B: plain refresh (POST groups/{g}/datasets/{d}/refreshes)
+{"notifyOption":"NoNotification"}
+
+// Part C: export to file (POST groups/{g}/reports/{r}/ExportTo)
+{
+  "format": "PDF",
+  "powerBIReportConfiguration": {
+    "reportLevelFilters": [ { "filter": "Stores/Region eq 'West'" } ]
+  }
+}
+
+// Part C: enhanced refresh (POST groups/{g}/datasets/{d}/refreshes) — snippets/enhanced_refresh_body.json
+{
+  "type": "Full",
+  "commitMode": "transactional",
+  "maxParallelism": 2,
+  "retryCount": 2,
+  "objects": [
+    { "table": "Sales", "partition": "2026Q1" },
+    { "table": "Sales", "partition": "2026Q2" },
+    { "table": "Sales", "partition": "2026Q3" },
+    { "table": "Sales", "partition": "2026Q410" },
+    { "table": "Sales", "partition": "2026Q411" }
+  ]
+}
+
+// Part E: embed token (POST GenerateToken)
+{
+  "reports": [ { "id": "&lt;report id&gt;", "allowEdit": false } ],
+  "datasets": [ { "id": "&lt;dataset id&gt;" } ],
+  "targetWorkspaces": [ { "id": "&lt;workspace id&gt;" } ],
+  "lifetimeInMinutes": 60,
+  "identities": [ { "username": "catherine.king@meridianoutfitters.example",
+                    "roles": ["Region Manager"], "datasets": ["&lt;dataset id&gt;"] } ]
+}
+
+// Part F: admin scan (POST admin/workspaces/getInfo?lineage=True&amp;datasourceDetails=True&amp;datasetSchema=True&amp;datasetExpressions=True)
+{ "workspaces": [ "&lt;workspace id&gt;" ] }</code></pre>
+<p>Token request (Python, Parts C, E, F):</p>
+<pre class="highlight"><code class="language-python">app = msal.ConfidentialClientApplication(CLIENT_ID,
+        authority=f"https://login.microsoftonline.com/{TENANT_ID}",
+        client_credential=CLIENT_SECRET)
+token = app.acquire_token_for_client(
+        scopes=["https://analysis.windows.net/powerbi/api/.default"])["access_token"]</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code>config.env</code> holds 2 GUIDs, no secret; app is workspace <strong>Member</strong>; tenant setting <strong>Enabled for 1 security group</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Dry run: 3 workspaces, 7 requests, <code>Refresh Completed (ViaApi) … duration 01:42</code>; live: Via API entry, duration matches</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Dry run identical to <code>samples/export_report.dry-run.txt</code> (7 requests) and <code>samples/export_report_refresh.dry-run.txt</code> (6 requests); live: <code>Meridian-West.pdf</code> Total Revenue <strong>$9,223,765.26</strong>, orders <strong>19,901</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td>5 flow steps, 5 green checks, attachment <code>Meridian-West.pdf</code> showing <strong>$9,223,765.26</strong></td>
+</tr>
+<tr>
+<td>E</td>
+<td><code>request.log</code> = <code>samples/embed_token.dry-run.txt</code>; <code>embed-config.json</code> has 4 keys; page log shows <code>"tokenType": 1</code>, <code>"permissions": 0</code>; live West total <strong>$9,223,765.26</strong></td>
+</tr>
+<tr>
+<td>F</td>
+<td><code>inventory.json</code> = <code>samples/inventory_expected.json</code>: 1 workspace, 1 model, 2 reports, 3 users, 4 tables, 3 measures, 2 without description</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-06-paginated-reports/index.html">← L3 · 06 Paginated reports</a><a class="pn next" href="../module-08-governance-adoption/index.html">L3 · 08 Governance and adoption →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

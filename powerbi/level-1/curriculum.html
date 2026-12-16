@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI Level 1: Foundations (Report Builder) · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../index.html">Start here</a><a href="../index.html">Power BI</a><a href="../../tableau/index.html">Tableau</a><a href="../../data/index.html">Data</a><a href="../../downloads/index.html">Downloads</a><a href="../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="index.html">Level overview and syllabus</a></p><ol><li><a href="module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="module-02-get-data/index.html">02 · Getting data</a></li><li><a href="module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Start here</a> / <a href="../index.html">Power BI</a> / <a href="index.html">Level 1</a> / Curriculum</nav><article class="content"><h1 id="power-bi-level-1-foundations-report-builder">Power BI Level 1: Foundations (Report Builder)</h1>
+<p><strong>Audience:</strong> Excel-literate business users, no Power BI experience. <strong>Outcome:</strong> build, publish and share a clean, interactive, well-modeled report from files. <strong>Time:</strong> ~12 × (60 min lecture + 60–90 min lab) ≈ 30 hours.<br />
+<strong>Tools:</strong> Power BI Desktop (free, latest monthly release), a Fabric trial or Pro account for Modules 11–12 (Service parts are marked optional). Data: <code>shared-data/data/L1-core/</code>.</p>
+<p>File chain: each lab saves <code>Meridian-L1-MXX.pbix</code> and the next lab opens it.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Folder</th>
+<th>Title</th>
+<th>Lecture topics</th>
+<th>Lab (stakeholder) → deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>module-01-landscape</td>
+<td>The BI landscape and the Power BI ecosystem</td>
+<td>What BI is; the analytics workflow (get → transform → model → calculate → visualize → share); Power BI Desktop vs Service vs Mobile vs Fabric; licensing (Free, Pro, PPU, Fabric capacity); the Desktop UI tour (Report / Table / Model / DAX query views, ribbon, panes); where Meridian's data lives; the course roadmap</td>
+<td>Dana (CEO) wants a first look at total revenue. Install Desktop, tour UI, load <code>sales_all.csv</code>, build a card (Total revenue $50,613,219.96 via default Sum of LineTotal), a column chart by year, save. → <code>Meridian-L1-M01.pbix</code></td>
+</tr>
+<tr>
+<td>02</td>
+<td>module-02-get-data</td>
+<td>Getting data</td>
+<td>Connector gallery; Text/CSV, Excel, Folder, Web, SQLite via ODBC (optional), SharePoint (concept); Navigator; Load vs Transform; import vs DirectQuery (preview only, we stay Import); data source settings and credentials; refresh basics</td>
+<td>Sam (IT) hands over the raw extracts. Connect to products.csv, stores.csv, customers.csv, dates.csv, <code>meridian_core.xlsx</code> (Stores sheet) and the <code>sales_monthly/</code> folder via the Folder connector (combine 58 files = 169,502 rows). Remove the single-file sales query. → <code>Meridian-L1-M02.pbix</code></td>
+</tr>
+<tr>
+<td>03</td>
+<td>module-03-power-query-essentials</td>
+<td>Power Query essentials</td>
+<td>Power Query editor tour; applied steps; data types and locale; promote headers; remove rows/columns; split, merge, trim, clean, replace values; fill down; pivot/unpivot; Column quality/distribution/profile; the formula bar and M (read-only intro)</td>
+<td>Tomás (Merchandising) sends the ERP product export. Clean <code>messy/products_export_raw.csv</code> into a tidy Products table (skip 2 junk rows, fix casing/whitespace, N/A → null, $ → number, remove 18 duplicates → 343 rows, split Color/Size, rename columns); rename the Module 2 query <code>Products_Original</code> (load disabled) and make the cleaned query <code>Products</code>. Unpivot <code>store_budget_2026_wide.csv</code> to 480 rows. → <code>Meridian-L1-M03.pbix</code></td>
+</tr>
+<tr>
+<td>04</td>
+<td>module-04-power-query-intermediate</td>
+<td>Power Query intermediate</td>
+<td>Append vs merge; join kinds with Venn diagrams; expanding columns; conditional columns; custom columns (M expressions); group by; parameters (folder path parameter); query dependencies view; reference vs duplicate; disabling load; query folding (concept only); handling the odd file in a folder</td>
+<td>Priya (E-commerce) needs one customer list. Conform the three regional files (<code>customers_regional/</code>) into one 24,000-row Customers table: standardize columns, split/merge names, parse three date formats, map tier codes, append. Merge Products ← a small lookup you create (category manager). Create a <code>DataFolder</code> parameter and point the Products and Sales sources at it. The appended Customers has no Region column; every later module uses <code>Stores[Region]</code>. → <code>Meridian-L1-M04.pbix</code></td>
+</tr>
+<tr>
+<td>05</td>
+<td>module-05-data-modeling</td>
+<td>Data modeling fundamentals</td>
+<td>Why one flat table fails; facts vs dimensions; star schema; relationships, cardinality, cross-filter direction; Model view; hiding columns; the role of a date table; data categories; formatting and summarization defaults; sort by column</td>
+<td>Build the Meridian star: Sales (fact) → Products, Stores, Customers, Dates. Create relationships, set single direction, hide keys, set formats (currency), sort MonthName by MonthNumber. Verify 2025 revenue $11,815,659.61 and Water Sports share 39.20%. → <code>Meridian-L1-M05.pbix</code></td>
+</tr>
+<tr>
+<td>06</td>
+<td>module-06-date-tables</td>
+<td>Date tables and time basics</td>
+<td>Why auto date/time is a trap; building a date table in Power Query (M) and in DAX (CALENDAR/ADDCOLUMNS); mark as date table; hierarchies; fiscal years (Meridian FY starts 1 Oct); role-playing dates (OrderDate vs ShipDate) and inactive relationships (preview of USERELATIONSHIP)</td>
+<td>Lena (Finance) needs fiscal-year reporting. Replace dates.csv with a DAX date table covering 2022–2026, add FiscalYear/FiscalQuarter, mark it, build a Year &gt; Quarter &gt; MonthName hierarchy named <code>Calendar</code>, turn off auto date/time, add the inactive ShipDate relationship. Checkpoint: FY2026 revenue. → <code>Meridian-L1-M06.pbix</code></td>
+</tr>
+<tr>
+<td>07</td>
+<td>module-07-dax-first-measures</td>
+<td>DAX I: calculated columns and measures</td>
+<td>What DAX is; calculated columns vs measures (and when to use which); implicit vs explicit measures; SUM, AVERAGE, COUNT, COUNTROWS, DISTINCTCOUNT, DIVIDE, MIN/MAX; measure tables; formatting; the first taste of filter context ("the visual filters the measure"); naming conventions</td>
+<td>Build the first 12 measures: Total Revenue, Total Cost, Gross Margin, Margin %, Units Sold, Order Count (DISTINCTCOUNT OrderID = 108,695), Line Count (169,502), Customer Count (22,726), Average Order Value ($465.64), Lines per Order (1.56), Average Discount (7.29%), Revenue per Customer ($2,227.11). Put them in a <code>_Measures</code> table. Calculated column: <code>Sales[Line Margin]</code> vs the Gross Margin measure (discuss). → <code>Meridian-L1-M07.pbix</code></td>
+</tr>
+<tr>
+<td>08</td>
+<td>module-08-core-visuals</td>
+<td>Core visuals</td>
+<td>Choosing a chart (comparison, trend, composition, distribution, relationship); card, KPI, bar/column, line, combo, pie/donut (sparingly), table, matrix, slicer, map (basic); Format pane; data labels, axes, legends, titles; conditional formatting basics; visual-level, page-level, report-level filters</td>
+<td>Marcus wants a Sales Overview. Build 2 pages: "Overview" (cards Total Revenue, Gross Margin, Margin %, Order Count; revenue by month line; revenue by category bar; revenue by store bubble map with the online store filtered out; Year and Region slicers) and "Products" (matrix Category/Subcategory × Year, top 10 products bar, brand donut, subcategory table). → <code>Meridian-L1-M08.pbix</code></td>
+</tr>
+<tr>
+<td>09</td>
+<td>module-09-interactivity</td>
+<td>Interactivity</td>
+<td>Cross-filter/cross-highlight; Edit interactions; drill down/up and expand; drill-through pages; report page tooltips; bookmarks; buttons and navigation; slicer sync; Selection pane; Q&amp;A visual intro</td>
+<td>Add a "Store detail" drill-through page, a "Product tooltip" page, a navigation row, "Reset view" and "Water Sports focus" bookmarks with a Reset button, a synced Year slicer, and edit interactions so the map doesn't affect the KPI cards. → <code>Meridian-L1-M09.pbix</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>module-10-report-design</td>
+<td>Report design and storytelling</td>
+<td>Audience and purpose; layout grids and the Z-pattern; whitespace; color (meaning, accessibility, contrast); themes (JSON) and the theme gallery; fonts; consistent number formats; titles that state the insight; mobile layout; common anti-patterns (the "bad report" critique)</td>
+<td>Apply a Meridian theme JSON (provided in snippets), restructure the Overview page on a 12-column grid, add an Online Share card (CALCULATE with one simple filter is the one Level 2 function we borrow; copy it exactly; Level 2 Module 4 explains it), write insight titles, add a mobile layout, then critique and fix a deliberately bad page (described) built from the same data. → <code>Meridian-L1-M10.pbix</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>module-11-publish-share</td>
+<td>Publishing and sharing</td>
+<td>Power BI Service tour; workspaces and roles; publishing; semantic model vs report; dashboards vs reports (pinning tiles); apps; sharing and permissions; scheduled refresh; gateways (personal vs standard, concept); sensitivity labels (concept); Power BI Mobile; export and subscriptions</td>
+<td>(Needs Service) Publish to a "Meridian Analytics (Dev)" workspace, build an executive dashboard by pinning 5 tiles, set a refresh schedule (will fail without gateway: explain why), create and publish an app, subscribe Dana. Offline alternative: document the steps and export to PDF. → published report + <code>Meridian-L1-M11.pbix</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>module-12-capstone</td>
+<td>Level 1 capstone: Meridian Sales Performance report</td>
+<td>Brief, rubric, review checklist; how to present a report (5-minute walkthrough)</td>
+<td><strong>Project:</strong> from clean data to a published 4-page report (Executive summary, Sales trends, Products, Stores &amp; customers) with ≥15 measures (the 12 from Module 7, the 5 carried from Modules 9–10, and ≥3 new), drill-through, bookmarks, mobile layout, theme, published and shared. Rubric 100 pts. Solution walkthrough describes the reference answer and its numbers. → <code>Meridian-L1-Capstone.pbix</code></td>
+</tr>
+</tbody>
+</table>
+<p>Level guide (<code>README.md</code> at this level): syllabus table, setup instructions (install Desktop from Microsoft Store, enable Fabric trial), weekly schedule for a 6-week (2 modules/week) and 12-week cadence, grading (quizzes 20%, labs 40%, capstone 40%), PL-300 mapping (this level covers roughly 35% of the PL-300 "Prepare the data" and "Visualize and analyze" domains).</p></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

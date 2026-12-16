@@ -1,0 +1,31 @@
+// Module 06 - Meridian date table as a DAX calculated table.
+// Create: Table view -> New table (or Modeling -> New table), paste everything
+// below, press Enter. Then: Mark as date table (Date), sort MonthName by
+// MonthNumber, DayName by DayOfWeek, FiscalYearLabel by FiscalYear.
+// Meridian fiscal year starts 1 October: FY2026 = 2025-10-01 .. 2026-09-30.
+
+Dates =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2022, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" & ROUNDUP ( MONTH ( [Date] ) / 3, 0 ),
+    "YearQuarter", YEAR ( [Date] ) & "-Q" & ROUNDUP ( MONTH ( [Date] ) / 3, 0 ),
+    "MonthNumber", MONTH ( [Date] ),
+    "MonthName", FORMAT ( [Date], "MMMM" ),
+    "MonthShort", FORMAT ( [Date], "MMM" ),
+    "YearMonth", FORMAT ( [Date], "YYYY-MM" ),
+    "DayOfWeek", WEEKDAY ( [Date], 2 ),
+    "DayName", FORMAT ( [Date], "dddd" ),
+    "IsWeekend", WEEKDAY ( [Date], 2 ) >= 6,
+    "FiscalYear", IF ( MONTH ( [Date] ) >= 10, YEAR ( [Date] ) + 1, YEAR ( [Date] ) ),
+    "FiscalQuarter", "FQ" & ( INT ( MOD ( MONTH ( [Date] ) + 2, 12 ) / 3 ) + 1 ),
+    "FiscalYearLabel", "FY" & IF ( MONTH ( [Date] ) >= 10, YEAR ( [Date] ) + 1, YEAR ( [Date] ) )
+)
+
+// Preview only (Level 2 covers this): a measure that uses the inactive
+// ShipDate relationship created in Lab 6 Part C.
+Revenue by Ship Date =
+CALCULATE (
+    SUM ( Sales[LineTotal] ),
+    USERELATIONSHIP ( Sales[ShipDate], Dates[Date] )
+)

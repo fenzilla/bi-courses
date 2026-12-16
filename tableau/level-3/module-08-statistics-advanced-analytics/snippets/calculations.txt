@@ -1,0 +1,88 @@
+Module 08 — every calculated field and setting used in lab.md, in order.
+Data source: Meridian sales (sales_all + customers + products + stores),
+field names Order Date, Order ID, Customer ID, Line Total, Segment, Loyalty Tier.
+
+== Analytics extension connection (Desktop) ==
+Help → Settings and Performance → Manage Analytics Extension Connection…
+  TabPy · localhost · 9004 · Sign in with a username and password (analyst / Meridian2026!)
+  Require SSL: off for localhost · Test Connection
+
+== Parameter ==
+As Of Date — Date; current value 2026-10-31; allowable values All; Show Parameter
+
+== Part B fields ==
+// Recency Days
+DATEDIFF('day',
+  { FIXED [Customer ID] : MAX(IF [Order Date] <= [As Of Date] THEN [Order Date] END) },
+  [As Of Date])
+
+// Frequency
+{ FIXED [Customer ID] : COUNTD(IF [Order Date] <= [As Of Date] THEN [Order ID] END) }
+
+// Monetary
+{ FIXED [Customer ID] : SUM(IF [Order Date] <= [As Of Date] THEN [Line Total] END) }
+
+// Churn Risk                       Compute Using → Customer ID (one call, 22,726 values)
+SCRIPT_REAL(
+  "return tabpy.query('churn_score', _arg1, _arg2, _arg3)['response']",
+  AVG([Recency Days]), AVG([Frequency]), AVG([Monetary]))
+
+// Mean Risk (window)               Compute Using → Customer ID
+WINDOW_AVG([Churn Risk])
+
+// Risk Bin                         Discrete; Compute Using → Customer ID (outer and nested)
+FLOOR([Churn Risk] * 100) / 100
+   Risk Histogram sheet: Columns Risk Bin (discrete) · Rows MIN(1) · Detail Customer ID · Bar, stacked
+
+// At-Risk Rank                     Compute Using → Customer ID; Filter: At most 50
+RANK(IF [Churn Risk] >= 0.5 THEN AVG([Monetary]) END, 'desc')
+   Fallback if nesting is refused: filter Churn Risk >= 0.5, then RANK(AVG([Monetary]), 'desc') <= 54
+
+// Avg Risk (partition)             Compute Using → Specific Dimensions → Customer ID only
+WINDOW_AVG([Churn Risk])
+   Risk by Segment / Risk by Tier: Rows Segment (or Loyalty Tier) · Detail Customer ID · Columns Avg Risk
+   Axis fixed 0–1; reference line at 0.5203 (base rate)
+
+Filter on every Part B sheet: Frequency ≥ 1
+
+Model card text (dashboard Text object):
+  Logistic regression on Recency / Frequency / Monetary, trained as of 2026-04-30 on 21,829
+  customers; label = no order in the next 6 months (base rate 52.0%). Hold-out AUC 0.499,
+  accuracy 50.5% vs 50.7% baseline. The model does not rank customers better than chance on
+  this data; scores are shown for pipeline validation only. Scored live via TabPy churn_score v1.
+
+== Part C fields ==
+// Revenue Z                        Compute Using → Table (across)
+SCRIPT_REAL(
+  "import numpy as np
+x = np.array(_arg1)
+return list((x - x.mean()) / x.std())",
+  SUM([Line Total]))
+
+// Anomaly (|z| > 2)
+ABS([Revenue Z]) > 2
+
+// Anomaly Score (IsolationForest)  Compute Using → Table (across)
+SCRIPT_REAL("return tabpy.query('month_anomaly', _arg1)['response']", SUM([Line Total]))
+
+// Stretch 1: Seasonally Adjusted Z  Compute Using → Table (across)
+SCRIPT_REAL(
+  "import numpy as np
+x = np.array(_arg1, dtype=float); m = np.array(_arg2)
+idx = np.array([x[m == k].mean() for k in m])
+s = x / idx
+return list((s - s.mean()) / s.std())",
+  SUM([Line Total]), ATTR(MONTH([Order Date])))
+
+== Part D ==
+Second data source: snippets/forecast_compare.csv (Month, Series, Revenue, Lower, Upper)
+Forecast Overlay: Columns MONTH(Month) continuous · Rows Revenue · Color Series · Lower/Upper as band
+Tableau Forecast (sales source): Analytics → Forecast; Forecast Options → Exactly 6 Months,
+  Ignore Last 0 Months, Seasonality Automatic, 95% interval; Describe Forecast
+Both sheets: axis fixed $0–$2,000,000
+
+== Part E (Prep) ==
+Input sales_all.csv → Aggregate: group CustomerID; MAX(OrderDate) as LastOrderDate;
+  Count Distinct(OrderID) as Orders; SUM(LineTotal) as Revenue
+→ Script: Tableau Python (TabPy) Server · file snippets/prep_churn_score.py · function churn_batch
+→ Output: publish "Meridian Customer Churn Scores"

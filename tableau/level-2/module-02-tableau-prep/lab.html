@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Tableau Prep Builder · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li class="current"><a href="index.html">02 · Tableau Prep Builder</a></li><li><a href="../module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../module-10-performance/index.html">10 · Performance</a></li><li><a href="../module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 02</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-02-tableau-prep-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-02-tableau-prep-builder-the-meridian_clean-flow">Lab 02: Tableau Prep Builder — the meridian_clean flow</h1>
+<p><strong>Course:</strong> Tableau · Level 2 · Module 02<br />
+<strong>Time:</strong> 75–90 minutes (Part A ≈ 20 min, Part B ≈ 25 min, Part C ≈ 20 min, Part D ≈ 10 min; Part E optional ≈ 15 min)<br />
+<strong>Stakeholder request:</strong> Tomás Reyes, Merchandising Director, asks: "You cleaned my ERP product export in a workbook last quarter, and now three other analysts have each cleaned it again, differently. Can you make the clean version a thing that exists on its own and refreshes?" Priya Natarajan, Head of E-commerce, adds: "Same for customers. Marketing sends me West, Central and East extracts in three layouts every month and I want one 24,000-row table with real dates and one spelling of each loyalty tier."<br />
+<strong>You will build:</strong> One Tableau Prep flow, <code>meridian_clean.tfl</code>, with three branches and three outputs: a clean <strong>products</strong> table (343 rows, joined to a category-manager lookup), a unified <strong>customers</strong> table (24,000 rows) and a <strong>store_month</strong> aggregate of sales (2,214 rows). You write each as a Hyper extract and a CSV, run the flow, and verify the outputs in Tableau Desktop. Optionally you publish and schedule the flow on Tableau Cloud.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M01.twbx</code>, needed in Part D only; the flow itself starts from raw CSV files (see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M02.tfl</code> (the flow), the output files, and <code>Meridian-L2-M02.twbx</code> (the Module 1 workbook with the three Hyper outputs added as separate data sources).</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed (all under <code>shared-data/data/L1-core/</code>):<ul>
+<li><code>messy/products_export_raw.csv</code></li>
+<li><code>customers_regional/customers_west.csv</code>, <code>customers_central.csv</code>, <code>customers_east.csv</code></li>
+<li><code>sales_all.csv</code></li>
+<li><code>category_managers.csv</code> — a 7-row lookup you create in Part C1 (content given there; also in <code>snippets/category_managers.csv</code>)</li>
+<li>Desktop-only path (optional): <code>shared-data/data/database/meridian.db</code></li>
+</ul>
+</li>
+<li>Software: <strong>Tableau Prep Builder 2025.x</strong> (Creator license) and <strong>Tableau Desktop 2025.x</strong>. Prep Builder is not part of Tableau Public. If you do not have Prep Builder, skip to <strong>Desktop-only path</strong> at the end; it reaches the same three tables and the same checkpoints. <strong>Tableau Public users:</strong> Prep is not available, so take the Desktop-only path; where it connects to the SQLite database (Desktop only) use the aggregated-extract alternative given there, and save to your profile as <em>Meridian L2 M02</em> (hidden) instead of a <code>.twbx</code>. Creator users on Tableau Cloud can alternatively author the flow in the browser (<strong>Explore → New → Flow</strong>); the steps are the same, but file inputs must be uploaded.</li>
+<li>Concepts from the lecture this lab exercises, in order: the Prep window and the Changes pane (slides "The Prep Builder window", "How a flow thinks"), input step and Data Interpreter ("The input step"), clean operations and Group Values ("Clean step operations", "Group Values: four ways to merge members"), calculations with FLOAT/REPLACE/DATEPARSE/CASE ("Calculated fields in a flow use Tableau syntax"), aggregate step ("The aggregate step"), join and union with their diagnostics ("Join step vs union step", "Reading the join result profile"), output step ("The output step"), parameters and Conductor ("Flow parameters", "Incremental refresh in a flow", "Prep Conductor: scheduling and linked tasks"), Desktop-only alternative ("No Creator license? The Desktop-only alternative").</li>
+<li>Version note: menu labels below are those of Prep Builder 2024–2025 releases. Where a feature exists only in newer versions (the clean step's <em>Remove duplicates</em>, date parameters) the lab says so and gives the older method.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>The flow (Parts A–C) needs nothing from Lab 01: it starts from the raw CSV files listed above. Part D opens <code>Meridian-L2-M01.twbx</code> and adds the three Hyper outputs to it. If you do not have that file, rebuild the <strong>Meridian Sales</strong> source from <code>tableau/level-2/starter/README.md</code> (20 minutes), then do Lab 01 Parts A–D (or at least Parts A–B) so that Returns, Targets and the Category table are in the model; Modules 4, 6 and 7 need them. If time is short, open a new workbook in Part D, save it as <code>Meridian-L2-M02.twbx</code>, and use Lab 03's <em>Rejoining</em> section when you get there.</p>
+<hr />
+<h2 id="part-a-tomass-product-export-20-min">Part A: Tomás's product export (≈20 min)</h2>
+<h3 id="a1-input-step-with-the-data-interpreter">A1. Input step with the Data Interpreter</h3>
+<ol>
+<li>Open <strong>Tableau Prep Builder</strong>. On the start page click <strong>Connect to Data</strong> (or the <strong>+</strong> next to <em>Connections</em>) → <strong>To a File → Text file</strong>. Choose <code>shared-data/data/L1-core/messy/products_export_raw.csv</code> and click <strong>Open</strong>.</li>
+<li>An input step named <em>products_export_raw</em> appears in the flow pane. The profile area below shows the input settings. Notice the field names: the first is the junk title line (<code>Meridian Outfitters - Product Master Export</code>) and the others are <code>F2</code>… or similar. Two junk rows sit above the real header.</li>
+<li>In the <strong>Settings</strong> tab on the left, under the file connection, tick <strong>Use Data Interpreter</strong>. The field list refreshes to twelve named fields: <strong>Product Id, SKU, Product Name, Category, Subcategory, Brand, Unit Cost ($), List Price, Weight_g, LaunchDate, Status, Color/Size</strong>.</li>
+<li>Still in the input step, look at the <strong>Data Sample</strong> tab. For a 361-row file the default sample is the whole file; leave it. (Remember this tab for Part C, where the sales file is large.)</li>
+<li>In the field list, note the data types Prep guessed: <strong>Unit Cost ($)</strong> and <strong>List Price</strong> are <strong>String</strong> (Abc) because of <code>N/A</code> and <code>$</code>. We fix those in the clean step, not here.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the input step with "Use Data Interpreter" ticked and twelve named fields listed; the row count under the step name reads 361.</em></p>
+<p>✅ <strong>Checkpoint A1:</strong> Hover the input step in the flow pane (or read the bottom of the profile area): <strong>361 rows, 12 fields</strong>. Method: 363 lines in the file minus 2 junk rows, counted with Python <code>pandas.read_csv(..., skiprows=2)</code>.</p>
+</blockquote>
+<h3 id="a2-clean-step-group-the-categories">A2. Clean step: group the categories</h3>
+<ol start="6">
+<li>Click the <strong>+</strong> on the right of the input step and choose <strong>Clean Step</strong>. Rename it: double-click the step name and type <strong>Clean Products</strong>.</li>
+<li>In the profile pane find the <strong>Category</strong> card. It shows 24 distinct values: <code>Camping</code>, <code>CAMPING</code>, <code>camping</code>, <code>Camping</code> (trailing spaces) and so on.</li>
+<li>Click the <strong>…</strong> (more options) on the Category card → <strong>Group Values → Common characters</strong>. Prep groups the spellings and shows a paper-clip icon on each grouped value. The card now shows <strong>7</strong> values.</li>
+<li>Open the grouping editor (<strong>Group Values → Manual Selection</strong>) to inspect what was merged. Check each group's name is the proper-case spelling: <strong>Accessories, Apparel, Camping, Climbing, Footwear, Hiking, Water Sports</strong>. If a group was named after a wrong-case member (e.g. <code>CAMPING</code>), double-click the group name and retype it. Click <strong>Done</strong>.</li>
+<li>If <em>Common characters</em> ever leaves a value apart (for example a trailing-space variant), select it and the correct group with Ctrl-click in the editor and click <strong>Group</strong>; or run <strong>Group Values → Spelling</strong> as a second pass.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A2:</strong> The <strong>Category</strong> card shows exactly <strong>7</strong> values. Member counts on the (still duplicated) 361 rows: Apparel 54, Water Sports 52, Camping 51, Climbing 50, Hiking 50, Footwear 54, Accessories 50. Method: pandas <code>str.strip().str.title()</code> then <code>value_counts()</code> on the 361 rows. (After dedupe in A4 the counts become 53/49/49/48/48/48/48.)</p>
+</blockquote>
+<h3 id="a3-clean-step-trim-replace-convert-split">A3. Clean step: trim, replace, convert, split</h3>
+<ol start="11">
+<li><strong>Product Name</strong> card → <strong>…</strong> → <strong>Clean → Trim Spaces</strong>. Twenty-six values had leading or trailing spaces; the card now shows the trimmed names.</li>
+<li><strong>Unit Cost ($)</strong> card: double-click the value <strong>N/A</strong> in the card and press <strong>Delete</strong>, then <strong>Enter</strong> — or select <strong>N/A</strong> and choose <strong>…</strong> → <strong>Replace with Null</strong>. The value becomes <code>null</code> (13 rows).</li>
+<li>Click the <strong>Abc</strong> type icon on the <strong>Unit Cost ($)</strong> card and choose <strong>Number (decimal)</strong>. Double-click the card title and rename the field <strong>Unit Cost</strong>.</li>
+<li><strong>List Price</strong> card: 31 values start with <code>$</code>, so changing the type directly would null them. Instead click <strong>Create Calculated Field</strong> on the toolbar (or <strong>…</strong> → <strong>Create Calculated Field → Custom Calculation</strong>), name it <strong>List Price Clean</strong>, and enter:</li>
+</ol>
+<pre class="highlight"><code class="language-text">FLOAT( REPLACE( [List Price], "$", "" ) )</code></pre>
+<ol start="15">
+<li>Click <strong>Save</strong>. Check the new card: it is a decimal with <strong>0</strong> nulls. Remove the old field: <strong>List Price</strong> card → <strong>…</strong> → <strong>Remove</strong>. Rename <strong>List Price Clean</strong> to <strong>List Price</strong>.</li>
+<li><strong>Color/Size</strong> card → <strong>…</strong> → <strong>Split Values → Custom Split…</strong>. Separator: <code>/</code> (space, slash, space). Split off: <strong>All</strong> fields. Click <strong>Split</strong>. Two fields appear, <strong>Color/Size - Split 1</strong> and <strong>Color/Size - Split 2</strong>. Rename them <strong>Color</strong> and <strong>Size</strong>. Remove <strong>Color/Size</strong>.</li>
+<li>Rename the remaining fields to the clean schema used by <code>products.csv</code>: <strong>Product Id → ProductID</strong>, <strong>Product Name → ProductName</strong>, <strong>Unit Cost → UnitCost</strong>, <strong>List Price → ListPrice</strong>. (SKU, Category, Subcategory, Brand, Weight_g, LaunchDate, Status keep their names.) Click the <strong>LaunchDate</strong> type icon and set <strong>Date</strong> if Prep did not already.</li>
+<li>Open the <strong>Changes</strong> pane (the <strong>&gt;</strong> arrow at the left of the profile pane). You should see about twelve numbered changes in the order you made them. Any of them can be edited later.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Clean Products step with the Changes pane open, showing Group Values, Trim Spaces, Replace with Null, Change Type, the calculated field, Remove, Custom Split and the renames.</em></p>
+<p>✅ <strong>Checkpoint A3:</strong> <strong>UnitCost</strong> card: <strong>13 null</strong> values. <strong>ListPrice</strong> card: <strong>0 nulls</strong>, minimum 15.62, maximum 1,514.99. <strong>Color</strong>: <strong>8</strong> values; <strong>Size</strong>: <strong>6</strong> values (L, M, One Size, S, XL, XS). Method: pandas on the 361 rows, <code>to_numeric</code> after <code>str.replace('$','')</code>, <code>nunique()</code> on each split part.</p>
+</blockquote>
+<h3 id="a4-remove-the-18-duplicate-rows">A4. Remove the 18 duplicate rows</h3>
+<p>The export contains 18 exact duplicate rows (361 rows, 343 distinct products). Use <strong>one</strong> of these two methods:</p>
+<p><strong>Method 1 — Aggregate step (works in every version).</strong></p>
+<ol start="19">
+<li>Click <strong>+</strong> after <em>Clean Products</em> → <strong>Aggregate</strong>. Rename the step <strong>Dedupe Products</strong>.</li>
+<li>Drag <strong>every</strong> field (all 13: ProductID, SKU, ProductName, Category, Subcategory, Brand, UnitCost, ListPrice, Weight_g, LaunchDate, Status, Color, Size) from the left list into <strong>Grouped Fields</strong>. Leave <strong>Aggregated Fields</strong> empty. Grouping by every field keeps one row per distinct combination, which is exactly "remove exact duplicates".</li>
+<li>Tip: you can drag the whole field list by selecting the first field, shift-clicking the last, then dragging.</li>
+</ol>
+<p><strong>Method 2 — Remove duplicates on the clean step (recent versions).</strong></p>
+<ol start="19">
+<li>In <em>Clean Products</em>, click the <strong>…</strong> on the step's toolbar (or right-click the step) and look for <strong>Remove Duplicates</strong> (added in a 2024 release; if your version does not show it, use Method 1). Choose to compare <strong>all fields</strong>. Prep adds a change "Remove duplicate rows" to the Changes pane. If you use this method, you need no Aggregate step; the next step in the flow attaches to <em>Clean Products</em>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A4:</strong> The step after deduplication shows <strong>343 rows</strong>. COUNTD(ProductID) = 343. Category counts: Apparel 53, Water Sports 49, Camping 49, Accessories 48, Climbing 48, Footwear 48, Hiking 48. UnitCost nulls drop from 13 to <strong>12</strong> (one of the N/A rows was a duplicate). Method: pandas <code>drop_duplicates()</code> then <code>groupby('Category').size()</code>.</p>
+</blockquote>
+<hr />
+<h2 id="part-b-priyas-three-regional-customer-files-25-min">Part B: Priya's three regional customer files (≈25 min)</h2>
+<p>Target schema (the West file's layout, which matches <code>customers.csv</code> apart from Region): <strong>CustomerID, FirstName, LastName, Email, Gender, BirthDate, City, State, JoinDate, LoyaltyTier, Segment, MarketingOptIn</strong> — 12 fields.</p>
+<h3 id="b1-three-input-steps">B1. Three input steps</h3>
+<ol start="22">
+<li><strong>+</strong> next to Connections → <strong>Text file</strong> → <code>customers_regional/customers_west.csv</code>. Repeat for <code>customers_central.csv</code> and <code>customers_east.csv</code>. You now have three more input steps. Rename them <strong>West</strong>, <strong>Central</strong>, <strong>East</strong> (double-click the step name).</li>
+<li>Compare their field lists: West has the target names and ISO dates; Central has <code>Cust ID, Full Name, E-mail, Joined, DOB, City, ST, Tier, Segment, Gender, Opt In</code>; East has snake_case names, <code>customer_name</code> as "Last, First", <code>birth_date</code>/<code>join_date</code> as <code>09-Aug-2015</code>, <code>loyalty_tier_code</code> 0–3 and <code>marketing_opt_in</code> 1/0.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B1:</strong> Row counts on the three input steps: <strong>West 10,465</strong>, <strong>Central 5,483</strong>, <strong>East 8,052</strong> (sum 24,000). Method: <code>wc -l</code> minus the header line on each file; matches <code>DATA_DICTIONARY.md</code>.</p>
+</blockquote>
+<h3 id="b2-clean-west-the-reference-layout">B2. Clean West (the reference layout)</h3>
+<ol start="24">
+<li><strong>+</strong> after <em>West</em> → <strong>Clean Step</strong>, name it <strong>Conform West</strong>.</li>
+<li><strong>BirthDate</strong> and <strong>JoinDate</strong>: if their type icon is not a calendar, click it and choose <strong>Date</strong>. ISO strings convert cleanly.</li>
+<li><strong>MarketingOptIn</strong> arrives as the strings <code>True</code>/<code>False</code>. Create a calculated field <strong>MarketingOptIn Bool</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">[MarketingOptIn] = "True"</code></pre>
+<p>Remove the original <strong>MarketingOptIn</strong> and rename the new field <strong>MarketingOptIn</strong>. (Changing the type directly to Boolean also works in current versions; the calculation is explicit and version-proof.)</p>
+<ol start="27">
+<li>Open the <strong>LoyaltyTier</strong> card: four values, <strong>None, Bronze, Silver, Gold</strong> (West counts 4,707 / 3,123 / 1,800 / 835).</li>
+</ol>
+<h3 id="b3-clean-central">B3. Clean Central</h3>
+<ol start="28">
+<li><strong>+</strong> after <em>Central</em> → <strong>Clean Step</strong>, name it <strong>Conform Central</strong>.</li>
+<li><strong>Full Name</strong> → <strong>…</strong> → <strong>Split Values → Custom Split…</strong>, separator a single space, split off <strong>All</strong>. Every Central name is exactly two words. Rename <strong>Full Name - Split 1 → FirstName</strong> and <strong>Full Name - Split 2 → LastName</strong>. Remove <strong>Full Name</strong>.</li>
+<li>Create calculated field <strong>JoinDate</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">DATEPARSE( "MM/dd/yyyy", [Joined] )</code></pre>
+<ol start="31">
+<li>Create calculated field <strong>BirthDate</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">DATEPARSE( "MM/dd/yyyy", [DOB] )</code></pre>
+<ol start="32">
+<li>Create calculated field <strong>LoyaltyTier</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">CASE [Tier]
+    WHEN "none"   THEN "None"
+    WHEN "bronze" THEN "Bronze"
+    WHEN "silver" THEN "Silver"
+    WHEN "gold"   THEN "Gold"
+END</code></pre>
+<p>(In recent versions <code>PROPER([Tier])</code> gives the same result in one call; the CASE documents the mapping.)</p>
+<ol start="33">
+<li>Create calculated field <strong>MarketingOptIn</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">[Opt In] = "Y"</code></pre>
+<ol start="34">
+<li>Remove <strong>Joined, DOB, Tier, Opt In</strong>. Rename <strong>Cust ID → CustomerID</strong>, <strong>E-mail → Email</strong>, <strong>ST → State</strong>. You should now have the 12 target fields. Check the field order does not matter for the union; names and types do.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B3:</strong> <em>Conform Central</em> shows <strong>12 fields</strong>, 5,483 rows; <strong>JoinDate</strong> card is a Date with <strong>0 nulls</strong>; <strong>LoyaltyTier</strong> has four values with counts None 2,437, Bronze 1,719, Silver 908, Gold 419. Method: pandas <code>to_datetime(format='%m/%d/%Y')</code> and <code>value_counts()</code>.</p>
+</blockquote>
+<h3 id="b4-clean-east">B4. Clean East</h3>
+<ol start="35">
+<li><strong>+</strong> after <em>East</em> → <strong>Clean Step</strong>, name it <strong>Conform East</strong>.</li>
+<li><strong>customer_name</strong> → <strong>Custom Split…</strong>, separator <code>,</code> (comma, space), split off <strong>All</strong>. The value <code>Evans, Andrew</code> gives Split 1 = <code>Evans</code> (the last name) and Split 2 = <code>Andrew</code>. Rename <strong>customer_name - Split 1 → LastName</strong> and <strong>customer_name - Split 2 → FirstName</strong>. Remove <strong>customer_name</strong>.</li>
+<li>Create <strong>JoinDate</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">DATEPARSE( "dd-MMM-yyyy", [join_date] )</code></pre>
+<ol start="38">
+<li>Create <strong>BirthDate</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">DATEPARSE( "dd-MMM-yyyy", [birth_date] )</code></pre>
+<ol start="39">
+<li>Check the type of <strong>loyalty_tier_code</strong>: Prep usually reads it as a whole number. Create <strong>LoyaltyTier</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">CASE [loyalty_tier_code]
+    WHEN 0 THEN "None"
+    WHEN 1 THEN "Bronze"
+    WHEN 2 THEN "Silver"
+    WHEN 3 THEN "Gold"
+END</code></pre>
+<p>If the field is a string in your version, write the WHEN values in quotes (<code>WHEN "0"</code>).</p>
+<ol start="40">
+<li>Create <strong>MarketingOptIn</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">[marketing_opt_in] = 1</code></pre>
+<ol start="41">
+<li>Remove <strong>join_date, birth_date, loyalty_tier_code, marketing_opt_in</strong>. Rename <strong>customer_id → CustomerID</strong>, <strong>email → Email</strong>, <strong>gender → Gender</strong>, <strong>city → City</strong>, <strong>state → State</strong>, <strong>segment → Segment</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B4:</strong> <em>Conform East</em> shows <strong>12 fields</strong>, 8,052 rows; <strong>JoinDate</strong> has <strong>0 nulls</strong>; <strong>LoyaltyTier</strong> counts None 3,593, Bronze 2,476, Silver 1,365, Gold 618. Method: pandas <code>to_datetime(format='%d-%b-%Y')</code>, crosstab of codes against <code>customers.csv</code> tiers.</p>
+</blockquote>
+<h3 id="b5-union">B5. Union</h3>
+<ol start="42">
+<li>Drag the <em>Conform Central</em> step onto the <em>Conform West</em> step and release it on the <strong>Union</strong> drop zone. A <strong>Union</strong> step appears. Drag <em>Conform East</em> onto the Union step and release on <strong>Add</strong>.</li>
+<li>Rename the step <strong>Union Customers</strong>. In the left panel, read <strong>Mismatched Fields</strong>. It should be <strong>empty</strong> (or show "Show only mismatched fields" with nothing listed). If a field is listed, it is spelled differently in one branch: go back to that Conform step and fix the rename, or drag the orphan onto its twin in the pane to merge.</li>
+<li>Prep adds a <strong>Table Names</strong> field recording the source step of each row. Keep it for now; it is a free Region hint (West file = West + Mountain). Remove it only if you want the output to match <code>customers.csv</code> exactly.</li>
+<li>Check the <strong>LoyaltyTier</strong> card (four values), <strong>MarketingOptIn</strong> (True/False), <strong>JoinDate</strong> (Date, 0 nulls).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Union Customers step with the Mismatched Fields pane empty, 13 fields (12 + Table Names), and 24,000 rows.</em></p>
+<p>✅ <strong>Checkpoint B5:</strong> <strong>24,000 rows</strong>. LoyaltyTier totals: <strong>None 10,737, Bronze 7,318, Silver 4,073, Gold 1,872</strong>. MarketingOptIn <strong>True 14,387</strong>. Customers with JoinDate in <strong>2025: 1,653</strong>. Method: pandas on <code>customers.csv</code> (<code>value_counts</code>, <code>JoinDate.str[:4]=='2025'</code>), which the three files reconstruct exactly.</p>
+</blockquote>
+<hr />
+<h2 id="part-c-join-a-lookup-aggregate-sales-20-min">Part C: Join a lookup; aggregate sales (≈20 min)</h2>
+<h3 id="c1-the-category-manager-lookup">C1. The category-manager lookup</h3>
+<ol start="46">
+<li>Tomás's team assigns a manager to each category. Create <code>shared-data/data/L1-core/category_managers.csv</code> in any text editor with exactly this content (also provided as <code>snippets/category_managers.csv</code>):</li>
+</ol>
+<pre class="highlight"><code class="language-text">Category,CategoryManager,ManagerEmail
+Accessories,Nadia Ferreira,nadia.ferreira@meridianoutfitters.example
+Apparel,Owen Blackwood,owen.blackwood@meridianoutfitters.example
+Camping,Hana Sato,hana.sato@meridianoutfitters.example
+Climbing,Diego Alvarez,diego.alvarez@meridianoutfitters.example
+Footwear,Maya Lindqvist,maya.lindqvist@meridianoutfitters.example
+Hiking,Ravi Chandran,ravi.chandran@meridianoutfitters.example
+Water Sports,Ellie Marsh,ellie.marsh@meridianoutfitters.example</code></pre>
+<ol start="47">
+<li><strong>+</strong> next to Connections → <strong>Text file</strong> → <code>category_managers.csv</code>. Rename the input step <strong>Category Managers</strong>.</li>
+</ol>
+<h3 id="c2-left-join-products-to-the-lookup">C2. Left join Products to the lookup</h3>
+<ol start="48">
+<li>Drag the <em>Category Managers</em> input onto the <em>Dedupe Products</em> step (or <em>Clean Products</em> if you used Method 2) and release on <strong>Join</strong>. Rename the join step <strong>Join Managers</strong>.</li>
+<li>In the join settings, check <strong>Applied Join Clauses</strong> reads <strong>Category = Category</strong>. If Prep guessed another pair, click the clause and change both sides to Category.</li>
+<li>Click the Venn diagram and choose <strong>Left</strong> (all products, matched managers). The left input must be the products step; if Prep put the lookup on the left, click <strong>Swap</strong> (or use <strong>Right</strong> instead).</li>
+<li>Read <strong>Summary of Join Results</strong>: the Products bar shows <strong>343</strong> included, <strong>0</strong> excluded; the lookup bar shows <strong>7</strong> included, 0 excluded. The join clause value lists show the seven categories on both sides with <strong>no red</strong> (unmatched) values.</li>
+<li>Add a <strong>Clean Step</strong> after the join, name it <strong>Products Out</strong>. Remove the duplicate <strong>Category-1</strong> field that came from the lookup (keep the products' Category). Field count: 15.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Join Managers step with the Venn diagram on Left, Applied Join Clauses "Category = Category", and the Summary of Join Results showing 343 and 7 included rows.</em></p>
+<p>✅ <strong>Checkpoint C2:</strong> <strong>343 rows</strong>, <strong>0 nulls</strong> in <strong>CategoryManager</strong>. Products managed by Ellie Marsh (Water Sports) = <strong>49</strong>. Method: pandas merge on Category after dedupe; <code>isna().sum()</code>; <code>groupby</code>.</p>
+</blockquote>
+<h3 id="c3-aggregate-sales-to-store-month">C3. Aggregate sales to store × month</h3>
+<ol start="53">
+<li><strong>+</strong> next to Connections → <strong>Text file</strong> → <code>shared-data/data/L1-core/sales_all.csv</code>. Rename the step <strong>Sales</strong>.</li>
+<li>This file has 169,502 rows. Open the <strong>Data Sample</strong> tab: the default sample may show fewer rows while you design. Either accept it (the final run uses all rows) or choose <strong>Use all data</strong> so the profile counts match the checkpoints during design.</li>
+<li>In the field list, untick everything except <strong>OrderID, OrderDate, StoreID, LineTotal</strong>. Set <strong>OrderDate</strong> to <strong>Date</strong> if needed.</li>
+<li><strong>+</strong> → <strong>Clean Step</strong>, name it <strong>Add Month</strong>. Create calculated field <strong>Month</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">DATETRUNC( "month", [OrderDate] )</code></pre>
+<ol start="57">
+<li><strong>+</strong> → <strong>Aggregate</strong>, name it <strong>Store Month</strong>. Drag <strong>StoreID</strong> and <strong>Month</strong> into <strong>Grouped Fields</strong>. Drag <strong>LineTotal</strong> into <strong>Aggregated Fields</strong> and keep <strong>SUM</strong>; drag <strong>OrderID</strong> into <strong>Aggregated Fields</strong> and change its aggregation to <strong>Count Distinct</strong>.</li>
+<li><strong>+</strong> → <strong>Clean Step</strong>, name it <strong>Store Month Out</strong>. Rename <strong>LineTotal → Revenue</strong> and <strong>OrderID → Orders</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C3:</strong> <strong>2,214 rows</strong> (if you kept the default sample during design, the count may be lower until you run the flow in Part D). SUM(Revenue) = <strong>$50,613,219.96</strong>; SUM(Orders) = <strong>108,695</strong>; rows with Month in 2025 = <strong>475</strong>; the WEB row for July 2025 shows Revenue <strong>$733,155.91</strong> and <strong>1,220</strong> orders. Method: pandas <code>groupby(['StoreID', OrderDate.dt.to_period('M')])</code>; 36 stores trade all 58 months (2,088 rows) + S024 52 + S037 29 + S038 17 + S039 28 = 2,214.</p>
+</blockquote>
+<hr />
+<h2 id="part-d-outputs-and-verification-10-min">Part D: Outputs and verification (≈10 min)</h2>
+<ol start="59">
+<li><strong>+</strong> after <em>Products Out</em> → <strong>Output</strong>. In the output pane choose <strong>Save to file</strong>, <strong>Output type: Tableau Data Extract (.hyper)</strong>, browse to the folder where you keep your lab files, name it <strong>meridian_clean_products.hyper</strong>. Write option <strong>Create table</strong>. Rename the step <strong>Out Products hyper</strong>.</li>
+<li>Add a second <strong>Output</strong> after <em>Products Out</em>: <strong>Save to file</strong>, type <strong>CSV</strong>, name <strong>products_clean.csv</strong>. (A flow can have as many outputs as you like; each writes one table. Prep writes one table per .hyper file, so the three tables below become three Hyper files that together form the "meridian_clean" output set.)</li>
+<li>Repeat for <em>Union Customers</em>: <strong>meridian_clean_customers.hyper</strong> and <strong>customers_clean.csv</strong>.</li>
+<li>Repeat for <em>Store Month Out</em>: <strong>meridian_clean_store_month.hyper</strong> and <strong>store_month.csv</strong>.</li>
+<li><strong>File → Save As</strong> → <code>Meridian-L2-M02.tfl</code> in your lab folder. (Choose <strong>.tflx</strong> instead if you want the input files packaged with the flow for a colleague.)</li>
+<li>Click <strong>Run Flow</strong> (the ▶ at the top of the flow pane) → <strong>All outputs</strong> (or run each output step's ▶). Prep processes every row, not the sample, and reports each output's row count when it finishes.</li>
+<li>Open <strong>Tableau Desktop</strong> and open <code>Meridian-L2-M01.twbx</code> (the Module 1 workbook with the <strong>Meridian Sales</strong> multi-fact model). <strong>Data → New Data Source → More…</strong> and choose <code>meridian_clean_products.hyper</code>. Repeat <strong>Data → New Data Source</strong> for <code>meridian_clean_customers.hyper</code> and <code>meridian_clean_store_month.hyper</code>. Rename the three new data sources (right-click the name at the top of the Data pane → <strong>Rename</strong>) <strong>Products Clean</strong>, <strong>Customers Clean</strong> and <strong>Store Month</strong>. Leave <strong>Meridian Sales</strong> exactly as it was: do not relate or join the new tables to it; they are separate reference sources.</li>
+<li>On a sheet for each data source, drag the table's <strong>Count</strong> (or <strong>Number of Records</strong> / <code>Migrated Data (Count)</code>) to Text and read the row count. For <em>Store Month</em>, also drag <strong>Revenue</strong> to Text.</li>
+<li><strong>File → Save As</strong> → <code>Meridian-L2-M02.twbx</code>. The packaged workbook now holds four data sources: Meridian Sales plus the three Prep outputs. <strong>[Public]</strong> Save to your profile as <em>Meridian L2 M02</em> and hide it from the gallery.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the finished flow with three input branches, the join, two aggregates and six output steps; the run summary lists 343, 24,000 and 2,214 rows.</em></p>
+<p>✅ <strong>Checkpoint D:</strong> In Desktop, <strong>Products Clean = 343 rows</strong>, <strong>Customers Clean = 24,000 rows</strong>, <strong>Store Month = 2,214 rows</strong> with SUM(Revenue) <strong>$50,613,219.96</strong>, which equals the grand total in <code>REFERENCE_NUMBERS.md</code>, and on the <strong>Meridian Sales</strong> source Sales (Count) still reads <strong>169,502</strong>. The three CSVs have the same row counts plus a header line.</p>
+</blockquote>
+<hr />
+<h2 id="part-e-optional-publish-schedule-parameterise-15-min-needs-tableau-cloud-with-data-management">Part E (optional): Publish, schedule, parameterise (≈15 min; needs Tableau Cloud with Data Management)</h2>
+<ol start="68">
+<li><strong>Parameter.</strong> In Prep Builder click the <strong>Parameters</strong> icon on the toolbar → <strong>Create Parameter</strong>. Name <strong>Source Folder</strong>, type <strong>String</strong>, current value the full path of your <code>L1-core</code> folder (e.g. <code>C:\data\L1-core</code>). Allowable values: <strong>All</strong>.</li>
+<li>On each file input step, open the <strong>Settings</strong> tab and click the parameter icon beside the file path; replace the folder part of the path with the parameter so the path reads <code>&lt;Source Folder&gt;\messy\products_export_raw.csv</code> and so on. Run one output to confirm nothing changed. Now the flow moves between machines by changing one value.</li>
+<li><strong>Publish.</strong> <strong>Server → Sign In</strong> to your Tableau Cloud site. <strong>Server → Publish Flow</strong>. Choose the <strong>Dev</strong> project (or any project you own), name <strong>Meridian Clean</strong>. For file inputs Cloud cannot reach a laptop path, so the publish dialog offers to <strong>upload</strong> the files with the flow (packaged inputs) — accept, or repoint the inputs to a published data source or cloud storage. Click <strong>Publish</strong>.</li>
+<li><strong>Schedule.</strong> On the flow's page in Tableau Cloud, open <strong>Scheduled Tasks → New Task</strong>. Pick a schedule (e.g. daily 02:00), <strong>Full refresh</strong>, and set the <strong>Source Folder</strong> parameter value for the server environment. Save. If your site lacks Data Management, the tab shows <strong>Run Now</strong> only; run it once manually.</li>
+<li><strong>Linked task (Data Management).</strong> <strong>New Linked Task</strong>: step 1 <em>Meridian Clean</em>, step 2 any other flow you own; choose <strong>Stop remaining tasks</strong> on failure. This is how a customers flow can run before a sales flow that depends on it.</li>
+<li>Check <strong>Run History</strong> after the first run and confirm the three published outputs (or the packaged file outputs) show the Part D counts.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> The flow page in Tableau Cloud lists one successful run; the published data source <em>Products Clean</em> (if you chose publish-as-data-source) shows 343 rows when opened in web authoring.</p>
+</blockquote>
+<hr />
+<h2 id="desktop-only-path-no-prep-builder">Desktop-only path (no Prep Builder)</h2>
+<p>You can reach the same three tables in Tableau Desktop. Use the Level 1 Module 3 techniques for products and customers, and custom SQL on the SQLite database (or, in Tableau Public, an aggregated extract) for the aggregate. Build each table as a <strong>new data source inside <code>Meridian-L2-M01.twbx</code></strong> (<strong>Data → New Data Source</strong>), name them <strong>Products Clean</strong>, <strong>Customers Clean</strong> and <strong>Store Month</strong>, create an extract for each (<strong>Data → Extract Data</strong>) and save as <code>Meridian-L2-M02.twbx</code>; the packaged workbook then carries three <code>.hyper</code> extracts equivalent to the flow outputs, next to the untouched Meridian Sales source. <strong>Tableau Public:</strong> everything below works except the database connection in step 12; use step 12b instead, and save to your profile as <em>Meridian L2 M02</em> (hidden).</p>
+<p><strong>Products (343 rows).</strong></p>
+<ol>
+<li><strong>Connect → Text file</strong> → <code>messy/products_export_raw.csv</code>. In the left panel tick <strong>Use Data Interpreter</strong> (361 rows).</li>
+<li><strong>Color/Size</strong> header → <strong>▾ → Custom Split…</strong>, separator <code>/</code>, All columns. Rename the two results <strong>Color</strong> and <strong>Size</strong>.</li>
+<li><strong>Unit Cost ($)</strong> type icon → <strong>Number (decimal)</strong>: 13 nulls (expected).</li>
+<li>Create calculated field <strong>ListPrice</strong>: <code>FLOAT( REPLACE( TRIM([List Price]), "$", "" ) )</code> and hide the raw field.</li>
+<li><strong>Category</strong>: right-click the header → <strong>Create Group</strong> and group the 24 spellings into 7 (or create the <strong>Category Clean</strong> CASE calculation from Lab L1-03: <code>CASE UPPER(TRIM([Category])) WHEN "CAMPING" THEN "Camping" … END</code>).</li>
+<li><strong>ProductName</strong>: <code>TRIM([Product Name])</code>.</li>
+<li>Duplicates: Desktop cannot delete rows on the Data Source page. Either (a) <strong>Extract → Edit → Aggregate data for visible dimensions</strong> after hiding nothing but keeping all fields (which collapses exact duplicates on extract), or (b) connect to <code>shared-data/data/database/meridian.db</code> (Tableau Desktop only: <strong>Other Databases (JDBC)</strong> with the SQLite JDBC driver, or an ODBC SQLite driver) and use <strong>New Custom SQL</strong>: <code>SELECT DISTINCT * FROM Products</code> (343 rows). Option (b) skips the cleaning because the database table is already clean; it is the fast way to get the 343-row table if you only need the output.</li>
+<li>Join to the lookup: on the Data Source page, double-click the products table to open the physical layer, drag <code>category_managers.csv</code> beside it, set a <strong>Left</strong> join on Category = Category Clean (or Category after grouping). Check 343 rows.</li>
+</ol>
+<p><strong>Customers (24,000 rows).</strong></p>
+<ol start="9">
+<li><strong>Connect → Text file</strong> → <code>customers_regional/customers_west.csv</code>. Drag <code>customers_central.csv</code> <strong>under</strong> the West table on the canvas until <strong>Drag table to union</strong> appears; repeat for <code>customers_east.csv</code>. (Or use <strong>New Union → Wildcard</strong> with pattern <code>customers_*.csv</code>.)</li>
+<li>Desktop unions match columns by name, so you get ~34 columns with nulls. Merge them: on the Data Source page select a pair of equivalent columns (Ctrl-click headers, e.g. <code>Email</code> and <code>E-mail</code>), <strong>▾ → Merge Mismatched Fields</strong>; repeat for each pair, then for the triples. Alternatively build each clean field as a calculation that coalesces the three sources, for example:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// JoinDate
+IFNULL( [JoinDate],
+  IFNULL( DATEPARSE("MM/dd/yyyy", [Joined]),
+          DATEPARSE("dd-MMM-yyyy", [join_date]) ) )</code></pre>
+<pre class="highlight"><code class="language-text">// LoyaltyTier
+IFNULL( [LoyaltyTier],
+  IFNULL( CASE [Tier] WHEN "none" THEN "None" WHEN "bronze" THEN "Bronze"
+                      WHEN "silver" THEN "Silver" WHEN "gold" THEN "Gold" END,
+          CASE [loyalty_tier_code] WHEN 0 THEN "None" WHEN 1 THEN "Bronze"
+                                   WHEN 2 THEN "Silver" WHEN 3 THEN "Gold" END ) )</code></pre>
+<pre class="highlight"><code class="language-text">// FirstName
+IFNULL( [FirstName],
+  IFNULL( TRIM(SPLIT([Full Name], " ", 1)), TRIM(SPLIT([customer_name], ", ", 2)) ) )</code></pre>
+<pre class="highlight"><code class="language-text">// LastName
+IFNULL( [LastName],
+  IFNULL( TRIM(SPLIT([Full Name], " ", 2)), TRIM(SPLIT([customer_name], ", ", 1)) ) )</code></pre>
+<pre class="highlight"><code class="language-text">// MarketingOptIn
+IFNULL( [MarketingOptIn] = "True",
+  IFNULL( [Opt In] = "Y", [marketing_opt_in] = 1 ) )</code></pre>
+<ol start="11">
+<li>Hide the raw columns. Verify 24,000 rows and the Checkpoint B5 tier counts on a sheet.</li>
+</ol>
+<p><strong>Store × month aggregate (2,214 rows).</strong></p>
+<ol start="12">
+<li><strong>Tableau Desktop:</strong> connect to <code>shared-data/data/database/meridian.db</code> (ODBC SQLite driver, or <strong>Other Databases (JDBC)</strong> with the SQLite JDBC jar; see <code>shared-data/DATA_DICTIONARY.md</code>). Drag <strong>New Custom SQL</strong> onto the canvas and paste:</li>
+</ol>
+<pre class="highlight"><code class="language-sql">SELECT
+    StoreID,
+    date(OrderDate, 'start of month')  AS Month,
+    SUM(LineTotal)                     AS Revenue,
+    COUNT(DISTINCT OrderID)            AS Orders
+FROM Sales
+GROUP BY StoreID, date(OrderDate, 'start of month')</code></pre>
+<p>12b. <strong>Without a database connection (Tableau Public, or no SQLite driver):</strong> <strong>Data → New Data Source → Text file</strong> → <code>sales_all.csv</code>. In the Data pane hide every field except <strong>StoreID</strong>, <strong>OrderDate</strong> and <strong>LineTotal</strong> (select them, right-click → <strong>Hide</strong>). Choose <strong>Extract</strong> (top right) → <strong>Edit</strong> → tick <strong>Aggregate data for visible dimensions</strong> and <strong>Roll up dates to → Month</strong> → <strong>OK</strong>, and create the extract. The result has <strong>2,214 rows</strong> and SUM(LineTotal) = <strong>$50,613,219.96</strong>; an Orders column (COUNT DISTINCT) cannot be produced by an aggregated extract, so skip that part of the checkpoint. Module 10 uses this same technique on purpose.</p>
+<ol start="13">
+<li>Set <strong>Month</strong> to type Date. Verify <strong>2,214 rows</strong>, SUM(Revenue) <strong>$50,613,219.96</strong>, SUM(Orders) <strong>108,695</strong> (custom SQL path only). Method: the same query run with Python <code>sqlite3</code> against the shipped database.</li>
+<li>For each of the three new data sources choose <strong>Extract</strong>, then <strong>File → Save As</strong> <code>Meridian-L2-M02.twbx</code>. The packaged workbook now contains the Meridian Sales model plus three <code>.hyper</code> extracts equivalent to the flow outputs.</li>
+</ol>
+<hr />
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save the flow as <code>Meridian-L2-M02.tfl</code> (plus the six output files) and the Module 1 workbook, with the three outputs added as data sources, as <code>Meridian-L2-M02.twbx</code>.</li>
+<li>What you built: a three-branch flow that cleans and deduplicates products (343), conforms and unions customers from three layouts (24,000), joins a lookup with a verified left join, aggregates 169,502 sales lines to 2,214 store-months, and writes Hyper and CSV outputs; optionally published, parameterised and scheduled.</li>
+<li>What's next: Module 3 (LOD expressions I) opens <code>Meridian-L2-M02.twbx</code> and works in the <strong>Meridian Sales</strong> source. <em>Products Clean</em>, <em>Customers Clean</em> and <em>Store Month</em> stay in the workbook as reference tables: <em>Store Month</em> is a quick check for Module 5's Rolling 12M, and Module 10 rebuilds the same aggregate as an aggregated extract.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Break the join on purpose.</strong> Edit <code>category_managers.csv</code> so the last row reads <code>Watersports</code> instead of <code>Water Sports</code>, refresh the input (right-click → <strong>Refresh</strong>), and read the join step. — <em>Answer:</em> The Summary of Join Results shows Products 343 included (left join keeps them) but the lookup bar shows 6 included, 1 excluded; <code>Watersports</code> appears in red in the lookup's Category list and <strong>CategoryManager</strong> has <strong>49</strong> nulls (the Water Sports products). Switching to Inner drops the result to <strong>294</strong> rows. Fix by clicking the red value and editing it, or with Group Values on the lookup. Restore the file afterwards.</li>
+<li><strong>Add Region to customers.</strong> In <em>Union Customers</em> create <strong>Region</strong>: <code>CASE [State] WHEN "AZ" THEN "West" WHEN "WA" THEN "West" WHEN "NV" THEN "West" WHEN "CA" THEN "West" WHEN "UT" THEN "West" WHEN "OR" THEN "West" WHEN "ID" THEN "West" WHEN "CO" THEN "Mountain" WHEN "NM" THEN "Mountain" WHEN "MT" THEN "Mountain" WHEN "WY" THEN "Mountain" WHEN "TX" THEN "Central" WHEN "MN" THEN "Central" WHEN "MI" THEN "Central" WHEN "WI" THEN "Central" WHEN "IL" THEN "Central" WHEN "MO" THEN "Central" WHEN "OH" THEN "Central" ELSE "East" END</code>. — <em>Answer:</em> Region counts <strong>West 6,751, Mountain 3,714, Central 5,483, East 8,052</strong>, matching <code>customers.csv</code>. Method: pandas <code>groupby('Region').size()</code> on <code>customers.csv</code>.</li>
+<li><strong>Pivot Lena's budget in Prep.</strong> Add <code>messy/store_budget_2026_wide.csv</code> as an input, add a <strong>Pivot</strong> step, choose <strong>Columns to Rows</strong>, tick <strong>Use wildcard search to pivot</strong> with pattern <code>Budget</code>, and rename <em>Pivot1 Names → Month</em>, <em>Pivot1 Values → Budget</em>. — <em>Answer:</em> <strong>480 rows</strong> (40 stores × 12 months), SUM(Budget) <strong>$50,881,000</strong>, as in Lab L1-03 Part C. Strip the word with <code>REPLACE([Month], "Budget ", "")</code>.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input step shows one field with the title text and others named F2…</td>
+<td>Data Interpreter not ticked</td>
+<td>Input step → <strong>Settings</strong> → tick <strong>Use Data Interpreter</strong></td>
+</tr>
+<tr>
+<td>Category grouping produced 8 or more values</td>
+<td>A trailing-space variant or a mis-named group</td>
+<td><strong>Group Values → Manual Selection</strong>: drag the stray value into its group; rename the group to proper case</td>
+</tr>
+<tr>
+<td>ListPrice has 31 nulls</td>
+<td>Type changed directly instead of REPLACE then FLOAT</td>
+<td>Delete the type change in the Changes pane; create <code>FLOAT(REPLACE([List Price], "$", ""))</code></td>
+</tr>
+<tr>
+<td>JoinDate is all null in Central or East</td>
+<td>Wrong DATEPARSE pattern (lowercase <code>mm</code> = minutes; <code>MMM</code> needed for <code>Aug</code>)</td>
+<td>Central <code>"MM/dd/yyyy"</code>, East <code>"dd-MMM-yyyy"</code>; patterns are case sensitive</td>
+</tr>
+<tr>
+<td>Mismatched Fields pane lists <code>Email</code>, <code>E-mail</code>, <code>email</code> (or similar)</td>
+<td>A rename missed in one Conform step</td>
+<td>Fix the rename upstream, or drag the orphan fields onto each other in the pane to merge</td>
+</tr>
+<tr>
+<td>Union has 13 fields but one shows nulls for one source</td>
+<td>Same-name fields have different types (string vs date)</td>
+<td>Set the type in the Conform step so all three branches agree before the union</td>
+</tr>
+<tr>
+<td>Join result is 294 rows or CategoryManager has nulls</td>
+<td>Inner join, or a lookup value spelled differently</td>
+<td>Set join type <strong>Left</strong>; check for red values in the join clause lists and fix the lookup</td>
+</tr>
+<tr>
+<td>Store Month shows fewer than 2,214 rows while designing</td>
+<td>Input sampled (Data Sample tab)</td>
+<td>Normal; <strong>Run Flow</strong> processes all rows. Or set <strong>Use all data</strong> on the Sales input</td>
+</tr>
+<tr>
+<td>Output step is greyed or Run fails with a path error</td>
+<td>Output folder not writable, or a file is open in Desktop</td>
+<td>Close the Hyper in Desktop (it locks the file) and rerun</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-text">// A3 — List Price (Prep clean step)
+List Price Clean = FLOAT( REPLACE( [List Price], "$", "" ) )
+// A3 — Custom Split generates the equivalent of:
+Color = TRIM( SPLIT( [Color/Size], " / ", 1 ) )
+Size  = TRIM( SPLIT( [Color/Size], " / ", 2 ) )
+
+// B2 — West
+MarketingOptIn = [MarketingOptIn] = "True"
+
+// B3 — Central
+FirstName = TRIM( SPLIT( [Full Name], " ", 1 ) )     // via Custom Split
+LastName  = TRIM( SPLIT( [Full Name], " ", 2 ) )
+JoinDate  = DATEPARSE( "MM/dd/yyyy", [Joined] )
+BirthDate = DATEPARSE( "MM/dd/yyyy", [DOB] )
+LoyaltyTier = CASE [Tier] WHEN "none" THEN "None" WHEN "bronze" THEN "Bronze"
+                          WHEN "silver" THEN "Silver" WHEN "gold" THEN "Gold" END
+MarketingOptIn = [Opt In] = "Y"
+
+// B4 — East
+LastName  = TRIM( SPLIT( [customer_name], ", ", 1 ) ) // via Custom Split
+FirstName = TRIM( SPLIT( [customer_name], ", ", 2 ) )
+JoinDate  = DATEPARSE( "dd-MMM-yyyy", [join_date] )
+BirthDate = DATEPARSE( "dd-MMM-yyyy", [birth_date] )
+LoyaltyTier = CASE [loyalty_tier_code] WHEN 0 THEN "None" WHEN 1 THEN "Bronze"
+                                       WHEN 2 THEN "Silver" WHEN 3 THEN "Gold" END
+MarketingOptIn = [marketing_opt_in] = 1
+
+// C3 — Sales
+Month = DATETRUNC( "month", [OrderDate] )
+// Aggregate step: Grouped = StoreID, Month; Aggregated = SUM(LineTotal) → Revenue,
+//                 COUNT DISTINCT(OrderID) → Orders
+
+// Desktop-only path — coalescing calculations (see section) and the custom SQL:
+SELECT StoreID, date(OrderDate, 'start of month') AS Month,
+       SUM(LineTotal) AS Revenue, COUNT(DISTINCT OrderID) AS Orders
+FROM Sales GROUP BY StoreID, date(OrderDate, 'start of month')
+
+// Stretch 2 — Region (abbreviated; full CASE in the stretch goal)
+Region = CASE [State] WHEN "AZ" THEN "West" ... ELSE "East" END</code></pre>
+<p>Non-formula settings: Group Values → Common characters on Category (7 groups, proper case); Trim Spaces on Product Name; Replace with Null on <code>N/A</code>; type Unit Cost → Number (decimal); Aggregate <em>Dedupe Products</em> grouped by all 13 fields (or Remove Duplicates); join <strong>Left</strong>, clause Category = Category; union of Conform West + Central + East with an empty Mismatched Fields pane; outputs Create table.</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>361 rows, 12 fields after Data Interpreter</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>7 Category values (on 361 rows: Apparel 54, Footwear 54, Water Sports 52, Camping 51, Climbing 50, Hiking 50, Accessories 50)</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>UnitCost 13 nulls; ListPrice 0 nulls (15.62–1,514.99); 8 colors; 6 sizes</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>343 rows; categories 53/49/49/48/48/48/48; UnitCost 12 nulls</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>West 10,465; Central 5,483; East 8,052</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Central: 12 fields, JoinDate 0 nulls; tiers 2,437 / 1,719 / 908 / 419</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>East: 12 fields, JoinDate 0 nulls; tiers 3,593 / 2,476 / 1,365 / 618</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>24,000 rows; None 10,737, Bronze 7,318, Silver 4,073, Gold 1,872; opt-in True 14,387; joined in 2025 = 1,653</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>343 rows; 0 null CategoryManager; Ellie Marsh 49 products</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>2,214 rows; Revenue $50,613,219.96; Orders 108,695; 475 rows in 2025; WEB 2025-07 = $733,155.91 / 1,220 orders</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Desktop: 343 / 24,000 / 2,214 rows; Store Month SUM(Revenue) $50,613,219.96; Meridian Sales still 169,502 lines</td>
+</tr>
+<tr>
+<td>E</td>
+<td>One successful scheduled run; published Products Clean = 343 rows</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>Left: 49 null managers; Inner: 294 rows</td>
+</tr>
+<tr>
+<td>Stretch 2</td>
+<td>West 6,751; Mountain 3,714; Central 5,483; East 8,052</td>
+</tr>
+<tr>
+<td>Stretch 3</td>
+<td>480 rows; $50,881,000</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-01-data-model-deep-dive/index.html">← L2 · 01 The Tableau data model deep dive</a><a class="pn next" href="../module-03-lod-expressions-1/index.html">L2 · 03 Level of Detail expressions I →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

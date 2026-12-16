@@ -1,0 +1,67 @@
+-- Lab 03 calculated fields, parameters and actions, in lab order.
+-- Field names as Tableau shows them from the Module 1 certified source / CSVs (spaces: Line Total, Order Date, Order ID).
+
+-- Parameters
+Selected Year   : Integer, list 2022..2026, current value 2025
+Active Tab      : String, list Overview | Products | Stores, current value Overview
+Show Filters    : Boolean, current value False
+Preview Role    : String, list Viewer | Analyst, current value Viewer
+
+-- Part B: KPI tile component
+Revenue Selected Year = SUM(IF YEAR([Order Date]) = [Selected Year] THEN [Line Total] END)
+Revenue Prior Year    = SUM(IF YEAR([Order Date]) = [Selected Year] - 1 THEN [Line Total] END)
+Revenue YoY %         = ([Revenue Selected Year] - [Revenue Prior Year]) / [Revenue Prior Year]
+Orders Selected Year  = COUNTD(IF YEAR([Order Date]) = [Selected Year] THEN [Order ID] END)
+Orders Prior Year     = COUNTD(IF YEAR([Order Date]) = [Selected Year] - 1 THEN [Order ID] END)
+Orders YoY %          = ([Orders Selected Year] - [Orders Prior Year]) / [Orders Prior Year]
+Margin % Selected Year = (SUM(IF YEAR([Order Date]) = [Selected Year] THEN [Line Total] END)
+                          - SUM(IF YEAR([Order Date]) = [Selected Year] THEN [Line Cost] END))
+                         / SUM(IF YEAR([Order Date]) = [Selected Year] THEN [Line Total] END)
+Margin % Prior Year    = (SUM(IF YEAR([Order Date]) = [Selected Year] - 1 THEN [Line Total] END)
+                          - SUM(IF YEAR([Order Date]) = [Selected Year] - 1 THEN [Line Cost] END))
+                         / SUM(IF YEAR([Order Date]) = [Selected Year] - 1 THEN [Line Total] END)
+Margin Delta pts       = ([Margin % Selected Year] - [Margin % Prior Year]) * 100
+KPI Arrow Revenue      = IF [Revenue YoY %] >= 0 THEN "▲" ELSE "▼" END
+KPI Arrow Orders       = IF [Orders YoY %] >= 0 THEN "▲" ELSE "▼" END
+KPI Arrow Margin       = IF [Margin Delta pts] >= 0 THEN "▲" ELSE "▼" END
+KPI Direction Revenue  = [Revenue YoY %] >= 0            -- on Color of the arrow: TRUE forest, FALSE amber
+
+-- Part B: Header component
+Header Title    = "Meridian Outfitters · Sales Overview · " + STR([Selected Year])
+As Of Caption   = "Source: Meridian Sales (Certified). Data through " + STR(MAX([Order Date])) + ". Design system v1.0"
+
+-- Part C: tabs
+Tab Label Overview = "Overview"
+Tab Label Products = "Products"
+Tab Label Stores   = "Stores"
+Is Active Overview = [Tab Label Overview] = [Active Tab]
+Is Active Products = [Tab Label Products] = [Active Tab]
+Is Active Stores   = [Tab Label Stores]   = [Active Tab]
+Show Overview = [Active Tab] = "Overview"
+Show Products = [Active Tab] = "Products"
+Show Stores   = [Active Tab] = "Stores"
+
+-- Part C: collapsible filter pane (keyboard-reachable version)
+Filter Toggle Label = IF [Show Filters] THEN "Hide filters" ELSE "Show filters" END
+Filter Toggle Value = NOT [Show Filters]          -- source field of the Change Parameter action
+
+-- Part C: role-based zone
+Show Analyst Zone = ISMEMBEROF("Meridian Analysts") OR [Preview Role] = "Analyst"
+
+-- Part C: empty state (Region and Format filters must be context filters)
+No Rows  = { FIXED : COUNT([Order ID]) } = 0
+Has Rows = NOT [No Rows]
+Show Overview Content = [Show Overview] AND [Has Rows]
+Show Products Content = [Show Products] AND [Has Rows]
+Show Stores Content   = [Show Stores]   AND [Has Rows]
+Empty State Text = "No sales match the current filters. Clear Region or Format to continue."
+
+-- Part E: after Replace Data Source (web_sessions)
+Conversion Rate = SUM(INT([Converted])) / COUNTD([Session ID])     -- replaces Margin % Selected Year
+Sessions Selected Year = COUNTD(IF YEAR([Session Start]) = [Selected Year] THEN [Session ID] END)
+
+-- Actions (Dashboard > Actions > Add Action)
+Tab: Overview / Products / Stores : Change Parameter, source = the tab sheet, run on Select, target Active Tab,
+                                    source field = its Tab Label, aggregation None, clearing = Keep current value
+Toggle filters                    : Change Parameter, source = Filter Toggle sheet, run on Select, target Show Filters,
+                                    source field = Filter Toggle Value, aggregation None, clearing = Keep current value

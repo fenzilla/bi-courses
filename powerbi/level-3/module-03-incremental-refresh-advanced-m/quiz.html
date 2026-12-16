@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Incremental refresh and advanced Power Query · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li class="current"><a href="index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 03</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-03-incremental-refresh-advanced-m-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-03-knowledge-check-incremental-refresh-and-advanced-power-query">Module 03 knowledge check: Incremental refresh and advanced Power Query</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[PL-300]</strong> are written in the style of the PL-300 exam (domain: <em>Prepare the data</em> and <em>Model the data</em>); questions marked <strong>[DP-600]</strong> follow the Fabric Analytics Engineer exam (domain: <em>Implement and manage semantic models</em>).</p>
+<ol>
+<li>
+<p>Which combination is <strong>required</strong> before the Incremental refresh dialog will let you configure a policy on a table?</p>
+<ul>
+<li>A. A Premium or Fabric capacity and a date table marked as such</li>
+<li>B. Two Date/Time parameters named exactly <code>RangeStart</code> and <code>RangeEnd</code>, and a filter on the table that references them</li>
+<li>C. A <code>LastModified</code> column and a gateway</li>
+<li>D. A DirectQuery source and the real-time option switched on</li>
+</ul>
+</li>
+<li>
+<p>True or false: when a source cannot fold the <code>RangeStart</code>/<code>RangeEnd</code> filter, Power BI refuses to apply the incremental refresh policy.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> A policy is configured as archive 5 years, incrementally refresh 1 month, and "Only refresh complete month" is <strong>off</strong>. The scheduled refresh runs on 19 November 2026. Which partition(s) are reloaded?</p>
+<ul>
+<li>A. October and November 2026</li>
+<li>B. November 2026 only</li>
+<li>C. Every month from November 2021 onward</li>
+<li>D. The last 30 days as a single rolling partition</li>
+</ul>
+</li>
+<li>
+<p>Why does the lab filter <code>[OrderDate] &gt;= RangeStart and [OrderDate] &lt; RangeEnd</code> with <code>&gt;=</code> on one side and <code>&lt;</code> on the other?</p>
+<ul>
+<li>A. Because M does not support <code>&lt;=</code> on Date/Time values</li>
+<li>B. So that a row stamped exactly on a boundary belongs to exactly one partition</li>
+<li>C. Because the policy dialog rejects filters that use <code>&lt;=</code></li>
+<li>D. To exclude the current day from the refresh</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You enable <strong>Detect data changes</strong> and choose a column. Which statement about that column is correct?</p>
+<ul>
+<li>A. It must be of type Date/Time, and the service compares its MAX within each refresh-window partition with the value stored at the last refresh</li>
+<li>B. It must be the same column used in the <code>RangeStart</code>/<code>RangeEnd</code> filter</li>
+<li>C. It must be a text column containing a hash of the row</li>
+<li>D. It is removed from the model automatically after refresh</li>
+</ul>
+</li>
+<li>
+<p>Sam publishes a 400-million-row table with a 7-year archive and the first refresh times out. Which approach does the lecture recommend?</p>
+<ul>
+<li>A. Shorten the archive to 1 year and ask the business to live with it</li>
+<li>B. Over the XMLA endpoint, apply the refresh policy to create empty partitions, then refresh partitions one at a time (TMSL or the enhanced refresh API)</li>
+<li>C. Convert the table to DirectQuery for the first week, then switch back</li>
+<li>D. Publish from a machine with more memory</li>
+</ul>
+</li>
+<li>
+<p>True or false: the real-time DirectQuery partition of a hybrid table is available in a Pro workspace.</p>
+</li>
+<li>
+<p><strong>[DP-600]</strong> A semantic model imports from a Dataflow Gen2 that has incremental refresh configured. Which statement is correct?</p>
+<ul>
+<li>A. The semantic model inherits the dataflow's incremental refresh policy automatically</li>
+<li>B. The semantic model still performs a full load of the dataflow output unless it has its own incremental refresh policy</li>
+<li>C. Incremental refresh cannot be configured on a model that reads from a dataflow</li>
+<li>D. Dataflow incremental refresh requires the model to be in DirectQuery mode</li>
+</ul>
+</li>
+<li>
+<p>In M, why does a recursive function call itself as <code>@fnFactorial(n - 1)</code> rather than <code>fnFactorial(n - 1)</code>?</p>
+<ul>
+<li>A. <code>@</code> makes the call asynchronous</li>
+<li>B. Inside a <code>let</code>, an identifier is not in scope within its own definition; <code>@</code> refers to the enclosing scope</li>
+<li>C. <code>@</code> suppresses errors in the recursive branch</li>
+<li>D. <code>@</code> is required for any function with a numeric parameter</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Priya's team sends you <code>page_1.json</code> to <code>page_5.json</code> from the store-events API. Page 4 has no <code>Attendees</code> field and page 5 adds a <code>Sponsor</code> field. You will <code>Table.Combine</code> the pages. What do you do to each page before combining, and why? (2–3 sentences)</p>
+</li>
+<li>
+<p><strong>[DP-600]</strong> A query calls <code>Web.Contents("https://api.example.com/events?page=" &amp; Text.From(n))</code> inside <code>List.Generate</code>. In Desktop it returns all pages. After publishing, scheduled refresh cannot be enabled. What is the correct fix?</p>
+<ul>
+<li>A. Add a gateway and map the web source to it</li>
+<li>B. Call <code>Web.Contents("https://api.example.com", [RelativePath = "events", Query = [page = Text.From(n)]])</code> so the base URL is static</li>
+<li>C. Replace <code>List.Generate</code> with recursion using <code>@</code></li>
+<li>D. Set the privacy level of the source to Public</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Sam wants Sales refreshed only after the warehouse load finishes, specific partitions reloaded on demand, two automatic retries, and an email when it ultimately fails. Describe the setup in 2–3 sentences, naming the API or Fabric feature for each requirement.</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>The dialog is enabled only when <code>RangeStart</code> and <code>RangeEnd</code> exist as Date/Time parameters and the table's query filters on them; no capacity, gateway or special column is required for the basic policy.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>False</td>
+<td>Desktop shows a warning (<em>Unable to confirm if the M query can be folded</em>) and lets you continue; every partition then reads the full source and filters locally, which is slower, not blocked.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td>With a 1-month refresh window and complete-months off, the window is the current month, November 2026. October 2026 is already an archived partition and is reloaded only if detect data changes says so.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B</td>
+<td>Half-open intervals tile the timeline with no gaps and no overlaps, so a row on a partition boundary is counted once. M supports <code>&lt;=</code>; the dialog does not inspect operators.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A</td>
+<td>The service runs a MAX over the column within each partition in the refresh window and reloads the partition only if the maximum changed; the column must be Date/Time and should ideally be a last-modified timestamp distinct from the filter column.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>B</td>
+<td>The bootstrap technique from the lecture: Apply Refresh Policy creates partitions without data; then TMSL <code>refresh</code> commands or the enhanced refresh API load them individually, each within the timeout.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>False</td>
+<td>Hybrid tables (the "Get the latest data in real time with DirectQuery" option) require Premium, Premium Per User or Fabric capacity.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>B</td>
+<td>A dataflow's policy governs the dataflow's own refresh; a model importing from it reads the whole output unless the model has its own policy (which can fold against dataflow storage).</td>
+</tr>
+<tr>
+<td>9</td>
+<td>B</td>
+<td><code>@</code> is the scoping operator: within a <code>let</code>, the name being defined is not yet visible to its own expression, so recursion needs <code>@</code> to reach the outer scope.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>—</td>
+<td>Model answer: select a fixed schema on every page with <code>Table.SelectColumns(page, schema, MissingField.UseNull)</code> before <code>Table.Combine</code>. It adds <code>Attendees</code> as null on page 4 instead of erroring and drops the unexpected <code>Sponsor</code> on page 5, so the combined table always has the same columns; then set types once after the combine, because combining mixed types yields <code>any</code>.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B</td>
+<td>The service resolves data sources statically before refresh; a concatenated URL is a dynamic data source and cannot be validated. Moving the varying parts into <code>RelativePath</code> and <code>Query</code> keeps one static base URL while sending the identical request.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>—</td>
+<td>Model answer: trigger refresh as a step after the load, with a Fabric data pipeline <em>Semantic model refresh</em> activity (or a REST call from the orchestrator) instead of a fixed schedule; use the enhanced refresh API (POST <code>.../refreshes</code> with a body) to name the <code>Sales</code> partitions and set <code>retryCount = 2</code>; poll the refresh status until <code>Completed</code> or <code>Failed</code>; configure refresh failure notification contacts on the semantic model (and the pipeline's failure path) to email Sam.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-02-fabric-for-bi/index.html">← L3 · 02 Microsoft Fabric for the BI developer</a><a class="pn next" href="../module-04-advanced-dax-patterns/index.html">L3 · 04 DAX VII — advanced patterns →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

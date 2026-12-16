@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Governance and administration · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li class="current"><a href="index.html">07 · Governance and administration</a></li><li><a href="../module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 07</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-07-governance-administration-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-7-the-meridian-governance-audit">Lab 7: The Meridian governance audit</h1>
+<p><strong>Course:</strong> Tableau · Level 3 · Module 07<br />
+<strong>Time:</strong> 90 minutes (Parts A–F; every part works without a Tableau Cloud site)<br />
+<strong>Stakeholder request:</strong> Sam Kowalczyk, IT / Data Platform lead, asks: "Before I renew the Tableau contract I need to know what on our site is used, what is dead, who really needs a Creator licence, and I want a written set of rules so we never have a Default project full of <code>Book1</code> again. Give me an audit, a policy, a cleaner project design, a certification checklist, a Dev-to-Prod plan and a standards document."<br />
+<strong>You will build:</strong> a <code>governance/</code> folder containing a <strong>BI Health</strong> workbook (five KPIs from a site export), a content lifecycle policy with a working stale-content script, a project and permission design, a 12-criterion certification checklist applied to your Module 1 certified source, a Dev → Prod migration plan, and <code>Meridian-BI-Standards.md</code>.<br />
+<strong>Start from:</strong> <code>Meridian-L3-M06.twbx</code> (Part D also uses the published <strong>Meridian Sales (Certified)</strong> from Module 1; see <em>Rejoining</em>)<br />
+<strong>Save as:</strong> <code>governance/</code> folder (listed in the Wrap-up) plus <code>Meridian-L3-M07.twbx</code> (the BI Health workbook)</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>snippets/sample_ts_events.csv</code> (321 site events over 180 days, shaped like the Admin Insights <strong>TS Events</strong> source), <code>snippets/sample_site_content.csv</code> (40 content items, shaped like <strong>Site Content</strong>), <code>snippets/stale_content.py</code>. Python 3 for Part B (no packages needed in dry-run mode; <code>pip install tableauserverclient</code> only for a real run).</li>
+<li>Tableau Desktop 2025.x. A Tableau Cloud site where you are a Site Administrator Creator is <strong>optional</strong>: Parts A, C and E say what to do with and without one. The lab is written against the sample files so every checkpoint number is the same for every student; if you use real Admin Insights, record your own numbers next to the sample ones.</li>
+<li>The audit date for everything in this lab is <strong>2026-11-16</strong>. 90 days before is <strong>2026-08-18</strong>; 180 days before is <strong>2026-05-20</strong>; 30 days before is <strong>2026-10-17</strong>. The sample events run from 2026-05-20 to 2026-11-15.</li>
+<li>Concepts from the lecture this lab exercises, in order: Admin Insights data sources and custom admin views, BI Health KPIs, cost and licence hygiene (slides "The Admin Insights project", "Five BI Health KPIs for a BI team", demo "Demo: the BI Health view from the sample export", "Cost and licence hygiene"); the lifecycle policy and <code>stale_content.py</code> ("From finding to action: stale_content.py", "The content lifecycle policy"); project and permission redesign ("Project and permission redesign for Meridian"); certification criteria and the data governance checklist ("Certification criteria: twelve gates for a data source", "Data governance checklist for the platform"); Content Migration Tool ("Migration plan Dev → Prod with the Content Migration Tool"); the operating rhythm ("Weekly, monthly, quarterly").</li>
+<li>Create the deliverables folder now: <code>governance/</code> next to your workbooks.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-files">Rejoining if you don't have the previous files</h3>
+<p>Parts A, B, C, E and F need only the two sample CSVs and the script. Part D applies the certification checklist to the published data source <strong>Meridian Sales (Certified)</strong> from Level 3 Module 1. If you do not have it, use the Level 2 Module 11 source <strong>Meridian Sales (RLS)</strong>, or, with no site, open any workbook connected to <code>shared-data/data/L1-core/sales_all.csv</code> related to <code>stores.csv</code> and <code>products.csv</code> and apply the checklist to that embedded source: the reconciliation numbers are the same (revenue <strong>$50,613,219.96</strong>, 169,502 lines).</p>
+<hr />
+<h2 id="part-a-the-usage-audit-and-the-bi-health-dashboard-25-min">Part A: The usage audit and the BI Health dashboard (≈25 min)</h2>
+<p><em>With a real site:</em> in <strong>Explore → Admin Insights</strong>, open the <strong>Admin Insights Starter</strong> workbook and connect a new Desktop workbook to the published data sources <strong>TS Events</strong> and <strong>Site Content</strong> (Data → New Data Source → Tableau Server). Field names differ slightly from the sample (for example <code>Event Name</code>, <code>Item Name</code>, <code>Last Accessed At</code>); the calculations below are written for the sample columns, so rename as you go. Then follow the same steps.</p>
+<h3 id="a1-connect">A1. Connect</h3>
+<ol>
+<li>Open Tableau Desktop. <strong>Connect → To a File → Text file</strong> → <code>snippets/sample_ts_events.csv</code> → <strong>Open</strong>. Rename the data source (click its name at the top left of the Data Source page) to <strong>Site Usage</strong>.</li>
+<li>In the left pane, under <strong>Files</strong>, drag <code>sample_site_content.csv</code> onto the canvas to the right of the events table. In the relationship dialog relate them on <strong>ContentName = ContentName</strong>. Keep the default performance options (cardinality Many to One, referential integrity Some records match: the three deleted items in the events file have no row in Site Content).</li>
+<li>Click the data grid and check the row counts: <strong>sample_ts_events.csv</strong> = <strong>321 rows</strong>; click the Site Content table: <strong>40 rows</strong>.</li>
+<li>Rename these fields in the Data pane (right-click → Rename) so the calculations read naturally: <code>EventTime</code> → <strong>Event Time</strong>, <code>UserName</code> → <strong>User Name</strong>, <code>SiteRole</code> → <strong>Site Role</strong>, <code>EventType</code> → <strong>Event Type</strong>, <code>ContentName</code> → <strong>Content Name</strong>, <code>DurationSec</code> → <strong>Duration Sec</strong>, <code>ContentType</code> → <strong>Content Type</strong>, <code>LastViewed</code> → <strong>Last Viewed</strong>, <code>SizeMB</code> → <strong>Size MB</strong>, <code>ExtractRefreshStatus</code> → <strong>Extract Refresh Status</strong>, <code>ContentID</code> → <strong>Content ID</strong>. Confirm <strong>Event Time</strong> is Date &amp; Time and <strong>Last Viewed</strong> is Date (click the data-type icon to change).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Data Source page with sample_ts_events.csv related to sample_site_content.csv on ContentName and 321 rows in the grid.</em></p>
+</blockquote>
+<h3 id="a2-most-viewed-content">A2. Most-viewed content</h3>
+<ol start="5">
+<li>
+<p>New sheet, name it <strong>Most viewed 90d</strong>. <strong>Analysis → Create Calculated Field</strong> → <strong>Views 90d</strong>:<br />
+    <pre class="highlight"><code class="language-text">SUM(IIF([Event Type] = "view" AND [Event Time] &gt;= #2026-08-18#, 1, 0))</code></pre></p>
+</li>
+<li>
+<p>Drag <strong>Content Name</strong> to Rows and <strong>Views 90d</strong> to Columns. Sort descending (toolbar sort button). Add <strong>Project</strong> to Color.</p>
+</li>
+<li>Read the top five: <strong>Meridian Executive 40</strong>, Store Operations 26, Product Performance 18, E-commerce Funnel 15, Finance Margin 12. Show the column grand total (<strong>Analysis → Totals → Show Column Grand Totals</strong>): <strong>192</strong> view events in the last 90 days (279 over the full 180 days).</li>
+</ol>
+<h3 id="a3-content-with-no-access-in-90-days">A3. Content with no access in 90 days</h3>
+<ol start="8">
+<li>
+<p>New sheet <strong>No access 90d</strong>. Create <strong>Days Since View</strong>:<br />
+    <pre class="highlight"><code class="language-text">DATEDIFF('day', [Last Viewed], #2026-11-16#)</code></pre><br />
+    and <strong>No Access 90d</strong>:<br />
+    <pre class="highlight"><code class="language-text">ISNULL([Last Viewed]) OR [Last Viewed] &lt; #2026-08-18#</code></pre></p>
+</li>
+<li>
+<p>Drag <strong>Content Type</strong>, <strong>Project</strong>, <strong>Content Name</strong>, <strong>Owner</strong> and <strong>Last Viewed</strong> (exact date: right-click the pill → Exact Date, Discrete) to Rows, <strong>Days Since View</strong> to Text. Drag <strong>No Access 90d</strong> to Filters → tick <strong>True</strong>.</p>
+</li>
+<li>Count the rows: <strong>12</strong> items (10 workbooks, 2 data sources). Note which projects they sit in: Default 6, Archive 3, Dev 2, Prod 1 (<strong>Customer Segments</strong>, last viewed 2026-07-24, owner chen.wei).</li>
+<li>Duplicate the sheet (right-click the tab → Duplicate), name it <strong>Stale 180d</strong>, create <strong>Is Stale</strong>:<br />
+    <pre class="highlight"><code class="language-text">ISNULL([Last Viewed]) OR [Last Viewed] &lt; #2026-05-20#</code></pre><br />
+    and swap it in for the filter. <strong>7</strong> items remain: Book1, Book2, Regional Copy, Old Sales Extract (Default) and FY2024 Review, Legacy Store KPI, Holiday 2023 (Archive). The oldest is Holiday 2023 at <strong>992</strong> days.</li>
+</ol>
+<h3 id="a4-creator-licences-without-a-publish">A4. Creator licences without a publish</h3>
+<ol start="12">
+<li>
+<p>New sheet <strong>Creators no publish</strong>. Create <strong>Is Creator</strong>:<br />
+    <pre class="highlight"><code class="language-text">CONTAINS([Site Role], "Creator")</code></pre><br />
+    and <strong>Has Published</strong>:<br />
+    <pre class="highlight"><code class="language-text">{ FIXED [User Name] : MAX(IIF([Event Type] = "publish", 1, 0)) } = 1</code></pre></p>
+</li>
+<li>
+<p>Drag <strong>User Name</strong> and <strong>Site Role</strong> to Rows. Filters: <strong>Is Creator</strong> = True, <strong>Has Published</strong> = False. Add <strong>Views 90d</strong> to Text so Sam sees that these people do use the site.</p>
+</li>
+<li>Three users remain: <strong>chen.wei</strong> (Creator, 0 publishes, has left the company), <strong>lena.okafor</strong> (Creator, 0 publishes, 10 views in 90 days) and <strong>tomas.reyes</strong> (Creator, 0 publishes, 10 views). There are <strong>8</strong> Creator-type users on the sample site (7 Creators plus Sam as Site Administrator Creator), so 3 of 8 are downgrade candidates. Write in the sheet caption why only one of them is an automatic downgrade (answer key).</li>
+</ol>
+<h3 id="a5-largest-extracts-and-failed-refreshes">A5. Largest extracts and failed refreshes</h3>
+<ol start="15">
+<li>New sheet <strong>Largest extracts</strong>. <strong>Content Name</strong> on Rows, <strong>Size MB</strong> on Columns, filter <strong>Content Type</strong> = Data Source, sort descending. Top five: <strong>Web Sessions 1,840.3 MB</strong>, Inventory Snapshots 612.0, Meridian Sales (Certified) 412.5, Meridian Sales (RLS) 398.7, Old Sales Extract 388.0. Grand total of data sources: <strong>4,013.8 MB</strong> (all 40 items: 4,572.7 MB). Two retired copies, Old Sales Extract and Sales Scratch Extract, account for 539.2 MB.</li>
+<li>New sheet <strong>Failed refreshes</strong>. <strong>Content Name</strong>, <strong>Project</strong>, <strong>Owner</strong> on Rows; filter <strong>Extract Refresh Status</strong> = Failed. Three rows: <strong>Targets</strong> (Prod, marcus.oyelaran), <strong>Exchange Rates</strong> (Finance, lena.okafor), <strong>Old Sales Extract</strong> (Default, chen.wei). Targets feeds Target Attainment in Prod, so it is the one to fix today.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A1:</strong> Most viewed = <strong>Meridian Executive, 40</strong> views in 90 days; 192 view events in 90 days. No access in 90 days = <strong>12</strong> items; stale at 180 days = <strong>7</strong>. Creators without a publish = <strong>3</strong> of 8 (chen.wei, lena.okafor, tomas.reyes). Largest extract = <strong>Web Sessions, 1,840.3 MB</strong>. Failed refreshes = <strong>3</strong>. Method: filters and counts as written; dates relative to 2026-11-16.</p>
+</blockquote>
+<h3 id="a6-the-bi-health-dashboard">A6. The BI Health dashboard</h3>
+<ol start="17">
+<li>
+<p>Create the five KPI measures (Analysis → Create Calculated Field):<br />
+<strong>Active Users 30d</strong><br />
+    <pre class="highlight"><code class="language-text">COUNTD(IIF([Event Type] = "view" AND [Event Time] &gt;= #2026-10-17#, [User Name], NULL))</code></pre><br />
+<strong>View Rate 90d</strong> (share of workbooks viewed in the last 90 days)<br />
+    <pre class="highlight"><code class="language-text">COUNTD(IIF([Event Type] = "view" AND [Event Time] &gt;= #2026-08-18#
+           AND [Content Type] = "Workbook", [Content Name], NULL))
+/ COUNTD(IIF([Content Type] = "Workbook", [Content ID], NULL))</code></pre><br />
+<strong>Extract Success Rate</strong><br />
+    <pre class="highlight"><code class="language-text">SUM(IIF([Extract Refresh Status] = "Success", 1, 0))
+/ SUM(IIF([Extract Refresh Status] = "Success" OR [Extract Refresh Status] = "Failed", 1, 0))</code></pre><br />
+<strong>Slow View %</strong> (view events slower than 10 seconds)<br />
+    <pre class="highlight"><code class="language-text">SUM(IIF([Event Type] = "view" AND [Duration Sec] &gt; 10, 1, 0))
+/ SUM(IIF([Event Type] = "view", 1, 0))</code></pre><br />
+<strong>Stale Content %</strong><br />
+    <pre class="highlight"><code class="language-text">SUM(IIF([Is Stale], 1, 0)) / COUNTD([Content ID])</code></pre></p>
+</li>
+<li>
+<p><strong>Extract Success Rate</strong> and <strong>Stale Content %</strong> count content items, so they must be computed over Site Content rows only, not over events (an item with 40 view events would be counted 40 times). Build those two sheets with <strong>Content ID</strong> on Detail and <strong>Content Type</strong> (any Site Content field) in the view so that Tableau queries the Site Content table alone, or, simpler, build them from a second connection to <code>sample_site_content.csv</code> on its own (<strong>Data → New Data Source</strong>). The expected values below assume Site Content alone.</p>
+</li>
+<li>Build five sheets named after the KPIs, each a single number with Text formatting (Module 3's KPI tile: value large, label small, no gridlines). Expected: <strong>Active Users 30d = 20</strong> (of 24 users), <strong>View Rate 90d = 63.0%</strong> (17 of 27 workbooks), <strong>Extract Success Rate = 76.9%</strong> (10 of 13 scheduled), <strong>Slow View % = 10.0%</strong> (28 of 279), <strong>Stale Content % = 17.5%</strong> (7 of 40).</li>
+<li>New dashboard <strong>BI Health</strong>, 1,200 × 800. Top row: the five KPI tiles in a horizontal container. Second row: <strong>Most viewed 90d</strong> and <strong>Failed refreshes</strong>. Bottom row: <strong>Stale 180d</strong> and <strong>Creators no publish</strong>. Add a text object with the audit date and the data source (sample export or Admin Insights). Apply the Module 3 design-system colours: KPIs that miss target (view rate, extract success, slow views, stale) in the warning colour, active users in the neutral colour.</li>
+<li>Add a sheet <strong>Slowest content</strong>: <strong>Content Name</strong> on Rows, AVG(<strong>Duration Sec</strong>) on Columns, filter <strong>Event Type</strong> = view, sort descending. <strong>Inventory Aging</strong> averages <strong>16.5 s</strong> over 14 views and produces 13 of the 28 slow events; Web Sessions Daily (14.5 s) and Regional Scorecard (10.2 s) follow. This is the Module 3 performance budget applied to the whole site.</li>
+<li>Save as <code>Meridian-L3-M07.twbx</code> and, with a site, publish the workbook to <strong>Admin Insights</strong> (or your Sandbox project) with the <strong>View</strong> template for a <strong>Meridian Stewards</strong> group. Export the dashboard as PDF to <code>governance/BI-Health-2026-11-16.pdf</code>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the BI Health dashboard with five KPI tiles reading 20, 63.0%, 76.9%, 10.0%, 17.5% and the four detail sheets below.</em></p>
+<p>✅ <strong>Checkpoint A2:</strong> Active Users 30d <strong>20</strong>; View Rate 90d <strong>63.0%</strong>; Extract Success Rate <strong>76.9%</strong>; Slow View % <strong>10.0%</strong>; Stale Content % <strong>17.5%</strong>. Slowest content: Inventory Aging <strong>16.5 s</strong> average. Method: the five formulas above over the sample files, audit date 2026-11-16.</p>
+</blockquote>
+<h2 id="part-b-the-content-lifecycle-policy-and-the-stale-content-script-15-min">Part B: The content lifecycle policy and the stale-content script (≈15 min)</h2>
+<ol start="23">
+<li>Create <code>governance/content-lifecycle-policy.md</code>. Use the lecture's lifecycle table as the skeleton and write Meridian's rules in full sentences. The policy must contain:<ul>
+<li><strong>Stale rule:</strong> an item with no views in <strong>180 days</strong> is tagged <code>stale</code> by the monthly script run; the owner is notified the same day and has <strong>30 days</strong> to reply with a reason to keep it (reply = remove the tag and add a note to the description).</li>
+<li><strong>Archive rule:</strong> unanswered stale items are moved to the <strong>Archive</strong> project (locked; administrators have View only), any extract refresh schedule or subscription is removed, and the item is deleted after <strong>90 days</strong> in Archive. Deletion is permanent and takes revision history with it, so the policy states who may delete (platform owner only) and that the monthly review minutes record each deletion.</li>
+<li><strong>Exemptions:</strong> certified data sources and anything tagged <code>regulatory</code> are never auto-archived; they are reviewed by the steward instead.</li>
+<li><strong>Owner-change procedure:</strong> when a user is deactivated (SCIM or manual), within 5 working days the platform owner (a) lists their content (Site Content filtered by owner, or <code>server.workbooks.get()</code> filtered by owner), (b) reassigns each item with <strong>Change Owner</strong> to the steward of its domain (Finance → Lena, Merchandising → Tomás, Sales/E-commerce → Priya, Platform → Sam), (c) re-tests any subscription, alert or embedded credential that ran as the old owner, (d) applies the stale rule to the reassigned items, (e) releases the licence. Include the sample-site case: Chen Wei's four items (Regional Scorecard and Customer Segments in Prod, Regional Copy and Old Sales Extract in Default).</li>
+<li><strong>Revision history:</strong> stays on (site setting, default 25 revisions); authors are told that <strong>Restore</strong> exists so they stop keeping <code>_v2</code> copies.</li>
+<li><strong>Tagging standard:</strong> <code>stale</code>, <code>archive-&lt;yyyy-mm&gt;</code>, domain tags (<code>sales</code>, <code>finance</code>, <code>merchandising</code>, <code>ecommerce</code>, <code>operations</code>, <code>platform</code>), <code>regulatory</code>.</li>
+</ul>
+</li>
+<li>
+<p>Open a terminal <strong>in the module folder</strong> (<code>tableau/level-3/module-07-governance-administration/</code>) and run the script in dry-run mode on the sample export:<br />
+    <pre class="highlight"><code class="language-bash">python3 -I snippets/stale_content.py --dry-run</code></pre><br />
+    Read the table. It lists <strong>4</strong> items (Book1, Book2, Old Sales Extract, Regional Copy; <strong>412.4 MB</strong>) and three owners to notify. Archive is excluded by default, which is why the three Archive items from A3 are not listed: they are already where the policy puts them.</p>
+</li>
+<li>
+<p>Run it again including Archive, and once more with the 90-day threshold to see how the policy's number would change:<br />
+    <pre class="highlight"><code class="language-bash">python3 -I snippets/stale_content.py --dry-run --exclude-project None
+python3 -I snippets/stale_content.py --dry-run --exclude-project None --days 90</code></pre><br />
+    Expected: <strong>7</strong> items (484.8 MB), then <strong>12</strong> items.</p>
+</li>
+<li>
+<p>Open <code>snippets/stale_content.py</code> and read <code>find_stale()</code> (the rule) and <code>tag_on_site()</code> (the tableauserverclient calls). Note the two things the docstring is honest about: the REST API does not expose a last-viewed date, so on a real site the script reads an Admin Insights export or treats the REST result as candidates; and nothing is tagged until you drop <code>--dry-run</code> and add <code>--server</code>. <strong>With a site and Advanced Management or a PAT:</strong> export Site Content from Admin Insights to CSV, run with <code>--csv your_export.csv --dry-run</code>, review, then run for real against a test project only.</p>
+</li>
+<li>Paste the dry-run output into the policy document under <em>Audit 2026-11-16</em> and add the three owner notices as a short email template.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B:</strong> <code>python3 -I snippets/stale_content.py --dry-run</code> prints <strong>4 stale items, 412.4 MB</strong> and <code>would add tag 'stale' to 4 items</code>; with <code>--exclude-project None</code> it prints <strong>7 stale items, 484.8 MB</strong>; with <code>--days 90</code> as well, <strong>12</strong>. Method: <code>LastViewed</code> earlier than 2026-05-20 (or 2026-08-18), Archive excluded by default.</p>
+</blockquote>
+<h2 id="part-c-project-and-permission-redesign-15-min">Part C: Project and permission redesign (≈15 min)</h2>
+<p><em>Without a site:</em> produce the table and the test plan; they are the deliverable. <em>With a site:</em> build it under your existing <strong>Meridian Analytics</strong> project from Level 2 (Dev and Prod can stay until the migration in Part E).</p>
+<ol start="28">
+<li>
+<p>Create <code>governance/project-permissions.md</code> with this hierarchy and justify each choice in one sentence:<br />
+    <pre class="highlight"><code class="language-text">Meridian Analytics                (project leaders: Sam, Priya, Lena, Tomás)
+├── Certified                     (Locked, including nested)
+│   ├── Sales
+│   ├── Finance
+│   ├── Merchandising
+│   ├── E-commerce
+│   └── Operations
+├── Sandbox                       (Customizable at top; each domain sub-project Locked)
+│   ├── Sales · Finance · Merchandising · E-commerce · Operations
+├── Archive                       (Locked; administrators View only)
+└── Design System                 (Locked; the Module 3 library workbook: Analysts View, Stewards Administer)
+Default                           (publishing restricted to administrators)</code></pre></p>
+</li>
+<li>
+<p>Document the group templates as a table (this is the deliverable Sam reviews):</p>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Permissions mode</th>
+<th>Meridian Viewers</th>
+<th>Meridian Analysts</th>
+<th>Meridian Stewards</th>
+<th>All Users</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meridian Analytics (top)</td>
+<td>Customizable</td>
+<td>View (Projects only)</td>
+<td>View (Projects only)</td>
+<td>View (Projects only)</td>
+<td>no rule</td>
+</tr>
+<tr>
+<td>Certified (+ sub-projects)</td>
+<td>Locked (nested)</td>
+<td>View (Workbooks, Data Sources, Flows)</td>
+<td>View</td>
+<td>Administer (Workbooks, Data Sources, Flows); Publish (Projects)</td>
+<td>no rule</td>
+</tr>
+<tr>
+<td>Sandbox / <domain></td>
+<td>Locked per domain</td>
+<td>View</td>
+<td>Publish (Projects, Workbooks, Data Sources, Flows)</td>
+<td>Administer</td>
+<td>no rule</td>
+</tr>
+<tr>
+<td>Archive</td>
+<td>Locked</td>
+<td>none</td>
+<td>none</td>
+<td>View</td>
+<td>no rule</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>Customizable</td>
+<td>none</td>
+<td>none</td>
+<td>none</td>
+<td>no rule (admins only publish)</td>
+</tr>
+</tbody>
+</table>
+<p>Add the group definitions: <strong>Meridian Viewers</strong> (synced from the IdP group <code>BI-Viewers</code>; minimum site role Viewer), <strong>Meridian Analysts</strong> (<code>BI-Analysts</code>; minimum site role Explorer (can publish)), <strong>Meridian Stewards</strong> (Priya, Lena, Tomás, Sam; Creator). Rule: no permission rule ever names an individual user.</p>
+</li>
+<li>
+<p>Write a test plan with one user per group and the expected answer from the <strong>effective permissions</strong> lookup: Catherine King (Viewers) on a Certified workbook → View, Filter, Download Summary Data, no Web Edit, no Download Full Data; Jordan Lee (Analysts) on Sandbox/Sales → Publish, Overwrite, Move; Jordan Lee on Certified/Sales → View only; Lena Okafor (Stewards) on Certified/Finance → Set Permissions, Change Owner, Move, Certify (via project leader); anyone on Archive → nothing unless administrator.</p>
+</li>
+<li><strong>With a site:</strong> <strong>Explore → Meridian Analytics → New → Project</strong> for <strong>Certified</strong>, <strong>Sandbox</strong>, <strong>Archive</strong>; inside Certified and Sandbox, create the five domain sub-projects. On <strong>Certified</strong> → <strong>… → Permissions</strong>, change the asset permissions setting from <strong>Customizable</strong> to <strong>Locked</strong> and tick the nested option; add the three group rules from the table. Repeat for <strong>Archive</strong> (Locked, Stewards View only). On each <strong>Sandbox/<domain></strong> sub-project set Locked and the Analysts Publish rule. Create the <strong>Meridian Stewards</strong> group (<strong>Groups → Add Group</strong>) and add yourself. Add the stewards as <strong>project leaders</strong> on <strong>Meridian Analytics</strong>. Finally, on <strong>Default</strong> → Permissions, remove any rule that grants Publish to All Users.</li>
+<li><strong>With a site:</strong> verify with the effective-permissions lookup for <code>catherine.king</code> on a Certified item and for yourself on Sandbox/Sales, and paste the results into the document.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> The table has 5 project rows × 4 group columns, Certified and Archive are <strong>Locked</strong>, Analysts have <strong>Publish</strong> only under Sandbox, Stewards have <strong>Administer</strong> on Certified, and the All Users column is empty everywhere. With a site: Explore shows <strong>Meridian Analytics → Certified (5 sub-projects), Sandbox (5), Archive</strong>; Certified's permissions dialog reads <strong>Locked</strong>. Method: read the dialogs.</p>
+</blockquote>
+<h2 id="part-d-the-certification-checklist-10-min">Part D: The certification checklist (≈10 min)</h2>
+<ol start="33">
+<li>
+<p>Create <code>governance/certification-checklist.md</code> with at least these <strong>12 criteria</strong>, each with <em>How to check</em> and <em>Pass/Fail</em> columns:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Criterion</th>
+<th>How to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Named owner in a steward group</td>
+<td>Data source page header; owner in Meridian Stewards</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Description states purpose, grain, date range, refresh cadence, contact</td>
+<td>Data source page → description</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Lineage to source systems visible (Catalog) or documented in the description</td>
+<td>Lineage tab / description</td>
+</tr>
+<tr>
+<td>4</td>
+<td>30 days of successful extract refreshes</td>
+<td>Extract Refreshes tab history; Admin Insights Site Content</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Performance budget met: reference view ≤ 5 s</td>
+<td>Performance Recording in Desktop or Viz Load Times</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Row-level security or data policy tested as ≥ 2 users</td>
+<td>Filter as User: Catherine = West <strong>9,223,765.26</strong>; Marcus = <strong>50,613,219.96</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Name follows the standard (<code>Meridian &lt;Subject&gt; (Certified)</code>)</td>
+<td>Standards doc</td>
+</tr>
+<tr>
+<td>8</td>
+<td>No open data quality warnings</td>
+<td>Data source page</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Every exposed field has a comment; technical fields hidden; folders used</td>
+<td>Desktop Data pane → hover fields</td>
+</tr>
+<tr>
+<td>10</td>
+<td>No duplicate of an existing certified source</td>
+<td>Search the site for the subject; compare connections</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Workbook Optimizer pass on the reference workbook with no high-priority findings</td>
+<td>Desktop → Server → Run Optimizer (or on publish)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Review date set (6 months) and recorded in the description</td>
+<td>Description, standards doc register</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Totals reconcile to reference numbers</td>
+<td>Revenue <strong>$50,613,219.96</strong>; 2025 <strong>$11,815,659.61</strong>; 169,502 lines</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Credentials embedded (not personal) and refresh owner is a service or steward account</td>
+<td>Connections tab</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Apply it to <strong>Meridian Sales (Certified)</strong> from Module 1 (or the rejoining source). Open the data source in Desktop, hover five fields to confirm comments, build a one-sheet reconciliation: SUM(Line Total) = <strong>$50,613,219.96</strong>, Year 2025 = <strong>$11,815,659.61</strong>, COUNT of lines = <strong>169,502</strong>. With a site, open the data source page and read owner, description, refresh history and warnings; run <strong>Filter as User</strong> for Catherine King and Marcus Oyelaran if the source carries RLS (Module 1 virtual connection or the Level 2 RLS source).</p>
+</li>
+<li>Record a Pass/Fail per row. On the Module 1 source as built, criteria 1, 2, 7, 9, 13 pass by construction; 4 and 5 depend on your site; 6 passes only for the RLS/data-policy variant; 12 is almost certainly <strong>Fail</strong> because nobody set a review date: set one now (<code>Review by 2027-05-16</code>) in the description and record the change.</li>
+<li>Add a <strong>certification register</strong> table at the end: source, owner, certified on, review by, last checklist result. One row for Meridian Sales (Certified).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> The checklist has ≥ 12 criteria with a How-to-check column; the reconciliation sheet reads <strong>$50,613,219.96</strong> total, <strong>$11,815,659.61</strong> for 2025 and <strong>169,502</strong> lines (REFERENCE_NUMBERS grand totals and revenue by year); the register has one row with a review date six months out.</p>
+</blockquote>
+<h2 id="part-e-migration-plan-dev-prod-10-min">Part E: Migration plan Dev → Prod (≈10 min)</h2>
+<ol start="37">
+<li>Create <code>governance/migration-plan.md</code>. Context: the Level 2 <strong>Dev</strong> project (Meridian Executive workbook + Meridian Sales (RLS)) becomes <strong>Sandbox/Sales</strong>, and promoted content goes to <strong>Certified/Sales</strong>. Write the plan in the Content Migration Tool's own structure:<ol>
+<li><strong>Plan:</strong> name <code>Sandbox-Sales to Certified-Sales</code>; source site = destination site (same site, different projects) or Dev site → Prod site on Server; save the plan file (<code>.tcmx</code>) in <code>governance/</code>.</li>
+<li><strong>Selection:</strong> workbook <strong>Meridian Executive</strong>; data sources it depends on; exclude anything tagged <code>scratch</code> or <code>stale</code>.</li>
+<li><strong>Mappings:</strong> project <code>Meridian Analytics/Dev</code> → <code>Meridian Analytics/Certified/Sales</code>; data source <code>Meridian Sales (RLS)</code> (Dev) → <code>Meridian Sales (Certified)</code>; owner <code>&lt;analyst&gt;</code> → <code>priya.natarajan</code> (steward).</li>
+<li><strong>Transformations:</strong> workbook rename to <code>Meridian Executive</code> (drop any <code>_v2</code>); add tags <code>sales</code>, <code>certified</code>; apply destination project permissions (inherit Locked rules); embed credentials; set <strong>Show sheets as tabs</strong>.</li>
+<li><strong>Options:</strong> overwrite newer content = off (fail if the destination is newer); copy revision history = off; run log saved to <code>governance/migration-logs/</code>.</li>
+<li><strong>Verification:</strong> open the destination workbook, confirm it points at the certified source (Data Sources tab), SUM(Line Total) = <strong>$50,613,219.96</strong>, RLS still filters (Filter as User Catherine = 9,223,765.26), subscriptions re-created by the owner.</li>
+<li><strong>Schedule:</strong> weekly on Friday 17:00 via the CMT console runner once the promotion queue is stable; otherwise on demand after each monthly review.</li>
+</ol>
+</li>
+<li>
+<p>Add the <strong>manual alternative</strong> for sites without Advanced Management, as a numbered procedure plus this <code>tableauserverclient</code> sketch (read it; running it needs a site and a PAT):<br />
+    <pre class="highlight"><code class="language-python">import tableauserverclient as TSC
+auth = TSC.PersonalAccessTokenAuth(NAME, SECRET, site_id=SITE)
+server = TSC.Server(URL, use_server_version=True)
+with server.auth.sign_in(auth):
+    projects = {p.name: p for p in TSC.Pager(server.projects)}
+    wb = next(w for w in TSC.Pager(server.workbooks)
+              if w.name == "Meridian Executive" and
+              w.project_id == projects["Dev"].id)
+    path = server.workbooks.download(wb.id, filepath="governance/tmp")
+    # repoint the connection in Desktop (Replace Data Source) or edit the XML
+    new = TSC.WorkbookItem(project_id=projects["Sales"].id,
+                           name="Meridian Executive", show_tabs=True)
+    new = server.workbooks.publish(new, path, mode="Overwrite")
+    new.owner_id = next(u.id for u in TSC.Pager(server.users)
+                        if u.name.startswith("priya.natarajan"))
+    server.workbooks.update(new)</code></pre><br />
+    State the difference honestly: the manual path has no mappings or transformations, so the data-source repoint is done in Desktop (<strong>Data → Replace Data Source</strong>) or by editing the <code>.twb</code> XML before publishing, and permissions come from the destination project because it is Locked.</p>
+</li>
+<li>
+<p>Close with a rollback line: the previous version of the destination workbook is in <strong>Revision History → Restore</strong>; the source project keeps its copy until the next archive run.</p>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> The plan names the project mapping (<code>Dev</code> → <code>Certified/Sales</code>), the data source mapping (<code>Meridian Sales (RLS)</code> → <code>Meridian Sales (Certified)</code>), the owner mapping, at least three transformations, the verification total <strong>$50,613,219.96</strong>, and the manual alternative. Method: read your own document against this list.</p>
+</blockquote>
+<h2 id="part-f-meridian-bi-standardsmd-15-min">Part F: Meridian-BI-Standards.md (≈15 min)</h2>
+<ol start="40">
+<li>Create <code>governance/Meridian-BI-Standards.md</code> with these sections. Write each as rules a new analyst can follow on day one, not as prose about why; the answer key has a model skeleton.<ol>
+<li><strong>Scope and owners:</strong> who maintains this document (platform owner + stewards), review cadence (quarterly), where it lives (Certified/Operations, as a workbook description link and in the repo).</li>
+<li><strong>Naming:</strong> data sources <code>Meridian &lt;Subject&gt; (Certified)</code> or <code>Meridian &lt;Subject&gt; (Sandbox)</code>; workbooks <code>&lt;Domain&gt; – &lt;Purpose&gt;</code> (e.g. <code>Sales – Executive Overview</code>); sheets in Title Case naming the question; calculated fields noun phrases with no abbreviations, helper calcs prefixed <code>_</code>; parameters prefixed <code>p.</code>; sets prefixed <code>s.</code>; tags from the Part B list; no <code>Book1</code>, <code>Sheet 1</code>, <code>Copy of</code>, <code>_v2</code>, <code>final</code>.</li>
+<li><strong>Projects and promotion:</strong> the Part C tree; everything starts in Sandbox; promotion by a steward after the Part D checklist; Default is not a destination.</li>
+<li><strong>Colours and design system:</strong> reference the Module 3 design-system workbook (palette tokens, type scale, KPI tile, header/footer components); Meridian category colours fixed across all dashboards; sequential and diverging palettes named; accessible mode and minimum contrast from the Module 3 checklist; dashboard sizes (1,200 × 800 desktop, device layouts for phone).</li>
+<li><strong>Calculation conventions:</strong> LOD before table calc where either works; comments (<code>//</code>) on every calc longer than one line; date logic uses the Dates table; fiscal year rule (starts 1 October); currency via the exchange-rate pattern from Module 4; no hard-coded dates except in audit sheets with the date in the sheet name; reference numbers for reconciliation (revenue <strong>$50,613,219.96</strong>, 2025 <strong>$11,815,659.61</strong>).</li>
+<li><strong>Documentation:</strong> description template for data sources (purpose, grain, date range, refresh, owner, RLS, review date); field comments mandatory in Certified; a <em>How to read this dashboard</em> text object on executive dashboards; data quality warnings for every known issue.</li>
+<li><strong>Security:</strong> RLS or data policy on all regional/customer data; entitlement table owned by HR/Finance; embedded credentials via a service account; no personal data beyond need; Filter as User test recorded on certification.</li>
+<li><strong>Review process:</strong> the Part D checklist; who reviews (steward of the domain, never the author); turnaround (5 working days); what a review comment looks like; appeal to the platform owner.</li>
+<li><strong>Lifecycle:</strong> one paragraph pointing to <code>content-lifecycle-policy.md</code> with the 180 / 30 / 90 clock.</li>
+<li><strong>Operating rhythm:</strong> the weekly / monthly / quarterly / annual table from the lecture, each row with an owner and the artefact it produces (BI Health PDF, stale list, licence review sheet, standards revision).</li>
+<li><strong>KPIs and targets:</strong> the five BI Health KPIs with Meridian's targets (≥ 80% active, ≥ 75% view rate, ≥ 98% refresh success, ≤ 5% slow views, ≤ 10% stale) and the current sample values.</li>
+</ol>
+</li>
+<li>Add a one-page <strong>summary table</strong> at the top (rule → where enforced → who checks) so Sam can skim it.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> The document has all 11 sections, the naming section bans the five anti-patterns, the colour section references the Module 3 design-system workbook by name, and the operating-rhythm table has four rows with owners. Method: section headings count.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Your <code>governance/</code> folder contains: <code>BI-Health-2026-11-16.pdf</code> (and <code>Meridian-L3-M07.twbx</code>), <code>content-lifecycle-policy.md</code>, <code>project-permissions.md</code>, <code>certification-checklist.md</code>, <code>migration-plan.md</code>, <code>Meridian-BI-Standards.md</code>.</li>
+<li>What you built: a usage audit with five KPIs from Admin-Insights-shaped data; a lifecycle policy backed by a script that already runs; a permission design on groups and locked projects; certification criteria applied to a real source; a repeatable promotion plan; and the standards document that ties the whole Level 3 course together.</li>
+<li>What's next: Module 8 (TabPy) consumes the certified source; the Module 10 capstone requires this folder as the <strong>governance pack</strong> and scores the policy, the permission table and the standards document.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Top viewers and downloaders.</strong> From the events, who are the three most active viewers in 90 days, and how many downloads happened in the window? — <em>Answer:</em> dana.whitfield 15, marcus.oyelaran 14, priya.natarajan 12 view events; <strong>10</strong> downloads in the last 90 days (12 over 180 days), 14 publishes in 90 days (27 over 180). Dana downloading the executive workbook is a sign she wants a subscription, which costs nothing and leaks nothing.</li>
+<li><strong>Where the storage goes.</strong> SUM(Size MB) by project. — <em>Answer:</em> Prod 3,754.9 MB, Default 565.4, Dev 154.6, Archive 72.4, Finance 25.4. Default holds 12% of the site's storage in content nobody opens: the two retired sales extracts.</li>
+<li><strong>Licence cost scenario.</strong> Assume a Creator seat costs 5 units a month, Explorer 2.5 and Viewer 1. What does the sample site cost today, and after the Part A downgrades (Chen Wei removed, Lena and Tomás kept as stewards)? — <em>Answer:</em> today 8 × 5 + 3 × 2.5 + 13 × 1 = <strong>60.5</strong> units; after removing Chen Wei: <strong>55.5</strong> units, 8.3% less, with no change for anyone still working. If Lena and Tomás were moved to Explorer as well, 50.5 units, but they need Desktop for certification reviews, which is why the policy makes the downgrade a conversation.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Views 90d shows 0 for everything</td>
+<td><code>Event Time</code> is a string, or the date literal is in the wrong format</td>
+<td>Change the data type to Date &amp; Time; literals are <code>#2026-08-18#</code></td>
+</tr>
+<tr>
+<td>Stale Content % reads 1.7% or another tiny number</td>
+<td>The calc ran over event rows (each item counted once per event)</td>
+<td>Build the sheet from Site Content fields only, or from a second connection to <code>sample_site_content.csv</code></td>
+</tr>
+<tr>
+<td>View Rate 90d is not 63.0%</td>
+<td>Deleted items (Book3, Sheet test, Old Returns Copy) counted in the numerator, or Content ID not used in the denominator</td>
+<td>Numerator must also test <code>[Content Type] = "Workbook"</code>, which is NULL for events with no Site Content row</td>
+</tr>
+<tr>
+<td><code>Has Published</code> filter removes everyone</td>
+<td>FIXED LOD written on the related table without the IIF, or filtered to True instead of False</td>
+<td>Copy the formula exactly; filter <strong>False</strong></td>
+</tr>
+<tr>
+<td><code>python3: can't open file 'snippets/stale_content.py'</code></td>
+<td>Terminal is not in the module folder</td>
+<td><code>cd tableau/level-3/module-07-governance-administration</code> first</td>
+</tr>
+<tr>
+<td>Script prints 7 items, not 4</td>
+<td>You passed <code>--exclude-project None</code> (or a different <code>--as-of</code>)</td>
+<td>Default run excludes Archive; both numbers are in the answer key</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: tableauserverclient</code></td>
+<td>You ran without <code>--dry-run</code> or with <code>--server</code></td>
+<td>Dry run needs nothing; <code>pip install tableauserverclient</code> for a real run</td>
+</tr>
+<tr>
+<td>Certify option missing on the data source page</td>
+<td>Not a project leader or site administrator</td>
+<td>Add yourself as project leader of Meridian Analytics (Part C step 31)</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All calculated fields used in this lab, in order:</p>
+<pre class="highlight"><code class="language-text">-- A2 Views 90d
+SUM(IIF([Event Type] = "view" AND [Event Time] &gt;= #2026-08-18#, 1, 0))
+
+-- A3 Days Since View
+DATEDIFF('day', [Last Viewed], #2026-11-16#)
+
+-- A3 No Access 90d
+ISNULL([Last Viewed]) OR [Last Viewed] &lt; #2026-08-18#
+
+-- A3 Is Stale
+ISNULL([Last Viewed]) OR [Last Viewed] &lt; #2026-05-20#
+
+-- A4 Is Creator
+CONTAINS([Site Role], "Creator")
+
+-- A4 Has Published
+{ FIXED [User Name] : MAX(IIF([Event Type] = "publish", 1, 0)) } = 1
+
+-- A6 Active Users 30d
+COUNTD(IIF([Event Type] = "view" AND [Event Time] &gt;= #2026-10-17#, [User Name], NULL))
+
+-- A6 View Rate 90d
+COUNTD(IIF([Event Type] = "view" AND [Event Time] &gt;= #2026-08-18#
+           AND [Content Type] = "Workbook", [Content Name], NULL))
+/ COUNTD(IIF([Content Type] = "Workbook", [Content ID], NULL))
+
+-- A6 Extract Success Rate (Site Content rows only)
+SUM(IIF([Extract Refresh Status] = "Success", 1, 0))
+/ SUM(IIF([Extract Refresh Status] = "Success" OR [Extract Refresh Status] = "Failed", 1, 0))
+
+-- A6 Slow View %
+SUM(IIF([Event Type] = "view" AND [Duration Sec] &gt; 10, 1, 0))
+/ SUM(IIF([Event Type] = "view", 1, 0))
+
+-- A6 Stale Content % (Site Content rows only)
+SUM(IIF([Is Stale], 1, 0)) / COUNTD([Content ID])</code></pre>
+<p>A4 caption, model answer: Chen Wei has left, so his seat is released by the owner-change procedure, not by a downgrade decision. Lena Okafor and Tomás Reyes are the Finance and Merchandising stewards; they review certification candidates in Desktop and need Creator, so the policy keeps them and records why. The rule is "every Creator without a publish is a conversation", not "is downgraded".</p>
+<p>Part F model skeleton (headings and one example rule each): 1 Scope: "Owned by the platform owner; reviewed quarterly in the governance meeting." 2 Naming: "<code>Meridian Sales (Certified)</code>; <code>Sales – Executive Overview</code>; helper calcs <code>_Days Since View</code>; banned: Book1, Sheet 1, Copy of, _v2, final." 3 Projects: "Publish to Sandbox/<domain>; a steward moves it." 4 Design: "Use <code>Meridian Design System.twbx</code> palette tokens; category colours never change." 5 Calcs: "Comment every multi-line calc; fiscal year starts 1 October; reconcile to $50,613,219.96." 6 Documentation: "Description template: purpose · grain · range · refresh · owner · RLS · review by." 7 Security: "Regional data: RLS or data policy; tested as two users on certification." 8 Review: "Domain steward, five working days, comments in the data source description." 9 Lifecycle: "180 / 30 / 90; see content-lifecycle-policy.md." 10 Rhythm: "Weekly Sam; monthly team (BI Health PDF); quarterly stewards + Dana; annual strategy." 11 KPIs: "≥ 80% active · ≥ 75% view rate · ≥ 98% refresh · ≤ 5% slow · ≤ 10% stale."</p>
+<p>Checkpoint values (all from <code>snippets/sample_ts_events.csv</code> and <code>snippets/sample_site_content.csv</code>, audit date 2026-11-16; computed with pandas by the module author and reproduced by <code>stale_content.py</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Most viewed Meridian Executive <strong>40</strong> (90 days; 56 over 180); 192 view events in 90 days of 279; no access 90 days <strong>12</strong> (10 workbooks, 2 data sources); stale 180 days <strong>7</strong> (Default 4, Archive 3); Creators without a publish <strong>3 of 8</strong> (chen.wei, lena.okafor, tomas.reyes); largest extract Web Sessions <strong>1,840.3 MB</strong> (data sources total 4,013.8 MB); failed refreshes <strong>3</strong> (Targets, Exchange Rates, Old Sales Extract)</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Active Users 30d <strong>20</strong> of 24; View Rate 90d <strong>63.0%</strong> (17/27); Extract Success Rate <strong>76.9%</strong> (10/13); Slow View % <strong>10.0%</strong> (28/279); Stale Content % <strong>17.5%</strong> (7/40); Inventory Aging avg <strong>16.5 s</strong> (13 of the 28 slow views)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Dry run: <strong>4 items, 412.4 MB</strong>, owners chen.wei (2), luis.brown, theo.baptiste; with Archive: <strong>7 items, 484.8 MB</strong>; with <code>--days 90</code> too: <strong>12</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>5 project rows × 4 group columns; Certified and Archive Locked; Analysts Publish on Sandbox only; Stewards Administer on Certified; All Users empty</td>
+</tr>
+<tr>
+<td>D</td>
+<td>≥ 12 criteria; reconciliation <strong>$50,613,219.96</strong> · 2025 <strong>$11,815,659.61</strong> · <strong>169,502</strong> lines; one register row with review date 2027-05-16</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Mappings Dev → Certified/Sales, RLS source → Certified source, owner → steward; ≥ 3 transformations; verification total $50,613,219.96; manual alternative present</td>
+</tr>
+<tr>
+<td>F</td>
+<td>11 sections; 5 banned name patterns; design-system workbook referenced; 4-row rhythm table</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>dana.whitfield 15 · marcus.oyelaran 14 · priya.natarajan 12; downloads 90d <strong>10</strong>; publishes 90d 14</td>
+</tr>
+<tr>
+<td>Stretch 2</td>
+<td>Prod 3,754.9 · Default 565.4 · Dev 154.6 · Archive 72.4 · Finance 25.4 MB</td>
+</tr>
+<tr>
+<td>Stretch 3</td>
+<td>60.5 units today; 55.5 after removing Chen Wei; 50.5 if the two stewards were also downgraded</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-06-pulse-ai/index.html">← L3 · 06 Tableau Pulse and AI</a><a class="pn next" href="../module-08-statistics-advanced-analytics/index.html">L3 · 08 Statistics and advanced analytics with TabPy →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Copilot and AI in Power BI · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li class="current"><a href="index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 09</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-09-copilot-ai-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-09-copilot-and-ai-in-power-bi">Lab 09: Copilot and AI in Power BI</h1>
+<p><strong>Course:</strong> Power BI · Level 3 · Module 09<br />
+<strong>Time:</strong> 90 minutes (Parts A–C ≈ 50 min; Parts D–F ≈ 40 min)<br />
+<strong>Stakeholder request:</strong> Dana Whitfield, CEO, asks: "Get Copilot working on the Meridian model so the leadership team can ask it questions, and give me one page I can trust on returns." Sam Kowalczyk adds: "Nothing an AI produced goes live until someone has checked the number."<br />
+<strong>You will build:</strong> a Copilot-prepared semantic model (descriptions, synonyms, verified answers, AI data schema), reviewed Copilot measures with the three planted errors found and fixed, a rebuilt Returns overview page, a narrative visual, an AI classification of 50 complaints with a measured accuracy, and a Fabric data agent with a test log.<br />
+<strong>Start from:</strong> <code>Meridian-L3-M05.pbip</code> as Module 8 Part C left it (descriptions on <code>Total Revenue</code> and <code>Net Revenue</code>, republished as <strong>Meridian Enterprise Model</strong> in <strong>Meridian Analytics (Dev)</strong>); Modules 6, 7 and 8 produced no new project (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L3-M09.pbip</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed:<ul>
+<li><code>snippets/add_descriptions.csx</code> (Tabular Editor 2 script, Part A)</li>
+<li><code>snippets/copilot_outputs.md</code> (eight Copilot measures and a generated page, Parts B and C; <strong>everyone</strong> uses it)</li>
+<li><code>snippets/complaints.csv</code> (50 complaint texts, Part E)</li>
+<li><code>snippets/data_agent_questions.md</code> (Part F test sheet)</li>
+<li><code>snippets/lab09.dax</code> (answer key, every correct formula)</li>
+</ul>
+</li>
+<li>Concepts from the lecture this lab exercises, in order: requirements and tenant settings ("What has to be true before Copilot works", "Where a Copilot prompt goes"); Prep data for AI, descriptions, synonyms, verified answers ("Prep data for AI: the eight steps" through "Demo: Prep data for AI on the Meridian model"); Copilot DAX, the review order and the failure modes ("Two Copilot answers to 'year over year revenue growth'" through "Demo: Copilot in the DAX query view"); report page critique, narrative visual, AI functions, data agents ("Report page generation and how to critique it" through "Configuring a Fabric data agent over the Meridian model"); governance ("Four layers of AI governance in Fabric", "Limits you should say out loud to stakeholders", the closing big idea).</li>
+<li><strong>Capacity.</strong> Parts B–F use Copilot or Fabric features that need a workspace on your Fabric trial capacity with the Copilot tenant setting on (Module 8 set this up; if your trial has expired or the admin switch is off, see each part's <strong>No capacity?</strong> box). Part A works entirely in Desktop and Tabular Editor 2.</li>
+<li><strong>Product drift.</strong> Copilot buttons, pane names and AI function names change monthly. Where this lab names a label it was correct for Desktop and Fabric in late 2026. If your screen differs, look for the same idea and write down the new name in your lab notes; the method is unchanged.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open any Level 3 project with the Returns table, the <code>Time Calculations</code> calculation group and the <code>_Measures</code> table (<code>Meridian-L3-M04.pbip</code> or <code>Meridian-L3-M03.pbip</code> will do). If you have nothing from Level 3, follow <code>powerbi/level-3/starter/README.md</code> (30 minutes). <strong>File → Save as</strong> <code>Meridian-L3-M05.pbip</code> so step 1 of Part A is true.</li>
+<li>If you did not do Module 4, you will not have <code>Customers[First Order Year]</code>; Part B2 creates it.</li>
+<li>Publish the model to <strong>Meridian Analytics (Dev)</strong> on your Fabric trial capacity (<strong>Home → Publish</strong>) and rename the semantic model <strong>Meridian Enterprise Model</strong> in the Service (More options → Settings). Parts A6, B, C, D and F need it there.</li>
+<li>Confirm a card with <strong>Total Revenue</strong> reads <strong>$50,613,219.96</strong> and <strong>Return Count</strong> reads <strong>12,937</strong>.</li>
+</ol>
+<hr />
+<h2 id="part-a-prepare-the-model-for-copilot-20-min">Part A: Prepare the model for Copilot (≈20 min)</h2>
+<p>Copilot reasons over metadata. Everything in this part changes what Copilot <em>sees</em>, not what the model <em>computes</em>.</p>
+<h3 id="a1-descriptions-on-the-12-core-measures-script">A1. Descriptions on the 12 core measures (script)</h3>
+<ol>
+<li>Open <code>Meridian-L3-M05.pbip</code> in Power BI Desktop and <strong>File → Save as</strong> <code>Meridian-L3-M09</code> (Power BI project files). On the <strong>External tools</strong> ribbon tab click <strong>Tabular Editor</strong> (TE2 connects to the open model).</li>
+<li>In Tabular Editor, open the <strong>Advanced Scripting</strong> tab (TE2 names it <em>C# Script</em> in some builds). Open <code>snippets/add_descriptions.csx</code> in a text editor, copy all of it, paste it into the script pane.</li>
+<li>Press <strong>F5</strong> (Run). The output reads <code>12 descriptions set, 0 missing</code>. If it lists missing measures, you renamed them in an earlier module; edit the dictionary keys in the script to match and run again.</li>
+<li>Press <strong>Ctrl+S</strong> to save the change back to the Desktop model. Switch to Desktop; in <strong>Model view</strong> select <code>Total Revenue</code> and expand <strong>Properties → General</strong>. The <strong>Description</strong> box shows "Net revenue in USD. Sum of Sales[LineTotal] …".</li>
+<li>Read the twelve descriptions once. Each states what the number is, its grain or filter rule, its unit and, where there is one, the trap. This is the pattern for every description you write from now on.</li>
+</ol>
+<h3 id="a2-descriptions-on-the-level-2-and-level-3-measures-by-hand">A2. Descriptions on the Level 2 and Level 3 measures (by hand)</h3>
+<ol start="6">
+<li>Still in <strong>Model view → Properties → Description</strong>, write a description for each of these measures (one or two sentences, same four ingredients). Suggested text:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Return Count</code></td>
+<td>Number of returns (rows in Returns). Dated by ReturnDate, so a month's returns include returns of earlier orders.</td>
+</tr>
+<tr>
+<td><code>Return Rate %</code></td>
+<td>Return Count ÷ Line Count. Returns by ReturnDate, lines by OrderDate; company average 7.63%.</td>
+</tr>
+<tr>
+<td><code>Total Refunds</code></td>
+<td>Refunded amount in USD, sum of Returns[RefundAmount]. Not subtracted from Total Revenue; see Net Revenue.</td>
+</tr>
+<tr>
+<td><code>Net Revenue</code></td>
+<td>Total Revenue minus Total Refunds, in USD.</td>
+</tr>
+<tr>
+<td><code>Online Revenue %</code></td>
+<td>Share of Total Revenue from the WEB store (Stores[Channel] = Online). 43.24% all years, rising each year.</td>
+</tr>
+<tr>
+<td><code>Revenue YoY %</code></td>
+<td>(Total Revenue − same period last year) ÷ same period last year, using Dates[Date]. 2026 is Jan–Oct only.</td>
+</tr>
+<tr>
+<td><code>Attainment %</code></td>
+<td>Total Revenue ÷ Target Revenue. Targets are store × category × month; 2026 targets run to December.</td>
+</tr>
+<tr>
+<td><code>Units On Hand</code></td>
+<td>Closing inventory at the last snapshot date in the filter context. Never sum across months.</td>
+</tr>
+</tbody>
+</table>
+<ol start="7">
+<li>Add a table description to <code>Sales</code> ("One row per order line, 2022-01-01 to 2026-10-31. Revenue grain."), <code>Returns</code> ("One row per return, linked to Sales by OrderLineID. Six Reason values."), <code>Dates</code> ("Calendar 2022–2026. Fiscal year starts 1 October.") and <code>Targets</code> ("Monthly revenue targets at store × category grain, through Dec 2026.").</li>
+</ol>
+<h3 id="a3-hide-what-copilot-should-not-use">A3. Hide what Copilot should not use</h3>
+<ol start="8">
+<li>In <strong>Model view</strong> confirm these are hidden (hidden objects drop out of the AI schema automatically): every foreign key on <code>Sales</code>, <code>Returns</code>, <code>Targets</code>, <code>Inventory</code>, <code>Employees</code>; <code>Dates[DateKey]</code>, <code>Dates[MonthNumber]</code>, <code>Dates[DayOfWeek]</code> (sort columns); the whole <code>Security Region Access</code> table. Right-click → <strong>Hide in report view</strong> for anything still visible.</li>
+</ol>
+<h3 id="a4-synonyms">A4. Synonyms</h3>
+<ol start="9">
+<li>In <strong>Model view</strong> select the <code>Total Revenue</code> measure. In <strong>Properties → General</strong> find <strong>Synonyms</strong> and type <code>sales, turnover, income</code>.</li>
+<li>Repeat: <code>Order Count</code> → <code>transactions, number of orders, baskets</code>; the <code>Stores</code> table → <code>shops, locations, branches</code>; <code>Return Count</code> → <code>returns, refunds count</code>; <code>Products[Category]</code> → <code>product line, department</code>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Model view with Total Revenue selected; the Properties pane shows the Description text and the Synonyms box reading "sales, turnover, income".</em></p>
+</blockquote>
+<h3 id="a5-ai-data-schema-and-ai-instructions">A5. AI data schema and AI instructions</h3>
+<ol start="11">
+<li><strong>Home → Prep data for AI</strong>. On the <strong>Simplify the data schema</strong> tab, untick <code>Inventory</code>, <code>Targets</code>, <code>Employees</code>, <code>Security Region Access</code> (if listed) and <code>Time Calculations</code>. Keep <code>Sales</code>, <code>Returns</code>, <code>Products</code>, <code>Stores</code>, <code>Customers</code>, <code>Dates</code>, <code>Category</code>, <code>_Measures</code>. (If your build groups this differently, look for the tab that lists tables with checkboxes.)</li>
+<li>On the <strong>AI instructions</strong> tab, enter:</li>
+</ol>
+<pre class="highlight"><code class="language-text">Revenue means the measure Total Revenue. Dates refer to OrderDate unless ship date is asked for.
+Fiscal year starts 1 October; FY2026 is 2025-10-01 to 2026-09-30 (Dates[FiscalYear]).
+Return Rate % is Return Count divided by Line Count, never divided by Order Count.
+New customers in a year are customers whose first order was in that year.
+ABC classes use 70% and 90% cumulative revenue thresholds.
+Use existing measures in _Measures; do not re-sum Sales[LineTotal].</code></pre>
+<ol start="13">
+<li>Click <strong>Apply</strong> (or <strong>Save</strong>), then <strong>File → Save</strong>.</li>
+</ol>
+<h3 id="a6-verified-answers-for-five-kpis-service">A6. Verified answers for five KPIs (Service)</h3>
+<ol start="14">
+<li><strong>Home → Publish</strong> to <strong>Meridian Analytics (Dev)</strong> on the trial capacity, replacing <strong>Meridian Enterprise Model</strong> (choose <em>Replace</em>; the Service keeps the name, the Promoted badge and the Module 8 descriptions). In the Power BI service open the <strong>Meridian Executive</strong> report (Module 05 Part H) in <strong>Edit</strong> mode.</li>
+<li>Select the <strong>Total Revenue</strong> card. In the visual's header menu (the <strong>…</strong> / Copilot option) choose <strong>Set up a verified answer</strong>. Add trigger phrases: <code>total revenue</code>, <code>turnover</code>, <code>how much did we sell</code>. Save.</li>
+<li>Repeat for cards (create them on a scratch page if the report lacks them) showing <strong>Margin %</strong> (<code>margin</code>, <code>profitability</code>), <strong>Order Count</strong> (<code>orders</code>, <code>transactions</code>), <strong>Online Revenue %</strong> (<code>online share</code>, <code>web share</code>) and <strong>Return Rate %</strong> (<code>return rate</code>, <code>how many returns as a share</code>).</li>
+<li>Open the report's Copilot pane and ask <code>what was our turnover in 2025</code>. The response carries a verified-answer badge and reads <strong>$11,815,659.61</strong>.</li>
+<li>Back in Desktop, <strong>Home → Prep data for AI → Verified answers</strong> lists the five (they sync from the Service). Save.</li>
+</ol>
+<blockquote>
+<p><strong>No capacity?</strong> Do A1–A5 in full (Desktop only). For A6, write the five verified-answer definitions (KPI, visual, trigger phrases) in a text box on a page named <code>AI prep notes</code> so they are ready to apply later.</p>
+<p>✅ <strong>Checkpoint A:</strong> In Tabular Editor, <code>Model.AllMeasures.Where(m =&gt; string.IsNullOrEmpty(m.Description)).Count()</code> (type it in the Advanced Scripting pane and run <code>Output(...)</code>) returns <strong>0</strong> for visible measures. The Prep data for AI schema shows <strong>8</strong> tables ticked. Copilot (or your notes) has <strong>5</strong> verified answers. The verified 2025 revenue answer is <strong>$11,815,659.61</strong> (REFERENCE_NUMBERS, Revenue by year).</p>
+</blockquote>
+<h2 id="part-b-copilot-writes-dax-you-review-it-20-min">Part B: Copilot writes DAX; you review it (≈20 min)</h2>
+<p>Work in the <strong>DAX query view</strong> (<strong>View → DAX query view</strong>). Copilot's output there is a query with a <code>DEFINE</code> block, so you can run and check before anything touches the model.</p>
+<h3 id="b1-revenue-by-category-for-2025-with-share-of-total">B1. Revenue by category for 2025 with share of total</h3>
+<ol>
+<li>Click <strong>Copilot</strong> in the DAX query view ribbon. Enter prompt pattern 1 from the lecture:</li>
+</ol>
+<pre class="highlight"><code class="language-text">Write a DAX query: revenue by Products[Category] for 2025 using Dates[Year],
+with each category's share of the 2025 total. Use the existing measure
+[Total Revenue]; do not re-sum LineTotal. Sort by revenue descending.</code></pre>
+<ol start="2">
+<li>Click <strong>Keep query</strong> (or the equivalent accept button), then <strong>Run</strong>. Check the result against the table below (REFERENCE_NUMBERS, <em>2025 revenue by category</em>; shares computed as category ÷ $11,815,659.61):</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Revenue</th>
+<th>Share %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Water Sports</td>
+<td>4,634,831.55</td>
+<td>39.23</td>
+</tr>
+<tr>
+<td>Camping</td>
+<td>1,718,974.56</td>
+<td>14.55</td>
+</tr>
+<tr>
+<td>Climbing</td>
+<td>1,286,883.95</td>
+<td>10.89</td>
+</tr>
+<tr>
+<td>Apparel</td>
+<td>1,247,188.08</td>
+<td>10.56</td>
+</tr>
+<tr>
+<td>Footwear</td>
+<td>1,127,845.58</td>
+<td>9.55</td>
+</tr>
+<tr>
+<td>Hiking</td>
+<td>1,121,234.36</td>
+<td>9.49</td>
+</tr>
+<tr>
+<td>Accessories</td>
+<td>678,701.53</td>
+<td>5.74</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>If Copilot wrote <code>SUM ( Sales[LineTotal] )</code> instead of <code>[Total Revenue]</code>, or a share whose denominator is <code>ALL ( Sales )</code> (which gives share of <em>all years</em>, Water Sports 9.16%), edit the query by hand to this and run again:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">DEFINE
+    MEASURE _Measures[Category Share of Year %] =
+        DIVIDE (
+            [Total Revenue],
+            CALCULATE ( [Total Revenue], REMOVEFILTERS ( Products[Category] ) )
+        )
+EVALUATE
+    SUMMARIZECOLUMNS (
+        Products[Category],
+        TREATAS ( { 2025 }, Dates[Year] ),
+        "Revenue", [Total Revenue],
+        "Share %", [Category Share of Year %]
+    )
+ORDER BY [Revenue] DESC</code></pre>
+<ol start="4">
+<li>When the numbers match, click <strong>Update model with changes</strong> (the link above the <code>DEFINE</code> block) and keep <code>Category Share of Year %</code>. Format it as Percentage, 2 dp.</li>
+</ol>
+<h3 id="b2-customer-cohort-retention-by-first-order-year">B2. Customer cohort retention by first-order year</h3>
+<ol start="5">
+<li>New Copilot prompt:</li>
+</ol>
+<pre class="highlight"><code class="language-text">Write a DAX query showing customer cohort retention by first-order year:
+rows = the year of each customer's first order, columns = Dates[Year],
+value = distinct customers from that cohort who ordered in that year.</code></pre>
+<ol start="6">
+<li>Run it. Look at the result critically. The common first draft is <code>DISTINCTCOUNT ( Sales[CustomerID] )</code> by <code>Dates[Year]</code> with no cohort at all; it shows <strong>15,233</strong> for 2025, which is every customer who ordered in 2025, not the 2025 cohort. If that is what you got, you have just seen the <em>wrong filter context</em> failure mode.</li>
+<li>If <code>Customers[First Order Year]</code> does not exist (Module 4 created a monthly version), add it: select <code>Customers</code>, <strong>Table tools → New column</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">First Order Year = YEAR ( CALCULATE ( MIN ( Sales[OrderDate] ) ) )</code></pre>
+<ol start="8">
+<li>Re-prompt, this time as a specification:</li>
+</ol>
+<pre class="highlight"><code class="language-text">Use Customers[First Order Year] as the cohort. Define three measures:
+Cohort Size = distinct Sales[CustomerID] ignoring any Dates filter;
+Retained Customers = distinct Sales[CustomerID];
+Retention % = Retained Customers / Cohort Size.
+Return a table of First Order Year by Dates[Year] with Retained Customers.</code></pre>
+<ol start="9">
+<li>Accept and run. Expected (computed from sales_all.csv: first order = min OrderDate per customer; retained = distinct customers of the cohort ordering in the year):</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>First Order Year</th>
+<th>2022</th>
+<th>2023</th>
+<th>2024</th>
+<th>2025</th>
+<th>2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>11,410</td>
+<td>7,336</td>
+<td>7,525</td>
+<td>7,783</td>
+<td>6,893</td>
+</tr>
+<tr>
+<td>2023</td>
+<td></td>
+<td>5,288</td>
+<td>3,511</td>
+<td>3,600</td>
+<td>3,225</td>
+</tr>
+<tr>
+<td>2024</td>
+<td></td>
+<td></td>
+<td>2,853</td>
+<td>1,958</td>
+<td>1,734</td>
+</tr>
+<tr>
+<td>2025</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1,892</td>
+<td>1,141</td>
+</tr>
+<tr>
+<td>2026</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>1,283</td>
+</tr>
+</tbody>
+</table>
+<ol start="10">
+<li>If the query is wrong, replace the <code>DEFINE</code> block with:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">DEFINE
+    MEASURE _Measures[Cohort Size] =
+        CALCULATE ( DISTINCTCOUNT ( Sales[CustomerID] ), REMOVEFILTERS ( Dates ) )
+    MEASURE _Measures[Retained Customers] = DISTINCTCOUNT ( Sales[CustomerID] )
+    MEASURE _Measures[Retention %] = DIVIDE ( [Retained Customers], [Cohort Size] )
+EVALUATE
+    SUMMARIZECOLUMNS (
+        Customers[First Order Year], Dates[Year],
+        "Retained", [Retained Customers], "Retention", [Retention %]
+    )</code></pre>
+<ol start="11">
+<li><strong>Update model with changes</strong> for all three measures. In <strong>Report view</strong>, build a matrix (rows <code>Customers[First Order Year]</code>, columns <code>Dates[Year]</code>, values <code>Retention %</code>) on a new page <code>Cohorts (Copilot)</code> and confirm the 2025 cohort shows <strong>60.31%</strong> in 2026.</li>
+</ol>
+<h3 id="b3-the-review-exercise-eight-copilot-measures-three-wrong">B3. The review exercise: eight Copilot measures, three wrong</h3>
+<ol start="12">
+<li>Open <code>snippets/copilot_outputs.md</code>. For each of the eight measures, create it in <code>_Measures</code> (<strong>New measure</strong>, paste) and run the review order: do the columns exist; evaluate for 2025; look at the total; add a second dimension; read the DAX. Record your verdict in a table on a page named <code>Copilot review</code> (a text box is fine): measure, 2025 value, reference value, PASS/FAIL, what is wrong.</li>
+<li>Do not look at the key below until all eight are recorded. Then fix the failing ones using <code>snippets/lab09.dax</code> (the corrected DAX is also in the Answer key of this lab), and delete nothing; a fixed measure with the same name is what the capstone expects.</li>
+</ol>
+<blockquote>
+<p><strong>No capacity?</strong> Skip B1 steps 1–2 and B2 steps 5–6, 8–9: paste the hand-written queries in steps 3 and 10 directly into the DAX query view and run them. B3 needs no Copilot at all. You will still see Copilot-style output and still find the three errors.</p>
+<p>✅ <strong>Checkpoint B:</strong> <code>Category Share of Year %</code> for Water Sports in 2025 = <strong>39.23%</strong> and the total row = <strong>100.00%</strong>. The cohort matrix shows <strong>1,892</strong> for 2025/2025 and <strong>1,141</strong> for 2025/2026. The three planted errors are <strong>Measure 2</strong> (Revenue YoY % shows <strong>2.67%</strong> for 2025 instead of <strong>12.90%</strong>: denominator is <code>ALL ( Dates )</code>), <strong>Measure 3</strong> (New Customers shows <strong>15,233</strong> for 2025 instead of <strong>1,892</strong>: no first-order date), and <strong>Measure 5</strong> (ABC gives <strong>171 / 95 / 77</strong> A/B/C products instead of <strong>130 / 96 / 117</strong>: thresholds 80/95, not 70/90). The other five pass: Category share 39.23%, Return Rate % <strong>7.63%</strong> (2025: <strong>7.51%</strong>), Average Refund <strong>$218.61</strong>, Online Revenue % <strong>43.24%</strong> (2025: <strong>45.65%</strong>), Resellable Return % <strong>59.85%</strong>.</p>
+</blockquote>
+<h2 id="part-c-generate-a-returns-overview-page-and-critique-it-12-min">Part C: Generate a Returns overview page and critique it (≈12 min)</h2>
+<ol>
+<li>In <strong>Report view</strong> open the <strong>Copilot</strong> pane (<strong>Home → Copilot</strong>). Prompt:</li>
+</ol>
+<pre class="highlight"><code class="language-text">Create a report page about returns: returns by category, by reason,
+over time, and refund amounts.</code></pre>
+<ol start="2">
+<li>Copilot builds a page. Rename it <code>Returns (Copilot draft)</code>. If you have no capacity, read the generated-page description at the end of <code>snippets/copilot_outputs.md</code> instead; it is what a typical draft looks like.</li>
+<li><strong>Critique.</strong> Add a text box on the page (or on <code>Copilot review</code>) and list at least <strong>six</strong> problems using the Level 1 Module 10 checklist. Expect to find most of these: more than eight visuals; a six-slice pie (and a donut) for categorical comparison; a daily line chart over five years (noise); a dual-axis combo chart; a 343-row table nobody will read; a value axis that does not start at zero; generic titles ("Count of ReturnID by Reason"); no slicer; cards with raw aggregations instead of the model's measures (<code>Count of OrderLineID</code> instead of <code>Return Rate %</code>).</li>
+<li><strong>Verify the numbers.</strong> Whatever the draft shows for total returns and refunds must equal <strong>12,937</strong> and <strong>$2,828,135.51</strong>. If a card used <code>Sum of ReturnQuantity</code> instead of a count, it will not.</li>
+<li><strong>Rebuild.</strong> <strong>Insert → New page</strong>, rename it <strong>Returns overview</strong>. Canvas 1280 × 720, gridlines and snap on. Build:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Visual</th>
+<th>Fields</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>Text box</td>
+<td><code>Returns overview: Wrong size drives a third of returns</code></td>
+<td>20 pt bold</td>
+</tr>
+<tr>
+<td>Year slicer</td>
+<td>Slicer</td>
+<td><code>Dates[Year]</code></td>
+<td>vertical list</td>
+</tr>
+<tr>
+<td>Return Rate %</td>
+<td>Card</td>
+<td><code>Return Rate %</code></td>
+<td>2 dp</td>
+</tr>
+<tr>
+<td>Returns</td>
+<td>Card</td>
+<td><code>Return Count</code></td>
+<td>whole number</td>
+</tr>
+<tr>
+<td>Refunds</td>
+<td>Card</td>
+<td><code>Total Refunds</code></td>
+<td>currency</td>
+</tr>
+<tr>
+<td>Resellable %</td>
+<td>Card</td>
+<td><code>Resellable Return %</code></td>
+<td>2 dp</td>
+</tr>
+<tr>
+<td>Reasons</td>
+<td>Horizontal bar</td>
+<td><code>Returns[Reason]</code>, <code>Return Count</code>, sorted desc</td>
+<td>title <code>Wrong size causes 34.8% of returns</code>; axis min 0</td>
+</tr>
+<tr>
+<td>Rate by category</td>
+<td>Horizontal bar</td>
+<td><code>Products[Category]</code>, <code>Return Rate %</code>, sorted desc</td>
+<td>title <code>Footwear and Apparel return 2–4× the other categories</code></td>
+</tr>
+<tr>
+<td>Trend</td>
+<td>Line</td>
+<td><code>Dates[YearMonth]</code>, <code>Return Count</code></td>
+<td>title <code>Returns peak every December</code>; monthly, not daily</td>
+</tr>
+<tr>
+<td>Condition</td>
+<td>100% stacked bar</td>
+<td><code>Returns[Condition]</code>, <code>Return Count</code></td>
+<td>one bar; title <code>60% of returns are resellable</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="6">
+<li>Add a measure for the reason title (if you want it dynamic):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Return Reason Share % =
+DIVIDE (
+    COUNTROWS ( Returns ),
+    CALCULATE ( COUNTROWS ( Returns ), REMOVEFILTERS ( Returns[Reason] ) )
+)</code></pre>
+<ol start="7">
+<li>Alt text on every visual; tab order title → cards → bars → trend → slicer (Module 10 habit). Delete the <code>Returns (Copilot draft)</code> page or hide it; keep your critique text.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the rebuilt Returns overview page: four cards across the top, Reasons bar chart with Wrong size longest at 4,499, Rate by category with Footwear 15.49% first, monthly trend below.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> Unfiltered: Return Count <strong>12,937</strong>, Total Refunds <strong>$2,828,135.51</strong>, Return Rate % <strong>7.63%</strong>, Resellable Return % <strong>59.85%</strong>. Reasons bar: Wrong size <strong>4,499</strong> (34.78%), Changed mind <strong>2,589</strong>, Defective <strong>2,587</strong>, Not as described <strong>1,529</strong>, Arrived late <strong>1,066</strong>, Duplicate order <strong>667</strong> (counts from returns.csv). Rate by category: Footwear <strong>15.49%</strong>, Apparel <strong>13.65%</strong> (REFERENCE_NUMBERS, Returns by category). Year slicer on 2025: Return Count <strong>2,982</strong>, Return Rate % <strong>7.51%</strong>.</p>
+</blockquote>
+<h2 id="part-d-narrative-visual-on-the-executive-page-8-min">Part D: Narrative visual on the executive page (≈8 min)</h2>
+<ol>
+<li>In Desktop open <code>Meridian-Executive.pbix</code> (the thin <strong>Meridian Executive</strong> report from Module 05 Part H) and its <strong>Executive</strong> page; any page with the year slicer and revenue visuals will do. Publish it back to <strong>Meridian Analytics (Dev)</strong> when you finish this part. <strong>Visualizations → Narrative</strong>. Place it 1012 × 200, width 244, height 220 (right rail), or wherever the page has room.</li>
+<li>In the visual's Copilot options choose <strong>Summarize</strong> → the visuals on this page, then switch to a custom prompt:</li>
+</ol>
+<pre class="highlight"><code class="language-text">Two sentences for the CEO: 2025 revenue versus 2024 and which category
+led revenue. Use exact figures from the page. No adjectives.</code></pre>
+<ol start="3">
+<li>Set the year slicer to 2025. Read the text. Compare every number: revenue <strong>$11,815,659.61</strong>, growth <strong>12.90%</strong>, top category <strong>Water Sports</strong> at <strong>$4,634,831.55</strong>. If the narrative rounds differently or states a growth figure that is not 12.9%, note it; this is why the next step exists.</li>
+<li>Make the two headline numbers deterministic. Add a measure to <code>_Measures</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Top Category Name =
+MAXX ( TOPN ( 1, VALUES ( Products[Category] ), [Total Revenue] ), Products[Category] )</code></pre>
+<ol start="5">
+<li>In the narrative visual switch Copilot off for a moment (or add a second, classic <strong>Smart narrative</strong> below it if your build keeps the two separate). Click <strong>+ Value</strong>, name it <code>YoY</code>, enter <code>[Revenue YoY %]</code>, format as percentage 1 dp, <strong>Save</strong>. Add a second value <code>TopCat</code> = <code>[Top Category Name]</code>. Type: <code>Revenue grew YoY versus the prior year; TopCat was the largest category.</code> and insert the two values where the words are.</li>
+<li>Change the slicer to 2024 and back: the custom values update (<strong>11.7%</strong> for 2024, <strong>12.9%</strong> for 2025; Water Sports both years); the Copilot text regenerates.</li>
+</ol>
+<blockquote>
+<p><strong>No capacity?</strong> Build only the classic Smart narrative with the two custom values (step 4–6). It needs no Copilot.</p>
+<p>✅ <strong>Checkpoint D:</strong> With 2025 selected the narrative shows <strong>12.9%</strong> and <strong>Water Sports</strong>; with 2024 selected, <strong>11.7%</strong> and <strong>Water Sports</strong> (REFERENCE_NUMBERS, Revenue by year YoY %; Revenue by year × category).</p>
+</blockquote>
+<h2 id="part-e-ai-function-classify-complaints-into-return-reasons-15-min">Part E: AI function: classify complaints into return reasons (≈15 min)</h2>
+<p>Tomás has 50 free-text complaints and wants them mapped to the six <code>Returns[Reason]</code> values without reading them all. The known reason is in the file so that you can measure accuracy.</p>
+<ol>
+<li>In the Fabric portal open the lakehouse <code>meridian_lh</code> in <strong>Meridian Fabric (Dev)</strong> from Module 2 (or create one: <strong>New item → Lakehouse</strong>). <strong>Upload → Files</strong>: <code>snippets/complaints.csv</code> into <code>Files/</code>.</li>
+<li><strong>New item → Notebook</strong>, attach the lakehouse. In the first cell:</li>
+</ol>
+<pre class="highlight"><code class="language-python"># AI functions: names as of 2026. If the import fails, check
+# learn.microsoft.com/fabric/data-science/ai-functions/overview for the current import.
+import synapse.ml.aifunc as aifunc
+import pandas as pd
+
+df = pd.read_csv("/lakehouse/default/Files/complaints.csv")
+reasons = ["Wrong size", "Changed mind", "Defective",
+           "Not as described", "Arrived late", "Duplicate order"]
+df["AI_Reason"] = df["ComplaintText"].ai.classify(*reasons)
+df["Sentiment"] = df["ComplaintText"].ai.analyze_sentiment()
+display(df[["ComplaintID", "KnownReason", "AI_Reason", "Sentiment"]])</code></pre>
+<ol start="3">
+<li>Run it (first run takes a minute). Second cell, the accuracy:</li>
+</ol>
+<pre class="highlight"><code class="language-python">acc = (df["AI_Reason"] == df["KnownReason"]).mean()
+print(f"accuracy {acc:.1%} on {len(df)} complaints")
+cm = pd.crosstab(df["KnownReason"], df["AI_Reason"])
+display(cm)
+wrong = df[df["AI_Reason"] != df["KnownReason"]][["ComplaintID", "KnownReason", "AI_Reason", "ComplaintText"]]
+display(wrong)</code></pre>
+<ol start="4">
+<li>Read the misclassified rows. Decide for each whether the AI or the label is defensible (CP-014 "fit is not what I expected" and CP-043 "colour is nothing like the photo" are genuinely borderline). Write one sentence per misclassification in a markdown cell.</li>
+<li>Optional, two more functions for Tomás: a Spanish translation for the Tampa store and a one-line reply draft.</li>
+</ol>
+<pre class="highlight"><code class="language-python">df["Text_ES"] = df["ComplaintText"].ai.translate("spanish")
+df["Reply"] = df["ComplaintText"].ai.generate_response(
+    "Write a one-sentence apology that names the product and the next step")</code></pre>
+<ol start="6">
+<li>Write the result to the lakehouse as a Delta table and note the capacity cost: open the <strong>Capacity metrics app</strong> (Module 8) later and find the notebook's AI function calls under the Copilot/AI workload.</li>
+</ol>
+<pre class="highlight"><code class="language-python">spark.createDataFrame(df).write.mode("overwrite").saveAsTable("complaints_classified")</code></pre>
+<ol start="7">
+<li><strong>Dataflow Gen2 alternative</strong> (no code): <strong>New item → Dataflow Gen2</strong>, get data from the uploaded CSV, then look on the ribbon for the <strong>AI</strong> transforms group (text classification / sentiment). Choose <code>ComplaintText</code>, supply the six categories, and compare the new column to <code>KnownReason</code> with a conditional column <code>= 1 if equal</code>. The ribbon label has changed between releases; the function is the same.</li>
+</ol>
+<blockquote>
+<p><strong>No capacity?</strong> Open <code>complaints.csv</code>, classify the first 15 complaints yourself without looking at <code>KnownReason</code>, then compare. Compute your accuracy the same way. Discuss: which ones did you hesitate on, and would a model hesitate on the same ones?</p>
+<p>✅ <strong>Checkpoint E:</strong> The file has <strong>50</strong> rows; known counts are Wrong size <strong>17</strong>, Changed mind <strong>10</strong>, Defective <strong>10</strong>, Not as described <strong>6</strong>, Arrived late <strong>4</strong>, Duplicate order <strong>3</strong>. Your accuracy will vary by model version; <strong>40 of 50 (80%) or better</strong> is expected, and every <code>AI_Reason</code> value is one of the six labels (the function cannot invent a seventh). Record your exact figure.</p>
+</blockquote>
+<h2 id="part-f-a-fabric-data-agent-over-the-meridian-model-15-min">Part F: A Fabric data agent over the Meridian model (≈15 min)</h2>
+<ol>
+<li>In your workspace: <strong>New item → Data agent</strong> (called <em>AI skill</em> before 2025). Name it <code>Meridian Analyst</code>.</li>
+<li><strong>Add data source</strong> → the published Meridian semantic model. In the explorer tick only <code>Sales</code>, <code>Returns</code>, <code>Products</code>, <code>Stores</code>, <code>Customers</code>, <code>Dates</code>, <code>Category</code>, <code>_Measures</code>.</li>
+<li><strong>Agent instructions</strong> (the text box applies to every question): paste the six lines from Part A5 step 12.</li>
+<li><strong>Data source instructions</strong> for the semantic model: <code>Return Rate % is Return Count ÷ Line Count. Returns are dated by ReturnDate. 2026 data ends 31 October.</code></li>
+<li>If your release offers <strong>Example queries</strong> for semantic-model sources, add one: question <code>revenue by category for 2025 with share of total</code>, query = the <code>DEFINE … EVALUATE</code> block from Part B1 step 3. (Example queries were originally for SQL and KQL sources only; check the current docs. If the option is absent, put the same information in the instructions.)</li>
+<li>Open <code>snippets/data_agent_questions.md</code>. Ask the five test questions one at a time in the test pane and fill the record sheet. Expected answers: 2025 revenue <strong>$11,815,659.61</strong>; top 2025 category <strong>Water Sports $4,634,831.55</strong>; return rate <strong>7.63%</strong>; Footwear <strong>15.49%</strong> and <strong>Wrong size</strong>; 2025 online share <strong>45.65%</strong>.</li>
+<li>Ask the five follow-up questions in the snippet. At least one usually fails (FY2026 and "new customers" are the usual suspects). For each failure, add the suggested instruction, ask again and record whether it now passes.</li>
+<li><strong>Publish</strong> the agent and share it with your BI team security group only. Note in your record sheet which tenant setting controls who can use it (the Copilot and Azure OpenAI switch, scoped to a group).</li>
+</ol>
+<blockquote>
+<p><strong>No capacity?</strong> Fill the record sheet's expected-answer column and, for each follow-up question, write the instruction you would add and why. Do the FY2026 case by hand: calendar 2026 Jan–Oct = $10,757,140.20 vs FY2026 = $12,961,664.15; the difference is exactly the kind of error an agent without the instruction makes.</p>
+<p>✅ <strong>Checkpoint F:</strong> Five test questions answered; at least <strong>4 of 5 PASS</strong> after instructions; every FAIL has an instruction and a retest recorded. FY2026 revenue from the agent = <strong>$12,961,664.15</strong> once the fiscal-year instruction is in place.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>File → Save</strong> <code>Meridian-L3-M09.pbip</code> (saved as this name in Part A step 1). Publish to <strong>Meridian Analytics (Dev)</strong>, replacing <strong>Meridian Enterprise Model</strong>. Keep the notebook in <code>meridian_lh</code>'s workspace and the data agent next to the model.</li>
+<li>What you built: a Copilot-prepared model (descriptions on every visible measure, synonyms, AI schema, AI instructions, 5 verified answers); reviewed Copilot measures with three errors found and fixed; a defensible Returns overview page; a narrative with verified custom values; an AI classification with a measured accuracy; a data agent with a test log.</li>
+<li>What's next: Module 10, the capstone, opens this file. "Copilot-prepared model" and "AI review log" are rubric items.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Linguistic schema.</strong> In Desktop <strong>Q&amp;A setup → Manage terms / Export</strong> the linguistic schema (YAML). Add a phrasing so that "stores sell products" and "customers buy products" are understood, import it, and ask Copilot <code>which shops sold the most kayaks in 2025</code>. — <em>Answer:</em> The phrasing block names the relationship <code>Sales</code> between <code>Stores</code> and <code>Products</code> with verbs <code>sell/sold</code>; after import the question resolves to Store × Product revenue. Top physical store for Water Sports overall is Denver S013 at $309,397.54 (REFERENCE_NUMBERS appendix); 2025 values vary, state your method.</li>
+<li><strong>A fourth planted error.</strong> Write your own plausible-but-wrong Copilot measure (for example <code>Revenue YTD</code> using <code>TOTALYTD</code> with the wrong year-end <code>"9/30"</code> when the question was calendar YTD) and swap review sheets with a neighbour. — <em>Answer:</em> Calendar YTD to 30 June 2025 = $4,921,695.53; the fiscal version gives Oct 2024–Jun 2025 instead, a larger number. The reviewer should catch it at step 2 of the review order.</li>
+<li><strong>Cost.</strong> In the Capacity metrics app find the CU consumption of your Part E notebook and your Part F test questions. Estimate the monthly cost if 20 analysts each ran the complaint classification on 1,000 rows a week. — <em>Answer:</em> Method, not a number: CUs per row × rows × runs, compared to the F64 trial's 64 CUs × seconds available; the point is that AI functions are per-row and scale linearly, so sample first.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copilot button greyed out in Desktop</td>
+<td>Not signed in, or no workspace on an F2+/P1+ capacity selected, or the tenant switch is off</td>
+<td>Sign in; pick the trial workspace when prompted; ask Sam (admin portal → Copilot and Azure OpenAI)</td>
+</tr>
+<tr>
+<td>Copilot replies "I can't answer that with this model" or picks <code>Inventory</code></td>
+<td>Model not prepared; Inventory still in the AI schema</td>
+<td>Part A: descriptions, AI schema untick, AI instructions</td>
+</tr>
+<tr>
+<td><code>Update model with changes</code> is missing</td>
+<td>The query has no <code>DEFINE MEASURE</code> block, or the measure name already exists</td>
+<td>Make Copilot write DEFINE measures ("Define a measure called …"); rename or delete the existing one</td>
+</tr>
+<tr>
+<td>Cohort query shows 15,233 for 2025</td>
+<td>Counting customers by order year, not by first-order year</td>
+<td>Part B2 steps 7–10; the planted Measure 3 has the same bug</td>
+</tr>
+<tr>
+<td><code>import synapse.ml.aifunc</code> fails in the notebook</td>
+<td>Older runtime or renamed package</td>
+<td>Use Fabric runtime 1.3+; check the AI functions overview page for the current import line; <code>%pip install</code> only if the docs say so</td>
+</tr>
+<tr>
+<td>Verified answer does not appear in Desktop</td>
+<td>Not yet synced, or the report is on a different model</td>
+<td>Refresh <strong>Prep data for AI</strong>; make sure the Service report uses the model you published in A6</td>
+</tr>
+<tr>
+<td>Data agent returns calendar 2026 for FY2026</td>
+<td>No fiscal-year instruction</td>
+<td>Part F step 7</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (also in <code>snippets/lab09.dax</code>):</p>
+<pre class="highlight"><code class="language-dax">-- B1
+DEFINE
+    MEASURE _Measures[Category Share of Year %] =
+        DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], REMOVEFILTERS ( Products[Category] ) ) )
+EVALUATE
+    SUMMARIZECOLUMNS ( Products[Category], TREATAS ( { 2025 }, Dates[Year] ),
+        "Revenue", [Total Revenue], "Share %", [Category Share of Year %] )
+ORDER BY [Revenue] DESC
+
+-- B2 (calculated column on Customers)
+First Order Year = YEAR ( CALCULATE ( MIN ( Sales[OrderDate] ) ) )
+
+Cohort Size = CALCULATE ( DISTINCTCOUNT ( Sales[CustomerID] ), REMOVEFILTERS ( Dates ) )
+Retained Customers = DISTINCTCOUNT ( Sales[CustomerID] )
+Retention % = DIVIDE ( [Retained Customers], [Cohort Size] )
+
+-- B3 corrected planted errors
+Revenue YoY % =
+    VAR _py = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+    RETURN DIVIDE ( [Total Revenue] - _py, _py )
+
+New Customers (Cohort) =
+    CALCULATE (
+        DISTINCTCOUNT ( Sales[CustomerID] ),
+        TREATAS ( VALUES ( Dates[Year] ), Customers[First Order Year] ),
+        REMOVEFILTERS ( Dates )
+    )
+
+ABC Class (Dynamic) =
+    VAR _thisRev = [Total Revenue]
+    VAR _all =
+        CALCULATETABLE (
+            ADDCOLUMNS ( VALUES ( Products[ProductID] ), "@rev", [Total Revenue] ),
+            REMOVEFILTERS ( Products )
+        )
+    VAR _total = SUMX ( _all, [@rev] )
+    VAR _cum = SUMX ( FILTER ( _all, [@rev] &gt;= _thisRev ), [@rev] )
+    VAR _share = DIVIDE ( _cum, _total )
+    RETURN
+        IF ( ISBLANK ( _thisRev ), BLANK (),
+            SWITCH ( TRUE (), _share &lt;= 0.70, "A", _share &lt;= 0.90, "B", "C" ) )
+
+-- B3 correct as provided
+Return Rate % = DIVIDE ( COUNTROWS ( Returns ), COUNTROWS ( Sales ) )
+Average Refund = AVERAGE ( Returns[RefundAmount] )
+Online Revenue % = DIVIDE ( CALCULATE ( [Total Revenue], Stores[Channel] = "Online" ), [Total Revenue] )
+Resellable Return % =
+    DIVIDE ( CALCULATE ( COUNTROWS ( Returns ), Returns[Condition] = "Resellable" ), COUNTROWS ( Returns ) )
+
+-- C
+Return Reason Share % =
+    DIVIDE ( COUNTROWS ( Returns ), CALCULATE ( COUNTROWS ( Returns ), REMOVEFILTERS ( Returns[Reason] ) ) )
+
+-- D
+Top Category Name =
+    MAXX ( TOPN ( 1, VALUES ( Products[Category] ), [Total Revenue] ), Products[Category] )</code></pre>
+<p><strong>The three planted errors in <code>copilot_outputs.md</code>:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Error</th>
+<th>Symptom</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 Revenue YoY %</td>
+<td>Denominator <code>CALCULATE ( [Total Revenue], ALL ( Dates ) )</code> = five-year total, not prior year</td>
+<td>2025 shows 2.67%, 2024 shows 2.17%</td>
+<td>12.90% / 11.73%</td>
+</tr>
+<tr>
+<td>3 New Customers (Cohort)</td>
+<td>Plain <code>DISTINCTCOUNT</code> by order year; ignores first-order date</td>
+<td>2025 shows 15,233</td>
+<td>1,892</td>
+</tr>
+<tr>
+<td>5 ABC Class (Dynamic)</td>
+<td>Thresholds 0.80 / 0.95 instead of Meridian's 0.70 / 0.90</td>
+<td>171 A, 95 B, 77 C products</td>
+<td>130 / 96 / 117</td>
+</tr>
+</tbody>
+</table>
+<p>Model critique for the generated page (Part C step 3), at least six of: 10 visuals (&gt;8); pie with six slices; donut; daily line over five years; dual-axis combo; 343-row table; axis starting at 120; generic titles; no slicer; raw aggregations instead of model measures.</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0 visible measures without a description; 8 tables in the AI schema; 5 verified answers; 2025 revenue $11,815,659.61</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Water Sports 2025 share 39.23%, total 100.00%; cohort 2025 = 1,892, retained 2026 = 1,141 (60.31%); errors in measures 2, 3, 5</td>
+</tr>
+<tr>
+<td>C</td>
+<td>12,937 returns; $2,828,135.51; 7.63%; 59.85%; Wrong size 4,499; Footwear 15.49%; 2025: 2,982 and 7.51%</td>
+</tr>
+<tr>
+<td>D</td>
+<td>2025: 12.9%, Water Sports; 2024: 11.7%, Water Sports</td>
+</tr>
+<tr>
+<td>E</td>
+<td>50 rows; known counts 17/10/10/6/4/3; accuracy ≥ 80% expected, record the exact figure</td>
+</tr>
+<tr>
+<td>F</td>
+<td>≥ 4 of 5 PASS; FY2026 = $12,961,664.15 after instruction</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-08-governance-adoption/index.html">← L3 · 08 Governance and adoption</a><a class="pn next" href="../module-10-capstone/index.html">L3 · 10 Level 3 capstone — Meridian Enterprise Analytics Platform →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

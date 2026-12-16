@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Meridian Executive — embedded</title>
+  <style>
+    body { font-family: system-ui, Segoe UI, Arial, sans-serif; margin: 16px; color: #1f2937; }
+    header { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; }
+    select, button { font-size: 14px; padding: 4px 8px; }
+    #log { font: 12px/1.4 ui-monospace, Consolas, monospace; background: #f3f4f6; padding: 8px;
+           height: 110px; overflow: auto; white-space: pre-wrap; border-radius: 6px; }
+    #frame { border: 1px solid #d1d5db; border-radius: 6px; min-height: 920px; }
+    .warn { color: #b45309; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Meridian Outfitters · Executive dashboard</strong>
+    <label>Region
+      <select id="region">
+        <option value="">All regions</option>
+        <option>West</option><option>Mountain</option><option>Central</option>
+        <option>East</option><option>Online</option>
+      </select>
+    </label>
+    <button id="pdf">Export PDF</button>
+    <span id="state" class="warn">loading…</span>
+  </header>
+
+  <!-- The viz container. The <tableau-viz> element is created by the script
+       below so that the page can decide between Tableau Cloud and Tableau
+       Public without you editing two places. -->
+  <div id="frame"></div>
+
+  <pre id="log">events will appear here</pre>
+
+  <script type="module">
+    // =====================================================================
+    // CONFIGURE ME — pick ONE of the two modes.
+    //
+    // 1) Tableau Cloud + connected app (Lab Part A, full mode):
+    //    SERVER = your pod, e.g. "https://10ax.online.tableau.com"
+    //    VIEW   = the Executive view URL from Share → Copy Link, without ?...
+    //    TOKEN  = output of: python3 make_jwt.py --user you@example.com
+    //             (mint it on a server in real life; pasted here for the lab)
+    //
+    // 2) Tableau Public fallback: publish Meridian-L2-Capstone.twbx to Public
+    //    (hidden is fine), then set VIEW to its URL and leave TOKEN empty.
+    //    Filters and events work on Public; connected apps do not exist there.
+    // =====================================================================
+    const SERVER = "https://public.tableau.com";          // or https://10ax.online.tableau.com
+    const VIEW   = "https://public.tableau.com/views/YOUR_WORKBOOK/Executive";
+    const TOKEN  = "";                                      // connected-app JWT or ""
+
+    const log = (m) => { const el = document.getElementById("log");
+      el.textContent += "\n" + new Date().toLocaleTimeString() + "  " + m; el.scrollTop = el.scrollHeight; };
+    const state = (m, warn = false) => { const el = document.getElementById("state");
+      el.textContent = m; el.className = warn ? "warn" : ""; };
+
+    if (VIEW.includes("YOUR_WORKBOOK")) {
+      state("Edit SERVER / VIEW / TOKEN at the top of the module script, then reload.", true);
+      log("No view configured yet. The page itself loads fine, which is the Part A checkpoint 1.");
+    } else {
+      // Load the Embedding API v3 library from the SAME server that hosts the viz,
+      // so the library version always matches the server.
+      const { TableauEventType, FilterUpdateType } =
+        await import(`${SERVER}/javascripts/api/tableau.embedding.3.latest.min.js`);
+
+      const viz = document.createElement("tableau-viz");
+      viz.id = "viz";
+      viz.src = VIEW;
+      viz.toolbar = "hidden";
+      viz.hideTabs = true;
+      viz.width = "1400px";
+      viz.height = "900px";
+      if (TOKEN) viz.token = TOKEN;     // connected app: signs the viewer in silently
+      document.getElementById("frame").appendChild(viz);
+
+      // Ready: methods are only safe after FirstInteractive.
+      viz.addEventListener(TableauEventType.FirstInteractive, () => {
+        state("ready");
+        log(`loaded "${viz.workbook.activeSheet.name}" (${viz.workbook.activeSheet.sheetType})`);
+      });
+
+      // Mark selections anywhere in the dashboard.
+      viz.addEventListener(TableauEventType.MarkSelectionChanged, async (e) => {
+        const marks = await e.detail.getMarksAsync();
+        const n = marks.data.reduce((acc, t) => acc + t.data.length, 0);
+        const first = marks.data.find((t) => t.data.length);
+        const preview = first ? first.data[0].map((c) => c.formattedValue).join(" | ") : "";
+        log(`markselectionchanged on "${e.detail.worksheet.name}": ${n} mark(s) ${preview}`);
+      });
+
+      viz.addEventListener(TableauEventType.FilterChanged, (e) =>
+        log(`filterchanged: ${e.detail.fieldName} on "${e.detail.worksheet.name}"`));
+
+      // Region control: a dashboard is a sheet made of worksheets; apply to each.
+      document.getElementById("region").addEventListener("change", async (ev) => {
+        const value = ev.target.value;
+        const sheet = viz.workbook.activeSheet;
+        const sheets = sheet.sheetType === "dashboard" ? sheet.worksheets : [sheet];
+        for (const ws of sheets) {
+          try {
+            if (value) await ws.applyFilterAsync("Region", [value], FilterUpdateType.Replace);
+            else       await ws.clearFilterAsync("Region");
+          } catch (err) {
+            log(`"${ws.name}": no Region field (${err.message || err})`);
+          }
+        }
+        log(value ? `Region = ${value}` : "Region filter cleared");
+      });
+
+      document.getElementById("pdf").addEventListener("click", () => viz.exportPDFAsync());
+    }
+  </script>
+</body>
+</html>

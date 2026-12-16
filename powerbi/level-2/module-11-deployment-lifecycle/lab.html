@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Deployment and lifecycle management · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li class="current"><a href="index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 11</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-11-deployment-lifecycle-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-11-from-pbix-to-pipeline">Lab 11: From pbix to pipeline</h1>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 11<br />
+<strong>Time:</strong> 90 minutes (Parts A–B ≈ 35 min and need only Desktop; Parts C–F ≈ 55 min and need a Fabric workspace, with an offline alternative for each)<br />
+<strong>Stakeholder request:</strong> Sam Kowalczyk, IT / Data Platform lead, asks: "Before the capstone goes live I need the Meridian model in source control, a Dev/Test/Prod path I can show the auditors, and a certified model that Lena and Tomás build their own reports on instead of copying your pbix."<br />
+<strong>You will build:</strong> a Power BI Project (PBIP) under Git with a <code>Net Revenue</code> measure on a feature branch, a three-stage deployment pipeline with a <code>DataFolder</code> rule, a thin report on the published model, endorsement, lineage review, workspace Git integration and refresh monitoring.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M10.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M11.pbip</code> (a folder: <code>Meridian-L2-M11.pbip</code>, <code>Meridian-L2-M11.Report/</code>, <code>Meridian-L2-M11.SemanticModel/</code>)</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Software: Power BI Desktop (a 2026 monthly release); <strong>Git for Windows</strong> (https://git-scm.com); a text editor (VS Code recommended, Notepad works).</li>
+<li>For Parts C–F: a Fabric workspace on a Fabric trial, Fabric or Premium capacity, or Premium Per User. Deployment pipelines, Git integration and the XMLA endpoint are not available on a Pro workspace on shared capacity. If you cannot get one, do the <strong>Offline alternative</strong> box in each part; you will still finish with a complete deliverable.</li>
+<li>Optional for Part E: a free GitHub account or an Azure DevOps organisation.</li>
+<li>Files needed: <code>shared-data/data/L1-core/sales_monthly/</code> (for the Test data folder), <code>snippets/</code> in this module folder.</li>
+<li>Concepts from the lecture this lab exercises, in order (slide titles quoted): PBIP folder and TMDL ("Anatomy of a Power BI Project folder", "A measure in TMDL", "Turning it on and what it enables", "Demo: Save Meridian-L2-M10 as a project"), Git basics ("Git basics in one pass", "Git habits that suit BI work"), workspace Git integration ("Fabric workspace Git integration", "The branch-per-workspace pattern"), deployment pipelines and rules ("A deployment pipeline for Meridian", "Deployment rules: what changes per stage", "Demo: Deploy Dev to Test with a DataFolder rule"), thin reports ("One pbix per report vs shared model + thin reports"), endorsement, lineage and impact analysis ("Endorsement and discovery", "Lineage view and impact analysis"), refresh settings ("Refresh: schedule, history, notifications, API"), XMLA ("The XMLA endpoint", stretch only).</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>Open <code>Meridian-L2-M09.pbix</code> or any Level 2 file from Module 1 onward. The lab needs: the <code>Sales</code> and <code>Returns</code> tables, the <code>_Measures</code> table containing <code>Total Revenue = SUM ( Sales[LineTotal] )</code> and <code>Refund Amount = SUM ( Returns[RefundAmount] )</code>, and the Power Query parameter <code>DataFolder</code> (text) that the Sales folder-combine query reads. If <code>DataFolder</code> is missing: <strong>Home → Transform data → Manage Parameters → New Parameter</strong>, name <code>DataFolder</code>, type Text, current value the full path to <code>shared-data/data/L1-core/sales_monthly</code>, then edit the Sales query's Source step to <code>Folder.Files(DataFolder)</code>. RLS roles from Module 10 are not required for this lab. Save as <code>Meridian-L2-M10.pbix</code> and continue.</p>
+<hr />
+<h2 id="part-a-save-as-a-power-bi-project-and-read-tmdl-15-min">Part A: Save as a Power BI Project and read TMDL (≈15 min)</h2>
+<ol>
+<li>Open <code>Meridian-L2-M10.pbix</code> in Power BI Desktop.</li>
+<li><strong>File → Options and settings → Options → Global → Preview features</strong>. Tick the option for the Power BI Project (.pbip) save format if it is listed. If you also see options for the TMDL model format or the PBIR enhanced report format, tick them too. If none of these appear, they are already on by default in your build; continue.</li>
+<li>If you ticked anything, click <strong>OK</strong>, close Desktop, reopen <code>Meridian-L2-M10.pbix</code>.</li>
+<li><strong>File → Save as</strong>. In the <em>Save as type</em> list choose <strong>Power BI project files (*.pbip)</strong>. Browse to a new, empty folder such as <code>C:\Meridian\M11\</code>, enter the name <code>Meridian-L2-M11</code> and click <strong>Save</strong>. Desktop keeps the pbix untouched and writes the project.</li>
+<li>Open <code>C:\Meridian\M11\</code> in File Explorer. You should see <code>Meridian-L2-M11.pbip</code> and two folders: <code>Meridian-L2-M11.Report</code> and <code>Meridian-L2-M11.SemanticModel</code>. Turn on <strong>View → Show → Hidden items</strong> so the <code>.pbi</code> folders are visible.</li>
+<li>Expand <code>Meridian-L2-M11.SemanticModel\definition\</code>. Note <code>model.tmdl</code>, <code>database.tmdl</code>, <code>relationships.tmdl</code>, <code>expressions.tmdl</code> and the <code>tables\</code> folder.</li>
+<li>Open <code>expressions.tmdl</code> in your editor. Find the <code>DataFolder</code>, <code>RangeStart</code> and <code>RangeEnd</code> expressions. These are your Power Query parameters as text. Close without changing anything.</li>
+<li>Open <code>tables\_Measures.tmdl</code>. Use Find to locate <code>measure 'Total Revenue'</code>. Read the lines under it: <code>formatString</code>, <code>displayFolder</code> (if set), <code>lineageTag</code>.</li>
+<li>Directly under the <code>measure 'Total Revenue' = ...</code> line, add a property line with <strong>exactly the same indentation</strong> as the neighbouring property lines (the file uses either tabs or spaces; copy what is there):</li>
+</ol>
+<pre class="highlight"><code class="language-tmdl">        description: Revenue = SUM of Sales[LineTotal]. Grand total $50,613,219.96 (2022-01-01 to 2026-10-31).</code></pre>
+<ol start="10">
+<li>Save the file. Back in File Explorer, double-click <code>Meridian-L2-M11.pbip</code>. Desktop opens the project.</li>
+<li>In the <strong>Data</strong> pane, hover over <code>Total Revenue</code>. The tooltip shows your description. Select the measure: the <strong>Properties</strong> pane in Model view shows the same text in <em>Description</em>.</li>
+<li>Look at the size of <code>Meridian-L2-M11.SemanticModel\.pbi\cache.abf</code> (tens of MB) versus every other file (KB). The cache is your imported data; everything else is definition.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: File Explorer showing the two project folders, with <code>_Measures.tmdl</code> open in VS Code at the Total Revenue measure and its new description line.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> The folder contains <code>Meridian-L2-M11.pbip</code>, <code>Meridian-L2-M11.Report\definition.pbir</code>, <code>Meridian-L2-M11.SemanticModel\definition.pbism</code> and <code>...\definition\tables\_Measures.tmdl</code>. Desktop opens the project without an error and the <code>Total Revenue</code> tooltip shows your description. A card visual of <code>Total Revenue</code> still reads <strong>$50,613,219.96</strong>.</p>
+</blockquote>
+<h2 id="part-b-git-a-branch-and-net-revenue-20-min">Part B: Git, a branch and <code>Net Revenue</code> (≈20 min)</h2>
+<ol start="13">
+<li>Open a terminal in the project folder: in File Explorer, right-click inside <code>C:\Meridian\M11\</code> and choose <strong>Open Git Bash here</strong> (or open PowerShell and <code>cd C:\Meridian\M11</code>).</li>
+<li>Create the ignore file first so the data cache never enters history. Copy <code>snippets/gitignore.txt</code> into the folder and rename it <code>.gitignore</code> (no extension). Its contents:</li>
+</ol>
+<pre class="highlight"><code class="language-gitignore">**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.pbix
+Thumbs.db
+.DS_Store</code></pre>
+<ol start="15">
+<li>Initialise the repository and make the first commit:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">git init
+git add -A
+git status
+git commit -m "Save Meridian-L2-M10 as a Power BI project (PBIP)"</code></pre>
+<ol start="16">
+<li>Read the <code>git status</code> output before committing: it must not list <code>cache.abf</code> or <code>localSettings.json</code>. If it does, check the <code>.gitignore</code> filename and location.</li>
+<li>Create and switch to a feature branch:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">git switch -c feature/net-revenue
+git branch</code></pre>
+<ol start="18">
+<li>In Desktop (the project is still open), <strong>Report view → Data pane → right-click <code>_Measures</code> → New measure</strong>, and enter the measure Module 1 left for today (<code>Refund Amount</code> exists since Module 1; if you still have a <code>Net Revenue</code> from an earlier experiment, delete it first so the branch carries one clean addition):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Net Revenue = [Total Revenue] - [Refund Amount]</code></pre>
+<ol start="19">
+<li>In the <strong>Measure tools</strong> ribbon set <em>Format</em> to Currency, 2 decimal places. In the <strong>Properties</strong> pane (Model view), set <em>Display folder</em> to <code>Sales</code> and <em>Description</em> to <code>Total Revenue minus Refund Amount.</code></li>
+<li>Add a card visual with <code>Net Revenue</code>. Record the value for Checkpoint B.</li>
+<li><strong>File → Save</strong> (Ctrl+S). Desktop rewrites only the files that changed.</li>
+<li>Back in the terminal, see exactly what changed:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">git status
+git diff</code></pre>
+<p>The diff for <code>_Measures.tmdl</code> shows a handful of added lines (the measure, its formatString, displayFolder, description and lineageTag) and nothing else. If <code>report.json</code> or files under <code>Report\definition\</code> also changed, that is the new card visual.</p>
+<ol start="23">
+<li>Commit on the branch, then compare against main:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">git add -A
+git commit -m "Add Net Revenue (Total Revenue minus Refund Amount) for Tomas"
+git log --oneline --all --graph
+git diff main --stat</code></pre>
+<ol start="24">
+<li>(Optional, if you have a GitHub or Azure DevOps account) Create an empty remote repository named <code>meridian-analytics</code>, then <code>git remote add origin &lt;url&gt;</code>, <code>git push -u origin main</code>, <code>git push -u origin feature/net-revenue</code>, and open a pull request from <code>feature/net-revenue</code> into <code>main</code> in the web UI. Ask a neighbour to review the TMDL diff and merge it. Then locally: <code>git switch main</code> and <code>git pull</code>.</li>
+<li>(If you skipped step 24) Merge locally: <code>git switch main</code>, <code>git merge feature/net-revenue</code>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Git Bash showing <code>git diff main --stat</code> with <code>_Measures.tmdl</code> listed and a small number of insertions.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> <code>git log --oneline</code> shows two commits. <code>git diff main feature/net-revenue</code> (before merging) touches <code>_Measures.tmdl</code> and report files only, never <code>cache.abf</code>. The <code>Net Revenue</code> card reads <strong>$47,785,084.45</strong> (method: total revenue $50,613,219.96 minus total refunds $2,828,135.51 from <code>REFERENCE_NUMBERS.md</code>; verified by summing <code>RefundAmount</code> in <code>returns.csv</code>).</p>
+</blockquote>
+<h2 id="part-c-deployment-pipeline-with-a-datafolder-rule-20-min-fabric">Part C: Deployment pipeline with a <code>DataFolder</code> rule (≈20 min, Fabric)</h2>
+<ol start="26">
+<li>In the Fabric portal (app.powerbi.com or app.fabric.microsoft.com), create three workspaces: <strong>Meridian Analytics (Dev)</strong>, <strong>Meridian Analytics (Test)</strong>, <strong>Meridian Analytics (Prod)</strong>. If you already have a Dev workspace from Module 10, reuse it. In each workspace's settings, under the license or capacity section, assign the workspace to your Fabric trial (or capacity) — pipelines need it.</li>
+<li>Prepare test data: copy 12 of the files from <code>shared-data/data/L1-core/sales_monthly/</code> (for example the 2025 files) into a new folder such as <code>C:\MeridianData\test\</code>. The full data stays where <code>DataFolder</code> currently points.</li>
+<li>In Desktop, with <code>Meridian-L2-M11.pbip</code> open on <code>main</code> (after the merge), <strong>Home → Publish</strong>, choose <strong>Meridian Analytics (Dev)</strong>. Both the semantic model and the report are published.</li>
+<li>In the Fabric navigation pane find <strong>Deployment pipelines</strong> (under Workspaces or via the Create menu, depending on your tenant's navigation). Click to create a new pipeline, name it <code>Meridian Analytics</code>, and accept the default three stages (Development, Test, Production). Newer tenants let you customise stage names and count; keep three.</li>
+<li>Assign a workspace to each stage: select <strong>Meridian Analytics (Dev)</strong> for Development, <strong>(Test)</strong> for Test, <strong>(Prod)</strong> for Production. A workspace can be in only one pipeline.</li>
+<li>In the Development stage, select both items (the semantic model and the report) and click <strong>Deploy</strong> to the Test stage. Wait for completion; the items now exist in Test and are <em>paired</em> with Dev.</li>
+<li>In the Test stage, locate the semantic model and open its <strong>deployment rules</strong> (a settings/rules icon on the item, or a <em>Deployment rules</em> button for the stage). Add a <strong>Parameter rule</strong>: parameter <code>DataFolder</code>, value <code>C:\MeridianData\test</code> (the path your gateway machine sees; if you have no gateway, see the note below).</li>
+<li>Deploy from Development to Test again so the rule is applied. Then open the Test workspace, open the semantic model's <strong>Settings → Refresh</strong>, and refresh now (or use the refresh icon next to the model). Open the Test copy of the report: the <code>Total Revenue</code> card is now much smaller than in Dev, because Test reads 12 months.</li>
+<li>Deploy Test → Production. Prod has no rule, so it uses the original <code>DataFolder</code> value.</li>
+<li>Create a difference on purpose: in Desktop, change the description of <code>Net Revenue</code> to <code>Total Revenue minus Refund Amount (Tomás, Nov 2026).</code>, save, commit (<code>git commit -am "Clarify Net Revenue description"</code>), and publish to Dev again.</li>
+<li>In the pipeline, between Development and Test, open <strong>Compare</strong>. The semantic model shows <strong>Different</strong>; the report shows <strong>Same</strong>. Click the semantic model to see the schema comparison listing the description change.</li>
+<li>Deploy Dev → Test and Test → Prod. Compare between every pair of stages now reads <strong>Same</strong> for every item.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the pipeline with three stages, the Compare indicator between Dev and Test showing the semantic model as Different before step 37.</em></p>
+</blockquote>
+<p><strong>Gateway note.</strong> The CSV folder is an on-premises source, so the Service can refresh it only through an on-premises data gateway (Module 10). If you have no gateway, you can still complete every step except the refresh in step 33: the rule is stored and applied, and Compare still works. Alternatively, make the Test rule point at a cloud path you can refresh (OneDrive/SharePoint folder URL) if your model uses the SharePoint folder connector.</p>
+<blockquote>
+<p><strong>Offline alternative (no Fabric):</strong> in your repo create <code>pipeline.md</code> describing the three workspaces, which items are assigned, and the <code>DataFolder</code> rule for Test (<code>C:\MeridianData\test</code>). Then simulate the rule: in Desktop, <strong>Home → Transform data → Manage Parameters</strong>, set <code>DataFolder</code> to the test folder, <strong>Close &amp; Apply</strong>, and record the <code>Total Revenue</code> value as "Test" in <code>pipeline.md</code>; set it back and record "Prod". Commit <code>pipeline.md</code>.</p>
+<p>✅ <strong>Checkpoint C:</strong> The pipeline has three stages with a workspace assigned to each. After step 37, Compare shows <strong>Same</strong> for both items between Dev–Test and Test–Prod. The Test stage's semantic model has one parameter rule on <code>DataFolder</code>. (Offline: <code>pipeline.md</code> is committed and the Test <code>Total Revenue</code> value is smaller than Prod's $50,613,219.96.)</p>
+</blockquote>
+<h2 id="part-d-shared-model-thin-report-endorsement-and-lineage-15-min-fabric">Part D: Shared model, thin report, endorsement and lineage (≈15 min, Fabric)</h2>
+<ol start="38">
+<li>In Desktop open a <strong>new, blank</strong> report (File → New). <strong>Home → Get data → Power BI semantic models</strong> (the connector may be labelled "Power BI semantic models"; it appears in the OneLake catalog / data hub picker). Select the model <code>Meridian-L2-M11</code> in <strong>Meridian Analytics (Prod)</strong> and click <strong>Connect</strong>.</li>
+<li>The status bar shows a live connection; there is no Power Query and no Transform data for this file. Build one page: a card for <code>Total Revenue</code>, a card for <code>Net Revenue</code>, and a bar chart of <code>Total Revenue</code> by <code>Products[Category]</code>.</li>
+<li><strong>File → Save as</strong>, name it <code>Meridian Exec (thin)</code> (pbix is fine for a thin report; it contains no data). <strong>Home → Publish</strong> to <strong>Meridian Analytics (Prod)</strong>.</li>
+<li>In the Prod workspace, open the <strong>Settings</strong> of the semantic model <code>Meridian-L2-M11</code> (More options → Settings). Expand <strong>Endorsement and discovery</strong>. Select <strong>Promoted</strong>, tick <strong>Make discoverable</strong>, and apply.</li>
+<li>Now select <strong>Certified</strong>. If the option is greyed out, your tenant admin has not enabled certification or has not added you to the authorised group; note that in your README and leave it Promoted. In a trial tenant where you are the admin, enable it under the admin portal's tenant settings for certification, then return and certify.</li>
+<li>In the Prod workspace header, switch the view from the list to <strong>Lineage</strong> (a <em>View</em> control offering List and Lineage). Observe: the data source (folder) on the left, the semantic model in the middle, and two reports on the right: <code>Meridian-L2-M11</code> and <code>Meridian Exec (thin)</code>.</li>
+<li>On the semantic model's lineage card, click the <strong>impact analysis</strong> icon. The pane lists both reports and the number of viewers. Note that if you had built the thin report in another workspace it would still appear here.</li>
+<li>Repeat step 43 in the Dev workspace: lineage shows only the original report, which is why impact analysis must be run on <strong>Prod</strong> before a breaking change.</li>
+<li>(Pro feature, optional) On <code>Meridian Exec (thin)</code>, <strong>More options → View usage metrics report</strong>. Views will be near zero today; note where the report lives.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Prod workspace in Lineage view with the certified badge on the semantic model and two reports downstream.</em></p>
+<p><strong>Offline alternative (no Fabric):</strong> in Desktop, build the same page inside <code>Meridian-L2-M11.pbip</code> on a new report page named <code>Exec (thin draft)</code>. In your README, write the two-sentence policy you would propose for Promoted versus Certified at Meridian and who may certify. Draw the lineage as a text diagram (source → model → reports). Commit.</p>
+<p>✅ <strong>Checkpoint D:</strong> <code>Meridian Exec (thin)</code> is published in Prod with no data of its own; its <code>Net Revenue</code> card reads <strong>$47,785,084.45</strong>. The semantic model shows the Promoted (or Certified) badge. Lineage view in Prod shows one model and two reports; impact analysis lists both. (Offline: the <code>Exec (thin draft)</code> page and the README policy are committed.)</p>
+</blockquote>
+<h2 id="part-e-connect-the-dev-workspace-to-git-10-min-fabric-github-or-azure-devops">Part E: Connect the Dev workspace to Git (≈10 min, Fabric + GitHub or Azure DevOps)</h2>
+<ol start="47">
+<li>Create an empty repository <code>meridian-analytics-fabric</code> in GitHub or Azure DevOps (if you did step 24 you can reuse <code>meridian-analytics</code> and a new folder inside it).</li>
+<li>Open <strong>Meridian Analytics (Dev) → Workspace settings → Git integration</strong>. Choose the provider (Azure DevOps or GitHub). For GitHub you first add a connection with a personal access token; follow the dialog.</li>
+<li>Pick the organisation/account, repository, branch <code>main</code>, and a Git folder such as <code>/workspace-dev</code>. Click <strong>Connect and sync</strong>.</li>
+<li>Fabric asks which direction to sync first. Choose to <strong>commit workspace items to Git</strong> (the workspace is the source of truth right now).</li>
+<li>After the sync, the workspace header shows a <strong>Source control</strong> button with a count of 0 changes. Open the repository in the browser and look at <code>/workspace-dev/</code>. You see <code>Meridian-L2-M11.SemanticModel/</code> and <code>Meridian-L2-M11.Report/</code> with the same <code>definition/</code> layout as your local PBIP, plus small <code>.platform</code> metadata files.</li>
+<li>Make a change in the Service: open the semantic model's settings and edit its <strong>Description</strong> (or rename the report page), then return to the workspace. <strong>Source control</strong> now shows 1 change. Open it, enter a message <code>Describe model in Dev</code>, and <strong>Commit</strong>.</li>
+<li>Refresh the repo view in the browser: a new commit appears with the change inside the <code>.platform</code> or definition files.</li>
+</ol>
+<blockquote>
+<p><strong>Offline alternative (no Fabric):</strong> in your local repo create a folder <code>workspace-dev/</code> and copy the two project subfolders into it (excluding <code>.pbi/</code>). Commit with the message <code>Simulate Fabric Git integration layout</code>. In your README, note that the Fabric commit would produce the same layout plus <code>.platform</code> files.</p>
+<p>✅ <strong>Checkpoint E:</strong> The repository contains a <code>workspace-dev</code> folder with <code>Meridian-L2-M11.SemanticModel/definition/tables/_Measures.tmdl</code>, and the Source control pane in Dev shows 0 pending changes after your commit.</p>
+</blockquote>
+<h2 id="part-f-refresh-schedule-failure-notification-and-history-10-min-fabric">Part F: Refresh schedule, failure notification and history (≈10 min, Fabric)</h2>
+<ol start="54">
+<li>In <strong>Meridian Analytics (Prod)</strong>, open the semantic model's <strong>Settings</strong>. Under the data source credentials or gateway section, confirm the folder source is bound to a gateway (Module 10) or shows a credential error you can explain.</li>
+<li>Expand <strong>Refresh</strong>. Turn on scheduled refresh, set the time zone, and add a refresh time of <strong>06:00</strong> daily. Save.</li>
+<li>In the same section find the failure notification setting. Tick the option to notify the semantic model owner. If your workspace is on capacity you can also add other contacts; add Sam's address <code>sam.kowalczyk@meridianoutfitters.example</code> (it will not deliver anywhere, which is fine for the lab) or your own.</li>
+<li>Trigger a manual refresh from the workspace item's refresh icon. When it finishes (or fails because no gateway is configured), open <strong>Refresh history</strong> (from Settings or the model's More options). Read the entry: start time, end time, status, and, on failure, the error text. Copy the error text into your README under <em>Known issues</em>.</li>
+<li>In Dev, repeat step 55 but with no schedule (Dev refreshes on demand) and no notifications. Note the difference in your README: Prod is monitored, Dev is not.</li>
+</ol>
+<blockquote>
+<p><strong>Offline alternative (no Fabric):</strong> in your README write the refresh plan: schedule (daily 06:00), who is notified on failure (owner + Sam), where history is checked, and the two most likely failure causes from Module 10 (expired credentials, gateway offline). Commit.</p>
+<p>✅ <strong>Checkpoint F:</strong> Prod's semantic model shows a daily 06:00 schedule and at least one entry in Refresh history. The notification setting lists the owner (and Sam, if allowed). (Offline: the refresh plan is in the README.)</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Commit everything on <code>main</code> (<code>git add -A &amp;&amp; git commit -m "Lab 11 complete"</code>) and, if you have a remote, push. Your deliverable is the folder <code>Meridian-L2-M11.pbip</code> plus its two subfolders, in a Git repository with at least three commits, and (Fabric) the <code>Meridian Analytics</code> pipeline showing Same across stages.</li>
+<li>What you built: a text-based, version-controlled model with a reviewed change on a branch; a Dev/Test/Prod pipeline whose Test stage reads a different data folder through a parameter rule; a certified shared model with a thin report and visible lineage; a workspace committed to Git; monitored refresh.</li>
+<li>What's next: Module 12, the capstone, requires this packaging: PBIP in Git (≥5 commits, cache ignored) and a Dev → Test pipeline with the <code>DataFolder</code> rule, or the documented offline alternative; endorsement and a thin report are recommended, not graded.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Measure dictionary from TMDL (offline).</strong> Run <code>python snippets/measure_dictionary.py Meridian-L2-M11.SemanticModel &gt; MEASURES.md</code> in the project folder and commit it. — <em>Answer:</em> a Markdown table with one row per measure including <code>Total Revenue</code> (description from Part A) and <code>Net Revenue</code>. The row count equals the number of <code>measure</code> lines across <code>definition/tables/*.tmdl</code> (check with <code>grep -c "measure '" definition/tables/*.tmdl</code> in Git Bash). Rerun it after every PR.</li>
+<li><strong>Tabular Editor 2 over XMLA (Fabric).</strong> Install Tabular Editor 2 (free). <strong>File → Open → From DB</strong>, server <code>powerbi://api.powerbi.com/v1.0/myorg/Meridian Analytics (Prod)</code>, sign in, pick <code>Meridian-L2-M11</code>. Open the <strong>Advanced Scripting</strong> tab, paste <code>snippets/measure_dictionary_tabular_editor.csx</code>, run. — <em>Answer:</em> <code>MEASURES.md</code> is written to your Documents folder with the same rows as stretch 1. The XMLA endpoint is read-only unless the capacity admin enables read-write; read-only is enough here. If the connection is refused, the workspace is not on Fabric/Premium/PPU capacity: Pro workspaces on shared capacity have no XMLA endpoint.</li>
+<li><strong>List workspaces with PowerShell.</strong> Run <code>snippets/list_workspaces.ps1</code> (install <code>MicrosoftPowerBIMgmt</code> first as the comment says). — <em>Answer:</em> a table of your three <code>Meridian Analytics (...)</code> workspaces with <code>IsOnDedicatedCapacity</code> = True for the ones on your trial capacity, and the Prod model's last refresh status from Part F.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Save as</em> does not offer Power BI project files</td>
+<td>PBIP preview option off, or Desktop not restarted</td>
+<td>Options → Preview features → tick the PBIP option, restart Desktop</td>
+</tr>
+<tr>
+<td>Project fails to open after the TMDL edit, error names <code>_Measures.tmdl</code> and a line</td>
+<td>Indentation mismatch (tabs vs spaces) or a typo in the property name</td>
+<td>Match the indentation of neighbouring lines exactly; property is <code>description:</code> lowercase</td>
+</tr>
+<tr>
+<td><code>git status</code> lists <code>cache.abf</code></td>
+<td><code>.gitignore</code> saved as <code>.gitignore.txt</code> or in the wrong folder</td>
+<td>Rename to <code>.gitignore</code> in the repo root; <code>git rm --cached -r .</code> then <code>git add -A</code></td>
+</tr>
+<tr>
+<td>Pipeline: cannot assign the workspace / "requires capacity"</td>
+<td>Workspace not on Fabric trial or Premium/PPU</td>
+<td>Workspace settings → assign to the trial capacity; start a Fabric trial from your account menu</td>
+</tr>
+<tr>
+<td>Test report still shows $50,613,219.96 after the rule</td>
+<td>Rule applies on deploy; data changes only on refresh, which needs the gateway</td>
+<td>Deploy again, refresh the Test model, check Refresh history for a gateway/credential error</td>
+</tr>
+<tr>
+<td>Thin report: "Power BI semantic models" connector cannot see the model</td>
+<td>No Build permission, or model in a workspace you cannot access</td>
+<td>You need Build (contributor or above, or Build granted on the model); check the Prod workspace role</td>
+</tr>
+<tr>
+<td>Certified option greyed out</td>
+<td>Tenant setting for certification disabled or you are not in the authorised group</td>
+<td>Record as Promoted; ask the Fabric admin (in a trial tenant you may be the admin)</td>
+</tr>
+<tr>
+<td>Tabular Editor cannot connect</td>
+<td>Workspace on Pro shared capacity (no XMLA), or XMLA disabled</td>
+<td>Use a Fabric/PPU workspace; capacity admin sets XMLA to read-only or read-write</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas and commands used in this lab, in order:</p>
+<pre class="highlight"><code class="language-tmdl">        description: Revenue = SUM of Sales[LineTotal]. Grand total $50,613,219.96 (2022-01-01 to 2026-10-31).</code></pre>
+<pre class="highlight"><code class="language-gitignore">**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.pbix
+Thumbs.db
+.DS_Store</code></pre>
+<pre class="highlight"><code class="language-bash">git init
+git add -A
+git commit -m "Save Meridian-L2-M10 as a Power BI project (PBIP)"
+git switch -c feature/net-revenue
+# ... add the measure in Desktop and save ...
+git diff
+git add -A
+git commit -m "Add Net Revenue (Total Revenue minus Refund Amount) for Tomas"
+git switch main
+git merge feature/net-revenue</code></pre>
+<pre class="highlight"><code class="language-dax">Net Revenue = [Total Revenue] - [Refund Amount]</code></pre>
+<p>Deployment rule (Test stage, semantic model): Parameter <code>DataFolder</code> = <code>C:\MeridianData\test</code>.</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Project folder exists; <code>Total Revenue</code> tooltip shows description; card = $50,613,219.96</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2 commits; diff touches <code>_Measures.tmdl</code> (+ report files) only; <code>Net Revenue</code> = <strong>$47,785,084.45</strong> (= $50,613,219.96 − $2,828,135.51)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Pipeline 3 stages; Compare = Same everywhere after final deploy; 1 parameter rule on Test</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Thin report in Prod with <code>Net Revenue</code> = $47,785,084.45; model Promoted/Certified; lineage shows 1 model, 2 reports</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Repo folder <code>workspace-dev/.../_Measures.tmdl</code> exists; Source control shows 0 changes</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Daily 06:00 schedule; owner notified; ≥1 refresh history entry</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-10-security/index.html">← L2 · 10 Security</a><a class="pn next" href="../module-12-capstone/index.html">L2 · 12 Level 2 capstone — Meridian Executive Analytics →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

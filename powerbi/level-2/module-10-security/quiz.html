@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Security · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li class="current"><a href="index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 10</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-10-security-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-10-knowledge-check-security">Module 10 knowledge check: Security</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[PL-300]</strong> are written in the style of the PL-300 exam (domain: <em>Manage and secure Power BI</em>; security is heavily tested).</p>
+<ol>
+<li>
+<p><strong>[PL-300]</strong> You define a row-level security role "Region Manager" on a semantic model and publish it to a workspace. Sam, who is a <strong>Member</strong> of the workspace, opens the report and sees every region. What is the most likely reason?</p>
+<ul>
+<li>A. The role has no filter expression</li>
+<li>B. Workspace Admins, Members and Contributors are not subject to RLS</li>
+<li>C. RLS is only enforced in Power BI Desktop</li>
+<li>D. Sam has not been added to the role, so he sees everything by default</li>
+</ul>
+</li>
+<li>
+<p>True or false: in Power BI Desktop, a user who opens the <code>.pbix</code> file can see all rows of every table regardless of the RLS roles defined in it.</p>
+</li>
+<li>
+<p>Which DAX function should you use in a dynamic RLS filter to identify the signed-in user by their email address in the Power BI service?</p>
+<ul>
+<li>A. <code>USERNAME()</code> only; <code>USERPRINCIPALNAME()</code> is not supported in roles</li>
+<li>B. <code>USERPRINCIPALNAME()</code></li>
+<li>C. <code>CUSTOMDATA()</code></li>
+<li>D. <code>USEROBJECTID()</code></li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> A role filter is defined on the Stores table: <code>[Region] = "West"</code>. Stores has a one-to-many, single-direction relationship to Sales, and Employees has a many-to-one relationship to Stores (Employees is the many side). Which tables are filtered for a member of the role?</p>
+<ul>
+<li>A. Stores only</li>
+<li>B. Stores and Sales</li>
+<li>C. Stores, Sales and Employees</li>
+<li>D. Sales only</li>
+</ul>
+</li>
+<li>
+<p>True or false: if a user belongs to two RLS roles, "West Only" and "Executive" (no filters), they see the intersection of both filters, i.e. only West.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You load a security table with columns Email and Region and leave it disconnected from the model. Which filter on Stores lets a user whose Region value is <code>All</code> see every store, and everyone else only their own regions?</p>
+<ul>
+<li>A. <code>Stores[Region] = LOOKUPVALUE('Security'[Region], 'Security'[Email], USERPRINCIPALNAME())</code></li>
+<li>B. <code>VAR r = CALCULATETABLE(VALUES('Security'[Region]), 'Security'[Email] = USERPRINCIPALNAME()) RETURN IF("All" IN r, TRUE(), Stores[Region] IN r)</code></li>
+<li>C. <code>RELATED('Security'[Region]) = Stores[Region]</code></li>
+<li>D. <code>Stores[Region] IN VALUES('Security'[Region])</code></li>
+</ul>
+</li>
+<li>
+<p>A store manager must see their own store and the stores of everyone who reports to them. Which function tests whether an employee's <code>Path</code> string (<code>E0001|E0002|E0003|E0008</code>) contains a given EmployeeID?</p>
+<ul>
+<li>A. <code>CONTAINSSTRING</code></li>
+<li>B. <code>PATHITEM</code></li>
+<li>C. <code>PATHCONTAINS</code></li>
+<li>D. <code>LOOKUPVALUE</code></li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You need to hide the Customers[Email] column from regional managers so that it does not appear in the field list and cannot be exported, while executives can still use it. Which feature should you use?</p>
+<ul>
+<li>A. Row-level security with a filter on Customers</li>
+<li>B. Object-level security defined on the role with Tabular Editor or TMDL</li>
+<li>C. Hide the column in Report view</li>
+<li>D. A sensitivity label on the semantic model</li>
+</ul>
+</li>
+<li>
+<p>True or false: when a Viewer exports a visual's data to Excel, or uses Analyze in Excel against the semantic model, the RLS roles they belong to are still applied.</p>
+</li>
+<li>
+<p><strong>Scenario.</strong> Marcus (VP Retail Operations) asks: "Can you just make the five regional managers Members of the workspace so they can see the report, and rely on the Region Manager role to limit them?" What do you tell him and what do you do instead? (2–3 sentences)</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> Which statement about RLS and DirectQuery is correct?<br />
+   - A. RLS cannot be used with DirectQuery tables<br />
+   - B. RLS filters are added to the queries sent to the source, and with single sign-on (SSO) the source can additionally apply its own security for the signed-in user<br />
+   - C. RLS on DirectQuery requires a bidirectional relationship on every table<br />
+   - D. With DirectQuery, workspace Viewers bypass RLS</p>
+</li>
+<li>
+<p><strong>Scenario.</strong> Sam says the regional report became noticeably slower after you added the "Store Manager" role, whose filter uses <code>FILTER(ALL(Employees), PATHCONTAINS(...))</code> on the Stores table. Explain why RLS can affect performance and name two ways to reduce the cost. (2–3 sentences)</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>RLS applies only to users with read access (Viewers and app consumers). Admin, Member and Contributor roles have edit permission on the semantic model and bypass RLS. Use "Test as role" to check.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>True</td>
+<td>Roles are metadata in the file; Desktop enforces them only when you use <strong>View as</strong>. Anyone holding the .pbix can see everything, so never distribute the file as a security measure.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td><code>USERPRINCIPALNAME()</code> returns the user principal name (email) in both Desktop and the service. <code>USERNAME()</code> returns <code>DOMAIN\user</code> in Desktop. <code>CUSTOMDATA()</code> is for embedding scenarios.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>C</td>
+<td>Filters propagate from the one side to the many side along single-direction relationships. Stores is the one side of both Stores → Sales and Stores → Employees, so Sales and Employees are both filtered. (The reverse, filtering Employees to reach Stores, would not work without bidirectional security.)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>False</td>
+<td>Membership of multiple roles is a union (OR). A member of a no-filter role sees everything, whatever other roles they hold.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>B</td>
+<td>Only B handles the <code>All</code> case and users with multiple rows. A fails with multiple rows and ignores <code>All</code>; C needs a relationship that does not exist; D ignores the user.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>C</td>
+<td><code>PATHCONTAINS(path, item)</code> returns TRUE if <code>item</code> is one of the pipe-separated IDs in <code>path</code>. <code>CONTAINSSTRING</code> would also match partial IDs such as E001 inside E0012.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>B</td>
+<td>Only object-level security removes the column from the model for the role. RLS filters rows, hiding is cosmetic, and a sensitivity label classifies and protects the whole item rather than one column.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>True</td>
+<td>Export to Excel/CSV, Analyze in Excel, Excel's "Get data from Power BI", live connections and paginated reports all respect RLS for the user.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>—</td>
+<td>Model answer: Members bypass RLS, so the role would do nothing for them. Keep the managers as Viewers (or publish an app and add them to the audience), add them or an Entra security group to the Region Manager role under the semantic model's <strong>Security</strong> page, and verify with <strong>Test as role</strong>.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B</td>
+<td>RLS works on Import, DirectQuery and composite models; the DAX filter becomes part of the generated source query. SSO (Kerberos or Microsoft Entra ID via the gateway) forwards the user identity so the database can also enforce its own row security.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>—</td>
+<td>Model answer: an RLS filter is evaluated inside every query the role member runs, so an expensive filter expression (iterating a table with <code>FILTER(ALL(...))</code>, string functions such as <code>PATHCONTAINS</code>) is paid on every visual. Reduce it by filtering small dimension tables rather than facts, pre-computing the mapping (for example a user-to-store security table, or a materialised <code>ManagerID</code> list) so the role filter is a simple <code>IN</code>, keeping the security table small, and checking the plan in Performance Analyzer or DAX Studio while using View as.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-09-performance/index.html">← L2 · 09 Performance tuning</a><a class="pn next" href="../module-11-deployment-lifecycle/index.html">L2 · 11 Deployment and lifecycle management →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

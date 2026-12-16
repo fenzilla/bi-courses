@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: The Tableau ecosystem · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level" open><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li class="current"><a href="index.html">01 · The Tableau ecosystem</a></li><li><a href="../module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 01</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-01-ecosystem-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-01-danas-first-look">Lab 01: Dana's first look</h1>
+<p><strong>Course:</strong> Tableau · Level 1 · Module 01<br />
+<strong>Time:</strong> 60–75 minutes (Part A, installation, is the variable; 15–25 minutes of it)<br />
+<strong>Stakeholder request:</strong> Dana Whitfield, CEO, asks: "Before the team builds anything fancy, show me how much we have sold since 2022 and how it has moved year by year."<br />
+<strong>You will build:</strong> a workbook with a text table showing total revenue, a yearly bar chart with labels, and a sheet that shows the difference between a discrete and a continuous date.<br />
+<strong>Start from:</strong> nothing. This is the first lab.<br />
+<strong>Save as:</strong> <code>Meridian-L1-M01.twbx</code> (Tableau Public: save to your profile as "Meridian L1 M01" and hide it)</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>shared-data/data/L1-core/sales_all.csv</code> (169,502 rows, 13 columns). Copy it to a folder you will keep for the whole course, for example <code>Documents/Meridian/data/</code>.</li>
+<li>Software: Tableau Desktop 2025.x (14-day trial or Creator licence) <strong>or</strong> Tableau Public 2025.x (free). Steps are written for Desktop. Where Public behaves differently you will see a line starting <strong>Tableau Public:</strong>.</li>
+<li>Field names: this lab uses the raw CSV column headers exactly as they arrive (<code>OrderDate</code>, <code>LineTotal</code>, <code>StoreID</code>). Module 2 renames every field with spaces (<code>Order Date</code>, <code>Line Total</code>, <code>Store ID</code>) and all later labs use those names.</li>
+<li>Concepts from the lecture this lab exercises: the Start page and Text file connector (slide "The Start page"); the Data Source page and type icons; the worksheet layout: Data pane, Columns/Rows shelves, Marks card, toolbar, sheet tabs, status bar; the Marks card's Text/Label property; discrete (blue) vs continuous (green) date pills; .twb vs .twbx.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>There is no previous file. You only need <code>sales_all.csv</code> and an installed copy of Tableau.</p>
+<hr />
+<h2 id="part-a-install-tableau-1525-min">Part A: Install Tableau (≈15–25 min)</h2>
+<p>Choose <strong>one</strong> of the two options. Both are fine for the whole of Level 1.</p>
+<h3 id="option-1-tableau-public-free-recommended-if-you-have-no-licence">Option 1: Tableau Public (free, recommended if you have no licence)</h3>
+<ol>
+<li>In a browser go to <strong>public.tableau.com</strong> and click <strong>Sign Up</strong> (top right). Create a free account with your email; you will need it to save your work.</li>
+<li>Still on public.tableau.com, open the <strong>Create</strong> menu (top navigation) and choose <strong>Download Tableau Public</strong> (the page may also show the download as a button under "Tableau Public app"). Pick the Windows or Mac installer.</li>
+<li><strong>Windows:</strong> run the downloaded <code>.exe</code>, accept the licence, keep the default install location and click <strong>Install</strong>. Windows 10 or 11, 64-bit, is required.<br />
+<strong>Mac:</strong> open the downloaded <code>.dmg</code>, double-click the installer package, and follow the prompts. Recent macOS versions are supported, including Apple silicon.</li>
+<li>Launch <strong>Tableau Public</strong>. You will see the Start page. In the <strong>Connect</strong> pane on the left you should see <strong>To a File</strong> with Microsoft Excel, Text file, JSON file and others, and a short list of web sources such as Google Sheets. There is no "To a Server" list; that is expected.</li>
+</ol>
+<h3 id="option-2-tableau-desktop-trial-14-days-or-creator-licence">Option 2: Tableau Desktop trial (14 days) or Creator licence</h3>
+<ol>
+<li>In a browser go to <strong>tableau.com/products/trial</strong>, fill in the form (name, work or personal email) and download the installer for Windows or Mac.</li>
+<li><strong>Windows:</strong> run the <code>.exe</code> and accept the defaults. <strong>Mac:</strong> open the <code>.dmg</code> and run the installer.</li>
+<li>Launch <strong>Tableau Desktop</strong>. On first run, choose <strong>Start trial now</strong> (or <strong>Activate</strong> if you have a product key or a Tableau Cloud login that includes a Creator licence). Sign in with the email you used for the trial.</li>
+<li>You will see the Start page with the <strong>Connect</strong> pane on the left, divided into <strong>Search for Data</strong>, <strong>To a File</strong>, <strong>To a Server</strong> and <strong>Saved Data Sources</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Start page with the Connect pane on the left, the Open area in the centre and Discover on the right.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> Tableau opens to the Start page and <strong>Connect → To a File</strong> lists <strong>Text file</strong>. In Tableau Desktop, <strong>Help → About Tableau</strong> shows version 2025.x (Tableau Public: the same menu shows "Tableau Public" and a 2025.x version). If the Start page does not appear, click the Tableau logo in the top-left corner.</p>
+</blockquote>
+<hr />
+<h2 id="part-b-connect-to-the-sales-file-10-min">Part B: Connect to the sales file (≈10 min)</h2>
+<ol start="5">
+<li>On the Start page, click <strong>Connect → To a File → Text file</strong>.</li>
+<li>Browse to your copy of <code>sales_all.csv</code> and click <strong>Open</strong>. Tableau switches to the <strong>Data Source page</strong>.</li>
+<li>Look at the page from top to bottom. On the left, under <strong>Connections</strong>, you see <code>sales_all</code> and below it a <strong>Files</strong> list showing the other files in the same folder. On the canvas at the top, one table, <code>sales_all.csv</code>. At the top right, <strong>Live</strong> is selected and <strong>Filters</strong> shows 0. At the bottom, the <strong>data grid</strong> shows the first rows.</li>
+<li>Read the data-type icons above each column name in the grid. You want:<ul>
+<li><strong>OrderDate</strong> and <strong>ShipDate</strong>: a calendar icon (Date).</li>
+<li><strong>Quantity</strong>, <strong>ProductID</strong>: a <code>#</code> icon (Number, whole).</li>
+<li><strong>UnitPrice</strong>, <strong>Discount</strong>, <strong>LineTotal</strong>, <strong>LineCost</strong>: a <code>#</code> icon (Number, decimal).</li>
+<li><strong>OrderID</strong>, <strong>OrderLineID</strong>, <strong>CustomerID</strong>, <strong>StoreID</strong>, <strong>PromoCode</strong>: <code>Abc</code> (String).</li>
+</ul>
+</li>
+<li>If any icon is wrong (most often <code>Abc</code> on LineTotal or on OrderDate because of regional settings), click the icon and choose the correct type from the menu: <strong>Date</strong> for the dates, <strong>Number (decimal)</strong> for the money columns.</li>
+<li>Leave <strong>Live</strong> selected. (Tableau Public will create an extract automatically when you save; that is expected and you do not need to do anything.)</li>
+<li>At the bottom of the window, click the <strong>Sheet 1</strong> tab (or the orange "Go to Worksheet" prompt). You are now on a worksheet.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Data Source page with sales_all.csv on the canvas and the data grid showing a calendar icon over OrderDate and # icons over the money columns.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> On the worksheet, the <strong>Data pane</strong> on the left lists the fields of <code>sales_all</code>. Above the thin horizontal line you see dimensions including <strong>OrderDate</strong>, <strong>ShipDate</strong>, <strong>StoreID</strong>, <strong>CustomerID</strong>, <strong>PromoCode</strong>; below the line you see measures including <strong>LineTotal</strong>, <strong>LineCost</strong>, <strong>Quantity</strong>, <strong>UnitPrice</strong>, <strong>Discount</strong>, plus Tableau's own <strong>sales_all.csv (Count)</strong>. <strong>ProductID</strong> will appear as a measure because it is numeric; that is normal, and Module 2 fixes it when it tidies the data source.</p>
+</blockquote>
+<hr />
+<h2 id="part-c-total-revenue-in-a-text-table-10-min">Part C: Total revenue in a text table (≈10 min)</h2>
+<ol start="12">
+<li>In the <strong>Data pane</strong>, drag <strong>LineTotal</strong> and drop it on the <strong>Text</strong> button of the <strong>Marks card</strong> (the button labelled <strong>Text</strong> with an "Abc"-style icon; the Marks card sits to the left of the view, under the Pages and Filters shelves). A single number appears in the view and the pill on the Marks card reads <strong>SUM(LineTotal)</strong>.</li>
+<li>Read the <strong>status bar</strong> in the bottom-left corner. It should say <strong>1 mark</strong> and show <strong>SUM(LineTotal)</strong> rounded to the nearest whole number, 50,613,220.</li>
+<li>The number in the view is shown in Tableau's <strong>Automatic</strong> format, which rounds. To see the cents, set a default format on the field so that every sheet in the workbook inherits it: in the <strong>Data pane</strong>, right-click <strong>LineTotal → Default Properties → Number Format…</strong>, choose <strong>Currency (Standard)</strong> and click <strong>OK</strong>.</li>
+<li>The view now reads <strong>$50,613,219.96</strong>.</li>
+<li>Rename the sheet: double-click the <strong>Sheet 1</strong> tab at the bottom and type <code>Total Revenue</code>, then press Enter. The sheet title at the top of the view updates to match.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a worksheet with SUM(LineTotal) on the Text property of the Marks card and the single value $50,613,219.96 in the view; status bar reads 1 mark.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> The text table reads <strong>$50,613,219.96</strong>. Method: SUM of LineTotal over all 169,502 rows, no filters. If you see a different number, go back to the Data Source page and check that LineTotal is a decimal number, not a string, and that the Filters count at the top right is still 0.</p>
+</blockquote>
+<hr />
+<h2 id="part-d-revenue-by-year-as-a-bar-chart-15-min">Part D: Revenue by year as a bar chart (≈15 min)</h2>
+<ol start="17">
+<li>Create a new sheet: click the <strong>New Worksheet</strong> button at the bottom (the first of the three small icons to the right of the sheet tabs; it shows a sheet with a plus sign). You can also use <strong>Worksheet → New Worksheet</strong>.</li>
+<li>Drag <strong>OrderDate</strong> from the Data pane to the <strong>Columns</strong> shelf. The pill reads <strong>YEAR(OrderDate)</strong> and is <strong>blue</strong>: a discrete date. Five column headers appear: 2022, 2023, 2024, 2025, 2026.</li>
+<li>Drag <strong>LineTotal</strong> to the <strong>Rows</strong> shelf. The pill reads <strong>SUM(LineTotal)</strong> and is <strong>green</strong>. The <strong>Marks card</strong> type is <strong>Automatic</strong> and Tableau draws <strong>five vertical bars</strong>.</li>
+<li>Turn on labels: on the toolbar click <strong>Show Mark Labels</strong> (the "T" icon), or on the Marks card click <strong>Label</strong> and tick <strong>Show mark labels</strong>. Because you set a default number format in Part C, the labels show dollars and cents.</li>
+<li>Read the five labels and compare them with the table below.</li>
+<li>If the labels are cut off, use the <strong>Fit</strong> dropdown on the toolbar (it reads <strong>Standard</strong>) and choose <strong>Entire View</strong>.</li>
+<li>Rename the sheet <code>Revenue by Year</code>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>SUM(LineTotal)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>$8,207,620.96</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>$9,366,952.25</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>$10,465,846.94</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>$11,815,659.61</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>$10,757,140.20 (January to October only)</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: five labelled bars rising from 2022 to 2025 then a shorter 2026 bar; the Columns shelf holds the blue YEAR(OrderDate) pill and the Rows shelf the green SUM(LineTotal) pill.</em></p>
+<p>✅ <strong>Checkpoint D:</strong> The status bar reads <strong>5 marks</strong>, and the 2025 bar is labelled <strong>$11,815,659.61</strong>. Method: SUM of LineTotal grouped by YEAR(OrderDate). The 2026 bar is lower than 2025 because the data ends on 31 October 2026, not because sales fell; Dana will ask, so be ready to say so.</p>
+</blockquote>
+<hr />
+<h2 id="part-e-discrete-vs-continuous-dates-10-min">Part E: Discrete vs continuous dates (≈10 min)</h2>
+<ol start="24">
+<li>Duplicate the sheet so you keep the bar chart: right-click the <strong>Revenue by Year</strong> tab → <strong>Duplicate</strong>. Rename the copy <code>Discrete vs Continuous</code>.</li>
+<li>On the <strong>Columns</strong> shelf, right-click the blue <strong>YEAR(OrderDate)</strong> pill. The menu lists date parts twice: an upper group (Year, Quarter, Month, Day, with a <code>#</code> of values) and, below a separator, a lower group (Year, Quarter, Month, Week Number, Day, with calendar-style icons). The upper group is <strong>discrete</strong>; the lower group is <strong>continuous</strong>.</li>
+<li>Choose <strong>Year</strong> from the <strong>lower</strong> (continuous) group. Watch three things change at once: the pill turns <strong>green</strong>; the five headers become a single <strong>axis</strong> labelled OrderDate with year tick marks; and the <strong>Marks card</strong> type, still <strong>Automatic</strong>, now draws a <strong>line</strong> instead of bars.</li>
+<li>Hover over a point on the line. The tooltip shows the year and the same SUM(LineTotal) value as the bar it replaced. The numbers did not change; only how Tableau draws them.</li>
+<li>Force bars on a continuous axis to see the difference between mark type and pill type: on the Marks card, change the type dropdown from <strong>Automatic</strong> to <strong>Bar</strong>. Thin bars appear at the year positions on the axis. Set it back to <strong>Automatic</strong>.</li>
+<li>Now switch back: right-click the green pill → <strong>Year</strong> from the <strong>upper</strong> (discrete) group. The pill turns blue, headers return, bars return.</li>
+<li>Finish with the pill set to the <strong>continuous</strong> Year (green, line chart), so the sheet shows the alternative Dana did not get. Leave the <code>Revenue by Year</code> sheet as bars.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the same five yearly values drawn as a line over a continuous OrderDate axis, green pill on Columns.</em></p>
+<p>✅ <strong>Checkpoint E:</strong> With the pill green, the status bar still reads <strong>5 marks</strong> and hovering the 2025 point shows <strong>$11,815,659.61</strong>. Blue pill = headers and bars; green pill = axis and a line. Same five numbers.</p>
+</blockquote>
+<hr />
+<h2 id="part-f-save-the-workbook-5-min">Part F: Save the workbook (≈5 min)</h2>
+<h3 id="tableau-desktop">Tableau Desktop</h3>
+<ol start="31">
+<li><strong>File → Save As…</strong>. In the dialog, change <strong>Save as type</strong> (Windows) or the file format dropdown (Mac) from *<em>Tableau Workbook (<em>.twb)</em></em> to <strong>Tableau Packaged Workbook (*.twbx)</strong>.</li>
+<li>Name the file <code>Meridian-L1-M01</code> and save it in your Meridian folder. The result is <code>Meridian-L1-M01.twbx</code>, roughly 15 MB, because the CSV is packaged inside.</li>
+<li>Confirm the title bar now shows <code>Meridian-L1-M01</code>.</li>
+</ol>
+<h3 id="tableau-public">Tableau Public</h3>
+<ol start="31">
+<li><strong>File → Save to Tableau Public As…</strong>. Sign in with your Tableau Public account when prompted.</li>
+<li>Name the workbook <code>Meridian L1 M01</code> and click <strong>Save</strong>. Tableau Public converts the connection to an extract and uploads the workbook; the viz then opens in your browser.</li>
+<li>In the browser, hide the viz so it does not appear in your public gallery: open the viz's settings (the toggle labelled <strong>Show Viz on Profile</strong>, reached from the viz page's edit or settings controls) and turn it <strong>off</strong>. The viz remains reachable by its link and in your <strong>My Profile</strong> page when you are signed in, which is all the next lab needs.</li>
+<li>Optional, recommended: with the viz open in the browser, use the <strong>Download</strong> button and choose <strong>Tableau Workbook</strong> to keep a local <code>.twbx</code> copy as well.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> Desktop: a file <code>Meridian-L1-M01.twbx</code> exists and is several megabytes, not a few kilobytes (a few kilobytes means you saved a <code>.twb</code>). Public: "Meridian L1 M01" appears under <strong>My Profile</strong> when signed in and is marked hidden. Close Tableau, reopen the file (Desktop) or open the viz and choose <strong>Edit</strong> (Public), and confirm all three sheets are there.</p>
+</blockquote>
+<hr />
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Saved: <code>Meridian-L1-M01.twbx</code> (or the hidden Public viz "Meridian L1 M01").</li>
+<li>What you built: a <code>Total Revenue</code> text table ($50,613,219.96); a <code>Revenue by Year</code> labelled bar chart with five bars; a <code>Discrete vs Continuous</code> sheet that shows the same values as a line on a time axis.</li>
+<li>What's next: Module 2 opens this workbook, builds the <strong>Meridian Sales</strong> data source (a wildcard union of the 58 files in <code>sales_monthly/</code> related to the Products, Stores, Customers and Dates tables), renames every field with spaces, creates an extract, and then removes the three sheets and the <code>sales_all</code> data source you built here. Everything from Module 3 onward uses Meridian Sales.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Show the five yearly values as a text table instead of bars.</strong> — <em>Answer:</em> On a new sheet, drag OrderDate to Columns (discrete YEAR) and LineTotal to the <strong>Text</strong> property of the Marks card. You get one row of five numbers. Or, on the bar sheet, change the Marks card type to <strong>Text</strong>. Either way the status bar reads 5 marks and the values match the Part D table.</li>
+<li><strong>Swap the axes so the years run down the left side.</strong> — <em>Answer:</em> On the <code>Revenue by Year</code> sheet, click <strong>Swap Rows and Columns</strong> on the toolbar (or press Ctrl+W on Windows, Cmd+W on Mac). YEAR(OrderDate) moves to Rows, SUM(LineTotal) to Columns, and the bars become horizontal. Undo to restore.</li>
+<li><strong>Find how many order lines there are without any calculation.</strong> — <em>Answer:</em> Drag <strong>sales_all.csv (Count)</strong> from the bottom of the Data pane to the Text property on a new sheet. It reads <strong>169,502</strong>, one per row in the file. In Module 4 you learn COUNT and COUNTD properly; COUNTD(CustomerID) will give 22,726.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LineTotal shows as <code>Abc</code> and dragging it to Text gives a list of values, not a sum</td>
+<td>Regional settings use a comma as the decimal separator, so Tableau read the column as text</td>
+<td>On the Data Source page click the <code>Abc</code> icon over LineTotal → <strong>Number (decimal)</strong>. If it still fails, right-click the connection → <strong>Text File Properties</strong> and set the locale to English (United States)</td>
+</tr>
+<tr>
+<td>OrderDate shows as <code>Abc</code> and dropping it on Columns lists every date</td>
+<td>Date not recognised</td>
+<td>Data Source page: click the icon over OrderDate → <strong>Date</strong></td>
+</tr>
+<tr>
+<td>The text table shows <code>50,613,220</code> with no cents</td>
+<td>Automatic number format rounds</td>
+<td>Data pane: right-click LineTotal → <strong>Default Properties → Number Format → Currency (Standard)</strong></td>
+</tr>
+<tr>
+<td>Dropping OrderDate on Columns gave a line, not bars</td>
+<td>The pill is green (continuous)</td>
+<td>Right-click the pill → choose <strong>Year</strong> from the upper, discrete group; the pill turns blue</td>
+</tr>
+<tr>
+<td>Tableau Public: no "Save As" menu item, cannot save to disk</td>
+<td>Tableau Public only saves to your profile</td>
+<td>Use <strong>File → Save to Tableau Public As…</strong>, then download the <code>.twbx</code> from the browser if you want a local copy</td>
+</tr>
+<tr>
+<td>Saved file is only a few KB</td>
+<td>You saved a <code>.twb</code>, which does not include the data</td>
+<td><strong>File → Save As…</strong> again and choose *<em>Tableau Packaged Workbook (<em>.twbx)</em></em></td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>No calculated fields are created in this lab. Field placements, in order:</p>
+<pre class="highlight"><code class="language-text">Sheet "Total Revenue":        Marks card Text  = SUM(LineTotal)
+                              LineTotal default number format = Currency (Standard)
+Sheet "Revenue by Year":      Columns = YEAR(OrderDate) [discrete, blue]
+                              Rows    = SUM(LineTotal)  [continuous, green]
+                              Marks   = Automatic (Bar), Show mark labels on
+Sheet "Discrete vs Continuous": Columns = YEAR(OrderDate) [continuous, green]
+                              Rows    = SUM(LineTotal)
+                              Marks   = Automatic (Line)</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Start page shows Connect → To a File → Text file; version 2025.x</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Data pane lists dimensions above the line (OrderDate, StoreID, ...) and measures below (LineTotal, Quantity, ...)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Text table = <strong>$50,613,219.96</strong>; status bar 1 mark</td>
+</tr>
+<tr>
+<td>D</td>
+<td>5 marks; 2022 $8,207,620.96 · 2023 $9,366,952.25 · 2024 $10,465,846.94 · 2025 $11,815,659.61 · 2026 $10,757,140.20</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Same five values as a line on a continuous axis; still 5 marks</td>
+</tr>
+<tr>
+<td>F</td>
+<td><code>Meridian-L1-M01.twbx</code> several MB (Desktop) or hidden viz "Meridian L1 M01" on your profile (Public)</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><span></span><a class="pn next" href="../module-02-connecting/index.html">L1 · 02 Connecting to data →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

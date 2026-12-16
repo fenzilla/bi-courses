@@ -1,0 +1,1500 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solution walkthrough: Level 2 capstone — Meridian Executive Analytics · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li class="current"><a href="index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 12</a> / Solution walkthrough</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="project-brief.html">Project brief</a><a href="rubric.html">Rubric</a><a href="solution-walkthrough.html" class="on">Solution walkthrough</a><a href="practice-exam.html">Practice exam</a><a href="module-12-capstone-slides.pptx" download>Slides ⬇</a></nav><h1 id="capstone-solution-walkthrough-meridian-executive-analytics">Capstone solution walkthrough: Meridian Executive Analytics</h1>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 12 (capstone)<br />
+<strong>Audience:</strong> instructors and graders; students only after submission<br />
+<strong>Reference file:</strong> <code>Meridian-L2-Capstone.pbip</code> as described below (one good answer, not the only one)</p>
+<p>Seven parts: (1) the model, (2) every required measure with DAX and expected values, (3) calculation group, visual calculations and parameters, (4) the five pages visual by visual, (5) security and the RLS test matrix, (6) performance and lifecycle checks, (7) the six findings, then (8) the 20-minute grading walkthrough mapped to <code>rubric.md</code>.</p>
+<p><strong>Where the numbers come from.</strong> Values marked <em>REF</em> are quoted from <code>shared-data/REFERENCE_NUMBERS.md</code> (grand totals, by-year, by-category, Level 2 facts, time-intelligence checkpoints, inventory, regional managers, and the appendix of author-computed values: AOV by year, January–October 2025, Discount Amount, promo-line share, 2025 revenue by region, Tampa 2025). Everything else is marked <em>computed</em> and was produced with pandas over <code>shared-data/data/L1-core/sales_all.csv</code>, <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code> and <code>shared-data/data/L2-analyst/returns.csv</code>, <code>targets_monthly.csv</code>, <code>inventory_snapshots.csv</code>, <code>employees.csv</code>, joined on ProductID / StoreID / CustomerID / OrderLineID. Conventions: Revenue = SUM(LineTotal); Cost = SUM(LineCost); Refunds = SUM(RefundAmount) <strong>by ReturnDate</strong>; Net Revenue = Revenue − Refunds; Return Rate = returns ÷ order lines; a year filter on Returns uses ReturnDate (12,937 returns match 12,937 Sales lines exactly, but by <em>order</em> year refunds would be 2025 = $638,798.82 instead of $635,939.99, which is the usual reason a student's returns-by-year differs); a "to date" target is a target month on or before the last sales date (2026-10-31); inventory closing balance = the snapshot on the last date in the filter context that has inventory rows.</p>
+<hr />
+<h2 id="part-1-the-model">Part 1: The model</h2>
+<h3 id="11-tables">1.1 Tables</h3>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Rows</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td>169,502</td>
+<td>Fact, order line</td>
+<td><code>Was Returned</code> and <code>Discount Band</code> columns from Module 8 allowed (and <code>Category</code> from Module 3). Hidden: ProductID, StoreID, CustomerID. OrderID and OrderLineID visible (needed for DISTINCTCOUNT and the <code>Was Returned</code> LOOKUPVALUE); a student who took Module 9's Option 2 has no <code>Sales[OrderLineID]</code>, which is fine</td>
+</tr>
+<tr>
+<td>Returns</td>
+<td>12,937</td>
+<td>Fact, return</td>
+<td>Hidden: ProductID, StoreID, CustomerID, OrderLineID. Visible: Reason, Condition, ReturnQuantity, RefundAmount</td>
+</tr>
+<tr>
+<td>Targets</td>
+<td>16,800</td>
+<td>Fact, store × category × month</td>
+<td>40 stores × 7 categories × 60 months (Jan 2022–Dec 2026). Hidden: StoreID, Category (the text key), Year, Month</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>147,320</td>
+<td>Fact, store × product × month-end</td>
+<td>58 snapshots × 2,540 store-product rows. Hidden: StoreID, ProductID</td>
+</tr>
+<tr>
+<td>Products</td>
+<td>343</td>
+<td>Dimension</td>
+<td></td>
+</tr>
+<tr>
+<td>Category</td>
+<td>7</td>
+<td>Dimension (bridge)</td>
+<td><code>Category = DISTINCT ( Products[Category] )</code></td>
+</tr>
+<tr>
+<td>Stores</td>
+<td>40</td>
+<td>Dimension</td>
+<td>Region has 5 values incl. Online; RLS filter lives here</td>
+</tr>
+<tr>
+<td>Customers</td>
+<td>24,000</td>
+<td>Dimension</td>
+<td></td>
+</tr>
+<tr>
+<td>Employees</td>
+<td>255</td>
+<td>Dimension, parent-child</td>
+<td>Dana and Marcus have blank StoreID and Region "All"</td>
+</tr>
+<tr>
+<td>Dates</td>
+<td>1,826</td>
+<td>Dimension, <strong>marked as date table</strong></td>
+<td>CALENDAR 2022-01-01 → 2026-12-31; Year, Quarter, MonthNumber, MonthName (sorted), YearMonth, FiscalYear (Oct start: FY2026 = Oct 2025–Sep 2026), FiscalQuarter</td>
+</tr>
+<tr>
+<td>Security Region Access</td>
+<td>7</td>
+<td>Security lookup, <strong>hidden</strong>, unrelated (Module 10)</td>
+<td>Email, Region</td>
+</tr>
+<tr>
+<td><code>_Measures</code></td>
+<td>0</td>
+<td>Measure home</td>
+<td></td>
+</tr>
+<tr>
+<td>Time Calculations</td>
+<td>6 items</td>
+<td>Calculation group (Module 7)</td>
+<td>Current, PY, YoY %, YTD, Rolling 12M, FYTD</td>
+</tr>
+<tr>
+<td>Measure Selector</td>
+<td>6</td>
+<td>Field parameter (Module 7, extended with Net Revenue)</td>
+<td>hidden</td>
+</tr>
+<tr>
+<td>Dimension Selector</td>
+<td>4</td>
+<td>Field parameter (Module 7)</td>
+<td>hidden; optional</td>
+</tr>
+<tr>
+<td>Region Selector</td>
+<td>5</td>
+<td>Disconnected TREATAS selector (Module 7)</td>
+<td>hidden; optional</td>
+</tr>
+<tr>
+<td>Discount Scenario</td>
+<td>31</td>
+<td>What-if parameter (Module 7)</td>
+<td>0.00–0.30 step 0.01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-relationships-diagram-description">1.2 Relationships (diagram description)</h3>
+<p>Picture Dates at the top centre, the four facts in a row beneath it, and the other dimensions along the bottom. Every arrow points from the "one" side into a fact; nothing points back.</p>
+<table>
+<thead>
+<tr>
+<th>From (many)</th>
+<th>To (one)</th>
+<th>Active</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales[OrderDate]</td>
+<td>Dates[Date]</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>Sales[ShipDate]</td>
+<td>Dates[Date]</td>
+<td><strong>No</strong></td>
+<td><code>USERELATIONSHIP</code> only</td>
+</tr>
+<tr>
+<td>Sales[ProductID]</td>
+<td>Products[ProductID]</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>Sales[StoreID]</td>
+<td>Stores[StoreID]</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>Sales[CustomerID]</td>
+<td>Customers[CustomerID]</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>Returns[ReturnDate]</td>
+<td>Dates[Date]</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>Returns[ProductID] / [StoreID] / [CustomerID]</td>
+<td>Products / Stores / Customers</td>
+<td>Yes</td>
+<td>Returns relates only to dimensions (Module 1); there is <strong>no</strong> Returns → Sales relationship. Module 8's <code>Sales[Was Returned]</code> matches on OrderLineID with LOOKUPVALUE instead</td>
+</tr>
+<tr>
+<td>Targets[TargetDate]</td>
+<td>Dates[Date]</td>
+<td>Yes</td>
+<td>First of month</td>
+</tr>
+<tr>
+<td>Targets[StoreID]</td>
+<td>Stores[StoreID]</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>Targets[Category]</td>
+<td>Category[Category]</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>Products[Category]</td>
+<td>Category[Category]</td>
+<td>Yes</td>
+<td>Products is the <em>many</em> side of this one</td>
+</tr>
+<tr>
+<td>Inventory[SnapshotDate]</td>
+<td>Dates[Date]</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>Inventory[StoreID] / [ProductID]</td>
+<td>Stores / Products</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>Employees[StoreID]</td>
+<td>Stores[StoreID]</td>
+<td>Yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Why Category: Targets is set per category, not per product, so it cannot relate to Products (a many-to-many). The Category table sits above both: a Category slicer filters Products (and so Sales, Returns, Inventory) and Targets at the same time, with single-direction relationships everywhere. A Products[Subcategory] slicer still cannot filter Targets, which is correct: there is no target at that grain.</p>
+<p>Bidirectional count: <strong>0</strong>. Model check: unfiltered cards read Total Revenue <strong>$50,613,219.96</strong>, Return Count <strong>12,937</strong>, Target Revenue <strong>$57,267,737.00</strong>, Units On Hand <strong>134,219</strong>.</p>
+<h2 id="part-2-the-measures">Part 2: The measures</h2>
+<p>All in <code>_Measures</code>. Formats in the table after each group.</p>
+<h3 id="21-base-level-1-carry-over">2.1 Base (Level 1 carry-over)</h3>
+<pre class="highlight"><code class="language-dax">Total Revenue = SUM ( Sales[LineTotal] )
+Total Cost = SUM ( Sales[LineCost] )
+Gross Margin = [Total Revenue] - [Total Cost]
+Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
+Units Sold = SUM ( Sales[Quantity] )
+Order Count = DISTINCTCOUNT ( Sales[OrderID] )
+Customer Count = DISTINCTCOUNT ( Sales[CustomerID] )</code></pre>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Format</th>
+<th>Unfiltered</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Revenue</td>
+<td>Currency 2 dp</td>
+<td>$50,613,219.96</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Total Cost</td>
+<td>Currency 2 dp</td>
+<td>$27,320,441.90</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Gross Margin</td>
+<td>Currency 2 dp</td>
+<td>$23,292,778.06</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Margin %</td>
+<td>Percent 2 dp</td>
+<td>46.02% (2022 45.92 · 2023 45.93 · 2024 46.01 · 2025 46.09 · 2026 46.11)</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Units Sold</td>
+<td>Whole</td>
+<td>210,224</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Order Count</td>
+<td>Whole</td>
+<td>108,695</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Customer Count</td>
+<td>Whole</td>
+<td>22,726 (2025: 15,233; 2026: 14,276)</td>
+<td>REF / computed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-returns">2.2 Returns</h3>
+<pre class="highlight"><code class="language-dax">Refund Amount = SUM ( Returns[RefundAmount] )
+
+Return Count = COUNTROWS ( Returns )
+
+Net Revenue = [Total Revenue] - [Refund Amount]
+
+Return Rate = DIVIDE ( [Return Count], COUNTROWS ( Sales ) )
+
+Refund % of Revenue = DIVIDE ( [Refund Amount], [Total Revenue] )
+
+Net Margin % = DIVIDE ( [Net Revenue] - [Total Cost], [Total Revenue] )</code></pre>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Format</th>
+<th>Unfiltered</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Refund Amount</td>
+<td>Currency 2 dp</td>
+<td>$2,828,135.51</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Return Count</td>
+<td>Whole</td>
+<td>12,937</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Net Revenue</td>
+<td>Currency 2 dp</td>
+<td><strong>$47,785,084.45</strong></td>
+<td>computed (50,613,219.96 − 2,828,135.51)</td>
+</tr>
+<tr>
+<td>Return Rate</td>
+<td>Percent 2 dp</td>
+<td>7.63%</td>
+<td>REF (12,937 / 169,502)</td>
+</tr>
+<tr>
+<td>Refund % of Revenue</td>
+<td>Percent 2 dp</td>
+<td>5.59%</td>
+<td>computed (2,828,135.51 / 50,613,219.96 = 5.5877%)</td>
+</tr>
+<tr>
+<td>Net Margin %</td>
+<td>Percent 2 dp</td>
+<td>40.43%</td>
+<td>computed ((50,613,219.96 − 27,320,441.90 − 2,828,135.51) / 50,613,219.96)</td>
+</tr>
+</tbody>
+</table>
+<p>By year (<em>computed</em>; refunds by ReturnDate):</p>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Revenue</th>
+<th>Refunds</th>
+<th>Net Revenue</th>
+<th>Refund %</th>
+<th>Returns</th>
+<th>Return Rate</th>
+<th>Net Margin %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>8,207,620.96</td>
+<td>454,291.29</td>
+<td>7,753,329.67</td>
+<td>5.53</td>
+<td>1,991</td>
+<td>7.13</td>
+<td>40.39</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>9,366,952.25</td>
+<td>538,377.38</td>
+<td>8,828,574.87</td>
+<td>5.75</td>
+<td>2,466</td>
+<td>7.72</td>
+<td>40.18</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>10,465,846.94</td>
+<td>601,624.34</td>
+<td>9,864,222.60</td>
+<td>5.75</td>
+<td>2,758</td>
+<td>7.71</td>
+<td>40.26</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>11,815,659.61</td>
+<td>635,939.99</td>
+<td>11,179,719.62</td>
+<td>5.38</td>
+<td>2,982</td>
+<td>7.51</td>
+<td>40.70</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>10,757,140.20</td>
+<td>597,902.51</td>
+<td>10,159,237.69</td>
+<td>5.56</td>
+<td>2,740</td>
+<td>8.01</td>
+<td>40.56</td>
+</tr>
+</tbody>
+</table>
+<p>By category (all years): Return Rate and Refund % are in REF ("Returns by category"). Net Margin % (<em>computed</em>): Climbing 44.24 · Water Sports 43.13 · Accessories 41.27 · Camping 40.31 · Hiking 40.25 · <strong>Apparel 33.66 · Footwear 32.16</strong>. Return reasons (<em>computed</em>): Wrong size 4,499 (34.78%) · Changed mind 2,589 · Defective 2,587 · Not as described 1,529 · Arrived late 1,066 · Duplicate order 667. Condition: Resellable 7,743 ($1,702,057.42) · Open Box 3,250 ($699,695.60) · Damaged 1,944 ($426,382.49). Online vs store return rate: 7.60% vs 7.65% (no channel effect).</p>
+<p>Common error: <code>Return Rate = DIVIDE ( [Return Count], [Order Count] )</code> gives 11.90%; the brief defines the rate per order line.</p>
+<h3 id="23-targets">2.3 Targets</h3>
+<pre class="highlight"><code class="language-dax">Target Revenue = SUM ( Targets[TargetRevenue] )
+
+Attainment % = DIVIDE ( [Total Revenue], [Target Revenue] )
+
+Target Revenue To Date =
+VAR LastSale =
+    CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS () )
+RETURN
+    CALCULATE ( [Target Revenue], KEEPFILTERS ( Dates[Date] &lt;= LastSale ) )
+
+Attainment % To Date = DIVIDE ( [Total Revenue], [Target Revenue To Date] )</code></pre>
+<p><code>REMOVEFILTERS ()</code> finds the last sales date in the whole model (2026-10-31) regardless of the visual's year or region; <code>KEEPFILTERS</code> then intersects "months up to that date" with whatever period the visual already shows. For 2022–2025 the two Attainment measures agree; for 2026 they differ, which is the point of Marcus's first question. Targets relate on TargetDate = first of month, so October 2026 (2026-10-01) is included and November is not.</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Format</th>
+<th>Unfiltered</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target Revenue</td>
+<td>Currency 0 dp</td>
+<td>$57,267,737.00</td>
+<td>computed (REF by-year table sums to this)</td>
+</tr>
+<tr>
+<td>Attainment %</td>
+<td>Percent 2 dp</td>
+<td>88.38%</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Target Revenue To Date</td>
+<td>Currency 0 dp</td>
+<td>$55,455,937.00</td>
+<td>computed (targets Jan 2022–Oct 2026)</td>
+</tr>
+<tr>
+<td>Attainment % To Date</td>
+<td>Percent 2 dp</td>
+<td>91.27%</td>
+<td>computed</td>
+</tr>
+</tbody>
+</table>
+<p>By year (REF for Attainment %; To Date <em>computed</em>): 2022 86.97% · 2023 88.85% · 2024 91.36% · 2025 93.93% · 2026 <strong>81.17%</strong> naive vs <strong>94.03%</strong> to date ($10,757,140.20 / $11,440,687.00). 2026 attainment by month (<em>computed</em>): Jan 88.46 · Feb 89.06 · Mar 94.22 · Apr 98.18 · May 96.93 · Jun 91.95 · Jul 93.79 · Aug 95.20 · Sep 93.23 · Oct 95.49.</p>
+<p>2025 by region (<em>computed</em>): Online 96.54% ($5,393,310.76 / $5,586,732) · West 93.65% · Central 93.10% · Mountain 92.69% · East 89.10%. 2025 by category: Apparel 94.90 · Hiking 94.58 · Water Sports 94.18 · Footwear 93.93 · Climbing 93.35 · Accessories 93.31 · Camping 92.85. 2025 by store: best Salt Lake City 97.53%, Minneapolis 97.04%, San Diego 96.92%; worst Portland ME (S038) <strong>54.17%</strong> ($100,981.11 vs $186,416: it opened 19 June 2025 but carries a full-year target), Boston 87.29%, Tampa 88.89%. <strong>No store reached 100% in 2025.</strong> 2026 to date by region: Online 95.03 · Central 93.16 · West 93.14 · East 93.08 · Mountain 92.86.</p>
+<h3 id="24-time-intelligence">2.4 Time intelligence</h3>
+<pre class="highlight"><code class="language-dax">Revenue PY =
+CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+
+Revenue YoY % =
+DIVIDE ( [Total Revenue] - [Revenue PY], [Revenue PY] )
+
+Revenue YTD = TOTALYTD ( [Total Revenue], Dates[Date] )
+
+Revenue FYTD = TOTALYTD ( [Total Revenue], Dates[Date], "9/30" )
+
+Revenue Rolling 12M =
+CALCULATE (
+    [Total Revenue],
+    DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH )
+)
+
+Revenue PY (to date) =
+VAR LastSale =
+    CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS () )
+VAR LastSalePY =
+    DATE ( YEAR ( LastSale ) - 1, MONTH ( LastSale ), DAY ( LastSale ) )
+VAR PYDates = SAMEPERIODLASTYEAR ( Dates[Date] )
+RETURN
+    CALCULATE ( [Total Revenue], FILTER ( PYDates, Dates[Date] &lt;= LastSalePY ) )
+
+Revenue YoY % (to date) =
+DIVIDE ( [Total Revenue] - [Revenue PY (to date)], [Revenue PY (to date)] )</code></pre>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Context</th>
+<th>Expected</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue PY</td>
+<td>Year = 2026</td>
+<td>$11,815,659.61 (all of 2025)</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Revenue YoY %</td>
+<td>Year = 2025 / 2026</td>
+<td>12.90% / −8.96%</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Revenue YTD</td>
+<td>Dates ≤ 2025-06-30</td>
+<td>$4,921,695.53</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Revenue YTD PY (via calc group)</td>
+<td>same</td>
+<td>$4,503,952.28; YoY 9.28%</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Revenue FYTD</td>
+<td>Dates ≤ 2026-06-30</td>
+<td>$8,664,314.23 (Oct 2025–Jun 2026); same period FY2025 $7,593,611.00</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Revenue FYTD</td>
+<td>FiscalYear = 2026 (full)</td>
+<td>$12,961,664.15</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Revenue FYTD</td>
+<td>FiscalYear = 2027 (Oct 2026 only)</td>
+<td>$786,398.48</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Revenue Rolling 12M</td>
+<td>Dates ≤ 2026-10-31</td>
+<td>$13,068,366.99</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Revenue Rolling 12M</td>
+<td>Dates ≤ 2025-10-31</td>
+<td>$11,543,712.01</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Revenue PY (to date)</td>
+<td>Year = 2026</td>
+<td>$9,504,432.82 (Jan–Oct 2025)</td>
+<td>REF appendix (= 11,815,659.61 − 784,688.57 − 1,526,538.22 from the monthly table)</td>
+</tr>
+<tr>
+<td>Revenue YoY % (to date)</td>
+<td>Year = 2026</td>
+<td><strong>13.18%</strong></td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Revenue YoY % (to date)</td>
+<td>Year = 2025</td>
+<td>12.90% (identical to YoY %, as it should be for a complete year)</td>
+<td>computed</td>
+</tr>
+</tbody>
+</table>
+<p>Fiscal years (<em>computed</em>): FY2023 $9,087,823.08 · FY2024 $10,200,281.80 · FY2025 $11,496,652.65 · FY2026 $12,961,664.15 (+12.74%) · FY2027 to date $786,398.48. FY2022 ($6,080,399.80) is nine months because data starts January 2022.</p>
+<p>Common errors: Rolling 12M with <code>-365, DAY</code> ends on 2025-11-01 and gives a slightly different number; Rolling 12M with <code>LASTDATE ( Sales[OrderDate] )</code> instead of <code>MAX ( Dates[Date] )</code> works in a card but misbehaves in a Dates-driven line chart; Like-for-Like built as <code>DATEADD ( ..., -1, YEAR )</code> without the <code>&lt;= LastSalePY</code> filter is just Revenue PY.</p>
+<h3 id="25-semi-additive-inventory">2.5 Semi-additive inventory</h3>
+<pre class="highlight"><code class="language-dax">Units On Hand =
+LASTNONBLANKVALUE ( Dates[Date], SUM ( Inventory[UnitsOnHand] ) )
+
+Inventory Value at Cost =
+CALCULATE (
+    SUMX ( Inventory, Inventory[UnitsOnHand] * RELATED ( Products[UnitCost] ) ),
+    LASTNONBLANK ( Dates[Date], CALCULATE ( COUNTROWS ( Inventory ) ) )
+)
+
+Lines Below Reorder Point =
+CALCULATE (
+    COUNTROWS ( FILTER ( Inventory, Inventory[UnitsOnHand] &lt; Inventory[ReorderPoint] ) ),
+    LASTNONBLANK ( Dates[Date], CALCULATE ( COUNTROWS ( Inventory ) ) )
+)</code></pre>
+<p><code>LASTNONBLANKVALUE</code> walks the dates in the current filter context and returns the SUM on the last date that has inventory rows, so a Year = 2026 filter lands on 2026-10-31 even though Dates runs to December. In the two companion measures <code>LASTNONBLANK</code> restricts the filter context to that one date <em>before</em> the iterator runs, so <code>FILTER</code> sees 2,540 rows, not 147,320 (Module 9: the filter argument is applied first).</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Context</th>
+<th>Expected</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Units On Hand</td>
+<td>none / Year 2026 / Oct 2026</td>
+<td><strong>134,219</strong></td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Units On Hand</td>
+<td>Jan 2026</td>
+<td>109,641</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Units On Hand</td>
+<td>Year 2025 (closes 2025-12-31)</td>
+<td>100,816</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Units On Hand</td>
+<td>Oct 2025</td>
+<td>134,322</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Units On Hand by Region at 2026-10-31</td>
+<td></td>
+<td>Online 56,838 (42.3%, REF) · East 25,585 · West 23,813 · Central 15,990 · Mountain 11,993</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Units On Hand by Category at 2026-10-31</td>
+<td></td>
+<td>Apparel 20,749 · Hiking 20,640 · Footwear 19,421 · Accessories 19,121 · Camping 18,254 · Climbing 18,112 · Water Sports 17,922</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Units On Hand by month 2026</td>
+<td></td>
+<td>Jan 109,641 · Feb 134,232 · Mar 169,210 · Apr 202,053 · May 226,651 · <strong>Jun 236,141</strong> · Jul 227,086 · Aug 202,128 · Sep 169,301 · Oct 134,219</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Inventory Value at Cost</td>
+<td>2026-10-31</td>
+<td>$17,816,788.44</td>
+<td>computed (Σ UnitsOnHand × Products.UnitCost)</td>
+</tr>
+<tr>
+<td>Lines Below Reorder Point</td>
+<td>2026-10-31</td>
+<td>69 of 2,540 (West 26 · Central 20 · East 15 · Mountain 8 · Online 0); 90 at-or-below</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Naive SUM (must not appear)</td>
+<td>none</td>
+<td>9,892,629</td>
+<td>REF</td>
+</tr>
+</tbody>
+</table>
+<h3 id="26-of-total-ranking-iterator">2.6 % of total, ranking, iterator</h3>
+<pre class="highlight"><code class="language-dax">% of Total Revenue =
+DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], REMOVEFILTERS ( Products, Category ) ) )
+
+Category Rank =
+IF (
+    ISINSCOPE ( Products[Category] ),
+    RANKX ( ALL ( Products[Category] ), [Total Revenue] )
+)
+
+Average Order Value (X) =
+AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] )</code></pre>
+<p><code>Average Order Value (X)</code> is Module 5's measure; Level 1's <code>Average Order Value = DIVIDE ( [Total Revenue], [Order Count] )</code> stays in the model and returns the same value in every context (every order has revenue). The brief asks for the iterator form because the rubric checks that the student can explain context transition over <code>VALUES ( Sales[OrderID] )</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Context</th>
+<th>Expected</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>% of Total Revenue</td>
+<td>Category rows</td>
+<td>Water Sports 39.20 · Camping 14.77 · Climbing 11.01 · Apparel 10.22 · Hiking 9.63 · Footwear 9.63 · Accessories 5.54; total 100%</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>% of Total Revenue</td>
+<td>Year 2026, Water Sports</td>
+<td>42.78% (2025: 39.23%)</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Category Rank</td>
+<td>Category rows</td>
+<td>Water Sports 1 · Camping 2 · Climbing 3 · Apparel 4 · Hiking 5 · Footwear 6 · Accessories 7; blank at total</td>
+<td>REF order</td>
+</tr>
+<tr>
+<td>Average Order Value (X)</td>
+<td>none</td>
+<td>$465.64</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Average Order Value (X)</td>
+<td>2025 / 2026</td>
+<td>$463.63 / $490.16</td>
+<td>REF appendix</td>
+</tr>
+<tr>
+<td>Average Order Value (X)</td>
+<td>Online / Store</td>
+<td>$464.06 / $466.86</td>
+<td>computed</td>
+</tr>
+</tbody>
+</table>
+<p><code>REMOVEFILTERS ( Products, Category )</code> clears both tables because a Category slicer may filter through either. A student using <code>ALL ( Products )</code> only is correct under a Products[Category] slicer and wrong under a Category[Category] slicer; accept at Proficient. A wrong AOV of $298.60 is <code>SUM / COUNTROWS ( Sales )</code> (per line, not per order).</p>
+<h3 id="27-channel-promo-customers">2.7 Channel, promo, customers</h3>
+<pre class="highlight"><code class="language-dax">Online Share % =
+DIVIDE ( [Online Revenue], [Online Revenue] + [Store Revenue] )    -- Module 4; Level 1's Online Share = DIVIDE ( [Online Revenue], [Total Revenue] ) reads the same
+
+Promo Revenue % =
+DIVIDE ( CALCULATE ( [Total Revenue], NOT ISBLANK ( Sales[PromoCode] ) ), [Total Revenue] )
+
+Discount Amount =
+SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] * Sales[Discount] )
+
+New Customers =
+VAR PeriodStart = MIN ( Dates[Date] )
+VAR PeriodEnd = MAX ( Dates[Date] )
+VAR FirstOrders =
+    ADDCOLUMNS (
+        VALUES ( Sales[CustomerID] ),
+        "@FirstOrder", CALCULATE ( MIN ( Sales[OrderDate] ), REMOVEFILTERS ( Dates ) )
+    )
+RETURN
+    COUNTROWS (
+        FILTER ( FirstOrders, [@FirstOrder] &gt;= PeriodStart &amp;&amp; [@FirstOrder] &lt;= PeriodEnd )
+    )
+
+Returning Customers = [Customer Count] - [New Customers]
+
+New Customer Revenue =
+VAR PeriodStart = MIN ( Dates[Date] )
+VAR PeriodEnd = MAX ( Dates[Date] )
+RETURN
+    CALCULATE (
+        [Total Revenue],
+        FILTER (
+            VALUES ( Sales[CustomerID] ),
+            VAR f = CALCULATE ( MIN ( Sales[OrderDate] ), REMOVEFILTERS ( Dates ) )
+            RETURN f &gt;= PeriodStart &amp;&amp; f &lt;= PeriodEnd
+        )
+    )</code></pre>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Context</th>
+<th>Expected</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Online Share %</td>
+<td>none</td>
+<td>43.24%</td>
+<td>computed (21,886,208.83 / 50,613,219.96)</td>
+</tr>
+<tr>
+<td>Online Share %</td>
+<td>by year</td>
+<td>36.04 · 39.77 · 43.37 · 45.65 · <strong>49.00</strong></td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Online Share %</td>
+<td>2026 by month</td>
+<td>Jan 49.08 · Feb 49.09 · Mar 48.92 · <strong>Apr 50.56</strong> · May 48.30 · Jun 47.42 · Jul 47.38 · Aug 49.96 · <strong>Sep 52.22</strong> · Oct 48.38</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Promo Revenue %</td>
+<td>none</td>
+<td>47.13% (promo lines are 50.09% of lines, REF appendix)</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Discount Amount</td>
+<td>none</td>
+<td><strong>$3,982,066.65</strong> (of which promo codes $3,553,646.36)</td>
+<td>REF appendix (SUMX). Gross list value Σ Qty × UnitPrice = $54,595,408.07 minus revenue gives $3,982,188.11, $121.46 more, because each LineTotal is rounded to the cent; accept either if the student states the definition</td>
+</tr>
+<tr>
+<td>New Customers</td>
+<td>Year 2025</td>
+<td><strong>1,892</strong></td>
+<td>REF ("customers whose first order was in 2025")</td>
+</tr>
+<tr>
+<td>New Customers</td>
+<td>none</td>
+<td>22,726 (sanity check: every buyer is new once)</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>New Customers</td>
+<td>by year</td>
+<td>2022 11,410 · 2023 5,288 · 2024 2,853 · 2025 1,892 · 2026 1,283</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Returning Customers</td>
+<td>Year 2025</td>
+<td>13,341 (15,233 − 1,892)</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>New Customer Revenue</td>
+<td>Year 2025</td>
+<td>$1,448,347.65 (12.26% of 2025); returning $10,367,311.96</td>
+<td>computed</td>
+</tr>
+</tbody>
+</table>
+<p>Promo table (<em>computed</em>, all years):</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Revenue</th>
+<th>Lines</th>
+<th>Avg discount</th>
+<th>Discount Amount</th>
+<th>Margin %</th>
+<th>AOV</th>
+<th>Return Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(none)</td>
+<td>26,759,378.54</td>
+<td>84,591</td>
+<td>1.59%</td>
+<td>428,420.29</td>
+<td>49.16</td>
+<td>493.55</td>
+<td>7.70</td>
+</tr>
+<tr>
+<td>BF25</td>
+<td>4,080,750.16</td>
+<td>16,905</td>
+<td>25%</td>
+<td>1,360,259.15</td>
+<td>33.16</td>
+<td>377.29</td>
+<td>7.37</td>
+</tr>
+<tr>
+<td>FALL10</td>
+<td>5,033,168.95</td>
+<td>17,262</td>
+<td>10%</td>
+<td>559,243.32</td>
+<td>44.51</td>
+<td>457.06</td>
+<td>7.38</td>
+</tr>
+<tr>
+<td>LOYAL5</td>
+<td>5,160,483.19</td>
+<td>16,939</td>
+<td>5%</td>
+<td>271,604.93</td>
+<td>47.34</td>
+<td>473.83</td>
+<td>7.67</td>
+</tr>
+<tr>
+<td>SPRING10</td>
+<td>5,017,757.78</td>
+<td>17,202</td>
+<td>10%</td>
+<td>557,530.97</td>
+<td>44.26</td>
+<td>458.16</td>
+<td>7.81</td>
+</tr>
+<tr>
+<td>SUMMER15</td>
+<td>4,561,681.34</td>
+<td>16,603</td>
+<td>15%</td>
+<td>805,007.99</td>
+<td>41.20</td>
+<td>422.14</td>
+<td>7.60</td>
+</tr>
+</tbody>
+</table>
+<p>Units per line is 1.24 for every code, and the monthly shape of every code follows the company's seasonality (BF25 peaks in July, not November): in the synthetic data promo codes are applied uniformly, so they change price, not behaviour. That <em>is</em> the insight.</p>
+<h3 id="28-what-if-parameter">2.8 What-if parameter</h3>
+<p><strong>Modeling → New parameter → Numeric range</strong>: name <em>Discount Scenario</em>, Decimal, 0 to 0.3, increment 0.01, default 0.1, add slicer. Desktop generates:</p>
+<pre class="highlight"><code class="language-dax">Discount Scenario = GENERATESERIES ( 0, 0.3, 0.01 )
+Discount Scenario Value = SELECTEDVALUE ( 'Discount Scenario'[Discount Scenario], 0.1 )</code></pre>
+<pre class="highlight"><code class="language-dax">Projected Revenue =
+SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] * ( 1 - [Discount Scenario Value] ) )</code></pre>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Expected</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td>$54,595,408.07 (gross list value)</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>10% (default)</td>
+<td>$49,135,867.26</td>
+<td>computed (× 0.9)</td>
+</tr>
+<tr>
+<td>7%</td>
+<td>$50,773,729.51</td>
+<td>computed; close to the real $50,613,219.96 because the actual average line discount is 7.29%</td>
+</tr>
+<tr>
+<td>30%</td>
+<td>$38,216,785.65</td>
+<td>computed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-3-calculation-group-visual-calculations-field-parameter">Part 3: Calculation group, visual calculations, field parameter</h2>
+<h3 id="31-calculation-group-time-calculations-model-view-calculation-groups">3.1 Calculation group <em>Time Calculations</em> (Model view → Calculation groups)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Expression</th>
+<th>Format string expression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current</td>
+<td><code>SELECTEDMEASURE ()</code></td>
+<td>(inherit)</td>
+</tr>
+<tr>
+<td>PY</td>
+<td><code>CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( Dates[Date] ) )</code></td>
+<td>(inherit)</td>
+</tr>
+<tr>
+<td>YoY %</td>
+<td><code>VAR cur = SELECTEDMEASURE () VAR py = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( Dates[Date] ) ) RETURN DIVIDE ( cur - py, py )</code></td>
+<td><code>"0.0%"</code></td>
+</tr>
+<tr>
+<td>YTD</td>
+<td><code>CALCULATE ( SELECTEDMEASURE (), DATESYTD ( Dates[Date] ) )</code></td>
+<td>(inherit)</td>
+</tr>
+<tr>
+<td>Rolling 12M</td>
+<td><code>CALCULATE ( SELECTEDMEASURE (), DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH ) )</code></td>
+<td>(inherit)</td>
+</tr>
+<tr>
+<td>FYTD</td>
+<td><code>CALCULATE ( SELECTEDMEASURE (), DATESYTD ( Dates[Date], "9/30" ) )</code></td>
+<td>(inherit)</td>
+</tr>
+</tbody>
+</table>
+<p>Expected on the Executive summary matrix, rows = base measures, columns = calculation items, Year slicer = 2025 (<em>computed</em>):</p>
+<table>
+<thead>
+<tr>
+<th>Base measure</th>
+<th>Current</th>
+<th>PY</th>
+<th>YoY %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Revenue</td>
+<td>11,815,659.61</td>
+<td>10,465,846.94</td>
+<td>12.9%</td>
+</tr>
+<tr>
+<td>Net Revenue</td>
+<td>11,179,719.62</td>
+<td>9,864,222.60</td>
+<td>13.3%</td>
+</tr>
+<tr>
+<td>Units Sold</td>
+<td>49,357</td>
+<td>44,211</td>
+<td>11.6%</td>
+</tr>
+<tr>
+<td>Units On Hand</td>
+<td>100,816</td>
+<td>100,080</td>
+<td>0.7%</td>
+</tr>
+</tbody>
+</table>
+<p>YTD and Rolling 12M applied to Units On Hand return the closing balance of the period, which is fine; applied to Attainment % they are meaningless. Students should say so in the model document rather than hide the items.</p>
+<h3 id="32-visual-calculations-home-new-visual-calculation">3.2 Visual calculations (Home → New visual calculation)</h3>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Visual calculation</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales vs target store table (Year slicer 2025)</td>
+<td><code>Store Rank = RANK ( DENSE, ORDERBY ( [Total Revenue], DESC ) )</code></td>
+<td>WEB 1 · Tampa 2 ($197,521.51) · Grand Rapids 3 ($193,156.01) · Asheville 4 · St. Louis 5. Switch to all years: Grand Rapids 2 ($823,480.17), Colorado Springs 3</td>
+</tr>
+<tr>
+<td>Customers page monthly online share</td>
+<td><code>Online % 3M Avg = MOVINGAVERAGE ( [Online Share %], 3 )</code></td>
+<td>Oct 2026 = (49.96 + 52.22 + 48.38) / 3 = 50.19%</td>
+</tr>
+<tr>
+<td>Executive summary monthly revenue 2025</td>
+<td><code>Running Revenue = RUNNINGSUM ( [Total Revenue] )</code></td>
+<td>June 2025 = $4,921,695.53 (equals Revenue YTD); December = $11,815,659.61</td>
+</tr>
+</tbody>
+</table>
+<p>Ranking stores by <code>Stores[StoreName]</code> fails because two stores are called <em>Meridian Portland</em> (S002, OR, West; S038, ME, East). Rank on StoreID or add City/State to the visual.</p>
+<h3 id="33-field-parameter-modeling-new-parameter-fields">3.3 Field parameter (Modeling → New parameter → Fields)</h3>
+<p>Module 7's <code>Measure Selector</code> (Total Revenue, Gross Margin, Units Sold, Order Count, Return Count with a <code>Group</code> column) extended with one row:</p>
+<pre class="highlight"><code class="language-dax">Measure Selector = {
+    ( "Total Revenue", NAMEOF ( '_Measures'[Total Revenue] ), 0, "Sales" ),
+    ( "Net Revenue",    NAMEOF ( '_Measures'[Net Revenue] ),   1, "Sales" ),
+    ( "Gross Margin",   NAMEOF ( '_Measures'[Gross Margin] ),  2, "Sales" ),
+    ( "Units Sold",     NAMEOF ( '_Measures'[Units Sold] ),    3, "Sales" ),
+    ( "Order Count",    NAMEOF ( '_Measures'[Order Count] ),   4, "Sales" ),
+    ( "Return Count",   NAMEOF ( '_Measures'[Return Count] ),  5, "Returns" )
+}</code></pre>
+<p>Used in the Executive summary's "by region" bar with a slicer; optional second parameter for Category / Region / Brand.</p>
+<h2 id="part-4-the-pages">Part 4: The pages</h2>
+<p>Theme, nav bar (five page buttons + Reset bookmark), synced Year slicer top-right on pages 1, 2, 3 and 5 (page 4 uses a month slicer instead): as in Level 1. Every visual has an insight title and alt text.</p>
+<h3 id="page-1-executive-summary">Page 1: Executive summary</h3>
+<table>
+<thead>
+<tr>
+<th>Visual</th>
+<th>Fields</th>
+<th>Insight title (reference)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cards × 6</td>
+<td>Total Revenue · Net Revenue · Margin % · Attainment % To Date · Online Share % · Units On Hand</td>
+<td>"$50.6M revenue, $47.8M after refunds" etc.</td>
+</tr>
+<tr>
+<td>Matrix</td>
+<td>Rows: Total Revenue, Net Revenue, Units Sold (as values); Columns: Time Calculations; filtered by the Year slicer</td>
+<td>"2025 grew 12.9% gross and 13.3% net; units +11.6%"</td>
+</tr>
+<tr>
+<td>Line</td>
+<td>X: Dates[YearMonth]; Y: Total Revenue; <strong>visual calc</strong> Running Revenue as a second line or in tooltip</td>
+<td>"Revenue peaks every July and December; 2025 closed at $11.8M"</td>
+</tr>
+<tr>
+<td>Bar</td>
+<td>Y: Stores[Region]; X: the field parameter</td>
+<td>"Online is $21.9M, 2.4× the largest region (West $9.2M)"</td>
+</tr>
+<tr>
+<td>Smart narrative</td>
+<td>auto, edited</td>
+<td>Module 8 analytics feature #1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="page-2-sales-vs-target-fiscal-year-slicer-in-addition-to-year">Page 2: Sales vs target (Fiscal Year slicer in addition to Year)</h3>
+<table>
+<thead>
+<tr>
+<th>Visual</th>
+<th>Fields</th>
+<th>Insight title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Combo (columns + line)</td>
+<td>X: Dates[YearMonth] (2026); columns: Total Revenue, Target Revenue; line: Attainment %</td>
+<td>"2026 attainment runs 88–98% by month; April best at 98.2%"</td>
+</tr>
+<tr>
+<td>Bar</td>
+<td>Y: Stores[Region]; X: Attainment % To Date</td>
+<td>"Online leads attainment at 96.5% in 2025; East trails at 89.1%"</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>Stores[StoreID], StoreName, State, Total Revenue, Target Revenue To Date, Attainment % To Date, <strong>Store Rank (visual calc)</strong></td>
+<td>"No store hit 100% of target in 2025; Salt Lake City came closest at 97.5%"</td>
+</tr>
+<tr>
+<td>Cards × 3</td>
+<td>Revenue FYTD · Revenue Rolling 12M · Revenue YoY % (to date)</td>
+<td>"Rolling 12 months: $13.07M" / "Like-for-like 2026 is +13.2%, not −9%"</td>
+</tr>
+<tr>
+<td>Anomaly detection on the monthly revenue line or a 6-month forecast</td>
+<td>Module 8 analytics feature #2</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="page-3-products-returns">Page 3: Products &amp; returns</h3>
+<table>
+<thead>
+<tr>
+<th>Visual</th>
+<th>Fields</th>
+<th>Insight title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clustered bar</td>
+<td>Y: Category; X: Total Revenue, Net Revenue</td>
+<td>"Refunds take $669k from Water Sports and $669k from Footwear, but Footwear is a quarter the size"</td>
+</tr>
+<tr>
+<td>Line + clustered column or table</td>
+<td>Category; Margin %, Net Margin %</td>
+<td>"Footwear's margin falls from 45.9% to 32.2% after refunds; Climbing keeps 44.2%"</td>
+</tr>
+<tr>
+<td>Bar</td>
+<td>Y: Category; X: Return Rate; tooltip Refund % of Revenue</td>
+<td>"Footwear (15.5%) and Apparel (13.7%) return three to five times more than other categories"</td>
+</tr>
+<tr>
+<td>Bar</td>
+<td>Y: Returns[Reason]; X: Return Count</td>
+<td>"Wrong size is 35% of all returns (4,499)"</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>Category, Total Revenue, % of Total Revenue, Category Rank</td>
+<td>"Water Sports is 39.2% of revenue; 2026: 42.8%"</td>
+</tr>
+<tr>
+<td>Decomposition tree</td>
+<td>Analyze: Refund Amount; Explain by: Category → Subcategory → Reason</td>
+<td>Module 8 feature #3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="page-4-inventory-dates-month-slicer-default-oct-2026">Page 4: Inventory (Dates month slicer, default Oct 2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Visual</th>
+<th>Fields</th>
+<th>Insight title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cards</td>
+<td>Units On Hand · Inventory Value at Cost · Lines Below Reorder Point</td>
+<td>"134,219 units ($17.8M at cost) on hand at 31 Oct 2026"</td>
+</tr>
+<tr>
+<td>Bar</td>
+<td>Y: Stores[Region]; X: Units On Hand</td>
+<td>"The web warehouse holds 42% of units (56,838)"</td>
+</tr>
+<tr>
+<td>Bar</td>
+<td>Y: Category; X: Units On Hand</td>
+<td>"Stock is flat across categories (17.9k–20.7k) while revenue is not"</td>
+</tr>
+<tr>
+<td>Line</td>
+<td>X: Dates[YearMonth]; Y: Units On Hand</td>
+<td>"Stock peaks at 236,141 in June ahead of the summer season and halves by October"</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>StoreName, State, Products[ProductName], UnitsOnHand, ReorderPoint; filter Lines Below Reorder Point &gt; 0</td>
+<td>"69 store-product lines are below reorder point; 26 of them in the West"</td>
+</tr>
+</tbody>
+</table>
+<p>The line chart is the proof of the semi-additive pattern: a SUM would draw a line at millions.</p>
+<h3 id="page-5-customers-discount-scenario-slicer">Page 5: Customers (Discount Scenario slicer)</h3>
+<table>
+<thead>
+<tr>
+<th>Visual</th>
+<th>Fields</th>
+<th>Insight title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Column</td>
+<td>X: Dates[Year]; Y: Online Share %</td>
+<td>"Online share: 36% → 49% in five years"</td>
+</tr>
+<tr>
+<td>Line</td>
+<td>X: Dates[YearMonth] (2025–2026); Y: Online Share %; <strong>visual calc</strong> Online % 3M Avg</td>
+<td>"Online passed 50% in April and September 2026; the 3-month average is 50.2%"</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>Sales[PromoCode], Total Revenue, Discount Amount, Margin %, Return Rate, Average Order Value (X)</td>
+<td>"BF25 earns a 33% margin against 49% on full-price lines; promo baskets are no bigger and return no less"</td>
+</tr>
+<tr>
+<td>Card + slicer</td>
+<td>Projected Revenue; Discount Scenario</td>
+<td>"At a flat 10% discount revenue would be $49.1M"</td>
+</tr>
+<tr>
+<td>Clustered column</td>
+<td>X: Dates[Year]; Y: New Customers, Returning Customers</td>
+<td>"1,892 new customers in 2025 (12% of buyers) brought $1.45M"</td>
+</tr>
+<tr>
+<td>Cards</td>
+<td>Average Order Value (X) · Customer Count</td>
+<td>"$465.64 average order; $490 in 2026"</td>
+</tr>
+<tr>
+<td>Key influencers (What influences Was Returned to be True)</td>
+<td>Module 8 feature #4 (optional)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-5-security">Part 5: Security</h2>
+<h3 id="51-roles-modeling-manage-roles-module-10s-three-roles-filters-on-stores">5.1 Roles (Modeling → Manage roles): Module 10's three roles, filters on <strong>Stores</strong></h3>
+<p><strong>Region Manager</strong> (table Stores)</p>
+<pre class="highlight"><code class="language-dax">VAR userRegions =
+    CALCULATETABLE (
+        VALUES ( 'Security Region Access'[Region] ),
+        'Security Region Access'[Email] = USERPRINCIPALNAME ()
+    )
+RETURN
+    IF ( "All" IN userRegions, TRUE (), Stores[Region] IN userRegions )</code></pre>
+<p><strong>Store Manager</strong> (table Employees, then table Stores)</p>
+<pre class="highlight"><code class="language-dax">PATHCONTAINS ( Employees[Path], LOOKUPVALUE ( Employees[EmployeeID], Employees[Email], USERPRINCIPALNAME () ) )</code></pre>
+<pre class="highlight"><code class="language-dax">VAR me = LOOKUPVALUE ( Employees[EmployeeID], Employees[Email], USERPRINCIPALNAME () )
+RETURN
+    Stores[StoreID]
+        IN CALCULATETABLE ( VALUES ( Employees[StoreID] ), FILTER ( ALL ( Employees ), PATHCONTAINS ( Employees[Path], me ) ) )</code></pre>
+<p><strong>Executive</strong>: no filter on any table.</p>
+<p>Because Stores filters Sales, Returns, Targets, Inventory and Employees through single-direction relationships, one Stores filter secures all five. <code>Security Region Access</code> is unrelated and hidden; <code>CALCULATETABLE</code> reads it directly. A Region Manager member with no security row sees nothing (fail closed); Marcus and Dana carry <code>All</code> and see everything through Region Manager, and <em>Executive</em> exists so that a Viewer can be granted everything explicitly without touching the table (roles are unioned). An acceptable alternative is a dynamic Executive role, <code>CALCULATE ( COUNTROWS ( 'Security Region Access' ), 'Security Region Access'[Email] = USERPRINCIPALNAME (), 'Security Region Access'[Region] = "All" ) &gt; 0</code>, as long as Region Manager still handles <code>All</code> or the two roles are assigned together. A static per-region role set (five roles with hard-coded regions) is Level 1 thinking and scores Developing.</p>
+<p>Side effects to document: Dana and Marcus have blank StoreID in Employees, so regional managers do not see them in an org chart; the Category and Dates tables are unfiltered, so a region manager still sees all seven category names (with blank values for other regions' targets if the visual does not hide blanks).</p>
+<h3 id="52-rls-test-matrix-modeling-view-as-other-user-tick-the-role">5.2 RLS test matrix (Modeling → View as → Other user, tick the role)</h3>
+<table>
+<thead>
+<tr>
+<th>Email (View as)</th>
+<th>Role</th>
+<th>Total Revenue</th>
+<th>Net Revenue</th>
+<th>Units On Hand (2026-10-31)</th>
+<th>2025 Revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>catherine.king@meridianoutfitters.example</td>
+<td>Region Manager (West)</td>
+<td>$9,223,765.26</td>
+<td>$8,701,545.47</td>
+<td>23,813</td>
+<td>$1,985,814.16</td>
+</tr>
+<tr>
+<td>kari.anderson@meridianoutfitters.example</td>
+<td>Region Manager (Mountain)</td>
+<td>$4,652,022.13</td>
+<td>$4,403,965.18</td>
+<td>11,993</td>
+<td>$1,003,211.81</td>
+</tr>
+<tr>
+<td>stacie.ross@meridianoutfitters.example</td>
+<td>Region Manager (Central)</td>
+<td>$6,130,369.16</td>
+<td>$5,783,434.91</td>
+<td>15,990</td>
+<td>$1,329,703.38</td>
+</tr>
+<tr>
+<td>luis.brown@meridianoutfitters.example</td>
+<td>Region Manager (East)</td>
+<td>$8,720,854.58</td>
+<td>$8,237,753.21</td>
+<td>25,585</td>
+<td>$2,103,619.50</td>
+</tr>
+<tr>
+<td>benjamin.garcia@meridianoutfitters.example</td>
+<td>Region Manager (Online)</td>
+<td>$21,886,208.83</td>
+<td>$20,658,385.68</td>
+<td>56,838</td>
+<td>$5,393,310.76</td>
+</tr>
+<tr>
+<td>marcus.oyelaran@meridianoutfitters.example</td>
+<td>Region Manager (All) or Executive</td>
+<td>$50,613,219.96</td>
+<td>$47,785,084.45</td>
+<td>134,219</td>
+<td>$11,815,659.61</td>
+</tr>
+<tr>
+<td>dana.whitfield@meridianoutfitters.example</td>
+<td>Region Manager (All) or Executive</td>
+<td>$50,613,219.96</td>
+<td>$47,785,084.45</td>
+<td>134,219</td>
+<td>$11,815,659.61</td>
+</tr>
+<tr>
+<td>nobody@meridianoutfitters.example</td>
+<td>Region Manager</td>
+<td>(blank)</td>
+<td>(blank)</td>
+<td>(blank)</td>
+<td>(blank)</td>
+</tr>
+<tr>
+<td>heidi.lee@meridianoutfitters.example (optional)</td>
+<td>Store Manager (S001)</td>
+<td>$772,687.47</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Regional revenue and emails: REF; Net Revenue, Units On Hand by region and 2025 revenue: <em>computed</em>. The five regions sum to the totals, which is the quickest grader check. Refunds by region (<em>computed</em>): Online $1,227,823.15 · West $522,219.79 · East $483,101.37 · Central $346,934.25 · Mountain $248,056.95.</p>
+<h2 id="part-6-performance-and-lifecycle-checks">Part 6: Performance and lifecycle checks</h2>
+<h3 id="61-performance-analyzer-procedure">6.1 Performance Analyzer procedure</h3>
+<ol>
+<li><strong>Optimize → Performance Analyzer → Start recording</strong>. Clear slicers. On each page, <strong>Refresh visuals</strong>; open <strong>Optimize → Optimization presets</strong> only if you want to pause visuals while editing.</li>
+<li>Expand the slowest visual: <em>DAX query</em>, <em>Visual display</em>, <em>Other</em>. The budget is on the total (≤ 1,500 ms) and the DAX query (≤ 1,000 ms).</li>
+<li><strong>Export</strong> → <code>PerformanceAnalyzer.json</code>, commit it. Repeat once after closing and reopening the file so the first-run (cold cache) numbers are the ones you report.</li>
+<li>Model size: Desktop does not show it directly in a PBIP; use the size of <code>Meridian-L2-Capstone.SemanticModel/.pbi/cache.abf</code>, or DAX Studio → <strong>Advanced → View Metrics</strong> (VertiPaq Analyzer) for the total and the largest columns. Expect the two text keys <code>Sales[OrderLineID]</code> and <code>Returns[OrderLineID]</code> (169,502 and 12,937 distinct values) to be the biggest columns; they are the price of the LOOKUPVALUE-based <code>Was Returned</code> flag (Returns is not related to Sales) and are allowed. A student who took Module 9's Option 2 (flag computed in Power Query, <code>Sales[OrderLineID]</code> dropped) has a smaller model, which is also fine.</li>
+</ol>
+<p>We cannot run Desktop in this repository, so this walkthrough does not quote measured timings. In the reference design the slowest visuals are expected to be the decomposition tree on page 3 and the store table with the RANK visual calculation on page 2; both should sit comfortably under 1,500 ms on a laptop for a model of this size. The 40 MB budget is deliberately generous for a model with 169,502 + 147,320 + 16,800 + 12,937 fact rows; a file far above it almost always means a datetime column that was not split, <code>Dates</code> imported from CSV in addition to the DAX table, or a leftover Level 3 table. If a submission is over budget, grade on whether the student found the cause with VertiPaq Analyzer and described it (F1 Proficient), not on the raw number alone.</p>
+<p>Red flags to look for in measures: <code>FILTER ( Sales, ... )</code> where a boolean filter would do; <code>SUMX ( Sales, [Some Measure] )</code> (context transition per row); <code>IF ( ISBLANK ( x ), 0, ... )</code> that turns sparse results dense; <code>CALCULATE ( ..., ALL ( Sales ) )</code> to compute a share.</p>
+<h3 id="62-git-and-pipeline">6.2 Git and pipeline</h3>
+<p>Expected <code>git log --oneline</code> shape (five or more):</p>
+<pre class="highlight"><code>f3a1c2d Final: memo, model documentation, self-check
+9d7e4b1 Performance pass: export PA json; replace FILTER in Lines Below Reorder Point
+5c2b8e0 RLS: Region Manager, Store Manager, Executive roles carried from M10; test matrix verified
+1a9f6d3 Pages 1-5, visual calcs, field parameter, what-if
+7b3d0a9 Measures: returns, targets, TI, inventory verified against reference
+e0c4f17 Initial PBIP from M11; .gitignore for .pbi cache</code></pre>
+<p><code>.gitignore</code> must contain <code>**/.pbi/cache.abf</code> and <code>**/.pbi/localSettings.json</code>. Pipeline: <strong>Workspaces → Deployment pipelines → Create pipeline</strong>, assign <em>Meridian Analytics (Dev)</em> to Development, create or assign a Test workspace, <strong>Deploy</strong>, then on the Test stage <strong>Deployment settings → Parameter rules → DataFolder</strong> = the Test path. The semantic model, the report and (if present) the thin report should show as deployed; the lineage view in Test should show Test's own copy.</p>
+<h2 id="part-7-the-six-findings">Part 7: The six findings</h2>
+<p>A reference memo. One finding per stakeholder at least; each a claim, then numbers, then what to ask. REF unless marked <em>computed</em>.</p>
+<p><strong>1. (Lena) Refunds cost 5.6% of revenue and take six points off the margin.</strong> Revenue since 2022 is $50,613,219.96; refunds are $2,828,135.51 (5.59%, <em>computed</em>), leaving net revenue of $47,785,084.45 (<em>computed</em>). Gross margin is 46.02%; after refunds it is 40.43% (<em>computed</em>). The problem is concentrated: Footwear returns 15.49% of lines and Apparel 13.65%, against 3–6% elsewhere, and their net margins fall to 32.16% and 33.66% (<em>computed</em>) versus 44.24% for Climbing. "Wrong size" is 34.78% of all returns (4,499, <em>computed</em>). → Ask: a size guide and a fit-tolerant exchange policy would be worth more than any promo.</p>
+<p><strong>2. (Lena, Dana) 2026 is up 13%, not down 9%.</strong> Calendar 2026 shows $10,757,140.20 against $11,815,659.61 for 2025 (−8.96%), but 2026 has ten months. January–October 2025 was $9,504,432.82 (<em>computed</em>), so like for like 2026 is +13.18% (<em>computed</em>). Rolling twelve months to 31 Oct 2026 is $13,068,366.99, and fiscal 2026 (Oct 2025–Sep 2026) closed at $12,961,664.15, up 12.74% on FY2025's $11,496,652.65 (<em>computed</em>). → Ask: the board pack should carry the like-for-like and fiscal numbers, never the calendar-year total mid-year.</p>
+<p><strong>3. (Marcus) Target attainment improves every year and no store has yet hit 100%.</strong> Attainment rose from 86.97% (2022) to 88.85%, 91.36% and 93.93% in 2025. For 2026 the naive figure is 81.17% because targets run to December; against targets to October it is 94.03% ($10,757,140.20 of $11,440,687.00, <em>computed</em>). In 2025 Online attained 96.54% and East 89.10%; the best store was Salt Lake City at 97.53% and the worst Portland, Maine at 54.17%, a store that opened on 19 June 2025 with a full-year target (<em>computed</em>). → Ask: are the targets a stretch by design, and should new stores get pro-rated targets?</p>
+<p><strong>4. (Marcus) We hold 134,219 units worth $17.8M at cost, and stock is seasonal by design.</strong> Units on hand at 31 Oct 2026 were 134,219 (adding up the monthly snapshots gives 9,892,629, which is meaningless), valued at $17,816,788.44 at cost (<em>computed</em>). Stock peaked at 236,141 units in June 2026 before the summer season and halved by October (<em>computed</em>). The web warehouse holds 42.3% of units (56,838). 69 of 2,540 store-product lines are below their reorder point, 26 of them in the West and none online (<em>computed</em>). → Ask: why are West stores running short while the warehouse holds two-fifths of the stock?</p>
+<p><strong>5. (Priya) Online has already crossed 50% in individual months.</strong> Online share rose every year: 36.04% (2022), 39.77%, 43.37%, 45.65% and 49.00% in 2026 to date. In 2026 it passed 50% in April (50.56%) and September (52.22%) (<em>computed</em>); the three-month average to October is 50.19% (<em>computed</em>). Online baskets are the same size as store baskets ($464.06 vs $466.86 average order, <em>computed</em>) and return at the same rate (7.60% vs 7.65%, <em>computed</em>). → Ask: Priya's 2027 forecast is already conservative; what does the store estate look like at 55% online?</p>
+<p><strong>6. (Priya) Promo codes change the price, not the behaviour.</strong> Promo lines are 50.09% of all lines and 47.13% of revenue (<em>computed</em>); discounts cost $3,982,066.65, of which $3,553,646.36 came through codes (REF appendix / <em>computed</em>). Lines with BF25 earn a 33.16% margin against 49.16% on full-price lines, yet promo baskets hold the same 1.24 units per line and return at the same 7.4–7.8% (<em>computed</em>). Meanwhile 1,892 new customers in 2025 were 12.4% of buyers and brought $1,448,347.65, 12.26% of the year (<em>computed</em>); 92.2% of all buyers have ordered at least twice. → Ask: if codes do not grow baskets or win new customers, are they a loyalty cost we should price explicitly?</p>
+<p>Alternative acceptable findings: Water Sports is 39.20% of revenue and rising to 42.78% in 2026 (<em>computed</em>); Mountain has the highest revenue per store; average order value rose to $490.16 in 2026 (<em>computed</em>); Bronze members bring $15.3M vs Gold $4.0M. Any six correct, quantified, actionable claims covering all four stakeholders satisfy G1–G2.</p>
+<p>Caveats line: "Data covers 1 Jan 2022 – 31 Oct 2026; 2026 is ten months. Targets exist to Dec 2026. Refunds are dated by return date. Inventory is month-end snapshots; totals are closing balances, not sums."</p>
+<h2 id="part-8-the-20-minute-grading-walkthrough">Part 8: The 20-minute grading walkthrough</h2>
+<p>Open the PBIP in Desktop, the repo in a terminal, the memo, the model document and this file.</p>
+<table>
+<thead>
+<tr>
+<th>Min</th>
+<th>Do this</th>
+<th>Rubric</th>
+<th>Pass looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3</td>
+<td><strong>Model view.</strong> Count tables against Part 1.1. Click each relationship line: cardinality, direction, active. Find Targets → Category ← Products. Check Dates is marked (Table tools). <strong>Manage relationships</strong>: sort by cross-filter direction; any "Both"?</td>
+<td>A1–A3</td>
+<td>Exact table set; 0 bidirectional; ShipDate inactive; marked</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td><strong>Data pane.</strong> View hidden on: keys hidden? Security hidden? <code>_Measures</code> count ≥25?</td>
+<td>A4, B1</td>
+<td>Yes / yes / ≥25, all with formats</td>
+</tr>
+<tr>
+<td>4–8</td>
+<td><strong>Scratch page.</strong> Table of: Total Revenue, Net Revenue, Return Count, Return Rate, Refund % of Revenue, Net Margin %, Target Revenue, Attainment %, Target Revenue To Date, Attainment % To Date, Units On Hand, Inventory Value at Cost, Lines Below Reorder Point, Average Order Value (X), Online Share %, Promo Revenue %, Discount Amount. Compare with Parts 2.1–2.7 unfiltered. Add Dates[Year] as rows: 2025 Attainment 93.93%, 2026 To Date 94.03%, Units On Hand 2025 100,816, New Customers 2025 1,892. Add Products[Category]: Water Sports 39.20% / rank 1. Delete the page.</td>
+<td>A5, B2–B5, C3</td>
+<td>All match within rounding</td>
+</tr>
+<tr>
+<td>8–10</td>
+<td><strong>Time intelligence.</strong> Same scratch approach with Dates[Year]: Revenue PY 2026 $11,815,659.61; YoY 2025 12.90%; PY (to date) 2026 $9,504,432.82; FYTD by FiscalYear 2026 $12,961,664.15; Rolling 12M card filtered to Oct 2026 $13,068,366.99. Read the DAX of Rolling 12M and Revenue PY (to date).</td>
+<td>C1, C2</td>
+<td>Match; sensible DAX</td>
+</tr>
+<tr>
+<td>10–12</td>
+<td><strong>Calculation group, parameters.</strong> Model view: items and the YoY % format string. On Executive summary, read the matrix (3+ base measures × items). Move the Discount Scenario slicer to 10%: Projected Revenue $49,135,867.26? Field parameter slicer switches the bar?</td>
+<td>B6</td>
+<td>All work</td>
+</tr>
+<tr>
+<td>12–15</td>
+<td><strong>Pages.</strong> Names and order. Per page: minimum visuals present, titles are sentences with numbers, one alt text spot-check. Page 2: change the Year slicer and watch the store RANK re-order. Page 4: move the month slicer to Jun 2026, Units On Hand 236,141? Page 5: visual calc present. Count analytics features (≥2).</td>
+<td>D1–D5</td>
+<td>Minimums met; visual calcs react; features present</td>
+</tr>
+<tr>
+<td>15–17</td>
+<td><strong>Security.</strong> Manage roles: three roles (Region Manager, Store Manager, Executive); read the DAX; every filter on Stores (and Employees for Store Manager)? <strong>View as</strong> → Other user <code>luis.brown@…</code> + Region Manager: Total Revenue $8,720,854.58, Units On Hand 25,585. <code>dana.whitfield@…</code> + Region Manager: $50,613,219.96 (and Executive alone: everything). <code>nobody@…</code>: blank. Compare with the student's matrix.</td>
+<td>E1–E3</td>
+<td>Three re-tests match; Security hidden; limitations noted</td>
+</tr>
+<tr>
+<td>17–18</td>
+<td><strong>Performance &amp; Git.</strong> Open <code>PerformanceAnalyzer.json</code> or screenshots: max duration ≤ 1,500 ms? Model doc states size ≤ 40 MB? <code>git log --oneline</code>: ≥5 descriptive commits; <code>.gitignore</code> present; no <code>cache.abf</code> tracked (<code>git ls-files | grep cache.abf</code> is empty). Pipeline screenshot or notes.</td>
+<td>F1–F4</td>
+<td>Evidence present; checklist complete</td>
+</tr>
+<tr>
+<td>18–20</td>
+<td><strong>Memo and model doc.</strong> Six insights, one per stakeholder; spot-check two numbers against Part 7; claims not descriptions; ≤500 words; caveats. Model doc: three sections, measure dictionary complete, RLS matrix, size, PA max.</td>
+<td>G1–G4</td>
+<td>Six correct claims; complete doc</td>
+</tr>
+</tbody>
+</table>
+<p>Typical distribution: strong students separate on B3/C2 (the "to date" and like-for-like logic) and E1 (dynamic "All" handling); most lose a point on C3 (a companion inventory measure iterating the whole table) and D5 (alt text); students who read the rubric score full marks on G.</p>
+<p>Feedback template for the three ranked fixes:</p>
+<ol>
+<li>e.g. "Attainment % shows 81.17% for 2026 everywhere; add Target Revenue To Date with <code>KEEPFILTERS ( Dates[Date] &lt;= LastSale )</code> (B3 +2, D2 +1, G1 +1: the memo's finding 3 is currently wrong)."</li>
+<li>e.g. "Region Manager role filters Sales[StoreID], so Returns and Inventory leak for Luis: Net Revenue reads $47.8M instead of $8.2M. Move the filter to Stores (E1 +2, E2 +1)."</li>
+<li>e.g. "Units On Hand uses <code>LASTDATE ( Dates[Date] )</code>, blank for 2026 because 2026-12-31 has no snapshot; use LASTNONBLANKVALUE (C3 +2)."</li>
+</ol><nav class="prevnext"><a class="pn prev" href="../module-11-deployment-lifecycle/index.html">← L2 · 11 Deployment and lifecycle management</a><a class="pn next" href="../../level-3/module-01-enterprise-architecture/index.html">L3 · 01 Enterprise architecture and composite models →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

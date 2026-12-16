@@ -1,0 +1,20 @@
+DRY RUN: nothing will be sent
+
+POST https://api.powerbi.com/v1.0/myorg/admin/workspaces/getInfo?lineage=True&datasourceDetails=True&datasetSchema=True&datasetExpressions=True
+Authorization: Bearer <token>
+{
+  "workspaces": [
+    "a1b2c3d4-0000-4000-8000-000000000007"
+  ]
+}
+  202 Accepted (dry-run)
+
+GET https://api.powerbi.com/v1.0/myorg/admin/workspaces/scanStatus/c0ffee00-0000-4000-8000-00000000005c
+Authorization: Bearer <token>
+  200 OK (dry-run) status=Succeeded
+
+GET https://api.powerbi.com/v1.0/myorg/admin/workspaces/scanResult/c0ffee00-0000-4000-8000-00000000005c
+Authorization: Bearer <token>
+  200 OK (dry-run) -> samples/scan_result_sample.json
+
+Wrote inventory.json: 1 workspace(s), 1 semantic model(s), 2 report(s); uncertified models: none

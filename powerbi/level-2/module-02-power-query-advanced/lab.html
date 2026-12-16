@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Power Query advanced — M, functions, folding, dataflows · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li class="current"><a href="index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 02</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-02-power-query-advanced-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-02-sams-reusable-cleaning-functions">Lab 02: Sam's reusable cleaning functions</h1>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 02<br />
+<strong>Time:</strong> 90 minutes (Parts A–E required; Part F and the stretch goals are extra)<br />
+<strong>Stakeholder request:</strong> Sam Kowalczyk, IT / Data Platform lead, asks: "Three analysts have written the same trim-and-proper-case logic nine different ways. I want one cleaning function and one date-parsing function that everybody calls, a sales folder load that does not fall over when someone drops a legacy-format file into it, and the two parameters incremental refresh will need, so that we are ready when we move Sales to the database."<br />
+<strong>You will build:</strong> two documented function queries (<code>fnCleanText</code>, <code>fnParseDate</code>) applied to Products and the regional Customers extracts; a schema-normalising function (<code>fnNormalizeSales</code>) that makes the <code>sales_monthly</code> folder combine survive <code>sales_2024-07_legacy_format.csv</code>; <code>RangeStart</code>/<code>RangeEnd</code> Date/Time parameters with a half-open filter on Sales; a Query Diagnostics recording of the Customers append; and, optionally, a live look at query folding against <code>meridian.db</code> over ODBC.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M01.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M02.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed (all under <code>shared-data/data/</code>):<ul>
+<li><code>L1-core/products.csv</code>, <code>L1-core/customers.csv</code> (already loaded in your model)</li>
+<li><code>L1-core/customers_regional/customers_west.csv</code>, <code>customers_central.csv</code>, <code>customers_east.csv</code></li>
+<li><code>L1-core/sales_monthly/</code> (58 files, already the source of your <code>Sales</code> query) and <code>L1-core/messy/sales_2024-07_legacy_format.csv</code></li>
+<li><code>database/meridian.db</code> (Part F only; needs the SQLite ODBC driver)</li>
+</ul>
+</li>
+<li>Concepts from the lecture this lab exercises, in the same order (slide titles quoted): let/in, identifiers and <code>each</code> ("Anatomy of a query: the let expression", "The three structured values and their literals", "Shorthand and what it expands to"); defining, documenting and invoking functions ("Defining and documenting a function", "Invoking a function over a column"); <code>try ... otherwise</code> and cell vs step errors ("try ... otherwise: fnParseDate for three date formats", "Step errors vs cell errors", "The error-handling toolkit"); the schema-normalising function ("A schema-normalising function for the odd file"); folding indicators, View Native Query and folding breakers ("Seeing folding: indicators and View Native Query", "Common folding breakers"); Query Diagnostics ("Query Diagnostics"); incremental refresh prerequisites ("Incremental refresh: the prerequisites you set up today"); Table.Buffer and the Formula.Firewall ("Privacy levels and the Formula.Firewall error", "Table.Buffer and List.Buffer"; stretch goals).</li>
+<li>Power BI Desktop runs on Windows, so paths use backslashes. Replace <code>C:\Users\&lt;you&gt;\Documents\bi-courses</code> with wherever your copy of the repository lives. If your file has the <code>DataFolder</code> parameter from Level 1, write paths as <code>DataFolder &amp; "\customers_regional\customers_central.csv"</code>; otherwise type the full path.</li>
+<li>All M in this lab is also in <code>snippets/</code> so you can copy rather than retype. Copy exactly: M is case-sensitive (<code>Text.Proper</code>, not <code>text.proper</code>).</li>
+<li>Row counts in the Power Query editor: the status bar at the bottom left shows the count. If it says "Column profiling based on top 1000 rows", click that text and choose <strong>Column profiling based on entire data set</strong>. Turn on <strong>View → Column quality</strong>, <strong>Column distribution</strong> and <strong>Column profile</strong>; you will use all three.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>Open a new Power BI Desktop file. <strong>Home → Get data → Text/CSV</strong>, then <strong>Load</strong>, for <code>L1-core/products.csv</code> (343 rows), <code>stores.csv</code> (40), <code>customers.csv</code> (24,000) and <code>dates.csv</code> (1,826). Then <strong>Home → Get data → More… → Folder</strong>, browse to <code>L1-core/sales_monthly</code>, <strong>OK → Combine → Combine &amp; Transform Data</strong>, accept the sample file and defaults, rename the query <code>Sales</code>, <strong>Close &amp; Apply</strong> (169,502 rows). In <strong>Model view</strong> relate <code>Sales[ProductID] → Products[ProductID]</code>, <code>Sales[StoreID] → Stores[StoreID]</code>, <code>Sales[CustomerID] → Customers[CustomerID]</code>, <code>Sales[OrderDate] → Dates[Date]</code>. Create a measure <code>Total Revenue = SUM ( Sales[LineTotal] )</code>. Save as <code>Meridian-L2-M01.pbix</code>. The Returns, Targets, Inventory and Employees tables from Module 1 are not used in this lab; Module 4 onwards needs them, so if you can, finish Lab 1 first.</p>
+<p>Two things vary between students' files and the lab allows for both:</p>
+<ul>
+<li>Your <code>Customers</code> table may come from <code>customers.csv</code> (capstone rebuild) or from the three regional extracts appended in Level 1 Module 4. Either way it has a <code>City</code> column and 24,000 rows, which is all Part A needs. Part B builds a fresh, load-disabled set of regional staging queries so it does not matter which you have.</li>
+<li>Your <code>Sales</code> query must combine the <code>sales_monthly</code> <strong>folder</strong> for Part C. If it loads <code>sales_all.csv</code> instead, build a second folder query for Part C: <strong>Home → New Source → More… → Folder</strong> on <code>sales_monthly</code>, <strong>Combine &amp; Transform Data</strong>, rename it <code>SalesFolderTest</code>, untick <strong>Enable load</strong>, and use it wherever Part C says <code>Sales</code>. Do Part D on your real <code>Sales</code> query.</li>
+</ul>
+<hr />
+<h2 id="part-a-fncleantext-20-min">Part A: fnCleanText (≈20 min)</h2>
+<p>A <strong>custom function</strong> is a query whose result is a function instead of a table. Once it exists, any other query can call it, so the cleaning rule lives in exactly one place.</p>
+<ol>
+<li>Open <code>Meridian-L2-M01.pbix</code>. <strong>Home → Transform data</strong> to open the Power Query editor.</li>
+<li><strong>Home → New Source → Blank Query</strong>. A query named <code>Query1</code> appears with an empty preview.</li>
+<li>
+<p><strong>Home → Advanced Editor</strong>. Delete everything in the window and paste the short form of the function (<code>snippets/fnCleanText.m</code>):</p>
+<pre class="highlight"><code class="language-m">(t as nullable text) as nullable text =&gt;
+    if t = null then null else Text.Proper(Text.Trim(Text.Clean(t)))</code></pre>
+<p>Read it before you click <strong>Done</strong>: one parameter <code>t</code>, which may be text or null; a promise to return text or null; the arrow <code>=&gt;</code>; and the body. <code>Text.Clean</code> removes control characters such as tabs and line breaks, <code>Text.Trim</code> removes leading and trailing spaces, <code>Text.Proper</code> capitalises the first letter of each word. Click <strong>Done</strong>.</p>
+</li>
+<li>
+<p>The preview changes to a small form with a text box labelled <code>t</code> and an <strong>Invoke</strong> button. That is how Power Query shows a query whose value is a function. In the Query Settings pane rename the query <code>fnCleanText</code>. The icon in the Queries pane changes to <em>fx</em>.</p>
+</li>
+<li>Test it. In the <code>t</code> box type <code>pro pfd</code> (two spaces before, one after) and click <strong>Invoke</strong>. Power Query creates a query <code>Invoked Function</code> whose single value is <code>Pro Pfd</code>. Note two things: the spaces are gone, and the acronym <code>PFD</code> has been proper-cased to <code>Pfd</code>. Right-click <strong>Invoked Function → Delete</strong>.</li>
+<li>Apply it to products. Select <strong>Products</strong> in the Queries pane and click its last step in Applied Steps. <strong>Add Column → Invoke Custom Function</strong>. Set <strong>New column name</strong> = <code>ProductName_Clean</code>, <strong>Function query</strong> = <code>fnCleanText</code>. For the parameter <code>t</code>, leave the drop-down on <strong>Column Name</strong> and choose <code>ProductName</code>. <strong>OK</strong>.</li>
+<li>
+<p>Look at the formula bar (if hidden: <strong>View → Formula Bar</strong>). The generated step is:</p>
+<pre class="highlight"><code class="language-m">= Table.AddColumn(#"Changed Type", "ProductName_Clean", each fnCleanText([ProductName]))</code></pre>
+<p>Your previous step name may differ from <code>#"Changed Type"</code>. The <code>each ... [ProductName]</code> is the shorthand from the lecture: a function of the current row that passes the row's <code>ProductName</code> to <code>fnCleanText</code>.</p>
+</li>
+<li>
+<p>Compare the two columns. Open <strong>Column distribution</strong> for <code>ProductName</code> and <code>ProductName_Clean</code>: both show <strong>341</strong> distinct values (two product names are legitimately duplicated in the source, so 343 rows give 341 names). <code>Text.Proper</code> therefore changed no name's identity, but it did change some spellings. Find them: click the filter arrow on <code>ProductName_Clean</code> → <strong>Text Filters → Contains…</strong> → <code>Pfd</code> → <strong>OK</strong>. You see <strong>9</strong> rows: <code>Pro Pfd 850</code>, <code>Alpine Pfd 240</code>, <code>Summit Pfd 410</code> and six more. PFD stands for <em>personal flotation device</em>; proper-casing it is wrong. In Applied Steps, delete the <code>Filtered Rows</code> step you just created (click the × next to it) so all 343 rows return.</p>
+</li>
+<li>Fix the acronym on the clean column only. Select <code>ProductName_Clean</code>. <strong>Transform → Replace Values</strong>: <strong>Value To Find</strong> = <code>Pfd</code>, <strong>Replace With</strong> = <code>PFD</code>, <strong>OK</strong>. Replace Values on text is case-sensitive, so <code>Pfd</code> is matched and nothing else is touched.</li>
+<li>Swap the columns. Select <code>ProductName</code> → <strong>Home → Remove Columns</strong>. Right-click <code>ProductName_Clean</code> → <strong>Rename</strong> → <code>ProductName</code>. With it still selected, <strong>Home → Data Type → Text</strong> (Invoke Custom Function produces type <em>Any</em>, shown as ABC123, and the model wants a declared type). Visuals bind to the column by name, so your Module 1 report keeps working.</li>
+<li>Now customers. Select <strong>Customers</strong>, click its last step, <strong>Add Column → Invoke Custom Function</strong>: name <code>City_Clean</code>, function <code>fnCleanText</code>, <code>t</code> = column <code>City</code>, <strong>OK</strong>. Compare distributions: <code>City</code> and <code>City_Clean</code> both show <strong>15,185</strong> distinct values, and the Column quality bars show 0% error. Every Meridian city is already proper-cased, which is exactly what Sam wants to <em>prove</em> rather than assume. Remove <code>City</code>, rename <code>City_Clean</code> to <code>City</code>, set type <strong>Text</strong>.</li>
+<li>
+<p>Document the function so the next analyst gets a help card. Select <strong>fnCleanText → Home → Advanced Editor</strong>, replace everything with <code>snippets/fnCleanText_documented.m</code>:</p>
+<pre class="highlight"><code class="language-m">let
+    fn = (t as nullable text) as nullable text =&gt;
+        if t = null then null
+        else Text.Proper(Text.Trim(Text.Clean(t))),
+    doc = type function (t as nullable text) as nullable text
+        meta [
+            Documentation.Name = "fnCleanText",
+            Documentation.Description = "Removes control characters, trims leading/trailing spaces and proper-cases each word. Returns null for null. Note: acronyms such as PFD become Pfd; fix them with a Replace Values step.",
+            Documentation.Examples = {
+                [ Description = "Basic clean", Code = "fnCleanText(""  pro pfd "")", Result = "Pro Pfd" ],
+                [ Description = "Null passes through", Code = "fnCleanText(null)", Result = "null" ]
+            }
+        ]
+in
+    Value.ReplaceType(fn, doc)</code></pre>
+<p>Click <strong>Done</strong>. The invoke form now shows the description and the examples under the text box. Open <strong>Products</strong>, click the step that calls the function and confirm the preview is unchanged: the function body is identical, only its documented type changed. (Two quote marks in a row inside a string is how M writes one literal quote.)</p>
+</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the fnCleanText query selected, the invoke form showing the description and two examples, and the fx icon in the Queries pane.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> <code>Products</code> has <strong>343</strong> rows; <code>ProductName</code> shows <strong>341</strong> distinct values; a text filter for <code>Pfd</code> returns <strong>0</strong> rows and a filter for <code>PFD</code> returns <strong>9</strong> (delete the filter steps afterwards). <code>Customers</code> has <strong>24,000</strong> rows and <code>City</code> has <strong>15,185</strong> distinct values. Both queries' last step types the renamed column as Text.</p>
+</blockquote>
+<h2 id="part-b-fnparsedate-and-the-regional-dates-20-min">Part B: fnParseDate and the regional dates (≈20 min)</h2>
+<p>Meridian's regional customer extracts write dates three ways: ISO (<code>2026-03-10</code>) in West, <code>MM/DD/YYYY</code> in Central and <code>dd-MMM-yyyy</code> (<code>08-Oct-1985</code>) in East. One function should read all three.</p>
+<ol start="13">
+<li>
+<p><strong>Home → New Source → Blank Query → Home → Advanced Editor</strong>. Paste <code>snippets/fnParseDate.m</code>:</p>
+<pre class="highlight"><code class="language-m">(t as nullable text) as nullable date =&gt;
+let
+    s = if t = null then null else Text.Trim(t),
+    result =
+        if s = null or s = "" then null
+        else try Date.FromText(s, [Format = "yyyy-MM-dd", Culture = "en-US"])
+        otherwise try Date.FromText(s, [Format = "MM/dd/yyyy", Culture = "en-US"])
+        otherwise Date.FromText(s, [Format = "dd-MMM-yyyy", Culture = "en-US"])
+in
+    result</code></pre>
+<p><code>try X otherwise Y</code> evaluates <code>X</code>; only if <code>X</code> raises an error does it evaluate <code>Y</code>. Two of them chained give three attempts in order. Each <code>Date.FromText</code> receives an options record with a <code>Format</code> pattern and an explicit <code>Culture</code>, so the result is the same on any machine. The last attempt is deliberately <em>not</em> wrapped in <code>try</code>: a value in none of the three formats becomes a visible error cell rather than a silent null. Click <strong>Done</strong> and rename the query <code>fnParseDate</code>.</p>
+</li>
+<li>
+<p>Test it with a list. <strong>Home → New Source → Blank Query → Advanced Editor</strong>, paste <code>snippets/Test_fnParseDate.m</code>:</p>
+<pre class="highlight"><code class="language-m">let
+    tests = {"2024-07-01", "07/01/2024", "01-Jul-2024", " 08-Oct-1985 ", null, "31/12/2025"},
+    result = List.Transform(tests, fnParseDate)
+in
+    result</code></pre>
+<p><strong>Done</strong>, rename <code>Test_fnParseDate</code>. The preview is a list: three rows of <code>7/1/2024</code> (shown in your regional format), <code>10/8/1985</code>, <code>null</code>, and <strong>Error</strong> on the last row. Click the word <strong>Error</strong>: the message says the input could not be parsed as a Date. <code>31/12/2025</code> matches none of the three patterns (<code>MM</code> cannot be 31). That is a <strong>cell error</strong>: the list still evaluates, one item is bad.<br />
+15. See how cell errors are handled. With the list selected, <strong>List Tools → Transform → To Table</strong> → <strong>OK</strong>. Now <strong>Home → Keep Rows → Keep Errors</strong>: one row remains. Then delete the <code>Kept Errors</code> step and instead <strong>Transform → Replace Errors</strong> → <code>null</code> → <strong>OK</strong>: the last row becomes null. Delete that step too. Right-click <strong>Test_fnParseDate</strong> → untick <strong>Enable load</strong>. You can delete this query at the end of the lab or keep it as documentation.<br />
+16. Build the Central staging query. <strong>Home → New Source → Text/CSV</strong>, browse to <code>customers_regional\customers_central.csv</code>, <strong>Open → OK</strong>. Rename it <code>Stg_Customers_Central</code>. In Applied Steps <strong>delete the automatic <code>Changed Type</code> step</strong>: depending on your Windows locale it may have guessed <code>Joined</code> and <code>DOB</code> as dates or left them as text, and the function expects text. Check that <code>Joined</code> and <code>DOB</code> now show the ABC (Text) icon.<br />
+17. <strong>Add Column → Invoke Custom Function</strong>: name <code>JoinDate</code>, function <code>fnParseDate</code>, <code>t</code> = column <code>Joined</code>. <strong>OK</strong>. Repeat: name <code>BirthDate</code>, <code>t</code> = column <code>DOB</code>. Select both new columns → <strong>Home → Data Type → Date</strong>.<br />
+18. Check with the profile. Select <code>JoinDate</code>; <strong>Column quality</strong> shows <strong>0%</strong> Error and <strong>0%</strong> Empty; <strong>Column profile</strong> (bottom pane) shows <strong>Min</strong> 1/2/2012 and <strong>Max</strong> 10/30/2026. <code>BirthDate</code> ranges from 1/1/1950 to 12/15/2006.<br />
+19. Reduce to what the append needs. Right-click <code>Cust ID</code> → <strong>Rename</strong> → <code>CustomerID</code>. Select <code>CustomerID</code>, <code>JoinDate</code>, <code>BirthDate</code> → <strong>Home → Remove Columns → Remove Other Columns</strong>. Right-click <strong>Stg_Customers_Central</strong> → untick <strong>Enable load</strong>.<br />
+20. Build East the same way: <strong>New Source → Text/CSV</strong> → <code>customers_east.csv</code>, rename <code>Stg_Customers_East</code>, delete <code>Changed Type</code>, invoke <code>fnParseDate</code> on <code>join_date</code> as <code>JoinDate</code> and on <code>birth_date</code> as <code>BirthDate</code>, set both to <strong>Date</strong>, rename <code>customer_id</code> → <code>CustomerID</code>, keep only the three columns, untick <strong>Enable load</strong>. <code>JoinDate</code> min 1/1/2012, max 10/30/2026, 0% error.<br />
+21. Build West: <strong>New Source → Text/CSV</strong> → <code>customers_west.csv</code>, rename <code>Stg_Customers_West</code>. Its dates are ISO and the automatic <code>Changed Type</code> already made them Date; leave it. (If you want proof that the same function reads ISO too, delete <code>Changed Type</code>, invoke <code>fnParseDate</code> on <code>JoinDate</code> and <code>BirthDate</code> as <code>JoinDate2</code>/<code>BirthDate2</code>, compare, then undo.) Keep only <code>CustomerID</code>, <code>JoinDate</code>, <code>BirthDate</code>; untick <strong>Enable load</strong>.<br />
+22. Append them. Select <strong>Stg_Customers_West → Home → Append Queries → Append Queries as New</strong> (the arrow under the button) → <strong>Three or more tables</strong>, add <code>Stg_Customers_Central</code> and <code>Stg_Customers_East</code>, <strong>OK</strong>. Rename the result <code>CustomersRegional</code>. It must have exactly <strong>3</strong> columns; a fourth means a name mismatch in one staging query. Untick <strong>Enable load</strong>: the model's <code>Customers</code> table stays as it is, and Module 3 sees exactly what it expects.<br />
+23. Select the four queries (Ctrl-click) → right-click → <strong>Move To Group → New Group…</strong> → <code>Lab2 Staging</code> → <strong>OK</strong>. Put <code>fnCleanText</code>, <code>fnParseDate</code>, <code>Test_fnParseDate</code> in a group <code>Functions</code> the same way.</p>
+</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: CustomersRegional with 24,000 rows, three columns, and the Column profile for JoinDate showing Min 1/1/2012 and Max 10/30/2026.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> <code>Stg_Customers_Central</code> <strong>5,483</strong> rows, <code>Stg_Customers_East</code> <strong>8,052</strong>, <code>Stg_Customers_West</code> <strong>10,465</strong>; <code>CustomersRegional</code> <strong>24,000</strong> rows and 3 columns, <code>JoinDate</code> and <code>BirthDate</code> typed Date with <strong>0%</strong> Error; <code>JoinDate</code> Min <strong>1/1/2012</strong>, Max <strong>10/30/2026</strong>. Optional deeper check: filter <code>JoinDate</code> to the year 2026 and read <strong>1,345</strong> rows, then delete the filter step.</p>
+</blockquote>
+<h2 id="part-c-the-odd-file-in-the-folder-20-min">Part C: The odd file in the folder (≈20 min)</h2>
+<p>In Level 1 you saw that dropping <code>sales_2024-07_legacy_format.csv</code> into <code>sales_monthly</code> makes Combine Files produce thousands of null rows, and you fixed it by filtering the file out. Now you make the per-file transform tolerant instead, so the folder load survives the file.</p>
+<ol start="24">
+<li>In <strong>File Explorer</strong>, copy <code>L1-core\messy\sales_2024-07_legacy_format.csv</code> into <code>L1-core\sales_monthly</code>. The folder now has <strong>59</strong> files. (You will remove it again in step 30.)</li>
+<li>In Power Query select <strong>Sales</strong> → <strong>Home → Refresh Preview</strong>. The status bar now reads <strong>173,095</strong> rows (169,502 + 3,593). Select <code>OrderID</code>: Column quality shows about <strong>2%</strong> Empty. Scroll to <code>Quantity</code> and <code>LineTotal</code>: the same. Combine Files expanded only the columns of the sample file, and the legacy file calls them <code>Order No</code>, <code>Qty</code> and <code>Net Amount</code>. No error anywhere, which is what makes this dangerous.</li>
+<li>
+<p>Create the normaliser. <strong>Home → New Source → Blank Query → Advanced Editor</strong>, paste <code>snippets/fnNormalizeSales.m</code>:</p>
+<pre class="highlight"><code class="language-m">(t as table) as table =&gt;
+let
+    names = Table.ColumnNames(t),
+    map = {{"Order No", "OrderID"}, {"Qty", "Quantity"}, {"Net Amount", "LineTotal"}},
+    present = List.Select(map, each List.Contains(names, _{0})),
+    renamed = Table.RenameColumns(t, present),
+    amount = Table.TransformColumns(renamed,
+        {{"LineTotal", each Number.FromText(Text.Remove(_, {"$", ","}), "en-US")}}),
+    dates = Table.TransformColumns(amount,
+        {{"OrderDate", fnParseDate}, {"ShipDate", fnParseDate}})
+in
+    dates</code></pre>
+<p>Read the <code>present</code> step: <code>_{0}</code> is the first item of each rename pair (the old name), and <code>List.Select</code> keeps only the pairs whose old name exists in this file. <code>Table.RenameColumns</code> would raise a <strong>step error</strong> if asked to rename a column that is not there, so clean files pass through untouched. <code>amount</code> strips <code>$</code> and <code>,</code> before converting, and works for clean files too because at this point every column is still text. <code>dates</code> reuses <code>fnParseDate</code> for both date columns. <strong>Done</strong>, rename <code>fnNormalizeSales</code>, move it to the <code>Functions</code> group.</p>
+</li>
+<li>
+<p>Wire it in. In the Queries pane expand <strong>Helper Queries</strong> (created by Combine Files) and select <strong>Transform Sample File</strong>. Its Applied Steps are <code>Source</code>, <code>Promoted Headers</code>, <code>Changed Type</code>. Click <strong>Promoted Headers</strong>. Click the <strong>fx</strong> button to the left of the formula bar; Power Query asks whether to insert a step — click <strong>Insert</strong>. The formula bar shows <code>= #"Promoted Headers"</code>. Change it to:</p>
+<pre class="highlight"><code class="language-m">= fnNormalizeSales(#"Promoted Headers")</code></pre>
+<p>Press <strong>Enter</strong>. Right-click the new step → <strong>Rename</strong> → <code>Normalized</code>. Click <code>Changed Type</code>: it now reads <code>Table.TransformColumnTypes(Normalized, ...)</code> and the preview is still the January 2022 sample, unchanged, because that file had nothing to rename.</p>
+</li>
+<li>
+<p>Select <strong>Sales → Home → Refresh Preview</strong>. Still <strong>173,095</strong> rows, but <code>OrderID</code>, <code>Quantity</code> and <code>LineTotal</code> show <strong>0%</strong> Empty. The legacy rows are now real rows. Check the dates: filter <code>OrderDate</code> → <strong>Date Filters → Between…</strong> 7/1/2024 and 7/31/2024 → <strong>OK</strong> → <strong>7,186</strong> rows (3,593 × 2, because the legacy file is a copy of July 2024 in the old format). Delete the <code>Filtered Rows</code> step.</p>
+</li>
+<li>Optional model check: <strong>Home → Close &amp; Apply</strong>, add a Card with <code>Total Revenue</code>: <strong>$51,926,732.55</strong> (the normal $50,613,219.96 plus a second July 2024 of $1,313,512.59). Return with <strong>Home → Transform data</strong>.</li>
+<li>Restore the folder so every later checkpoint matches. In <strong>File Explorer</strong> delete <code>sales_2024-07_legacy_format.csv</code> from <code>sales_monthly</code> (the original in <code>messy\</code> is untouched). In Power Query select <strong>Sales → Home → Refresh Preview</strong> → <strong>169,502</strong> rows. Leave the <code>Normalized</code> step in Transform Sample File: it costs nothing on clean files and protects the load. If you would rather keep the legacy file in the folder, the alternative is to click the <code>Filtered Hidden Files1</code> step, filter the <code>Name</code> column with <strong>Text Filters → Does Not Contain…</strong> → <code>legacy</code>, and accept <strong>Insert step</strong>; the count also returns to 169,502. Do one or the other, not both.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Transform Sample File with the Normalized step selected and the formula bar showing <code>= fnNormalizeSales(#"Promoted Headers")</code>.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> before the fix: <strong>173,095</strong> rows with ~2% Empty in <code>OrderID</code>. After the fix: <strong>173,095</strong> rows, <strong>0%</strong> Empty, July 2024 = <strong>7,186</strong> lines. After removing (or filtering out) the file: <strong>169,502</strong> rows and July 2024 = <strong>3,593</strong> lines. Total Revenue back to <strong>$50,613,219.96</strong>.</p>
+</blockquote>
+<h2 id="part-d-rangestart-and-rangeend-10-min">Part D: RangeStart and RangeEnd (≈10 min)</h2>
+<p>Incremental refresh (configured in Level 3) requires two <strong>Date/Time</strong> parameters with exactly these names, and a filter on the fact table that uses them. You create both now so the model is ready.</p>
+<ol start="31">
+<li><strong>Home → Manage Parameters → New Parameter</strong>. <strong>Name</strong> = <code>RangeStart</code>, tick <strong>Required</strong>, <strong>Type</strong> = <code>Date/Time</code>, <strong>Suggested Values</strong> = <code>Any value</code>, <strong>Current Value</strong> = 1 January 2022 at midnight, typed in your regional format (for example <code>1/1/2022 12:00:00 AM</code>). Click <strong>New</strong> in the same dialog to add a second parameter: <strong>Name</strong> = <code>RangeEnd</code>, <strong>Type</strong> = <code>Date/Time</code>, <strong>Current Value</strong> = 31 December 2026 at midnight (<code>12/31/2026 12:00:00 AM</code>). <strong>OK</strong>. Move both to the <code>Parameters</code> group (create it if you do not have one).</li>
+<li>
+<p>Select <strong>Sales</strong> and click its <strong>last</strong> step. Click <strong>fx</strong> to add a step; the formula bar shows <code>= #"&lt;your last step&gt;"</code>. Replace the line with the following, keeping your own last step's name inside <code>Table.SelectRows(</code> (<code>snippets/RangeFilter.m</code>):</p>
+<pre class="highlight"><code class="language-m">= Table.SelectRows(#"Changed Type", each [OrderDate] &gt;= Date.From(RangeStart) and [OrderDate] &lt; Date.From(RangeEnd))</code></pre>
+<p>Press <strong>Enter</strong> and rename the step <code>FilterRange</code>. Two things to notice. First, the interval is <strong>half-open</strong>: <code>&gt;=</code> at the start, <code>&lt;</code> at the end. If both ends were inclusive, a row stamped exactly on a boundary would belong to two refresh partitions and be counted twice; half-open intervals tile the timeline with no gaps and no overlaps. Second, <code>Date.From(...)</code>: <code>OrderDate</code> is a Date column and the parameters are Date/Time. M does not compare a Date with a DateTime (you would get <em>We cannot apply operator &gt;= to types Date and DateTime</em>), so the parameters are converted in the filter while staying Date/Time, which the incremental refresh dialog insists on.</p>
+</li>
+<li>
+<p>The status bar still reads <strong>169,502</strong>: every order date (2022-01-01 to 2026-10-31) lies inside the window. Prove the filter works: select <strong>RangeStart</strong>, set <strong>Current Value</strong> to <code>1/1/2025 12:00:00 AM</code>, select <strong>RangeEnd</strong>, set <code>1/1/2026 12:00:00 AM</code>, select <strong>Sales</strong>: <strong>39,694</strong> rows (the 2025 line count from REFERENCE_NUMBERS). Restore both values (2022-01-01 and 2026-12-31) and confirm <strong>169,502</strong>.</p>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> the Queries pane shows <code>RangeStart</code> and <code>RangeEnd</code> with the parameter icon and type Date/Time; <code>Sales</code> ends with a <code>FilterRange</code> step and <strong>169,502</strong> rows; with the 2025 window the count is <strong>39,694</strong>.</p>
+</blockquote>
+<h2 id="part-e-query-diagnostics-on-the-customers-append-10-min">Part E: Query Diagnostics on the Customers append (≈10 min)</h2>
+<ol start="34">
+<li><strong>File → Options and settings → Options → Global → Diagnostics</strong>. Under <em>Query Diagnostics</em> make sure diagnostics are enabled in the Query Editor, and under <em>Diagnostics level</em> tick both <strong>Aggregated</strong> and <strong>Detailed</strong>; tick <strong>Performance counters</strong> under <em>Additional diagnostics</em>. <strong>OK</strong>. (Exact labels vary slightly between monthly releases; the section is always <em>Diagnostics</em> under <em>Global</em>.)</li>
+<li>Select <strong>CustomersRegional</strong>. <strong>Tools → Start Diagnostics</strong>. Then <strong>Home → Refresh Preview</strong>. Wait for the preview to finish. <strong>Tools → Stop Diagnostics</strong>.</li>
+<li>A new group <strong>Diagnostics</strong> appears with queries named like <code>Diagnostics_Aggregated_2026-11-19_10:15</code>, <code>Diagnostics_Detailed_...</code> and <code>Diagnostics_Performance Counters_...</code>. Open the <strong>Aggregated</strong> one. Each row is one operation the engine performed. Click the header of <strong>Exclusive Duration</strong> and sort <strong>descending</strong>: the top rows are the reads of the three CSV files and the append. Look at these columns:<ul>
+<li><strong>Data Source Kind</strong> — <code>File</code> for the CSV reads.</li>
+<li><strong>Data Source Query</strong> — <strong>empty on every row</strong>. A CSV has no query language, so nothing folded; this column is where a SQL statement would appear for a database source.</li>
+<li><strong>Row Count</strong> and <strong>Exclusive Duration</strong> — how many rows each operation produced and how long it took on its own. Write down the duration of the longest row; you will compare it in Stretch goal 1.</li>
+</ul>
+</li>
+<li>Open the <strong>Detailed</strong> query: the same work as individual events with start and end times. This is for deep investigations; today just notice that the three file reads happen one after another.</li>
+<li>Try the targeted form: select <strong>CustomersRegional</strong>, right-click its <code>Appended Query</code> step → <strong>Diagnose Step</strong>. A second set of diagnostics queries appears covering only that step.</li>
+<li>Diagnostics queries are ordinary queries and would load into your model. Select all of them → right-click → <strong>Delete</strong> (or untick <strong>Enable load</strong> if you want to keep them for reference). Delete the empty <code>Diagnostics</code> group.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Diagnostics_Aggregated query sorted by Exclusive Duration descending, with the Data Source Kind and Data Source Query columns visible.</em></p>
+<p>✅ <strong>Checkpoint E:</strong> the Aggregated table contains rows with <strong>Data Source Kind = File</strong> for each of the three regional CSVs and an <strong>empty Data Source Query</strong> throughout. The Diagnostics group has been deleted or load-disabled before you save.</p>
+</blockquote>
+<h2 id="part-f-optional-folding-against-meridiandb-over-odbc-15-min">Part F (optional): Folding against meridian.db over ODBC (≈15 min)</h2>
+<p>This part needs the <strong>SQLite ODBC driver</strong> (64-bit, matching your Power BI Desktop) installed on your machine; the course does not include it. If you cannot install software, read the steps and the answer key and move on.</p>
+<ol start="40">
+<li>
+<p><strong>Home → New Source → More… → ODBC → Connect</strong>. Leave <strong>Data source name (DSN)</strong> as <em>(None)</em>. Expand <strong>Advanced options</strong> and in <strong>Connection string</strong> paste (<code>snippets/PartF_ODBC.m</code>), with your own path:</p>
+<pre class="highlight"><code>Driver={SQLite3 ODBC Driver};Database=C:\Users\&lt;you&gt;\Documents\bi-courses\shared-data\data\database\meridian.db</code></pre>
+<p><strong>OK</strong>. On the credentials page choose <strong>Default or Custom</strong> with both boxes empty, <strong>Connect</strong>.<br />
+41. In the Navigator tick <strong>Sales</strong> → <strong>Transform Data</strong> (if the editor is already open the table is added as a new query). Rename it <code>Db_Sales</code> and untick <strong>Enable load</strong>; this is a laboratory query, not a model table.<br />
+42. Look at the Applied Steps pane: each step carries a small <strong>folding indicator</strong> icon. Hover <code>Navigation</code>: it should say the step folds.<br />
+43. Click the filter arrow on <code>StoreID</code> → <strong>Text Filters → Equals…</strong> → <code>WEB</code> → <strong>OK</strong>. <strong>73,590</strong> rows. The indicator on <code>Filtered Rows</code> stays green. Right-click the step → <strong>View Native Query</strong>: a SQL statement with <code>where "StoreID" = 'WEB'</code>. The database did the filtering.<br />
+44. <strong>Transform → Group By</strong>: group by <code>ProductID</code>, new column <code>Lines</code>, operation <strong>Count Rows</strong>, <strong>OK</strong>. <strong>343</strong> rows. <strong>View Native Query</strong> now shows <code>group by</code>. Still folding.<br />
+45. <strong>Add Column → Index Column → From 1</strong>. The indicator on <code>Added Index</code> turns red (does not fold), and <strong>View Native Query</strong> is greyed out. From this step on, every row would be pulled to your machine and processed locally.<br />
+46. Delete the <code>Added Index</code> step; the indicator and View Native Query come back. Note that <code>OrderDate</code> arrives as <strong>text</strong> (SQLite stores dates as text), so a Changed Type to Date here would also need checking against the indicator.</p>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> <strong>73,590</strong> rows after the WEB filter and <strong>343</strong> groups after Group By, both with a green indicator and a readable native query; the index column shows the red indicator and View Native Query is unavailable. If your driver shows the grey "unknown" indicator on every step, see Troubleshooting.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>File → Save As</strong> <code>Meridian-L2-M02.pbix</code>. Before saving, confirm in the Queries pane: <code>fnCleanText</code>, <code>fnParseDate</code>, <code>fnNormalizeSales</code> (fx icons), <code>RangeStart</code> and <code>RangeEnd</code> (parameter icons), the <code>Lab2 Staging</code> group load-disabled, and no Diagnostics queries. <strong>Home → Close &amp; Apply</strong> and check <code>Total Revenue</code> = <strong>$50,613,219.96</strong> on a card.</li>
+<li>What you built: two documented, reusable functions applied through Invoke Custom Function; a folder combine that survives a legacy-format file; the incremental-refresh parameters and half-open filter; a diagnostics recording you can read; and, optionally, first-hand evidence of query folding.</li>
+<li>What's next: Module 3 opens <code>Meridian-L2-M02.pbix</code> and leaves Power Query for DAX evaluation context. It expects <code>RangeStart</code>, <code>RangeEnd</code>, <code>fnCleanText</code> and <code>fnParseDate</code> to be present.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Measure Table.Buffer / List.Buffer.</strong> Build a load-disabled query <code>WebCustomers</code> that returns the distinct <code>CustomerID</code> values of WEB sales, then two Reference copies of <code>Sales</code>: <code>Stretch_NoBuffer</code> adds a column <code>List.Contains(WebCustomers, [CustomerID])</code>; <code>Stretch_Buffer</code> first sets <code>Buffered = List.Buffer(WebCustomers)</code> and uses that. Run <strong>Tools → Start Diagnostics</strong>, refresh each preview, stop, and compare the Aggregated durations. M is in <code>snippets/Stretch.m</code>. — <em>Answer:</em> the buffered version evaluates the list once and is usually several times faster; the unbuffered version may re-evaluate <code>WebCustomers</code> repeatedly. If your two timings are similar, the engine cached the list on its own; the lesson stands: buffer only after measuring, and never before a step that would otherwise fold.</li>
+<li><strong>Provoke and fix a Formula.Firewall error</strong> (needs Part F). Create a query <code>TopStoreID</code> that reads <code>stores.csv</code> and returns <code>Headers{0}[StoreID]</code> (a single text value, <code>S001</code>), then add a step to <code>Db_Sales</code>: <code>Table.SelectRows(#"Navigation", each [StoreID] = TopStoreID)</code>. — <em>Answer:</em> the step fails with <em>Formula.Firewall: Query 'Db_Sales' (step 'Filtered Rows') references other queries or steps, so it may not directly access a data source. Please rebuild this data combination.</em> The filter would fold a value read from a file into a query sent to the database, and the two sources have no compatible privacy level. Fix: <strong>File → Options and settings → Data source settings</strong>, select the folder source and the ODBC source in turn, <strong>Edit Permissions → Privacy Level → Organizational</strong>, then <strong>Refresh Preview</strong>. The alternative structural fix is to keep each source in its own staging query and combine in a third. Do not use <em>Always ignore Privacy Level settings</em>; it only silences your laptop.</li>
+<li><strong>An acronym-aware fnCleanText.</strong> Rewrite the function so that a list of acronyms (<code>PFD</code>, <code>GPS</code>, <code>UV</code>) is restored after <code>Text.Proper</code>, removing the need for the Replace Values step. — <em>Answer:</em> see <code>snippets/Stretch.m</code>: <code>List.Accumulate(acronyms, base, (state, a) =&gt; Text.Replace(state, Text.Proper(a), a))</code> walks the list and replaces the proper-cased form of each acronym with the original. Applied to Products it gives the same 343 rows and 341 distinct names as Part A with no <code>Pfd</code>.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Token Comma expected</em> or <em>Token Eof expected</em> in the Advanced Editor</td>
+<td>A missing comma between steps, or a comma after the last step before <code>in</code></td>
+<td>Every step except the last ends with a comma; the last has none</td>
+</tr>
+<tr>
+<td>Invoke Custom Function dialog does not list your function</td>
+<td>The query is not a function (it still has a <code>let</code> returning a table) or has not been renamed</td>
+<td>Open Advanced Editor; the whole query must evaluate to <code>(…) =&gt; …</code> or to <code>Value.ReplaceType(fn, doc)</code></td>
+</tr>
+<tr>
+<td><code>JoinDate</code> is all errors: <em>We cannot convert the value #date(...) to type Text</em></td>
+<td>The automatic Changed Type step already turned <code>Joined</code>/<code>DOB</code> into dates, so <code>fnParseDate</code> received a date, not text</td>
+<td>Delete the <code>Changed Type</code> step in the staging query (Part B step 16)</td>
+</tr>
+<tr>
+<td>US dates in the legacy file come out as the wrong month or as errors</td>
+<td>Pattern uses lowercase <code>mm</code> (minutes) or <code>dd-MMM</code> instead of <code>MM/dd</code></td>
+<td>Copy <code>fnParseDate</code> from <code>snippets/</code>; <code>MM</code> = month, <code>mm</code> = minutes, <code>MMM</code> = Jul</td>
+</tr>
+<tr>
+<td><em>The column 'Order No' of the table wasn't found</em> in Transform Sample File</td>
+<td>The normaliser renames unconditionally instead of through <code>List.Select(... List.Contains ...)</code></td>
+<td>Use <code>fnNormalizeSales</code> exactly as in the snippet; renames apply only when present</td>
+</tr>
+<tr>
+<td><em>We cannot apply operator &gt;= to types Date and DateTime</em> on the <code>FilterRange</code> step</td>
+<td>Comparing a Date column with Date/Time parameters directly</td>
+<td>Wrap the parameters: <code>Date.From(RangeStart)</code> and <code>Date.From(RangeEnd)</code></td>
+</tr>
+<tr>
+<td><code>Sales</code> still shows 173,095 after deleting the legacy file</td>
+<td>The folder listing is cached in the preview</td>
+<td><strong>Home → Refresh Preview All</strong>, or click the <code>Source</code> step and refresh</td>
+</tr>
+<tr>
+<td>Part F: every step shows the grey "unknown" indicator and View Native Query is greyed even on <code>Navigation</code></td>
+<td>The ODBC driver does not report its SQL capabilities to the connector, so the indicator cannot decide</td>
+<td>This is driver-dependent; try a DSN configured in the ODBC Data Source Administrator, or accept that the evidence is unavailable and read the answer key</td>
+</tr>
+<tr>
+<td>New tables named <code>Diagnostics_...</code> appear in the Data pane after Close &amp; Apply</td>
+<td>Diagnostics queries loaded into the model</td>
+<td>Delete them in Power Query or untick Enable load (Part E step 39)</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All M used in this lab, in order:</p>
+<pre class="highlight"><code class="language-m">// Part A — fnCleanText (short form)
+(t as nullable text) as nullable text =&gt;
+    if t = null then null else Text.Proper(Text.Trim(Text.Clean(t)))
+
+// Part A — generated invoke step on Products (your previous step name may differ)
+= Table.AddColumn(#"Changed Type", "ProductName_Clean", each fnCleanText([ProductName]))
+
+// Part A — fnCleanText (documented form)
+let
+    fn = (t as nullable text) as nullable text =&gt;
+        if t = null then null
+        else Text.Proper(Text.Trim(Text.Clean(t))),
+    doc = type function (t as nullable text) as nullable text
+        meta [
+            Documentation.Name = "fnCleanText",
+            Documentation.Description = "Removes control characters, trims leading/trailing spaces and proper-cases each word. Returns null for null. Note: acronyms such as PFD become Pfd; fix them with a Replace Values step.",
+            Documentation.Examples = {
+                [ Description = "Basic clean", Code = "fnCleanText(""  pro pfd "")", Result = "Pro Pfd" ],
+                [ Description = "Null passes through", Code = "fnCleanText(null)", Result = "null" ]
+            }
+        ]
+in
+    Value.ReplaceType(fn, doc)
+
+// Part B — fnParseDate
+(t as nullable text) as nullable date =&gt;
+let
+    s = if t = null then null else Text.Trim(t),
+    result =
+        if s = null or s = "" then null
+        else try Date.FromText(s, [Format = "yyyy-MM-dd", Culture = "en-US"])
+        otherwise try Date.FromText(s, [Format = "MM/dd/yyyy", Culture = "en-US"])
+        otherwise Date.FromText(s, [Format = "dd-MMM-yyyy", Culture = "en-US"])
+in
+    result
+
+// Part B — Test_fnParseDate
+let
+    tests = {"2024-07-01", "07/01/2024", "01-Jul-2024", " 08-Oct-1985 ", null, "31/12/2025"},
+    result = List.Transform(tests, fnParseDate)
+in
+    result
+
+// Part C — fnNormalizeSales
+(t as table) as table =&gt;
+let
+    names = Table.ColumnNames(t),
+    map = {{"Order No", "OrderID"}, {"Qty", "Quantity"}, {"Net Amount", "LineTotal"}},
+    present = List.Select(map, each List.Contains(names, _{0})),
+    renamed = Table.RenameColumns(t, present),
+    amount = Table.TransformColumns(renamed,
+        {{"LineTotal", each Number.FromText(Text.Remove(_, {"$", ","}), "en-US")}}),
+    dates = Table.TransformColumns(amount,
+        {{"OrderDate", fnParseDate}, {"ShipDate", fnParseDate}})
+in
+    dates
+
+// Part C — inserted step in Transform Sample File (renamed Normalized)
+= fnNormalizeSales(#"Promoted Headers")
+
+// Part D — FilterRange step on Sales (previous step name may differ)
+= Table.SelectRows(#"Changed Type", each [OrderDate] &gt;= Date.From(RangeStart) and [OrderDate] &lt; Date.From(RangeEnd))
+
+// Part F — ODBC connection string (Advanced options → Connection string)
+Driver={SQLite3 ODBC Driver};Database=C:\Users\&lt;you&gt;\Documents\bi-courses\shared-data\data\database\meridian.db</code></pre>
+<p>Checkpoint values (computed with Python from the CSVs and <code>meridian.db</code>; revenue = SUM of LineTotal):</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Products 343 rows, ProductName 341 distinct, 0 rows containing <code>Pfd</code>, 9 containing <code>PFD</code>; Customers 24,000 rows, City 15,185 distinct</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Central 5,483 · East 8,052 · West 10,465; CustomersRegional 24,000 rows × 3 columns, 0% errors; JoinDate 2012-01-01 to 2026-10-30; 1,345 joined in 2026</td>
+</tr>
+<tr>
+<td>C</td>
+<td>173,095 rows (≈2% Empty OrderID) → 173,095 rows (0% Empty, July 2024 = 7,186 lines, revenue $51,926,732.55) → 169,502 rows (July 2024 = 3,593, revenue $50,613,219.96)</td>
+</tr>
+<tr>
+<td>D</td>
+<td>169,502 rows unchanged; 39,694 with the 2025-only window</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Data Source Kind = File for three CSV reads; Data Source Query empty everywhere</td>
+</tr>
+<tr>
+<td>F</td>
+<td>73,590 rows after StoreID = WEB; 343 groups; index column breaks folding</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-01-modeling-advanced/index.html">← L2 · 01 Modeling II — multiple facts and tricky relationships</a><a class="pn next" href="../module-03-evaluation-context/index.html">L2 · 03 DAX II — evaluation context →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

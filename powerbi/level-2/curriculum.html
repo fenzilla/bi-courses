@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI Level 2: Analyst (Modeler and DAX) — PL-300 readiness · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../index.html">Start here</a><a href="../index.html">Power BI</a><a href="../../tableau/index.html">Tableau</a><a href="../../data/index.html">Data</a><a href="../../downloads/index.html">Downloads</a><a href="../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="index.html">Level overview and syllabus</a></p><ol><li><a href="module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="module-10-security/index.html">10 · Security</a></li><li><a href="module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Start here</a> / <a href="../index.html">Power BI</a> / <a href="index.html">Level 2</a> / Curriculum</nav><article class="content"><h1 id="power-bi-level-2-analyst-modeler-and-dax-pl-300-readiness">Power BI Level 2: Analyst (Modeler and DAX) — PL-300 readiness</h1>
+<p><strong>Audience:</strong> completed Level 1 (or equivalent: can load, clean, model and visualize). <strong>Outcome:</strong> build robust multi-fact models, write production DAX, secure, tune and deploy; sit PL-300 with confidence. <strong>Time:</strong> ~12 × (60–75 min lecture + 75–90 min lab) ≈ 35 hours.<br />
+<strong>Tools:</strong> Power BI Desktop; a Fabric trial or Pro/PPU workspace for modules 10–12; DAX Studio (free, optional) for module 9 and Tabular Editor 2 (free, optional) for modules 10–11; Data: <code>shared-data/data/L1-core/</code> + <code>L2-analyst/</code>.</p>
+<p>Starting point: <code>Meridian-L1-Capstone.pbix</code> (or <code>powerbi/level-2/starter/</code> instructions to rebuild the Level 1 model in 20 minutes). File chain: <code>Meridian-L2-MXX.pbix</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Folder</th>
+<th>Title</th>
+<th>Lecture topics</th>
+<th>Lab → deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>module-01-modeling-advanced</td>
+<td>Modeling II: multiple facts and tricky relationships</td>
+<td>Multi-fact star (conformed dimensions); grain and the Targets problem (store × category × month); bridge tables and many-to-many (why to avoid native <em>:</em> and when it's fine); role-playing dimensions properly (inactive relationships + USERELATIONSHIP preview); bidirectional filtering risks and the one legitimate use (slicer of a dimension via fact); snowflake vs star; degenerate dimensions (OrderID); junk dimensions; slowly changing dimensions concept; surrogate vs natural keys; the Employees parent-child hierarchy (PATH functions preview)</td>
+<td>Marcus adds Returns and Targets. Load returns.csv (second fact, relate to Products/Stores/Customers/Dates on ReturnDate), targets_monthly.csv (create a Category dimension table from Products via DAX DISTINCT, relate Targets→Stores, Targets→Category, Targets→Dates on TargetDate; Products→Category), load employees.csv and stores_with_managers.csv. Verify Returns total 12,937 and target attainment by year (REFERENCE_NUMBERS). → <code>Meridian-L2-M01.pbix</code></td>
+</tr>
+<tr>
+<td>02</td>
+<td>module-02-power-query-advanced</td>
+<td>Power Query advanced: M, functions, folding, dataflows</td>
+<td>M language structure (let/in, identifiers, types, lists, records, tables); writing custom functions and invoking them over a column; error handling (try/otherwise, Table.ReplaceErrorValues, Keep errors); query folding in depth (what folds against SQL/ODBC, View Native Query, folding indicators, breaking steps); Query Diagnostics; incremental refresh prerequisites (RangeStart/RangeEnd) preview; dataflows Gen1/Gen2 (concept, reuse, when); privacy levels and Formula.Firewall; parameters for environments; Table.Buffer and performance; best practices (one step per transform, naming, disable load)</td>
+<td>Sam wants a reusable cleaning function. Write fnCleanText (trim/clean/proper), apply to Products and Customers; a fnParseDate function handling three formats; <code>try ... otherwise</code> on the legacy sales file so the folder combine survives it; add RangeStart/RangeEnd parameters and filter Sales (prepares module 3 of Level 3); run Query Diagnostics on a merge; connect to meridian.db via ODBC and show which steps fold. → <code>Meridian-L2-M02.pbix</code></td>
+</tr>
+<tr>
+<td>03</td>
+<td>module-03-evaluation-context</td>
+<td>DAX II: evaluation context</td>
+<td>Row context (calculated columns, iterators); filter context (visuals, slicers, filters pane); how they coexist; context transition (CALCULATE in row context; measures invoked in row context); RELATED vs RELATEDTABLE; the expanded table concept; why <code>SUM(Sales[LineTotal])</code> in a calc column equals grand total; EARLIER (and why VAR replaces it); debugging with DAX query view (EVALUATE, SUMMARIZECOLUMNS)</td>
+<td>Rebuild Level 1 measures with understanding; calculated column Products[Product Revenue] via CALCULATE([Total Revenue]) vs SUMX(RELATEDTABLE(Sales)...); Customer[First Order Date] with MINX(RELATEDTABLE); use DAX query view to EVALUATE SUMMARIZECOLUMNS(Products[Category], "Rev", [Total Revenue]) and compare with REFERENCE_NUMBERS. → <code>Meridian-L2-M03.pbix</code></td>
+</tr>
+<tr>
+<td>04</td>
+<td>module-04-calculate</td>
+<td>DAX III: CALCULATE and filter modifiers</td>
+<td>CALCULATE semantics (filter arguments overwrite; order of evaluation); boolean filters vs table filters; FILTER + ALL; ALL/ALLEXCEPT/ALLSELECTED/REMOVEFILTERS/VALUES; KEEPFILTERS; USERELATIONSHIP; CROSSFILTER; % of total patterns (grand total, parent, visual total with ALLSELECTED); ranking with RANKX; TOPN; "ignore slicer" patterns; common mistakes (ALL on the wrong table, ALLSELECTED in calc columns)</td>
+<td>% of Total Revenue (all categories), % of Parent Category, % of Visual Total; Revenue by Ship Date (USERELATIONSHIP) with the monthly difference from REFERENCE_NUMBERS; Category Rank; Top 10 Products Revenue; Water Sports share 39.20%; Region share with ALLSELECTED. → <code>Meridian-L2-M04.pbix</code></td>
+</tr>
+<tr>
+<td>05</td>
+<td>module-05-iterators-variables</td>
+<td>DAX IV: iterators and variables</td>
+<td>SUMX/AVERAGEX/MINX/MAXX/COUNTX/CONCATENATEX/RANKX; row context inside iterators; VAR/RETURN (readability, performance, "VARs are constants"); nested iterators and performance; measures referencing measures inside iterators (context transition again); weighted averages; basket analysis basics; using iterators to avoid calculated columns; DIVIDE and error handling; formatting DAX</td>
+<td>Discount Amount (SUMX); Average Order Value via AVERAGEX(VALUES(Sales[OrderID]), CALCULATE([Total Revenue])) = $465.64; Average Basket Lines; Weighted Average Discount; Max Order Value; Revenue of Orders over $1,000; CONCATENATEX top 3 categories string; refactor three measures with VAR. Compute expected values with Python; state method. → <code>Meridian-L2-M05.pbix</code></td>
+</tr>
+<tr>
+<td>06</td>
+<td>module-06-time-intelligence</td>
+<td>DAX V: time intelligence</td>
+<td>Requirements (marked date table, contiguous); DATEADD/SAMEPERIODLASTYEAR/PARALLELPERIOD; DATESYTD/QTD/MTD and TOTALYTD with fiscal year end "9/30"; DATESINPERIOD and DATESBETWEEN for rolling 12; PREVIOUSMONTH/NEXTYEAR; comparing partial periods (2026 is Jan–Oct); custom calendars and why built-in TI breaks on them; semi-additive measures: LASTDATE, LASTNONBLANK, LASTNONBLANKVALUE for inventory; opening/closing balances; "same period last year" with incomplete years; a time-intelligence measure naming convention</td>
+<td>Lena's pack: Revenue PY, YoY %, YTD, YTD PY, YTD YoY %, Rolling 12M, FY YTD (fiscal), MTD; Inventory Units on Hand (closing balance via LASTNONBLANKVALUE / LASTDATE) = 2026-10-31 value from REFERENCE_NUMBERS; verify 2025 YTD June and YoY from REFERENCE_NUMBERS. → <code>Meridian-L2-M06.pbix</code></td>
+</tr>
+<tr>
+<td>07</td>
+<td>module-07-table-functions-patterns</td>
+<td>DAX VI: table functions, calculation groups, field parameters</td>
+<td>SUMMARIZE/SUMMARIZECOLUMNS/ADDCOLUMNS/SELECTCOLUMNS/GROUPBY; TREATAS and virtual relationships; GENERATE/CROSSJOIN; calculated tables for dimensions (Category, Measure selector); calculation groups (now native in Desktop Model view: Time Intelligence group with Current/PY/YoY%/YTD items, format strings, precedence); field parameters (dynamic measure/dimension switching); dynamic format strings; DAX UDFs (user-defined functions, preview) mention; what-if parameters (numeric range)</td>
+<td>Create calculation group "Time Calculations" (Current, PY, YoY %, YTD, Rolling 12M) with dynamic format string; a field parameter for Revenue/Margin/Units/Orders and one for Category/Region/Brand; a what-if Discount Scenario parameter driving Projected Revenue; TREATAS to apply a Region selection from a disconnected table; replace 15 TI measures with the group. → <code>Meridian-L2-M07.pbix</code></td>
+</tr>
+<tr>
+<td>08</td>
+<td>module-08-visual-calcs-advanced-visuals</td>
+<td>Visual calculations and advanced visuals</td>
+<td>Visual calculations (RUNNINGSUM, MOVINGAVERAGE, PREVIOUS, RANK, COLLAPSE/EXPAND; when vs DAX measures); decomposition tree; key influencers; smart narrative; Q&amp;A setup and synonyms; anomaly detection on line charts; forecasting in Analytics pane; scatter with play axis and clustering; custom visuals from AppSource (and governance); small multiples; new card and new slicer visuals; conditional formatting with measures; sparklines in tables; error bars; DAX-driven titles and dynamic visuals</td>
+<td>Marcus's analytics page: decomposition tree of Revenue by Region/Store/Category; key influencers for returned vs not (needs a flag column); smart narrative; anomaly detection on monthly revenue; forecast 6 months; visual calcs for running total and rank; a small-multiples line by Category. → <code>Meridian-L2-M08.pbix</code></td>
+</tr>
+<tr>
+<td>09</td>
+<td>module-09-performance</td>
+<td>Performance tuning</td>
+<td>VertiPaq storage (columnar, dictionary, run-length encoding); cardinality is the enemy; what to remove (high-cardinality columns, datetime split, LineID); Performance Analyzer; DAX Studio (server timings, VertiPaq Analyzer, query plans basics); formula engine vs storage engine; CallbackDataID; measure anti-patterns (FILTER on whole fact, nested iterators, IF in iterators); visuals count; aggregations (user-defined) concept; storage modes and composite preview (Level 3); report-level tips (reduce visuals, avoid bi-di, slicer defaults)</td>
+<td>Diagnose the "slow report" scenario (a provided description + a set of deliberately bad measures in snippets): run Performance Analyzer, export to DAX Studio, use VertiPaq Analyzer to find the largest columns (OrderLineID, web-like text), fix 5 bad measures, remove 3 columns, split datetime, measure before/after. → <code>Meridian-L2-M09.pbix</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>module-10-security</td>
+<td>Security</td>
+<td>Row-level security: static roles, dynamic with USERPRINCIPALNAME and a security table, hierarchy-based (PATHCONTAINS on Employees), testing with View as; RLS with many-to-many security tables; object-level security (Tabular Editor) and column masking; sensitivity labels; workspace roles vs RLS (Admins/Members bypass? they do in Service when they have build/write); RLS on DirectQuery and SSO; audit and limitations (RLS doesn't secure the data in Desktop; export)</td>
+<td>Dynamic RLS using security_region_access.csv (region managers see their region, VP/CEO "All"); hierarchy RLS for Employees with PATH/PATHCONTAINS so a store manager sees their store; test with View as for each regional manager email from REFERENCE_NUMBERS; publish and assign members. → <code>Meridian-L2-M10.pbix</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>module-11-deployment-lifecycle</td>
+<td>Deployment and lifecycle management</td>
+<td>Power BI Project (PBIP) format and TMDL; Git integration in Fabric workspaces; deployment pipelines (Dev/Test/Prod, rules for parameters and data sources); the DataFolder/RangeStart parameters as deployment rules; shared semantic models and thin reports (live connection); endorsement (promoted/certified); lineage view; impact analysis; usage metrics; semantic model refresh history and failure notifications; XMLA endpoint read/write (Premium/Fabric); versioning workflow for a team</td>
+<td>Save as PBIP, inspect TMDL, init Git (local), create Dev/Test/Prod pipeline, deployment rule for DataFolder, create a thin report on the published model, certify the model, review lineage. Offline alternative for students without Fabric. → <code>Meridian-L2-M11.pbip</code> + pipeline</td>
+</tr>
+<tr>
+<td>12</td>
+<td>module-12-capstone</td>
+<td>Level 2 capstone: Meridian Executive Analytics</td>
+<td>Brief, rubric, PL-300 domain mapping, mock exam guidance</td>
+<td><strong>Project:</strong> full model with Sales, Returns, Targets, Inventory, Employees; ≥25 measures incl. a calculation group, time intelligence, semi-additive inventory, % of total/ranking, visual calcs; dynamic RLS; performance budget (model &lt; X MB, pages &lt; 2 s); PBIP + pipeline; 5-page report + findings memo; 30-question PL-300-style practice exam in <code>practice-exam.md</code> with answers. → <code>Meridian-L2-Capstone.pbip</code></td>
+</tr>
+</tbody>
+</table></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

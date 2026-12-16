@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: DAX I — calculated columns and measures · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li class="current"><a href="index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 07</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-07-dax-first-measures-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-07-knowledge-check-dax-i-calculated-columns-and-measures">Module 07 knowledge check: DAX I — calculated columns and measures</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[PL-300]</strong> are written in the style of that certification exam (objective: <em>Model the data → Create model calculations by using DAX</em>).</p>
+<ol>
+<li>
+<p>In DAX, what does <code>Sales[LineTotal]</code> refer to?</p>
+<ul>
+<li>A. The cell in row "Sales" and column "LineTotal"</li>
+<li>B. The <code>LineTotal</code> column of the <code>Sales</code> table</li>
+<li>C. A measure named LineTotal</li>
+<li>D. A named range called Sales</li>
+</ul>
+</li>
+<li>
+<p>True or false: A calculated column is recomputed every time a user changes a slicer.</p>
+</li>
+<li>
+<p>Which statement about measures is correct?</p>
+<ul>
+<li>A. A measure stores one value per row of its home table</li>
+<li>B. A measure can be placed on the axis of a bar chart</li>
+<li>C. A measure is evaluated when a visual asks for it, in that cell's filter context</li>
+<li>D. A measure must be created in the table whose columns it references</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You need to let report users filter a slicer by product price band ("Under $50", "$50–$200", "Over $200"), derived from <code>Products[ListPrice]</code>. What should you create?</p>
+<ul>
+<li>A. A measure that returns the band text</li>
+<li>B. A calculated column on the <code>Products</code> table</li>
+<li>C. A calculated column on the <code>Sales</code> table</li>
+<li>D. A calculated table</li>
+</ul>
+</li>
+<li>
+<p><code>Sales</code> has 169,502 rows and 108,695 distinct <code>OrderID</code> values. Which formula returns the number of orders?</p>
+<ul>
+<li>A. <code>COUNT ( Sales[OrderID] )</code></li>
+<li>B. <code>COUNTROWS ( Sales )</code></li>
+<li>C. <code>COUNTA ( Sales[OrderID] )</code></li>
+<li>D. <code>DISTINCTCOUNT ( Sales[OrderID] )</code></li>
+</ul>
+</li>
+<li>
+<p>True or false: <code>COUNTROWS</code> takes a table as its argument, while <code>COUNT</code> takes a column.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> A matrix shows <code>[Total Revenue] / [Order Count]</code> by Store and Year. For a store that opened in 2025, the 2022 and 2023 cells display an infinity symbol. You must make those cells blank without filtering the matrix. What should you do?</p>
+<ul>
+<li>A. Change <code>Order Count</code> to use <code>COUNTROWS</code></li>
+<li>B. Replace the expression with <code>DIVIDE ( [Total Revenue], [Order Count] )</code></li>
+<li>C. Convert the measure to a calculated column</li>
+<li>D. Set the relationship between Stores and Sales to bidirectional</li>
+</ul>
+</li>
+<li>
+<p>What does <code>DIVIDE ( [Gross Margin], [Total Revenue], 0 )</code> return when <code>Total Revenue</code> is blank?</p>
+<ul>
+<li>A. An error</li>
+<li>B. BLANK</li>
+<li>C. 0</li>
+<li>D. Infinity</li>
+</ul>
+</li>
+<li>
+<p>A card shows <code>Total Revenue</code> = $50,613,219.96. You add a slicer on <code>Dates[Year]</code> and pick 2025; the card now reads $11,815,659.61. Which best describes what happened?</p>
+<ul>
+<li>A. Power BI rewrote the formula to sum only 2025 rows</li>
+<li>B. The slicer filtered <code>Dates</code>, the relationship propagated the filter to <code>Sales</code>, and <code>SUM</code> ran on the remaining rows</li>
+<li>C. A calculated column for 2025 was added automatically</li>
+<li>D. The measure's home table changed to <code>Dates</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Lena asks for "Margin %" on a matrix by Year and wants the Total row to show the overall margin percentage for the company. A colleague proposes a calculated column <code>Sales[Line Margin %] = (Sales[LineTotal] - Sales[LineCost]) / Sales[LineTotal]</code> and averaging it in the matrix. Will this give Lena the number she wants? What should you build instead, and why? (2–3 sentences)</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You create a measure <code>Gross Margin = Sales[LineTotal] - Sales[LineCost]</code> and receive the error "A single value for column 'LineTotal' in table 'Sales' cannot be determined." What is the cause?</p>
+<ul>
+<li>A. The columns are hidden in report view</li>
+<li>B. A measure has no row context, so a bare column reference cannot be resolved; the columns must be aggregated</li>
+<li>C. <code>LineTotal</code> is formatted as text</li>
+<li>D. The measure was created in the wrong table</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Marcus opens the model and finds measures named <code>Sum of LineTotal</code>, <code>rev_total</code>, <code>Sales OrderCnt</code> and <code>AOV</code>, scattered across the <code>Sales</code> and <code>Dates</code> tables. List three specific things you would change so a report builder who has never seen the model can find and understand the measures. (2–3 sentences)</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td><code>Table[Column]</code> always means "the Column column of the Table table"; DAX has no cell addresses. A measure reference has no table prefix: <code>[Total Revenue]</code>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>False</td>
+<td>Calculated columns are computed once at data refresh and stored per row; only measures recompute when the filter context changes.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>C</td>
+<td>Measures compute at query time in the filter context of each visual cell. They store nothing (A), cannot be an axis or slicer (B), and can live in any table, such as <code>_Measures</code> (D).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B</td>
+<td>Slicers need stored values, so a column is required; the band is a per-product attribute, so it belongs on the 343-row <code>Products</code> table, not on 169,502 <code>Sales</code> rows.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>D</td>
+<td><code>COUNT</code>, <code>COUNTA</code> and <code>COUNTROWS</code> all return 169,502 because <code>OrderID</code> repeats on every line of an order; <code>DISTINCTCOUNT</code> returns 108,695.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>True</td>
+<td><code>COUNTROWS ( Sales )</code> counts rows of a table; <code>COUNT ( Sales[Quantity] )</code> counts non-blank numeric values in a column.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>B</td>
+<td>Infinity means division by zero: before the store opened, <code>Order Count</code> is blank (treated as 0). <code>DIVIDE</code> returns BLANK for a zero or blank denominator. The other options do not address the division.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>C</td>
+<td>The optional third argument is the alternate result returned when the denominator is zero or blank; without it, <code>DIVIDE</code> returns BLANK.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>B</td>
+<td>The formula never changes. The slicer adds <code>Dates[Year] = 2025</code> to the filter context; the one-to-many Dates → Sales relationship filters <code>Sales</code>; <code>SUM</code> aggregates the rows left.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>—</td>
+<td>Model answer: No. Averaging per-line percentages gives a simple mean of line ratios, not total margin ÷ total revenue, so the Total row (and each year) will differ from the true 46.02%. Build a measure <code>Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )</code>: as a ratio of two measures it re-aggregates correctly in every cell, including the Total row, and uses no stored column.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B</td>
+<td>In a measure there is no "current row", so <code>Sales[LineTotal]</code> alone has no single value. Write <code>SUM ( Sales[LineTotal] ) - SUM ( Sales[LineCost] )</code> or, better, <code>[Total Revenue] - [Total Cost]</code>.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>—</td>
+<td>Model answer (any three): move all measures into a dedicated <code>_Measures</code> table (Enter data, hide the column) so they appear at the top of the Data pane; rename to Title Case business names with no table prefixes or abbreviations (<code>Total Revenue</code>, <code>Order Count</code>, <code>Average Order Value</code>); replace the implicit <code>Sum of LineTotal</code> with an explicit measure and hide the raw numeric columns; set a format on every measure (Currency, Percentage, Whole number) so visuals inherit it; format the DAX in DAX Formatter style with a one-line comment.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-06-date-tables/index.html">← L1 · 06 Date tables and time basics</a><a class="pn next" href="../module-08-core-visuals/index.html">L1 · 08 Core visuals →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

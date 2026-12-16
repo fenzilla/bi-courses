@@ -1,0 +1,25 @@
+// Lab 10 calculated fields and tooltip / title text, in lab order.
+
+// Part D: Viz in Tooltip tag inserted into the Store Map tooltip (edit maxwidth and filter after inserting)
+<Sheet name="Store Monthly Trend" maxwidth="400" maxheight="300" filter="<Store Name>">
+
+// Part E: parameter for the target line on Revenue Trend
+// Parameter: Monthly Target | Data type Float | Current value 1200000 | Allowable values Range 500000 to 2000000, step 50000
+
+// Part F: mark annotation text on the July 2025 mark of Revenue Trend
+Peak month: <MONTH(Order Date)> <SUM(Line Total)>
+
+// Part G: dynamic sheet title on Revenue by Category
+<Parameters.Select Measure> by Category
+
+// Part G: Region Title (calculated field) used in the title of the "Region Title" sheet
+IF MIN([Region]) = MAX([Region]) THEN MIN([Region]) ELSE "All Regions" END
+
+// Part G: title of the "Region Title" sheet
+Sales Overview: <AGG(Region Title)>
+
+// Part G (alternative, shows * for mixed values)
+ATTR([Region])
+
+// Part H (rebuild): Above Target flag for coloring months against the parameter
+SUM([Line Total]) >= [Monthly Target]

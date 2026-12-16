@@ -1,0 +1,41 @@
+ContentID,ContentName,ContentType,Project,Owner,OwnerSiteRole,Created,LastViewed,SizeMB,Certified,ExtractRefreshStatus
+W001,Meridian Executive,Workbook,Meridian Analytics/Prod,priya.natarajan@meridianoutfitters.example,Creator,2025-03-04,2026-11-14,42.6,Yes,Live
+W002,Store Operations,Workbook,Meridian Analytics/Prod,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),2025-04-11,2026-11-15,38.1,Yes,Live
+W003,Product Performance,Workbook,Meridian Analytics/Prod,tomas.reyes@meridianoutfitters.example,Creator,2025-06-02,2026-11-14,27.4,Yes,Live
+W004,E-commerce Funnel,Workbook,Meridian Analytics/Prod,priya.natarajan@meridianoutfitters.example,Creator,2025-09-15,2026-11-15,31.0,Yes,Live
+W005,Finance Margin,Workbook,Meridian Analytics/Prod,lena.okafor@meridianoutfitters.example,Creator,2025-10-01,2026-11-11,22.8,Yes,Live
+W006,Inventory Aging,Workbook,Meridian Analytics/Prod,jordan.lee@meridianoutfitters.example,Creator,2026-02-10,2026-11-14,65.2,No,Live
+W007,Returns Analysis,Workbook,Meridian Analytics/Prod,aisha.khan@meridianoutfitters.example,Creator,2026-03-18,2026-11-05,19.5,No,Live
+W008,Target Attainment,Workbook,Meridian Analytics/Prod,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),2025-07-22,2026-11-02,24.3,Yes,Live
+W009,Regional Scorecard,Workbook,Meridian Analytics/Prod,chen.wei@meridianoutfitters.example,Creator,2025-05-30,2026-10-22,18.9,No,Live
+W010,Promo Effectiveness,Workbook,Meridian Analytics/Prod,priya.natarajan@meridianoutfitters.example,Creator,2026-04-06,2026-11-03,15.7,No,Live
+W011,Customer Segments,Workbook,Meridian Analytics/Prod,chen.wei@meridianoutfitters.example,Creator,2025-08-14,2026-07-24,21.2,No,Live
+W012,Web Sessions Daily,Workbook,Meridian Analytics/Prod,priya.natarajan@meridianoutfitters.example,Creator,2026-05-05,2026-10-28,12.4,No,Live
+D001,Meridian Sales (Certified),Data Source,Meridian Analytics/Prod,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,2025-03-01,2026-11-14,412.5,Yes,Success
+D002,Meridian Sales (RLS),Data Source,Meridian Analytics/Prod,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,2025-04-20,2026-11-13,398.7,Yes,Success
+D003,Web Sessions,Data Source,Meridian Analytics/Prod,priya.natarajan@meridianoutfitters.example,Creator,2025-09-10,2026-11-14,1840.3,Yes,Success
+D004,Returns,Data Source,Meridian Analytics/Prod,aisha.khan@meridianoutfitters.example,Creator,2026-03-10,2026-11-12,96.4,No,Success
+D005,Targets,Data Source,Meridian Analytics/Prod,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),2025-07-20,2026-11-10,48.2,Yes,Failed
+D006,Inventory Snapshots,Data Source,Meridian Analytics/Prod,jordan.lee@meridianoutfitters.example,Creator,2026-02-05,2026-11-11,612.0,No,Success
+D007,Employees,Data Source,Meridian Analytics/Prod,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,2025-05-02,2026-10-30,3.1,No,Success
+D008,Exchange Rates,Data Source,Finance,lena.okafor@meridianoutfitters.example,Creator,2025-11-18,2026-11-09,7.8,No,Failed
+D009,Customers RFM,Data Source,Meridian Analytics/Dev,ravi.patel@meridianoutfitters.example,Creator,2026-06-24,2026-11-02,55.6,No,Success
+W013,Sales Overview v2,Workbook,Meridian Analytics/Dev,jordan.lee@meridianoutfitters.example,Creator,2026-09-02,2026-10-26,40.8,No,Live
+W014,Kayak Deep Dive,Workbook,Meridian Analytics/Dev,aisha.khan@meridianoutfitters.example,Creator,2026-08-19,2026-11-09,9.9,No,Live
+W015,Design System Components,Workbook,Meridian Analytics/Dev,priya.natarajan@meridianoutfitters.example,Creator,2026-07-01,2026-11-11,6.2,No,n/a
+W016,Template Dashboard,Workbook,Meridian Analytics/Dev,priya.natarajan@meridianoutfitters.example,Creator,2026-07-08,2026-11-02,11.3,No,Live
+W017,Pulse Experiments,Workbook,Meridian Analytics/Dev,ravi.patel@meridianoutfitters.example,Creator,2026-10-12,2026-10-31,8.4,No,Live
+W018,Marcus Test,Workbook,Meridian Analytics/Dev,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),2026-01-20,2026-08-04,14.0,No,Live
+W019,Priya Scratch,Workbook,Meridian Analytics/Dev,priya.natarajan@meridianoutfitters.example,Creator,2025-12-03,2026-06-14,5.5,No,n/a
+W020,Book1,Workbook,Default,luis.brown@meridianoutfitters.example,Viewer,2025-02-14,2025-04-02,2.1,No,n/a
+W021,Book2,Workbook,Default,theo.baptiste@meridianoutfitters.example,Explorer,2025-06-09,2025-07-15,3.4,No,n/a
+W022,Untitled,Workbook,Default,nora.haddad@meridianoutfitters.example,Explorer (can publish),2026-01-27,2026-06-04,1.8,No,n/a
+W023,Regional Copy,Workbook,Default,chen.wei@meridianoutfitters.example,Creator,2025-09-01,2026-02-11,18.9,No,Live
+D010,Old Sales Extract,Data Source,Default,chen.wei@meridianoutfitters.example,Creator,2024-11-20,2026-01-05,388.0,No,Failed
+D011,Sales Scratch Extract,Data Source,Default,jordan.lee@meridianoutfitters.example,Creator,2026-04-14,2026-06-30,151.2,No,Success
+W024,FY2024 Review,Workbook,Archive,lena.okafor@meridianoutfitters.example,Creator,2024-10-08,2025-01-22,26.7,No,n/a
+W025,Legacy Store KPI,Workbook,Archive,marcus.oyelaran@meridianoutfitters.example,Explorer (can publish),2024-03-19,2024-12-10,33.5,No,n/a
+W026,Holiday 2023,Workbook,Archive,priya.natarajan@meridianoutfitters.example,Creator,2023-11-02,2024-02-28,12.2,No,n/a
+F001,Meridian Clean Flow,Flow,Meridian Analytics/Prod,sam.kowalczyk@meridianoutfitters.example,Site Administrator Creator,2026-06-15,2026-11-14,4.6,No,Success
+F002,RFM Scoring Flow,Flow,Meridian Analytics/Dev,ravi.patel@meridianoutfitters.example,Creator,2026-06-24,2026-11-02,2.9,No,Success
+W027,Margin Bridge FY25,Workbook,Finance,lena.okafor@meridianoutfitters.example,Creator,2025-10-20,2026-11-03,17.6,No,Live

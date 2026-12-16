@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: DAX V — time intelligence · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li class="current"><a href="index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 06</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-06-time-intelligence-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-06-lenas-time-intelligence-pack">Lab 06: Lena's time-intelligence pack</h1>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 06<br />
+<strong>Time:</strong> 85 minutes (Part A–C ≈ 45 min, Part D–F ≈ 40 min)<br />
+<strong>Stakeholder request:</strong> Lena Okafor, Finance Controller, asks: "I want one set of time comparisons everyone uses: prior year, year to date, fiscal year to date, rolling twelve months, month over month. And the 2026 growth number has to be honest about the fact that the year is not finished. While you are at it, Marcus needs month-end stock on hand that does not add up twelve snapshots."<br />
+<strong>You will build:</strong> fifteen time-intelligence measures on <code>Total Revenue</code>, a capped prior-year measure that fixes the partial-year comparison, three closing-balance variants of <code>Units On Hand</code>, an average-monthly-revenue measure, a verification matrix by Year/Month and a Revenue vs Revenue PY line chart.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M05.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M06.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: none to load if you have <code>Meridian-L2-M05.pbix</code>. All formulas are in <code>snippets/time_intelligence.dax</code>.</li>
+<li>Concepts from the lecture this lab exercises, in order (slide titles quoted): requirements and how TI functions work ("Four requirements, checked before you start", "What happens inside CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(Dates[Date]))", "The first three measures of Lena's pack"), shifting periods ("Three ways to shift", "DATEADD vs PARALLELPERIOD on the same selection", "Jump to the neighbouring period: PREVIOUSMONTH and friends"), accumulating and rolling ("How DATESYTD builds its table", "TOTALYTD, the fiscal year and the QTD/MTD cousins", "Rolling 12 months: DATESINPERIOD vs DATESBETWEEN", "Rolling 12 months, written both ways", "Checkpoints for part three"), partial periods ("The partial-period problem: 2026 has January to October only", "Same period last year, capped at the last date with sales", "When the calendar is not a calendar"), semi-additive measures ("Meridian inventory: naive SUM vs closing balance", "Last date in the period vs last date with data", "Units On Hand: the closing-balance measure", "Demo: Units On Hand on a Year/Month matrix"), averages, naming and mistakes ("Averages over time are iterations over periods", "Naming convention for time-intelligence measures", "Common mistakes gallery").</li>
+<li>The reference numbers quoted in checkpoints come from <code>shared-data/REFERENCE_NUMBERS.md</code> ("Monthly revenue 2024 vs 2025", "Time-intelligence checkpoints", "Inventory (semi-additive)"). Values not in that file were computed in Python with pandas by filtering <code>sales_all.csv</code> on <code>OrderDate</code> and summing <code>LineTotal</code>, or filtering <code>inventory_snapshots.csv</code> on <code>SnapshotDate</code> and summing <code>UnitsOnHand</code>; the method is stated beside each one.</li>
+<li>Measure names must match this lab exactly. Module 7 opens your file and builds a calculation group next to them, and Modules 8–12 use <code>Revenue PY</code>, <code>Revenue YoY %</code>, <code>Revenue YTD</code>, <code>Revenue FYTD</code> and <code>Revenue Rolling 12M</code> by name.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li><strong>Home → Get data → Text/CSV</strong>: load <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code> and <code>sales_all.csv</code> from <code>shared-data/data/L1-core/</code>, and <code>inventory_snapshots.csv</code> from <code>shared-data/data/L2-analyst/</code>. Rename the queries <code>Products</code>, <code>Stores</code>, <code>Customers</code>, <code>Sales</code>, <code>Inventory</code>. Click <strong>Close &amp; Apply</strong>.</li>
+<li><strong>File → Options and settings → Options → Current file → Data Load</strong>: untick <strong>Auto date/time</strong>. Click <strong>OK</strong>.</li>
+<li><strong>Home → New table</strong> (Report view) and create the date table:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Dates =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2022, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" &amp; QUARTER ( [Date] ),
+    "MonthNumber", MONTH ( [Date] ),
+    "MonthName", FORMAT ( [Date], "MMM" ),
+    "YearMonth", FORMAT ( [Date], "YYYY-MM" ),
+    "FiscalYear", IF ( MONTH ( [Date] ) &gt;= 10, YEAR ( [Date] ) + 1, YEAR ( [Date] ) ),
+    "FiscalQuarter", "FQ" &amp; ( ( MOD ( MONTH ( [Date] ) + 2, 12 ) ) \ 3 + 1 )
+)</code></pre>
+<ol start="4">
+<li>Select <code>Dates</code> in the Data pane → <strong>Table tools → Mark as date table → Mark as date table</strong>, choose <code>Date</code>. Select <code>MonthName</code> → <strong>Column tools → Sort by column → MonthNumber</strong>.</li>
+<li>In <strong>Model view</strong>, create single-direction, one-to-many relationships: <code>Sales[ProductID]</code> → <code>Products[ProductID]</code>, <code>Sales[StoreID]</code> → <code>Stores[StoreID]</code>, <code>Sales[CustomerID]</code> → <code>Customers[CustomerID]</code>, <code>Sales[OrderDate]</code> → <code>Dates[Date]</code>, <code>Inventory[StoreID]</code> → <code>Stores[StoreID]</code>, <code>Inventory[ProductID]</code> → <code>Products[ProductID]</code>, <code>Inventory[SnapshotDate]</code> → <code>Dates[Date]</code>.</li>
+<li><strong>Home → Enter data</strong>, name the table <code>_Measures</code>, click <strong>Load</strong>. With <code>_Measures</code> selected create <code>Total Revenue = SUM ( Sales[LineTotal] )</code>, format Currency, 2 decimals. Hide <code>Column1</code>.</li>
+</ol>
+<p>Check: a card with <code>Total Revenue</code> reads <strong>$50,613,219.96</strong> and <code>Inventory</code> has 147,320 rows in Table view.</p>
+<hr />
+<h2 id="part-a-check-the-requirements-8-min">Part A: Check the requirements (≈8 min)</h2>
+<ol>
+<li>Open <code>Meridian-L2-M05.pbix</code>. <strong>File → Save as</strong> → <code>Meridian-L2-M06.pbix</code> so the Module 5 file stays intact.</li>
+<li><strong>File → Options and settings → Options → Current file → Data Load</strong>. Confirm <strong>Auto date/time</strong> is unticked. If it was ticked, untick it and click <strong>OK</strong>.</li>
+<li>In <strong>Model view</strong>, select the <code>Dates</code> table. In the Properties pane confirm the table is marked as a date table (the <strong>Table tools</strong> ribbon shows <strong>Mark as date table</strong> with a tick, or the table header shows the date-table icon). If not: <strong>Table tools → Mark as date table → Mark as date table</strong>, column <code>Date</code>.</li>
+<li>Still in Model view, hover the relationship line between <code>Sales</code> and <code>Dates</code>. Confirm it is <code>Sales[OrderDate]</code> → <code>Dates[Date]</code>, many-to-one, single direction, active. Confirm <code>Inventory[SnapshotDate]</code> → <code>Dates[Date]</code> exists and is active. If the Inventory relationship is missing, drag <code>Inventory[SnapshotDate]</code> onto <code>Dates[Date]</code>.</li>
+<li>Switch to <strong>Table view</strong>, select <code>Dates</code>. In the status bar confirm <strong>1,826 rows</strong> (2022-01-01 to 2026-12-31: 365 × 3 + 366 + 365).</li>
+<li>In <strong>Report view</strong>, add a <strong>Matrix</strong> visual. Rows: <code>Dates[Year]</code>, then <code>Dates[MonthName]</code> underneath. Values: <code>Total Revenue</code>. Use the <strong>Expand all down one level in the hierarchy</strong> button (forked arrow in the visual header) so months show under years. You will add every measure in this lab to this matrix.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Model view with Dates in the centre, Sales and Inventory both related to Dates[Date], and the Dates table showing the date-table icon.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> The matrix Total row reads <strong>$50,613,219.96</strong>, the 2025 row reads <strong>$11,815,659.61</strong>, and the Nov and Dec 2026 rows are blank (the calendar extends past the data; that is expected). Months sort Jan–Dec, not alphabetically. If they sort alphabetically, set <strong>Column tools → Sort by column → MonthNumber</strong> on <code>MonthName</code>.</p>
+</blockquote>
+<h2 id="part-b-shifting-periods-py-yoy-previous-month-15-min">Part B: Shifting periods: PY, YoY, previous month (≈15 min)</h2>
+<p>Create each measure with <code>_Measures</code> selected in the Data pane, then <strong>Home → New measure</strong>. Set the format in the <strong>Measure tools</strong> ribbon immediately after pressing Enter. Add each one to the matrix as you go.</p>
+<ol start="7">
+<li>Create the prior-year measure. Format: Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue PY =
+CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )</code></pre>
+<ol start="8">
+<li>Create the difference. Format: Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue YoY =
+[Total Revenue] - [Revenue PY]</code></pre>
+<ol start="9">
+<li>Create the ratio. Format: <strong>Percentage</strong>, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue YoY % =
+DIVIDE ( [Revenue YoY], [Revenue PY] )</code></pre>
+<ol start="10">
+<li>Collapse the matrix to years (the <strong>Drill up</strong> arrow) and read the four YoY % values. Then expand 2025 and read the monthly values against the "Monthly revenue 2024 vs 2025" table in REFERENCE_NUMBERS.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B1:</strong> Year rows: 2022 blank, <strong>2023 = 14.13 %</strong>, <strong>2024 = 11.73 %</strong>, <strong>2025 = 12.90 %</strong>, 2026 = −8.96 % (the misleading one; Part D fixes it). 2025 months: <strong>Jan 20.03 %</strong>, <strong>Feb −0.17 %</strong>, <strong>Jun −2.32 %</strong>, <strong>Jul 21.06 %</strong>, <strong>Dec 13.83 %</strong>. <code>Revenue PY</code> for Jun 2025 = <strong>$1,373,751.16</strong> (June 2024).</p>
+</blockquote>
+<ol start="11">
+<li>Create the previous-month measure. Format: Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue Prev Month =
+CALCULATE ( [Total Revenue], PREVIOUSMONTH ( Dates[Date] ) )</code></pre>
+<ol start="12">
+<li>Create month-over-month change. Format: Percentage, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue MoM % =
+VAR Prev = [Revenue Prev Month]
+RETURN
+    DIVIDE ( [Total Revenue] - Prev, Prev )</code></pre>
+<ol start="13">
+<li>Expand 2026 in the matrix and read the Oct 2026 row.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B2:</strong> Oct 2026: <code>Total Revenue</code> = <strong>$786,398.48</strong>, <code>Revenue Prev Month</code> = <strong>$1,152,825.72</strong> (Sep 2026), <code>Revenue MoM %</code> = <strong>−31.79 %</strong>. Method: SUM of LineTotal for OrderDate in Sep 2026 and Oct 2026 from <code>sales_all.csv</code>. On Year rows <code>Revenue Prev Month</code> shows the month before 1 January (December of the prior year); that is how PREVIOUSMONTH behaves on a multi-month selection and is why MoM % is only meaningful at month level.</p>
+</blockquote>
+<h2 id="part-c-accumulating-ytd-fiscal-ytd-qtd-mtd-rolling-12-22-min">Part C: Accumulating: YTD, fiscal YTD, QTD, MTD, rolling 12 (≈22 min)</h2>
+<ol start="14">
+<li>Create calendar year-to-date. Format: Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue YTD =
+TOTALYTD ( [Total Revenue], Dates[Date] )</code></pre>
+<ol start="15">
+<li>Create the prior-year YTD. Note that you wrap the YTD measure, not the base measure, so the accumulation happens inside the shifted context. Format: Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue YTD PY =
+CALCULATE ( [Revenue YTD], SAMEPERIODLASTYEAR ( Dates[Date] ) )</code></pre>
+<ol start="16">
+<li>Create the YTD growth ratio. Format: Percentage, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue YTD YoY % =
+VAR PY = [Revenue YTD PY]
+RETURN
+    DIVIDE ( [Revenue YTD] - PY, PY )</code></pre>
+<ol start="17">
+<li>Expand 2025 in the matrix and read the Jun 2025 row.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C1:</strong> Jun 2025: <code>Revenue YTD</code> = <strong>$4,921,695.53</strong>, <code>Revenue YTD PY</code> = <strong>$4,503,952.28</strong>, <code>Revenue YTD YoY %</code> = <strong>9.28 %</strong> (all three from REFERENCE_NUMBERS "Time-intelligence checkpoints"). Dec 2025 <code>Revenue YTD</code> = <strong>$11,815,659.61</strong>, equal to the 2025 year total.</p>
+</blockquote>
+<ol start="18">
+<li>Create the fiscal year-to-date measure. Meridian's fiscal year starts 1 October, so it <strong>ends 30 September</strong>: the literal is <code>"9/30"</code>. Format: Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue FYTD =
+TOTALYTD ( [Total Revenue], Dates[Date], "9/30" )</code></pre>
+<ol start="19">
+<li>Expand 2026 and read Sep 2026 and Oct 2026.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C2:</strong> Sep 2026 <code>Revenue FYTD</code> = <strong>$12,961,664.15</strong> (all of FY2026, Oct 2025–Sep 2026, from REFERENCE_NUMBERS). Oct 2026 <code>Revenue FYTD</code> = <strong>$786,398.48</strong> (FY2027 has just started, so FYTD equals the single month). Mar 2026 <code>Revenue FYTD</code> = <strong>$4,820,112.81</strong> (method: SUM of LineTotal for OrderDate 2025-10-01 to 2026-03-31). If Sep 2026 shows <strong>$10,757,140.20</strong> instead, the literal was ignored or mistyped; see Troubleshooting.</p>
+</blockquote>
+<ol start="20">
+<li>Create the quarter- and month-to-date measures. Format both Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue QTD =
+TOTALQTD ( [Total Revenue], Dates[Date] )</code></pre>
+<pre class="highlight"><code class="language-dax">Revenue MTD =
+TOTALMTD ( [Total Revenue], Dates[Date] )</code></pre>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C3:</strong> Dec 2025 <code>Revenue QTD</code> = <strong>$2,990,922.43</strong> (Q4 2025, REFERENCE_NUMBERS). Nov 2025 <code>Revenue QTD</code> = <strong>$1,464,384.21</strong> (Oct + Nov 2025: 679,695.64 + 784,688.57). At month level <code>Revenue MTD</code> equals <code>Total Revenue</code> on every row, which is correct: MTD only differs from the total when the visual is at day level. Optional check: a card filtered to <code>Dates[Date]</code> 2026-10-01 to 2026-10-15 reads <code>Revenue MTD</code> = <strong>$378,240.93</strong> (method: SUM of LineTotal for those 15 days).</p>
+</blockquote>
+<ol start="21">
+<li>Create the rolling twelve months measure. Format: Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue Rolling 12M =
+CALCULATE (
+    [Total Revenue],
+    DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH )
+)</code></pre>
+<ol start="22">
+<li>Read Oct 2026, Dec 2025 and Jun 2026 in the matrix.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C4:</strong> Oct 2026 <code>Revenue Rolling 12M</code> = <strong>$13,068,366.99</strong> (REFERENCE_NUMBERS). Dec 2025 = <strong>$11,815,659.61</strong>, identical to the 2025 calendar year, which proves the window is exactly twelve months. Jun 2026 = <strong>$12,567,355.88</strong> (method: SUM of LineTotal for OrderDate 2025-07-01 to 2026-06-30). On the <strong>2026</strong> row and on the Total row the measure shows <strong>$10,757,140.20</strong>: MAX(Dates[Date]) is 2026-12-31 there because <code>Dates</code> runs to the end of 2026, so the window is Jan–Dec 2026, which contains only ten months of sales. That is the partial-period problem of Part D, and it is also why Module 07's calculation group shows the same $10,757,140.20 on the 2026 row: to read the true rolling figure at year level you filter the dates to 2025-11-01 → 2026-10-31 (a date slicer), as Module 07 does.</p>
+</blockquote>
+<h2 id="part-d-the-partial-year-fix-10-min">Part D: The partial-year fix (≈10 min)</h2>
+<p>The 2026 row of <code>Revenue YoY %</code> reads −8.96 % because <code>Revenue PY</code> returns all twelve months of 2025 ($11,815,659.61) while 2026 holds only January to October ($10,757,140.20).</p>
+<ol start="23">
+<li>Create the capped prior-year measure. The variables are evaluated in the row's filter context before CALCULATE changes it, so <code>LastSalesDate</code> is 2026-10-31 on the 2026 row and 2025-12-31 on the 2025 row. Format: Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue PY (to date) =
+VAR LastSalesDate = MAX ( Sales[OrderDate] )
+VAR LastDateLY = EDATE ( LastSalesDate, -12 )
+RETURN
+    CALCULATE (
+        [Total Revenue],
+        SAMEPERIODLASTYEAR ( Dates[Date] ),
+        Dates[Date] &lt;= LastDateLY
+    )</code></pre>
+<ol start="24">
+<li>Create the fair growth ratio. Format: Percentage, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue YoY % (to date) =
+VAR PY = [Revenue PY (to date)]
+RETURN
+    DIVIDE ( [Total Revenue] - PY, PY )</code></pre>
+<ol start="25">
+<li>Collapse the matrix to years and compare the two YoY % columns side by side.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> 2026 row: <code>Revenue PY (to date)</code> = <strong>$9,504,432.82</strong> (method: SUM of LineTotal for OrderDate 2025-01-01 to 2025-10-31), <code>Revenue YoY % (to date)</code> = <strong>13.18 %</strong> versus −8.96 % for the naive measure. 2023, 2024 and 2025 rows are unchanged (14.13 %, 11.73 %, 12.90 %), because for a complete year <code>LastDateLY</code> is 31 December of the prior year and the cap removes nothing. Month rows are also unchanged. Oct 2026 shows <strong>15.70 %</strong> in both columns.</p>
+</blockquote>
+<h2 id="part-e-semi-additive-inventory-15-min">Part E: Semi-additive inventory (≈15 min)</h2>
+<ol start="26">
+<li>Add a second <strong>Matrix</strong> to the page. Rows: <code>Dates[Year]</code>, <code>Dates[MonthName]</code>. Values: drag <code>Inventory[UnitsOnHand]</code> directly; it becomes an implicit <strong>Sum of UnitsOnHand</strong>. Expand to months. Note the Jan 2026 and Oct 2026 values, then collapse to years and read the Total.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E1 (the wrong answer, on purpose):</strong> Jan 2026 = <strong>109,641</strong>, Oct 2026 = <strong>134,219</strong> (both correct at month level), but Year 2026 = <strong>1,810,662</strong>, Year 2025 = <strong>2,020,716</strong> and the Total = <strong>9,892,629</strong> (REFERENCE_NUMBERS "naive SUM over all snapshots"). Nobody holds ten million units; the sum has added month-end balances across time.</p>
+</blockquote>
+<ol start="27">
+<li>Create the closing-balance measure with <code>_Measures</code> selected. Format: Whole number, thousands separator.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Units On Hand =
+CALCULATE (
+    SUM ( Inventory[UnitsOnHand] ),
+    LASTNONBLANK ( Dates[Date], CALCULATE ( SUM ( Inventory[UnitsOnHand] ) ) )
+)</code></pre>
+<ol start="28">
+<li>Create the simpler LASTDATE variant. Same format.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Units On Hand (LASTDATE) =
+CALCULATE ( SUM ( Inventory[UnitsOnHand] ), LASTDATE ( Dates[Date] ) )</code></pre>
+<ol start="29">
+<li>Create the compact LASTNONBLANKVALUE variant. Same format.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Units On Hand (LNBV) =
+LASTNONBLANKVALUE ( Dates[Date], SUM ( Inventory[UnitsOnHand] ) )</code></pre>
+<ol start="30">
+<li>Remove <strong>Sum of UnitsOnHand</strong> from the inventory matrix and add the three measures. Expand and collapse and compare the Total and Year rows. Then delete Module 01's <code>Units On Hand (naive, do not use)</code> from <code>_Measures</code> (right-click → <strong>Delete from model</strong>); if it sits on the Module 01 <strong>Inventory</strong> page, replace it there with <code>Units On Hand</code>. From now on <code>Units On Hand</code> is the only stock measure, and Module 07's calculation group, Module 10's roles and the capstone use it by this name.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E2:</strong> Month rows are identical for all three measures (Jan 2026 = <strong>109,641</strong>, Oct 2026 = <strong>134,219</strong>). Year 2025 = <strong>100,816</strong> for all three (the 2025-12-31 snapshot; method: SUM of UnitsOnHand where SnapshotDate = 2025-12-31). Year 2026 and Total: <code>Units On Hand</code> and <code>Units On Hand (LNBV)</code> = <strong>134,219</strong> (REFERENCE_NUMBERS: units on hand at 2026-10-31); <code>Units On Hand (LASTDATE)</code> = <strong>blank</strong>, because the last date in context is 2026-12-31 and no snapshot exists there. Nov and Dec 2026 month rows are blank for all three.</p>
+</blockquote>
+<ol start="31">
+<li>Optional: add <code>Stores[Region]</code> as a column to the inventory matrix. Each region's Total is that region's closing balance at 2026-10-31, and the Online column is <strong>56,838</strong> (42.3 % of 134,219, matching REFERENCE_NUMBERS "WEB share of 2026-10-31 units"). Summing across stores at one date is correct; that is what "semi-additive" means.</li>
+</ol>
+<h2 id="part-f-averages-a-report-page-and-the-line-chart-15-min">Part F: Averages, a report page and the line chart (≈15 min)</h2>
+<ol start="32">
+<li>Create the average-monthly-revenue measure. Format: Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Avg Monthly Revenue =
+AVERAGEX ( VALUES ( Dates[YearMonth] ), [Total Revenue] )</code></pre>
+<ol start="33">
+<li>Add it to the revenue matrix.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F1:</strong> Total = <strong>$872,641.72</strong> (50,613,219.96 ÷ 58 months with sales; Nov–Dec 2026 evaluate to blank and AVERAGEX ignores blanks). 2025 = <strong>$984,638.30</strong> (11,815,659.61 ÷ 12). 2026 = <strong>$1,075,714.02</strong> (10,757,140.20 ÷ 10). At month level the measure equals <code>Total Revenue</code>.</p>
+</blockquote>
+<ol start="34">
+<li>Tidy the revenue matrix so it reads as Lena's pack. Values, in order: <code>Total Revenue</code>, <code>Revenue PY</code>, <code>Revenue YoY %</code>, <code>Revenue PY (to date)</code>, <code>Revenue YoY % (to date)</code>, <code>Revenue YTD</code>, <code>Revenue YTD PY</code>, <code>Revenue YTD YoY %</code>, <code>Revenue FYTD</code>, <code>Revenue QTD</code>, <code>Revenue Rolling 12M</code>, <code>Revenue Prev Month</code>, <code>Revenue MoM %</code>, <code>Avg Monthly Revenue</code>. Leave <code>Revenue MTD</code> in the model but off the matrix.</li>
+<li>Hide the empty future months: select the revenue matrix, open the <strong>Filters</strong> pane, drag <code>Total Revenue</code> into <strong>Filters on this visual</strong> and set <strong>Show items when the value → is not blank</strong>. Nov and Dec 2026 disappear.</li>
+<li>Add a <strong>Line chart</strong>. X-axis: <code>Dates[Date]</code> (if a date hierarchy appears, click the field's drop-down and choose the <code>Date</code> column, not the hierarchy, then set the x-axis <strong>Type</strong> to <strong>Continuous</strong> in the Format pane). Y-axis: <code>Total Revenue</code> and <code>Revenue PY</code>. Apply the same <strong>is not blank</strong> visual filter on <code>Total Revenue</code>.</li>
+<li>The chart plots daily points and is noisy. Change the x-axis to months: remove <code>Dates[Date]</code> and put <code>Dates[YearMonth]</code> on the X-axis instead (Type becomes Categorical). The <code>Revenue PY</code> line now runs one year behind the <code>Total Revenue</code> line and starts in Jan 2023.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a line chart by YearMonth with two lines, Total Revenue and Revenue PY, showing the summer peaks offset by one year, and the matrix with fourteen measure columns beside it.</em></p>
+</blockquote>
+<ol start="38">
+<li>Rename the page <code>Time Intelligence</code>. Select <code>_Measures</code> and, for each new measure, set <strong>Measure tools → Properties → Display folder</strong> to <code>Time Intelligence</code> (optional but recommended; multi-select measures in the Model view Properties pane to do it in one go).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F2:</strong> The line chart's <code>Revenue PY</code> point for 2025-06 equals <strong>$1,373,751.16</strong> when hovered (June 2024 revenue); the <code>Total Revenue</code> point for 2025-07 is <strong>$1,590,105.83</strong>, the highest month of 2025.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>File → Save</strong> as <code>Meridian-L2-M06.pbix</code>.</li>
+<li>What you built: fifteen time-intelligence measures following the <code>&lt;Base&gt; &lt;Modifier&gt;</code> naming convention; a capped prior-year measure that reports 2026 growth as 13.18 % instead of −8.96 %; three closing-balance variants of <code>Units On Hand</code> showing 134,219 units at 2026-10-31 instead of a 9.9 million naive sum (Module 01's naive measure deleted); <code>Avg Monthly Revenue</code>; a Time Intelligence report page.</li>
+<li>What's next: Module 7 opens this file and builds a <strong>Time Calculations</strong> calculation group (Current, PY, YoY %, YTD, Rolling 12M, FYTD) next to the Revenue time-intelligence measures so the same patterns apply to Margin, Units and Orders without fifteen more measures each. Keep the measures: Modules 8–12 use them by name.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Same weekday last year.</strong> Retail comparisons often shift by 364 days (52 weeks) so that a Saturday compares with a Saturday. Create <code>Revenue Same Weekday LY = CALCULATE ( [Total Revenue], DATEADD ( Dates[Date], -364, DAY ) )</code> and compare it with <code>Revenue PY</code> for Jan–Oct 2026. Discuss: when is it better, and what happens after a 53-week year? — <em>Answer:</em> For the 2026 row, the 364-day shift covers 2025-01-02 to 2025-11-01 and returns <strong>$9,515,393.19</strong> (method: SUM of LineTotal over that range), giving 13.05 % growth versus 13.18 % with the date-aligned cap. It is better for weekly-pattern businesses (Meridian has a weekend lift), but every five or six years the shift drifts a whole week from the calendar and must be re-based with a 371-day shift, which is why 4-4-5 calendars use week-offset columns instead (Module 7).</li>
+<li><strong>Fiscal YTD with DATESYTD.</strong> Rewrite the fiscal measure in long form and add a channel filter: <code>Revenue FYTD Online = CALCULATE ( [Total Revenue], DATESYTD ( Dates[Date], "9/30" ), Stores[Channel] = "Online" )</code>. — <em>Answer:</em> The unfiltered long form <code>CALCULATE ( [Total Revenue], DATESYTD ( Dates[Date], "9/30" ) )</code> returns exactly the same values as <code>Revenue FYTD</code> (Sep 2026 = $12,961,664.15). The Online variant is smaller; verify it is less than the total and that the two channels add up to the total on every row (Store + Online = all revenue, because every sale has a StoreID).</li>
+<li><strong>Blank the YoY grand total.</strong> The Total row of <code>Revenue YoY %</code> compares 2022–2026 with 2021–2025 and is meaningless. Make it blank. — <em>Answer:</em> <code>Revenue YoY % (safe) = IF ( HASONEVALUE ( Dates[Year] ), [Revenue YoY %] )</code>. On Year and Month rows exactly one year is in context so the value shows; on the Total row HASONEVALUE is false and the result is blank.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Revenue PY</code> is blank on every row</td>
+<td>The Dates table is not marked as a date table, or the relationship is on <code>Sales[ShipDate]</code></td>
+<td><strong>Table tools → Mark as date table</strong>; in Model view check the active relationship uses <code>OrderDate</code></td>
+</tr>
+<tr>
+<td>Error "Function 'DATEADD' only works with contiguous date selections"</td>
+<td>A slicer or filter selects non-adjacent periods (e.g. Jan and Mar)</td>
+<td>Select a continuous range, use a Year/Month hierarchy slicer, or use PARALLELPERIOD for whole-period shifts</td>
+</tr>
+<tr>
+<td><code>Revenue FYTD</code> at Sep 2026 shows $10,757,140.20 (same as YTD)</td>
+<td>The year-end literal was omitted, or your Desktop locale reads <code>"9/30"</code> as day/month and ignored it</td>
+<td>Re-type the measure with <code>"9/30"</code>; on a day-first regional setting try <code>"30/9"</code> and check Sep 2026 = $12,961,664.15</td>
+</tr>
+<tr>
+<td><code>Units On Hand (LASTDATE)</code> is blank at Year 2026 and Total</td>
+<td>Expected: the last date in context is 2026-12-31 and there is no snapshot that day</td>
+<td>Use <code>Units On Hand</code> (LASTNONBLANK) or <code>Units On Hand (LNBV)</code>; keep the LASTDATE version only as a teaching comparison</td>
+</tr>
+<tr>
+<td><code>Units On Hand</code> equals the naive sum at Year level</td>
+<td>The inner <code>CALCULATE</code> around <code>SUM ( Inventory[UnitsOnHand] )</code> was omitted, so LASTNONBLANK saw a constant and returned the last calendar date</td>
+<td>Re-type the measure with the inner CALCULATE, or use LASTNONBLANKVALUE</td>
+</tr>
+<tr>
+<td>Months sort alphabetically (Apr, Aug, Dec…)</td>
+<td><code>MonthName</code> has no Sort by column</td>
+<td>Select <code>Dates[MonthName]</code> → <strong>Column tools → Sort by column → MonthNumber</strong></td>
+</tr>
+<tr>
+<td>Line chart shows a date hierarchy (Year/Quarter/Month/Day)</td>
+<td>Auto date/time is on, or the field was added as a hierarchy</td>
+<td>Untick Auto date/time in Options; in the visual's field well choose the <code>Date</code> column, not the hierarchy</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (also in <code>snippets/time_intelligence.dax</code>):</p>
+<pre class="highlight"><code class="language-dax">-- Rejoining only
+Dates =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2022, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" &amp; QUARTER ( [Date] ),
+    "MonthNumber", MONTH ( [Date] ),
+    "MonthName", FORMAT ( [Date], "MMM" ),
+    "YearMonth", FORMAT ( [Date], "YYYY-MM" ),
+    "FiscalYear", IF ( MONTH ( [Date] ) &gt;= 10, YEAR ( [Date] ) + 1, YEAR ( [Date] ) ),
+    "FiscalQuarter", "FQ" &amp; ( ( MOD ( MONTH ( [Date] ) + 2, 12 ) ) \ 3 + 1 )
+)
+
+Total Revenue = SUM ( Sales[LineTotal] )
+
+-- Part B
+Revenue PY =
+CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+
+Revenue YoY =
+[Total Revenue] - [Revenue PY]
+
+Revenue YoY % =
+DIVIDE ( [Revenue YoY], [Revenue PY] )
+
+Revenue Prev Month =
+CALCULATE ( [Total Revenue], PREVIOUSMONTH ( Dates[Date] ) )
+
+Revenue MoM % =
+VAR Prev = [Revenue Prev Month]
+RETURN
+    DIVIDE ( [Total Revenue] - Prev, Prev )
+
+-- Part C
+Revenue YTD =
+TOTALYTD ( [Total Revenue], Dates[Date] )
+
+Revenue YTD PY =
+CALCULATE ( [Revenue YTD], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+
+Revenue YTD YoY % =
+VAR PY = [Revenue YTD PY]
+RETURN
+    DIVIDE ( [Revenue YTD] - PY, PY )
+
+Revenue FYTD =
+TOTALYTD ( [Total Revenue], Dates[Date], "9/30" )
+
+Revenue QTD =
+TOTALQTD ( [Total Revenue], Dates[Date] )
+
+Revenue MTD =
+TOTALMTD ( [Total Revenue], Dates[Date] )
+
+Revenue Rolling 12M =
+CALCULATE (
+    [Total Revenue],
+    DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH )
+)
+
+-- Part D
+Revenue PY (to date) =
+VAR LastSalesDate = MAX ( Sales[OrderDate] )
+VAR LastDateLY = EDATE ( LastSalesDate, -12 )
+RETURN
+    CALCULATE (
+        [Total Revenue],
+        SAMEPERIODLASTYEAR ( Dates[Date] ),
+        Dates[Date] &lt;= LastDateLY
+    )
+
+Revenue YoY % (to date) =
+VAR PY = [Revenue PY (to date)]
+RETURN
+    DIVIDE ( [Total Revenue] - PY, PY )
+
+-- Part E
+Units On Hand =
+CALCULATE (
+    SUM ( Inventory[UnitsOnHand] ),
+    LASTNONBLANK ( Dates[Date], CALCULATE ( SUM ( Inventory[UnitsOnHand] ) ) )
+)
+
+Units On Hand (LASTDATE) =
+CALCULATE ( SUM ( Inventory[UnitsOnHand] ), LASTDATE ( Dates[Date] ) )
+
+Units On Hand (LNBV) =
+LASTNONBLANKVALUE ( Dates[Date], SUM ( Inventory[UnitsOnHand] ) )
+
+-- Part F
+Avg Monthly Revenue =
+AVERAGEX ( VALUES ( Dates[YearMonth] ), [Total Revenue] )
+
+-- Stretch
+Revenue Same Weekday LY =
+CALCULATE ( [Total Revenue], DATEADD ( Dates[Date], -364, DAY ) )
+
+Revenue FYTD Online =
+CALCULATE (
+    [Total Revenue],
+    DATESYTD ( Dates[Date], "9/30" ),
+    Stores[Channel] = "Online"
+)
+
+Revenue YoY % (safe) =
+IF ( HASONEVALUE ( Dates[Year] ), [Revenue YoY %] )</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Total $50,613,219.96; 2025 $11,815,659.61; Dates 1,826 rows</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>YoY % 2023 14.13 %, 2024 11.73 %, 2025 12.90 %, 2026 −8.96 %; Jun 2025 PY $1,373,751.16</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Oct 2026 Prev Month $1,152,825.72; MoM % −31.79 %</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Jun 2025 YTD $4,921,695.53; YTD PY $4,503,952.28; YTD YoY % 9.28 %</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Sep 2026 FYTD $12,961,664.15; Oct 2026 FYTD $786,398.48; Mar 2026 FYTD $4,820,112.81</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Dec 2025 QTD $2,990,922.43; Nov 2025 QTD $1,464,384.21; MTD 1–15 Oct 2026 $378,240.93</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Oct 2026 Rolling 12M $13,068,366.99; Dec 2025 $11,815,659.61; Jun 2026 $12,567,355.88</td>
+</tr>
+<tr>
+<td>D</td>
+<td>2026 PY (to date) $9,504,432.82; YoY % (to date) 13.18 %</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>Naive sum: Total 9,892,629; 2026 1,810,662; 2025 2,020,716</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Units On Hand Total and 2026 = 134,219; Jan 2026 109,641; 2025 100,816; LASTDATE variant blank at 2026/Total; Online 2026-10-31 56,838</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Avg Monthly Revenue Total $872,641.72; 2025 $984,638.30; 2026 $1,075,714.02</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Chart: 2025-06 Revenue PY $1,373,751.16; 2025-07 Total Revenue $1,590,105.83</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-05-iterators-variables/index.html">← L2 · 05 DAX IV — iterators and variables</a><a class="pn next" href="../module-07-table-functions-patterns/index.html">L2 · 07 DAX VI — table functions, calculation groups and field parameters →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

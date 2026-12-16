@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Report design and storytelling · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li class="current"><a href="index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 10</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-10-report-design-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-10-report-design-and-storytelling">Lab 10: Report design and storytelling</h1>
+<p><strong>Course:</strong> Power BI · Level 1 · Module 10<br />
+<strong>Time:</strong> 80 minutes (Parts A–C ≈ 45 min, Parts D–E ≈ 35 min; split across two sessions if needed)<br />
+<strong>Stakeholder request:</strong> Dana Whitfield, CEO, asks: "The report does everything I asked, but I can't tell what I'm supposed to look at. Make the Overview tell me the story in five seconds, make it work on my phone, and please make it look like one company built it."<br />
+<strong>You will build:</strong> a themed, grid-aligned Overview page with insight titles, a mobile layout, alt text and tab order, and a rebuilt Executive page that fixes a deliberately bad one.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M09.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M10.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed:<ul>
+<li><code>Meridian-L1-M09.pbix</code> (your file from Lab 9)</li>
+<li><code>powerbi/level-1/module-10-report-design/snippets/meridian-theme.json</code></li>
+<li><code>shared-data/data/L1-core/</code> (only if rejoining)</li>
+</ul>
+</li>
+<li>Concepts from the lecture this lab exercises, in order:<ul>
+<li>Themes: gallery, Customize current theme, theme JSON keys (the "Three ways to apply a theme" and "A minimal Power BI theme JSON" slides)</li>
+<li>The 12-column grid, gridlines, snap to grid, Align/Distribute (the "Set up a 12-column grid in Power BI Desktop", "Design numbers to remember" and "Demo: align and distribute the KPI row" slides)</li>
+<li>Insight titles and measure-driven titles (the "Titles that label vs titles that state the insight" and "A title that updates with the slicer" slides)</li>
+<li>Mobile layout (the "Create a mobile layout" slide)</li>
+<li>Alt text and tab order (the "Accessibility checklist" slide)</li>
+<li>The bad report gallery and before/after (the "The bad report gallery" and "Before and after: the Executive page" slides)</li>
+</ul>
+</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open <code>Meridian-L1-M08.pbix</code> if you have it; it has the Overview and Products pages. Skip the Module 9 interactivity; nothing in this lab depends on it.</li>
+<li>If you have neither file: create a new report, <strong>Home → Get data → Text/CSV</strong> and load <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code> and <code>sales_all.csv</code> from <code>shared-data/data/L1-core/</code>. In <strong>Model view</strong> relate <code>Sales[ProductID] → Products[ProductID]</code>, <code>Sales[StoreID] → Stores[StoreID]</code>, <code>Sales[CustomerID] → Customers[CustomerID]</code>, <code>Sales[OrderDate] → Dates[Date]</code> (all many-to-one, single direction). Create these measures in a table called <code>_Measures</code> (<strong>Home → Enter data</strong>, one dummy column, name it <code>_Measures</code>, then <strong>Measure tools → New measure</strong>):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Total Revenue = SUM ( Sales[LineTotal] )
+Total Cost = SUM ( Sales[LineCost] )
+Gross Margin = [Total Revenue] - [Total Cost]
+Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
+Order Count = DISTINCTCOUNT ( Sales[OrderID] )</code></pre>
+<ol start="3">
+<li>Build an <strong>Overview</strong> page with: four cards (<code>Total Revenue</code>, <code>Gross Margin</code>, <code>Margin %</code>, <code>Order Count</code>, as Module 8 built them; the Gross Margin card becomes the Online Share card in Part B), a line chart of <code>Total Revenue</code> by <code>Dates[Date]</code> (month level), a bar chart of <code>Total Revenue</code> by <code>Products[Category]</code>, a bubble map of <code>Total Revenue</code> by <code>Stores[State]</code> with a visual-level filter <code>Stores[Channel]</code> = Store, and a slicer on <code>Dates[Year]</code>. Rough placement is fine; Part B fixes it.</li>
+<li>Verify the <code>Total Revenue</code> card reads <strong>$50,613,219.96</strong>.</li>
+</ol>
+<hr />
+<h2 id="part-a-import-the-meridian-theme-10-min">Part A: Import the Meridian theme (≈10 min)</h2>
+<p>A <strong>theme</strong> is a set of colors, fonts and visual defaults applied to the whole report. Power BI stores it as a JSON text file.</p>
+<ol>
+<li>Open <code>Meridian-L1-M09.pbix</code>. Go to the <strong>Overview</strong> page.</li>
+<li>In the ribbon, click <strong>View</strong>. In the <strong>Themes</strong> group, click the drop-down arrow on the theme gallery to open it. Notice the built-in themes; hover over two or three to see their colors, but do not pick one.</li>
+<li>In the same drop-down, click <strong>Browse for themes</strong>.</li>
+<li>Browse to <code>powerbi/level-1/module-10-report-design/snippets/meridian-theme.json</code> and click <strong>Open</strong>. Power BI shows a "Theme imported successfully" message. Click <strong>Close</strong>.</li>
+<li>Look at the Overview page. The data colors are now forest green, amber and slate; visual titles are 14 pt; card values are 28 pt green.</li>
+<li>Open the theme file in a text editor (Notepad or VS Code) and read it alongside this table. Do not edit it yet.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it controls</th>
+<th>Meridian value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Name shown in the Themes gallery</td>
+<td>"Meridian Outfitters"</td>
+</tr>
+<tr>
+<td><code>dataColors</code></td>
+<td>Ordered list of colors every visual uses; the first is the accent</td>
+<td>8 colors: forest, amber, slate, …</td>
+</tr>
+<tr>
+<td><code>background</code></td>
+<td>Page background color</td>
+<td><code>#FFFFFF</code></td>
+</tr>
+<tr>
+<td><code>foreground</code></td>
+<td>Default text color</td>
+<td><code>#333333</code></td>
+</tr>
+<tr>
+<td><code>tableAccent</code></td>
+<td>Header/total color in tables and matrices</td>
+<td><code>#D9892B</code> (amber)</td>
+</tr>
+<tr>
+<td><code>textClasses</code></td>
+<td>Default font, size and color for title, label and callout text</td>
+<td>Segoe UI, 14 / 10 / 28 pt</td>
+</tr>
+<tr>
+<td><code>visualStyles</code></td>
+<td>Per-visual defaults: <code>*</code> = every visual; <code>card</code> = card visuals</td>
+<td>Title 14 pt left-aligned; card value 28 pt</td>
+</tr>
+</tbody>
+</table>
+<ol start="7">
+<li>In the ribbon, <strong>View → Themes drop-down → Customize current theme</strong>. Click through the tabs (<strong>Name and colors</strong>, <strong>Text</strong>, <strong>Visuals</strong>, <strong>Page</strong>, <strong>Filter pane</strong>) to see the same settings in dialog form. Click <strong>Cancel</strong> so you do not change anything.</li>
+<li>Click a card visual. In the <strong>Format visual</strong> pane (the paintbrush icon in the Visualizations pane), open <strong>Callout value</strong> (or <strong>Values</strong>, depending on your card version). Confirm the font size reads 28 and the color is forest green. This came from the theme, not from you.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the View ribbon with the Themes gallery open, "Meridian Outfitters" shown under "This report", and the Overview page recolored in green/amber/slate.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> <strong>View → Themes drop-down</strong> shows <strong>Meridian Outfitters</strong> as the current theme, and the bar chart's first (largest) bar is forest green (<code>#1F5F3F</code>). If the colors did not change, the import failed; see Troubleshooting.</p>
+</blockquote>
+<h2 id="part-b-rebuild-the-overview-page-on-a-12-column-grid-30-min">Part B: Rebuild the Overview page on a 12-column grid (≈30 min)</h2>
+<h3 id="b1-canvas-and-grid">B1. Canvas and grid</h3>
+<ol start="9">
+<li>Click an empty area of the Overview canvas so no visual is selected. In the Visualizations pane the <strong>Format page</strong> pane appears (paintbrush icon).</li>
+<li>Open <strong>Canvas settings</strong>. Set <strong>Type</strong> to <strong>Custom</strong>, <strong>Width</strong> <code>1280</code>, <strong>Height</strong> <code>720</code>. (This is the same as 16:9 but written out so your numbers match this lab.)</li>
+<li>In the ribbon, <strong>View → Page options</strong> group: tick <strong>Gridlines</strong> and <strong>Snap to grid</strong>. Dots appear on the canvas. They are design-time only; readers never see them.</li>
+</ol>
+<p>The grid we use: <strong>24 px margins</strong>, <strong>12 columns of 88 px</strong>, <strong>16 px gutters</strong>. 24 + 12 × 88 + 11 × 16 + 24 = 1280. A visual spanning <em>n</em> columns is <code>88n + 16(n − 1)</code> px wide. The left two columns (192 px) are the slicer rail; the remaining ten columns (1024 px, starting at x = 232) hold the content.</p>
+<h3 id="b2-place-every-visual-by-typing-its-position">B2. Place every visual by typing its position</h3>
+<p>Positions and sizes are typed, not dragged. For each visual: select it → <strong>Format visual → General → Properties</strong> → <strong>Size</strong> (Height, Width) and <strong>Position</strong> (Horizontal, Vertical). Type the number and press <strong>Enter</strong>.</p>
+<ol start="12">
+<li><strong>Title text box.</strong> <strong>Insert → Text box</strong>. Type <code>Meridian Outfitters — Sales Overview</code>. Select the text, set the font size to <strong>20</strong> and <strong>Bold</strong> using the text box toolbar. Then set its properties:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horizontal</td>
+<td>232</td>
+</tr>
+<tr>
+<td>Vertical</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Width</td>
+<td>1024</td>
+</tr>
+<tr>
+<td>Height</td>
+<td>48</td>
+</tr>
+</tbody>
+</table>
+<ol start="13">
+<li><strong>Slicer rail.</strong> Select the <strong>Year</strong> slicer: Horizontal <code>24</code>, Vertical <code>24</code>, Width <code>192</code>, Height <code>160</code>. If you have a second slicer from Module 9 (for example Region), place it at Horizontal <code>24</code>, Vertical <code>200</code>, Width <code>192</code>, Height <code>200</code>. Any further slicers stack below at 16 px gaps. If a slicer is wider than 192, switch its <strong>Format visual → Slicer settings → Style</strong> to <strong>Vertical list</strong> or <strong>Dropdown</strong>.</li>
+<li><strong>KPI row.</strong> You need four cards: <code>Total Revenue</code>, <code>Margin %</code>, <code>Order Count</code>, and <code>Online Share</code>. Your Module 8 page has <code>Gross Margin</code> as its fourth card: keep that card, place it in the Online Share slot below, and change its field in step 16 (Dana wants the online share on the headline row; Gross Margin stays one hover away in the Total Revenue tooltip and on the Products matrix). If you have only three cards, click the empty canvas, click <strong>Card</strong> in the Visualizations pane, and drag <code>Total Revenue</code> onto it for now. Set the four cards:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Horizontal</th>
+<th>Vertical</th>
+<th>Width</th>
+<th>Height</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Revenue</td>
+<td>232</td>
+<td>88</td>
+<td>244</td>
+<td>96</td>
+</tr>
+<tr>
+<td>Margin %</td>
+<td>492</td>
+<td>88</td>
+<td>244</td>
+<td>96</td>
+</tr>
+<tr>
+<td>Order Count</td>
+<td>752</td>
+<td>88</td>
+<td>244</td>
+<td>96</td>
+</tr>
+<tr>
+<td>Online Share</td>
+<td>1012</td>
+<td>88</td>
+<td>244</td>
+<td>96</td>
+</tr>
+</tbody>
+</table>
+<p>(Each card is 244 wide; 232 + 244 + 16 = 492, and so on; the last card ends at 1256 = 1280 − 24.)</p>
+<ol start="15">
+<li><strong>Trend line (full width).</strong> Select the revenue-by-month line chart: Horizontal <code>232</code>, Vertical <code>200</code>, Width <code>1024</code>, Height <code>232</code>.</li>
+<li><strong>Online Share measure.</strong> Select the <code>_Measures</code> table in the Data pane, <strong>Measure tools → New measure</strong>, and enter each of the following (one at a time). CALCULATE with one simple filter is the one Level 2 function we borrow; copy it exactly; Level 2 Module 4 explains it. Here it simply means "Total Revenue, but only for the Online channel".</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Online Revenue =
+CALCULATE ( [Total Revenue], Stores[Channel] = "Online" )</code></pre>
+<pre class="highlight"><code class="language-dax">Online Share =
+DIVIDE ( [Online Revenue], [Total Revenue] )</code></pre>
+<p>With <code>Online Share</code> selected, <strong>Measure tools → Format → Percentage</strong>, <strong>Decimal places</strong> <code>1</code>. Drag <code>Online Share</code> onto the fourth card, replacing whatever field was there.</p>
+<ol start="17">
+<li><strong>Bottom row.</strong> Select the revenue-by-category bar chart: Horizontal <code>232</code>, Vertical <code>448</code>, Width <code>504</code>, Height <code>248</code>. Select the store map (the bubble map; Module 9 re-pointed it to <code>Stores[StoreName]</code> with latitude and longitude, and it still carries the <code>Channel</code> = Store filter): Horizontal <code>752</code>, Vertical <code>448</code>, Width <code>504</code>, Height <code>248</code>. (504 = 88 × 5 + 16 × 4; the bottom edge is 696 = 720 − 24.)</li>
+<li>Anything else on the page (a brand donut, an extra table) does not answer Dana's question. Cut it (<strong>Ctrl+X</strong>), go to the <strong>Products</strong> page and paste it (<strong>Ctrl+V</strong>), or delete it. Target: title + 4 cards + line + bar + map + slicers.</li>
+</ol>
+<h3 id="b3-align-distribute-and-tidy">B3. Align, distribute and tidy</h3>
+<ol start="19">
+<li>Hold <strong>Ctrl</strong> and click all four cards. The <strong>Format</strong> tab appears on the ribbon. Click <strong>Align → Align top</strong>, then <strong>Align → Distribute horizontally</strong>. Nothing should move, because you typed exact values; if something jumps, a value was mistyped. Fix it in Properties.</li>
+<li><strong>Ctrl</strong>-click the bar chart and the map → <strong>Format → Align → Align bottom</strong>.</li>
+<li>For each visual, in <strong>Format visual → General</strong>: turn <strong>Effects → Visual border</strong> and <strong>Shadow</strong> off (they should already be off). Turn <strong>Effects → Background</strong> on with white, 0% transparency (the theme sets this; just confirm).</li>
+<li><strong>Number formats.</strong> Leave the measure formats as Module 7 set them (Currency 2 dp, Percentage 2 dp, Whole number) so the capstone checks still read $50,613,219.96 and 46.02%; change how the <em>cards</em> display them instead. Select the <code>Total Revenue</code> card → <strong>Format visual → Callout value → Display units → Millions</strong>, <strong>Value decimal places</strong> <code>1</code>. The card reads <strong>$50.6M</strong>. The <code>Order Count</code> card reads <strong>108,695</strong> and the <code>Margin %</code> card <strong>46.02%</strong> with no change. <code>Online Share</code> is Percentage, 1 decimal from step 16: <strong>43.2%</strong>.</li>
+<li>On the line chart, <strong>Format visual → Y-axis → Values → Display units → Millions</strong>. On the bar chart, do the same for the <strong>X-axis</strong> (the value axis of a horizontal bar chart).</li>
+</ol>
+<h3 id="b4-insight-titles">B4. Insight titles</h3>
+<ol start="24">
+<li><strong>Typed titles.</strong> Select the bar chart → <strong>Format visual → General → Title → Text</strong> and type <code>Water Sports is 39.2% of all-time revenue</code>. Select the map → Title text <code>Grand Rapids leads 39 stores at $823K</code>. These two statements are true for all years combined, so a typed title is acceptable here. (Water Sports: $19,838,886.94 / $50,613,219.96 = 39.20%; Grand Rapids, S025: $823,480.17, the largest physical store. The online store is excluded from the map by its <code>Channel</code> filter, so a title about Online would describe something the map does not show; Online gets its own card and title in steps 26–28.)</li>
+<li><strong>Accent color.</strong> Select the bar chart → <strong>Format visual → Visual → Bars → Colors</strong>. Turn <strong>Show all</strong> on. Set <strong>Water Sports</strong> to forest green <code>#1F5F3F</code> and every other category to slate <code>#8899AA</code>. Now the title and the one green bar say the same thing.</li>
+<li><strong>Measure-driven title.</strong> Create two more measures in <code>_Measures</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Overview Title =
+"Meridian revenue " &amp; FORMAT ( [Total Revenue], "$#,0.0,,M" )</code></pre>
+<pre class="highlight"><code class="language-dax">Channel Title =
+"Online is " &amp; FORMAT ( [Online Share], "0.0%" )
+    &amp; " of revenue in "
+    &amp; SELECTEDVALUE ( Dates[Year], "all years" )</code></pre>
+<p>In <code>FORMAT</code>, each comma after <code>0.0</code> divides by 1,000, so two commas give millions; the trailing <code>M</code> is literal text. <code>SELECTEDVALUE</code> returns the single selected year or the fallback <code>"all years"</code>.</p>
+<ol start="27">
+<li>Select the line chart → <strong>Format visual → General → Title</strong>. Next to <strong>Text</strong>, click the <strong>fx</strong> button (conditional formatting). In the dialog set <strong>Format style</strong> to <strong>Field value</strong>, <strong>What field should we base this on?</strong> to <code>_Measures → Overview Title</code>, click <strong>OK</strong>. The title now reads <strong>Meridian revenue $50.6M</strong>.</li>
+<li>Select the <code>Online Share</code> card → <strong>General → Title → turn Title on</strong> → <strong>Text → fx → Field value → Channel Title</strong>. The card title reads <strong>Online is 43.2% of revenue in all years</strong>.</li>
+<li>Click <strong>2025</strong> in the Year slicer. The line chart title changes to <strong>Meridian revenue $11.8M</strong> and the card title to <strong>Online is 45.6% of revenue in 2025</strong>. Click <strong>2026</strong>: <strong>$10.8M</strong> and <strong>49.0%</strong>. Clear the slicer.</li>
+<li>Select the title text box and make sure it sits above everything: <strong>Format → Bring forward → Bring to front</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Overview page at 1280×720 with gridlines on: title top-left, four cards in a row, full-width line chart, category bar and map side by side, slicers in the left rail, Water Sports the only green bar.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> With no slicer selection, the line chart title reads <strong>Meridian revenue $50.6M</strong> (from $50,613,219.96), the <code>Online Share</code> card reads <strong>43.2%</strong> (= $21,886,208.83 / $50,613,219.96), and <code>Order Count</code> reads <strong>108,695</strong>. With <strong>2026</strong> selected, <code>Online Share</code> reads <strong>49.0%</strong> and the title <strong>$10.8M</strong>. The four cards share Vertical = 88 and Height = 96.</p>
+</blockquote>
+<h2 id="part-c-mobile-layout-10-min">Part C: Mobile layout (≈10 min)</h2>
+<p>A <strong>mobile layout</strong> is a second arrangement of the same visuals for a portrait phone. It does not change the desktop page.</p>
+<ol start="31">
+<li>On the Overview page, <strong>View → Mobile layout</strong>. The canvas becomes a phone shape and a <strong>Page visuals</strong> pane lists every visual on the page.</li>
+<li>Drag the title text box to the top of the phone canvas and stretch it to full width.</li>
+<li>Drag the four cards below it, two per row (<code>Total Revenue</code> and <code>Online Share</code> first, then <code>Margin %</code> and <code>Order Count</code>). Resize each to half the phone width.</li>
+<li>Drag the line chart below the cards, full width, about a third of the screen tall.</li>
+<li>Drag the category bar chart below the line chart, full width. Leave the <strong>map</strong> and the slicers out; a map is unreadable at phone size and the mobile app provides a filter pane.</li>
+<li>Select the line chart in the mobile canvas → <strong>Format visual → Legend → Off</strong> (mobile-only formatting; the desktop page keeps its legend).</li>
+<li>Scroll the phone canvas to confirm the order: title, cards, trend, categories. <strong>View → Mobile layout</strong> again to return to the desktop view and confirm nothing moved there.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the mobile layout view with the title, a 2×2 block of cards, the trend line and the category bar stacked vertically; the Page visuals pane shows the map still unplaced.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> In mobile layout view the <strong>Page visuals</strong> pane shows the map and slicers as unplaced (still listed with a thumbnail), and the desktop Overview page is unchanged when you exit mobile layout.</p>
+</blockquote>
+<h2 id="part-d-accessibility-10-min">Part D: Accessibility (≈10 min)</h2>
+<ol start="38">
+<li><strong>Alt text.</strong> Select the line chart → <strong>Format visual → General → Alt text</strong>. Type: <code>Line chart of monthly revenue 2022 to 2026 showing about 12 percent annual growth with a peak each summer.</code> Repeat for each visual, describing the insight, not the chart type:<ul>
+<li>Category bar: <code>Bar chart of revenue by category. Water Sports leads with 39.2 percent of all-time revenue.</code></li>
+<li>Map: <code>Map of revenue by store, physical stores only. Grand Rapids leads at 823 thousand dollars; the three newest stores are smallest.</code></li>
+<li>Each card: <code>Card showing &lt;measure name&gt;.</code> (e.g. <code>Card showing total revenue in millions of dollars.</code>)</li>
+<li>Slicers: <code>Year slicer. Filters every visual on the page.</code></li>
+</ul>
+</li>
+<li><strong>Dynamic alt text (optional).</strong> For the line chart, click <strong>fx</strong> next to Alt text → <strong>Field value → Overview Title</strong>. A screen reader now hears the current revenue figure.</li>
+<li><strong>Tab order.</strong> <strong>View → Selection</strong>. In the Selection pane click the <strong>Tab order</strong> tab. Drag items into reading order: title text box, Total Revenue, Margin %, Order Count, Online Share, line chart, category bar, map, then the slicers. Readers press <strong>Tab</strong> to move between visuals in this order.</li>
+<li><strong>Keyboard test.</strong> Click the canvas, press <strong>Tab</strong> repeatedly and watch the focus outline follow your order. Press <strong>Enter</strong> on the bar chart, then arrow keys to move between bars, <strong>Esc</strong> to leave.</li>
+<li><strong>Contrast check.</strong> The theme's text color <code>#333333</code> on white has a contrast ratio of about 12.6:1, above the 4.5:1 WCAG AA minimum. Confirm no visual overrides the text color with a light grey.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> Every visual on Overview has non-empty alt text (select each and look at <strong>General → Alt text</strong>), and the <strong>Tab order</strong> list starts with the title text box and ends with the slicers.</p>
+</blockquote>
+<h2 id="part-e-critique-and-fix-the-bad-executive-page-20-min">Part E: Critique and fix the bad Executive page (≈20 min)</h2>
+<p>A colleague left Meridian in a hurry. Their last work was an <strong>Executive</strong> page for Dana, built from the same model. Here is a faithful description of it. Read it, then answer the two questions below before you build.</p>
+<blockquote>
+<p><strong>The "Executive" page, as delivered</strong></p>
+<ul>
+<li>Canvas 16:9, no page title, no text boxes.</li>
+<li><strong>11 visuals</strong>, each with a drop shadow and a grey border, placed by hand so none of the edges line up.</li>
+<li>Top-left: a <strong>pie chart</strong> with the <strong>3D-style</strong> "rotation and shadow" look turned on, showing <code>Sum of LineTotal</code> by <strong>Subcategory</strong>: 35 slices with a 35-item legend. Title: <code>Sum of LineTotal by Subcategory</code>.</li>
+<li>Top-right: five <strong>cards</strong> showing <code>Sum of LineTotal</code> (50613219.96), <code>Sum of LineCost</code> (27320441.90), <code>Sum of Quantity</code>, <code>Count of OrderLineID</code>, and <code>Average of Discount</code> (0.0729), with no display units and the default titles.</li>
+<li>Middle: a <strong>column chart</strong> of revenue by <strong>Year</strong> titled <code>Chart 2</code>, and next to it a <strong>line chart</strong> of the same measure by Year titled <code>Sum of LineTotal by Year</code>.</li>
+<li>Middle-right: two cards, <code>Revenue vs last year</code> and <code>Margin vs last year</code>, where the value text is <strong>green when up and red when down</strong> and nothing else indicates direction.</li>
+<li>Bottom: a <strong>bar chart</strong> of the top 10 stores by revenue whose value axis <strong>starts at $750,000</strong>, so Grand Rapids ($823K) looks nearly twice as long as Los Angeles ($782K). Default title <code>Sum of LineTotal by StoreName</code>.</li>
+<li>Bottom-right corner: a <strong>Year slicer</strong> and a <strong>Region slicer</strong>, squeezed into the last 200 pixels.</li>
+<li>Each visual uses its own colors: the pie uses all 35 default theme colors, the column chart is purple, the line is orange, the store bars are teal.</li>
+</ul>
+</blockquote>
+<ol start="43">
+<li><strong>Critique.</strong> In a text box on a new blank page (<strong>Insert → New page</strong>, rename it <code>Executive critique</code>), list <strong>at least six</strong> problems with the page, one line each, and the fix for each. Use the bad report gallery from the lecture as your checklist: 3D pie, rainbow colors, too many visuals, truncated axis, unlabeled units, default titles, plus anything about layout, color-blind safety and audience you noticed. (A model critique is in the answer key. Write yours first.)</li>
+<li><strong>Rebuild.</strong> <strong>Insert → New page</strong>, rename it <strong>Executive</strong>. Set the canvas to 1280 × 720 and turn on gridlines and snap. Build the fixed page using the same grid as Overview:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Visual</th>
+<th>Horizontal</th>
+<th>Vertical</th>
+<th>Width</th>
+<th>Height</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>Text box</td>
+<td>232</td>
+<td>24</td>
+<td>1024</td>
+<td>48</td>
+<td><code>Meridian Outfitters — Executive summary</code>, 20 pt bold</td>
+</tr>
+<tr>
+<td>Year slicer</td>
+<td>Slicer</td>
+<td>24</td>
+<td>24</td>
+<td>192</td>
+<td>160</td>
+<td>Vertical list</td>
+</tr>
+<tr>
+<td>Revenue</td>
+<td>Card</td>
+<td>232</td>
+<td>88</td>
+<td>244</td>
+<td>96</td>
+<td><code>Total Revenue</code>, Millions, 1 decimal</td>
+</tr>
+<tr>
+<td>Margin %</td>
+<td>Card</td>
+<td>492</td>
+<td>88</td>
+<td>244</td>
+<td>96</td>
+<td>2 decimals (Module 7 format)</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td>Card</td>
+<td>752</td>
+<td>88</td>
+<td>244</td>
+<td>96</td>
+<td><code>Order Count</code>, whole number</td>
+</tr>
+<tr>
+<td>Online share</td>
+<td>Card</td>
+<td>1012</td>
+<td>88</td>
+<td>244</td>
+<td>96</td>
+<td>Title via <code>Channel Title</code></td>
+</tr>
+<tr>
+<td>Categories</td>
+<td>Bar chart (horizontal)</td>
+<td>232</td>
+<td>200</td>
+<td>504</td>
+<td>496</td>
+<td><code>Total Revenue</code> by <code>Category</code>, sorted descending; Water Sports green, others slate; title <code>Water Sports is 39.2% of revenue</code></td>
+</tr>
+<tr>
+<td>Top 10 stores</td>
+<td>Bar chart (horizontal)</td>
+<td>752</td>
+<td>200</td>
+<td>504</td>
+<td>496</td>
+<td><code>Total Revenue</code> by <code>StoreName</code>, <strong>Filters → Top N 10 by Total Revenue</strong>; value axis <strong>Range → Minimum 0</strong>; display units Thousands; title <code>Grand Rapids leads physical stores at $823K</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="45">
+<li>For the store chart: <strong>Format visual → Visual → X-axis → Range → Minimum</strong> <code>0</code>. If the box is blank it already auto-starts at zero; type <code>0</code> anyway so nobody can change it by accident. Exclude the WEB store so physical stores are comparable: <strong>Filters on this visual → StoreName → Basic filtering</strong>, untick <code>meridianoutfitters.com</code> (or filter <code>Stores[Channel]</code> = Store).</li>
+<li>Delete nothing else from the model. The 3D pie, the five raw cards, the duplicate year charts and the red/green cards simply do not get rebuilt; their information lives in the Overview, Products and Store detail pages.</li>
+<li>Add alt text to each visual on the Executive page and set tab order (title, cards, categories, stores, slicer), exactly as in Part D.</li>
+<li>Copy the navigation buttons from Module 9 onto the new page if you want it reachable from the nav bar (optional).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the rebuilt Executive page: title top-left, four cards, two tall bar charts side by side with Water Sports in green and the store axis starting at $0, Year slicer in the left rail.</em></p>
+<p>✅ <strong>Checkpoint E:</strong> The Executive page has <strong>6 visuals plus one slicer</strong> (a text box is not a visual). The top store bar reads <strong>$823K</strong> (Grand Rapids, $823,480.17) and Los Angeles reads <strong>$782K</strong>, and the bars look nearly equal in length (ratio 1.05). Your critique lists at least six problems.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L1-M10.pbix</code>.</li>
+<li>What you built: the Meridian theme applied from JSON; a grid-aligned Overview with KPI row, full-width trend, bar and map, a left slicer rail, and two measure-driven titles; a mobile layout; alt text and tab order; a critiqued and rebuilt Executive page.</li>
+<li>What's next: Module 11 publishes this file to the Power BI Service, pins the four Overview cards (Total Revenue, Margin %, Order Count, Online Share) and the trend line to a dashboard, and shows your mobile layout on a phone. It expects the Overview, Products, Executive and Executive critique pages, the hidden Store detail and Product tooltip pages, and the <code>DataFolder</code> parameter from Module 4.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Accent color by measure.</strong> Replace the manual bar colors in step 25 with a color measure so the accent follows the data. — <em>Answer:</em></li>
+</ol>
+<pre class="highlight"><code class="language-dax">Category Color =
+IF ( SELECTEDVALUE ( Products[Category] ) = "Water Sports", "#1F5F3F", "#8899AA" )</code></pre>
+<p>Apply via <strong>Bars → Colors → fx → Format style: Field value → Category Color</strong>. Turn <strong>Show all</strong> off first.</p>
+<ol start="2">
+<li>
+<p><strong>Edit the theme.</strong> Copy <code>meridian-theme.json</code> to <code>meridian-theme-dark.json</code>, change <code>background</code> to <code>#1B1F23</code> and <code>foreground</code> to <code>#F2F2F2</code>, and change the <code>"*"</code> visual <code>background</code> color to <code>#242A30</code>. Import it with <strong>Browse for themes</strong>. — <em>Answer:</em> the page turns dark; the data colors stay the same. Check contrast: <code>#F2F2F2</code> on <code>#1B1F23</code> is about 15:1, which passes. Switch back by re-importing the original file.</p>
+</li>
+<li>
+<p><strong>Dynamic year in the page title.</strong> Make the title text box respond to the slicer. — <em>Answer:</em> text boxes cannot bind to measures, so use a <strong>Card</strong> instead: a card showing a measure <code>Page Title = "Meridian Outfitters — Sales Overview, " &amp; SELECTEDVALUE ( Dates[Year], "all years" )</code>, with <strong>Callout value</strong> font 20 bold and category label off. Place it at 232, 24, 1024, 48 in place of the text box.</p>
+</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Browse for themes" says the file is invalid or nothing changes</td>
+<td>The JSON was edited and broke (missing comma, trailing comma) or the file was saved as <code>.txt</code></td>
+<td>Validate the JSON (paste into a JSON validator or run <code>python3 -c "import json;json.load(open('meridian-theme.json'))"</code>); make sure the extension is <code>.json</code></td>
+</tr>
+<tr>
+<td>The fx button next to the title is greyed out</td>
+<td>The visual's <strong>Title</strong> toggle is off, or you are in the Format <em>page</em> pane, not Format <em>visual</em></td>
+<td>Select the visual, turn <strong>General → Title</strong> on, then click fx</td>
+</tr>
+<tr>
+<td>Title shows <code>Meridian revenue $50613219.96M</code> or <code>$50,613,220M</code></td>
+<td>Format string typed wrongly: the commas after <code>0.0</code> are what divide by a million</td>
+<td>Use exactly <code>"$#,0.0,,M"</code> (two commas)</td>
+</tr>
+<tr>
+<td>Title shows "Online is 43.2% of revenue in all years" even when 2025 is selected</td>
+<td>The Year slicer is from a different table than <code>Dates[Year]</code>, or interactions were edited in Module 9 so the slicer does not filter that visual</td>
+<td>Use <code>Dates[Year]</code> in both the slicer and <code>SELECTEDVALUE</code>; check <strong>Format → Edit interactions</strong></td>
+</tr>
+<tr>
+<td><code>Online Share</code> shows 100% or blank</td>
+<td><code>Stores[Channel]</code> values are not exactly <code>Online</code>, or Sales is not related to Stores</td>
+<td>Check the value in the Data pane; check the Sales → Stores relationship in Model view</td>
+</tr>
+<tr>
+<td>Align / Distribute commands are missing</td>
+<td>Fewer than two (Align) or three (Distribute) visuals selected, or no visual selected so the Format tab is hidden</td>
+<td>Ctrl-click the visuals first; the Format tab is contextual</td>
+</tr>
+<tr>
+<td>Mobile layout shows the desktop page shrunk on a phone</td>
+<td>The page has no mobile layout, or the phone is in landscape</td>
+<td>Create the layout in <strong>View → Mobile layout</strong>; rotate the phone to portrait</td>
+</tr>
+<tr>
+<td>Cards show <code>50.61M</code> without <code>$</code></td>
+<td>The measure format is Decimal, not Currency</td>
+<td><strong>Measure tools → Format → Currency</strong> on <code>Total Revenue</code></td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-dax">-- Rejoining only (Module 7 measures)
+Total Revenue = SUM ( Sales[LineTotal] )
+Total Cost = SUM ( Sales[LineCost] )
+Gross Margin = [Total Revenue] - [Total Cost]
+Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
+Order Count = DISTINCTCOUNT ( Sales[OrderID] )
+
+-- Part B
+Online Revenue =
+CALCULATE ( [Total Revenue], Stores[Channel] = "Online" )
+
+Online Share =
+DIVIDE ( [Online Revenue], [Total Revenue] )
+
+Overview Title =
+"Meridian revenue " &amp; FORMAT ( [Total Revenue], "$#,0.0,,M" )
+
+Channel Title =
+"Online is " &amp; FORMAT ( [Online Share], "0.0%" )
+    &amp; " of revenue in "
+    &amp; SELECTEDVALUE ( Dates[Year], "all years" )
+
+-- Stretch 1
+Category Color =
+IF ( SELECTEDVALUE ( Products[Category] ) = "Water Sports", "#1F5F3F", "#8899AA" )
+
+-- Stretch 3
+Page Title =
+"Meridian Outfitters — Sales Overview, " &amp; SELECTEDVALUE ( Dates[Year], "all years" )</code></pre>
+<p>Grid positions (Overview), all in pixels on a 1280 × 720 canvas:</p>
+<table>
+<thead>
+<tr>
+<th>Visual</th>
+<th>H</th>
+<th>V</th>
+<th>W</th>
+<th>Ht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title text box</td>
+<td>232</td>
+<td>24</td>
+<td>1024</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Year slicer</td>
+<td>24</td>
+<td>24</td>
+<td>192</td>
+<td>160</td>
+</tr>
+<tr>
+<td>Cards ×4</td>
+<td>232 / 492 / 752 / 1012</td>
+<td>88</td>
+<td>244</td>
+<td>96</td>
+</tr>
+<tr>
+<td>Line chart</td>
+<td>232</td>
+<td>200</td>
+<td>1024</td>
+<td>232</td>
+</tr>
+<tr>
+<td>Category bar</td>
+<td>232</td>
+<td>448</td>
+<td>504</td>
+<td>248</td>
+</tr>
+<tr>
+<td>Store map</td>
+<td>752</td>
+<td>448</td>
+<td>504</td>
+<td>248</td>
+</tr>
+</tbody>
+</table>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Current theme "Meridian Outfitters"; largest bar <code>#1F5F3F</code></td>
+<td>Theme import</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Title <code>Meridian revenue $50.6M</code>; Online Share 43.2%; Order Count 108,695; 2026: 49.0% and <code>$10.8M</code>; 2025: <code>$11.8M</code> and 45.6%</td>
+<td>$50,613,219.96 total; $21,886,208.83 / $50,613,219.96 = 43.24%; 2026 online $5,271,057.20 / $10,757,140.20 = 49.00%; 2025 $5,393,310.76 / $11,815,659.61 = 45.65%</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Map and slicers unplaced in mobile layout; desktop page unchanged</td>
+<td>Visual check</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Alt text on every visual; tab order title → cards → charts → slicers</td>
+<td>Selection pane → Tab order</td>
+</tr>
+<tr>
+<td>E</td>
+<td>6 visuals + 1 slicer; Grand Rapids $823K vs Los Angeles $782K, ratio 1.05</td>
+<td>$823,480.17 / $782,301.61</td>
+</tr>
+</tbody>
+</table>
+<h3 id="model-critique-for-part-e-any-six-of-these-earn-full-marks">Model critique for Part E (any six of these earn full marks)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Why it matters</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3D-style pie of 35 subcategories</td>
+<td>Angles are hard to compare, 3D distorts them, 35 slices and a legend cannot be read</td>
+<td>Sorted horizontal bar of the 7 categories; subcategories move to the Products page or a drill-through</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Every visual in a different color; pie uses 35 hues</td>
+<td>No accent, nothing stands out, legend has to be relearned per visual</td>
+<td>Theme data colors; one accent (Water Sports green), slate for the rest</td>
+</tr>
+<tr>
+<td>3</td>
+<td>11 visuals, hand-placed, borders and shadows</td>
+<td>No hierarchy, slow (11 queries per slicer click), looks unfinished</td>
+<td>6 visuals on the 12-column grid, borders and shadows off</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Store bar axis starts at $750K</td>
+<td>A 5% difference looks like 2:1; the chart lies</td>
+<td>Value axis minimum 0; display units Thousands</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Raw numbers (50613219.96, 0.0729), no units</td>
+<td>Reader must guess millions vs thousands vs percent</td>
+<td>Measures formatted: $50.6M, 46.02%, 108,695, 7.29%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Default titles (<code>Sum of LineTotal by Subcategory</code>, <code>Chart 2</code>)</td>
+<td>Field names, not insights</td>
+<td>Insight titles: <code>Water Sports is 39.2% of revenue</code>; measure-driven <code>Overview Title</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Up/down shown by red vs green text only</td>
+<td>Invisible to about 8% of men and in black-and-white print</td>
+<td>Green vs slate plus a +/− sign and the % change in the label</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Duplicate column and line charts of the same measure by Year</td>
+<td>Two visuals, one message</td>
+<td>Keep one; or drop both because the Overview already has the trend</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Five cards include cost, quantity, line count and average discount</td>
+<td>Not Dana's question; Lena's and Tomás's numbers</td>
+<td>Four KPIs that answer "how is revenue doing": revenue, margin %, orders, online share</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Slicers squeezed into the bottom-right corner</td>
+<td>Least-read position; readers miss that the page is filtered</td>
+<td>Left rail, top</td>
+</tr>
+<tr>
+<td>11</td>
+<td>No page title or context</td>
+<td>Reader does not know what page this is or whose question it answers</td>
+<td>Title text box top-left: <code>Meridian Outfitters — Executive summary</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>No alt text or tab order</td>
+<td>Screen-reader and keyboard users cannot use the page</td>
+<td>Alt text per visual; tab order title → cards → charts → slicer</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-09-interactivity/index.html">← L1 · 09 Interactivity</a><a class="pn next" href="../module-11-publish-share/index.html">L1 · 11 Publishing and sharing →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

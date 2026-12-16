@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest manifest-version="0.1" xmlns="http://www.tableau.com/xml/extension_manifest">
+  <dashboard-extension id="com.meridian.selection-summary" extension-version="0.1.0">
+    <default-locale>en_US</default-locale>
+    <name resource-id="name"/>
+    <description>Shows the count and the sum of Line Total for the marks selected on the Category bar sheet.</description>
+    <author name="Meridian Analytics" email="analytics@meridianoutfitters.example" organization="Meridian Outfitters" website="https://www.meridianoutfitters.example"/>
+    <min-api-version>1.0</min-api-version>
+    <source-location>
+      <url>http://localhost:8765/index.html</url>
+    </source-location>
+    <!-- 1x1 PNG, base64. Replace with a 70x70 PNG for a real extension. -->
+    <icon>iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGOQz5/3HwAECQIsgZIqOgAAAABJRU5ErkJggg==</icon>
+    <!-- No <permissions> block: selected-mark summary data needs none.
+         Add <permissions><permission>full data</permission></permissions>
+         only if you call getUnderlyingTablesAsync / getUnderlyingTableDataAsync. -->
+  </dashboard-extension>
+  <resources>
+    <resource id="name">
+      <text locale="en_US">Selection Summary</text>
+    </resource>
+  </resources>
+</manifest>

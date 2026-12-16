@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Statistics and advanced analytics with TabPy · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../module-07-governance-administration/index.html">07 · Governance and administration</a></li><li class="current"><a href="index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 08</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-08-statistics-advanced-analytics-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-08-statistics-and-advanced-analytics-with-tabpy">Lab 08: Statistics and advanced analytics with TabPy</h1>
+<p><strong>Course:</strong> Tableau · Level 3 · Module 08<br />
+<strong>Time:</strong> 90 minutes (Part A 15 · Part B 30 · Part C 15 · Part D 15 · Part E 10, plus wrap-up). Parts A, D and E run entirely in Python and work offline; Parts B and C need Tableau Desktop connected to a local TabPy.<br />
+<strong>Stakeholder request:</strong> Priya Natarajan, Head of E-commerce, asks: "Give every customer a churn-risk score I can see on a dashboard, show me the fifty high-value customers most likely to leave, and tell me which months of revenue were genuinely unusual."<br />
+<strong>You will build:</strong> a logistic-regression churn model trained in Python on RFM features and deployed to TabPy; a Tableau dashboard that scores customers live with <code>SCRIPT_REAL</code> computed by Customer ID; an inline z-score and a deployed isolation-forest anomaly flag on monthly revenue; a Python seasonal forecast overlaid on Tableau's built-in forecast; and a Prep script step that batch-scores the same model.<br />
+<strong>Start from:</strong> <code>Meridian-L3-M06.twbx</code> (Module 7 produced the <code>governance/</code> pack, not a workbook) or see <em>Rejoining</em> below.<br />
+<strong>Save as:</strong> <code>Meridian-L3-M08.twbx</code>, plus <code>snippets/churn_model.json</code>, <code>snippets/forecast_compare.csv</code> and your <code>snippets/tabpy/</code> deploy scripts.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>shared-data/data/L1-core/sales_all.csv</code>, <code>customers.csv</code>, <code>products.csv</code>, <code>stores.csv</code>; everything in this module's <code>snippets/</code> folder.</li>
+<li>Software: Python 3.9+ with <code>pandas</code> and <code>numpy</code> (required). <code>scikit-learn</code>, <code>statsmodels</code> and <code>tabpy-client</code> are used when present and every script has a fallback or a <code>--dry-run</code> without them. Tableau Desktop 2025.x (Creator). TabPy: <code>pip install tabpy</code>. Tableau Prep Builder for Part E (optional; the Python standalone run gives you the checkpoint).</li>
+<li>Run every Python command from the repository root with <code>python3 -I</code> so that only the script's own folder is on the import path.</li>
+<li>Concepts from the lecture this lab exercises, in deck order: the extension round trip and TabPy setup and security (slides "What happens when a view calls Python", "TabPy setup and security, in order", "Desktop versus Cloud: who holds the connection"; Part A); <code>SCRIPT_REAL</code> as a table calculation, <code>_arg1</code>, addressing and partitioning ("Anatomy of a SCRIPT_REAL calculation", "One partition in, one list out", "Rules that follow from being a table calculation"; Parts B and C); deployed functions versus inline scripts ("The four functions and their cousins", "Deployed functions versus inline scripts"; Parts A–C); the use-case table and live versus batch scoring ("Use cases that earn an analytics extension", "Three places a model can run", "Live scoring versus batch or precomputed"; Parts D and E); the five interpretation checks and privacy ("Five checks before a score reaches a dashboard", "What the Meridian churn model honestly reports", "Data privacy when scripts leave the Tableau boundary", "What leaves Tableau, pattern by pattern"; Part B's model card).</li>
+</ul>
+<blockquote>
+<p><strong>Read this first.</strong> The churn model you train in Part A is correctly built and it finds nothing: test AUC 0.499, accuracy below the always-predict-churn baseline. Meridian's synthetic generator assigns each order to a customer at random, so past behaviour carries no information about future behaviour. That is not a bug in your work. The lab makes you build the whole pipeline anyway, because the mechanics are what Module 8 teaches, and then makes you report the result honestly on the dashboard, because that is what the module is really about. On real retail data the same features typically give an AUC of 0.7–0.8 and the same dashboard becomes useful without changing a single calculation.</p>
+</blockquote>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau Desktop. <strong>Connect → Text file</strong> → <code>sales_all.csv</code>. In the canvas, add <code>customers.csv</code> (relate on <strong>CustomerID</strong>), <code>products.csv</code> (<strong>ProductID</strong>) and <code>stores.csv</code> (<strong>StoreID</strong>).</li>
+<li>Rename the fields you will use: <code>OrderDate</code> → <strong>Order Date</strong>, <code>OrderID</code> → <strong>Order ID</strong>, <code>CustomerID</code> → <strong>Customer ID</strong>, <code>LineTotal</code> → <strong>Line Total</strong>, <code>LoyaltyTier</code> → <strong>Loyalty Tier</strong>.</li>
+<li>Check: a text table of SUM(Line Total) reads <strong>$50,613,219.96</strong> and COUNTD(Customer ID) reads <strong>22,726</strong>.</li>
+</ol>
+<hr />
+<h2 id="part-a-train-and-deploy-the-churn-model-15-min-python">Part A: Train and deploy the churn model (≈15 min, Python)</h2>
+<p>Priya's question is "who will stop buying?". We define it operationally: a customer <strong>churned</strong> if, having ordered on or before an as-of date, they placed <strong>no order in the following six months</strong>. Training as of <strong>2026-04-30</strong> gives a label window of <strong>May–October 2026</strong>, the last six months of data. Features are the RFM trio from Module 2, computed at the as-of date: <strong>Recency</strong> (days since last order), <strong>Frequency</strong> (distinct orders) and <strong>Monetary</strong> (SUM of LineTotal).</p>
+<ol>
+<li>
+<p>Open a terminal at the repository root and train the model:<br />
+    <pre class="highlight"><code class="language-bash">python3 -I tableau/level-3/module-08-statistics-advanced-analytics/snippets/train_churn.py --score-as-of 2026-10-31</code></pre></p>
+</li>
+<li>
+<p>Read the output top to bottom. The first block is the labelled training set; the second is the 80/20 hold-out metrics; the third (because of <code>--score-as-of</code>) scores <strong>every</strong> customer as of 31 October 2026, the date your dashboard will default to, and prints the numbers Part B's checkpoints use. The script writes <code>snippets/churn_model.json</code> (feature means, standard deviations, three coefficients and an intercept) and <code>snippets/churn_scores_2026-10-31.csv</code> (one row per customer; delete it when you are done, it is regenerated on every run).</p>
+</li>
+<li>Open <code>churn_model.json</code> and note the coefficient signs: recency positive (longer since the last order, higher risk), frequency negative (more orders, lower risk). The directions are sensible; the magnitudes are tiny, which is the story.</li>
+<li>
+<p>Dry-run the deployment. This prints the <code>tabpy_client</code> call the script would make and scores five sample customers locally with the same weights:<br />
+    <pre class="highlight"><code class="language-bash">python3 -I tableau/level-3/module-08-statistics-advanced-analytics/snippets/tabpy/deploy_churn.py --dry-run</code></pre></p>
+</li>
+<li>
+<p><strong>If you have TabPy</strong> (needed for Parts B and C): in a second terminal, <code>pip install tabpy tabpy-client</code>, then start the server with the lab's config file so authentication is on from the first minute:<br />
+    <pre class="highlight"><code class="language-bash">cd tableau/level-3/module-08-statistics-advanced-analytics/snippets/tabpy
+tabpy-user add -u analyst -p Meridian2026! -f tabpy_users.txt
+tabpy --config=tabpy.conf</code></pre><br />
+    The console ends with a line that it is listening on port <strong>9004</strong>. Leave it running. (<code>tabpy.conf</code> keeps HTTP for localhost; the HTTPS lines are present and commented so you can see exactly what production adds.)</p>
+</li>
+<li>
+<p>Deploy the real function:<br />
+    <pre class="highlight"><code class="language-bash">python3 -I tableau/level-3/module-08-statistics-advanced-analytics/snippets/tabpy/deploy_churn.py --user analyst --password Meridian2026!
+python3 -I tableau/level-3/module-08-statistics-advanced-analytics/snippets/tabpy/deploy_churn.py --query --user analyst --password Meridian2026!</code></pre><br />
+    The <code>--query</code> call sends the five samples to the server and prints the server's response under the local scores; the two lines must match.</p>
+</li>
+<li>
+<p>Deploy the anomaly function for Part C the same way: <code>python3 -I .../snippets/tabpy/deploy_anomaly.py --user analyst --password Meridian2026!</code> (<code>--dry-run</code> first if you like).</p>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A (model metrics and churn rate).</strong> Method: pandas over <code>sales_all.csv</code>; RFM at 2026-04-30; label = no order 2026-05-01..2026-10-31; <code>numpy.random.default_rng(42)</code> permutation, first 80% train; features standardised on the training rows; logistic regression by numpy gradient descent (4,000 epochs, learning rate 0.1) or scikit-learn with C = 1e6 when installed. Expect: <strong>21,829</strong> customers with orders by the as-of date; <strong>11,357 churned (52.03%)</strong>; train <strong>17,463</strong> / test <strong>4,366</strong>; <strong>test accuracy 0.5050</strong> against an always-predict-majority baseline of <strong>0.5069</strong>; <strong>test AUC 0.4992</strong>. Standardised coefficients recency <strong>+0.0356</strong>, frequency <strong>−0.0232</strong>, monetary <strong>+0.0072</strong>, intercept <strong>+0.0946</strong>. With scikit-learn the coefficients and metrics agree to about three decimals. Dry-run sample scores: C014616 <strong>0.5058</strong>, C002355 <strong>0.5046</strong>, the zero-history edge case <strong>0.5231</strong>, the one-order-years-ago case <strong>0.5728</strong>, the near-mean case <strong>0.5263</strong>.</p>
+</blockquote>
+<h2 id="part-b-live-churn-scoring-in-tableau-30-min-desktop-tabpy">Part B: Live churn scoring in Tableau (≈30 min, Desktop + TabPy)</h2>
+<h3 id="b1-connect-desktop-to-tabpy">B1. Connect Desktop to TabPy</h3>
+<ol>
+<li><strong>Help → Settings and Performance → Manage Analytics Extension Connection…</strong>.</li>
+<li>Select <strong>TabPy</strong>. Hostname <strong>localhost</strong>, port <strong>9004</strong>. Tick <strong>Sign in with a username and password</strong> and enter <code>analyst</code> / <code>Meridian2026!</code>. Leave <strong>Require SSL</strong> unticked for localhost. Click <strong>Test Connection</strong>, then <strong>Save</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Manage Analytics Extension Connection dialog with TabPy selected, localhost:9004, sign-in ticked, and the "Successfully connected" message.</em></p>
+</blockquote>
+<h3 id="b2-parameter-and-rfm-fields-anchored-to-a-date">B2. Parameter and RFM fields anchored to a date</h3>
+<ol start="3">
+<li>Create a parameter <strong>As Of Date</strong>: data type <strong>Date</strong>, current value <strong>2026-10-31</strong>, allowable values <strong>All</strong>. Right-click it → <strong>Show Parameter</strong>.</li>
+<li>
+<p>Create the three RFM fields. Each is a <strong>FIXED</strong> LOD per customer that only counts orders on or before the parameter date, so the whole dashboard re-scores when Priya moves the date.<br />
+    <pre class="highlight"><code class="language-text">// Recency Days
+DATEDIFF('day',
+  { FIXED [Customer ID] : MAX(IF [Order Date] &lt;= [As Of Date] THEN [Order Date] END) },
+  [As Of Date])</code></pre><br />
+    <pre class="highlight"><code class="language-text">// Frequency
+{ FIXED [Customer ID] : COUNTD(IF [Order Date] &lt;= [As Of Date] THEN [Order ID] END) }</code></pre><br />
+    <pre class="highlight"><code class="language-text">// Monetary
+{ FIXED [Customer ID] : SUM(IF [Order Date] &lt;= [As Of Date] THEN [Line Total] END) }</code></pre></p>
+</li>
+<li>
+<p>Create <strong>Churn Risk</strong>. It is a table calculation; Tableau sends three lists to the deployed function and gets one list back:<br />
+    <pre class="highlight"><code class="language-text">// Churn Risk
+SCRIPT_REAL(
+  "return tabpy.query('churn_score', _arg1, _arg2, _arg3)['response']",
+  AVG([Recency Days]), AVG([Frequency]), AVG([Monetary]))</code></pre><br />
+    The <code>AVG</code> wrappers are required because SCRIPT_ arguments must be aggregates; with Customer ID in the view each AVG is over one customer's identical FIXED values, so it changes nothing.</p>
+</li>
+</ol>
+<h3 id="b3-customer-scores-sheet-one-call-22726-rows">B3. Customer Scores sheet (one call, 22,726 rows)</h3>
+<ol start="6">
+<li>New worksheet <strong>Customer Scores</strong>. Drag <strong>Customer ID</strong> to Rows. Double-click <strong>Recency Days</strong>, <strong>Frequency</strong>, <strong>Monetary</strong> so they appear as Measure Values; change each pill's aggregation to <strong>AVG</strong>.</li>
+<li>Drag <strong>Churn Risk</strong> onto Measure Values. The status bar shows the extension call; the first render takes a few seconds.</li>
+<li>Right-click the <strong>Churn Risk</strong> pill → <strong>Compute Using → Customer ID</strong>. This makes one partition (the whole table) addressed along Customer ID: <strong>one</strong> request carrying three lists of 22,726 values. Do not choose Table (down) and leave Customer ID out of the addressing, and never partition by Customer ID: that would be 22,726 requests of one value each.</li>
+<li>Add a filter: drag <strong>Frequency</strong> to Filters, <strong>At least 1</strong>. Customers with no order by the as-of date have null RFM values and would return null risk. (With the default date this removes nobody: all 22,726 buyers ordered by 2026-10-31. Move the parameter to 2024-12-31 later and watch the row count fall to 18,000-odd.)</li>
+<li>Create <strong>Mean Risk (window)</strong> to read the average across customers without leaving the sheet, and add it to Measure Values with the same Compute Using:<br />
+    <pre class="highlight"><code class="language-text">// Mean Risk (window)
+WINDOW_AVG([Churn Risk])</code></pre></li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Customer Scores text table, 22,726 rows, Churn Risk values all between 0.49 and 0.58, Mean Risk 0.5222 on every row.</em></p>
+<p>✅ <strong>Checkpoint B1.</strong> 22,726 rows. <strong>Mean Risk (window) = 0.5222</strong>; lowest Churn Risk <strong>0.4851</strong>, highest <strong>0.5756</strong> (sort by Churn Risk to see them). Customer <strong>C014616</strong>: Recency 128, Frequency 14, Monetary <strong>$12,636.23</strong>, Churn Risk <strong>0.5058</strong>, identical to the dry-run sample. Method: <code>train_churn.py --score-as-of 2026-10-31</code> (RFM at 2026-10-31 for every buyer, scored with the saved weights).</p>
+</blockquote>
+<h3 id="b4-risk-histogram">B4. Risk histogram</h3>
+<p>Table calculations cannot be binned with <strong>Create Bins</strong>, so build the bin as a table calculation and stack one unit per customer.</p>
+<ol start="11">
+<li>
+<p>New worksheet <strong>Risk Histogram</strong>. Create:<br />
+    <pre class="highlight"><code class="language-text">// Risk Bin
+FLOOR([Churn Risk] * 100) / 100</code></pre></p>
+</li>
+<li>
+<p>Drag <strong>Risk Bin</strong> to Columns and convert it to <strong>Discrete</strong> (right-click → Discrete). Drag <strong>Customer ID</strong> to <strong>Detail</strong>. Type <code>MIN(1)</code> into a new Rows pill (double-click the Rows shelf). Marks: <strong>Bar</strong>, stacked (Analysis → Stack Marks → On).</p>
+</li>
+<li>Set <strong>Compute Using → Customer ID</strong> on both <strong>Churn Risk</strong> (inside Risk Bin, via the pill's <strong>Edit Table Calculation…</strong>, nested calculation <strong>Churn Risk</strong>) and <strong>Risk Bin</strong>. Add the <strong>Frequency ≥ 1</strong> filter.</li>
+<li>Format the axis title to <strong>Customers</strong>. Ten thin bars appear between 0.48 and 0.57; the shape is a narrow spike, and the lecture told you why.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B2.</strong> Bar heights (lower bin edge: customers): <strong>0.48: 2 · 0.49: 116 · 0.50: 2,309 · 0.51: 8,724 · 0.52: 7,139 · 0.53: 2,653 · 0.54: 1,083 · 0.55: 420 · 0.56: 212 · 0.57: 68</strong>. Method: <code>numpy.histogram</code> with 0.01 bins over the scored customers. Hover the 0.51 bar to confirm 8,724.</p>
+</blockquote>
+<h3 id="b5-top-50-at-risk-high-value-customers">B5. Top-50 at-risk, high-value customers</h3>
+<ol start="15">
+<li>New worksheet <strong>Top 50 At Risk</strong>. Customer ID on Rows; AVG(Monetary), AVG(Recency Days), AVG(Frequency) and Churn Risk as Measure Values; <strong>Segment</strong> and <strong>Loyalty Tier</strong> on Rows after Customer ID (as attributes of the customer).</li>
+<li>Create the rank among at-risk customers. Only customers with risk at or above 0.5 are eligible; eligible customers are ranked by spend:<br />
+    <pre class="highlight"><code class="language-text">// At-Risk Rank
+RANK(IF [Churn Risk] &gt;= 0.5 THEN AVG([Monetary]) END, 'desc')</code></pre><br />
+    Set <strong>Compute Using → Customer ID</strong> on At-Risk Rank and, through Edit Table Calculation → nested <strong>Churn Risk</strong>, on the inner calculation too. Drag <strong>At-Risk Rank</strong> to Filters, <strong>At most 50</strong>. Sort Customer ID by At-Risk Rank ascending (Sort → Field → At-Risk Rank).<br />
+<em>If your Desktop build refuses to nest a table calculation inside RANK</em>, do it in two steps instead: filter <strong>Churn Risk ≥ 0.5</strong> (drag Churn Risk to Filters), then rank with <code>RANK(AVG([Monetary]), 'desc')</code> and keep ranks <strong>at most 54</strong>; four excluded customers leave gaps at ranks 3, 7, 11 and 48, which the troubleshooting table explains.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B3.</strong> Fifty rows. The first ten Customer IDs in order: <strong>C014616 ($12,636.23, risk 0.5058) · C022483 ($12,024.71, 0.5155) · C019839 ($10,791.77, 0.5156) · C015400 ($10,636.48, 0.5029) · C023094 ($10,556.05, 0.5120) · C002355 ($10,332.30, 0.5046) · C016642 ($10,091.03, 0.5016) · C016975 ($10,081.26, 0.5039) · C004789 ($10,008.84, 0.5186) · C012212 ($9,994.47, 0.5167)</strong>. 50th: <strong>C010992, $8,565.30</strong>. Sum of Monetary over the fifty <strong>$471,562.65</strong>; mean risk of the fifty <strong>0.5127</strong>. Four big spenders are excluded because their score is just under 0.5: <strong>C003889 (0.4988), C012632 (0.4980), C017669 (0.4951), C014541 (0.4990)</strong>. Notice that the "most at risk" list is simply the biggest spenders with a coin-flip attached; say so in the caption.</p>
+</blockquote>
+<h3 id="b6-risk-by-segment-and-by-loyalty-tier">B6. Risk by Segment and by Loyalty Tier</h3>
+<p>Averaging a table calculation by a dimension means partitioning the call by that dimension and averaging within the partition.</p>
+<ol start="17">
+<li>
+<p>New worksheet <strong>Risk by Segment</strong>. <strong>Segment</strong> on Rows, <strong>Customer ID</strong> on Detail. Create and drag to Columns:<br />
+    <pre class="highlight"><code class="language-text">// Avg Risk (partition)
+WINDOW_AVG([Churn Risk])</code></pre></p>
+</li>
+<li>
+<p>Set <strong>Compute Using → Specific Dimensions</strong>, tick <strong>Customer ID</strong> only (Segment unticked), on <strong>Avg Risk (partition)</strong> and on the nested <strong>Churn Risk</strong>. Five partitions, five extension calls. Marks: <strong>Bar</strong>. Each segment's thousands of marks overlap at the same length; that is fine. Fix the axis from <strong>0 to 1</strong> so the bars are visibly identical, then add a reference line at <strong>0.5203</strong>, the churn base rate from Checkpoint A.</p>
+</li>
+<li>Duplicate the sheet as <strong>Risk by Tier</strong>, replacing Segment with <strong>Loyalty Tier</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B4.</strong> Averages by Segment: <strong>Family Camper 0.5222 (4,606) · Professional Guide 0.5229 (1,114) · Serious Enthusiast 0.5222 (4,533) · Urban Casual 0.5222 (4,547) · Weekend Warrior 0.5220 (7,926)</strong>. By Loyalty Tier: <strong>Bronze 0.5223 (6,926) · Gold 0.5224 (1,770) · Silver 0.5220 (3,852) · None 0.5221 (10,178)</strong>. Method: mean of the scored customers per group, <code>train_churn.py --score-as-of 2026-10-31</code>. Differences in the fourth decimal are not insight; the reference line shows every group sits at the base rate.</p>
+</blockquote>
+<h3 id="b7-the-dashboard-and-the-model-card">B7. The dashboard and the model card</h3>
+<ol start="20">
+<li>New dashboard <strong>Churn Risk</strong>, size Automatic. Layout: <strong>Risk Histogram</strong> top-left, <strong>Risk by Segment</strong> and <strong>Risk by Tier</strong> stacked top-right, <strong>Top 50 At Risk</strong> across the bottom. Show the <strong>As Of Date</strong> parameter.</li>
+<li>Add a <strong>Text</strong> object titled <strong>Model card</strong> and type, in full: <em>Logistic regression on Recency / Frequency / Monetary, trained as of 2026-04-30 on 21,829 customers; label = no order in the next 6 months (base rate 52.0%). Hold-out AUC 0.499, accuracy 50.5% vs 50.7% baseline. The model does not rank customers better than chance on this data; scores are shown for pipeline validation only. Scored live via TabPy <code>churn_score</code> v1.</em></li>
+<li>Change <strong>As Of Date</strong> to <strong>2025-10-31</strong> and watch every sheet re-score (five or six extension calls). Set it back to 2026-10-31.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Churn Risk dashboard: a narrow histogram spike around 0.52, five identical segment bars with a reference line at 0.52, the top-50 table, and the model card text visible.</em></p>
+<p>✅ <strong>Checkpoint B5 (judgement).</strong> Your model card states the AUC and the base rate. A dashboard without those two numbers fails this lab even if every SCRIPT_REAL field works.</p>
+</blockquote>
+<h2 id="part-c-anomalous-months-15-min-desktop-tabpy">Part C: Anomalous months (≈15 min, Desktop + TabPy)</h2>
+<h3 id="c1-inline-z-score">C1. Inline z-score</h3>
+<ol>
+<li>New worksheet <strong>Monthly Revenue Z</strong>. <strong>Order Date</strong> on Columns as continuous <strong>Month</strong> (green pill, <code>MONTH(Order Date)</code> with the year, 58 marks). <strong>SUM(Line Total)</strong> on Rows. Marks: Line.</li>
+<li>
+<p>Create the inline script and drag it to Rows as a second axis (right-click → Dual Axis is optional; a second row is clearer):<br />
+    <pre class="highlight"><code class="language-text">// Revenue Z
+SCRIPT_REAL(
+  "import numpy as np
+x = np.array(_arg1)
+return list((x - x.mean()) / x.std())",
+  SUM([Line Total]))</code></pre></p>
+</li>
+<li>
+<p>Right-click <strong>Revenue Z</strong> → <strong>Compute Using → Table (across)</strong>. One partition of 58 months, one call, 58 z-scores back.</p>
+</li>
+<li>
+<p>Create the flag and put it on Color for both rows:<br />
+    <pre class="highlight"><code class="language-text">// Anomaly (|z| &gt; 2)
+ABS([Revenue Z]) &gt; 2</code></pre></p>
+</li>
+<li>
+<p>Now drag <strong>Category</strong> onto Color on the revenue row and read the z-scores again with Compute Using still at Table (across): they are nonsense, because <code>_arg1</code> interleaved seven categories. Set <strong>Compute Using → Specific Dimensions → Month of Order Date</strong> only. Each category is now its own partition and its own call. Remove Category when you have seen it.</p>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C1.</strong> Mean monthly revenue <strong>$872,641.72</strong>, population standard deviation <strong>$367,015.86</strong> (numpy <code>std()</code> default, which is what the script uses). Exactly <strong>one</strong> month has |z| &gt; 2: <strong>July 2026, $1,667,118.48, z = 2.165</strong>. The next largest are <strong>July 2025 (z 1.955)</strong>, <strong>June 2026 (1.920)</strong> and <strong>December 2025 (1.782)</strong>; the lowest is <strong>February 2023 (−1.533)</strong>. The December peaks do <strong>not</strong> pass 2 on this series. Method: <code>snippets/anomaly_months.py</code> section [1].</p>
+</blockquote>
+<h3 id="c2-deployed-isolation-forest">C2. Deployed isolation forest</h3>
+<ol start="6">
+<li>
+<p>Create the deployed-function version; it calls <code>month_anomaly</code>, which you deployed in Part A step 7:<br />
+    <pre class="highlight"><code class="language-text">// Anomaly Score (IsolationForest)
+SCRIPT_REAL("return tabpy.query('month_anomaly', _arg1)['response']", SUM([Line Total]))</code></pre></p>
+</li>
+<li>
+<p>Add it as a third row with <strong>Compute Using → Table (across)</strong>. Sort a copy of the sheet (text table, Month on Rows) by Anomaly Score descending.</p>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C2.</strong> Top five months by score with the numpy fallback forest (<code>deploy_anomaly.py --dry-run</code>): <strong>July 2026 0.690 · July 2025 0.645 · June 2026 0.643 · February 2023 0.633 · December 2025 0.620</strong>. Three months exceed the 95th-percentile score (0.634): <strong>July 2025, June 2026, July 2026</strong>. The forest ranks the lowest month (Feb 2023) as anomalous too, because isolation does not care about direction. If scikit-learn is installed the server returns <code>-score_samples</code>, a different scale; the same months should lead, but the exact values will differ and the lab does not check them.</p>
+</blockquote>
+<h2 id="part-d-python-forecast-versus-tableaus-forecast-15-min-python-desktop">Part D: Python forecast versus Tableau's forecast (≈15 min, Python + Desktop)</h2>
+<ol>
+<li>
+<p>Run the forecast script from the repository root:<br />
+    <pre class="highlight"><code class="language-bash">python3 -I tableau/level-3/module-08-statistics-advanced-analytics/snippets/forecast_compare.py</code></pre><br />
+    Without statsmodels it reports the <strong>seasonal-naive × growth</strong> fallback (same month last year × the trailing-12-month growth ratio) with a 95% band from a 24-month backtest; with statsmodels it fits Holt-Winters (additive trend, multiplicative season, period 12). Either way it writes <code>snippets/forecast_compare.csv</code>: 58 <strong>Actual</strong> rows and 6 <strong>Python forecast</strong> rows with Lower and Upper.</p>
+</li>
+<li>
+<p>In Desktop, <strong>Data → New Data Source → Text file</strong> → <code>forecast_compare.csv</code>. New worksheet <strong>Forecast Overlay</strong>: <strong>Month</strong> (continuous month) on Columns; <strong>Revenue</strong> on Rows; <strong>Series</strong> on Color; add <strong>Lower</strong> and <strong>Upper</strong> via Measure Values on a dual axis as a band (or simply as two thin lines). The Python forecast continues the actual line from November 2026 to April 2027.</p>
+</li>
+<li>Switch back to the Meridian sales source. New worksheet <strong>Tableau Forecast</strong>: continuous Month on Columns, SUM(Line Total) on Rows. <strong>Analytics → Forecast</strong>. Right-click → <strong>Forecast → Forecast Options…</strong>: <strong>Exactly 6 Months</strong>, <strong>Ignore Last 0 Months</strong>, Seasonality Automatic, 95% interval. <strong>Describe Forecast</strong> and copy the Nov 2026 and Dec 2026 estimates and intervals.</li>
+<li>New dashboard <strong>Forecast Comparison</strong> with both sheets stacked, axes fixed to the same range (<strong>$0–$2,000,000</strong>), so the two forecast shapes sit on top of each other.</li>
+<li>In a Text object, answer in two sentences: where do the two forecasts agree (the December peak, the January–February trough, the April rise) and where do they differ (level of the December peak, width of the interval, how each treats the trend)?</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D.</strong> Python fallback forecast (growth ratio Nov 2025–Oct 2026 over the prior 12 months = <strong>1.1321</strong>; backtest MAPE <strong>5.9%</strong>): <strong>Nov 2026 $888,327.62 · Dec 2026 $1,728,158.30 · Jan 2027 $581,138.97 · Feb 2027 $596,938.84 · Mar 2027 $892,705.94 · Apr 2027 $1,063,682.06</strong>; six-month total <strong>$5,750,951.72</strong>. The 95% band is ±14.7% (Dec: $1,475,185.88–$1,981,130.71). Tableau's exponential smoothing will give different point values; what must agree is the ordering <strong>Dec &gt; Apr &gt; Mar ≈ Nov &gt; Feb ≈ Jan</strong> and the fact that the last actual month is <strong>October 2026 = $786,398.48</strong>. If you have statsmodels, expect Holt-Winters to land within a few percent of these figures and to show a slightly damped December; record your values in the answer key column for your cohort.</p>
+</blockquote>
+<h2 id="part-e-batch-scoring-in-a-prep-script-step-10-min">Part E: Batch scoring in a Prep script step (≈10 min)</h2>
+<p>The live view is right for Priya's what-if. The nightly dashboard for 150 account managers should read a scored field from a published source instead (slides "Three places a model can run" and "Live scoring versus batch or precomputed"). Reuse Module 2's script-step pattern.</p>
+<ol>
+<li>
+<p>Run the standalone check first (works without Prep or TabPy):<br />
+    <pre class="highlight"><code class="language-bash">python3 -I tableau/level-3/module-08-statistics-advanced-analytics/snippets/prep_churn_score.py</code></pre></p>
+</li>
+<li>
+<p>In <strong>Tableau Prep Builder</strong>: <strong>Connect → Text file</strong> → <code>sales_all.csv</code>. Add an <strong>Aggregate</strong> step: group by <strong>CustomerID</strong>; aggregated fields <strong>OrderDate → MAX</strong> (rename <strong>LastOrderDate</strong>), <strong>OrderID → Count Distinct</strong> (rename <strong>Orders</strong>), <strong>LineTotal → SUM</strong> (rename <strong>Revenue</strong>).</p>
+</li>
+<li>Add a <strong>Script</strong> step. <strong>Connection type: Tableau Python (TabPy) Server</strong>; <strong>Connect to Tableau Python (TabPy) Server</strong> → localhost, 9004, your credentials. <strong>Browse</strong> to <code>snippets/prep_churn_score.py</code>; <strong>Function name</strong> <code>churn_batch</code>. Prep calls <code>get_output_schema()</code> first and shows the eight output columns.</li>
+<li>Add an <strong>Output</strong> step → <strong>Publish as data source</strong> on your site (or save a <code>.hyper</code> locally): name it <strong>Meridian Customer Churn Scores</strong>, and in the description write the model version string the script emits.</li>
+<li>Compare with Part B: <code>Churn Risk</code> for C014616 is 0.5058 in both. Live and batch load the same <code>churn_model.json</code>, so they cannot disagree.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E.</strong> Standalone output: <strong>22,726 customers scored as of 2026-10-31</strong>, model <code>logreg-rfm-2026-04-30</code>, <strong>mean Churn Risk 0.5222</strong>; Risk Band counts <strong>Typical 11,108 · Elevated 10,916 · High 702</strong> (bands: Typical &lt; 0.52 ≤ Elevated &lt; 0.55 ≤ High); highest score <strong>C021602, 0.5756</strong> (recency 1,756 days, one order). Method: <code>prep_churn_score.py</code> aggregating like the Prep step.</p>
+<p>ℹ️ The three Risk Band labels are mechanical cut-points so that the Prep output has a categorical column to demonstrate <code>get_output_schema</code>. With a hold-out AUC of 0.499 they carry no information: publish them only next to the model-card text, never as action tiers, and do not promise "high-risk" lists to Priya. The capstone (Module 10) asks for the score, its range and the AUC caveat, not for bands.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L3-M08.twbx</code> (the packaged workbook embeds <code>forecast_compare.csv</code>; the TabPy connection is <strong>not</strong> saved with it). Keep <code>snippets/churn_model.json</code> and your <code>snippets/tabpy/</code> scripts next to it.</li>
+<li>What you built: a deployed TabPy function scoring 22,726 customers in one <code>SCRIPT_REAL</code> call computed by Customer ID, driven by an as-of parameter through FIXED LODs; a dashboard that reports its own AUC and base rate; an inline z-score (July 2026 is the only |z| &gt; 2 month) and a deployed isolation forest; a Python seasonal forecast overlaid on Tableau's; and a Prep script step with <code>get_output_schema</code> that batch-scores the same weights.</li>
+<li>What's next: Module 9 compares Tableau with Power BI and uses this workbook's churn view as the example of how each platform reaches Python.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li>
+<p><strong>Seasonally adjusted anomalies.</strong> The z-score flags July because every July is high. Compute each month's revenue divided by the all-years average for that calendar month, then z-score that. Inline script with a second argument <code>ATTR(MONTH([Order Date]))</code> (the month number 1–12):<br />
+    <pre class="highlight"><code class="language-text">SCRIPT_REAL(
+  "import numpy as np
+x = np.array(_arg1, dtype=float); m = np.array(_arg2)
+idx = np.array([x[m == k].mean() for k in m])
+s = x / idx
+return list((s - s.mean()) / s.std())",
+  SUM([Line Total]), ATTR(MONTH([Order Date])))</code></pre><br />
+    — <em>Answer:</em> exactly one month passes |z| &gt; 2 and it is <strong>February 2026: $527,295.42, 1.362× the February average, z = 2.132</strong> (<code>anomaly_months.py</code> section [2]). July 2026 drops to z = 1.344. Unusual <em>for its season</em> is a different, and usually better, question than unusual overall.</p>
+</li>
+<li>
+<p><strong>Where would a real signal come from?</strong> Add <code>tenure</code> (days since JoinDate at the as-of date) as a fourth feature in <code>train_churn.py</code> and retrain. — <em>Answer:</em> test AUC <strong>0.5003</strong>, accuracy 0.5062: still chance. The 94 customers whose JoinDate is after the as-of date (a generator approximation) churn at 73%, too few to move the metric. Candidate features with plausible signal in real data, none of which exist in this synthetic set: web-session activity, return history, promo-code response, email opt-in changes.</p>
+</li>
+<li><strong>One call or 22,726?</strong> On Customer Scores, change Churn Risk's Compute Using to <strong>Table (down)</strong> with Customer ID as the only dimension (same answer, same single call), then deliberately set <strong>Specific Dimensions</strong> with Customer ID <em>unticked</em>. — <em>Answer:</em> Tableau now partitions by Customer ID and issues one extension request per customer; the sheet takes minutes or times out. Undo it. This is the performance lesson of the slide "One partition in, one list out".</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The calculation contains errors: SCRIPT_REAL requires an analytics extension" or Test Connection fails</td>
+<td>Desktop has no TabPy connection, or the server is not running</td>
+<td>Start <code>tabpy --config=tabpy.conf</code>; Help → Settings and Performance → Manage Analytics Extension Connection → Test Connection</td>
+</tr>
+<tr>
+<td>"Unauthorized" / 401 in the TabPy console</td>
+<td>Server started with <code>TABPY_PWD_FILE</code> but Desktop's sign-in is unticked or wrong</td>
+<td>Tick <strong>Sign in with a username and password</strong> and use <code>analyst</code> / <code>Meridian2026!</code>; or restart without the password file for a quick test</td>
+</tr>
+<tr>
+<td>"Argument to SCRIPT_REAL must be an aggregate"</td>
+<td>A bare field such as <code>[Recency Days]</code> passed as <code>_argN</code></td>
+<td>Wrap it: <code>AVG([Recency Days])</code> or <code>ATTR(...)</code></td>
+</tr>
+<tr>
+<td>Churn Risk is null for every row</td>
+<td><code>tabpy.query</code> could not find <code>churn_score</code>, or the response length differs from the partition</td>
+<td>Re-run <code>deploy_churn.py</code>; confirm with <code>--query</code>; check the function returns <code>len(out) == len(recency)</code></td>
+</tr>
+<tr>
+<td>Customer Scores takes minutes; TabPy console scrolls thousands of requests</td>
+<td>Compute Using partitions by Customer ID (one call per customer)</td>
+<td>Compute Using → Customer ID (addressing), so the whole table is one partition</td>
+</tr>
+<tr>
+<td>Risk by Segment shows one bar at 0.5222 for all segments combined</td>
+<td>WINDOW_AVG and Churn Risk computed across the whole table</td>
+<td>Compute Using → Specific Dimensions → Customer ID only, Segment unticked, on both the outer and nested calculation</td>
+</tr>
+<tr>
+<td>At-Risk Rank shows gaps (1, 2, 4, 5, 6, 8…)</td>
+<td>You used the two-step fallback: the filter on Churn Risk is applied after RANK</td>
+<td>Expected; keep ranks ≤ 54, or use the nested <code>RANK(IF ... THEN AVG([Monetary]) END)</code> form</td>
+</tr>
+<tr>
+<td>After publishing, every SCRIPT_ field errors on Tableau Cloud</td>
+<td>The site has no analytics extension connection, or your TabPy is on localhost</td>
+<td>Site admin: Settings → Extensions → Analytics Extensions, pointing at a TabPy reachable from Tableau Cloud over SSL with the same deployed functions</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: sklearn</code> / <code>statsmodels</code> / <code>tabpy_client</code></td>
+<td>Optional libraries not installed</td>
+<td>Every script has a numpy fallback or <code>--dry-run</code>; checkpoints are computed with the fallbacks</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All calculated fields used in this lab, in order (also in <code>snippets/calculations.txt</code>):</p>
+<pre class="highlight"><code class="language-text">// Parameter: As Of Date — Date, current value 2026-10-31, allowable values All
+
+// Recency Days
+DATEDIFF('day',
+  { FIXED [Customer ID] : MAX(IF [Order Date] &lt;= [As Of Date] THEN [Order Date] END) },
+  [As Of Date])
+
+// Frequency
+{ FIXED [Customer ID] : COUNTD(IF [Order Date] &lt;= [As Of Date] THEN [Order ID] END) }
+
+// Monetary
+{ FIXED [Customer ID] : SUM(IF [Order Date] &lt;= [As Of Date] THEN [Line Total] END) }
+
+// Churn Risk  (Compute Using → Customer ID)
+SCRIPT_REAL(
+  "return tabpy.query('churn_score', _arg1, _arg2, _arg3)['response']",
+  AVG([Recency Days]), AVG([Frequency]), AVG([Monetary]))
+
+// Mean Risk (window)  (Compute Using → Customer ID)
+WINDOW_AVG([Churn Risk])
+
+// Risk Bin  (discrete; Compute Using → Customer ID, nested Churn Risk too)
+FLOOR([Churn Risk] * 100) / 100
+
+// At-Risk Rank  (Compute Using → Customer ID; filter At most 50)
+RANK(IF [Churn Risk] &gt;= 0.5 THEN AVG([Monetary]) END, 'desc')
+
+// Avg Risk (partition)  (Compute Using → Specific Dimensions → Customer ID only)
+WINDOW_AVG([Churn Risk])
+
+// Revenue Z  (Compute Using → Table (across))
+SCRIPT_REAL(
+  "import numpy as np
+x = np.array(_arg1)
+return list((x - x.mean()) / x.std())",
+  SUM([Line Total]))
+
+// Anomaly (|z| &gt; 2)
+ABS([Revenue Z]) &gt; 2
+
+// Anomaly Score (IsolationForest)  (Compute Using → Table (across))
+SCRIPT_REAL("return tabpy.query('month_anomaly', _arg1)['response']", SUM([Line Total]))
+
+// Stretch 1: Seasonally Adjusted Z  (Compute Using → Table (across))
+SCRIPT_REAL(
+  "import numpy as np
+x = np.array(_arg1, dtype=float); m = np.array(_arg2)
+idx = np.array([x[m == k].mean() for k in m])
+s = x / idx
+return list((s - s.mean()) / s.std())",
+  SUM([Line Total]), ATTR(MONTH([Order Date])))</code></pre>
+<p>Python commands and their recorded outputs (all run offline with <code>python3 -I</code>, pandas 3.0 / numpy 2.5, without scikit-learn, statsmodels or tabpy_client installed, so every fallback path is what produced these numbers):</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Recorded output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>train_churn.py --score-as-of 2026-10-31</code></td>
+<td>21,829 customers; 11,357 churned (52.03%); train 17,463 / test 4,366; coefficients recency +0.0356, frequency −0.0232, monetary +0.0072, intercept +0.0946; accuracy 0.5050 (baseline 0.5069); AUC 0.4992; engine numpy gradient descent. Scoring 22,726 customers: mean 0.5222, min 0.4851, max 0.5756; 22,608 at or above 0.5; histogram 0.48:2 · 0.49:116 · 0.50:2,309 · 0.51:8,724 · 0.52:7,139 · 0.53:2,653 · 0.54:1,083 · 0.55:420 · 0.56:212 · 0.57:68; segment and tier means as Checkpoint B4; top-50 as Checkpoint B3</td>
+</tr>
+<tr>
+<td><code>tabpy/deploy_churn.py --dry-run</code></td>
+<td>Prints <code>client.deploy('churn_score', churn_score, ..., override=True)</code>; samples C014616 0.5058, C002355 0.5046, C000002 (no history) 0.5231, C999999 (1,700 days, 1 order) 0.5728, C000001 (near means) 0.5263</td>
+</tr>
+<tr>
+<td><code>anomaly_months.py</code></td>
+<td>58 months; mean $872,641.72; SD $367,015.86;</td>
+</tr>
+<tr>
+<td><code>tabpy/deploy_anomaly.py --dry-run</code></td>
+<td>Same top five as above; engine "numpy isolation forest (fallback)"</td>
+</tr>
+<tr>
+<td><code>forecast_compare.py</code></td>
+<td>Fallback seasonal naive × 1.1321; backtest MAPE 5.9%, SD of % error 0.075; Nov 2026 $888,327.62 · Dec $1,728,158.30 · Jan 2027 $581,138.97 · Feb $596,938.84 · Mar $892,705.94 · Apr $1,063,682.06; total $5,750,951.72; 64 rows written</td>
+</tr>
+<tr>
+<td><code>prep_churn_score.py</code></td>
+<td>22,726 scored as of 2026-10-31; mean 0.5222; Typical 11,108 · Elevated 10,916 · High 702; top C021602 0.5756</td>
+</tr>
+</tbody>
+</table>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>21,829 labelled customers; churn rate 52.03% (11,357); accuracy 0.5050 vs baseline 0.5069; AUC 0.4992</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>22,726 rows; mean risk 0.5222; min 0.4851; max 0.5756; C014616 = 0.5058</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Histogram bars 2 · 116 · 2,309 · 8,724 · 7,139 · 2,653 · 1,083 · 420 · 212 · 68 for bins 0.48…0.57</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Top-50 at-risk by Monetary starts C014616, C022483, C019839, C015400, C023094; 50th C010992 $8,565.30; sum $471,562.65</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>Segments 0.5220–0.5229; tiers 0.5220–0.5224; all at the 0.5203 base rate</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Model card shows AUC 0.499 and base rate 52.0%</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>1 anomaly month: July 2026, z = 2.165; December 2025 z = 1.782 is not flagged</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Isolation forest top three: Jul 2026, Jul 2025, Jun 2026</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Python Nov 2026 $888,327.62, Dec 2026 $1,728,158.30; 6-month total $5,750,951.72; last actual Oct 2026 $786,398.48</td>
+</tr>
+<tr>
+<td>E</td>
+<td>22,726 scored; mean 0.5222; Typical 11,108 · Elevated 10,916 · High 702</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-07-governance-administration/index.html">← L3 · 07 Governance and administration</a><a class="pn next" href="../module-09-tableau-vs-power-bi/index.html">L3 · 09 Tableau and Power BI, an honest comparison →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

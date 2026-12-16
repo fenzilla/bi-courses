@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Level of Detail expressions I · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li class="current"><a href="index.html">03 · Level of Detail expressions I</a></li><li><a href="../module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../module-10-performance/index.html">10 · Performance</a></li><li><a href="../module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 03</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-03-lod-expressions-1-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-03-level-of-detail-expressions-i">Lab 03: Level of Detail expressions I</h1>
+<p><strong>Course:</strong> Tableau · Level 2 · Module 03<br />
+<strong>Time:</strong> 80–90 minutes (Parts A–B ≈ 40 min; Parts C–E ≈ 40 min; stretch goals optional)<br />
+<strong>Stakeholder request:</strong> Dana Whitfield, CEO, asks: "How many customers do we acquire each year, and how much of our revenue comes from new customers versus returning ones?" Tomás Reyes adds: "How big are our orders, and how much revenue rides on orders over $1,000?" Marcus Oyelaran wants average store revenue inside each region bar and each category's share of its region, and Lena Okafor wants a share-of-company figure that does not change when a viewer filters the dashboard.<br />
+<strong>You will build:</strong> four reusable FIXED fields (First Order Date, Cohort Year, Order Value, Order Value Band), an INCLUDE average, an EXCLUDE share of region, and a FIXED percent of total whose behaviour you change with a context filter.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M02.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M03.twbx</code></p>
+<blockquote>
+<p><strong>Field names matter.</strong> Module 4 opens <code>Meridian-L2-M03.twbx</code> and expects calculated fields named exactly <strong>First Order Date</strong>, <strong>Cohort Year</strong>, <strong>Order Value</strong> and <strong>Order Value Band</strong>. Name them as you go.</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: nothing new. <code>Meridian-L2-M02.twbx</code> contains the "Meridian Sales" data source (Sales related to Products, Stores, Customers, Dates, Returns, Targets, Inventory, Employees, Category). This lab uses only Sales, Products and Stores. The Module 2 data sources Products Clean, Customers Clean and Store Month are not used; leave them in place and make sure <strong>Meridian Sales</strong> is the selected source in the Data pane.</li>
+<li>Field names: this lab writes <code>[Line Total]</code>, <code>[Order Date]</code>, <code>[Customer ID]</code>, <code>[Order ID]</code>, <code>[Store ID]</code>, <code>[Category]</code>, <code>[Region]</code>. If your fields were never renamed they are <code>LineTotal</code>, <code>OrderDate</code>, <code>CustomerID</code>, <code>OrderID</code>, <code>StoreID</code>; use those instead.</li>
+<li>Concepts from the lecture this lab exercises, in deck order: the view's level of detail vs the question's (slides "What 'level of detail' means in Tableau", "Worked example: Dana wants average order value by category", "Four levels of detail in one dataset"); LOD syntax and FIXED ("The syntax, dissected", "Three keywords, three relationships to the view", "FIXED: the view does not matter"); INCLUDE ("INCLUDE: go finer, then come back") and EXCLUDE ("EXCLUDE: go coarser, repeat on every row"); order of operations and the context-filter trick ("LODs in the order of operations (top runs first)", "The percent of total that refuses to re-base", "The context-filter trick, step by step", "Table-scoped LOD and the share-of-company calculation"); FIXED results as dimensions, bins and filters ("What you can do with a FIXED result", "Order Value and Order Value Band", "The classic FIXED patterns").</li>
+<li>Tableau Public users: everything in this lab works in Tableau Public. Save to your profile as "Meridian L2 M03" and hide it from your gallery.</li>
+<li>All formulas are also in <code>snippets/lod.txt</code>.</li>
+<li><strong>How the checkpoint values were computed.</strong> Every number below was produced with Python (pandas) over <code>shared-data/data/L1-core/sales_all.csv</code> joined to <code>products.csv</code> (Category) and <code>stores.csv</code> (Region), using the same grouping the LOD performs: first order date = <code>groupby(CustomerID).OrderDate.min()</code>; order value = <code>groupby(OrderID).LineTotal.sum()</code>; store revenue = <code>groupby([Region, StoreID]).LineTotal.sum()</code>; region and category totals = plain sums. Grand totals, region totals and the 2025 cohort count (1,892) are also in <code>shared-data/REFERENCE_NUMBERS.md</code>.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau and connect to <strong>Text file</strong> → <code>shared-data/data/L1-core/sales_all.csv</code>.</li>
+<li>On the Data Source page, drag <code>products.csv</code> and <code>stores.csv</code> from the left pane onto the canvas to create relationships. Confirm the relationship fields: Sales–Products on <strong>ProductID</strong>; Sales–Stores on <strong>StoreID</strong>. Rename the data source <strong>Meridian Sales</strong> (double-click its name).</li>
+<li>Rename the fields you will use (right-click → <strong>Rename</strong>): <code>LineTotal</code> → <strong>Line Total</strong>, <code>OrderDate</code> → <strong>Order Date</strong>, <code>CustomerID</code> → <strong>Customer ID</strong>, <code>OrderID</code> → <strong>Order ID</strong>, <code>StoreID</code> → <strong>Store ID</strong>.</li>
+<li>Optionally create an extract (<strong>Data Source page → Extract</strong>). Go to Sheet 1. The Module 1–2 tables (Returns, Targets, Inventory, Employees) are not needed for this lab.</li>
+</ol>
+<hr />
+<h2 id="part-a-first-order-date-and-cohorts-20-min">Part A: First Order Date and cohorts (≈20 min)</h2>
+<p>Dana's question lives at the <strong>customer</strong> level: when did each customer first buy? Nothing on the shelves can produce that, so you fix a calculation there.</p>
+<ol>
+<li>Open <code>Meridian-L2-M02.twbx</code>. Create a new worksheet (<strong>Worksheet → New Worksheet</strong>) and name it <strong>Cohorts</strong>.</li>
+<li><strong>Analysis → Create Calculated Field…</strong>. Name it <strong>First Order Date</strong> and enter:</li>
+</ol>
+<pre class="highlight"><code class="language-text">{FIXED [Customer ID] : MIN([Order Date])}</code></pre>
+<ol start="3">
+<li>Click <strong>OK</strong>. The field appears in the Data pane under the Sales table with a date (calendar) icon, in the dimensions area, because a FIXED result is a row-level value.</li>
+<li>Check it before trusting it. Drag <strong>Customer ID</strong> to Rows, then <strong>Order Date</strong> to Rows (right-click the pill → choose <strong>Exact Date</strong> so each order appears), then <strong>First Order Date</strong> to Rows (right-click → <strong>Exact Date</strong>). Scroll to customer <strong>C000001</strong>: seven orders from 2022-03-04 to 2026-07-10, and the same <strong>2022-03-04</strong> on every row.</li>
+<li>Now remove <strong>Customer ID</strong> and <strong>Order Date</strong> from Rows. Add <strong>First Order Date</strong> to Rows as <strong>Year</strong> (right-click → <strong>Year</strong>, the discrete option). Five rows, 2022 to 2026. The LOD did not change when the view changed: that is FIXED ignoring the view.</li>
+<li>Clear the sheet (<strong>Worksheet → Clear → Sheet</strong>). Create a second calculated field, <strong>Cohort Year</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">YEAR([First Order Date])</code></pre>
+<ol start="7">
+<li>Cohort Year lands in the Data pane as a number, probably in the measures area. Drag it up into the dimensions area (above the line), or right-click it → <strong>Convert to Dimension</strong>. It must be a discrete (blue) dimension.</li>
+<li>Drag <strong>Cohort Year</strong> to Columns. Drag <strong>Customer ID</strong> to Rows; the pill is a dimension, so right-click it → <strong>Measure → Count (Distinct)</strong>. It becomes <strong>CNTD(Customer ID)</strong> and the view becomes a bar chart of distinct customers by the year of their first order. If Tableau shows a text table instead, open <strong>Show Me</strong> and choose the vertical bar.</li>
+<li>Right-click the <strong>CNTD(Customer ID)</strong> pill → <strong>Show Mark Labels</strong> (or click <strong>Label</strong> on the Marks card → <strong>Show mark labels</strong>).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: five bars descending from 2022 to 2026, labelled 11,410 · 5,288 · 2,853 · 1,892 · 1,283.</em></p>
+<p>✅ <strong>Checkpoint A1:</strong> Customers acquired per year (COUNTD of Customer ID by Cohort Year): <strong>2022 = 11,410</strong>, <strong>2023 = 5,288</strong>, <strong>2024 = 2,853</strong>, <strong>2025 = 1,892</strong>, <strong>2026 = 1,283</strong>. The 2025 value matches REFERENCE_NUMBERS "customers whose first order was in 2025 = 1,892". The five bars sum to <strong>22,726</strong>, the number of customers who ever purchased. Method: <code>sales.groupby('CustomerID').OrderDate.min().dt.year.value_counts()</code>.</p>
+</blockquote>
+<p>Now new versus returning revenue.</p>
+<ol start="10">
+<li>New worksheet named <strong>New vs Returning</strong>. Create a calculated field <strong>Is New Customer</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">YEAR([Order Date]) = [Cohort Year]</code></pre>
+<p>A row is "new" when the order falls in the same year as the customer's first order. Because Cohort Year is row-level (it came from FIXED), this is an ordinary row-level boolean; no aggregates needed.</p>
+<ol start="11">
+<li>Drag <strong>Order Date</strong> to Columns (keep the default discrete <strong>YEAR</strong>). Drag <strong>Line Total</strong> to Rows. Drag <strong>Is New Customer</strong> to <strong>Color</strong>. You have stacked bars: True (new) and False (returning) per year.</li>
+<li>Right-click the <strong>SUM(Line Total)</strong> pill → <strong>Quick Table Calculation → Percent of Total</strong>. The default Table (across) gives each segment's share of all five years; you want the share within each year, so right-click the pill again → <strong>Compute Using → Table (down)</strong>. Hover the True segment of 2025.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A2:</strong> Revenue by year and customer status (SUM of Line Total grouped by order year and by whether order year = first-order year):</p>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>New customers</th>
+<th>Returning customers</th>
+<th>New %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>$8,207,620.96</td>
+<td>—</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>$3,804,289.00</td>
+<td>$5,562,663.25</td>
+<td>40.61%</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>$2,146,906.17</td>
+<td>$8,318,940.77</td>
+<td>20.51%</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>$1,448,347.65</td>
+<td>$10,367,311.96</td>
+<td>12.26%</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>$954,223.29</td>
+<td>$9,802,916.91</td>
+<td>8.87%</td>
+</tr>
+</tbody>
+</table>
+<p>In 2022 every customer is new by definition (the data starts 2022-01-01). The shrinking new share is Dana's answer: Meridian's revenue is increasingly carried by returning customers.</p>
+</blockquote>
+<ol start="13">
+<li>Remove the table calculation (right-click the pill → <strong>Clear Table Calculation</strong>) so the sheet shows dollars, and save the workbook (<strong>File → Save As…</strong> <code>Meridian-L2-M03.twbx</code>, packaged workbook).</li>
+</ol>
+<h2 id="part-b-order-value-bins-and-bands-20-min">Part B: Order Value, bins and bands (≈20 min)</h2>
+<p>Tomás's question lives at the <strong>order</strong> level. The data is at line level, so the order total does not exist until you fix it.</p>
+<ol>
+<li>New worksheet named <strong>Order Value Histogram</strong>. Create a calculated field <strong>Order Value</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">{FIXED [Order ID] : SUM([Line Total])}</code></pre>
+<ol start="2">
+<li>Order Value is a row-level number: every line of an order carries the order's total. Verify on C000001 if you like: order SO-101778 has four lines (18.72, 94.99, 224.99, 139.99) and each shows Order Value <strong>478.69</strong>.</li>
+<li>In the Data pane, right-click <strong>Order Value</strong> → <strong>Create → Bins…</strong>. Set <strong>Size of bins</strong> to <strong>100</strong> and click <strong>OK</strong>. A new field <strong>Order Value (bin)</strong> appears in the dimensions area. (If <strong>Bins</strong> is missing from the menu, the calculation is not FIXED; INCLUDE and EXCLUDE results cannot be binned.)</li>
+<li>Drag <strong>Order Value (bin)</strong> to Columns and <strong>Order ID</strong> to Rows; right-click the Order ID pill → <strong>Measure → Count (Distinct)</strong>. You have a histogram of orders by $100 band.</li>
+<li>Right-click the <strong>Order Value (bin)</strong> pill on Columns and make sure <strong>Show Missing Values</strong> is ticked, so an empty bin shows as a gap rather than disappearing. Hover the tallest bar.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a right-skewed histogram; the second bar (100–199) is tallest at 20,962; a long thin tail reaches 7,200.</em></p>
+<p>✅ <strong>Checkpoint B1:</strong> The tallest bin is <strong>100</strong> (orders from $100.00 to $199.99) with <strong>20,962</strong> orders; the first bin (0) has <strong>17,279</strong>, then <strong>17,072</strong>, <strong>12,385</strong>, <strong>8,296</strong>, <strong>6,393</strong>, <strong>4,641</strong>, <strong>3,849</strong>, <strong>3,031</strong>, <strong>2,420</strong>, <strong>1,874</strong> (bin 1000). There are <strong>59</strong> non-empty bins and the last is <strong>7,200</strong> (largest order SO-168464 = $7,229.94, three lines). Method: <code>(order_value // 100 * 100).value_counts()</code>.</p>
+</blockquote>
+<ol start="6">
+<li>New worksheet named <strong>Order Value Bands</strong>. Create a calculated field <strong>Order Value Band</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">IF [Order Value] &lt; 100 THEN 'Under $100'
+ELSEIF [Order Value] &lt; 500 THEN '$100-500'
+ELSEIF [Order Value] &lt; 1000 THEN '$500-1,000'
+ELSE '$1,000+' END</code></pre>
+<ol start="7">
+<li>Drag <strong>Order Value Band</strong> to Rows and <strong>Order ID</strong> to Text; change the pill to <strong>Count (Distinct)</strong>. Drag <strong>Line Total</strong> to Text as well (drop it on the Marks card; Tableau adds <strong>Measure Names/Measure Values</strong>). Sort the rows in a sensible order by dragging the headers: Under $100, $100-500, $500-1,000, $1,000+.</li>
+<li>Right-click <strong>SUM(Line Total)</strong> in the Measure Values card → <strong>Add Table Calculation → Percent of Total</strong>, Compute Using <strong>Table (down)</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B2:</strong> Orders and revenue by band (one order counted once; revenue = SUM of Line Total):</p>
+<table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Orders</th>
+<th>Revenue</th>
+<th>% of revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Under $100</td>
+<td>17,279</td>
+<td>$1,079,838.61</td>
+<td>2.13%</td>
+</tr>
+<tr>
+<td>$100-500</td>
+<td>58,715</td>
+<td>$15,430,410.66</td>
+<td>30.49%</td>
+</tr>
+<tr>
+<td>$500-1,000</td>
+<td>20,334</td>
+<td>$14,310,918.24</td>
+<td>28.28%</td>
+</tr>
+<tr>
+<td>$1,000+</td>
+<td>12,367</td>
+<td>$19,792,052.45</td>
+<td>39.10%</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>108,695</td>
+<td>$50,613,219.96</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>Tomás's answer: <strong>12,367 orders over $1,000</strong> (11.38% of orders) produce <strong>39.10% of revenue</strong>. No order totals exactly $1,000.00, so <code>&gt; 1000</code> and <code>&gt;= 1000</code> give the same count.</p>
+</blockquote>
+<ol start="9">
+<li>Prove the filter use. On a fresh sheet, drag <strong>Order Value</strong> to the <strong>Filters</strong> shelf → <strong>All values</strong> → set <strong>At least 1000</strong> → OK; then drag <strong>Order ID</strong> to Text as Count (Distinct). It reads <strong>12,367</strong>. Add <strong>Line Total</strong> to Text: <strong>$19,792,052.45</strong>. The filter kept every line of every large order because each line carries the order's total. Delete this scratch sheet or keep it as <strong>Large Orders</strong>.</li>
+</ol>
+<p>Now the trap the lecture warned about.</p>
+<ol start="10">
+<li>New worksheet (scratch). Drag <strong>Order Value</strong> to Text. Tableau wraps it as <strong>SUM(Order Value)</strong>; right-click → <strong>Measure → Average</strong>. It reads <strong>$590.85</strong>.</li>
+<li>Drag <strong>Line Total</strong> to Text and <strong>Order ID</strong> to Text (Count Distinct), then drag the Level 1 calculated field <strong>Average Order Value</strong> onto Text as well (it exists from Level 1 Module 7 or the Level 2 starter; create it only if your workbook lacks it):</li>
+</ol>
+<pre class="highlight"><code class="language-text">SUM([Line Total]) / COUNTD([Order ID])</code></pre>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B3:</strong> <strong>AVG(Order Value) = $590.85</strong> but <strong>Average Order Value = $465.64</strong> (REFERENCE_NUMBERS). Why: the FIXED result is repeated on every line of the order, so AVG over 169,502 lines counts a three-line order three times and over-weights big multi-line orders. The true average order value is revenue divided by distinct orders. Method: <code>order_value.mean()</code> = 465.6444 vs <code>sales.join(order_value).OrderValue.mean()</code> = 590.85. If you put <strong>Order ID</strong> on Detail so that each mark is one order, <code>AVG(Order Value)</code> would be right, but you would have 108,695 marks; divide by COUNTD instead.</p>
+</blockquote>
+<ol start="12">
+<li>Save.</li>
+</ol>
+<h2 id="part-c-include-the-average-store-inside-a-region-15-min">Part C: INCLUDE, the average store inside a region (≈15 min)</h2>
+<p>Marcus wants a bar per region showing the <strong>average store</strong>, not the region total. The view is too coarse; INCLUDE goes one level finer and comes back.</p>
+<ol>
+<li>New worksheet named <strong>Avg Store per Region</strong>. Create a calculated field <strong>Store Revenue (INCLUDE)</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">{INCLUDE [Store ID] : SUM([Line Total])}</code></pre>
+<ol start="2">
+<li>Drag <strong>Region</strong> to Columns and <strong>Store Revenue (INCLUDE)</strong> to Rows. Tableau wraps it as <strong>SUM(...)</strong>. Right-click the pill → <strong>Measure → Average</strong>. Show mark labels.</li>
+<li>Hover Online: one store (WEB), so the average store equals the region total.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C1:</strong> AVG of the INCLUDE expression per region (region revenue ÷ number of stores with sales): <strong>Central $766,296.14</strong> (8 stores), <strong>East $670,834.97</strong> (13), <strong>Mountain $775,337.02</strong> (6), <strong>Online $21,886,208.83</strong> (1), <strong>West $768,647.10</strong> (12). Method: <code>groupby(['Region','StoreID']).LineTotal.sum().groupby('Region').mean()</code>. These equal the REFERENCE_NUMBERS "Revenue per physical store by region".</p>
+</blockquote>
+<ol start="4">
+<li>Change the aggregation to <strong>Maximum</strong>: the best store in each region (Central $823,480.17 Grand Rapids; East $802,016.83 Boston; Mountain $811,368.66 Colorado Springs; West $784,552.54 Flagstaff). Change it to <strong>Minimum</strong>: East drops to $242,526.19 (Portland, opened 2025).</li>
+<li>Change it to <strong>Sum</strong>. Now drag <strong>Line Total</strong> to Rows next to it.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C2:</strong> With SUM, the INCLUDE bars are identical to SUM(Line Total): Central <strong>$6,130,369.16</strong>, East <strong>$8,720,854.58</strong>, Mountain <strong>$4,652,022.13</strong>, Online <strong>$21,886,208.83</strong>, West <strong>$9,223,765.26</strong> (REFERENCE_NUMBERS: revenue by region). Summing the store totals back up gives the region total; the outer aggregate is what makes INCLUDE useful.</p>
+</blockquote>
+<ol start="6">
+<li>Set the aggregation back to <strong>Average</strong>, remove the SUM(Line Total) pill, and save.</li>
+</ol>
+<h2 id="part-d-exclude-each-categorys-share-of-its-region-15-min">Part D: EXCLUDE, each category's share of its region (≈15 min)</h2>
+<p>Marcus's second request is a Region × Category table where each cell shows the category's share of that region. The view is too fine; EXCLUDE removes Category to get the region total on every row.</p>
+<ol>
+<li>New worksheet named <strong>% of Region</strong>. Drag <strong>Region</strong> to Columns and <strong>Category</strong> to Rows. Drag <strong>Line Total</strong> to Text.</li>
+<li>Create a calculated field <strong>Region Total (EXCLUDE)</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">{EXCLUDE [Category] : SUM([Line Total])}</code></pre>
+<ol start="3">
+<li>Drag it onto Text as well (Measure Values appears). Tableau wraps it as <strong>SUM(...)</strong>. Read the Online column: every category row shows <strong>$21,886,208.83</strong>, the Online total. Each mark maps to exactly one coarser value, so SUM, MIN, AVG or ATTR of this field all give the same number; try switching the aggregation to Minimum and back.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D1:</strong> <code>SUM({EXCLUDE [Category] : SUM([Line Total])})</code> shows the region total on every category row: <strong>Online $21,886,208.83</strong>, <strong>West $9,223,765.26</strong>, <strong>East $8,720,854.58</strong>, <strong>Central $6,130,369.16</strong>, <strong>Mountain $4,652,022.13</strong>.</p>
+</blockquote>
+<ol start="4">
+<li>Create a calculated field <strong>% of Region</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">SUM([Line Total]) / SUM({EXCLUDE [Category] : SUM([Line Total])})</code></pre>
+<ol start="5">
+<li>Remove the two existing text fields and drag <strong>% of Region</strong> to Text. Right-click the pill → <strong>Format…</strong> → Numbers → <strong>Percentage, 2 decimals</strong>. Right-click the <strong>Category</strong> header → <strong>Sort → Descending by % of Region</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a 7 × 5 text table of percentages; Water Sports is the top row at roughly 39–40% in every region; each column adds to 100%.</em></p>
+<p>✅ <strong>Checkpoint D2:</strong> <strong>Water Sports share within Online = 38.75%</strong> ($8,479,866.43 ÷ $21,886,208.83). Other regions: Central 40.17%, East 39.96%, Mountain 39.70%, West 38.65%. Each region column sums to 100%. Method: pivot of SUM(LineTotal) by Category × Region divided by column totals. Compare with the Level 1 table calculation <code>SUM([Line Total]) / TOTAL(SUM([Line Total]))</code> computed Table (down): the same numbers, but the LOD version keeps working if you move Region to a filter or a different shelf.</p>
+</blockquote>
+<ol start="6">
+<li>Save.</li>
+</ol>
+<h2 id="part-e-fixed-and-the-order-of-operations-15-min">Part E: FIXED and the order of operations (≈15 min)</h2>
+<p>Lena wants a percent of company total that does not change when a regional manager filters the dashboard to their region. Then you will make it change on purpose.</p>
+<ol>
+<li>New worksheet named <strong>% of Total (fixed)</strong>. Create a calculated field <strong>% of Total (fixed)</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">SUM([Line Total]) / SUM({FIXED : SUM([Line Total])})</code></pre>
+<p><code>{FIXED : SUM([Line Total])}</code> has no dimensions, so it is one number for the whole data source; <code>{SUM([Line Total])}</code> is an accepted shorthand for the same thing.</p>
+<ol start="2">
+<li>Drag <strong>Region</strong> to Rows and <strong>% of Total (fixed)</strong> to Text; format as percentage with 2 decimals. Also drag <strong>Line Total</strong> to Text. The percentages read Online 43.24%, West 18.22%, East 17.23%, Central 12.11%, Mountain 9.19%, and sum to 100%.</li>
+<li>Drag <strong>Region</strong> to the <strong>Filters</strong> shelf and keep only <strong>Online</strong>. Click OK.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E1:</strong> With an ordinary Region filter set to Online, the single remaining row still reads <strong>43.24%</strong>: $21,886,208.83 ÷ <strong>$50,613,219.96</strong>. The denominator did not change because FIXED is computed <em>before</em> dimension filters in the order of operations. (The Level 1 table-calc version would show 100% here; try it on a copy of the sheet if you want to see the difference.)</p>
+</blockquote>
+<ol start="4">
+<li>Right-click the <strong>Region</strong> filter pill → <strong>Add to Context</strong>. The pill turns grey.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E2:</strong> The row now reads <strong>100.00%</strong>. Context filters are applied <em>before</em> FIXED, so the denominator became the Online total, $21,886,208.83. Remove the filter from context (right-click → <strong>Remove from Context</strong>) and it returns to 43.24%.</p>
+</blockquote>
+<ol start="5">
+<li>Make it more visible. Drag <strong>Category</strong> to Rows below Region (filter still Online, not in context). Water Sports reads <strong>16.75%</strong> ($8,479,866.43 ÷ $50,613,219.96: share of the whole company). Add the filter to context again: Water Sports reads <strong>38.75%</strong>, the same share-of-region you computed with EXCLUDE in Part D.</li>
+<li>Decide which Lena wants. Her dashboard shows a regional manager "your region's share of the company", so the filter stays <strong>out</strong> of context. Write that decision in the sheet's caption (<strong>Worksheet → Show Caption</strong>) so the next analyst knows it is deliberate.</li>
+<li>Remove the filter from context, keep it on the shelf, and save as <code>Meridian-L2-M03.twbx</code>.</li>
+</ol>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L2-M03.twbx</code> (<strong>File → Save As…</strong>, type Tableau Packaged Workbook).</li>
+<li>What you built: four FIXED fields that Module 4 reuses (First Order Date, Cohort Year, Order Value, Order Value Band); a cohort chart whose 2025 bar is 1,892; a histogram and band table of order values; an INCLUDE average-store bar; an EXCLUDE share-of-region table; and a FIXED percent of total whose denominator you controlled with a context filter.</li>
+<li>What's next: Module 4 opens this file and nests LODs (top product per subcategory), computes repeat-purchase rate (92.2%) and new vs returning customers over time, and combines LODs with dates, relationships, sets and parameters.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Customer Lifetime Revenue, banded.</strong> Create <code>Customer Lifetime Revenue = {FIXED [Customer ID] : SUM([Line Total])}</code> and a band calculation (Under $500 / $500–2,000 / $2,000–5,000 / $5,000+). Show COUNTD(Customer ID) and SUM(Line Total) per band. — <em>Answer:</em> Under $500: <strong>2,338</strong> customers, $648,744.79 · $500–2,000: <strong>9,515</strong>, $11,906,063.47 · $2,000–5,000: <strong>9,510</strong>, $29,625,640.81 · $5,000+: <strong>1,363</strong>, $8,432,770.89. Total 22,726. Average lifetime revenue per buyer $2,227.11; the largest customer $12,636.23. Method: <code>groupby('CustomerID').LineTotal.sum()</code> then <code>pd.cut</code>-style banding.</li>
+<li><strong>Days Since First Order at order level.</strong> Create <code>Days Since First Order = DATEDIFF('day', [First Order Date], [Order Date])</code>. It is row-level, so you can filter on it. How many orders were placed on the customer's first day (0 days)? — <em>Answer:</em> <strong>22,759</strong> orders (COUNTD of Order ID where Days Since First Order = 0). That is 33 more than 22,726 customers because 33 customers placed two separate orders on their first day. Orders within 365 days of the first order: <strong>46,083</strong>. Maximum: <strong>1,763</strong> days. For C000001, order SO-199431 on 2026-07-10 is 1,589 days after 2022-03-04.</li>
+<li><strong>Revenue of the 2025 cohort.</strong> Filter <strong>Cohort Year = 2025</strong> on the New vs Returning sheet. — <em>Answer:</em> the 1,892 customers acquired in 2025 spent <strong>$1,448,347.65</strong> in 2025 (12.26% of that year's revenue) and <strong>$844,583.90</strong> in 2026 so far. Because Cohort Year is FIXED, this filter is an ordinary dimension filter and does not alter the First Order Date values themselves.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Cannot mix aggregate and non-aggregate arguments with this function</em> when writing <code>% of Region</code> or <code>% of Total (fixed)</code></td>
+<td>One side of the division is row-level (<code>[Line Total]</code>) and the other is an LOD/aggregate</td>
+<td>Aggregate both sides: <code>SUM([Line Total]) / SUM({...})</code></td>
+</tr>
+<tr>
+<td><em>The calculation contains errors</em>: <code>{FIXED [Order ID] : [Line Total]}</code></td>
+<td>The expression after the colon must be an aggregate</td>
+<td>Use <code>SUM([Line Total])</code></td>
+</tr>
+<tr>
+<td>Cohort chart shows a continuous axis or one bar</td>
+<td>Cohort Year is a measure / continuous</td>
+<td>Drag it into the dimensions area or right-click → Convert to Dimension, then → Convert to Discrete</td>
+</tr>
+<tr>
+<td><strong>Create → Bins</strong> missing on the field</td>
+<td>The field is INCLUDE/EXCLUDE (or an aggregate), not a row-level FIXED result</td>
+<td>Rewrite as <code>{FIXED [Order ID] : SUM([Line Total])}</code></td>
+</tr>
+<tr>
+<td>AVG(Order Value) ≠ $465.64</td>
+<td>Row-level FIXED values are repeated per line; AVG is line-weighted</td>
+<td>Use <code>SUM([Line Total]) / COUNTD([Order ID])</code></td>
+</tr>
+<tr>
+<td><em>Cannot blend the secondary data source because one or more fields use an unsupported aggregation</em></td>
+<td>An LOD written against a blended (paperclip) secondary source</td>
+<td>Relate or join the tables into one data source (Module 1); LODs are not supported on blended secondaries</td>
+</tr>
+<tr>
+<td>Checkpoint E1 shows 100% instead of 43.24%</td>
+<td>The Region filter is already in context (grey pill), or you used <code>TOTAL()</code></td>
+<td>Right-click the pill → Remove from Context; check the formula uses <code>{FIXED : ...}</code></td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All calculated fields used in this lab, in order:</p>
+<pre class="highlight"><code class="language-text">// First Order Date
+{FIXED [Customer ID] : MIN([Order Date])}
+
+// Cohort Year (convert to a discrete dimension)
+YEAR([First Order Date])
+
+// Is New Customer
+YEAR([Order Date]) = [Cohort Year]
+
+// Order Value
+{FIXED [Order ID] : SUM([Line Total])}
+
+// Order Value (bin): right-click Order Value → Create → Bins, size 100
+
+// Order Value Band
+IF [Order Value] &lt; 100 THEN 'Under $100'
+ELSEIF [Order Value] &lt; 500 THEN '$100-500'
+ELSEIF [Order Value] &lt; 1000 THEN '$500-1,000'
+ELSE '$1,000+' END
+
+// Average Order Value
+SUM([Line Total]) / COUNTD([Order ID])
+
+// Store Revenue (INCLUDE)   -&gt; wrap in AVG on the shelf
+{INCLUDE [Store ID] : SUM([Line Total])}
+
+// Region Total (EXCLUDE)
+{EXCLUDE [Category] : SUM([Line Total])}
+
+// % of Region
+SUM([Line Total]) / SUM({EXCLUDE [Category] : SUM([Line Total])})
+
+// % of Total (fixed)
+SUM([Line Total]) / SUM({FIXED : SUM([Line Total])})
+
+// Stretch: Customer Lifetime Revenue
+{FIXED [Customer ID] : SUM([Line Total])}
+
+// Stretch: Customer Lifetime Band
+IF [Customer Lifetime Revenue] &lt; 500 THEN 'Under $500'
+ELSEIF [Customer Lifetime Revenue] &lt; 2000 THEN '$500-2,000'
+ELSEIF [Customer Lifetime Revenue] &lt; 5000 THEN '$2,000-5,000'
+ELSE '$5,000+' END
+
+// Stretch: Days Since First Order
+DATEDIFF('day', [First Order Date], [Order Date])</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Customers by Cohort Year: 11,410 · 5,288 · 2,853 · <strong>1,892</strong> · 1,283 (sum 22,726)</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>2025 new $1,448,347.65 (12.26%) vs returning $10,367,311.96; 2023 new share 40.61%, 2024 20.51%, 2026 8.87%</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Tallest bin 100 = 20,962 orders; bin 0 = 17,279; 59 bins; last bin 7,200</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Under $100 17,279 · $100-500 58,715 · $500-1,000 20,334 · $1,000+ 12,367 = 39.10% of revenue ($19,792,052.45)</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>AVG(Order Value) $590.85 vs SUM/COUNTD $465.64</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Avg store: Central $766,296.14 · East $670,834.97 · Mountain $775,337.02 · Online $21,886,208.83 · West $768,647.10</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>SUM wrapper = region revenue (Online $21,886,208.83 … Mountain $4,652,022.13)</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>Region total on every category row (Online $21,886,208.83)</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Water Sports in Online 38.75%; Central 40.17 · East 39.96 · Mountain 39.70 · West 38.65</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>Online filtered (not context): 43.24%, denominator $50,613,219.96</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Online filter in context: 100.00%; Water Sports row 16.75% → 38.75%</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-02-tableau-prep/index.html">← L2 · 02 Tableau Prep Builder</a><a class="pn next" href="../module-04-lod-expressions-2/index.html">L2 · 04 Level of Detail expressions II →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

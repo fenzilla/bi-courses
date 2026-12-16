@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Microsoft Fabric for the BI developer · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li class="current"><a href="index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 02</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-02-fabric-for-bi-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-02-build-meridians-lakehouse-and-direct-lake-model">Lab 02: Build Meridian's lakehouse and Direct Lake model</h1>
+<p><strong>Course:</strong> Power BI · Level 3 · Module 02<br />
+<strong>Time:</strong> 90 minutes (Parts A–E ≈ 80 min, Part F ≈ 10 min reading). If you are short of time, do Part F as homework.<br />
+<strong>Stakeholder request:</strong> Sam Kowalczyk (IT / Data Platform lead) asks: "Land every Meridian extract in a Fabric lakehouse, clean it once, build the star schema there, and give the analysts a Direct Lake model so we stop babysitting refreshes."<br />
+<strong>You will build:</strong> a workspace on a Fabric trial capacity, a lakehouse with bronze, silver and gold Delta tables, a Dataflow Gen2, a PySpark notebook, a Direct Lake semantic model with a report, and a daily pipeline that runs it all.<br />
+<strong>Start from:</strong> the raw CSV files; <code>Meridian-L3-M01.pbip</code> is not opened in this lab (keep it: Module 3 reopens it). See <em>Rejoining</em> below.<br />
+<strong>Save as:</strong> Fabric items in the workspace <strong>Meridian Fabric (Dev)</strong> plus <code>Meridian-L3-M02.pbip</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed:<ul>
+<li><code>shared-data/data/L1-core/</code>: <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code>, <code>sales_all.csv</code></li>
+<li><code>shared-data/data/L1-core/messy/products_export_raw.csv</code></li>
+<li><code>shared-data/data/L2-analyst/</code>: <code>returns.csv</code>, <code>targets_monthly.csv</code>, <code>inventory_snapshots.csv</code>, <code>employees.csv</code> (uploaded for later modules; not used today)</li>
+<li>This folder's <code>snippets/</code>: <code>silver_products.m</code>, <code>build_gold.py</code>, <code>verify_gold.sql</code>, <code>measures.dax</code></li>
+</ul>
+</li>
+<li>Requirements: a Fabric trial capacity (or any F SKU) and permission to create a workspace. Power BI Desktop (current monthly release) for Part D step D7 onward. If you do not have a capacity, follow the <strong>Fallback</strong> box at the end of each part: you will build the same tables with Power Query / Dataflows Gen1 and an Import model and still save <code>Meridian-L3-M02.pbip</code>.</li>
+<li>Concepts from the lecture this lab exercises, in lecture order: the lakehouse and its SQL analytics endpoint (Section 1), Load to Tables (the "Demo: land a CSV" slide), Dataflows Gen2 with a Lakehouse destination (the "Dataflows Gen2 vs Gen1" slide), PySpark read → transform → write Delta and V-Order (the "PySpark for BI people" and "V-Order, guardrails and fallback" slides), medallion layers (the "Medallion architecture for Meridian" slide), Direct Lake models, framing and DirectLakeBehavior (Section 3), data pipelines (the "A data pipeline, step by step" slide), OneLake shortcuts (the "OneLake: one copy of the data" slide).</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>Nothing from Module 1 is needed. The lab starts from the CSV files above. If you already have a Fabric workspace from Level 2 Module 11, you may reuse it instead of creating a new one, but create a <strong>new</strong> lakehouse named <code>meridian_lh</code> so names match the checkpoints.</p>
+<h3 id="starting-the-fabric-trial">Starting the Fabric trial</h3>
+<ol>
+<li>Sign in to the Fabric portal (app.fabric.microsoft.com or app.powerbi.com) with your course account.</li>
+<li>Open the <strong>Account manager</strong> (your profile picture, top right) and look for the <strong>Start trial</strong> button. Accept. If the button is missing, your tenant admin has disabled trials; ask the instructor for a workspace on the class capacity and skip to Part A step 3.</li>
+</ol>
+<hr />
+<h2 id="part-a-workspace-lakehouse-and-bronze-15-min">Part A: Workspace, lakehouse and bronze (≈15 min)</h2>
+<h3 id="a1-create-the-workspace">A1. Create the workspace</h3>
+<ol>
+<li>In the left navigation choose <strong>Workspaces → New workspace</strong>.</li>
+<li>Name it <strong>Meridian Fabric (Dev)</strong>. Expand <strong>Advanced</strong>.</li>
+<li>Under <strong>License mode</strong> choose <strong>Trial</strong> (or <strong>Fabric capacity</strong> and pick the class capacity). Click <strong>Apply</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the new, empty workspace with the trial diamond icon next to its name.</em></p>
+</blockquote>
+<h3 id="a2-create-the-lakehouse">A2. Create the lakehouse</h3>
+<ol start="4">
+<li>In the workspace click <strong>New item</strong> and choose <strong>Lakehouse</strong> (it is in the <em>Store data</em> group).</li>
+<li>Name it <code>meridian_lh</code>. If a <strong>Lakehouse schemas</strong> option is offered, leave it <strong>off</strong> so tables appear directly under <code>dbo</code> in the SQL analytics endpoint and the snippets work unchanged. Click <strong>Create</strong>.</li>
+<li>The lakehouse explorer opens with two nodes on the left: <strong>Tables</strong> and <strong>Files</strong>.</li>
+</ol>
+<h3 id="a3-upload-the-csvs-to-filesbronze">A3. Upload the CSVs to Files/bronze</h3>
+<ol start="7">
+<li>Right-click (or use the <strong>…</strong> menu on) <strong>Files → New subfolder</strong>. Name it <code>bronze</code>.</li>
+<li>Inside <code>bronze</code>, create a second subfolder <code>messy</code>.</li>
+<li>Select the <code>bronze</code> folder, then <strong>Upload → Upload files</strong>. Browse to <code>shared-data/data/L1-core/</code> and select <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code> and <code>sales_all.csv</code>. Click <strong>Upload</strong>. <code>sales_all.csv</code> is about 15 MB; wait for the green check marks.</li>
+<li>Repeat for <code>shared-data/data/L2-analyst/</code>: upload <code>returns.csv</code>, <code>targets_monthly.csv</code>, <code>inventory_snapshots.csv</code> and <code>employees.csv</code> into <code>bronze</code>.</li>
+<li>Select <code>bronze/messy</code> and upload <code>shared-data/data/L1-core/messy/products_export_raw.csv</code>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Files/bronze folder listing nine CSV files and the messy subfolder.</em></p>
+</blockquote>
+<h3 id="a4-load-sales_allcsv-to-a-delta-table">A4. Load sales_all.csv to a Delta table</h3>
+<ol start="12">
+<li>In <code>Files/bronze</code>, open the <strong>…</strong> menu on <code>sales_all.csv</code> and choose <strong>Load to Tables → New table</strong>.</li>
+<li>Table name: <code>bronze_sales</code>. Keep the defaults (file type CSV, header row on, comma separator). Click <strong>Load</strong>.</li>
+<li>A notification shows the load running; it takes about a minute. When it finishes, expand <strong>Tables</strong> and click <code>bronze_sales</code> to preview it.</li>
+</ol>
+<h3 id="a5-check-it-in-the-sql-analytics-endpoint">A5. Check it in the SQL analytics endpoint</h3>
+<ol start="15">
+<li>At the top right of the lakehouse explorer, use the mode switch (it reads <strong>Lakehouse</strong>) and change it to <strong>SQL analytics endpoint</strong>.</li>
+<li>Click <strong>New SQL query</strong> and run:</li>
+</ol>
+<pre class="highlight"><code class="language-sql">SELECT COUNT(*) AS Rows FROM dbo.bronze_sales;</code></pre>
+<ol start="17">
+<li>If <code>bronze_sales</code> is not listed yet, wait a minute: the endpoint syncs metadata asynchronously. The endpoint's <strong>…</strong> menu also has a refresh action.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A:</strong> the query returns <strong>169,502</strong>. Files/bronze holds <strong>10</strong> CSV files (9 plus <code>messy/products_export_raw.csv</code>). If the count is 169,503, the header row was loaded as data: delete the table (<strong>… → Delete</strong>) and repeat step 12 with the header option on.</p>
+<p>🔁 <strong>Fallback A (no capacity):</strong> open Power BI Desktop, <strong>Home → Get data → Text/CSV</strong>, load the five L1-core files from <code>shared-data/data/L1-core/</code> as <code>bronze_sales</code>, <code>bronze_products</code>, <code>bronze_stores</code>, <code>bronze_customers</code>, <code>bronze_dates</code>. In Power Query, confirm <code>bronze_sales</code> has 169,502 rows after <strong>Close &amp; Apply</strong> (Table view status bar). Save as <code>Meridian-L3-M02-fallback.pbix</code> for now.</p>
+</blockquote>
+<hr />
+<h2 id="part-b-dataflow-gen2-cleans-products-into-silver-15-min">Part B: Dataflow Gen2 cleans products into silver (≈15 min)</h2>
+<p>Sam wants the Level 1 Module 3 cleaning recipe to run in Fabric, not on an analyst's laptop.</p>
+<ol>
+<li>Return to the workspace and choose <strong>New item → Dataflow Gen2</strong> (in the <em>Get data</em> group). Rename it <code>df_silver_products</code> (click the name at the top left).</li>
+<li><strong>Get data → More…</strong>, search for <strong>Lakehouse</strong> and choose it. Pick <code>meridian_lh</code>, expand <strong>Files → bronze → messy</strong> and tick <code>products_export_raw.csv</code>. Click <strong>Create</strong>.</li>
+<li>The Power Query Online editor opens with the raw file: two junk rows at the top, headers in row 3. Rename the query <code>silver_products</code> (right-click the query in the Queries pane → <strong>Rename</strong>).</li>
+<li><strong>Home → Advanced editor</strong>. Keep your generated <code>Source</code> and navigation steps (they contain your workspace and lakehouse IDs). Replace everything from the <code>Csv.Document</code> step to the <code>in</code> clause with the corresponding steps from <code>snippets/silver_products.m</code>, shown in full here. Make sure the first cleaning step references the name of <strong>your</strong> last navigation step (the one that ends in <code>[Content]</code>).</li>
+</ol>
+<pre class="highlight"><code class="language-m">    #"Imported CSV" = Csv.Document(RawFile, [Delimiter = ",", Columns = 12, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+    #"Removed Top Rows" = Table.Skip(#"Imported CSV", 2),
+    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars = true]),
+    #"Trimmed Text" = Table.TransformColumns(#"Promoted Headers", {{"Category", Text.Trim, type text}}),
+    #"Capitalized Each Word" = Table.TransformColumns(#"Trimmed Text", {{"Category", Text.Proper, type text}}),
+    #"Trimmed Text1" = Table.TransformColumns(#"Capitalized Each Word", {{"Product Name", Text.Trim, type text}}),
+    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text1", {{"Product Name", Text.Clean, type text}}),
+    #"Replaced Value" = Table.ReplaceValue(#"Cleaned Text", "N/A", null, Replacer.ReplaceValue, {"Unit Cost ($)"}),
+    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value", {{"Unit Cost ($)", Currency.Type}}),
+    #"Replaced Value1" = Table.ReplaceValue(#"Changed Type", "$", "", Replacer.ReplaceText, {"List Price"}),
+    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value1", {{"List Price", Currency.Type}}),
+    #"Removed Duplicates" = Table.Distinct(#"Changed Type1"),
+    #"Split Column by Delimiter" = Table.SplitColumn(#"Removed Duplicates", "Color/Size",
+        Splitter.SplitTextByDelimiter(" / ", QuoteStyle.Csv), {"Color/Size.1", "Color/Size.2"}),
+    #"Renamed Columns" = Table.RenameColumns(#"Split Column by Delimiter", {
+        {"Color/Size.1", "Color"}, {"Color/Size.2", "Size"},
+        {"Product Id", "ProductID"}, {"Product Name", "ProductName"},
+        {"Unit Cost ($)", "UnitCost"}, {"List Price", "ListPrice"}}),
+    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns", {
+        {"ProductID", Int64.Type}, {"SKU", type text}, {"ProductName", type text},
+        {"Category", type text}, {"Subcategory", type text}, {"Brand", type text},
+        {"Weight_g", Int64.Type}, {"LaunchDate", type date}, {"Status", type text},
+        {"Color", type text}, {"Size", type text}})
+in
+    #"Changed Type2"</code></pre>
+<ol start="5">
+<li>Click <strong>OK</strong>. The preview shows 13 typed columns. Enable <strong>View → Column profile</strong> and check <strong>Category</strong> reads <strong>7 distinct</strong>.</li>
+<li>Add the destination: at the bottom right of the editor (the <strong>Data destination</strong> area; it is also under <strong>Home → Add data destination</strong>) choose <strong>Lakehouse</strong>.</li>
+<li>Pick <code>meridian_lh</code>. Choose <strong>New table</strong>, name <code>silver_products</code>. Click <strong>Next</strong>.</li>
+<li>On the settings page set <strong>Update method</strong> to <strong>Replace</strong>. Every column should show a destination type; if one shows a warning, go back and set its type in the query. Click <strong>Save settings</strong>.</li>
+<li><strong>Home → Save &amp; run</strong> (the button may read <strong>Publish</strong> in older tenants). Return to the workspace; the dataflow shows a refresh in progress. Wait for it to finish (one to three minutes; the first run also provisions staging).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Power Query Online editor with the silver_products query, 13 columns, and the Lakehouse destination badge at the bottom right.</em></p>
+</blockquote>
+<ol start="10">
+<li>Open <code>meridian_lh</code> in <strong>SQL analytics endpoint</strong> mode and run:</li>
+</ol>
+<pre class="highlight"><code class="language-sql">SELECT COUNT(*) AS Rows, COUNT(DISTINCT Category) AS Categories, COUNT(UnitCost) AS CostsPresent
+FROM dbo.silver_products;</code></pre>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B:</strong> <strong>343</strong> rows, <strong>7</strong> categories, <strong>331</strong> non-null UnitCost (343 − 12 <code>N/A</code>). If you see 361 rows, <code>Table.Distinct</code> is missing. If you see 7 categories but only 6 after a re-run, a trailing-space variant survived: check that Trim ran on <strong>Category</strong> before Capitalize Each Word.</p>
+<p>🔁 <strong>Fallback B (no capacity):</strong> in Desktop, <strong>Home → Transform data</strong>, <strong>New source → Text/CSV</strong> for <code>products_export_raw.csv</code>, open <strong>Advanced editor</strong> and paste the steps above after a <code>Source = Csv.Document(File.Contents("…/products_export_raw.csv"), …)</code> line (replace <code>RawFile</code> with <code>Source</code> and remove the Lakehouse lines). Name the query <code>silver_products</code>. Checkpoint: 343 rows in Table view. If you have a Pro workspace, you can instead build a <strong>Dataflow Gen1</strong> with the same steps, sourcing the file from OneDrive/SharePoint (Gen1 cannot read your local disk), and connect to it with the Dataflows connector.</p>
+</blockquote>
+<hr />
+<h2 id="part-c-notebook-builds-the-gold-layer-20-min">Part C: Notebook builds the gold layer (≈20 min)</h2>
+<ol>
+<li>In the workspace choose <strong>New item → Notebook</strong> (in the <em>Prepare data</em> or <em>Develop</em> group, depending on your tenant's layout). Rename it <code>nb_build_gold</code>.</li>
+<li>In the notebook's <strong>Explorer</strong> pane on the left, add the lakehouse: <strong>Add data items → Existing data sources</strong> (or the <strong>Lakehouses → Add</strong> action) and pick <code>meridian_lh</code>. It becomes the default lakehouse, which makes the <code>Files/…</code> paths and table names in the code resolve.</li>
+<li>Make sure the language selector at the top reads <strong>PySpark (Python)</strong>.</li>
+<li>Open <code>snippets/build_gold.py</code>. It is laid out as seven cells separated by <code># ---- Cell N</code> comments. Paste each cell into its own notebook cell (use <strong>+ Code</strong> between cells). Cell 1, the settings cell, is:</li>
+</ol>
+<pre class="highlight"><code class="language-python">spark.conf.set("spark.sql.parquet.vorder.enabled", "true")
+spark.conf.set("spark.sql.parquet.vorder.default", "true")
+spark.conf.set("spark.microsoft.delta.optimizeWrite.enabled", "true")
+
+from pyspark.sql import functions as F
+from pyspark.sql.types import DecimalType
+
+def write_gold(df, name):
+    (df.write.format("delta").mode("overwrite")
+       .option("overwriteSchema", "true")
+       .saveAsTable(name))
+    print(f"{name}: {spark.table(name).count():,} rows")</code></pre>
+<ol start="5">
+<li><strong>Run all</strong> (toolbar). The first run starts a Spark session, which takes 10–60 seconds; the whole notebook then takes two to four minutes. Each cell prints a row count as it writes.</li>
+<li>Read Cell 3 while it runs. It casts every column of <code>bronze_sales</code> explicitly (Load to Tables may have inferred strings), converts money columns to <code>DECIMAL(12,2)</code> so the SQL endpoint's <code>SUM</code> is exact, and adds <code>LineMargin</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-python">.withColumn("LineMargin", (F.col("LineTotal") - F.col("LineCost")).cast(money))</code></pre>
+<ol start="7">
+<li>Read Cell 6. It generates <code>gold_dim_date</code> for 2022-01-01 to 2026-12-31 with the same columns as <code>dates.csv</code>. The fiscal logic is Meridian's October year start:</li>
+</ol>
+<pre class="highlight"><code class="language-python">.withColumn("FiscalYear",    F.when(m &gt;= 10, F.col("Year") + 1).otherwise(F.col("Year")))
+.withColumn("FiscalQuarter", F.concat(F.lit("FQ"), ((((m + 2) % 12) / 3).cast("int") + 1).cast("string")))</code></pre>
+<ol start="8">
+<li>When Cell 7 finishes, its first <code>display</code> table should read 169,502 rows, revenue 50,613,219.96, margin 23,292,778.06, orders 108,695, units 210,224.</li>
+<li>Refresh the lakehouse explorer (the <strong>…</strong> menu on <strong>Tables → Refresh</strong>). You should see <code>bronze_customers</code>, <code>bronze_sales</code>, <code>bronze_stores</code>, <code>gold_dim_customer</code>, <code>gold_dim_date</code>, <code>gold_dim_product</code>, <code>gold_dim_store</code>, <code>gold_fact_sales</code>, <code>silver_products</code>.</li>
+<li>Switch to the <strong>SQL analytics endpoint</strong> and run <code>snippets/verify_gold.sql</code>. Its first query is:</li>
+</ol>
+<pre class="highlight"><code class="language-sql">SELECT COUNT(*)                 AS [Rows],
+       SUM(LineTotal)           AS Revenue,
+       SUM(LineCost)            AS Cost,
+       SUM(LineMargin)          AS Margin,
+       COUNT(DISTINCT OrderID)  AS Orders,
+       SUM(Quantity)            AS Units
+FROM dbo.gold_fact_sales;</code></pre>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the SQL query results grid showing 169502 | 50613219.96 | 27320441.90 | 23292778.06 | 108695 | 210224.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> <code>gold_fact_sales</code> <strong>169,502</strong> rows, revenue <strong>50,613,219.96</strong>, margin <strong>23,292,778.06</strong>; <code>gold_dim_product</code> <strong>343</strong>; <code>gold_dim_store</code> <strong>40</strong>; <code>gold_dim_customer</code> <strong>24,000</strong>; <code>gold_dim_date</code> <strong>1,826</strong> with <strong>522</strong> weekend days; revenue for <code>FiscalYear</code> 2026 through the date join = <strong>12,961,664.15</strong>. Method: pandas over <code>sales_all.csv</code> with FY = year + 1 when month ≥ 10, matching <code>REFERENCE_NUMBERS.md</code>.</p>
+<p>🔁 <strong>Fallback C (no capacity):</strong> in Desktop's Power Query, rename <code>bronze_sales</code> to <code>gold_fact_sales</code> and add a custom column <code>LineMargin = [LineTotal] - [LineCost]</code> (Fixed decimal number); rename <code>bronze_stores</code> → <code>gold_dim_store</code>, <code>bronze_customers</code> → <code>gold_dim_customer</code>, <code>bronze_dates</code> → <code>gold_dim_date</code>, and <code>silver_products</code> → <code>gold_dim_product</code>. Close &amp; Apply. Verify with a card: SUM of LineMargin = $23,292,778.06.</p>
+</blockquote>
+<hr />
+<h2 id="part-d-direct-lake-semantic-model-report-and-comparison-with-import-25-min">Part D: Direct Lake semantic model, report and comparison with Import (≈25 min)</h2>
+<h3 id="d1-create-the-model-from-the-lakehouse">D1. Create the model from the lakehouse</h3>
+<ol>
+<li>Open <code>meridian_lh</code> (Lakehouse mode). On the ribbon choose <strong>New semantic model</strong>.</li>
+<li>Name it <code>Meridian Gold</code>. Tick only the five <code>gold_</code> tables. Click <strong>Confirm</strong>. The web modeling view opens (it looks like Desktop's Model view, with a Data pane and a Properties pane).</li>
+<li>Create four relationships by dragging the many-side column onto the one-side column, or with <strong>Manage relationships → New</strong>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>From (many)</th>
+<th>To (one)</th>
+<th>Cardinality</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gold_fact_sales[ProductID]</td>
+<td>gold_dim_product[ProductID]</td>
+<td>Many to one</td>
+<td>Single</td>
+</tr>
+<tr>
+<td>gold_fact_sales[StoreID]</td>
+<td>gold_dim_store[StoreID]</td>
+<td>Many to one</td>
+<td>Single</td>
+</tr>
+<tr>
+<td>gold_fact_sales[CustomerID]</td>
+<td>gold_dim_customer[CustomerID]</td>
+<td>Many to one</td>
+<td>Single</td>
+</tr>
+<tr>
+<td>gold_fact_sales[OrderDate]</td>
+<td>gold_dim_date[Date]</td>
+<td>Many to one</td>
+<td>Single</td>
+</tr>
+</tbody>
+</table>
+<ol start="4">
+<li>Select <code>gold_dim_date</code>, open its table menu and choose <strong>Mark as date table</strong>, picking the <code>Date</code> column.</li>
+<li>Select <code>gold_fact_sales</code> and use <strong>New measure</strong> six times, pasting from <code>snippets/measures.dax</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Total Revenue = SUM ( gold_fact_sales[LineTotal] )
+Total Cost = SUM ( gold_fact_sales[LineCost] )
+Total Margin = SUM ( gold_fact_sales[LineMargin] )
+Margin % = DIVIDE ( [Total Margin], [Total Revenue] )
+Order Count = DISTINCTCOUNT ( gold_fact_sales[OrderID] )
+Units Sold = SUM ( gold_fact_sales[Quantity] )</code></pre>
+<ol start="6">
+<li>Set the format of <strong>Margin %</strong> to percentage with 2 decimals, and the four money measures to currency with 2 decimals, in the Properties pane. Hide the key columns on <code>gold_fact_sales</code>. Changes in the web modeling view save automatically.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the web modeling view with gold_fact_sales in the centre, four relationship lines, and six measures listed under the fact table.</em></p>
+</blockquote>
+<h3 id="d2-quick-report">D2. Quick report</h3>
+<ol start="7">
+<li>From the model's ribbon choose <strong>New report</strong> (or in the workspace, <strong>… → Create report</strong> on <code>Meridian Gold</code>). Add a <strong>card</strong> with <em>Total Revenue</em>, a <strong>matrix</strong> with <code>gold_dim_date[Year]</code> on rows, <code>gold_dim_product[Category]</code> on columns and <em>Total Revenue</em> as values, and a <strong>bar chart</strong> of <em>Total Margin</em> by <code>gold_dim_store[Region]</code>. Save the report as <code>Meridian Gold Report</code> in the workspace.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D1:</strong> card = <strong>$50,613,219.96</strong>; matrix row 2025 = <strong>$11,815,659.61</strong> and Water Sports × 2025 = <strong>$4,634,831.55</strong>; Region Online margin bar is the longest. Order Count on a card = <strong>108,695</strong>.</p>
+</blockquote>
+<h3 id="d3-live-connect-from-desktop-and-save-the-pbip">D3. Live-connect from Desktop and save the PBIP</h3>
+<ol start="8">
+<li>Open Power BI Desktop. <strong>Home → OneLake catalog → Power BI semantic models</strong>, pick <code>Meridian Gold</code> in <em>Meridian Fabric (Dev)</em> and click <strong>Connect</strong>. This is a live connection; the status bar reads <em>Connected live to the Power BI semantic model</em>.</li>
+<li>Rebuild the three visuals from D2 on page 1 and name the page <strong>Overview</strong>. Add a page <strong>Margin</strong> with a matrix of <em>Margin %</em> by Category and Year.</li>
+<li><strong>File → Save as</strong>, choose the <strong>Power BI project files (.pbip)</strong> type, and save as <code>Meridian-L3-M02.pbip</code>. (If PBIP is not offered, enable it under <strong>File → Options and settings → Options → Preview features</strong>, restart Desktop, and save again. Level 2 Module 11 covered the PBIP folder layout.)</li>
+</ol>
+<h3 id="d4-observe-fallback-with-directlakebehavior">D4. Observe fallback with DirectLakeBehavior</h3>
+<ol start="11">
+<li>Back in Desktop, open <strong>View → Performance Analyzer → Start recording</strong>, then <strong>Refresh visuals</strong>. Expand the card's entry: you see a <em>DAX query</em> line and a duration, and no <em>Direct query</em> line. That means Direct Lake served the query from memory. Note the duration.</li>
+<li>In the Fabric portal open <code>Meridian Gold</code> in the web modeling view. Click an empty area of the canvas so the Properties pane shows <strong>model-level</strong> properties, and find the <strong>Direct Lake behavior</strong> setting (it may sit in an <em>Advanced</em> group). Options are <strong>Automatic</strong>, <strong>Direct Lake only</strong> and <strong>DirectQuery only</strong>. Set <strong>DirectQuery only</strong>. (If your tenant does not show the property here, it is also exposed through the XMLA endpoint as the model property <code>DirectLakeBehavior</code>, which you can change in Tabular Editor 2 as taught in Module 5.)</li>
+<li>In Desktop run Performance Analyzer again. Each visual now shows a <em>Direct query</em> line, and the matrix is noticeably slower. This is what fallback looks like: same numbers, slower path, visible in Performance Analyzer.</li>
+<li>Set the property back to <strong>Automatic</strong>. Run Performance Analyzer once more; the <em>Direct query</em> lines disappear after the first (transcoding) query.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D2:</strong> under <em>DirectQuery only</em>, every visual shows a <em>Direct query</em> line; under <em>Automatic</em>, none do and totals are identical. Write down the matrix duration under each mode.</p>
+</blockquote>
+<h3 id="d5-compare-framing-with-an-import-refresh">D5. Compare framing with an Import refresh</h3>
+<ol start="15">
+<li>In the workspace, hover over <code>Meridian Gold</code> and click <strong>Refresh now</strong>. This triggers framing. Open <strong>… → Refresh history</strong>: the duration is typically <strong>under 15 seconds</strong>, because no rows are copied.</li>
+<li>Build the Import comparison: in Desktop, <strong>File → New</strong>, then <strong>Home → OneLake catalog → Lakehouses</strong>, pick <code>meridian_lh</code>, choose <strong>Connect to SQL endpoint</strong> and select the five <code>gold_</code> tables with <strong>Import</strong> mode, <strong>Load</strong>. Add <code>Total Revenue</code> and confirm $50,613,219.96. <strong>Publish</strong> this file to <em>Meridian Fabric (Dev)</em> as <code>Meridian Gold Import</code>.</li>
+<li>In the workspace, <strong>Refresh now</strong> on <code>Meridian Gold Import</code>, then read its <strong>Refresh history</strong> duration.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D3:</strong> both models report <strong>$50,613,219.96</strong>. Framing of <code>Meridian Gold</code> completes in seconds; the Import refresh of <code>Meridian Gold Import</code> takes noticeably longer (typically one to three minutes on a trial capacity, because 169,502 fact rows plus 24,000 customers are copied through the SQL endpoint). Record both durations; exact times vary with capacity load.</p>
+<p>🔁 <strong>Fallback D (no capacity):</strong> in your fallback Desktop file, create the four relationships in <strong>Model view</strong>, mark <code>gold_dim_date</code> as the date table (<strong>Table tools → Mark as date table</strong>), add the six measures from <code>snippets/measures.dax</code>, build the Overview and Margin pages and save as <code>Meridian-L3-M02.pbip</code>. Checkpoint D1 numbers apply unchanged. Skip D4 and D5; read them and answer: which Performance Analyzer line indicates fallback? (<em>Direct query</em>.)</p>
+</blockquote>
+<hr />
+<h2 id="part-e-daily-pipeline-dataflow-then-notebook-10-min">Part E: Daily pipeline: dataflow, then notebook (≈10 min)</h2>
+<ol>
+<li>In the workspace choose <strong>New item → Data pipeline</strong> (in the <em>Get data</em> group). Name it <code>pl_daily_gold</code>.</li>
+<li>On the <strong>Activities</strong> tab add a <strong>Dataflow</strong> activity. In its <strong>Settings</strong> tab choose workspace <em>Meridian Fabric (Dev)</em> and dataflow <code>df_silver_products</code>. Rename the activity <code>Build silver</code> on the <strong>General</strong> tab.</li>
+<li>Add a <strong>Notebook</strong> activity. In <strong>Settings</strong> pick <code>nb_build_gold</code>. Rename it <code>Build gold</code>.</li>
+<li>Drag from the green <strong>On success</strong> handle of <em>Build silver</em> to <em>Build gold</em>. The notebook now runs only after the dataflow succeeds.</li>
+<li>Optional: add an <strong>Office 365 Outlook</strong> activity connected to the red <strong>On failure</strong> handle of each activity, addressed to yourself, so Sam's team gets a mail when a load fails.</li>
+<li><strong>Home → Run</strong> to execute once. Watch the <strong>Output</strong> pane: <em>Build silver</em> then <em>Build gold</em>, both <em>Succeeded</em>. Total time is roughly the two run times from Parts B and C added together.</li>
+<li><strong>Home → Schedule</strong>. Turn <strong>Scheduled run</strong> on, <strong>Repeat</strong> daily, <strong>Time</strong> 02:00, your time zone, start date today. <strong>Apply</strong>. Then <strong>Home → Save</strong>.</li>
+<li>After the run, the Direct Lake model needs no action: with automatic updates on, framing happens when the Delta tables change. Open the report and confirm the numbers are unchanged (the pipeline rebuilt identical tables).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the pipeline canvas with two activities connected by a green On success arrow, and the Output pane showing both Succeeded.</em></p>
+<p>✅ <strong>Checkpoint E:</strong> the pipeline run shows <strong>2</strong> activities succeeded; <code>Meridian Gold Report</code> still shows <strong>$50,613,219.96</strong>; the SQL endpoint still returns <strong>169,502</strong> for <code>gold_fact_sales</code> (the overwrite replaced the table with identical content).</p>
+<p>🔁 <strong>Fallback E (no capacity):</strong> publish your Import PBIP to a Pro workspace and configure <strong>Scheduled refresh</strong> daily at 02:00 (a gateway is needed for local files; if none, read the steps). A Dataflow Gen1 can be chained before the model refresh only by scheduling it earlier; there is no dependency arrow outside Fabric pipelines. Note that difference.</p>
+</blockquote>
+<hr />
+<h2 id="part-f-onelake-shortcut-exercise-10-min-reading-unless-you-have-a-second-workspace">Part F: OneLake shortcut exercise (≈10 min, reading unless you have a second workspace)</h2>
+<p>Shortcuts let another team read your gold tables without copying them. Read the steps; perform them only if the instructor has provided a second workspace or you own one.</p>
+<ol>
+<li>In the second workspace create a lakehouse <code>finance_lh</code>.</li>
+<li>In its explorer, right-click <strong>Tables → New shortcut</strong>.</li>
+<li>Under <em>Internal sources</em> choose <strong>Microsoft OneLake</strong>. Pick <code>meridian_lh</code> in <em>Meridian Fabric (Dev)</em>, expand <strong>Tables</strong>, tick <code>gold_fact_sales</code> and <code>gold_dim_date</code>, and <strong>Create</strong>.</li>
+<li>The two tables appear in <code>finance_lh</code> with a link badge. Query them from <code>finance_lh</code>'s SQL analytics endpoint: <code>SELECT COUNT(*) FROM dbo.gold_fact_sales</code> returns 169,502 without a single byte copied.</li>
+<li>Try to write to the shortcut table from a notebook in <code>finance_lh</code>. It fails: a shortcut to a table is read-only from the shortcut side; writes happen in the source lakehouse.</li>
+</ol>
+<p>Answer these in your notes:</p>
+<ul>
+<li><strong>F1.</strong> Where is the data physically stored after the shortcut is created? <em>(In <code>meridian_lh</code> only; the shortcut is a pointer in <code>finance_lh</code>'s metadata.)</em></li>
+<li><strong>F2.</strong> Lena's Finance team should see gold tables but never <code>Files/bronze</code>. Which two mechanisms achieve that? <em>(Share only <code>finance_lh</code> with shortcuts to the gold tables; or grant a OneLake data access role on <code>meridian_lh</code> scoped to the <code>Tables/gold_*</code> paths. Workspace Viewer alone would expose everything readable in the workspace.)</em></li>
+<li><strong>F3.</strong> Can a Direct Lake model in the Finance workspace be built on the shortcut tables? <em>(Yes. Direct Lake reads the Delta files the shortcut points to. The reading identity still needs access to the source.)</em></li>
+<li><strong>F4.</strong> Name two external sources a shortcut can point at besides another Fabric lakehouse. <em>(ADLS Gen2, Amazon S3, Google Cloud Storage, Dataverse.)</em></li>
+</ul>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> four written answers. If you did the hands-on version: <code>finance_lh</code> shows 2 shortcut tables and <code>SELECT COUNT(*)</code> returns <strong>169,502</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save your Desktop file as <code>Meridian-L3-M02.pbip</code> (live-connected to <code>Meridian Gold</code>, or the Import fallback).</li>
+<li>Leave the workspace <strong>Meridian Fabric (Dev)</strong> and the lakehouse <code>meridian_lh</code> in place: Modules 6, 7, 9 and 10 reuse them.</li>
+<li>What you built: a medallion lakehouse (bronze CSVs and <code>bronze_sales</code>, <code>silver_products</code>, five <code>gold_</code> tables with V-Order), a Dataflow Gen2 and a PySpark notebook, a Direct Lake semantic model with six measures and a report, a daily pipeline, and a comparison showing framing in seconds against an Import refresh in minutes.</li>
+<li>What's next: Module 3 teaches incremental refresh on an Import model against <code>meridian.db</code>, for the many cases where Direct Lake is not available. Because today's <code>Meridian-L3-M02.pbip</code> is a live connection (no Power Query, no <code>Sales</code> table of its own), Module 3 reopens <code>Meridian-L3-M01.pbip</code>. Keep both.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Fiscal YTD on Direct Lake.</strong> Add <code>Revenue FYTD = TOTALYTD ( [Total Revenue], gold_dim_date[Date], "30/09" )</code> and show it in a matrix by FiscalYear and MonthShort. — <em>Answer:</em> the FY2026 row ends at $12,961,664.15 in September 2026 (Oct 2025 to Sep 2026). It works because <code>gold_dim_date</code> is marked as a date table and the relationship is on a true date column.</li>
+<li><strong>Append and frame.</strong> In a new notebook cell run <code>spark.sql("INSERT INTO gold_fact_sales SELECT * FROM gold_fact_sales WHERE OrderLineID = 'SO-100001-1'")</code>, then <strong>Refresh now</strong> on <code>Meridian Gold</code> and look at the card. — <em>Answer:</em> revenue rises by $89.24 to $50,613,309.20 and the row count to 169,503. Framing took seconds. Remove the extra row with <code>DELETE FROM gold_fact_sales WHERE OrderLineID = 'SO-100001-1' AND ...</code>, or simply re-run the notebook, which overwrites the table; refresh again and the card returns to $50,613,219.96. (With automatic updates on, the model may frame itself before you click Refresh.)</li>
+<li><strong>Count the Parquet files.</strong> In the lakehouse explorer, switch <strong>Tables</strong> to the file view (<strong>… → View files</strong> on <code>gold_fact_sales</code>) and count the <code>.parquet</code> files and the entries in <code>_delta_log</code>. — <em>Answer:</em> a handful of Parquet files (optimize-write targets large files, so often 1–4 for 169,502 rows) and one JSON commit per write you performed; each notebook run adds a commit. Fewer, larger files is what Direct Lake likes, and it is why the notebook enabled optimize write.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bronze_sales</code> or a <code>gold_</code> table is missing in the SQL analytics endpoint</td>
+<td>Metadata sync lag between the lakehouse and the endpoint</td>
+<td>Wait a minute, or use the endpoint's refresh action; check the table exists in Lakehouse mode</td>
+</tr>
+<tr>
+<td>Notebook cell fails with <code>Path does not exist: Files/bronze/…</code></td>
+<td>No default lakehouse attached, or files uploaded to a different folder</td>
+<td>Add <code>meridian_lh</code> in the notebook Explorer and confirm it is marked as default; check the folder name is <code>bronze</code></td>
+</tr>
+<tr>
+<td>Dataflow Gen2 refuses to save the destination: column type warning</td>
+<td>A column is still type <code>any</code> (untyped)</td>
+<td>Make sure <code>#"Changed Type2"</code> is the last step and covers all 13 columns</td>
+</tr>
+<tr>
+<td><code>silver_products</code> has 361 rows</td>
+<td><code>Table.Distinct</code> step missing or placed before Promote Headers</td>
+<td>Check the step order matches the snippet; duplicates must be removed after types are set</td>
+</tr>
+<tr>
+<td><code>SUM(LineTotal)</code> shows 50613219.9599999 or similar</td>
+<td>Money columns left as <code>double</code></td>
+<td>Cell 3 casts to <code>DecimalType(12, 2)</code>; re-run the notebook and refresh the model</td>
+</tr>
+<tr>
+<td>Direct Lake model shows every visual slow and a <em>Direct query</em> line</td>
+<td>Fallback: DirectLakeBehavior set to DirectQuery only, or a guardrail / unsupported object</td>
+<td>Set the property back to Automatic; keep only Delta tables (no SQL views) in the model</td>
+</tr>
+<tr>
+<td>Desktop cannot find <code>Meridian Gold</code> in the OneLake catalog</td>
+<td>Workspace not on a capacity, or you lack Build permission</td>
+<td>Confirm the workspace license mode and that you are at least a Contributor</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-m">// Part B: silver_products (cleaning steps; see snippets/silver_products.m for the full query)
+= Csv.Document(RawFile, [Delimiter = ",", Columns = 12, Encoding = 65001, QuoteStyle = QuoteStyle.Csv])
+= Table.Skip(#"Imported CSV", 2)
+= Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars = true])
+= Table.TransformColumns(#"Promoted Headers", {{"Category", Text.Trim, type text}})
+= Table.TransformColumns(#"Trimmed Text", {{"Category", Text.Proper, type text}})
+= Table.TransformColumns(#"Capitalized Each Word", {{"Product Name", Text.Trim, type text}})
+= Table.TransformColumns(#"Trimmed Text1", {{"Product Name", Text.Clean, type text}})
+= Table.ReplaceValue(#"Cleaned Text", "N/A", null, Replacer.ReplaceValue, {"Unit Cost ($)"})
+= Table.TransformColumnTypes(#"Replaced Value", {{"Unit Cost ($)", Currency.Type}})
+= Table.ReplaceValue(#"Changed Type", "$", "", Replacer.ReplaceText, {"List Price"})
+= Table.TransformColumnTypes(#"Replaced Value1", {{"List Price", Currency.Type}})
+= Table.Distinct(#"Changed Type1")
+= Table.SplitColumn(#"Removed Duplicates", "Color/Size", Splitter.SplitTextByDelimiter(" / ", QuoteStyle.Csv), {"Color/Size.1", "Color/Size.2"})
+= Table.RenameColumns(#"Split Column by Delimiter", {{"Color/Size.1", "Color"}, {"Color/Size.2", "Size"}, {"Product Id", "ProductID"}, {"Product Name", "ProductName"}, {"Unit Cost ($)", "UnitCost"}, {"List Price", "ListPrice"}})
+= Table.TransformColumnTypes(#"Renamed Columns", {{"ProductID", Int64.Type}, {"SKU", type text}, {"ProductName", type text}, {"Category", type text}, {"Subcategory", type text}, {"Brand", type text}, {"Weight_g", Int64.Type}, {"LaunchDate", type date}, {"Status", type text}, {"Color", type text}, {"Size", type text}})</code></pre>
+<pre class="highlight"><code class="language-python"># Part C: the write pattern and the two columns that carry business logic (full code: snippets/build_gold.py)
+spark.conf.set("spark.sql.parquet.vorder.enabled", "true")
+df.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable(name)
+.withColumn("LineMargin", (F.col("LineTotal") - F.col("LineCost")).cast(money))
+.withColumn("FiscalYear", F.when(m &gt;= 10, F.col("Year") + 1).otherwise(F.col("Year")))
+.withColumn("FiscalQuarter", F.concat(F.lit("FQ"), ((((m + 2) % 12) / 3).cast("int") + 1).cast("string")))</code></pre>
+<pre class="highlight"><code class="language-sql">-- Part C verification (full script: snippets/verify_gold.sql)
+SELECT COUNT(*), SUM(LineTotal), SUM(LineCost), SUM(LineMargin), COUNT(DISTINCT OrderID), SUM(Quantity) FROM dbo.gold_fact_sales;</code></pre>
+<pre class="highlight"><code class="language-dax">Total Revenue = SUM ( gold_fact_sales[LineTotal] )
+Total Cost = SUM ( gold_fact_sales[LineCost] )
+Total Margin = SUM ( gold_fact_sales[LineMargin] )
+Margin % = DIVIDE ( [Total Margin], [Total Revenue] )
+Order Count = DISTINCTCOUNT ( gold_fact_sales[OrderID] )
+Units Sold = SUM ( gold_fact_sales[Quantity] )
+Revenue FYTD = TOTALYTD ( [Total Revenue], gold_dim_date[Date], "30/09" )</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code>bronze_sales</code> 169,502 rows; 10 CSV files in Files/bronze</td>
+<td>row count of <code>sales_all.csv</code></td>
+</tr>
+<tr>
+<td>B</td>
+<td><code>silver_products</code> 343 rows, 7 categories, 331 non-null UnitCost</td>
+<td>361 raw rows − 18 duplicates; 13 <code>N/A</code> − 1 duplicate</td>
+</tr>
+<tr>
+<td>C</td>
+<td>fact 169,502 / revenue 50,613,219.96 / margin 23,292,778.06 / orders 108,695 / units 210,224; dims 343 / 40 / 24,000 / 1,826 (522 weekend days); FY2026 = 12,961,664.15</td>
+<td><code>REFERENCE_NUMBERS.md</code> grand totals; pandas FY = year + 1 when month ≥ 10</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>$50,613,219.96; 2025 = $11,815,659.61; Water Sports × 2025 = $4,634,831.55; 108,695 orders</td>
+<td><code>REFERENCE_NUMBERS.md</code></td>
+</tr>
+<tr>
+<td>D2</td>
+<td><em>Direct query</em> lines only under DirectQuery only; identical totals</td>
+<td>Performance Analyzer</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>framing in seconds vs Import refresh in minutes; both $50,613,219.96</td>
+<td>Refresh history (durations vary)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>2 activities succeeded; totals unchanged</td>
+<td>pipeline Output pane</td>
+</tr>
+<tr>
+<td>F</td>
+<td>4 answers; shortcut count 169,502</td>
+<td>see Part F</td>
+</tr>
+<tr>
+<td>Stretch 2</td>
+<td>$50,613,309.20 and 169,503 after the insert</td>
+<td>50,613,219.96 + 89.24 (LineTotal of SO-100001-1)</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-01-enterprise-architecture/index.html">← L3 · 01 Enterprise architecture and composite models</a><a class="pn next" href="../module-03-incremental-refresh-advanced-m/index.html">L3 · 03 Incremental refresh and advanced Power Query →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: DAX IV — iterators and variables · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li class="current"><a href="index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 05</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-05-iterators-variables-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-05-lenas-and-priyas-measure-pack-iterators-and-variables">Lab 05: Lena's and Priya's measure pack — iterators and variables</h1>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 05<br />
+<strong>Time:</strong> 90 minutes (Part A–C ≈ 50 min, Part D–E ≈ 30 min, wrap-up ≈ 10 min)<br />
+<strong>Stakeholder request:</strong> Lena Okafor, Finance Controller, asks: "How many dollars of list price do we give away in discounts, and what is that as a share of gross? And I want our existing ratios rewritten so an auditor can read them." Priya Natarajan, Head of E-commerce, adds: "What does a typical order look like: average, median, largest, lines per basket, and how much of our revenue sits in orders over $1,000?"<br />
+<strong>You will build:</strong> fourteen measures using SUMX, AVERAGEX, MEDIANX, MAXX, COUNTROWS + FILTER, CONCATENATEX and DIVIDE; refactor three existing measures with VAR/RETURN; and diagnose one deliberately broken measure.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M04.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M05.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: none to load. Every formula is in <code>snippets/measures.dax</code> for copying.</li>
+<li>Concepts from the lecture this lab exercises, in order (slide titles quoted): iterators and SUMX ("How an iterator evaluates", "The X family", "SUM is just SUMX in disguise", "Which table do you iterate?"), context transition inside AVERAGEX/MAXX and the FILTER-over-VALUES pattern ("AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] ), step by step", "Inside the row expression: column vs measure", "Filtering the iterated table: the FILTER-over-VALUES pattern", "Demo: building Average Order Value with AVERAGEX"), weighted averages and AVERAGEX skipping blanks ("Weighted average: SUMX ( value x weight ) / SUM ( weight )", "Calculated column vs SUMX for Discount Amount", "Safe division and error handling" and the big idea "AVERAGEX skips blanks"), VAR/RETURN and the VAR-outside-CALCULATE trap ("VAR / RETURN syntax: refactoring Margin %", "Scoping: variables are evaluated once, where they are defined", "The trap: a VAR outside CALCULATE does not respond to the filter", "Debugging by returning an intermediate VAR"), formatting ("Formatting conventions: the DAX Formatter long style").</li>
+<li>Measures you rely on from earlier labs, all in <code>_Measures</code>: <code>Total Revenue</code>, <code>Total Cost</code>, <code>Gross Margin</code>, <code>Margin %</code>, <code>Order Count</code>, <code>Line Count</code>, <code>Average Order Value</code>, <code>Average Discount</code> (Level 1 Lab 07) and <code>Store Revenue</code> (Module 04). If <code>Line Count</code> is missing, create it in Part B. The new iterator version of AOV is named <code>Average Order Value (X)</code> so that it can sit next to the Level 1 DIVIDE version; Module 09 and the capstone use that name.</li>
+<li>Typing tip: <strong>Shift+Enter</strong> inserts a line break in the formula bar; <strong>Enter</strong> commits. Type <code>[</code> for measure IntelliSense.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Power BI Desktop. <strong>Home → Get data → Text/CSV</strong>, and load <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code> and <code>sales_all.csv</code> from <code>shared-data/data/L1-core/</code>. Rename the queries <code>Products</code>, <code>Stores</code>, <code>Customers</code>, <code>Dates</code>, <code>Sales</code>. Click <strong>Close &amp; Apply</strong>.</li>
+<li>In <strong>Model view</strong>, create one-to-many, single-direction relationships: <code>Sales[ProductID]</code> → <code>Products[ProductID]</code>, <code>Sales[StoreID]</code> → <code>Stores[StoreID]</code>, <code>Sales[CustomerID]</code> → <code>Customers[CustomerID]</code>, <code>Sales[OrderDate]</code> → <code>Dates[Date]</code>.</li>
+<li>Select <code>Dates</code>, <strong>Table tools → Mark as date table</strong>, column <code>Date</code>. <strong>File → Options and settings → Options → Current file → Data Load</strong>, untick <strong>Auto date/time</strong>.</li>
+<li><strong>Home → Enter data</strong>, name the table <code>_Measures</code>, click <strong>Load</strong>. Hide <code>Column1</code>. With <code>_Measures</code> selected, create these base measures (all from Level 1 Lab 07; also in <code>snippets/measures.dax</code> under <em>Rejoining</em>):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Total Revenue = SUM ( Sales[LineTotal] )
+Total Cost = SUM ( Sales[LineCost] )
+Gross Margin = [Total Revenue] - [Total Cost]
+Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
+Order Count = DISTINCTCOUNT ( Sales[OrderID] )
+Line Count = COUNTROWS ( Sales )
+Average Order Value = DIVIDE ( [Total Revenue], [Order Count] )
+Average Discount = AVERAGE ( Sales[Discount] )</code></pre>
+<p>Check: <code>Sales</code> shows 169,502 rows in Table view; a card with <code>Total Revenue</code> reads <strong>$50,613,219.96</strong>. The Module 4 measures (<code>% of Total Revenue</code>, <code>Category Rank</code>, etc.) are not needed today.</p>
+<hr />
+<h2 id="part-a-lenas-discount-measures-with-sumx-15-min">Part A: Lena's discount measures with SUMX (≈15 min)</h2>
+<p>Work in <strong>Report view</strong> on a new page named <code>Lab 05</code>. Select <code>_Measures</code> in the Data pane before each <strong>Home → New measure</strong> so the measure lands in the right table.</p>
+<ol>
+<li>Create the first iterator. If you already built <code>Discount Amount</code> as a Level 1 stretch goal, select it and confirm the formula matches; otherwise create it.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Discount Amount =
+SUMX (
+    Sales,
+    Sales[Quantity] * Sales[UnitPrice] * Sales[Discount]
+)</code></pre>
+<ol start="2">
+<li>With the measure selected, <strong>Measure tools → Format → Currency</strong>, 2 decimals.</li>
+<li>Create the gross figure (revenue before any discount). Format: Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Gross Revenue =
+SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )</code></pre>
+<ol start="4">
+<li>Create the ratio. Format: <strong>Percentage</strong>, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Discount % =
+DIVIDE ( [Discount Amount], [Gross Revenue] )</code></pre>
+<ol start="5">
+<li>Add three <strong>Card</strong> visuals (<strong>Visualizations → Card</strong>) for <code>Discount Amount</code>, <code>Gross Revenue</code> and <code>Discount %</code>.</li>
+<li>Add a <strong>Matrix</strong> with <code>Dates[Year]</code> on Rows and <code>Gross Revenue</code>, <code>Discount Amount</code>, <code>Total Revenue</code> in Values. Notice <code>Gross Revenue − Discount Amount</code> is about $121 more than <code>Total Revenue</code> in total. That is because <code>LineTotal</code> was rounded to cents per line in the source system; the iterator recomputes from unrounded components. Lena wants the SUMX figure, and the note belongs in the measure's <strong>Description</strong> (Properties pane in Model view).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: three cards reading $3,982,066.65, $54,595,408.07 and 7.29%, with a Year matrix beneath.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> <code>Discount Amount</code> = <strong>$3,982,066.65</strong>; <code>Gross Revenue</code> = <strong>$54,595,408.07</strong>; <code>Discount %</code> = <strong>7.29%</strong>. By year, <code>Discount Amount</code> reads 2022 $658,845.00 · 2023 $748,543.15 · 2024 $818,369.01 · 2025 $922,864.11 · 2026 $833,445.38. (Method: Python over <code>sales_all.csv</code>, <code>sum(Quantity × UnitPrice × Discount)</code> and <code>sum(Quantity × UnitPrice)</code>, grouped by year of <code>OrderDate</code>.)</p>
+</blockquote>
+<h2 id="part-b-priyas-order-profile-with-averagex-medianx-maxx-20-min">Part B: Priya's order profile with AVERAGEX, MEDIANX, MAXX (≈20 min)</h2>
+<p>These measures iterate <strong>orders</strong>, not lines, so the table argument is <code>VALUES ( Sales[OrderID] )</code> and the row expression is a <strong>measure</strong>, which triggers context transition (lecture slide "AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] ), step by step").</p>
+<ol start="7">
+<li>Create the average order value as an iterator. Format: Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Average Order Value (X) =
+AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] )</code></pre>
+<ol start="8">
+<li>Put <code>Average Order Value (X)</code> and the Level 1 <code>Average Order Value</code> side by side on cards. They must match: $465.64. They agree because every order has non-blank revenue, so "average of per-order totals" equals "total ÷ number of orders".</li>
+<li>Repeat the lecture demo to see the trap. Edit <code>Average Order Value (X)</code>, replace <code>[Total Revenue]</code> with <code>SUM ( Sales[LineTotal] )</code> and press <strong>Enter</strong>. The card jumps to $50,613,219.96: with no CALCULATE there is no context transition, every row returns the grand total, and the average of identical values is that value. Wrap it as <code>CALCULATE ( SUM ( Sales[LineTotal] ) )</code> and the correct number returns. Finally restore <code>[Total Revenue]</code>.</li>
+<li>Create the median and maximum. Format both as Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Median Order Value =
+MEDIANX ( VALUES ( Sales[OrderID] ), [Total Revenue] )</code></pre>
+<pre class="highlight"><code class="language-dax">Max Order Value =
+MAXX ( VALUES ( Sales[OrderID] ), [Total Revenue] )</code></pre>
+<ol start="11">
+<li>If <code>Line Count</code> does not exist, create it: <code>Line Count = COUNTROWS ( Sales )</code>. Then create the basket measure. Format: Decimal number, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Average Basket Lines =
+AVERAGEX ( VALUES ( Sales[OrderID] ), [Line Count] )</code></pre>
+<ol start="12">
+<li>Build a <strong>Table</strong> visual with <code>Dates[Year]</code> and the four new measures. Add a <strong>Slicer</strong> on <code>Stores[Channel]</code> and click <strong>Online</strong>, then <strong>Store</strong>, and watch every value move: the table argument <code>VALUES ( Sales[OrderID] )</code> is filtered <em>before</em> the iteration starts.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: table by Year showing Average Order Value (X), Median Order Value, Max Order Value and Average Basket Lines, with a Channel slicer.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> With no slicer selection: <code>Average Order Value (X)</code> = <strong>$465.64</strong>; <code>Median Order Value</code> = <strong>$294.98</strong>; <code>Max Order Value</code> = <strong>$7,229.94</strong> (order SO-168464, 2025); <code>Average Basket Lines</code> = <strong>1.56</strong>. By year, Average Order Value (X) reads 2022 $457.58 · 2023 $457.66 · 2024 $457.82 · 2025 $463.63 · 2026 $490.16. (Method: Python, group <code>sales_all.csv</code> by <code>OrderID</code>, sum <code>LineTotal</code> and count lines per order, then take mean / median / max of the per-order values.)</p>
+</blockquote>
+<h2 id="part-c-patterns-weighted-average-large-orders-product-average-top-3-20-min">Part C: Patterns — weighted average, large orders, product average, top 3 (≈20 min)</h2>
+<ol start="13">
+<li>Create the weighted average discount. Format: Percentage, <strong>4</strong> decimals for now.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Weighted Avg Discount =
+DIVIDE (
+    SUMX (
+        Sales,
+        Sales[Discount] * Sales[Quantity] * Sales[UnitPrice]
+    ),
+    [Gross Revenue]
+)</code></pre>
+<ol start="14">
+<li>Put <code>Weighted Avg Discount</code> and the Level 1 <code>Average Discount</code> (<code>AVERAGE ( Sales[Discount] )</code>) on two cards, both formatted to 4 decimals. You see <strong>7.2938%</strong> vs <strong>7.2868%</strong>. At 2 decimals both display 7.29%. The simple average treats a $10 line and a $900 line equally; the weighted average asks what share of list-price dollars was discounted. They nearly agree on the whole model because discount depth is not correlated with line value at Meridian. Add <code>Dates[Year]</code> in a matrix: in 2022 they separate to 7.33% simple vs 7.43% weighted. Set both back to 2 decimals when done.</li>
+<li>Create Priya's large-order measures. <code>FILTER</code> iterates the orders, and <code>[Total Revenue]</code> inside it transitions into each order. Format the first as Currency, the second as Whole number.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue of Orders over $1,000 =
+SUMX (
+    FILTER ( VALUES ( Sales[OrderID] ), [Total Revenue] &gt; 1000 ),
+    [Total Revenue]
+)</code></pre>
+<pre class="highlight"><code class="language-dax">Orders over $1,000 =
+COUNTROWS (
+    FILTER ( VALUES ( Sales[OrderID] ), [Total Revenue] &gt; 1000 )
+)</code></pre>
+<ol start="16">
+<li>Add both to cards. Then try the wrong grain on purpose in a scratch measure: <code>CALCULATE ( [Total Revenue], Sales[LineTotal] &gt; 1000 )</code>. It is smaller, because it keeps <em>lines</em> over $1,000 and drops a $1,200 order made of three $400 lines. Delete the scratch measure.</li>
+<li>Create Tomás's product average. Format: Currency, 2 decimals.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Average Product Revenue =
+AVERAGEX ( VALUES ( Products[ProductID] ), [Total Revenue] )</code></pre>
+<ol start="18">
+<li>On the whole model all 343 products have sold, so this equals <code>Total Revenue ÷ 343</code>. To see AVERAGEX skip blanks, add a slicer on <code>Stores[StoreName]</code> and pick <strong>Meridian Portland</strong> (S038): only 308 products ever sold there. <code>Average Product Revenue</code> = $787.42 (revenue ÷ 308, blanks skipped), whereas <code>DIVIDE ( [Total Revenue], COUNTROWS ( Products ) )</code> would give $707.07 (÷ 343). Write which definition you used in the measure Description. Clear the slicer.</li>
+<li>Create the dynamic title text. Format stays Text. CONCATENATEX's third argument is the delimiter; the fourth and fifth sort the pieces by revenue descending.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Top 3 Categories =
+CONCATENATEX (
+    TOPN ( 3, VALUES ( Products[Category] ), [Total Revenue] ),
+    Products[Category],
+    ", ",
+    [Total Revenue], DESC
+)</code></pre>
+<ol start="20">
+<li>Put <code>Top 3 Categories</code> on a Card. Then select a visual (the Year table), open <strong>Format visual → General → Title</strong>, click the <strong>fx</strong> button next to <strong>Text</strong>, and choose <code>Top 3 Categories</code> as the title field. Slice by <code>Dates[Year]</code> = 2026 and confirm the order stays the same.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a card reading "Water Sports, Camping, Climbing" and cards reading 12,367 and $19,792,052.45.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> <code>Weighted Avg Discount</code> = <strong>7.2938%</strong> (vs <code>Average Discount</code> <strong>7.2868%</strong>); <code>Orders over $1,000</code> = <strong>12,367</strong>; <code>Revenue of Orders over $1,000</code> = <strong>$19,792,052.45</strong> (39.1% of revenue); <code>Average Product Revenue</code> = <strong>$147,560.41</strong> (all 343 products; for Meridian Portland $787.42); <code>Top 3 Categories</code> = <strong>"Water Sports, Camping, Climbing"</strong>. (Method: Python; weighted = <code>sum(Discount × Quantity × UnitPrice) / sum(Quantity × UnitPrice)</code>; large orders = per-order <code>LineTotal</code> sums &gt; 1000; product average = mean of per-<code>ProductID</code> revenue sums; top 3 = category revenue sums sorted descending.)</p>
+</blockquote>
+<h2 id="part-d-refactor-three-measures-with-varreturn-15-min">Part D: Refactor three measures with VAR/RETURN (≈15 min)</h2>
+<p>Edit each existing measure (select it in the Data pane, change the formula bar, press <strong>Enter</strong>). The result must not change.</p>
+<ol start="21">
+<li>Refactor <code>Margin %</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Margin % =
+VAR Revenue = [Total Revenue]
+VAR Cost = [Total Cost]
+VAR Margin = Revenue - Cost
+RETURN
+    DIVIDE ( Margin, Revenue )</code></pre>
+<ol start="22">
+<li>Refactor <code>Discount %</code> so each step is named and can be inspected:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Discount % =
+VAR DiscountDollars =
+    SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] * Sales[Discount] )
+VAR GrossDollars =
+    SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )
+RETURN
+    DIVIDE ( DiscountDollars, GrossDollars )</code></pre>
+<ol start="23">
+<li>Debug by returning a step: temporarily change the last line to <code>RETURN DiscountDollars</code>. The card now reads $3,982,066.65 (and shows as a percentage until you reformat, which is expected). Change it back to the DIVIDE line.</li>
+<li>Refactor <code>Average Order Value (X)</code> with a table variable:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Average Order Value (X) =
+VAR Orders = VALUES ( Sales[OrderID] )
+RETURN
+    AVERAGEX ( Orders, [Total Revenue] )</code></pre>
+<ol start="25">
+<li>Format all three in the long style: click in the formula bar, then use the <strong>Format DAX</strong> option (right-click the formula bar, or the formatting button at the right end of the formula bar). Compare the output with the snippets file.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> <code>Margin %</code> still reads <strong>46.02%</strong>, <code>Discount %</code> <strong>7.29%</strong>, <code>Average Order Value (X)</code> <strong>$465.64</strong>. Nothing moved; only the readability did.</p>
+</blockquote>
+<h2 id="part-e-the-measure-that-doesnt-respond-10-min">Part E: The measure that "doesn't respond" (≈10 min)</h2>
+<p>Marcus's analyst left this measure in the model. It is supposed to show revenue from physical stores only, but it shows the company total.</p>
+<ol start="26">
+<li>Create it exactly as written and put it on a card:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Store Revenue (wrong) =
+VAR Revenue = [Total Revenue]
+RETURN
+    CALCULATE ( Revenue, Stores[Channel] = "Store" )</code></pre>
+<ol start="27">
+<li>The card reads $50,613,219.96, not $28,727,011.13. Write one or two sentences explaining why before reading on. <em>Model answer:</em> a variable is evaluated once, in the context where it is declared. <code>Revenue</code> was computed on line 2 in the card's unfiltered context, before CALCULATE added <code>Channel = "Store"</code>. CALCULATE then received a constant, and a constant does not respond to filters. There is no error, which is why this bug survives.</li>
+<li>Fix it by passing the measure into CALCULATE (or by declaring the VAR <em>inside</em> CALCULATE). Module 04 already has the correct measure under the name <code>Store Revenue</code>, so do not rename: select <code>Store Revenue</code> in the Data pane, confirm its formula is the one below, then delete <code>Store Revenue (wrong)</code>. (If you rejoined without Module 04, create <code>Store Revenue</code> now.)</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Store Revenue =
+CALCULATE ( [Total Revenue], Stores[Channel] = "Store" )</code></pre>
+<ol start="29">
+<li>Add a slicer on <code>Dates[Year]</code>, select 2025, and confirm <code>Store Revenue</code> = $6,422,348.85 (REFERENCE_NUMBERS, revenue by channel and year).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> <code>Store Revenue (wrong)</code> = <strong>$50,613,219.96</strong>; <code>Store Revenue</code> = <strong>$28,727,011.13</strong> with no filters and <strong>$6,422,348.85</strong> for 2025. (Method: Python, join <code>stores.csv</code> on <code>StoreID</code>, sum <code>LineTotal</code> where <code>Channel = "Store"</code>.)</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L2-M05.pbix</code>.</li>
+<li>What you built: 13 new iterator/DIVIDE measures (Discount Amount, Gross Revenue, Discount %, Average Order Value (X), Median Order Value, Max Order Value, Average Basket Lines, Weighted Avg Discount, Revenue of and count of Orders over $1,000, Average Product Revenue, Top 3 Categories) plus the Module 04 <code>Store Revenue</code> confirmed; three measures refactored with VAR/RETURN; one context bug diagnosed and fixed.</li>
+<li>What's next: Module 06 opens this file and adds time intelligence (Revenue PY, YoY %, YTD, Rolling 12M), every one written with VAR/RETURN.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Revenue per Square Foot</strong> for Marcus. Iterate stores and pick up each store's square footage via context transition; WEB has <code>SquareFeet = 0</code> so it adds nothing to the denominator, and <code>DIVIDE</code> returns blank for the Online region on its own.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue per Square Foot =
+DIVIDE (
+    CALCULATE ( [Total Revenue], Stores[Channel] = "Store" ),
+    SUMX ( VALUES ( Stores[StoreID] ), CALCULATE ( MAX ( Stores[SquareFeet] ) ) )
+)</code></pre>
+<p><em>Answer:</em> overall <strong>$66.88</strong> ($28,727,011.13 ÷ 429,554 sq ft). By <code>Stores[Region]</code>: Central $110.77, Mountain $95.42, West $56.91, East $53.38, Online blank. Meridian Seattle (S001): $150.30. (Method: Python, store-channel revenue by region ÷ sum of <code>SquareFeet</code> by region.) Why <code>SUMX ( VALUES ( Stores[StoreID] ), CALCULATE ( MAX ( ... ) ) )</code> rather than <code>SUM ( Stores[SquareFeet] )</code>? Here they agree because each StoreID has one row; the iterator form is the general pattern when the dimension could have several rows per key.</p>
+<ol start="2">
+<li>
+<p><strong>Revenue from discounted lines</strong>, three ways. Write <code>CALCULATE ( [Total Revenue], Sales[Discount] &gt; 0 )</code> and <code>SUMX ( Sales, IF ( Sales[Discount] &gt; 0, Sales[LineTotal] ) )</code>. Both return <strong>$25,574,280.16</strong> (91,627 lines carry a discount; 77,875 do not). Keep the CALCULATE version and delete the IF version, and say why in the Description. <em>Answer:</em> a boolean filter is applied by the storage engine in one scan; an IF inside the iterator is evaluated per row by the formula engine.</p>
+</li>
+<li>
+<p><strong>Average Order Value by Category.</strong> Drop <code>Average Order Value (X)</code> into a table by <code>Products[Category]</code>. Water Sports reads about <strong>$984.12</strong> and Accessories about <strong>$121.33</strong>. <em>Answer:</em> inside each category cell, <code>VALUES ( Sales[OrderID] )</code> returns only orders containing that category, and <code>[Total Revenue]</code> for each order is the category's share of that order, so this is "average spend on this category per order that contained it", not the average size of those orders. State that definition in the Description.</p>
+</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Sales[LineTotal]</code> inside <code>AVERAGEX ( VALUES ( Sales[OrderID] ), ... )</code> errors "cannot find column"</td>
+<td>The iterated table has only the <code>OrderID</code> column</td>
+<td>Reference a measure (<code>[Total Revenue]</code>) so context transition looks up the order's lines</td>
+</tr>
+<tr>
+<td><code>Average Order Value (X)</code> shows $50,613,219.96</td>
+<td><code>SUM ( Sales[LineTotal] )</code> used without CALCULATE: no context transition</td>
+<td>Use <code>[Total Revenue]</code> or <code>CALCULATE ( SUM ( Sales[LineTotal] ) )</code></td>
+</tr>
+<tr>
+<td><code>Store Revenue</code> ignores the Channel filter</td>
+<td>VAR declared above CALCULATE was snapshotted first</td>
+<td>Pass the measure into CALCULATE, or declare the VAR inside it</td>
+</tr>
+<tr>
+<td><code>Discount %</code> shows 0.07 or 7.29</td>
+<td>Format not set to Percentage, or set to Whole number</td>
+<td><strong>Measure tools → Format → Percentage</strong>, 2 decimals</td>
+</tr>
+<tr>
+<td><code>Top 3 Categories</code> lists categories in the wrong order</td>
+<td>Missing or wrong 4th/5th CONCATENATEX arguments</td>
+<td>Pass <code>[Total Revenue], DESC</code> after the delimiter</td>
+</tr>
+<tr>
+<td>Measure landed in <code>Sales</code> instead of <code>_Measures</code></td>
+<td>Wrong table selected when clicking New measure</td>
+<td>Select the measure, <strong>Measure tools → Home table → _Measures</strong></td>
+</tr>
+<tr>
+<td>Checkpoint values differ slightly</td>
+<td>A slicer or page filter is still active</td>
+<td>Clear slicers; check the Filters pane for the page</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-dax">-- Part A
+Discount Amount =
+SUMX (
+    Sales,
+    Sales[Quantity] * Sales[UnitPrice] * Sales[Discount]
+)
+
+Gross Revenue =
+SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )
+
+Discount % =
+DIVIDE ( [Discount Amount], [Gross Revenue] )
+
+-- Part B
+Average Order Value (X) =
+AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] )
+
+Median Order Value =
+MEDIANX ( VALUES ( Sales[OrderID] ), [Total Revenue] )
+
+Max Order Value =
+MAXX ( VALUES ( Sales[OrderID] ), [Total Revenue] )
+
+Line Count =
+COUNTROWS ( Sales )
+
+Average Basket Lines =
+AVERAGEX ( VALUES ( Sales[OrderID] ), [Line Count] )
+
+-- Part C
+Weighted Avg Discount =
+DIVIDE (
+    SUMX (
+        Sales,
+        Sales[Discount] * Sales[Quantity] * Sales[UnitPrice]
+    ),
+    [Gross Revenue]
+)
+
+Revenue of Orders over $1,000 =
+SUMX (
+    FILTER ( VALUES ( Sales[OrderID] ), [Total Revenue] &gt; 1000 ),
+    [Total Revenue]
+)
+
+Orders over $1,000 =
+COUNTROWS (
+    FILTER ( VALUES ( Sales[OrderID] ), [Total Revenue] &gt; 1000 )
+)
+
+Average Product Revenue =
+AVERAGEX ( VALUES ( Products[ProductID] ), [Total Revenue] )
+
+Top 3 Categories =
+CONCATENATEX (
+    TOPN ( 3, VALUES ( Products[Category] ), [Total Revenue] ),
+    Products[Category],
+    ", ",
+    [Total Revenue], DESC
+)
+
+-- Part D
+Margin % =
+VAR Revenue = [Total Revenue]
+VAR Cost = [Total Cost]
+VAR Margin = Revenue - Cost
+RETURN
+    DIVIDE ( Margin, Revenue )
+
+Discount % =
+VAR DiscountDollars =
+    SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] * Sales[Discount] )
+VAR GrossDollars =
+    SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )
+RETURN
+    DIVIDE ( DiscountDollars, GrossDollars )
+
+Average Order Value (X) =
+VAR Orders = VALUES ( Sales[OrderID] )
+RETURN
+    AVERAGEX ( Orders, [Total Revenue] )
+
+-- Part E
+Store Revenue (wrong) =
+VAR Revenue = [Total Revenue]
+RETURN
+    CALCULATE ( Revenue, Stores[Channel] = "Store" )
+
+-- already exists from Module 04; confirm, do not duplicate
+Store Revenue =
+CALCULATE ( [Total Revenue], Stores[Channel] = "Store" )
+
+-- Stretch
+Revenue per Square Foot =
+DIVIDE (
+    CALCULATE ( [Total Revenue], Stores[Channel] = "Store" ),
+    SUMX ( VALUES ( Stores[StoreID] ), CALCULATE ( MAX ( Stores[SquareFeet] ) ) )
+)
+
+Discounted Lines Revenue =
+CALCULATE ( [Total Revenue], Sales[Discount] &gt; 0 )</code></pre>
+<p>Checkpoint values (all computed in Python/pandas over <code>shared-data/data/L1-core/sales_all.csv</code>, joined to <code>products.csv</code> and <code>stores.csv</code> where a dimension column is used; no filters unless stated):</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Measure</th>
+<th>Expected</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Discount Amount</td>
+<td>$3,982,066.65</td>
+<td>sum(Quantity × UnitPrice × Discount)</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Gross Revenue</td>
+<td>$54,595,408.07</td>
+<td>sum(Quantity × UnitPrice)</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Discount %</td>
+<td>7.29% (7.2938%)</td>
+<td>Discount Amount ÷ Gross Revenue</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Gross Revenue − Total Revenue</td>
+<td>$3,982,188.11</td>
+<td>differs from Discount Amount by $121.46 of per-line cent rounding in LineTotal</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Average Order Value (X)</td>
+<td>$465.64</td>
+<td>mean of per-OrderID LineTotal sums (108,695 orders)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Median Order Value</td>
+<td>$294.98</td>
+<td>median of per-order sums</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Max Order Value</td>
+<td>$7,229.94</td>
+<td>max of per-order sums (SO-168464)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Average Basket Lines</td>
+<td>1.56 (1.5594)</td>
+<td>mean of lines per order</td>
+</tr>
+<tr>
+<td>B</td>
+<td>AOV (X) by year</td>
+<td>2022 $457.58 · 2023 $457.66 · 2024 $457.82 · 2025 $463.63 · 2026 $490.16</td>
+<td>same, grouped by year</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Weighted Avg Discount</td>
+<td>7.2938%</td>
+<td>sum(Discount × Qty × Price) ÷ sum(Qty × Price)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Average Discount</td>
+<td>7.2868%</td>
+<td>mean(Discount) over 169,502 lines</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Weighted vs simple, 2022</td>
+<td>7.43% vs 7.33%</td>
+<td>same, 2022 rows only</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Orders over $1,000</td>
+<td>12,367</td>
+<td>count of per-order sums &gt; 1000</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Revenue of Orders over $1,000</td>
+<td>$19,792,052.45 (39.1%)</td>
+<td>sum of those per-order sums</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Average Product Revenue</td>
+<td>$147,560.41</td>
+<td>mean of per-ProductID sums; all 343 products have sales</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Average Product Revenue, Meridian Portland (S038)</td>
+<td>$787.42</td>
+<td>308 products sold; ÷ 343 would give $707.07</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Top 3 Categories</td>
+<td>Water Sports, Camping, Climbing</td>
+<td>category sums: 19,838,886.94 / 7,476,682.82 / 5,572,667.55</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Margin %</td>
+<td>46.02%</td>
+<td>(50,613,219.96 − 27,320,441.90) ÷ 50,613,219.96</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Store Revenue (wrong)</td>
+<td>$50,613,219.96</td>
+<td>grand total</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Store Revenue</td>
+<td>$28,727,011.13; 2025: $6,422,348.85</td>
+<td>sum LineTotal where Stores.Channel = "Store"</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>Revenue per Square Foot</td>
+<td>$66.88 overall; Central 110.77, Mountain 95.42, West 56.91, East 53.38</td>
+<td>store revenue ÷ sum SquareFeet (429,554)</td>
+</tr>
+<tr>
+<td>Stretch 2</td>
+<td>Discounted Lines Revenue</td>
+<td>$25,574,280.16</td>
+<td>sum LineTotal where Discount &gt; 0 (91,627 lines)</td>
+</tr>
+<tr>
+<td>Stretch 3</td>
+<td>AOV (X) by Category</td>
+<td>Water Sports $984.12; Accessories $121.33</td>
+<td>per-order category revenue, averaged over orders containing the category</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-04-calculate/index.html">← L2 · 04 DAX III — CALCULATE and filter modifiers</a><a class="pn next" href="../module-06-time-intelligence/index.html">L2 · 06 DAX V — time intelligence →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

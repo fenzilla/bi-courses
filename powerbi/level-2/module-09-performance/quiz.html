@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Performance tuning · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li class="current"><a href="index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 09</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-09-performance-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-09-knowledge-check-performance-tuning">Module 09 knowledge check: Performance tuning</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[PL-300]</strong> are written in the style of the PL-300 exam (<em>Model the data: optimize model performance</em>).</p>
+<ol>
+<li>
+<p>Performance Analyzer shows a visual with DAX query 40 ms, Visual display 2,900 ms, Other 300 ms. What should you change first?</p>
+<ul>
+<li>A. The measure's DAX</li>
+<li>B. The visual itself (type, row count, formatting)</li>
+<li>C. The relationships in the model</li>
+<li>D. The Power Query steps</li>
+</ul>
+</li>
+<li>
+<p>True or false: hiding a column in Report view reduces the size of the model in memory.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You have a 10-million-row fact table with a <code>TransactionTimestamp</code> column (date and time to the second). The model is too large. Which change reduces the model size the most while preserving the ability to analyse by date and by hour?</p>
+<ul>
+<li>A. Change the column's data type to Text</li>
+<li>B. Split the column into a Date column and a Time column, then remove the original</li>
+<li>C. Create a calculated column that extracts the hour</li>
+<li>D. Enable Auto date/time</li>
+</ul>
+</li>
+<li>
+<p>Which Meridian column is the most expensive to store in VertiPaq, and why?</p>
+<ul>
+<li>A. <code>Sales[LineTotal]</code>, because decimals cannot be compressed</li>
+<li>B. <code>Sales[OrderLineID]</code>, because every row has a distinct text value</li>
+<li>C. <code>Sales[Discount]</code>, because it is a fraction</li>
+<li>D. <code>Stores[StoreName]</code>, because text is always expensive</li>
+</ul>
+</li>
+<li>
+<p>In DAX Studio, Server Timings shows Total 2,400 ms, FE 2,100 ms, SE 300 ms, SE queries 345. What does this profile indicate?</p>
+<ul>
+<li>A. The storage engine is the bottleneck; add more columns to the model</li>
+<li>B. The formula engine is doing most of the work, probably in a loop; rewrite the measure</li>
+<li>C. The cache was warm; results are unreliable</li>
+<li>D. The model has too few relationships</li>
+</ul>
+</li>
+<li>
+<p>True or false: <code>CALCULATE ( [Total Revenue], Sales[Discount] &gt; 0 )</code> and <code>SUMX ( Sales, IF ( Sales[Discount] &gt; 0, Sales[LineTotal], 0 ) )</code> return the same value, but only the second one produces a CallbackDataID in the storage engine query.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> A report page has 24 visuals and users report that every slicer change takes several seconds. Without changing the model, which two actions most directly reduce the number of queries per interaction? (Choose the best pair.)</p>
+<ul>
+<li>A. Add an Apply all slicers button and reduce the number of visuals</li>
+<li>B. Enable bidirectional cross-filtering and add bookmarks</li>
+<li>C. Convert all measures to calculated columns and add a tooltip page</li>
+<li>D. Switch the model to DirectQuery and enable Auto date/time</li>
+</ul>
+</li>
+<li>
+<p>Why does <code>MAXX ( VALUES ( Products[ProductID] ), [Total Revenue] )</code> outperform <code>MAXX ( Products, SUMX ( FILTER ( Sales, Sales[ProductID] = Products[ProductID] ), Sales[LineTotal] ) )</code>?</p>
+<ul>
+<li>A. VALUES returns fewer products</li>
+<li>B. The measure reference triggers context transition, so the storage engine answers all products in one grouped scan instead of scanning Sales once per product</li>
+<li>C. MAXX is faster than SUMX</li>
+<li>D. It does not; they perform identically</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Lena asks for <code>Average Order Value</code>. A colleague wrote <code>AVERAGEX ( Sales, CALCULATE ( SUM ( Sales[LineTotal] ), ALLEXCEPT ( Sales, Sales[OrderID] ) ) )</code>, which runs slowly and returns $590.85. The reference value is $465.64. What is wrong, and what should the measure be? (2–3 sentences)</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> Which setting creates hidden date tables for every date column in the model and should normally be disabled when a dedicated date table exists?</p>
+<ul>
+<li>A. Mark as date table</li>
+<li>B. Auto date/time</li>
+<li>C. Time intelligence</li>
+<li>D. Query reduction</li>
+</ul>
+</li>
+<li>
+<p>What does VertiPaq Analyzer's <strong>Dictionary</strong> size for a column tell you?</p>
+<ul>
+<li>A. The number of rows in the table</li>
+<li>B. The memory used by the list of distinct values for a dictionary-encoded column; large dictionaries mean high cardinality</li>
+<li>C. The time taken to refresh the column</li>
+<li>D. The number of relationships using the column</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> <strong>Scenario.</strong> Sam reports that the nightly refresh of the Meridian model has grown from 4 to 25 minutes, while report pages still respond quickly. Which of the following should you investigate first, and which Level 3 feature ultimately addresses it? (2–3 sentences)</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>Visual display dominates; the query is fast. This is the render clock: fix the visual, not the DAX or the model.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>False</td>
+<td>Hidden columns are still loaded and compressed. Only removing the column in Power Query shrinks the model.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td>A timestamp to the second is near-unique; a Date column has a few thousand values and a Time column at most 86,400 (1,440 at minute grain). Both compress well. Text makes it worse; a calculated column adds size; Auto date/time adds hidden tables.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B</td>
+<td>OrderLineID has 169,502 distinct text values, one per row: a huge dictionary and no runs. LineTotal has only 1,997 distinct values and Discount 7.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>B</td>
+<td>High FE share and hundreds of SE queries mean the formula engine is driving per-item work. Restructure the measure so the SE can filter and aggregate in one scan.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>True</td>
+<td>Both return $25,574,280.16. The IF inside SUMX cannot be evaluated by the SE, so it calls back to the FE per row (CallbackDataID), and the result is not cached. The boolean filter becomes a WHERE clause.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A</td>
+<td>Each visual is one query per interaction; fewer visuals means fewer queries, and an Apply button turns several slicer changes into one round of queries. The other pairs add work or change the model.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>B</td>
+<td><code>[Total Revenue]</code> contains an implicit CALCULATE; context transition filters Sales to the current product and the SE returns all 343 sums from one GROUP BY scan. The nested FILTER version scans Sales once per product and materialises rows for the FE.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>—</td>
+<td>Model answer: the measure iterates <code>Sales</code> (169,502 lines) and averages each line's order total, so multi-line orders are over-weighted; the correct denominator is orders, not lines. Use <code>AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] )</code> (Module 05's <code>Average Order Value (X)</code>), which iterates the 108,695 distinct orders, uses context transition and returns $465.64; Level 1's <code>DIVIDE ( [Total Revenue], [Order Count] )</code> is equally correct. It is also faster because the SE answers it with one grouped scan.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>B</td>
+<td>Auto date/time builds a hidden <code>LocalDateTable_</code> for every date column. With a marked Dates table it only adds size. Turn it off under Options → Current file → Data Load.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B</td>
+<td>Dictionary-encoded columns store distinct values once; the dictionary size grows with cardinality. It is the first number to read when hunting for the biggest columns.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>—</td>
+<td>Model answer: this is the refresh clock, not query or render. Investigate Power Query first: query folding (does the source do the work?), unnecessary columns, and whether the whole 169,502-row (or growing) fact is reloaded every night. Incremental refresh, built on the RangeStart/RangeEnd parameters from Module 2 and taught in Level 3, refreshes only recent partitions and addresses it. Large semantic model format helps capacity limits but not refresh time by itself.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-08-visual-calcs-advanced-visuals/index.html">← L2 · 08 Visual calculations and advanced visuals</a><a class="pn next" href="../module-10-security/index.html">L2 · 10 Security →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

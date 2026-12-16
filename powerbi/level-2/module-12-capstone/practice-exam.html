@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice exam: Level 2 capstone — Meridian Executive Analytics · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li class="current"><a href="index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 12</a> / Practice exam</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="project-brief.html">Project brief</a><a href="rubric.html">Rubric</a><a href="solution-walkthrough.html">Solution walkthrough</a><a href="practice-exam.html" class="on">Practice exam</a><a href="module-12-capstone-slides.pptx" download>Slides ⬇</a></nav><h1 id="pl-300-practice-exam-30-questions">PL-300 practice exam: 30 questions</h1>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 12 (capstone)<br />
+<strong>Time:</strong> 60 minutes (the real exam gives about 100 minutes for 40–60 questions; this set is shorter but the same density)<br />
+<strong>Format:</strong> 30 questions. Single answer unless marked <strong>Multi-select</strong> (choose all that apply; no partial credit) or <strong>Ordering</strong> (put the steps in order; the real exam presents this as drag-and-drop). Questions 29 and 30 are <strong>case-study</strong> questions based on the Meridian model you built in this capstone. Each question is tagged with its PL-300 skill domain:</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Domain</th>
+<th>Weight on the real exam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>[Prepare]</strong></td>
+<td>Prepare the data</td>
+<td>25–30%</td>
+</tr>
+<tr>
+<td><strong>[Model]</strong></td>
+<td>Model the data</td>
+<td>25–30%</td>
+</tr>
+<tr>
+<td><strong>[Visualize]</strong></td>
+<td>Visualize and analyze the data</td>
+<td>25–30%</td>
+</tr>
+<tr>
+<td><strong>[Manage]</strong></td>
+<td>Manage and secure Power BI</td>
+<td>15–20%</td>
+</tr>
+</tbody>
+</table>
+<p>This set has 8 / 8 / 8 / 6. Passing is 700 of 1,000 on the real exam, which is roughly 70%; aim for 21 of 30 here, then read every explanation, including the ones you got right. Microsoft revises the skills outline a few times a year; check the current <em>study guide for Exam PL-300</em> on Microsoft Learn before you book.</p>
+<hr />
+<h2 id="questions">Questions</h2>
+<p><strong>1. [Prepare]</strong> You connect Power Query to the SQLite database <code>meridian.db</code> through ODBC and apply these steps to the Sales table: filter rows to Year 2025, remove three columns, then add a custom column with <code>Text.Proper([PromoCode])</code>. Which statement is true?</p>
+<p>A. All three steps fold to the source.<br />
+B. The filter and column removal fold; the custom column does not, so everything from that step on runs in the mashup engine.<br />
+C. Nothing folds because ODBC never supports query folding.<br />
+D. The custom column folds but the filter does not.</p>
+<p><strong>2. [Prepare]</strong> A folder of 58 monthly CSV files combines correctly except one file whose Amount column contains values like <code>$1,234.56</code>. After the combine, the Amount column shows errors for that file's rows. What is the most robust fix?</p>
+<p>A. Delete the offending file from the folder.<br />
+B. In the <em>Transform Sample File</em> query, replace <code>$</code> and <code>,</code> with nothing before changing the type to Decimal Number.<br />
+C. Change the Amount column type to Text in the combined query.<br />
+D. Enable <em>Fast combine</em> in Options.</p>
+<p><strong>3. [Prepare] Multi-select.</strong> Which of the following are valid reasons to use a Power BI dataflow instead of a query inside a single semantic model? Choose all that apply.</p>
+<p>A. Several semantic models need the same cleaned Products table.<br />
+B. You want the transformation logic reused by analysts who do not have access to the source credentials.<br />
+C. You need to write DAX measures in the transformation layer.<br />
+D. You want to apply row-level security to the transformed data.</p>
+<p><strong>4. [Prepare]</strong> In Power Query, a step uses <code>try Date.FromText([OrderDate]) otherwise null</code>. What does this achieve?</p>
+<p>A. It converts every value and stops the refresh if one fails.<br />
+B. It converts values that parse as dates and returns null for those that do not, so the refresh succeeds.<br />
+C. It removes rows whose date cannot be parsed.<br />
+D. It converts text to the locale's default date format.</p>
+<p><strong>5. [Prepare]</strong> You are preparing <code>inventory_snapshots.csv</code> (147,320 rows) for import. Which action reduces the model size the most without losing any analytical capability needed for a closing-balance measure?</p>
+<p>A. Remove the ReorderPoint column.<br />
+B. Change SnapshotDate from Date/Time to Date.<br />
+C. Split the table by year into separate queries.<br />
+D. Set the UnitsOnHand column to Text.</p>
+<p><strong>6. [Prepare]</strong> A query against a SQL source has these steps: Source → Navigation → Filtered Rows → Added Index → Removed Columns → Merged Queries. Where does folding break?</p>
+<p>A. Filtered Rows<br />
+B. Added Index<br />
+C. Removed Columns<br />
+D. Merged Queries</p>
+<p><strong>7. [Prepare]</strong> You create parameters <code>RangeStart</code> and <code>RangeEnd</code> and filter Sales[OrderDate] between them. What must be true for this to enable incremental refresh after publishing?</p>
+<p>A. The parameters must be of type Text.<br />
+B. The parameters must be of type Date/Time and the filter must be applied in Power Query, not DAX.<br />
+C. The source must be a CSV folder.<br />
+D. Incremental refresh is configured in the Service, not in Desktop.</p>
+<p><strong>8. [Prepare]</strong> Query Diagnostics shows that a merge of Customers (24,000 rows) with a 5,000-row extract takes 40 seconds and does not fold. Which change is most likely to speed it up?</p>
+<p>A. Wrap the smaller table in <code>Table.Buffer</code> before the merge.<br />
+B. Convert the join kind to Full Outer.<br />
+C. Add an index column to both tables first.<br />
+D. Disable load on the Customers query.</p>
+<p><strong>9. [Model]</strong> Targets exist at store × category × month; Products is at product grain. You need a Category slicer to filter both Sales (through Products) and Targets. Which design follows star-schema guidance?</p>
+<p>A. A many-to-many relationship between Targets[Category] and Products[Category].<br />
+B. A Category dimension table related one-to-many to both Products and Targets, single direction.<br />
+C. A bidirectional relationship between Products and Targets.<br />
+D. Merge Targets into Sales in Power Query.</p>
+<p><strong>10. [Model]</strong> A measure <code>Revenue by Ship Date</code> must use the inactive relationship Sales[ShipDate] → Dates[Date]. Which DAX is correct?</p>
+<p>A. <code>CALCULATE ( [Total Revenue], CROSSFILTER ( Sales[ShipDate], Dates[Date], BOTH ) )</code><br />
+B. <code>CALCULATE ( [Total Revenue], USERELATIONSHIP ( Sales[ShipDate], Dates[Date] ) )</code><br />
+C. <code>CALCULATE ( [Total Revenue], TREATAS ( VALUES ( Sales[ShipDate] ), Dates[Date] ) )</code><br />
+D. <code>SUMX ( Sales, RELATED ( Dates[Date] ) )</code></p>
+<p><strong>11. [Model]</strong> The measure <code>SUM ( Inventory[UnitsOnHand] )</code> returns 9,892,629 for the whole period, which is wrong. Which measure returns the closing balance for whatever period is selected?</p>
+<p>A. <code>AVERAGE ( Inventory[UnitsOnHand] )</code><br />
+B. <code>CALCULATE ( SUM ( Inventory[UnitsOnHand] ), LASTDATE ( Dates[Date] ) )</code><br />
+C. <code>LASTNONBLANKVALUE ( Dates[Date], SUM ( Inventory[UnitsOnHand] ) )</code><br />
+D. <code>MAX ( Inventory[UnitsOnHand] )</code></p>
+<p><strong>12. [Model]</strong> A category bar chart has the measure <code>DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALL ( Products ) ) )</code>. A Region slicer is set to West. What does the measure show for Water Sports?</p>
+<p>A. Water Sports' share of all-region revenue.<br />
+B. Water Sports' share of West revenue.<br />
+C. 100%.<br />
+D. An error, because ALL removes the Region filter too.</p>
+<p><strong>13. [Model] Ordering.</strong> Put these steps in the order Power BI evaluates them when a card shows <code>Revenue YTD = TOTALYTD ( [Total Revenue], Dates[Date] )</code> with a slicer on Dates[Year] = 2025 and a page filter on Products[Category] = "Camping".</p>
+<ol>
+<li>Apply the year slicer and the page filter to the filter context.</li>
+<li>Replace the date filter with all dates from 1 January 2025 to the last date in the current filter context.</li>
+<li>Sum Sales[LineTotal] over the rows that survive the filters.</li>
+<li>Propagate the Dates and Products filters to Sales through the relationships.</li>
+</ol>
+<p>A. 1, 2, 4, 3<br />
+B. 2, 1, 4, 3<br />
+C. 1, 4, 2, 3<br />
+D. 4, 1, 2, 3</p>
+<p><strong>14. [Model]</strong> You replace fifteen time-intelligence measures with a calculation group. A matrix shows Total Revenue with the items Current, PY and YoY %. YoY % displays as currency. What fixes it?</p>
+<p>A. Change the Total Revenue measure's format to Percent.<br />
+B. Add a format string expression <code>"0.0%"</code> to the YoY % calculation item.<br />
+C. Set the matrix's value format to Percent.<br />
+D. Calculation groups cannot change formats; create a separate measure.</p>
+<p><strong>15. [Model]</strong> Which measure returns the average order value, where an order has several lines?</p>
+<p>A. <code>AVERAGE ( Sales[LineTotal] )</code><br />
+B. <code>DIVIDE ( SUM ( Sales[LineTotal] ), COUNTROWS ( Sales ) )</code><br />
+C. <code>AVERAGEX ( VALUES ( Sales[OrderID] ), CALCULATE ( SUM ( Sales[LineTotal] ) ) )</code><br />
+D. <code>AVERAGEX ( Sales, Sales[LineTotal] )</code></p>
+<p><strong>16. [Model] Multi-select.</strong> DAX Studio's VertiPaq Analyzer shows Sales[OrderLineID] (text, 169,502 distinct) as the largest column. The <code>Was Returned</code> column uses LOOKUPVALUE on it to match Returns[OrderLineID]. Which actions reduce model size without breaking that flag? Choose all that apply.</p>
+<p>A. Remove Sales[OrderLineID] and match Returns to Sales on OrderID instead.<br />
+B. Keep the column but hide it.<br />
+C. Split Sales[OrderDate] (Date/Time) into a Date column only.<br />
+D. Remove any column not used in a relationship, measure or visual, such as Sales[UnitPrice] if Discount Amount is not needed.</p>
+<p><strong>17. [Visualize]</strong> Marcus wants a single visual that lets him break Total Refunds down by Category, then Subcategory, then Reason, choosing the path himself. Which visual?</p>
+<p>A. Decomposition tree<br />
+B. Key influencers<br />
+C. Matrix with drill-down<br />
+D. Treemap</p>
+<p><strong>18. [Visualize]</strong> A line chart of monthly revenue should show a running total within each year without a new DAX measure. What do you use?</p>
+<p>A. A quick measure<br />
+B. A visual calculation <code>RUNNINGSUM ( [Total Revenue] )</code><br />
+C. The Analytics pane trend line<br />
+D. A calculated column on Dates</p>
+<p><strong>19. [Visualize]</strong> You need one slicer that lets the viewer switch a bar chart between Revenue, Net Revenue, Gross Margin and Units Sold. Which feature?</p>
+<p>A. Bookmarks for each measure<br />
+B. A field parameter<br />
+C. A what-if parameter<br />
+D. Sync slicers</p>
+<p><strong>20. [Visualize]</strong> Which Analytics-pane feature is available only on a line chart with a date or numeric axis and shows a shaded expected range with points flagged outside it?</p>
+<p>A. Forecast<br />
+B. Anomaly detection<br />
+C. Error bars<br />
+D. Average line</p>
+<p><strong>21. [Visualize]</strong> A report page is slow. Performance Analyzer shows one table visual with <em>DAX query</em> 3,800 ms and <em>Visual display</em> 200 ms. What should you do first?</p>
+<p>A. Reduce the number of rows the table shows.<br />
+B. Open the DAX query and optimise the measure, for example by replacing <code>FILTER ( Sales, ... )</code> with a boolean filter.<br />
+C. Change the table to a matrix.<br />
+D. Turn off the visual's shadow and border.</p>
+<p><strong>22. [Visualize] Multi-select.</strong> Which changes improve the accessibility of a report? Choose all that apply.</p>
+<p>A. Add alt text that states the insight to every visual.<br />
+B. Rely on red and green alone to show above and below target.<br />
+C. Set a logical tab order in the Selection pane.<br />
+D. Ensure text contrast of at least 4.5:1.</p>
+<p><strong>23. [Visualize]</strong> A user asks "what influences a sales line to be returned?" and your Sales table has a true/false column Was Returned. Which visual answers this directly?</p>
+<p>A. Key influencers<br />
+B. Scatter chart with clustering<br />
+C. Smart narrative<br />
+D. Q&amp;A</p>
+<p><strong>24. [Visualize]</strong> Which statement about visual calculations is correct?</p>
+<p>A. They are stored in the semantic model and can be reused across reports.<br />
+B. They operate on the data already in the visual, so they cannot see rows the visual does not display.<br />
+C. They require a marked date table.<br />
+D. They can be referenced from DAX measures.</p>
+<p><strong>25. [Manage]</strong> Row-level security filters Stores to the viewer's region through <code>USERPRINCIPALNAME ()</code>. A regional manager who is a <strong>Member</strong> of the workspace reports seeing every region's data. Why?</p>
+<p>A. The RLS expression is wrong.<br />
+B. Workspace Admins, Members and Contributors are not subject to RLS; the manager must be a Viewer (or access through an app).<br />
+C. RLS only works on DirectQuery models.<br />
+D. <code>USERPRINCIPALNAME ()</code> returns the display name, not the email.</p>
+<p><strong>26. [Manage]</strong> You test a dynamic role in Desktop with <strong>View as</strong> and type a regional manager's email in <em>Other user</em>. All visuals go blank. What is the most likely cause?</p>
+<p>A. The email is not in the Security table, or the Security table was loaded with a different letter case.<br />
+B. View as does not support dynamic roles.<br />
+C. The report must be published first.<br />
+D. The Dates table is not marked.</p>
+<p><strong>27. [Manage]</strong> A deployment pipeline has Development, Test and Production. The semantic model uses a parameter <code>DataFolder</code>. How do you make Test read from the Test data path without editing the model?</p>
+<p>A. Edit the parameter in Desktop and republish to Test.<br />
+B. Create a deployment rule on the Test stage for the <code>DataFolder</code> parameter.<br />
+C. Use a different gateway for Test.<br />
+D. Deployment pipelines cannot change parameters.</p>
+<p><strong>28. [Manage]</strong> Which endorsement tells report builders that a semantic model has been reviewed and approved by a designated authority, and who can apply it?</p>
+<p>A. Promoted; any workspace Member.<br />
+B. Certified; only users the tenant admin has authorised.<br />
+C. Featured; the model owner.<br />
+D. Sensitivity label; the data owner.</p>
+<p><strong>29. [Model] Case study: Meridian.</strong> Lena's Sales vs target page shows 2026 attainment as 81.17% because Targets contains November and December 2026 and Sales ends on 31 October 2026. She wants attainment against targets to date only, and the 2022–2025 figures must not change. Which measure meets both requirements?</p>
+<p>A. <code>DIVIDE ( [Total Revenue], CALCULATE ( [Target Revenue], Dates[Date] &lt;= TODAY () ) )</code><br />
+B. <code>DIVIDE ( [Total Revenue], CALCULATE ( [Target Revenue], KEEPFILTERS ( Dates[Date] &lt;= CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS () ) ) ) )</code><br />
+C. <code>DIVIDE ( [Total Revenue], CALCULATE ( [Target Revenue], REMOVEFILTERS ( Dates ) ) )</code><br />
+D. <code>DIVIDE ( [Total Revenue], [Target Revenue] ) * 12 / 10</code></p>
+<p><strong>30. [Manage] Case study: Meridian.</strong> The <code>Security Region Access</code> table has seven rows: five regional managers with a region, and Marcus and Dana with the value <code>All</code>. You create one dynamic role with the Stores filter <code>Stores[Region] IN CALCULATETABLE ( VALUES ( 'Security Region Access'[Region] ), 'Security Region Access'[Email] = USERPRINCIPALNAME () )</code>. In <strong>View as</strong> with Dana's email, every visual is blank. Which two changes would each fix this? <strong>Multi-select.</strong></p>
+<p>A. Add <code>|| "All" IN CALCULATETABLE ( VALUES ( 'Security Region Access'[Region] ), 'Security Region Access'[Email] = USERPRINCIPALNAME () )</code> to the filter.<br />
+B. Create a second role <em>Executive</em> whose filter is <code>CALCULATE ( COUNTROWS ( 'Security Region Access' ), 'Security Region Access'[Email] = USERPRINCIPALNAME (), 'Security Region Access'[Region] = "All" ) &gt; 0</code>, and assign Dana to it.<br />
+C. Change Dana's Security row to list all five regions on separate rows.<br />
+D. Make the Security → Stores relationship bidirectional.</p>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Domain</th>
+<th>Answer</th>
+<th>#</th>
+<th>Domain</th>
+<th>Answer</th>
+<th>#</th>
+<th>Domain</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Prepare</td>
+<td>B</td>
+<td>11</td>
+<td>Model</td>
+<td>C</td>
+<td>21</td>
+<td>Visualize</td>
+<td>B</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Prepare</td>
+<td>B</td>
+<td>12</td>
+<td>Model</td>
+<td>B</td>
+<td>22</td>
+<td>Visualize</td>
+<td>A, C, D</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Prepare</td>
+<td>A, B</td>
+<td>13</td>
+<td>Model</td>
+<td>A</td>
+<td>23</td>
+<td>Visualize</td>
+<td>A</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Prepare</td>
+<td>B</td>
+<td>14</td>
+<td>Model</td>
+<td>B</td>
+<td>24</td>
+<td>Visualize</td>
+<td>B</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Prepare</td>
+<td>B</td>
+<td>15</td>
+<td>Model</td>
+<td>C</td>
+<td>25</td>
+<td>Manage</td>
+<td>B</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Prepare</td>
+<td>B</td>
+<td>16</td>
+<td>Model</td>
+<td>C, D</td>
+<td>26</td>
+<td>Manage</td>
+<td>A</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Prepare</td>
+<td>B</td>
+<td>17</td>
+<td>Visualize</td>
+<td>A</td>
+<td>27</td>
+<td>Manage</td>
+<td>B</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Prepare</td>
+<td>A</td>
+<td>18</td>
+<td>Visualize</td>
+<td>B</td>
+<td>28</td>
+<td>Manage</td>
+<td>B</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Model</td>
+<td>B</td>
+<td>19</td>
+<td>Visualize</td>
+<td>B</td>
+<td>29</td>
+<td>Model</td>
+<td>B</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Model</td>
+<td>B</td>
+<td>20</td>
+<td>Visualize</td>
+<td>B</td>
+<td>30</td>
+<td>Manage</td>
+<td>A, B, C</td>
+</tr>
+</tbody>
+</table>
+</details><h2 id="explanations">Explanations</h2>
+<p><strong>1 (B).</strong> Filters and column removals translate to SQL <code>WHERE</code> and a shorter <code>SELECT</code>, so they fold. <code>Text.Proper</code> has no SQL equivalent through the generic ODBC connector, so folding stops there and the mashup engine processes that step and every later one locally. The folding indicators in the Applied Steps pane show exactly where this happens. ODBC does support folding for the steps the driver can translate, so C is wrong.</p>
+<p><strong>2 (B).</strong> The combine pattern runs a <em>Transform Sample File</em> function against every file. Cleaning the text (remove <code>$</code> and <code>,</code>) before the type change inside that function fixes the odd file and is harmless for the clean ones, and the combined query never sees errors. Deleting the file loses data; changing the type to Text breaks every measure; <em>Fast combine</em> is about privacy levels, not parsing.</p>
+<p><strong>3 (A, B).</strong> Dataflows exist to prepare data once in the Service and reuse it across semantic models, and they let the credential sit with the dataflow owner. They hold tables, not DAX measures, and they do not carry RLS; security is applied in the semantic model.</p>
+<p><strong>4 (B).</strong> <code>try ... otherwise</code> is M's error handling: the expression is attempted and, if it errors, the <code>otherwise</code> value is returned instead. The refresh continues with nulls where parsing failed, which you can then audit with a filter on null. It does not remove rows or stop the refresh.</p>
+<p><strong>5 (B).</strong> VertiPaq compresses by dictionary and run length; a Date/Time column has far more distinct values than a Date column, and month-end snapshots carry no time component anyway. ReorderPoint is needed for the reorder measure; splitting the table or converting numbers to text does not reduce size and breaks aggregation.</p>
+<p><strong>6 (B).</strong> Adding an index column requires a row order that SQL does not guarantee, so Power Query cannot translate it and folding breaks there. Filtering, removing columns and (usually) merging two queries from the same source all fold, but once the index step is in place, every later step runs locally.</p>
+<p><strong>7 (B).</strong> Incremental refresh needs <code>RangeStart</code> and <code>RangeEnd</code> as Date/Time parameters applied as a filter in Power Query, so the Service can partition the data. The policy itself is configured in Desktop (right-click the table → Incremental refresh) and takes effect after publishing. CSV folders are a poor fit because the whole folder is re-read, but the question asks what must be true.</p>
+<p><strong>8 (A).</strong> When a merge cannot fold, the engine may re-evaluate the smaller table for every row of the larger one. <code>Table.Buffer</code> loads it into memory once. Join kind and index columns do not help; disabling load changes what reaches the model, not how the merge runs.</p>
+<p><strong>9 (B).</strong> A conformed Category dimension above both Products and Targets keeps every relationship one-to-many and single direction. Native many-to-many and bidirectional filtering both create ambiguity and performance risk; merging Targets into Sales mixes grains and double-counts.</p>
+<p><strong>10 (B).</strong> <code>USERELATIONSHIP</code> activates an inactive relationship for the duration of the CALCULATE. <code>CROSSFILTER</code> changes direction, not activity; <code>TREATAS</code> creates a virtual relationship that ignores the physical one; <code>RELATED</code> follows only active relationships.</p>
+<p><strong>11 (C).</strong> <code>LASTNONBLANKVALUE</code> evaluates the expression on the last date in the current filter context that has a value, so a Year = 2026 selection returns the 31 October snapshot even though Dates runs to December. <code>LASTDATE ( Dates[Date] )</code> picks 31 December 2026, where there is no snapshot, and returns blank. AVERAGE and MAX are not closing balances.</p>
+<p><strong>12 (B).</strong> <code>ALL ( Products )</code> removes only the Products filters, so the denominator keeps the Region = West filter. Water Sports' West revenue divided by all West revenue is West's category share. To get the all-region share you would also remove filters on Stores.</p>
+<p><strong>13 (A).</strong> The slicer and page filter define the initial filter context. <code>TOTALYTD</code> then replaces the Dates filter with the year-to-date range ending at the last date in that context. Both filters propagate to Sales through the relationships, and the aggregation runs over the surviving rows. Filter modification happens before propagation and aggregation.</p>
+<p><strong>14 (B).</strong> Calculation items carry an optional format string expression. Setting <code>"0.0%"</code> on YoY % formats that item as a percentage while Current and PY inherit the measure's currency format. Changing the measure or the visual would mis-format the other items.</p>
+<p><strong>15 (C).</strong> An order is identified by OrderID; <code>VALUES ( Sales[OrderID] )</code> lists orders, <code>CALCULATE ( SUM ... )</code> totals each order through context transition, and <code>AVERAGEX</code> averages those totals. A and D average lines; B divides by lines, not orders. Meridian's figure is $465.64 per order versus $298.60 per line.</p>
+<p><strong>16 (C, D).</strong> Splitting a Date/Time into Date and removing unused columns both shrink the model and leave the key intact. Matching on OrderID would be ambiguous (orders have several lines) and would flag the wrong lines as returned. Hiding a column changes nothing about storage. (Module 9's other option, computing the flag in Power Query and then dropping Sales[OrderLineID], is also valid but is not among the choices.)</p>
+<p><strong>17 (A).</strong> The decomposition tree lets the viewer pick the next field at each level and shows the contribution of each member, which is exactly "break it down my way". Key influencers explains a target variable; a matrix drills along a fixed hierarchy; a treemap has no interactive path.</p>
+<p><strong>18 (B).</strong> Visual calculations are DAX expressions defined on the visual's own result (Home → New visual calculation). <code>RUNNINGSUM</code> accumulates along the axis, and by default resets with the outer grouping (year). A quick measure would add a model measure; a trend line is a regression, not a running total.</p>
+<p><strong>19 (B).</strong> A field parameter (Modeling → New parameter → Fields) creates a table of measure references; a slicer on it swaps which measure the visual shows. Bookmarks are clumsy for this, a what-if parameter produces numbers, and sync slicers coordinates slicers across pages.</p>
+<p><strong>20 (B).</strong> Anomaly detection (Analytics pane on a line chart with a continuous axis) draws an expected range and marks anomalies, with explanations in a side pane. Forecast projects forward; error bars and average lines do not flag points.</p>
+<p><strong>21 (B).</strong> Performance Analyzer separates the DAX query from rendering. With 3,800 ms in the query and 200 ms in display, the measure or model is the bottleneck. Copy the query to DAX Studio, look at the server timings, and fix the DAX pattern. Cosmetic changes and swapping visual types do not touch the query.</p>
+<p><strong>22 (A, C, D).</strong> Alt text, tab order and sufficient contrast are the standard accessibility checks in Power BI. Using colour alone to carry meaning excludes colour-blind viewers; add labels, icons or data labels.</p>
+<p><strong>23 (A).</strong> Key influencers takes a categorical or binary target (Was Returned = True) and ranks the factors that increase its likelihood, with the strength of each. Clustering groups points, smart narrative summarises, Q&amp;A answers typed questions.</p>
+<p><strong>24 (B).</strong> Visual calculations run on the visual's query result (its "visual matrix"), so they see only the rows and columns present in the visual, which is what makes them simple and fast. They live in the report, not the model, cannot be referenced by measures, and do not require a date table.</p>
+<p><strong>25 (B).</strong> RLS applies to users with Viewer permission or app access. Admins, Members and Contributors have edit rights on the workspace and bypass RLS. The fix is a role change in the workspace, not in DAX.</p>
+<p><strong>26 (A).</strong> A dynamic role resolves <code>USERPRINCIPALNAME ()</code> to the typed email and looks it up in the <code>Security Region Access</code> table; no matching row means no regions, hence blank visuals. Case differences from a case-sensitive source or a stray space produce the same effect. View as supports dynamic roles and does not need publishing.</p>
+<p><strong>27 (B).</strong> Deployment rules (set on the Test or Production stage under Deployment settings) override parameter values and data source connections per stage, so the same model artefact reads the right data in each environment without manual edits.</p>
+<p><strong>28 (B).</strong> Certification is the stronger endorsement and is restricted to users or groups the Power BI admin has authorised in the tenant settings; Promoted can be applied by anyone with write permission. Featured applies to dashboards and reports in the home page, and sensitivity labels are about data protection, not quality.</p>
+<p><strong>29 (B).</strong> <code>REMOVEFILTERS ()</code> inside the inner CALCULATE finds the last sales date across the whole model (2026-10-31) regardless of the visual's year, and <code>KEEPFILTERS</code> intersects "target months on or before that date" with the period already in context. For 2022–2025 every target month qualifies, so nothing changes; for 2026 only January–October targets remain, giving 94.03%. <code>TODAY ()</code> depends on when the report is viewed; removing the Dates filter breaks every year; multiplying by 12/10 is arithmetic, not analysis, and ignores seasonality.</p>
+<p><strong>30 (A, B, C).</strong> The original filter only matches Stores rows whose region equals a <code>Security Region Access</code> value, and no store has region "All". Adding an <code>||</code> clause that returns TRUE when the user's Security rows include "All" (A), a separate Executive role that is TRUE for "All" users (B, roles are unioned in the Service), or expanding Dana's row into one row per region (C) each make every store pass. <code>Security Region Access</code> is deliberately unrelated to Stores and the filter reads it with <code>CALCULATETABLE</code>; making a relationship bidirectional would not help and is against the capstone's model rules.</p>
+<hr />
+<h2 id="scoring-and-what-to-do-next">Scoring and what to do next</h2>
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26–30</td>
+<td>Book the exam. Re-read the explanations for anything you guessed.</td>
+</tr>
+<tr>
+<td>21–25</td>
+<td>Passing range. Find the domain with the most misses and redo that module's lab and quiz before booking.</td>
+</tr>
+<tr>
+<td>15–20</td>
+<td>Two to three weeks of study. Use the study plan in the deck: one domain per week with the Microsoft Learn PL-300 learning path and the corresponding Level 1–2 modules.</td>
+</tr>
+<tr>
+<td>Below 15</td>
+<td>Rebuild the Level 2 model from the starter without the lab steps, then retake this set.</td>
+</tr>
+</tbody>
+</table>
+<p>Count your misses by tag. Prepare questions map to Level 1 Modules 2–4 and Level 2 Module 2; Model to Level 1 Modules 5–7 and Level 2 Modules 1, 3–7, 9; Visualize to Level 1 Modules 8–10 and Level 2 Module 8; Manage to Level 1 Module 11 and Level 2 Modules 10–11.</p><nav class="prevnext"><a class="pn prev" href="../module-11-deployment-lifecycle/index.html">← L2 · 11 Deployment and lifecycle management</a><a class="pn next" href="../../level-3/module-01-enterprise-architecture/index.html">L3 · 01 Enterprise architecture and composite models →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

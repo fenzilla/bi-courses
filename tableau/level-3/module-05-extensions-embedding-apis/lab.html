@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Extensions, embedding and APIs · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li class="current"><a href="index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 05</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-05-extensions-embedding-apis-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-05-extensions-embedding-and-apis">Lab 05: Extensions, embedding and APIs</h1>
+<p><strong>Course:</strong> Tableau · Level 3 · Module 05<br />
+<strong>Time:</strong> 90 minutes (six short parts, A–F; every part has an offline path)<br />
+<strong>Stakeholder request:</strong> Priya Natarajan, Head of E-commerce, asks: "Put Dana's Executive dashboard inside our admin portal, filtered to whatever region the manager picks, without a second login." Sam Kowalczyk adds: "And script the Monday PDF, the extract refresh and the new-hire onboarding so nobody clicks through the site at 7 a.m." Tomás Reyes wants to know what breaks if he renames <code>Line Total</code>, and Lena Okafor wants revenue by region as numbers, not a picture.<br />
+<strong>You will build:</strong> an embed page with a Region control and an event log, a connected-app JWT minter, a <code>tableauserverclient</code> admin script, two Metadata API GraphQL queries, a VizQL Data Service query, a three-file dashboard extension, and a webhook registration, all runnable offline with <code>--dry-run</code>.<br />
+<strong>Start from:</strong> <code>Meridian-L3-M04.twbx</code> (Desktop, Part E only) and the published content from Modules 1 and 2 on your Tableau Cloud site (Parts A–D and F, full mode). See <em>Rejoining</em> below.<br />
+<strong>Save as:</strong> <code>Meridian-L3-M05.twbx</code> plus your copy of <code>snippets/</code> with its <code>out/</code> folder.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: everything in <code>tableau/level-3/module-05-extensions-embedding-apis/snippets/</code>. Copy the folder somewhere you can edit it (for example <code>~/meridian-l3/m05/snippets</code>).</li>
+<li>Software: Python 3.10+ with <code>requests</code> (<code>pip install requests</code>); optional for full mode <code>pip install PyJWT tableauserverclient</code>. Tableau Desktop 2025.x for Part E. A browser.</li>
+<li>Tableau Cloud site (full mode only): the <strong>Meridian Analytics → Prod</strong> project (Module 1), the certified published data source <strong>Meridian Sales (Certified)</strong> (Module 1), the Level 2 capstone workbook published to Prod as <strong>Meridian Executive Analytics</strong> with the <strong>Executive</strong> dashboard, and the group <strong>Meridian Viewers</strong> (Level 2 Module 11). You need a <strong>Site Administrator Creator</strong> or <strong>Site Administrator Explorer</strong> role for Parts B (users, groups) and F (webhooks).</li>
+<li>Concepts from the lecture this lab exercises, in deck order: the surface map (slides "Surface map (1): in the browser and in the data", "Surface map (2): the management plane"), extensions ("How an extension comes to life", "The manifest: manifest.trex (abridged)", "Reading the selection: app.js", "Sandboxed vs network extensions", demo "Demo: a local extension in two minutes"), Embedding API v3 and connected apps ("The web component", "Attributes and methods you will actually use", "Connected apps: direct trust vs OAuth 2.0 trust", "Minting the JWT in Python", "Limits and gotchas"), <code>tableauserverclient</code> ("tableauserverclient: sign in, list, download", "Refresh, groups, permissions"), Metadata API ("Metadata API: everything downstream of the certified source", "Metadata API: which calculations use Line Total?"), VizQL Data Service ("VizQL Data Service: numbers without a viz"), webhooks ("Webhook: refresh succeeded → Monday PDF", "Creating a webhook and what Tableau sends"), security ("Security rules for the keys you made today").</li>
+<li>Run every Python script as <code>python3 -I &lt;script&gt; --dry-run</code> first. The <code>-I</code> flag stops Python importing stray files from the current folder. Dry-run never opens a network connection and never needs a secret.</li>
+</ul>
+<h3 id="two-ways-to-do-this-lab">Two ways to do this lab</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What you need</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dry-run (everyone)</strong></td>
+<td>Python 3, a browser, Tableau Desktop for Part E</td>
+<td>Every script prints the requests it would send and writes sample outputs to <code>out/</code>. All checkpoints below are stated for dry-run.</td>
+</tr>
+<tr>
+<td><strong>Full (Cloud site)</strong></td>
+<td>The site content listed above, a PAT, a connected app</td>
+<td>The same scripts run for real. Where the full-mode result should differ from the dry-run sample, the step says so.</td>
+</tr>
+</tbody>
+</table>
+<p>Do the dry-run of every part first, then go back and run full mode for the parts your site supports.</p>
+<h3 id="rejoining-if-you-dont-have-the-previous-files">Rejoining if you don't have the previous files</h3>
+<ul>
+<li><strong>No <code>Meridian-L3-M04.twbx</code>:</strong> open Tableau Desktop, connect to <code>shared-data/data/L1-core/sales_all.csv</code>, add <code>products.csv</code> (relate on <code>ProductID</code>) and <code>stores.csv</code> (relate on <code>StoreID</code>). That is enough for Part E, which needs only <code>Category</code> and <code>Line Total</code>.</li>
+<li><strong>Level 2 capstone not in <code>Prod</code>:</strong> Level 2 Module 11 published it to <code>Dev</code>. Publish <code>Meridian-L2-Capstone.twbx</code> to <code>Meridian Analytics / Prod</code> as <strong>Meridian Executive Analytics</strong> (sheets as tabs) so Part A's URL matches, or point <code>VIEW</code> at wherever your copy lives.</li>
+<li><strong>No published content on Cloud:</strong> do every part in dry-run. For Part A's page, publish <code>Meridian-L2-Capstone.twbx</code> (or any workbook with a dashboard that has a <code>Region</code> field) to Tableau Public and use the Public fallback.</li>
+</ul>
+<h3 id="environment-variables-full-mode-only">Environment variables (full mode only)</h3>
+<p>Create a personal access token: in Tableau Cloud click your initials → <strong>My Account Settings</strong> → <strong>Personal Access Tokens</strong> → name it <code>automation</code> → <strong>Create new token</strong> → copy the secret once. Then in a terminal:</p>
+<pre class="highlight"><code class="language-bash">export TABLEAU_SERVER=https://10ax.online.tableau.com   # your pod
+export TABLEAU_SITE=meridian                            # the part after /t/ in any link to your site
+export TABLEAU_PAT_NAME=automation
+export TABLEAU_PAT_SECRET='paste-the-secret-here'       # never commit this</code></pre>
+<hr />
+<h2 id="part-a-embed-the-executive-dashboard-20-min">Part A: embed the Executive dashboard (≈20 min)</h2>
+<p>Deck slides "The web component" to "Limits and gotchas". Priya's portal page is <code>snippets/embed/index.html</code>; the token minter is <code>snippets/embed/make_jwt.py</code>.</p>
+<h3 id="a1-open-the-page-as-shipped">A1. Open the page as shipped</h3>
+<ol>
+<li>In a terminal, <code>cd</code> into your copy of <code>snippets/embed</code> and run <code>python3 -m http.server 8080</code>.</li>
+<li>Open <code>http://localhost:8080/index.html</code> in a browser.</li>
+<li>Read the header line. It should say <strong>Edit SERVER / VIEW / TOKEN at the top of the module script, then reload.</strong> and the log box should show one line saying no view is configured yet.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A1:</strong> the page loads with the title <em>Meridian Outfitters · Executive dashboard</em>, a Region drop-down with six options (All regions, West, Mountain, Central, East, Online), an Export PDF button and the amber status message. Nothing is broken; the page is waiting for a URL.</p>
+</blockquote>
+<h3 id="a2-point-it-at-a-dashboard">A2. Point it at a dashboard</h3>
+<p><strong>Tableau Public fallback (no site):</strong></p>
+<ol start="4">
+<li>In Tableau Desktop open <code>Meridian-L2-Capstone.twbx</code> and choose <strong>Server → Tableau Public → Save to Tableau Public As…</strong>. Sign in, name it <code>Meridian Executive Lab</code>, untick <em>Show sheets as tabs</em> if asked, and save. In the Public page that opens, click <strong>Share</strong> and copy the link; it looks like <code>https://public.tableau.com/views/MeridianExecutiveLab/Executive?:language=en-US&amp;...</code>.</li>
+<li>Open <code>index.html</code> in a text editor. In the block marked <strong>CONFIGURE ME</strong>, keep <code>SERVER = "https://public.tableau.com"</code>, set <code>VIEW</code> to your link <strong>with everything from <code>?</code> onward removed</strong>, and leave <code>TOKEN = ""</code>.</li>
+</ol>
+<p><strong>Tableau Cloud (full mode):</strong></p>
+<ol start="4">
+<li>In Tableau Cloud open <strong>Meridian Analytics → Prod → Meridian Executive Analytics → Executive</strong>, click <strong>Share</strong>, <strong>Copy Link</strong>. Remove everything from <code>?</code> onward. It looks like <code>https://10ax.online.tableau.com/t/meridian/views/MeridianExecutiveAnalytics/Executive</code>.</li>
+<li>
+<p>In <code>index.html</code> set <code>SERVER</code> to your pod (<code>https://10ax.online.tableau.com</code>), <code>VIEW</code> to that link, and leave <code>TOKEN = ""</code> for now. Reload: Tableau will ask you to sign in inside the frame, because there is no token yet. Sign in once to prove the URL is right. Part A3 removes that login.</p>
+</li>
+<li>
+<p>Reload the page. Wait for the status to change from <em>loading…</em> to <strong>ready</strong>. The log should show a line beginning <code>loaded "Executive" (dashboard)</code>.</p>
+</li>
+<li>Choose <strong>West</strong> in the Region drop-down. Every sheet on the dashboard that has a <code>Region</code> field re-renders; the log shows <code>Region = West</code> and a <code>filterchanged</code> line per sheet. Sheets without a Region field log a one-line error and are skipped, which is expected.</li>
+<li>Click a mark on any chart. The log shows <code>markselectionchanged on "&lt;sheet&gt;": 1 mark(s)</code> followed by the mark's formatted values.</li>
+<li>Click <strong>Export PDF</strong>. Tableau's own PDF dialog opens even though the toolbar is hidden; cancel it.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the embed page with the Executive dashboard filtered to West, and three log lines: loaded, Region = West, markselectionchanged.</em></p>
+<p>✅ <strong>Checkpoint A2:</strong> with Region = West the dashboard's revenue KPI shows the West figure for its period; the all-years West total in the data is <strong>$9,223,765.26</strong>, and the whole dashboard with <em>All regions</em> returns to <strong>$50,613,219.96</strong> all-years revenue (the capstone KPI is YTD, so read the trend sheet's all-years tooltip or temporarily clear the date filter to compare). The log records at least one <code>markselectionchanged</code> event.</p>
+</blockquote>
+<h3 id="a3-mint-a-connected-app-jwt">A3. Mint a connected-app JWT</h3>
+<ol start="10">
+<li>Dry-run first, from <code>snippets/embed</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">python3 -I make_jwt.py --dry-run --user catherine.king@meridianoutfitters.example</code></pre>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A3:</strong> the output shows a header with <code>"alg": "HS256"</code>, <code>"kid": "&lt;secret-id&gt;"</code>, and claims with <code>"aud": "tableau"</code>, <code>"sub": "catherine.king@meridianoutfitters.example"</code>, a fresh <code>jti</code>, an <code>exp</code> five minutes ahead, and <code>scp</code> containing <code>tableau:views:embed</code>. If PyJWT is missing the script says so and still succeeds; dry-run needs nothing.</p>
+</blockquote>
+<p><strong>Full mode (Cloud):</strong></p>
+<ol start="11">
+<li>In Tableau Cloud go to <strong>Settings → Connected Apps → New Connected App → Direct Trust</strong>. Name it <code>Meridian portal</code>, set <strong>Domain allowlist</strong> to <code>http://localhost:8080</code> (choose the option that lets you enter specific domains), set the access level to all projects, click <strong>Create</strong>, then <strong>Generate New Secret</strong>. Copy the <strong>Client ID</strong>, <strong>Secret ID</strong> and <strong>Secret Value</strong>. Enable the app (its toggle or menu item).</li>
+<li>Export them as <code>TABLEAU_CA_CLIENT_ID</code>, <code>TABLEAU_CA_SECRET_ID</code>, <code>TABLEAU_CA_SECRET</code> and run <code>python3 -I make_jwt.py --user &lt;your own site username&gt;</code>. Copy the printed token.</li>
+<li>Paste it into <code>TOKEN = "..."</code> in <code>index.html</code> and reload <strong>within 10 minutes</strong>. The dashboard loads with no login prompt.</li>
+<li>Mint a second token with <code>--user catherine.king@meridianoutfitters.example</code> (she must exist on your site from Level 2 Module 11 and the RLS data source must be in use). Reload with it: the dashboard shows West only, without touching the Region control. That is row-level security following <code>sub</code>.</li>
+</ol>
+<p><strong>Why direct trust works:</strong> your server and Tableau share one secret. Your server signs a token naming the user; Tableau checks the signature with the same secret, so a valid token proves the request came from a trusted app, and the <code>sub</code> claim decides who the viewer is. The browser never sees the secret, only a token that dies in ten minutes.</p>
+<hr />
+<h2 id="part-b-admin-chores-with-tableauserverclient-15-min">Part B: admin chores with tableauserverclient (≈15 min)</h2>
+<p>Deck slides "tableauserverclient: sign in, list, download" and "Refresh, groups, permissions". Script: <code>snippets/tsc_admin.py</code>.</p>
+<ol start="15">
+<li>From your <code>snippets</code> folder:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">python3 -I tsc_admin.py --dry-run</code></pre>
+<ol start="16">
+<li>Read the output top to bottom. Each <code>[step]</code> line is the REST request the script would send, in the order the lecture taught: sign in, list, PDF, refresh, user and group, permissions, sign out.</li>
+<li>Open <code>out/workbooks.json</code> and <code>out/permissions.json</code> in your editor. The first is a list of three workbook objects; the second is a list of three permission rules.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B (dry-run):</strong> the list shows <strong>3</strong> workbooks in Prod (<code>Meridian Executive Analytics</code>, <code>Meridian Store Performance</code>, <code>Meridian Design System</code>), the Executive workbook has <strong>5</strong> views, the refresh job id ends in <code>a505</code>, and the permissions table has <strong>3</strong> rules with <code>Meridian Viewers</code> holding <code>Read=Allow</code>. <code>out/executive.pdf</code> exists and is a 100-byte placeholder.</p>
+</blockquote>
+<p><strong>Full mode:</strong></p>
+<ol start="18">
+<li><code>pip install tableauserverclient</code>, confirm the four <code>TABLEAU_*</code> variables are exported, then run <code>python3 -I tsc_admin.py --skip-refresh</code> first. Open <code>out/executive.pdf</code>: it is the real A4 landscape rendering of the Executive dashboard.</li>
+<li>Run <code>python3 -I tsc_admin.py</code> (without <code>--skip-refresh</code>). The script blocks on <code>wait_for_job</code> while the backgrounder refreshes the certified extract; in Tableau Cloud open the site's <strong>Jobs</strong> page to watch it. <code>finish_code=0</code> means success.</li>
+<li>In Tableau Cloud open <strong>Groups → Meridian Viewers</strong>: <code>priya.natarajan@meridianoutfitters.example</code> is now a member with site role Viewer.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B (full):</strong> your Prod workbook list matches what the site shows; the PDF opens; the Jobs page shows a completed extract refresh; Priya is in Meridian Viewers. The permission rules printed match the project's <strong>Permissions</strong> dialog (Level 2 Module 11 gave Meridian Viewers the <em>View</em> template).</p>
+</blockquote>
+<hr />
+<h2 id="part-c-lineage-with-the-metadata-api-15-min">Part C: lineage with the Metadata API (≈15 min)</h2>
+<p>Deck slides "Metadata API: everything downstream of the certified source" and "Metadata API: which calculations use Line Total?". Files: <code>snippets/metadata_query.graphql</code>, <code>snippets/metadata_query.py</code>.</p>
+<ol start="21">
+<li>Open <code>metadata_query.graphql</code> and read both operations. <code>DownstreamOfCertified</code> starts at the published data source and walks <code>downstreamWorkbooks → sheets / dashboards</code>. <code>CalcsUsingLineTotal</code> starts at the column and walks <code>referencedByCalculations</code>.</li>
+<li>Run the dry-run:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">python3 -I metadata_query.py --dry-run</code></pre>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C (dry-run):</strong> C1 lists <strong>3 workbooks and 16 sheets</strong> downstream of <em>Meridian Sales (Certified)</em>, two in Prod and one, <em>Inventory aging (scaffold)</em>, in Dev; C2 lists <strong>7</strong> calculated fields that reference <code>Line Total</code>, five in the published source (Revenue, Margin, Margin %, Order Value (FIXED), Customer Lifetime Revenue) and two in a workbook's embedded copy (Rolling 12M, Online Share). <code>out/metadata_downstream.json</code> and <code>out/metadata_calcs.json</code> are valid JSON in the API's response shape.</p>
+</blockquote>
+<p><strong>Full mode:</strong></p>
+<ol start="23">
+<li>Run <code>python3 -I metadata_query.py</code>. Your numbers will differ from the sample: you see the workbooks <em>you</em> published against the certified source and the calculations <em>you</em> wrote in Modules 1–4. Compare C1 against the data source's <strong>Lineage</strong> tab in Tableau Cloud (Data Management) or its <strong>Connected Workbooks</strong> tab (no add-on): the workbook names must agree.</li>
+<li>Add <code>fields { name }</code> under <code>downstreamWorkbooks</code> in the first query, re-run, and see every field each workbook uses. This is the query Tomás runs before renaming anything.</li>
+</ol>
+<p>If the API returns an error about the Metadata API being disabled, you are on Tableau Server and an administrator must run <code>tsm maintenance metadata-services enable</code>. Tableau Cloud has it on.</p>
+<hr />
+<h2 id="part-d-numbers-without-a-viz-from-the-vizql-data-service-10-min">Part D: numbers without a viz, from the VizQL Data Service (≈10 min)</h2>
+<p>Deck slide "VizQL Data Service: numbers without a viz". Script: <code>snippets/vds_query.py</code>.</p>
+<ol start="25">
+<li>Run the dry-run:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">python3 -I vds_query.py --dry-run</code></pre>
+<ol start="26">
+<li>Read the printed request body: <code>datasource.datasourceLuid</code>, then <code>query.fields</code> with <code>Region</code> as a dimension and <code>Line Total</code> aggregated with <code>SUM</code>, aliased <code>Revenue</code>, sorted descending.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> five rows in this order with these values: <strong>Online 21,886,208.83 · West 9,223,765.26 · East 8,720,854.58 · Central 6,130,369.16 · Mountain 4,652,022.13</strong>, total <strong>50,613,219.96</strong>, every row marked <code>OK</code>. These are REFERENCE_NUMBERS "Revenue by region (all years)". <code>out/vds_region_revenue.json</code> holds the same rows.</p>
+</blockquote>
+<p><strong>Full mode:</strong></p>
+<ol start="27">
+<li>Run <code>python3 -I vds_query.py</code>. The script finds the data source's LUID via REST, posts the query and checks each region against the reference values. All five should print <code>OK</code>. If a region is missing or the total is lower, the signed-in user is restricted by the data policy or RLS filter from Module 1: that is governance working, not a bug. Sign in as a user who sees <code>All</code> (Marcus or Dana in <code>security_region_access.csv</code>) to see every region.</li>
+<li>Edit <code>QUERY</code> in the script to add the commented <code>filters</code> block (last year only) and re-run; compare with the 2025 regional values in REFERENCE_NUMBERS (Online $5,393,310.76 and so on) if your filter resolves to 2025, remembering the data ends 2026-10-31.</li>
+</ol>
+<hr />
+<h2 id="part-e-a-dashboard-extension-20-min">Part E: a dashboard extension (≈20 min)</h2>
+<p>Deck slides "How an extension comes to life" to "Sandboxed vs network extensions" and the demo "A local extension in two minutes". Files: <code>snippets/extension/manifest.trex</code>, <code>index.html</code>, <code>app.js</code>.</p>
+<ol start="29">
+<li>Validate the manifest as XML before Tableau sees it:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">python3 -I -c "import xml.dom.minidom; xml.dom.minidom.parse('extension/manifest.trex'); print('manifest OK')"</code></pre>
+<ol start="30">
+<li>In a terminal, <code>cd</code> into <code>snippets/extension</code> and run <code>python3 -m http.server 8765</code>. Leave it running. Open <code>http://localhost:8765/index.html</code> in a browser: you see the two tiles reading 0 and 0.00 and the status <em>Waiting for the dashboard…</em> (outside Tableau, initialization never completes; that is expected).</li>
+<li>In Tableau Desktop open <code>Meridian-L3-M04.twbx</code>. Create a new worksheet: drag <strong>Category</strong> to Rows and <strong>Line Total</strong> to Columns. Sort descending. Rename the sheet exactly <strong>Category bar</strong> (double-click the tab). The JavaScript looks the sheet up by this name.</li>
+<li><strong>Dashboard → New Dashboard</strong>. Set the size to <strong>Automatic</strong>. Drag <strong>Category bar</strong> onto the dashboard.</li>
+<li>In the <strong>Objects</strong> pane (bottom left) drag <strong>Extension</strong> onto the dashboard, below the chart. The <strong>Add an Extension</strong> dialog opens.</li>
+<li>Click <strong>Access Local Extensions</strong> (bottom of the dialog), browse to <code>snippets/extension/manifest.trex</code>, <strong>Open</strong>.</li>
+<li>Tableau shows the extension's name, author and URL and asks you to allow it. Click <strong>OK</strong> / <strong>Allow</strong>. The zone fills with the Selection Summary page and its status changes to <em>Listening to "Category bar". Select some bars.</em></li>
+<li>Hold <strong>Ctrl</strong> (Cmd on Mac) and click the <strong>Water Sports</strong> and <strong>Camping</strong> bars.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the dashboard with Category bar on top, two bars highlighted, and the extension zone reading 2 marks selected and 27,315,569.76.</em></p>
+<p>✅ <strong>Checkpoint E:</strong> the extension shows <strong>2</strong> marks selected and <strong>27,315,569.76</strong> (Water Sports $19,838,886.94 + Camping $7,476,682.82). Select all seven bars: <strong>7</strong> and <strong>50,613,219.96</strong>. Click an empty area to deselect: <strong>0</strong> and <strong>0.00</strong>.</p>
+</blockquote>
+<ol start="37">
+<li>Rename the dashboard <strong>Extension test</strong> and save the workbook as <code>Meridian-L3-M05.twbx</code>. The extension is stored by its manifest; the page itself must be served when the dashboard is opened.</li>
+</ol>
+<p>What you could not do: publish this to Tableau Cloud as is. Network extensions on Cloud must be served over HTTPS from a host the site allowlists (<strong>Settings → Extensions</strong>), and <code>localhost</code> is only honoured by Desktop. Sam's path to production is to host the three files on an internal HTTPS server and add that URL to the allowlist.</p>
+<hr />
+<h2 id="part-f-a-webhook-for-the-certified-refresh-10-min">Part F: a webhook for the certified refresh (≈10 min)</h2>
+<p>Deck slides "Webhook: refresh succeeded → Monday PDF" and "Creating a webhook and what Tableau sends". Script: <code>snippets/webhook.py</code>.</p>
+<ol start="38">
+<li>Run the dry-run:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">python3 -I webhook.py --dry-run --url https://hooks.meridianoutfitters.example/tableau/7f3a9c</code></pre>
+<ol start="39">
+<li>Read the two JSON blocks: the <strong>create request</strong> (name, event <code>DatasourceRefreshSucceeded</code>, HTTPS destination) and the <strong>payload</strong> Tableau would deliver (resource type, event, data source name and LUID, site LUID, timestamp).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> <code>out/webhook_request.json</code> has <code>"event": "DatasourceRefreshSucceeded"</code> and a <code>"method": "POST"</code> destination whose URL starts with <code>https://</code>; <code>out/webhook_sample_payload.json</code> has <code>"resource": "DATASOURCE"</code> and <code>"resource_name": "Meridian Sales (Certified)"</code>. The script refuses an <code>http://</code> URL.</p>
+</blockquote>
+<p><strong>The receiver (describe; do not deploy in this lab).</strong> Sam's receiver is a small HTTPS service, for example a cloud function or a 30-line Flask app behind a tunnel, that:</p>
+<ol>
+<li>accepts <code>POST /tableau/&lt;random-segment&gt;</code> and rejects any other path (the random segment is the shared secret; Tableau webhooks do not sign payloads);</li>
+<li>returns <code>200</code> immediately, before doing any work, because Tableau times out slow receivers and disables a webhook after repeated failures;</li>
+<li>reads <code>resource_luid</code> from the payload and ignores events for any other data source;</li>
+<li>confirms the refresh really happened by calling the REST API for the data source's <code>updatedAt</code> (never trust the payload alone);</li>
+<li>runs step 2 of <code>tsc_admin.py</code> (render the Executive view to PDF) and delivers the file to Dana;</li>
+<li>logs the event for the audit trail. A second webhook on <code>DatasourceRefreshFailed</code> posts to Sam's on-call channel instead.</li>
+</ol>
+<p><strong>Full mode (optional, needs a public HTTPS endpoint):</strong> <code>python3 -I webhook.py --url https://&lt;your-endpoint&gt;</code> creates the webhook and asks Tableau to send a test payload; <code>--list</code> shows it; <code>--delete &lt;id&gt;</code> removes it when you are done so your trial site does not keep calling a dead URL.</p>
+<hr />
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save <code>Meridian-L3-M05.twbx</code> and keep your <code>snippets/</code> folder with <code>out/</code>.</li>
+<li>What you built: an embed page with a filter control and event log plus a JWT minter; a TSC admin script for listing, PDF, refresh, group membership and permissions; two GraphQL lineage queries; a VDS query validated against reference numbers; a three-file extension; a webhook registration and receiver design.</li>
+<li>What's next: Module 6, Pulse and AI, defines metrics on the same certified source; Module 10's capstone reuses <code>embed/index.html</code> as the delivery page and <code>tsc_admin.py</code> as the automation component.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Server-side filtering in TSC.</strong> Replace the Python comprehension in <code>tsc_admin.py</code> step 1 with a <code>RequestOptions</code> filter so the server returns only Prod workbooks. <em>Answer:</em> <code>opts = TSC.RequestOptions(); opts.filter.add(TSC.Filter(TSC.RequestOptions.Field.ProjectName, TSC.RequestOptions.Operator.Equals, "Prod")); prod = list(TSC.Pager(server.workbooks, opts))</code>. In dry-run the output is unchanged; in full mode the request shows <code>?filter=projectName:eq:Prod</code>.</li>
+<li><strong>Region filter in VDS.</strong> Add a filter so the VDS query returns only physical stores. <em>Answer:</em> in <code>QUERY</code> add <code>"filters": [{"field": {"fieldCaption": "Region"}, "filterType": "SET", "values": ["West", "Mountain", "Central", "East"], "exclude": false}]</code>; the total becomes $28,727,011.13 (grand total minus Online $21,886,208.83).</li>
+<li><strong>Extension writes back to a parameter.</strong> Add a parameter <code>Selected Revenue</code> (Float) to the workbook, show it on a Text sheet, and in <code>app.js</code> after computing <code>sum</code> call <code>tableau.extensions.dashboardContent.dashboard.findParameterAsync("Selected Revenue").then(p =&gt; p.changeValueAsync(sum))</code>. <em>Answer:</em> selecting Water Sports + Camping sets the parameter to 27315569.76 and the Text sheet updates; this is how extensions drive the rest of a dashboard.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Embed frame is blank; browser console says the domain is not allowed</td>
+<td>Connected app's domain allowlist does not include <code>http://localhost:8080</code></td>
+<td>Edit the connected app in <strong>Settings → Connected Apps</strong>, add the exact origin including scheme and port</td>
+</tr>
+<tr>
+<td>Embed frame shows a Tableau login or "token expired"</td>
+<td><code>TOKEN</code> older than its <code>exp</code> (10 min max), reused <code>jti</code>, or <code>sub</code> user not on the site</td>
+<td>Mint a new token with <code>make_jwt.py</code> and reload; check the user exists with a licence</td>
+</tr>
+<tr>
+<td><code>applyFilterAsync</code> logs "no Region field" for every sheet</td>
+<td>The dashboard's sheets use a differently named field (e.g. <code>Store Region</code>)</td>
+<td>Change <code>"Region"</code> in <code>index.html</code> to the field name shown in the viz's filter shelf</td>
+</tr>
+<tr>
+<td><code>tsc_admin.py</code>: <code>401 Signin Error</code></td>
+<td>Wrong PAT secret, expired PAT (15 days unused), or <code>TABLEAU_SITE</code> not the content URL</td>
+<td>Recreate the PAT; <code>TABLEAU_SITE</code> is the segment after <code>/t/</code>, not the site's display name</td>
+</tr>
+<tr>
+<td><code>tsc_admin.py</code>: <code>403</code> on users or groups</td>
+<td>Service account is not a site administrator</td>
+<td>Use a Site Administrator Explorer/Creator account for Part B, or skip step 4</td>
+</tr>
+<tr>
+<td><code>metadata_query.py</code>: <code>errors</code> about unknown field <code>referencedByCalculations</code></td>
+<td>Older Server metadata schema</td>
+<td>Replace with a query on <code>calculatedFields { name formula fields { name } }</code> and filter client-side for <code>Line Total</code></td>
+</tr>
+<tr>
+<td><code>vds_query.py</code>: <code>404</code> or <code>405</code> on <code>vizql-data-service</code></td>
+<td>Tableau Server before 2025.1, or VDS not enabled</td>
+<td>VDS needs Cloud or Server 2025.1+; use the dry-run checkpoint</td>
+</tr>
+<tr>
+<td>Extension zone stays blank or says "cannot reach"</td>
+<td><code>python3 -m http.server 8765</code> not running, or manifest URL port differs</td>
+<td>Start the server in <code>snippets/extension</code>; the manifest URL must be <code>http://localhost:8765/index.html</code></td>
+</tr>
+<tr>
+<td>Extension says no worksheet named "Category bar"</td>
+<td>Sheet renamed or named with different case/spaces</td>
+<td>Rename the sheet exactly <code>Category bar</code>, or change <code>SHEET</code> in <code>app.js</code></td>
+</tr>
+<tr>
+<td>Extension shows the column not found</td>
+<td>Measure aggregated differently (AVG, or <code>Revenue</code> calc)</td>
+<td>Put <code>SUM(Line Total)</code> on Columns, or set <code>REV</code> in <code>app.js</code> to the pill text shown</td>
+</tr>
+<tr>
+<td><code>webhook.py</code> refuses the URL</td>
+<td>URL is <code>http://</code></td>
+<td>Tableau only delivers to HTTPS; use a tunnel or cloud function URL</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All code the lab asks you to type or edit, in order. Everything else is in <code>snippets/</code>.</p>
+<p><strong>A2 configuration block (Tableau Public fallback):</strong></p>
+<pre class="highlight"><code class="language-javascript">const SERVER = "https://public.tableau.com";
+const VIEW   = "https://public.tableau.com/views/MeridianExecutiveLab/Executive";
+const TOKEN  = "";</code></pre>
+<p><strong>A2 configuration block (Tableau Cloud):</strong></p>
+<pre class="highlight"><code class="language-javascript">const SERVER = "https://10ax.online.tableau.com";
+const VIEW   = "https://10ax.online.tableau.com/t/meridian/views/MeridianExecutiveAnalytics/Executive";
+const TOKEN  = "&lt;output of make_jwt.py&gt;";</code></pre>
+<p><strong>A3 JWT claims (what <code>make_jwt.py</code> signs with HS256; header carries <code>kid</code> = secret ID and <code>iss</code> = client ID):</strong></p>
+<pre class="highlight"><code class="language-json">{"iss": "&lt;client-id&gt;", "sub": "catherine.king@meridianoutfitters.example", "aud": "tableau",
+ "jti": "&lt;uuid4&gt;", "exp": "&lt;now + 5 min, max 10&gt;", "scp": ["tableau:views:embed", "tableau:metrics:embed"]}</code></pre>
+<p><strong>C GraphQL (both operations, as in <code>metadata_query.graphql</code>):</strong></p>
+<pre class="highlight"><code class="language-graphql">query DownstreamOfCertified {
+  publishedDatasources(filter: {name: "Meridian Sales (Certified)"}) {
+    id name isCertified projectName owner { username }
+    downstreamWorkbooks { name projectName owner { username } sheets { name } dashboards { name } }
+  }
+}
+
+query CalcsUsingLineTotal {
+  columnFields(filter: {name: "Line Total"}) {
+    name datasource { name __typename }
+    referencedByCalculations { name formula datasource { name } }
+  }
+}</code></pre>
+<p><strong>D VDS request body:</strong></p>
+<pre class="highlight"><code class="language-json">{"datasource": {"datasourceLuid": "&lt;luid from REST&gt;"},
+ "query": {"fields": [{"fieldCaption": "Region"},
+                      {"fieldCaption": "Line Total", "function": "SUM", "fieldAlias": "Revenue", "sortDirection": "DESC"}]},
+ "options": {"returnFormat": "OBJECTS", "debug": false}}</code></pre>
+<p><strong>E worksheet:</strong> <code>Category</code> on Rows, <code>Line Total</code> (SUM) on Columns, sheet named <code>Category bar</code>; dashboard <code>Extension test</code> with an Extension object loaded from <code>manifest.trex</code>.</p>
+<p><strong>F create request:</strong></p>
+<pre class="highlight"><code class="language-json">{"webhook": {"name": "meridian-certified-refresh-ok", "event": "DatasourceRefreshSucceeded",
+ "webhook-destination": {"webhook-destination-http": {"method": "POST", "url": "https://hooks.meridianoutfitters.example/tableau/7f3a9c"}}}}</code></pre>
+<p><strong>Stretch 1:</strong></p>
+<pre class="highlight"><code class="language-python">opts = TSC.RequestOptions()
+opts.filter.add(TSC.Filter(TSC.RequestOptions.Field.ProjectName, TSC.RequestOptions.Operator.Equals, "Prod"))
+prod = list(TSC.Pager(server.workbooks, opts))</code></pre>
+<p><strong>Stretch 2:</strong> add to <code>QUERY</code>:</p>
+<pre class="highlight"><code class="language-json">"filters": [{"field": {"fieldCaption": "Region"}, "filterType": "SET",
+             "values": ["West", "Mountain", "Central", "East"], "exclude": false}]</code></pre>
+<p><strong>Stretch 3 (<code>app.js</code>, after <code>sum</code> is computed):</strong></p>
+<pre class="highlight"><code class="language-javascript">tableau.extensions.dashboardContent.dashboard
+  .findParameterAsync("Selected Revenue").then((p) =&gt; p.changeValueAsync(sum));</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected (dry-run unless stated)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Page loads; amber status asks you to configure SERVER / VIEW / TOKEN</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Dashboard loads; Region = West filters; a <code>markselectionchanged</code> line is logged; West all-years revenue $9,223,765.26</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Claims: <code>aud</code> = tableau, <code>sub</code> = catherine.king@…, <code>scp</code> includes tableau:views:embed, <code>exp</code> = +5 min</td>
+</tr>
+<tr>
+<td>B</td>
+<td>3 workbooks in Prod; Executive has 5 views; 3 permission rules; Meridian Viewers Read=Allow</td>
+</tr>
+<tr>
+<td>C</td>
+<td>3 workbooks / 16 sheets downstream; 7 calculations reference Line Total</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Online 21,886,208.83 · West 9,223,765.26 · East 8,720,854.58 · Central 6,130,369.16 · Mountain 4,652,022.13; total 50,613,219.96</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Water Sports + Camping: 2 marks, 27,315,569.76; all seven: 7, 50,613,219.96; none: 0, 0.00</td>
+</tr>
+<tr>
+<td>F</td>
+<td><code>event</code> = DatasourceRefreshSucceeded; destination POST to an https:// URL; payload <code>resource</code> = DATASOURCE</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-04-advanced-calculations/index.html">← L3 · 04 Advanced calculations and data scaffolding</a><a class="pn next" href="../module-06-pulse-ai/index.html">L3 · 06 Tableau Pulse and AI →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 2 starter: rebuild the Level 1 data source in 20 minutes · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../module-10-performance/index.html">10 · Performance</a></li><li><a href="../module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 2</a> / Starter</nav><article class="content"><h1 id="level-2-starter-rebuild-the-level-1-data-source-in-20-minutes">Level 2 starter: rebuild the Level 1 data source in 20 minutes</h1>
+<p>Use this if you are joining Tableau Level 2 without <code>Meridian-L1-Capstone.twbx</code>, or if your Level 1 file is lost. It rebuilds the <strong>Meridian Sales</strong> data source and the handful of calculated fields that Level 2 labs rely on. It does not rebuild the Level 1 dashboards. Two Level 2 labs reuse small pieces of them: Lab 07 needs the <strong>Store Map</strong> sheet and a <strong>Products</strong> dashboard (its <em>Rejoining</em> steps 3–4 rebuild both in five minutes), and Lab 11 subscribes to the <strong>Sales Overview</strong> dashboard (any dashboard will do, for example Module 7's <strong>Drill-into-set</strong>).</p>
+<p><strong>Needs:</strong> Tableau Desktop 2024.2 or later, or Tableau Public (auto-updated). Files from <code>shared-data/data/L1-core/</code>.<br />
+<strong>Produces:</strong> <code>Meridian-L1-Capstone.twbx</code> (one data source, five tables, three core calcs). Lab 1 of Level 2 opens this file.</p>
+<h2 id="1-the-sales-union-6-min">1. The Sales union (≈6 min)</h2>
+<ol>
+<li>Open Tableau. Under <strong>To a File</strong>, choose <strong>Text file</strong>, browse to <code>shared-data/data/L1-core/sales_monthly/sales_2022-01.csv</code>, <strong>Open</strong>.</li>
+<li>On the Data Source page, right-click the <code>sales_2022-01.csv</code> table on the canvas → <strong>Convert to Union…</strong>. Choose the <strong>Wildcard (automatic)</strong> tab, type <code>sales_*.csv</code> in the files <strong>Include</strong> box, leave both <em>Expand search</em> boxes unticked, <strong>OK</strong>.</li>
+<li>Right-click the union table → <strong>Rename</strong> → <code>Sales</code>.</li>
+<li>Switch to the metadata grid (grid icon at the left of the data grid) and <strong>Hide</strong> the generated <code>Path</code> and <code>Table Name</code> fields (and <code>File Paths</code> if present).</li>
+</ol>
+<p>Checkpoint: on a worksheet, <strong>Sales (Count)</strong> = <strong>169,502</strong>; SUM(LineTotal) = <strong>50,613,219.96</strong>.</p>
+<h2 id="2-the-four-dimension-tables-5-min">2. The four dimension tables (≈5 min)</h2>
+<ol start="5">
+<li>In the left pane click <strong>Add</strong> next to Connections → <strong>Text file</strong> → <code>shared-data/data/L1-core/products.csv</code>. The same connection lists the other files in that folder.</li>
+<li>Drag <strong>products.csv</strong> onto <strong>Sales</strong> on the canvas. Accept <strong>ProductID = ProductID</strong>. Open <strong>Performance Options</strong>: <strong>Many</strong> (Sales) to <strong>One</strong> (products), referential integrity <strong>Some records match</strong>. Rename the table <code>Products</code>.</li>
+<li>Drag <strong>stores.csv</strong> onto <strong>Sales</strong>: <strong>StoreID = StoreID</strong>; Many → One; Some records match. Rename <code>Stores</code>.</li>
+<li>Drag <strong>customers.csv</strong> onto <strong>Sales</strong>: <strong>CustomerID = CustomerID</strong>; Many → One. Rename <code>Customers</code>.</li>
+<li>Drag <strong>dates.csv</strong> onto <strong>Sales</strong>: choose <strong>OrderDate</strong> on the left and <strong>Date</strong> on the right; Many → One. Rename <code>Dates</code>.</li>
+</ol>
+<p>Checkpoint: four noodles, all from Sales. A sheet with the five <strong>(Count)</strong> fields reads Sales 169,502 · Products 343 · Stores 40 · Customers 24,000 · Dates 1,826.</p>
+<h2 id="3-rename-fields-with-spaces-4-min">3. Rename fields with spaces (≈4 min)</h2>
+<p>Level 1 renamed every field to words with spaces; Level 2 labs use those names. In the data grid, rename at least these (header dropdown → <strong>Rename</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Rename</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td><code>Order ID</code>, <code>Order Line ID</code>, <code>Order Date</code>, <code>Ship Date</code>, <code>Customer ID</code>, <code>Product ID</code>, <code>Store ID</code>, <code>Unit Price</code>, <code>Line Total</code>, <code>Line Cost</code>, <code>Promo Code</code></td>
+</tr>
+<tr>
+<td>Products</td>
+<td><code>Product ID</code>, <code>Product Name</code>, <code>Unit Cost</code>, <code>List Price</code>, <code>Launch Date</code></td>
+</tr>
+<tr>
+<td>Stores</td>
+<td><code>Store ID</code>, <code>Store Name</code>, <code>Open Date</code>, <code>Square Feet</code></td>
+</tr>
+<tr>
+<td>Customers</td>
+<td><code>Customer ID</code>, <code>First Name</code>, <code>Last Name</code>, <code>Birth Date</code>, <code>Join Date</code>, <code>Loyalty Tier</code>, <code>Marketing Opt In</code></td>
+</tr>
+<tr>
+<td>Dates</td>
+<td><code>Date Key</code>, <code>Year Quarter</code>, <code>Month Number</code>, <code>Month Name</code>, <code>Month Short</code>, <code>Year Month</code>, <code>Day Of Week</code>, <code>Day Name</code>, <code>Is Weekend</code>, <code>Fiscal Year</code>, <code>Fiscal Quarter</code></td>
+</tr>
+</tbody>
+</table>
+<p>Quantity, Discount, Category, Subcategory, Brand, Color, Size, Status, Channel, Format, City, State, Region, Country, Latitude, Longitude, Email, Gender, Segment, Date, Year, Quarter keep their names.</p>
+<p>Set geographic roles if Tableau has not: right-click <strong>City</strong> → Geographic Role → City; <strong>State</strong> → State/Province; Latitude/Longitude → Latitude/Longitude.</p>
+<h2 id="4-name-the-data-source-extract-hierarchies-2-min">4. Name the data source, extract, hierarchies (≈2 min)</h2>
+<ol start="10">
+<li>Click the data source name (top left) and rename it <strong>Meridian Sales</strong>.</li>
+<li>Choose <strong>Extract</strong> (top right). Tableau creates the <code>.hyper</code> when you open a sheet.</li>
+<li>Optional but used by some Level 2 sheets: in the Data pane, drag <strong>Subcategory</strong> onto <strong>Category</strong> to create a hierarchy, add <strong>Product Name</strong> below it, and name it <code>Product Hierarchy</code>. Drag <strong>State</strong> onto <strong>Region</strong>, add <strong>City</strong>, name it <code>Geography</code>.</li>
+</ol>
+<h2 id="5-the-three-core-calculated-fields-3-min">5. The three core calculated fields (≈3 min)</h2>
+<p><strong>Analysis → Create Calculated Field</strong> for each. Set default number formats afterwards (right-click field → Default Properties → Number Format).</p>
+<pre class="highlight"><code class="language-text">// Gross Margin  — Currency, 2 dp
+SUM([Line Total]) - SUM([Line Cost])
+
+// Margin %  — Percentage, 2 dp
+[Gross Margin] / SUM([Line Total])
+
+// Average Order Value  — Currency, 2 dp
+SUM([Line Total]) / COUNTD([Order ID])</code></pre>
+<p>Checkpoint (REFERENCE_NUMBERS grand totals): Gross Margin <strong>$23,292,778.06</strong>, Margin % <strong>46.02%</strong>, Average Order Value <strong>$465.64</strong>. Optional extras from Level 1 Module 7, if a later lab mentions them: <code>Is Online</code> = <code>[Store ID] = "WEB"</code>; <code>Order Lead Time</code> = <code>DATEDIFF('day', [Order Date], [Ship Date])</code>.</p>
+<p>Right-click the three calcs → <strong>Group by Folder</strong> / move them into a folder named <code>Calculations</code>.</p>
+<h2 id="6-save">6. Save</h2>
+<p><strong>File → Save As</strong> → <code>Meridian-L1-Capstone.twbx</code> (packaged workbook, so the extract travels with it). Also right-click <strong>Meridian Sales</strong> in the Data pane → <strong>Add to Saved Data Sources</strong> → <code>Meridian Sales.tdsx</code>.</p>
+<p><strong>Tableau Public:</strong> save to your profile as <em>Meridian L1 Capstone</em> and hide it from the gallery; everything above works in Public.</p>
+<p>You are ready for <code>tableau/level-2/module-01-data-model-deep-dive/lab.md</code>.</p></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

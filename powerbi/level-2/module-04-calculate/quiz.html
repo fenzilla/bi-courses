@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: DAX III — CALCULATE and filter modifiers · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li class="current"><a href="index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 04</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-04-calculate-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-04-knowledge-check-dax-iii-calculate-and-filter-modifiers">Module 04 knowledge check: DAX III — CALCULATE and filter modifiers</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[PL-300]</strong> are written in the style of that certification exam (objectives: <em>Model the data → Create model calculations by using DAX</em> and <em>Design and implement a data model → Configure a role-playing dimension / bidirectional cross-filtering</em>).</p>
+<ol>
+<li>
+<p>In what order does CALCULATE work?</p>
+<ul>
+<li>A. Evaluate the expression, then apply the filter arguments to the result</li>
+<li>B. Apply the filter arguments to the context, then evaluate each filter argument in the new context</li>
+<li>C. Evaluate each filter argument in the original context, perform context transition if there is a row context, apply the filters (overwriting same-column filters), then evaluate the expression</li>
+<li>D. Evaluate the filter arguments one after another, each seeing the previous one's result</li>
+</ul>
+</li>
+<li>
+<p>True or false: <code>CALCULATE ( [Total Revenue], Products[Category] = "Water Sports" )</code> placed on the Camping row of a matrix by Category returns BLANK, because Camping and Water Sports do not overlap.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You write <code>CALCULATE ( [Total Revenue], [Total Revenue] &gt; 1000000 )</code> and receive an error. What is the cause?</p>
+<ul>
+<li>A. Measures cannot be used as the first argument of CALCULATE</li>
+<li>B. A boolean filter argument may compare only a single column with constants; it cannot reference a measure. Use <code>FILTER ( ALL ( Products ), [Total Revenue] &gt; 1000000 )</code> instead</li>
+<li>C. The comparison must be written with <code>&gt;=</code></li>
+<li>D. CALCULATE needs at least two filter arguments</li>
+</ul>
+</li>
+<li>
+<p>A boolean filter argument <code>Stores[Channel] = "Online"</code> is shorthand for which expression?</p>
+<ul>
+<li>A. <code>FILTER ( Stores, Stores[Channel] = "Online" )</code></li>
+<li>B. <code>FILTER ( VALUES ( Stores[Channel] ), Stores[Channel] = "Online" )</code></li>
+<li>C. <code>FILTER ( ALL ( Stores[Channel] ), Stores[Channel] = "Online" )</code></li>
+<li>D. <code>KEEPFILTERS ( Stores[Channel] = "Online" )</code></li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> A matrix has <code>Products[Category]</code> on rows and a slicer on <code>Stores[Channel]</code>. Marcus wants a measure that shows each category's share of <strong>total company revenue</strong> (Water Sports = 39.20%) even when the slicer is set to Online. Which denominator should you use?</p>
+<ul>
+<li>A. <code>CALCULATE ( [Total Revenue], ALL ( Products[Category] ) )</code></li>
+<li>B. <code>CALCULATE ( [Total Revenue], ALLSELECTED () )</code></li>
+<li>C. <code>CALCULATE ( [Total Revenue], REMOVEFILTERS () )</code></li>
+<li>D. <code>CALCULATE ( [Total Revenue], VALUES ( Products[Category] ) )</code></li>
+</ul>
+</li>
+<li>
+<p>True or false: Inside a single CALCULATE, two filter arguments on the same column (<code>Products[Category] = "Water Sports"</code> and <code>Products[Category] = "Camping"</code>) are combined with OR, so the measure returns the sum of both categories.</p>
+</li>
+<li>
+<p>Which statement about ALLSELECTED is correct?</p>
+<ul>
+<li>A. It removes every filter in the model, like REMOVEFILTERS ()</li>
+<li>B. It removes the filters added by the visual itself and keeps slicers and page filters, which is why it gives "visual total" semantics; in a calculated column it behaves like ALL</li>
+<li>C. It is safe to use inside SUMX because iterators do not change its behaviour</li>
+<li>D. It can only be used as a table function, never as a CALCULATE modifier</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> The model has an active relationship <code>Sales[OrderDate] → Dates[Date]</code> and an inactive relationship <code>Sales[ShipDate] → Dates[Date]</code>. Priya needs online revenue by the month goods shipped, while all existing measures must keep using order date. What should you do?</p>
+<ul>
+<li>A. Make the ShipDate relationship active; Power BI will keep the OrderDate relationship active as well</li>
+<li>B. Create a second Dates table for ShipDate</li>
+<li>C. Create a measure <code>Revenue by Ship Date = CALCULATE ( [Total Revenue], USERELATIONSHIP ( Sales[ShipDate], Dates[Date] ) )</code></li>
+<li>D. Create a measure using <code>CROSSFILTER ( Sales[ShipDate], Dates[Date], Both )</code></li>
+</ul>
+</li>
+<li>
+<p>In the Meridian model, <code>Targets</code> relates to the <code>Category</code> table and <code>Products</code> relates to <code>Category</code> (one Category, many Products, single direction). A matrix with <code>Products[Category]</code> on rows shows the same <code>Target Revenue</code> ($57,267,737.00) on every row. Which measure fixes it without changing the model?</p>
+<ul>
+<li>A. <code>CALCULATE ( [Target Revenue], ALL ( Products ) )</code></li>
+<li>B. <code>CALCULATE ( [Target Revenue], CROSSFILTER ( Products[Category], 'Category'[Category], Both ) )</code></li>
+<li>C. <code>CALCULATE ( [Target Revenue], USERELATIONSHIP ( Products[Category], 'Category'[Category] ) )</code></li>
+<li>D. <code>CALCULATE ( [Target Revenue], KEEPFILTERS ( Products[Category] ) )</code></li>
+</ul>
+</li>
+<li>
+<p>True or false: <code>KEEPFILTERS ( Products[Category] = "Water Sports" )</code> makes CALCULATE intersect the new filter with any existing filter on <code>Products[Category]</code> instead of replacing it, so with a Category slicer set to Camping the measure returns BLANK.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> <code>Category Rank = RANKX ( VALUES ( Products[Category] ), [Total Revenue] )</code> returns 1 on every row of a matrix by Category. How should you fix it?</p>
+<ul>
+<li>A. Add <code>, , , DESC</code> as the sort argument</li>
+<li>B. Replace <code>VALUES ( Products[Category] )</code> with <code>ALL ( Products[Category] )</code> so every category is in the ranking table</li>
+<li>C. Convert the measure to a calculated column on Products</li>
+<li>D. Wrap <code>[Total Revenue]</code> in <code>CALCULATE</code></li>
+</ul>
+</li>
+<li>
+<p>Which expression returns the revenue of the ten highest-revenue products?</p>
+<ul>
+<li>A. <code>TOPN ( 10, ALL ( Products ), [Total Revenue] )</code></li>
+<li>B. <code>CALCULATE ( [Total Revenue], TOPN ( 10, ALL ( Products ), [Total Revenue] ) )</code></li>
+<li>C. <code>RANKX ( ALL ( Products ), [Total Revenue] ) &lt;= 10</code></li>
+<li>D. <code>CALCULATE ( [Total Revenue], Products[Rank] &lt;= 10 )</code> where Rank does not exist</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Lena builds a matrix with <code>Stores[Region]</code> on rows and a slicer on <code>Stores[Channel]</code> set to Store. She has two measures: one divides <code>[Total Revenue]</code> by <code>CALCULATE ( [Total Revenue], ALL ( Stores[Region] ) )</code>, the other by <code>CALCULATE ( [Total Revenue], ALL ( Stores ) )</code>. West reads 32.11% in one and 18.22% in the other. Explain which is which and why. (2–3 sentences)</p>
+</li>
+<li>
+<p><strong>[PL-300] Scenario.</strong> Marcus asks for a card that always shows Water Sports revenue as a fixed reference, and a second card that shows Water Sports revenue only when the Category slicer includes Water Sports and is blank otherwise. Which CALCULATE pattern do you use for each, and what is the difference in how the filter is applied? (2–3 sentences)</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>C</td>
+<td>Filter arguments are evaluated in the original filter context and do not see each other; context transition happens next; then filters are applied, replacing existing filters on the same column and adding new ones; finally the expression runs.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>False</td>
+<td>A plain filter argument on an already-filtered column replaces the existing filter, so the Camping row shows Water Sports revenue, $19,838,886.94. Only KEEPFILTERS would give BLANK.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td>Boolean filter arguments are sugar for <code>FILTER ( ALL ( column ), condition )</code> and are restricted to a single column compared with constants; a measure requires an explicit FILTER over a table.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>C</td>
+<td>The boolean form removes existing filters on that one column (<code>ALL</code>) and applies the condition; <code>FILTER ( Stores, ... )</code> and <code>VALUES</code> would keep the current filter, which is not what the shorthand does.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>C</td>
+<td>39.20% is Water Sports ÷ all company revenue, so every filter, including the Channel slicer, must go. <code>ALL ( Products[Category] )</code> keeps the slicer and gives the share of online revenue (42.74%); <code>ALLSELECTED</code> keeps the slicer too; <code>VALUES</code> returns 100%.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>False</td>
+<td>Filter arguments inside one CALCULATE are intersected (AND). No category is both Water Sports and Camping, so the result is BLANK. To get both, use <code>Products[Category] IN { "Water Sports", "Camping" }</code>.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>B</td>
+<td>ALLSELECTED restores the filter context of the outermost iteration (the "shadow" context). In a visual that is the visual's own filters removed; in a calculated column there is nothing to restore, so it acts like ALL; inside iterators it changes meaning.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>C</td>
+<td>USERELATIONSHIP activates the inactive relationship for one CALCULATE only. Two active relationships between the same tables are not allowed (A); a second Dates table works but duplicates the model (B); CROSSFILTER changes direction, not which relationship is active (D).</td>
+</tr>
+<tr>
+<td>9</td>
+<td>B</td>
+<td>The filter sits on Products and cannot travel to the one side (Category) through a single-direction relationship. CROSSFILTER Both makes that relationship bidirectional for this measure so Targets is filtered. USERELATIONSHIP needs an inactive relationship; ALL ( Products ) removes the filter rather than propagating it.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>True</td>
+<td>KEEPFILTERS changes "replace" into "intersect". Camping ∩ Water Sports is empty, so BLANK; when the slicer includes Water Sports the two measures agree at $19,838,886.94.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B</td>
+<td>In a Category row, <code>VALUES ( Products[Category] )</code> contains only that category, so it is ranked alone. <code>ALL ( Products[Category] )</code> brings back all seven categories; Water Sports ranks 1 and Accessories 7.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>B</td>
+<td>TOPN returns a table of the ten rows; on its own (A) it is not a scalar. Passing it as a filter argument to CALCULATE filters Products to those ten rows, giving $6,881,731.20.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>—</td>
+<td>Model answer: 32.11% comes from <code>ALL ( Stores[Region] )</code>: it removes only the Region row filter and keeps the Channel = Store slicer, so the denominator is store revenue $28,727,011.13 and West is 9,223,765.26 ÷ 28,727,011.13. 18.22% comes from <code>ALL ( Stores )</code>: it removes every filter on every Stores column, Channel included, so the denominator is company revenue $50,613,219.96. Name the column when you want the other filters on the same table to survive.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>—</td>
+<td>Model answer: the fixed card uses a plain filter argument, <code>CALCULATE ( [Total Revenue], Products[Category] = "Water Sports" )</code>, which replaces any existing Category filter so it always returns $19,838,886.94. The context-aware card wraps the same argument in KEEPFILTERS, <code>CALCULATE ( [Total Revenue], KEEPFILTERS ( Products[Category] = "Water Sports" ) )</code>, which intersects it with the slicer's filter: Water Sports selected gives $19,838,886.94, anything that excludes it gives BLANK. The difference is overwrite versus intersect.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-03-evaluation-context/index.html">← L2 · 03 DAX II — evaluation context</a><a class="pn next" href="../module-05-iterators-variables/index.html">L2 · 05 DAX IV — iterators and variables →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

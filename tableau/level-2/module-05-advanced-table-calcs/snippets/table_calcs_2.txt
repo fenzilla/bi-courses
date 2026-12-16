@@ -1,0 +1,59 @@
+Module 05 (Tableau Level 2): Advanced table calculations
+Every formula used in lab.md, in lab order, with its Compute Using setting.
+Field names assume the Level 1 renames: [Line Total], [Order Date], [Store Name].
+
+// ---------- Part A: Rolling 12M ----------
+// Rolling 12M Revenue   -- Compute Using: Specific Dimensions, Month of Order Date
+WINDOW_SUM(SUM([Line Total]), -11, 0)
+
+// Position   -- on Filters, condition Position > 11; Compute Using: Month of Order Date
+INDEX()
+
+// ---------- Part B: YoY Monthly ----------
+// YoY % (12 marks back)   -- Compute Using: Table (across) / Month of Order Date
+(SUM([Line Total]) - LOOKUP(SUM([Line Total]), -12))
+  / ABS(LOOKUP(SUM([Line Total]), -12))
+
+// ---------- Part C: Label Last Point ----------
+// Last Point Label   -- on Label; Compute Using: Month of Order Date
+IF LAST() = 0 THEN SUM([Line Total]) END
+
+// ---------- Part D: Bump Chart Ranks ----------
+// Category Rank   -- Compute Using: Specific Dimensions, Category ticked, Year of Order Date unticked
+RANK_DENSE(SUM([Line Total]))
+
+// ---------- Part E: Region Top N ----------
+// Parameter: Top N, Integer, range 1 to 13, step 1, current value 3
+// In Top N   -- on Filters, keep True; Compute Using: Specific Dimensions, Store Name ticked, Region unticked
+INDEX() <= [Top N]
+
+// ---------- Part F: Product Pareto ----------
+// Share of Revenue   -- inner; Compute Using: Product ID (Product ID on Columns, Product Name on Detail)
+SUM([Line Total]) / TOTAL(SUM([Line Total]))
+
+// Running Share   -- outer; Nested Calculations: set BOTH pieces to Product ID (+ Product Name); 172 of 343 products reach 80%
+RUNNING_SUM(SUM([Line Total]) / TOTAL(SUM([Line Total])))
+
+// Product Position   -- Columns, continuous; Compute Using: Product ID (+ Product Name)
+INDEX()
+
+// ---------- Part G: Running Max ----------
+// Running Max   -- Compute Using: Month of Order Date
+RUNNING_MAX(SUM([Line Total]))
+
+// Running Max PV   -- same result, written with PREVIOUS_VALUE; Compute Using: Month of Order Date
+MAX(SUM([Line Total]), PREVIOUS_VALUE(0))
+
+// New Record   -- on Color or Label; Compute Using: Month of Order Date (set every nested piece)
+IF SUM([Line Total]) > ZN(LOOKUP([Running Max PV], -1)) THEN "Record" END
+
+// ---------- Part H: Moving Avg (Padded) ----------
+// 3M Moving Avg   -- Compute Using: Month of Order Date; Show Missing Values ON for the month pill
+WINDOW_AVG(SUM([Line Total]), -2, 0)
+
+// ---------- Stretch ----------
+// Customer Percentile   -- Compute Using: Customer ID
+RANK_PERCENTILE(SUM([Line Total]), 'asc')
+
+// Last 6 Months   -- on Filters, keep True; Compute Using: Month of Order Date
+LAST() < 6

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 2 starter: rebuild the Level 1 model in 20 minutes · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / Starter</nav><article class="content"><h1 id="level-2-starter-rebuild-the-level-1-model-in-20-minutes">Level 2 starter: rebuild the Level 1 model in 20 minutes</h1>
+<p>Use this if you are joining at Level 2, or you do not have <code>Meridian-L1-Capstone.pbix</code>. It produces a file with exactly the model that every Level 2 lab assumes: five tables in a star, a DAX date table marked as a date table with Meridian's October fiscal year, an inactive ShipDate relationship, and the core measures in a <code>_Measures</code> table. It does not rebuild the Level 1 report pages; no Level 2 lab needs them.</p>
+<p><strong>Save as:</strong> <code>Meridian-L1-Capstone.pbix</code> (so that Lab 1's "Start from" line is true), then follow Lab 1.<br />
+<strong>Files:</strong> <code>shared-data/data/L1-core/products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>sales_all.csv</code>. (<code>dates.csv</code> is not needed; we build Dates in DAX.)</p>
+<h2 id="step-1-load-the-four-source-tables-5-min">Step 1: Load the four source tables (≈5 min)</h2>
+<ol>
+<li>Open Power BI Desktop, <strong>File → New</strong>.</li>
+<li><strong>File → Options and settings → Options → Current file → Data Load</strong>: untick <strong>Auto date/time</strong>. (Also untick it under <strong>Global → Data Load</strong> so future files start clean.) Click <strong>OK</strong>.</li>
+<li><strong>Home → Get data → Text/CSV</strong> → <code>products.csv</code> → <strong>Load</strong>. Repeat for <code>stores.csv</code>, <code>customers.csv</code>, <code>sales_all.csv</code>. Pressing <strong>Load</strong> instead of Transform is fine; the files are clean.</li>
+<li>In the Data pane, rename the four tables (right-click → <strong>Rename</strong>) to <strong>Products</strong>, <strong>Stores</strong>, <strong>Customers</strong>, <strong>Sales</strong>.</li>
+<li><strong>Home → Transform data</strong> and check the data types by the icon in each column header, then <strong>Close &amp; Apply</strong>:<ul>
+<li><code>Sales[OrderDate]</code>, <code>Sales[ShipDate]</code>, <code>Products[LaunchDate]</code>, <code>Stores[OpenDate]</code>, <code>Customers[BirthDate]</code>, <code>Customers[JoinDate]</code>: <strong>Date</strong></li>
+<li><code>Sales[ProductID]</code>, <code>Products[ProductID]</code>, <code>Sales[Quantity]</code>: <strong>Whole Number</strong></li>
+<li><code>Sales[UnitPrice]</code>, <code>Sales[Discount]</code>, <code>Sales[LineTotal]</code>, <code>Sales[LineCost]</code>, <code>Products[UnitCost]</code>, <code>Products[ListPrice]</code>: <strong>Decimal Number</strong></li>
+<li><code>StoreID</code>, <code>CustomerID</code>, <code>OrderID</code>, <code>OrderLineID</code>, <code>PromoCode</code>: <strong>Text</strong></li>
+</ul>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint 1:</strong> Table view row counts: Products <strong>343</strong>, Stores <strong>40</strong>, Customers <strong>24,000</strong>, Sales <strong>169,502</strong>.</p>
+</blockquote>
+<h2 id="step-2-the-dates-table-in-dax-4-min">Step 2: The Dates table in DAX (≈4 min)</h2>
+<ol start="6">
+<li><strong>Modeling → New table</strong>, paste, press Enter:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Dates =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2022, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" &amp; ROUNDUP ( MONTH ( [Date] ) / 3, 0 ),
+    "YearQuarter", YEAR ( [Date] ) &amp; "-Q" &amp; ROUNDUP ( MONTH ( [Date] ) / 3, 0 ),
+    "MonthNumber", MONTH ( [Date] ),
+    "MonthName", FORMAT ( [Date], "MMMM" ),
+    "MonthShort", FORMAT ( [Date], "MMM" ),
+    "YearMonth", FORMAT ( [Date], "YYYY-MM" ),
+    "DayOfWeek", WEEKDAY ( [Date], 2 ),
+    "DayName", FORMAT ( [Date], "dddd" ),
+    "IsWeekend", WEEKDAY ( [Date], 2 ) &gt;= 6,
+    "FiscalYear", IF ( MONTH ( [Date] ) &gt;= 10, YEAR ( [Date] ) + 1, YEAR ( [Date] ) ),
+    "FiscalQuarter", "FQ" &amp; ( INT ( MOD ( MONTH ( [Date] ) + 2, 12 ) / 3 ) + 1 ),
+    "FiscalYearLabel", "FY" &amp; IF ( MONTH ( [Date] ) &gt;= 10, YEAR ( [Date] ) + 1, YEAR ( [Date] ) )
+)</code></pre>
+<ol start="7">
+<li>With Dates selected in the Data pane: <strong>Table tools → Mark as date table</strong> → choose <strong>Date</strong> → <strong>OK</strong>.</li>
+<li>Select <code>Dates[MonthName]</code> → <strong>Column tools → Sort by column → MonthNumber</strong>. Repeat: <code>DayName</code> sorted by <code>DayOfWeek</code>, <code>FiscalYearLabel</code> sorted by <code>FiscalYear</code>.</li>
+<li>Optional: in the Data pane right-click <code>Dates[Year]</code> → <strong>Create hierarchy</strong>, then add <code>Quarter</code> and <code>MonthName</code> to it (right-click each → <strong>Add to hierarchy</strong>). Rename it <strong>Calendar</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint 2:</strong> Dates has <strong>1,826</strong> rows (2022-01-01 to 2026-12-31). FY2026 runs 2025-10-01 to 2026-09-30.</p>
+</blockquote>
+<h2 id="step-3-relationships-4-min">Step 3: Relationships (≈4 min)</h2>
+<ol start="10">
+<li>Open <strong>Model view</strong>. <strong>Home → Manage relationships</strong> and delete anything Power BI autodetected, so that you create every relationship yourself.</li>
+<li>Drag the many-side column onto the one-side column for each row below (or <strong>New relationship</strong> in the dialog). Check that each shows *<em>Many to one (<em>:1)</em></em> and <strong>Cross-filter direction: Single</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>From (many)</th>
+<th>To (one)</th>
+<th>Active</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Sales[ProductID]</code></td>
+<td><code>Products[ProductID]</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>Sales[StoreID]</code></td>
+<td><code>Stores[StoreID]</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>Sales[CustomerID]</code></td>
+<td><code>Customers[CustomerID]</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>Sales[OrderDate]</code></td>
+<td><code>Dates[Date]</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>Sales[ShipDate]</code></td>
+<td><code>Dates[Date]</code></td>
+<td><strong>No</strong> (untick "Make this relationship active")</td>
+</tr>
+</tbody>
+</table>
+<ol start="12">
+<li>Hide the foreign keys in Sales: right-click <code>ProductID</code>, <code>StoreID</code>, <code>CustomerID</code> → <strong>Hide in report view</strong>. Leave <code>OrderID</code>, <code>OrderLineID</code>, <code>OrderDate</code>, <code>ShipDate</code> visible.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint 3:</strong> Model view shows four solid lines and one dashed line (ShipDate) from Sales. A table visual of <code>Products[Category]</code> and <code>Sales[LineTotal]</code> shows <strong>Water Sports 19,838,886.94</strong> at the top, not the same number on every row.</p>
+</blockquote>
+<h2 id="step-4-the-_measures-table-and-core-measures-6-min">Step 4: The <code>_Measures</code> table and core measures (≈6 min)</h2>
+<ol start="13">
+<li><strong>Home → Enter data</strong>. Leave the single empty column, name the table <strong>_Measures</strong>, click <strong>Load</strong>.</li>
+<li>Select <code>_Measures</code> in the Data pane. For each measure below: <strong>Table tools → New measure</strong>, paste, press Enter, then set the format in <strong>Measure tools</strong> (Currency 2 dp for money, Percentage 2 dp for ratios, Whole number with thousands separator for counts, Decimal 2 dp for Lines per Order).</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Total Revenue = SUM ( Sales[LineTotal] )
+Total Cost = SUM ( Sales[LineCost] )
+Gross Margin = [Total Revenue] - [Total Cost]
+Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
+Units Sold = SUM ( Sales[Quantity] )
+Order Count = DISTINCTCOUNT ( Sales[OrderID] )
+Line Count = COUNTROWS ( Sales )
+Customer Count = DISTINCTCOUNT ( Sales[CustomerID] )
+Average Order Value = DIVIDE ( [Total Revenue], [Order Count] )
+Lines per Order = DIVIDE ( [Line Count], [Order Count] )
+Average Discount = AVERAGE ( Sales[Discount] )
+Revenue per Customer = DIVIDE ( [Total Revenue], [Customer Count] )</code></pre>
+<p>(Enter them one at a time; the DAX editor takes one measure per <strong>New measure</strong>.)</p>
+<ol start="15">
+<li>After the first measure exists, delete the empty <code>Column1</code> from <code>_Measures</code> (right-click → <strong>Delete from model</strong>). The table moves to the top of the Data pane with a calculator icon.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint 4:</strong> Cards with no filters read <strong>Total Revenue $50,613,219.96</strong>, <strong>Total Cost $27,320,441.90</strong>, <strong>Gross Margin $23,292,778.06</strong>, <strong>Margin % 46.02%</strong>, <strong>Units Sold 210,224</strong>, <strong>Order Count 108,695</strong>, <strong>Line Count 169,502</strong>, <strong>Customer Count 22,726</strong>, <strong>Average Order Value $465.64</strong>, <strong>Lines per Order 1.56</strong>, <strong>Average Discount 7.29%</strong>, <strong>Revenue per Customer $2,227.11</strong>. A table of <code>Dates[Year]</code> and Total Revenue shows <strong>2025 = $11,815,659.61</strong>; a table of <code>Dates[FiscalYearLabel]</code> shows <strong>FY2026 = $12,961,664.15</strong>.</p>
+</blockquote>
+<h2 id="step-5-save-1-min">Step 5: Save (≈1 min)</h2>
+<ol start="16">
+<li><strong>File → Save as</strong> → <code>Meridian-L1-Capstone.pbix</code>. Open <code>powerbi/level-2/module-01-modeling-advanced/lab.md</code>.</li>
+</ol>
+<h2 id="what-you-do-not-have-and-do-not-need">What you do not have (and do not need)</h2>
+<ul>
+<li>The Level 1 report pages, theme, bookmarks and drill-through pages. Level 2 labs build their own pages.</li>
+<li>The <code>DataFolder</code> parameter from Level 1 Module 04. Module 02 of Level 2 creates the <code>RangeStart</code>/<code>RangeEnd</code> parameters from scratch, and Module 11's Rejoining section shows how to add <code>DataFolder</code> (two minutes) before the deployment-rule exercise.</li>
+<li><code>Products[Category Manager]</code> (a Level 1 Module 04 merge). Nothing in Level 2 uses it.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every category shows $50,613,219.96</td>
+<td>Missing Sales → Products relationship</td>
+<td>Step 11</td>
+</tr>
+<tr>
+<td>Date columns show a hierarchy icon and a Year/Quarter/Month drill</td>
+<td>Auto date/time still on</td>
+<td>Untick it (step 2); the hidden auto date tables disappear on their own</td>
+</tr>
+<tr>
+<td>"Mark as date table" is greyed out</td>
+<td><code>Dates[Date]</code> is not a Date type or has gaps/duplicates</td>
+<td>It cannot happen with the CALENDAR formula; check you pasted all of it</td>
+</tr>
+<tr>
+<td>Relationship dialog offers only Many to many</td>
+<td>A key column has duplicates on the "one" side, or you dragged the wrong way</td>
+<td>Drag from the Sales column to the dimension column; check Products has 343 distinct ProductIDs</td>
+</tr>
+</tbody>
+</table></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

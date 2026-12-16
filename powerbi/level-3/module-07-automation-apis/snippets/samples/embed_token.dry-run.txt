@@ -1,0 +1,35 @@
+DRY RUN: nothing will be sent
+POST https://api.powerbi.com/v1.0/myorg/GenerateToken
+Authorization: Bearer <service-principal-access-token>
+Content-Type: application/json
+{
+  "reports": [
+    {
+      "id": "e9f0a1b2-0000-4000-8000-00000000000e",
+      "allowEdit": false
+    }
+  ],
+  "datasets": [
+    {
+      "id": "d5e6f7a8-0000-4000-8000-00000000000d"
+    }
+  ],
+  "targetWorkspaces": [
+    {
+      "id": "a1b2c3d4-0000-4000-8000-000000000007"
+    }
+  ],
+  "lifetimeInMinutes": 60,
+  "identities": [
+    {
+      "username": "catherine.king@meridianoutfitters.example",
+      "roles": [
+        "Regional Manager"
+      ],
+      "datasets": [
+        "d5e6f7a8-0000-4000-8000-00000000000d"
+      ]
+    }
+  ]
+}
+  200 OK (dry-run)

@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI Level 3: Advanced and Enterprise · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../index.html">Start here</a><a href="../index.html">Power BI</a><a href="../../tableau/index.html">Tableau</a><a href="../../data/index.html">Data</a><a href="../../downloads/index.html">Downloads</a><a href="../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="index.html">Level overview and syllabus</a></p><ol><li><a href="module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Start here</a> / <a href="../index.html">Power BI</a> / Level 3</nav><article class="content"><h1 id="power-bi-level-3-advanced-and-enterprise">Power BI Level 3: Advanced and Enterprise</h1><div class="level-start"><a class="btn" href="module-01-enterprise-architecture/index.html">Start Module 01 →</a><a class="btn ghost" href="../../downloads/Meridian-PowerBI-Level-3.zip">Download Level 3 (zip)</a></div>
+<p><strong>Audience:</strong> analysts who completed Level 2 (strong DAX, a secured and deployed model) and now own the platform around it.<br />
+<strong>Outcome:</strong> design, build, automate, govern and defend an enterprise Power BI / Fabric solution: composite models and aggregations, a Fabric lakehouse with Direct Lake, incremental refresh, advanced DAX patterns, external tools, paginated reports, REST automation and embedding, governance, Copilot, and an architecture capstone with a practice exam for DP-600.<br />
+<strong>Time:</strong> 9 modules × (60–75 min lecture + 90 min lab + 15 min quiz) ≈ 25 hours, plus a 10–12 hour capstone and a 45-minute practice exam.<br />
+<strong>Tools:</strong> Power BI Desktop (2026 monthly release); a Microsoft Fabric trial capacity (every lab that needs one has a graded "no capacity / offline" fallback); Tabular Editor 2, DAX Studio, ALM Toolkit, Bravo (all free); Power BI Report Builder; PowerShell with <code>MicrosoftPowerBIMgmt</code>; Python 3 (pandas optional); SQL Server Express or LocalDB for Module 1's DirectQuery table.<br />
+<strong>Data:</strong> all of <code>shared-data/data/</code> (<code>L1-core/</code>, <code>L2-analyst/</code>, <code>L3-enterprise/</code>) and <code>shared-data/data/database/meridian.db</code>. Every number quoted in a lab is in <code>shared-data/REFERENCE_NUMBERS.md</code> or its appendix (Level 3 sections for Modules 1–6, 9 and 10).</p>
+<p>The story continues from Levels 1 and 2: you are now the senior analyst on <strong>Meridian Outfitters'</strong> platform team. Sam Kowalczyk (IT / Data Platform lead) is the stakeholder for most of the level; Dana, Marcus, Priya, Tomás and Lena ask for the analytical pieces, and the capstone asks you to assemble everything into one platform and defend it.</p>
+<h2 id="syllabus">Syllabus</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Module folder</th>
+<th>Title</th>
+<th>Lecture covers</th>
+<th>Lab (stakeholder) → deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><a href="module-01-enterprise-architecture/index.html">module-01-enterprise-architecture</a></td>
+<td>Enterprise architecture and composite models</td>
+<td>Reference architectures; storage modes (Import, DirectQuery, Dual, Direct Lake); composite models and chaining; DirectQuery design rules; user-defined aggregations; large model format; golden dataset, certification, workspace topology</td>
+<td>Priya and Sam: Import star + <code>WebSessions</code> in DirectQuery (SQL Server or Lakehouse SQL endpoint; Import fallback) with the 11,858-row <code>WebSessions_Agg</code>, Dual dimensions, hits/misses proven in DAX Studio; publish to <strong>Meridian Analytics (Dev)</strong>; thin report; composite over the model; an ADR → <code>Meridian-L3-M01.pbip</code></td>
+</tr>
+<tr>
+<td>02</td>
+<td><a href="module-02-fabric-for-bi/index.html">module-02-fabric-for-bi</a></td>
+<td>Microsoft Fabric for the BI developer</td>
+<td>OneLake; Lakehouse vs Warehouse vs Eventhouse; Dataflows Gen2; pipelines; PySpark for BI people; Delta and the SQL analytics endpoint; Direct Lake, framing and fallback; shortcuts; capacity units; medallion; Git integration</td>
+<td>Sam: workspace <strong>Meridian Fabric (Dev)</strong>, lakehouse <code>meridian_lh</code> with bronze/silver/gold, Dataflow Gen2, notebook, Direct Lake model <code>Meridian Gold</code>, daily pipeline; compare framing with an Import refresh → Fabric items + <code>Meridian-L3-M02.pbip</code> (live-connected)</td>
+</tr>
+<tr>
+<td>03</td>
+<td><a href="module-03-incremental-refresh-advanced-m/index.html">module-03-incremental-refresh-advanced-m</a></td>
+<td>Incremental refresh and advanced Power Query</td>
+<td>RangeStart/RangeEnd, folding, policy, partitions (Year / YearQn / YearQnMM names), detect data changes, hybrid tables, XMLA partition management, bootstrap; dataflow incremental refresh; custom connectors; recursion, generics, schema drift, <code>Web.Contents</code> paging; enhanced refresh and orchestration</td>
+<td>Sam: reopen <code>Meridian-L3-M01.pbip</code>; <code>Sales</code> from <code>meridian.db</code> over ODBC (Import) with a folding filter and a 5-year / 1-month policy; partitions over XMLA; bootstrap with TMSL; <code>fnGetPages</code>; recursion; dry-run enhanced refresh script → <code>Meridian-L3-M03.pbip</code></td>
+</tr>
+<tr>
+<td>04</td>
+<td><a href="module-04-advanced-dax-patterns/index.html">module-04-advanced-dax-patterns</a></td>
+<td>DAX VII: advanced patterns</td>
+<td>Dynamic segmentation; ABC static vs dynamic; running total without a date; cohort retention; new/returning/lost; basket analysis; period comparison; currency conversion; parent-child hierarchies; events in progress; performance per pattern</td>
+<td>Lena, Tomás, Priya, Marcus: cohort matrix (Jan 2024: 164, 9.15% at month 3), ABC 130/96/117, price bands, basket affinity (Expedition Kayak 960: 433 orders), EUR daily vs average rate (€11,309,440.71 vs €11,276,473.83), Org Hierarchy, open orders (peak 353 on 2025-12-07) → <code>Meridian-L3-M04.pbip</code></td>
+</tr>
+<tr>
+<td>05</td>
+<td><a href="module-05-external-tools/index.html">module-05-external-tools</a></td>
+<td>Tabular Editor, DAX Studio and the external-tools ecosystem</td>
+<td>External Tools registration; TE2 vs TE3; TOM, TMDL, C# scripting; Best Practice Analyzer; OLS and calculation groups in TE; ALM Toolkit; DAX Studio timings, plans, VertiPaq, benchmark; Bravo, Measure Killer, semantic-link</td>
+<td>Sam: 18 scripted time variants, BPA zero errors, OLS on <code>Customers[Email]</code> for <strong>Region Manager</strong>, selective ALM deploy, FILTER-vs-boolean trace, Bravo format; <strong>Part H publishes the shared model as Meridian Enterprise Model and the thin report Meridian Executive</strong> → <code>Meridian-L3-M05.pbip</code> + <code>.vpax</code> + <code>Meridian-Executive.pbix</code></td>
+</tr>
+<tr>
+<td>06</td>
+<td><a href="module-06-paginated-reports/index.html">module-06-paginated-reports</a></td>
+<td>Paginated reports</td>
+<td>When paginated beats interactive; Report Builder; DAX datasets with <code>@</code> parameters; cascading parameters; tablix, groups, totals; VB expressions and conditional formatting; page setup; exports; publishing requirements; subscriptions; the paginated report visual; RLS</td>
+<td>Marcus: <code>Meridian-Store-PnL.rdl</code> on <strong>Meridian Enterprise Model</strong>, Store × Month parameters, matrix on the <code>Category[Category]</code> bridge (Seattle Dec 2025: $19,223 / 98.0%), PDF/Excel export, published as <strong>Meridian Store P&amp;L</strong>, two subscriptions, embedded in <strong>Meridian Executive</strong>, RLS test → <code>.rdl</code> + published report (no <code>.pbip</code> change)</td>
+</tr>
+<tr>
+<td>07</td>
+<td><a href="module-07-automation-apis/index.html">module-07-automation-apis</a></td>
+<td>Automation, APIs and embedding</td>
+<td>Service principals and tokens; REST endpoints (refresh, enhanced refresh, export to file, admin scan, activity events); PowerShell and Python; Fabric REST and <code>fab</code>; Power Automate; six embedding models and the JavaScript SDK; profiles; XMLA/TOM; throttling; hygiene</td>
+<td>Sam and Marcus: app registration (or the "if you cannot" path), <code>list_and_refresh.ps1</code>, <code>export_report.py</code> (West PDF $9,223,765.26; enhanced refresh of <code>2026Q1</code>…<code>2026Q411</code>), Power Automate flow, secure embed and app-owns-data pages, <code>admin_scan.py</code> → <code>Meridian-L3-M07-scripts/</code> (no <code>.pbip</code> change)</td>
+</tr>
+<tr>
+<td>08</td>
+<td><a href="module-08-governance-adoption/index.html">module-08-governance-adoption</a></td>
+<td>Governance and adoption</td>
+<td>Adoption roadmap; tenant settings; capacity metrics; domains; endorsement, lineage, impact analysis, catalog; activity and scan APIs; workspace, model and report standards; pipelines and approvals; CoE; protection, DLP, residency; cost</td>
+<td>Sam: activity findings and lineage map from sample data, endorsement and labels in Dev, two measure descriptions added to <code>Meridian-L3-M05.pbip</code> and republished, <code>Meridian-BI-Standards.md</code>, pipeline rules and roles table, 25-setting tenant review → <code>governance/</code></td>
+</tr>
+<tr>
+<td>09</td>
+<td><a href="module-09-copilot-ai/index.html">module-09-copilot-ai</a></td>
+<td>Copilot and AI in Power BI</td>
+<td>The AI feature map and its requirements; Prep data for AI (descriptions, synonyms, verified answers, AI instructions); Copilot DAX and the review order; report page generation and critique; narrative visual; AI functions; data agents; limits and governance of AI</td>
+<td>Dana and Sam: reopen <code>Meridian-L3-M05.pbip</code>; descriptions, synonyms, 5 verified answers; eight Copilot measures reviewed (three planted errors); Returns overview page; narrative visual on <strong>Meridian Executive</strong>; classify 50 complaints in a notebook; a data agent with a test log → <code>Meridian-L3-M09.pbip</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="module-10-capstone/index.html">module-10-capstone</a></td>
+<td>Level 3 capstone: Meridian Enterprise Analytics Platform</td>
+<td>Brief, rubric, architecture review protocol, presenting an architecture in 15 minutes; 20-question DP-600 / PL-300 practice exam</td>
+<td>Sam and Dana: architecture document, lakehouse (or dataflow fallback), certified composite model with incremental refresh, patterns, RLS + OLS, BPA clean, Copilot-prepared; thin report and paginated P&L; automation with dry runs and a nightly schedule; governance pack; runbook; 15-minute presentation → <code>Meridian-L3-Capstone/</code> in Git</td>
+</tr>
+</tbody>
+</table>
+<p>Each module folder holds <code>README.md</code> (overview, objectives, files, how it fits the story), <code>deck.json</code> (the lecture, rendered to <code>module-XX-&lt;slug&gt;-slides.pptx</code>), <code>lab.md</code>, <code>quiz.md</code> and a <code>snippets/</code> folder. Module 10 replaces the lab and quiz with <code>project-brief.md</code>, <code>rubric.md</code>, <code>solution-walkthrough.md</code> and <code>practice-exam.md</code>.</p>
+<h2 id="prerequisites-and-setup">Prerequisites and setup</h2>
+<ol>
+<li><strong>Level 2 complete</strong>, or at least fluent: evaluation contexts and CALCULATE, iterators, time intelligence, calculation groups, performance tuning with DAX Studio, dynamic RLS, PBIP and deployment pipelines. Level 3 does not re-teach them.</li>
+<li><strong>The starting file.</strong> Lab 1 opens <code>Meridian-L2-Capstone.pbip</code>. If you do not have it, <a href="starter/index.html">starter/README.md</a> rebuilds the Level 2 end state in about 30 minutes: the Level 1 star, the Level 2 facts (Returns, Targets, Inventory), Employees with its <code>Path</code> column, the hidden <code>Security Region Access</code> table, the <code>Category</code> bridge, the <code>Time Calculations</code> calculation group, the core measures and the three Level 2 RLS roles <strong>Region Manager</strong>, <strong>Store Manager</strong> and <strong>Executive</strong>. Save it under that exact name.</li>
+<li><strong>Windows and Power BI Desktop</strong> (a 2026 monthly release) with <strong>Power BI Project (.pbip)</strong> saving on. Every model deliverable in this level is a PBIP folder.</li>
+<li><strong>Data.</strong> Copy <code>shared-data/data/</code> to a short local path (for example <code>C:\Meridian\data\</code>) and <code>shared-data/data/database/meridian.db</code> next to it; install the 64-bit SQLite ODBC driver (Module 3) and, for Module 1, SQL Server Express/LocalDB or use a Fabric Lakehouse.</li>
+<li><strong>Account and capacity.</strong> A work or school account with a <strong>Microsoft Fabric trial</strong> (start it a week before Module 1 from the account manager in the Service; tenant admins sometimes block self-service trials, so ask early). The Level 2 workspaces <strong>Meridian Analytics (Dev)</strong>, <strong>(Test)</strong> and <strong>(Prod)</strong> are reused; create <strong>Meridian Analytics (Dev)</strong> in Module 1 if you do not have it. Module 2 creates <strong>Meridian Fabric (Dev)</strong> on the trial capacity. Students without any capacity complete every lab through its fallback and lose no marks.</li>
+<li><strong>Rendering the decks (instructors).</strong> From the repository root, <code>node tools/build_all.js powerbi/level-3</code> (Node.js required) renders every <code>module-XX-&lt;slug&gt;-slides.pptx</code>; the speaker notes are the full lecture.</li>
+</ol>
+<h2 id="tools-and-licences-by-module">Tools and licences by module</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Needs</th>
+<th>Licence / capacity</th>
+<th>If you do not have it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>Desktop, DAX Studio, SQL Server Express/LocalDB <strong>or</strong> a Fabric Lakehouse (the built-in ODBC connector is Import-only, so <code>meridian.db</code> cannot be the DirectQuery source)</td>
+<td>Pro, PPU or trial workspace for Part C</td>
+<td>Import fallback from the CSV with a simulated aggregation; offline alternative for Part C</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Fabric portal, Desktop</td>
+<td><strong>Fabric trial capacity</strong></td>
+<td>Power Query / Dataflows Gen1 and an Import model, saved as <code>Meridian-L3-M02.pbip</code></td>
+</tr>
+<tr>
+<td>03</td>
+<td>Desktop, 64-bit SQLite ODBC driver, on-premises data gateway, Tabular Editor 2, optionally SSMS and DAX Studio, PowerShell</td>
+<td>Fabric/Premium/PPU for the XMLA endpoint (Parts B–C, F)</td>
+<td>Pro route (refresh history and row counts); Part C read-and-predict; Part F dry run</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Desktop; Python 3 with pandas optional (<code>snippets/expected_values.py</code>)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Tabular Editor 2, DAX Studio, ALM Toolkit, Bravo (all free)</td>
+<td>XMLA Read Write capacity for Part E; a workspace for Part H</td>
+<td>Part E against a second Desktop window; Part H built locally and published later</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Power BI Report Builder, Desktop</td>
+<td>Pro, PPU or trial workspace for Parts D–F</td>
+<td>Parts A–C need read access to the model only; Part D questions answered in writing</td>
+</tr>
+<tr>
+<td>07</td>
+<td>PowerShell 7 with <code>MicrosoftPowerBIMgmt</code>, Python 3.10+ (<code>msal</code>, <code>requests</code> for live mode), browser</td>
+<td>Entra app registration approved by a Fabric admin; capacity for export and enhanced refresh</td>
+<td>Every script has <code>-WhatIf</code> / <code>--dry-run</code> with expected output in <code>snippets/samples/</code></td>
+</tr>
+<tr>
+<td>08</td>
+<td>Python 3.10+ (standard library), Desktop, browser</td>
+<td>Dev workspace for Part C</td>
+<td>Offline impact analysis on the sample scan</td>
+</tr>
+<tr>
+<td>09</td>
+<td>Desktop, Tabular Editor 2, Fabric portal</td>
+<td>Fabric trial (F64-equivalent) with the Copilot tenant setting on</td>
+<td><code>snippets/copilot_outputs.md</code> review exercise; classic Smart narrative; hand classification</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Everything above, Git</td>
+<td>Fabric trial for the lakehouse, Direct Lake experiment, pipelines and certification</td>
+<td>Dataflow fallback and offline alternatives earn the same points when chosen and justified</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-file-chain-and-what-each-module-expects">The file chain and what each module expects</h2>
+<p>Labs are cumulative, with three deliberate breaks that every "Start from" and "Rejoining" section states. Names matter; later modules, scripts and sample files look for them exactly.</p>
+<table>
+<thead>
+<tr>
+<th>After module</th>
+<th>Model project</th>
+<th>Published / other deliverables later modules rely on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starter</td>
+<td><code>Meridian-L2-Capstone.pbip</code>: star + Returns, Targets, Inventory, Employees (<code>Path</code>), <code>Security Region Access</code> (hidden), <code>Category</code>, <code>Time Calculations</code>, roles <strong>Region Manager</strong>, <strong>Store Manager</strong>, <strong>Executive</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>01</td>
+<td><code>Meridian-L3-M01.pbip</code>: + <code>WebSessions</code> (DirectQuery), <code>WebSessions_Agg</code> (Import, hidden, registered), <code>WebDevice</code>/<code>WebChannel</code> (Dual), five web measures</td>
+<td><code>Meridian-L3-M01-Thin.pbix</code>, <code>Meridian-L3-M01-Composite.pbix</code>, <code>ADR-001-storage-architecture.md</code>; workspace <strong>Meridian Analytics (Dev)</strong></td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>Meridian-L3-M02.pbip</code>: a <strong>live connection</strong> to the Direct Lake model <code>Meridian Gold</code> (not reopened by any later module)</td>
+<td>Workspace <strong>Meridian Fabric (Dev)</strong>, lakehouse <code>meridian_lh</code> (bronze/silver/gold), <code>df_silver_products</code>, <code>nb_build_gold</code>, <code>pl_daily_gold</code>; reused in Modules 9 and 10</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>Meridian-L3-M03.pbip</code> (saved from <strong>M01</strong>): <code>RangeStart</code>/<code>RangeEnd</code>, <code>Sales</code> from <code>meridian.db</code> over ODBC (Import) with the 5-year / 1-month policy, <code>fnGetPages</code>, <code>StoreEvents</code>, <code>Recursion_Demo</code></td>
+<td>Published model with partitions <code>2022</code>…<code>2026Q411</code> (names depend on the refresh date)</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>Meridian-L3-M04.pbip</code>: <code>Cohort Month</code>, <code>Months Since</code>, <code>ABC Class</code>, <code>ABC A Threshold</code>, <code>Price Bands</code>, <code>Products Filter</code>, <code>ExchangeRates</code>, <code>Currency Selector</code>, Level 1–5 columns, <code>Org Hierarchy</code>, <code>Manager Path</code>, the pattern measures</td>
+<td>—</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>Meridian-L3-M05.pbip</code>: 18 time variants in <code>Time variants\…</code>, BPA-clean metadata, OLS <code>Customers[Email] = none</code> for Region Manager, formatted DAX</td>
+<td><strong>Meridian Enterprise Model</strong> (Promoted) and the thin report <strong>Meridian Executive</strong> (<code>Meridian-Executive.pbix</code>) in <strong>Meridian Analytics (Dev)</strong>; <code>Meridian-L3-M04</code> published to <strong>(Test)</strong> as the ALM target; <code>Meridian-L3-M05.vpax</code>, <code>lab05-timings.md</code></td>
+</tr>
+<tr>
+<td>06</td>
+<td>unchanged</td>
+<td><code>Meridian-Store-PnL.rdl</code>, published as <strong>Meridian Store P&amp;L</strong> with two subscriptions; <strong>Store P&amp;L</strong> page in <strong>Meridian Executive</strong></td>
+</tr>
+<tr>
+<td>07</td>
+<td>unchanged</td>
+<td><code>Meridian-L3-M07-scripts/</code> (scripts, <code>config.env</code> without secrets, dry-run logs, <code>inventory.json</code>, <code>Meridian-West.pdf</code>); app <code>Meridian-BI-Automation</code>; flow <code>Meridian alert to West PDF</code></td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>Meridian-L3-M05.pbip</code> with descriptions on <code>Total Revenue</code> and <code>Net Revenue</code>, republished</td>
+<td><code>governance/</code> (findings, lineage map, endorsement log, <code>Meridian-BI-Standards.md</code>, pipeline rules, tenant review); report Promoted; label applied or recorded</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>Meridian-L3-M09.pbip</code> (saved from <strong>M05</strong>): descriptions on every visible measure, synonyms, AI schema and instructions, verified answers, reviewed Copilot measures, <strong>Returns overview</strong> page</td>
+<td>Notebook with <code>complaints_classified</code>; data agent <code>Meridian Analyst</code>; <strong>Meridian Executive</strong> with a narrative visual</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>Meridian-L3-Capstone/model/Meridian-L3-Capstone.pbip</code> (from <strong>M09</strong>)</td>
+<td>The repository: <code>docs/</code>, <code>reports/</code> (<code>Meridian-Exec.pbip</code>, <code>Store-PnL.rdl</code>), <code>fabric/</code>, <code>automation/</code>, <code>governance/</code>, <code>tests/</code>, <code>Self-check.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>Conventions that hold across the level: anything that touches Targets groups on the <code>Category[Category]</code> bridge, never <code>Products[Category]</code>; attainment colour bands are green ≥ 95%, amber 85–95%, red &lt; 85%; incremental-refresh partition names follow Power BI's Year / YearQn / YearQnMM scheme (<code>2022</code>, <code>2026Q1</code>, <code>2026Q410</code>) and depend on the refresh date, so read them from Tabular Editor before you script against them.</p>
+<h2 id="schedules">Schedules</h2>
+<h3 id="10-week-cadence-one-module-per-week-about-3-hours-per-week">10-week cadence (one module per week, about 3 hours per week)</h3>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Module</th>
+<th>Session plan</th>
+<th>Homework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>01</td>
+<td>Setup check: Fabric trial started, SQL Server or Lakehouse ready (15 min) · lecture (70) · lab Parts A–B</td>
+<td>Lab Parts C–D, quiz 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>02</td>
+<td>Lecture · lab Parts A–D (capacity)</td>
+<td>Lab Parts E–F, quiz 2; keep <code>Meridian-L3-M01.pbip</code> for next week</td>
+</tr>
+<tr>
+<td>3</td>
+<td>03</td>
+<td>Lecture · lab Parts A, B, D</td>
+<td>Lab Parts C, E, F (dry run), quiz 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>04</td>
+<td>Lecture · lab Parts A–D</td>
+<td>Lab Parts E–G, quiz 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>05</td>
+<td>Lecture · lab Parts A–D (offline)</td>
+<td>Lab Parts E–H (publish!), quiz 5; install Report Builder</td>
+</tr>
+<tr>
+<td>6</td>
+<td>06</td>
+<td>Lecture · lab Parts A–C</td>
+<td>Lab Parts D–F, quiz 6; request the app registration for Module 7</td>
+</tr>
+<tr>
+<td>7</td>
+<td>07</td>
+<td>Lecture · lab Parts A–C (dry run in class)</td>
+<td>Lab Parts D–F, quiz 7</td>
+</tr>
+<tr>
+<td>8</td>
+<td>08</td>
+<td>Lecture · lab Parts A, B, D</td>
+<td>Lab Parts C, E, F, quiz 8</td>
+</tr>
+<tr>
+<td>9</td>
+<td>09</td>
+<td>Lecture · lab Parts A–C</td>
+<td>Lab Parts D–F, quiz 9; read the capstone brief and rubric</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10</td>
+<td>Launch deck (40 min) · architecture options workshop in pairs (40) · build session</td>
+<td>Finish the capstone over two to three weeks; presentations and the practice exam in a follow-up session</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-week-cadence-two-modules-per-week-about-6-hours-per-week-two-evenings-or-one-full-day">5-week cadence (two modules per week, about 6 hours per week; two evenings or one full day)</h3>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Modules</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>01 + 02</td>
+<td>The trial capacity, SQL Server (or Lakehouse) and DAX Studio must be ready before the first session; send the setup section two weeks ahead. Module 2 is the longest hands-on Fabric lab; keep Part F as reading</td>
+</tr>
+<tr>
+<td>2</td>
+<td>03 + 04</td>
+<td>Module 3 reopens <code>Meridian-L3-M01.pbip</code>, not the Module 2 project; check everyone has it before starting. Module 4 is pure Desktop and can be split A–D / E–G</td>
+</tr>
+<tr>
+<td>3</td>
+<td>05 + 06</td>
+<td>Module 5 Part H must be finished before Module 6 starts: Module 6 reads <strong>Meridian Enterprise Model</strong> and <strong>Meridian Executive</strong> from the Service</td>
+</tr>
+<tr>
+<td>4</td>
+<td>07 + 08</td>
+<td>Both labs run fully in dry-run / sample-data mode; students with an approved app registration run Module 7 live. Module 8 Part C republishes <code>Meridian-L3-M05.pbip</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>09 + 10</td>
+<td>Module 9, then the capstone launch; the capstone itself is finished as homework over two to three weeks, with the practice exam after submission</td>
+</tr>
+</tbody>
+</table>
+<p>Self-paced learners: budget about 3 hours per module and do them in order. Do not skip Module 5 Part H or Module 8 Part C even if you skip the stretch goals: Modules 6–9 and the capstone depend on the published <strong>Meridian Enterprise Model</strong> and <strong>Meridian Executive</strong>.</p>
+<h2 id="grading">Grading</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Weight</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quizzes (Modules 1–9)</td>
+<td>20%</td>
+<td>12 questions each, answer key in <code>quiz.md</code>; 2–4 per quiz are marked <strong>[PL-300]</strong> or <strong>[DP-600]</strong> exam style. Best 8 of 9 count.</td>
+</tr>
+<tr>
+<td>Labs (Modules 1–9)</td>
+<td>40%</td>
+<td>A lab is complete when its checkpoints match the answer key and the deliverable (project folder, <code>.rdl</code>, scripts folder or <code>governance/</code> folder) opens with the expected objects; the Checkpoint boxes and the answer-key table in each <code>lab.md</code> are the marking scheme. Fallback and dry-run routes are graded equally. Stretch goals earn no extra credit.</td>
+</tr>
+<tr>
+<td>Capstone (Module 10)</td>
+<td>30%</td>
+<td>100-point rubric in <code>module-10-capstone/rubric.md</code>: Architecture document 20 · Data platform &amp; model 25 · Security &amp; governance 15 · Automation &amp; lifecycle 15 · Reports 10 · Presentation &amp; runbook 15. Passing 70, distinction 85. A grader checks a repository in 30 minutes with <code>solution-walkthrough.md</code> Part 12.</td>
+</tr>
+<tr>
+<td>Practice exam (Module 10)</td>
+<td>10%</td>
+<td><code>module-10-capstone/practice-exam.md</code>: 20 DP-600 / PL-300-style scenario questions, 45 minutes, closed book; 14+ passes, 17+ means you are ready to book DP-600.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="certification-mapping">Certification mapping</h2>
+<p>Levels 1–2 plus Level 3 Modules 4–6 and 9 cover PL-300 (Power BI Data Analyst) completely; Level 3 is where most of DP-600 (Fabric Analytics Engineer) is exercised. Exam-style quiz questions carry the tag of the exam they imitate.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>PL-300</th>
+<th>DP-600</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>Model the data: storage modes, aggregations, composite models; Deploy: shared semantic models, Build permission, endorsement</td>
+<td>Implement and manage semantic models: choose a storage mode, implement aggregations, large semantic model format, DirectQuery design</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Prepare the data: concepts only</td>
+<td>Implement an analytics solution (workspaces, capacity, security); Prepare data (lakehouse, Dataflows Gen2, notebooks, pipelines, medallion); Direct Lake and fallback</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Prepare the data: incremental refresh, folding, parameters, advanced M</td>
+<td>Semantic models: incremental refresh, partitions over XMLA, hybrid tables, enhanced refresh, orchestration</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Model the data: calculated tables and columns, DAX patterns, hierarchies, performance of measures</td>
+<td>Optimise semantic models: pattern cost awareness</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Optimise model performance (DAX Studio); Secure: object-level security</td>
+<td>Semantic models: external tools (TE2, DAX Studio, ALM Toolkit), BPA, OLS, semantic link</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Visualize and analyze: choosing paginated reports; Deploy: subscriptions, licensing</td>
+<td>Secure data: RLS carry-over to paginated reports and subscriptions</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Deploy and maintain assets: refresh, REST API concepts, embedding options</td>
+<td>Analytics solution: service principals, REST and Fabric APIs, deployment automation, admin scan</td>
+</tr>
+<tr>
+<td>08</td>
+<td>Deploy and maintain assets: tenant settings, endorsement, lineage, impact analysis, workspace roles</td>
+<td>Plan and manage: governance, admin portal, capacity metrics, domains, protection</td>
+</tr>
+<tr>
+<td>09</td>
+<td>Model the data: metadata quality (descriptions, synonyms); Copilot review</td>
+<td>Analytics solution: Copilot requirements, AI governance, data agents</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Everything above in one build</td>
+<td>Everything above; <code>practice-exam.md</code> maps each question to its objective</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-meridian-cast">The Meridian cast</h2>
+<p>Keep these names and roles exactly; the capstone grader reads them.</p>
+<table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Role</th>
+<th>Asks for in Level 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dana Whitfield</td>
+<td>CEO</td>
+<td>Copilot she can trust, agreeing Monday numbers, the capstone presentation (Modules 9, 10)</td>
+</tr>
+<tr>
+<td>Marcus Oyelaran</td>
+<td>VP Retail Operations</td>
+<td>the Store P&amp;L, the West PDF on alert, revenue up his management chain (Modules 4, 6, 7)</td>
+</tr>
+<tr>
+<td>Priya Natarajan</td>
+<td>Head of E-commerce</td>
+<td>web sessions in the one model, cohorts and open orders, the store-events API (Modules 1, 3, 4)</td>
+</tr>
+<tr>
+<td>Tomás Reyes</td>
+<td>Merchandising Director</td>
+<td>ABC classes, price bands, basket companions, the returns page and complaint classification (Modules 4, 9)</td>
+</tr>
+<tr>
+<td>Lena Okafor</td>
+<td>Finance Controller</td>
+<td>revenue in euros, fiscal variants, Finance's thin reports (Modules 4, 5, 8)</td>
+</tr>
+<tr>
+<td>Sam Kowalczyk</td>
+<td>IT / Data Platform lead</td>
+<td>the architecture, Fabric, refresh, external tools, automation, governance, the platform (Modules 1, 2, 3, 5, 7, 8, 10)</td>
+</tr>
+</tbody>
+</table>
+<p>RLS test users (<code>security_region_access.csv</code>): Catherine King (West), Kari Anderson (Mountain), Stacie Ross (Central), Luis Brown (East), Benjamin Garcia (Online), with Marcus and Dana as <code>All</code>; Heidi Lee is the Seattle (S001) store manager.</p>
+<h2 id="how-to-use-this-course">How to use this course</h2>
+<h3 id="instructors">Instructors</h3>
+<ul>
+<li><strong>Before the cohort:</strong> render the decks, start a Fabric trial on your own tenant and confirm students can too; install SQL Server Express (or prepare a class Lakehouse) for Module 1; ask your Fabric administrator early for the Module 7 app registration and tenant settings, and for the Copilot setting Module 9 needs. Decide the cadence and send the setup section two weeks ahead.</li>
+<li><strong>Each session:</strong> the deck's speaker notes are the lecture; <code>demo</code> slides are live demonstrations the lab repeats. Hand off with the <code>lab</code> slide. Each deck has 4 quiz slides for in-class checks.</li>
+<li><strong>During labs:</strong> the Checkpoint boxes are your walk-round tool and the Troubleshooting table names the likely cause of a wrong number. Students who lose a file use the lab's Rejoining section; the three chain breaks (Module 3 reopens M01, Module 9 reopens M05) are the places to check at the start of a session.</li>
+<li><strong>Fallbacks are first-class.</strong> Every capacity- or tenant-dependent part has an offline, dry-run or Pro route with the same checkpoints; grade them equally and say so on day one, or students without a trial disengage.</li>
+<li><strong>Keeping the chain intact:</strong> the file-chain table above lists what each module expects. If you rename an item, change every later module, <code>CURRICULUM.md</code> and this guide; Module 7's scripts and Module 8's samples carry the names <code>Meridian Analytics (Dev)</code>, <code>Meridian Enterprise Model</code> and <code>Meridian Executive</code>.</li>
+<li><strong>Grading:</strong> quizzes self-mark; labs are checked against the answer-key table; the capstone uses the rubric, the panel scorecard and the 30-minute grading walkthrough. Keep <code>solution-walkthrough.md</code> from students until they have submitted.</li>
+<li><strong>Numbers:</strong> quote only values from <code>shared-data/REFERENCE_NUMBERS.md</code> (the Level 3 appendix sections hold the values module authors computed, with the method). If you need a new one, compute it the same way and add it there.</li>
+</ul>
+<h3 id="self-paced-learners">Self-paced learners</h3>
+<ul>
+<li>Read each module's <code>README.md</code>, then the deck's speaker notes (<code>.pptx</code> Notes view or <code>deck.json</code>), then do the lab, then the quiz. The notes are the lecture.</li>
+<li>Do the modules in order and keep every <code>Meridian-L3-MXX.pbip</code>; <strong>File → Save as</strong> the new name at the start of each lab so the previous project survives. Keep <code>Meridian-L3-M01.pbip</code> (Module 3 needs it) and <code>Meridian-L3-M05.pbip</code> (Modules 8 and 9 need it).</li>
+<li>Publish when a lab says so: Module 5 Part H is not optional. Without it, use each later module's Rejoining section, which publishes and renames the items in five minutes.</li>
+<li>Verify every Checkpoint. A missing relationship or a wrong role name surfaces as a confusing error several modules later; the names in the file-chain table are exact.</li>
+<li>If you cannot get a Fabric trial, do every fallback. You lose nothing in the grading, and the capstone's dataflow fallback is a legitimate architecture when its options table assesses Direct Lake honestly.</li>
+<li>Finish with the capstone, record your presentation, fill in <code>Self-check.md</code>, then read the walkthrough, sit the practice exam and book DP-600.</li>
+</ul></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

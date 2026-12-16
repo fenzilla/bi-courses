@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Filters, sorting and parameters · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level" open><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../module-05-core-charts/index.html">05 · Core chart types</a></li><li class="current"><a href="index.html">06 · Filters, sorting and parameters</a></li><li><a href="../module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 06</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-06-filters-sorting-parameters-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-06-filters-sorting-and-parameters">Lab 06: Filters, sorting and parameters</h1>
+<p><strong>Course:</strong> Tableau · Level 1 · Module 06<br />
+<strong>Time:</strong> 75–90 minutes (Parts A–C ≈ 40 min, Parts D–F ≈ 35 min)<br />
+<strong>Stakeholder request:</strong> Priya Natarajan, Head of E-commerce, asks: "I want to pick a region, choose how many top products I see, and switch the chart between revenue, units and margin, without asking an analyst each time."<br />
+<strong>You will build:</strong> a workbook-wide Region filter card, a Top N Products sheet driven by a <code>Top N</code> parameter and protected by a context filter, a Margin % measure filter, a relative date filter, a <code>Select Measure</code> parameter that drives a CASE calculation, and a nested sort.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M05.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M06.twbx</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: none new. Everything is already in the extract inside <code>Meridian-L1-M05.twbx</code>. For rejoining: <code>shared-data/data/L1-core/sales_all.csv</code>, <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code>.</li>
+<li>Concepts from the lecture this lab exercises, in order:<ul>
+<li>Part A: filter cards, display modes, Apply to Worksheets (slides "Filter card display modes", "Apply to Worksheets: the scope of a filter", "Which values does the card list?")</li>
+<li>Part B: Top filter, parameters, Top N by parameter pattern ("Dimension filters: the four tabs", "What a parameter is", "The Create Parameter dialog", "Pattern 2: Top N by parameter")</li>
+<li>Part C: order of operations and context filters ("Tableau's order of operations (top runs first)", "Dimension filter vs context filter", "Fixing 'Top N ignores my filter'")</li>
+<li>Part D: measure filters and relative date filters ("Measure and date filters")</li>
+<li>Part E: Select Measure CASE pattern, Insert parameter in a title ("Pattern 1: Select Measure with CASE", "Demo: Top N and Select Measure, live")</li>
+<li>Part F: nested sort ("Sorting a view with two dimensions", "Nested sort, step by step")</li>
+</ul>
+</li>
+<li>Field names: Module 2 renamed every field with spaces (<code>Line Total</code>, <code>Line Cost</code>, <code>Product Name</code>, <code>Order Date</code>, <code>Store Name</code>), and this lab uses those names. If you rejoin, rename the fields the same way.</li>
+<li>Tableau Public users: everything in this lab works in Tableau Public. Save to your profile as "Meridian L1 M06" and hide it from your public gallery.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau and connect to <strong>Text file</strong> → <code>shared-data/data/L1-core/sales_all.csv</code>.</li>
+<li>On the Data Source page, drag <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code> and <code>dates.csv</code> onto the canvas to create relationships: Sales–Products on <code>ProductID</code>, Sales–Stores on <code>StoreID</code>, Sales–Customers on <code>CustomerID</code>, Sales–Dates on <code>OrderDate</code> = <code>Date</code>.</li>
+<li>Rename the data source <strong>Meridian Sales</strong>, rename the fields with spaces as in the Module 2 rename table (<code>Line Total</code>, <code>Line Cost</code>, <code>Product Name</code>, <code>Order Date</code>, <code>Store Name</code>, <code>Store ID</code>, <code>Customer ID</code>, <code>Order ID</code>), set the connection to <strong>Extract</strong> and go to Sheet 1.</li>
+<li>Create the two Module 5 calculated fields (<strong>Analysis → Create Calculated Field...</strong>):</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">// Gross Margin
+SUM([Line Total]) - SUM([Line Cost])</code></pre>
+<pre class="highlight"><code class="language-tableau">// Margin %
+[Gross Margin] / SUM([Line Total])</code></pre>
+<ol start="5">
+<li>Build two sheets: <strong>Revenue by Category</strong> (Category on Rows, SUM(Line Total) on Columns, sorted descending) and <strong>Revenue Trend</strong> (Order Date as a continuous <strong>Month</strong> on Columns, SUM(Line Total) on Rows, line mark). Those two sheets are all this lab needs from Module 5.</li>
+</ol>
+<hr />
+<h2 id="part-a-a-region-filter-for-every-worksheet-10-min">Part A: A Region filter for every worksheet (≈10 min)</h2>
+<ol>
+<li>Open <code>Meridian-L1-M05.twbx</code> and go to the sheet <strong>Revenue by Category</strong>.</li>
+<li>In the Data pane, find <strong>Region</strong> (from the Stores table) and drag it onto the <strong>Filters</strong> shelf.</li>
+<li>In the Filter dialog, on the <strong>General</strong> tab, click <strong>All</strong>, then <strong>OK</strong>. All five regions are selected: Central, East, Mountain, Online, West.</li>
+<li>Right-click the <strong>Region</strong> pill on the Filters shelf → <strong>Show Filter</strong>. A filter card appears on the right of the view.</li>
+<li>Click the small triangle in the top right of the filter card. Under the display modes, choose <strong>Multiple Values (List)</strong>. (It is probably already selected; confirm it.)</li>
+<li>Right-click the <strong>Region</strong> pill → <strong>Apply to Worksheets</strong> → <strong>All Using This Data Source</strong>. The pill now shows a small database icon.</li>
+<li>Click through your other Module 5 sheets (<strong>Revenue Trend</strong> and the rest). Each one now has Region on its Filters shelf. The filter card is shown only where you chose Show Filter; that is fine.</li>
+<li>Back on <strong>Revenue by Category</strong>, untick <strong>(All)</strong> and tick only <strong>Online</strong> in the card. The bars shrink. Tick <strong>(All)</strong> again.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Revenue by Category with the Region filter card on the right showing five ticked boxes, and the Region pill on the Filters shelf carrying the database icon.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> With all five regions ticked, the Water Sports bar reads <strong>$19,838,886.94</strong> and the seven bars total <strong>$50,613,219.96</strong>. With only <strong>Online</strong> ticked, the total is <strong>$21,886,208.83</strong> (REFERENCE_NUMBERS, revenue by region). If Online shows nothing, check that Region comes from the Stores table, not Customers.</p>
+</blockquote>
+<h2 id="part-b-top-n-products-with-a-parameter-15-min">Part B: Top N Products with a parameter (≈15 min)</h2>
+<ol>
+<li>Right-click the sheet tab <strong>Revenue by Category</strong> → <strong>Duplicate</strong>, or click the <strong>New Worksheet</strong> icon at the bottom. Rename the new sheet <strong>Top N Products</strong> (double-click the tab).</li>
+<li>Clear the sheet if you duplicated it (<strong>Worksheet → Clear → Sheet</strong>). Notice the <strong>Region</strong> pill is already on Filters: this is Apply to Worksheets at work.</li>
+<li>Drag <strong>Product Name</strong> to <strong>Rows</strong> and <strong>Line Total</strong> to <strong>Columns</strong>. You get a 343-bar chart.</li>
+<li>Click the <strong>Sort descending</strong> button on the toolbar (bars, longest first), or right-click the <code>SUM(Line Total)</code> axis and sort descending.</li>
+<li>
+<p>Create the parameter. Click the small triangle at the top of the Data pane → <strong>Create Parameter...</strong> Fill in:</p>
+<ul>
+<li><strong>Name:</strong> <code>Top N</code></li>
+<li><strong>Data type:</strong> Integer</li>
+<li><strong>Current value:</strong> 10</li>
+<li><strong>Value when workbook opens:</strong> Current value</li>
+<li><strong>Display format:</strong> Automatic</li>
+<li><strong>Allowable values:</strong> <strong>Range</strong>. Minimum <strong>5</strong>, Maximum <strong>25</strong>, Step size <strong>5</strong>.<br />
+Click <strong>OK</strong>. <code>Top N</code> appears in the <strong>Parameters</strong> area at the bottom of the Data pane.</li>
+</ul>
+</li>
+<li>
+<p>Drag <strong>Product Name</strong> to the <strong>Filters</strong> shelf. In the Filter dialog click the <strong>Top</strong> tab.</p>
+</li>
+<li>Choose <strong>By field</strong>. In the first dropdown (which says 10), choose the parameter <strong>Top N</strong>. Leave <strong>Top</strong>. In the field dropdown choose <strong>Line Total</strong>, aggregation <strong>Sum</strong>. Click <strong>OK</strong>.</li>
+<li>The view now shows ten bars. Right-click the <strong>Top N</strong> parameter in the Data pane → <strong>Show Parameter</strong>. A slider control appears on the right.</li>
+<li>Slide <strong>Top N</strong> to <strong>5</strong>, then <strong>25</strong>, then back to <strong>10</strong>. The number of bars follows the parameter.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Top N Products with ten horizontal bars, the Region filter card and the Top N slider control on the right, Expedition Paddle 330 at the top.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> With Top N = 10 and all regions ticked, the ten bars are, in order (REFERENCE_NUMBERS, top 10 products by revenue):</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Product Name</th>
+<th>SUM(Line Total)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Expedition Paddle 330</td>
+<td>$803,626.14</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Thermal Dry Bag 270</td>
+<td>$760,446.93</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Storm Paddle 160</td>
+<td>$751,826.08</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Summit PFD 410</td>
+<td>$682,404.39</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Expedition Kayak 960</td>
+<td>$662,568.73</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Expedition Kayak 220</td>
+<td>$660,685.28</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Storm Dry Bag 630</td>
+<td>$655,480.60</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Trail Kayak 330</td>
+<td>$644,974.96</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Alpine PFD 270</td>
+<td>$643,947.90</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Storm Kayak 710</td>
+<td>$615,770.19</td>
+</tr>
+</tbody>
+</table>
+<p>The ten bars total <strong>$6,881,731.20</strong>.</p>
+<h2 id="part-c-why-top-n-ignores-region-and-the-context-fix-15-min">Part C: Why Top N ignores Region, and the context fix (≈15 min)</h2>
+<ol>
+<li>On <strong>Top N Products</strong>, set the <strong>Top N</strong> slider to <strong>5</strong>.</li>
+<li>In the <strong>Region</strong> filter card, untick <strong>(All)</strong> and tick only <strong>Mountain</strong>.</li>
+<li>Look at the five bars. Write down the five product names and ask: are these really Mountain's best sellers? You should see <strong>Storm Paddle 160, Summit PFD 410, Expedition Kayak 960, Thermal Dry Bag 270, Expedition Paddle 330</strong>, with Mountain revenue between about $60,000 and $83,000 each.</li>
+<li>Compare with Checkpoint B. These are simply the overall top five (Expedition Paddle 330, Thermal Dry Bag 270, Storm Paddle 160, Summit PFD 410, Expedition Kayak 960), re-ordered by their Mountain revenue. Trail Kayak 330, which sells second-best in Mountain, is missing.</li>
+<li><strong>Explain it before fixing it.</strong> In Tableau's order of operations, a Top N filter (layer 4) runs <em>before</em> an ordinary dimension filter (layer 5). Tableau first chose the top five products across all of Meridian, and only then kept the Mountain rows. The chart shows "the overall top five, filtered to Mountain", not "Mountain's top five". If one of the overall top five had sold nothing in Mountain, you would see only four bars.</li>
+<li>Fix: right-click the <strong>Region</strong> pill on the Filters shelf → <strong>Add to Context</strong>. The pill turns <strong>grey</strong> and moves to the top of the shelf.</li>
+<li>The bars change. Region now runs in layer 3, before the Top N in layer 4, so the top five is computed within Mountain.</li>
+<li>Slide <strong>Top N</strong> back to <strong>10</strong> and leave Region on Mountain for the checkpoint, then tick <strong>(All)</strong> in the Region card again before Part D.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Filters shelf with a grey Region pill above a blue Product Name pill, Region card showing only Mountain ticked, and five bars led by Storm Paddle 160.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> With Region = Mountain (in context) and Top N = 5, the bars are:</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Product Name</th>
+<th>SUM(Line Total), Mountain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Storm Paddle 160</td>
+<td>$83,201.40</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Trail Kayak 330</td>
+<td>$74,727.67</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Summit PFD 410</td>
+<td>$74,367.88</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Expedition Kayak 960</td>
+<td>$72,863.42</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Storm Kayak 710</td>
+<td>$69,551.35</td>
+</tr>
+</tbody>
+</table>
+<p>Two of the five products differ from the pre-context view (Trail Kayak 330 and Storm Kayak 710 replace Thermal Dry Bag 270 and Expedition Paddle 330). With Top N = 10 in context, the additional five are Classic Dry Bag 600 ($68,586.14), Thermal Dry Bag 270 ($65,249.52), Expedition Paddle 330 ($60,372.32), Granite Kayak 470 ($58,015.38), Storm Paddle 190 ($54,813.99).</p>
+<p><em>Method:</em> computed in Python with pandas: join <code>sales_all.csv</code> to <code>stores.csv</code> on <code>StoreID</code>, keep rows where <code>Region == 'Mountain'</code>, join to <code>products.csv</code> on <code>ProductID</code>, group by <code>ProductName</code>, sum <code>LineTotal</code>, sort descending, take the first 5 (or 10). The all-regions Mountain total is $4,652,022.13 (REFERENCE_NUMBERS).</p>
+<h2 id="part-d-a-measure-filter-and-a-relative-date-filter-15-min">Part D: A measure filter and a relative date filter (≈15 min)</h2>
+<p><strong>Measure filter on Margin %</strong></p>
+<ol>
+<li>Make sure the Region card is back to <strong>(All)</strong>. Go to <strong>Revenue by Category</strong>.</li>
+<li>Drag the calculated field <strong>Margin %</strong> (from Module 5) onto the <strong>Filters</strong> shelf. Because Margin % is already an aggregate calculation, Tableau skips the aggregation prompt.</li>
+<li>In the Filter dialog choose the <strong>At least</strong> tab, type <strong>0.45</strong> and click <strong>OK</strong>.</li>
+<li>Six of seven bars remain. <strong>Camping</strong> disappears: its margin is 44.71%, below the threshold.</li>
+<li>Right-click the <strong>Margin %</strong> pill → <strong>Show Filter</strong> to see it as a slider card, then hide it again if you prefer (card menu → <strong>Hide Card</strong>). Leave the filter in place.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D1:</strong> Six categories remain. Margin % by category (SUM(LineTotal) − SUM(LineCost)) / SUM(LineTotal), computed by the REFERENCE_NUMBERS method: Water Sports 46.51%, Climbing 46.99%, Apparel 45.73%, Hiking 45.43%, Footwear 45.89%, Accessories 45.93% pass; <strong>Camping 44.71%</strong> is filtered out. The six remaining bars total <strong>$43,136,537.14</strong> ($50,613,219.96 − $7,476,682.82). If Camping is still there, you probably typed 45 instead of 0.45: Margin % is a fraction.</p>
+</blockquote>
+<p><strong>Relative date filter on Revenue Trend</strong></p>
+<ol start="6">
+<li>Go to <strong>Revenue Trend</strong>. Drag <strong>Order Date</strong> onto the <strong>Filters</strong> shelf.</li>
+<li>In the first dialog choose <strong>Relative dates</strong> and click <strong>Next</strong>.</li>
+<li>Choose <strong>Months</strong>, then <strong>Last 12 months</strong>.</li>
+<li>Tick <strong>Anchor relative to</strong> at the bottom of the dialog and set the date to <strong>31/10/2026</strong> (31 October 2026). Without the anchor, "last 12 months" would move with today's date and your number would never match the key. Click <strong>OK</strong>.</li>
+<li>The line now shows twelve points, November 2025 to October 2026. Right-click the <strong>Order Date</strong> pill → <strong>Show Filter</strong> to see the relative date card.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Revenue Trend showing twelve monthly points from Nov 2025 to Oct 2026, with the relative date filter card reading "Last 12 months".</em></p>
+<p>✅ <strong>Checkpoint D2:</strong> Add <strong>Line Total</strong> to the view's tooltip or drag it to <strong>Label</strong> on the Marks card and show the total, or temporarily show a grand total via <strong>Analysis → Totals → Show Column Grand Totals</strong> if your view is a crosstab. The twelve months sum to <strong>$13,068,366.99</strong> (REFERENCE_NUMBERS: rolling 12 months ending 2026-10-31). July 2026 is the highest point at $1,667,118.48; October 2026 reads $786,398.48. If your total is $10,757,140.20 you filtered to 2026 only; if it is larger than $13.07M, the anchor is not set.</p>
+</blockquote>
+<h2 id="part-e-the-select-measure-parameter-15-min">Part E: The Select Measure parameter (≈15 min)</h2>
+<ol>
+<li>
+<p>Go to <strong>Revenue by Category</strong>. Click the triangle at the top of the Data pane → <strong>Create Parameter...</strong></p>
+<ul>
+<li><strong>Name:</strong> <code>Select Measure</code></li>
+<li><strong>Data type:</strong> String</li>
+<li><strong>Allowable values:</strong> <strong>List</strong>. Type three values, one per row: <code>Revenue</code>, <code>Units</code>, <code>Gross Margin</code>.</li>
+<li><strong>Current value:</strong> Revenue<br />
+Click <strong>OK</strong>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Analysis → Create Calculated Field...</strong> Name it <strong>Selected Measure</strong> and enter:</p>
+</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">// Selected Measure
+CASE [Select Measure]
+  WHEN "Revenue" THEN SUM([Line Total])
+  WHEN "Units"   THEN SUM([Quantity])
+  ELSE [Gross Margin]
+END</code></pre>
+<p>Click <strong>OK</strong>. The editor should say "The calculation is valid." If it complains about mixing aggregate and non-aggregate arguments, check that every branch uses SUM or the Gross Margin field.</p>
+<ol start="3">
+<li>Drag <strong>Selected Measure</strong> from the Data pane onto the <strong>Columns</strong> shelf, dropping it directly on top of the <code>SUM(Line Total)</code> pill to replace it. (Or drag <code>SUM(Line Total)</code> off the shelf and drop Selected Measure on Columns.)</li>
+<li>Right-click the <strong>Select Measure</strong> parameter → <strong>Show Parameter</strong>. A dropdown appears on the right.</li>
+<li>Switch it to <strong>Units</strong>, then <strong>Gross Margin</strong>, then back to <strong>Revenue</strong>. Bars and axis change each time. The Margin % filter from Part D is still active, so Camping stays hidden.</li>
+<li>Put the parameter in the title. Double-click the sheet title (or right-click → <strong>Edit Title...</strong>). Delete the text, click <strong>Insert</strong> → <strong>Parameters.Select Measure</strong>, then type <code>by Category</code> after it. Click <strong>OK</strong>. The title now reads <em>Revenue by Category</em>, <em>Units by Category</em> or <em>Gross Margin by Category</em> depending on the parameter.</li>
+<li>Optional: with the Margin % filter temporarily removed, confirm the grand totals below, then put the filter back (or leave it off if Priya prefers; either is accepted).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the category bar chart titled "Gross Margin by Category", the Select Measure dropdown on the right showing Gross Margin, Camping absent because of the Margin % filter.</em></p>
+<p>✅ <strong>Checkpoint E:</strong> With the Margin % filter <strong>removed</strong> and Region = (All), the grand total of the bars is <strong>$50,613,219.96</strong> for Revenue, <strong>210,224</strong> for Units and <strong>$23,292,778.06</strong> for Gross Margin (REFERENCE_NUMBERS grand totals). For Water Sports alone: 27,084 units and $9,226,741.09 gross margin ($19,838,886.94 − $10,612,145.85). If Gross Margin shows the same bars as Revenue, your ELSE branch is wrong or the list value is misspelled; CASE matches text exactly.</p>
+</blockquote>
+<h2 id="part-f-nested-sort-of-subcategory-within-category-10-min">Part F: Nested sort of Subcategory within Category (≈10 min)</h2>
+<ol>
+<li>Create a <strong>New Worksheet</strong> and rename it <strong>Subcategory Ranking</strong>. (Region is already on its Filters shelf; leave it at All.)</li>
+<li>Drag <strong>Category</strong> to <strong>Rows</strong>, then drag <strong>Subcategory</strong> to <strong>Rows</strong> to the right of Category.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Columns</strong>. You get 35 bars grouped under 7 category headers.</li>
+<li>Right-click the <strong>Subcategory</strong> pill on Rows → <strong>Sort...</strong></li>
+<li>Set <strong>Sort By</strong> to <strong>Nested</strong>, <strong>Field name</strong> to <strong>Line Total</strong>, <strong>Aggregation</strong> to <strong>Sum</strong>, <strong>Sort Order</strong> to <strong>Descending</strong>. Close the dialog.</li>
+<li>Now sort the categories too: right-click the <strong>Category</strong> pill → <strong>Sort...</strong> → Sort By <strong>Field</strong>, Line Total, Sum, Descending. Water Sports moves to the top.</li>
+<li>Read the view: within each category, subcategories run from highest to lowest revenue.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> Within <strong>Water Sports</strong> the order is Kayaks <strong>$4,903,817.80</strong>, Dry Bags $4,387,992.34, PFDs $3,799,266.50, Paddleboards $3,427,034.63, Paddles $3,320,775.67. Within <strong>Camping</strong>: Sleeping Bags <strong>$1,664,000.88</strong>, Tents $1,565,679.83, Lanterns &amp; Lighting $1,450,993.99, Sleeping Pads $1,414,126.35, Camp Kitchen $1,381,881.77. Within <strong>Hiking</strong>: Navigation $1,237,137.21 first, Trekking Poles $753,136.17 last. (Method: SUM of LineTotal grouped by Category and Subcategory.)</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>File → Save As</strong> → <code>Meridian-L1-M06.twbx</code> (Tableau Packaged Workbook). On Tableau Public, <strong>File → Save to Tableau Public As...</strong> → "Meridian L1 M06", then hide it from your profile.</li>
+<li>What you built:<ul>
+<li>A Region filter card (Multiple Values List) applied to all worksheets on the data source, promoted to a <strong>context filter</strong> so Top N respects it.</li>
+<li>A <strong>Top N Products</strong> sheet with the integer <code>Top N</code> parameter (range 5–25) driving a Top filter.</li>
+<li>A Margin % measure filter (at least 0.45) and a relative date filter (Last 12 months anchored to 2026-10-31).</li>
+<li>The <code>Select Measure</code> parameter and the <strong>Selected Measure</strong> CASE calculation, used in the bars and the title.</li>
+<li>A nested sort of Subcategory within Category.</li>
+</ul>
+</li>
+<li>What's next: Module 7 opens <code>Meridian-L1-M06.twbx</code> and expects the <code>Top N</code> and <code>Select Measure</code> parameters, the Region filter on all sheets and the context filter. The Selected Measure calculation is Module 7's opening example of an aggregate calculation.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Wildcard filter.</strong> On a new sheet with Product Name on Rows and SUM(Line Total) on Columns, drag Product Name to Filters → <strong>Wildcard</strong> tab → <strong>Contains</strong> <code>Ultralight</code>. How many products match and what is their total revenue? — <em>Answer:</em> <strong>18 products</strong>, total <strong>$2,582,315.70</strong>. The largest is Ultralight Paddle 510 at $365,179.48; the smallest is Ultralight Rope 120 at $24,312.22. (Method: filter <code>products.csv</code> where ProductName contains "Ultralight", join to sales, group by product, sum LineTotal.)</li>
+<li><strong>Condition filter.</strong> On a new sheet with Store Name on Rows and SUM(Line Total) on Columns, drag Store Name to Filters → <strong>Condition</strong> tab → <strong>By field</strong> → Line Total, Sum, <strong>&gt;</strong> <code>1000000</code>. How many stores pass? — <em>Answer:</em> <strong>1</strong>: the online store, whose Store Name is <code>meridianoutfitters.com</code>, at $21,886,208.83. No physical store reaches $1M; the best, Meridian Grand Rapids, is at $823,480.17. (Method: join sales to stores on StoreID, group by StoreName, sum LineTotal, count &gt; 1,000,000.) <em>Watch out:</em> two stores share the name <strong>Meridian Portland</strong> (S002 in Oregon, S038 in Maine); grouped by Store Name they combine to $997,094.71, still under $1M. If you change the condition to <strong>&gt; 800000</strong>, 6 names pass by Store Name (WEB, Portland combined, Grand Rapids, Colorado Springs, Bozeman, Boston) but only 5 by Store ID. Filter on Store ID when names can repeat.</li>
+<li><strong>Dynamic parameter.</strong> Edit <code>Top N</code> so <strong>Value when workbook opens</strong> is the current value, and create a second parameter <code>As of Date</code> (Date) whose value when the workbook opens comes from the field <strong>Order Date</strong> with aggregation <strong>Maximum</strong>. — <em>Answer:</em> it opens at <strong>31 October 2026</strong>, the last order date in the data. The value updates only when the workbook opens or the extract refreshes, not while you use it.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top N shows fewer bars than the slider, or the wrong products, after choosing a region</td>
+<td>Region is an ordinary dimension filter; Top N runs first</td>
+<td>Right-click the Region pill → <strong>Add to Context</strong> (pill turns grey)</td>
+</tr>
+<tr>
+<td>The Top N parameter does not appear in the Top tab's dropdown</td>
+<td>Parameter created after the dialog opened, or data type is not Integer</td>
+<td>Close and reopen the Filter dialog; check the parameter's data type</td>
+</tr>
+<tr>
+<td>Moving the Top N slider or changing Select Measure does nothing</td>
+<td>Nothing references the parameter yet</td>
+<td>Make sure the Top filter uses <code>[Top N]</code> and the Columns shelf holds <strong>Selected Measure</strong>, not SUM(Line Total)</td>
+</tr>
+<tr>
+<td>Selected Measure: "Cannot mix aggregate and non-aggregate arguments"</td>
+<td>A branch returns a row-level value</td>
+<td>Wrap each field in SUM(); Gross Margin is already aggregate</td>
+</tr>
+<tr>
+<td>Gross Margin option shows the same bars as Revenue</td>
+<td>A WHEN string does not match the list value exactly, so it falls into ELSE, or vice versa</td>
+<td>Compare spelling and capitals between the parameter list and the CASE</td>
+</tr>
+<tr>
+<td>Camping is still visible after the Margin % filter</td>
+<td>Typed 45 instead of 0.45</td>
+<td>Margin % is a fraction (0.4471); use 0.45</td>
+</tr>
+<tr>
+<td>Rolling 12 months total is not $13,068,366.99</td>
+<td>Anchor relative to not set, or anchored to today</td>
+<td>Edit the Order Date filter and set the anchor to 31 October 2026</td>
+</tr>
+<tr>
+<td>Region filter card missing on a new sheet</td>
+<td>Filter was applied to Only This Worksheet</td>
+<td>Right-click the pill → Apply to Worksheets → All Using This Data Source</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-tableau">// Gross Margin (from Module 5; needed only when rejoining)
+SUM([Line Total]) - SUM([Line Cost])</code></pre>
+<pre class="highlight"><code class="language-tableau">// Margin % (from Module 5; needed only when rejoining)
+[Gross Margin] / SUM([Line Total])</code></pre>
+<pre class="highlight"><code class="language-tableau">// Selected Measure (Part E)
+CASE [Select Measure]
+  WHEN "Revenue" THEN SUM([Line Total])
+  WHEN "Units"   THEN SUM([Quantity])
+  ELSE [Gross Margin]
+END</code></pre>
+<p>Parameters:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Data type</th>
+<th>Allowable values</th>
+<th>Current value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top N</td>
+<td>Integer</td>
+<td>Range 5 to 25, step 5</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Select Measure</td>
+<td>String</td>
+<td>List: Revenue, Units, Gross Margin</td>
+<td>Revenue</td>
+</tr>
+</tbody>
+</table>
+<p>Filters at the end of the lab:</p>
+<table>
+<thead>
+<tr>
+<th>Sheet</th>
+<th>Filter</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All sheets on the data source</td>
+<td>Region</td>
+<td>General, all values; shown as Multiple Values (List); <strong>in context</strong></td>
+</tr>
+<tr>
+<td>Top N Products</td>
+<td>Product Name</td>
+<td>Top → By field → Top [Top N] by Line Total (Sum)</td>
+</tr>
+<tr>
+<td>Revenue by Category</td>
+<td>Margin %</td>
+<td>At least 0.45</td>
+</tr>
+<tr>
+<td>Revenue Trend</td>
+<td>Order Date</td>
+<td>Relative dates → Last 12 months, anchored to 2026-10-31</td>
+</tr>
+</tbody>
+</table>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>All regions: Water Sports $19,838,886.94; total $50,613,219.96. Online only: $21,886,208.83</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Top 10 products as listed; #1 Expedition Paddle 330 $803,626.14; #10 Storm Kayak 710 $615,770.19; sum $6,881,731.20</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Mountain top 5 in context: Storm Paddle 160 $83,201.40; Trail Kayak 330 $74,727.67; Summit PFD 410 $74,367.88; Expedition Kayak 960 $72,863.42; Storm Kayak 710 $69,551.35</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>Six categories remain; Camping (44.71%) removed; remaining total $43,136,537.14</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Last 12 months (Nov 2025–Oct 2026) = $13,068,366.99</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Revenue $50,613,219.96; Units 210,224; Gross Margin $23,292,778.06 (no Margin % filter)</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Water Sports: Kayaks $4,903,817.80 first; Camping: Sleeping Bags $1,664,000.88 first</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>18 Ultralight products, $2,582,315.70</td>
+</tr>
+<tr>
+<td>Stretch 2</td>
+<td>1 store (meridianoutfitters.com) above $1,000,000</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-05-core-charts/index.html">← L1 · 05 Core chart types</a><a class="pn next" href="../module-07-calculated-fields/index.html">L1 · 07 Calculated fields I →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

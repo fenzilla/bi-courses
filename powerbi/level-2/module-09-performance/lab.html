@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Performance tuning · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li class="current"><a href="index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 09</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-09-performance-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-09-the-slow-report">Lab 09: The slow report</h1>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 09<br />
+<strong>Time:</strong> 90 minutes (Parts A–C ≈ 50 min, Parts D–E ≈ 40 min)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "The analytics page takes forever after I click a slicer, the file is huge, and IT says our refresh is creeping up. Find out why and fix it without changing a single number."<br />
+<strong>You will build:</strong> a deliberately heavy page with six slow measures, a Performance Analyzer baseline, a smaller model (VertiPaq Analyzer), six fast measures with identical results, a DAX Studio comparison, and a cleaned-up page with an Apply all slicers button. You record before and after at every step.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M08.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M09.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>snippets/bad_measures.dax</code>, <code>snippets/good_measures.dax</code>, <code>snippets/sales_agg.m</code> (stretch). No new data files.</li>
+<li>Optional software: <strong>DAX Studio</strong> (free, daxstudio.org). Parts B and D have a fallback for students without it; follow the steps marked <em>Without DAX Studio</em>.</li>
+<li>Concepts from the lecture this lab exercises, in order (slide titles quoted): the three clocks and the tuning method ("Three clocks: refresh, query, render", "Symptoms tell you which clock", "The tuning method"), VertiPaq storage and what to remove ("From rows to compressed columns", "Four ideas that explain every size rule", "Cardinality in the Meridian Sales table", "What to remove or change in the model", "Measures versus columns, and the auto date/time trap"), Performance Analyzer ("Performance Analyzer in five steps", "Recording the Module 8 analytics page"), DAX Studio and FE vs SE ("DAX Studio: what each window tells you", "Reading an xmSQL fragment", "Formula engine versus storage engine"), anti-patterns and fixes ("Anti-pattern and fix", "Worked example: top product revenue", "Patterns that hurt beyond the measure"), report hygiene and the Optimize ribbon ("Visual-level tips", "Report level and model level", "The Optimize ribbon"), aggregations ("Scaling beyond today: a Level 3 preview", stretch).</li>
+<li>Keep a text file or notebook open. You will fill in the <strong>Results table</strong> in Part C and the <strong>Model size table</strong> in Part B.</li>
+<li>Timings vary by machine. Look for order-of-magnitude changes and consistent direction, not exact milliseconds. Your numbers will differ from your neighbour's.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Power BI Desktop. <strong>Home → Get data → Text/CSV</strong>, load <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code>, <code>sales_all.csv</code> from <code>shared-data/data/L1-core/</code> and <code>returns.csv</code> from <code>shared-data/data/L2-analyst/</code>. Rename queries to <code>Products</code>, <code>Stores</code>, <code>Customers</code>, <code>Dates</code>, <code>Sales</code>, <code>Returns</code>. <strong>Close &amp; Apply</strong>.</li>
+<li>In <strong>Model view</strong>, create one-to-many relationships: <code>Sales[ProductID]</code> → <code>Products[ProductID]</code>, <code>Sales[StoreID]</code> → <code>Stores[StoreID]</code>, <code>Sales[CustomerID]</code> → <code>Customers[CustomerID]</code>, <code>Sales[OrderDate]</code> → <code>Dates[Date]</code>, <code>Returns[ProductID]</code> → <code>Products[ProductID]</code>, <code>Returns[StoreID]</code> → <code>Stores[StoreID]</code>, <code>Returns[ReturnDate]</code> → <code>Dates[Date]</code>. All single direction. Do not relate Returns to Sales (Module 01's rule: facts relate only to dimensions).</li>
+<li>Select <code>Dates</code>, <strong>Table tools → Mark as date table</strong>, column <code>Date</code>.</li>
+<li><strong>Home → Enter data</strong>, name the table <code>_Measures</code>, <strong>Load</strong>. Create <code>Total Revenue = SUM ( Sales[LineTotal] )</code>, <code>Total Cost = SUM ( Sales[LineCost] )</code>, <code>Gross Margin = [Total Revenue] - [Total Cost]</code> in <code>_Measures</code>.</li>
+<li>Add a blank page named <strong>Analytics</strong>. You will not have Module 8's AI visuals, which is fine for this lab.</li>
+</ol>
+<p>Check: a card with <code>Total Revenue</code> reads <strong>$50,613,219.96</strong> and <code>Sales</code> shows 169,502 rows in Table view.</p>
+<hr />
+<h2 id="part-a-build-the-heavy-page-and-record-a-baseline-15-min">Part A: Build the heavy page and record a baseline (≈15 min)</h2>
+<p>You are going to make the report worse on purpose. This gives you a baseline bad enough that every fix is visible.</p>
+<ol>
+<li><strong>File → Save as</strong> → <code>Meridian-L2-M09.pbix</code>. Work in the new file from here.</li>
+<li><strong>File → Options and settings → Options → Current file → Data Load</strong>. Note whether <strong>Auto date/time</strong> is ticked. If it is, leave it ticked for now; you will turn it off in Part B and measure the difference.</li>
+<li>Add a new page: click the <strong>+</strong> next to the page tabs. Rename it <strong>Slow Page</strong> (double-click the tab).</li>
+<li>In the <strong>Data</strong> pane select <code>_Measures</code>. <strong>Home → New measure</strong>. Open <code>snippets/bad_measures.dax</code> and paste the first measure:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Bad Online Revenue =
+SUMX (
+    FILTER ( Sales, RELATED ( Stores[Channel] ) = "Online" ),
+    Sales[LineTotal]
+)</code></pre>
+<ol start="5">
+<li>Repeat step 4 for the other five Bad measures (<code>Bad Avg Order Value</code>, <code>Bad Customer Count</code>, <code>Bad Margin %</code>, <code>Bad Top Product Revenue</code>, <code>Bad Discounted Revenue</code>). Set formats in <strong>Measure tools → Format</strong>: Currency 2 dp for the four currency measures, Whole number for the count, Percentage 2 dp for <code>Bad Margin %</code>.</li>
+<li>Add six <strong>Card</strong> visuals (Visualizations pane → Card), one per Bad measure. Arrange them in a row across the top.</li>
+<li>Add three <strong>Slicers</strong>: <code>Stores[Region]</code>, <code>Products[Category]</code>, <code>Dates[Year]</code>. Leave all unselected.</li>
+<li>Add a <strong>Clustered column chart</strong>: X-axis <code>Dates[MonthName]</code> (sort by <code>MonthNumber</code> if needed), Y-axis <code>Bad Online Revenue</code>, Legend <code>Dates[Year]</code>.</li>
+<li>Add a <strong>Matrix</strong>: Rows <code>Stores[Region]</code> then <code>Stores[StoreName]</code>, Values <code>Bad Top Product Revenue</code>, <code>Bad Margin %</code>, <code>Bad Customer Count</code>.</li>
+<li>Add a <strong>Table</strong> visual and drag in <code>Sales[OrderLineID]</code>, <code>Sales[OrderID]</code>, <code>Sales[OrderDate]</code>, <code>Sales[CustomerID]</code>, <code>Sales[ProductID]</code>, <code>Sales[Quantity]</code>, <code>Sales[LineTotal]</code>. Turn off <strong>Totals</strong> (Format pane → Totals). Make it tall. This is the 169,502-row "data export" visual that Marcus's team actually asked for once.</li>
+<li>You now have 12 visuals (6 cards, 3 slicers, 1 column chart, 1 matrix, 1 table). Count them.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Slow Page with six cards across the top reading $21,886,208.83, $465.64, 22,726, 46.02%, $803,626.14 and $25,574,280.16, three slicers, a column chart, a matrix and a very tall table.</em></p>
+</blockquote>
+<ol start="12">
+<li><strong>View → Performance analyzer</strong>. Click <strong>Start recording</strong>, then <strong>Refresh visuals</strong>. Wait until every spinner stops.</li>
+<li>Click the <strong>Duration (ms)</strong> header to sort descending. Expand the top three entries and note the split between <strong>DAX query</strong>, <strong>Visual display</strong> and <strong>Other</strong>.</li>
+<li>Record the <strong>DAX query</strong> ms for each of the six cards, the matrix and the table in the <em>Before</em> column of the Results table (Part C). Also note the total time until the last visual finished.</li>
+<li>Click <strong>Export</strong> and save the file as <code>perf_before.json</code> next to your .pbix. Click <strong>Copy query</strong> on the matrix entry and paste the DAX into a text file; you will use it in Part D.</li>
+<li>Click <strong>Refresh visuals</strong> a second time. Notice the numbers drop. This is the storage engine cache. Always use the <em>first</em> run after a change as your measurement, or clear the cache in DAX Studio.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A:</strong> The six cards read <strong>$21,886,208.83</strong>, <strong>$465.64</strong>, <strong>22,726</strong>, <strong>46.02%</strong>, <strong>$803,626.14</strong> and <strong>$25,574,280.16</strong> (methods: Online = SUM of LineTotal where Stores.Channel = "Online"; AOV = average over 108,695 orders of the order's LineTotal sum; customers = distinct CustomerID in Sales; margin = (Revenue − Cost) / Revenue; top product = max of revenue by ProductID, the Expedition Paddle 330; discounted = SUM of LineTotal over the 91,627 lines with Discount &gt; 0; all computed in Python over <code>sales_all.csv</code>). In Performance Analyzer the table visual and the matrix should be the two slowest entries, and <code>Bad Top Product Revenue</code> should be the slowest card.</p>
+</blockquote>
+<h2 id="part-b-shrink-the-model-with-vertipaq-analyzer-20-min">Part B: Shrink the model with VertiPaq Analyzer (≈20 min)</h2>
+<h3 id="b1-measure-the-model">B1. Measure the model</h3>
+<ol start="17">
+<li>Save the file, then note its size: in File Explorer, right-click <code>Meridian-L2-M09.pbix</code> → <strong>Properties</strong> → Size. Write it in the Model size table below as <em>Before</em>.</li>
+<li><strong>External Tools → DAX Studio</strong>. It connects to the open model automatically (the connection dialog shows your .pbix name under <em>PBI / SSDT Model</em>). Click <strong>Connect</strong>.</li>
+<li><strong>Advanced → View Metrics</strong>. The <strong>VertiPaq Analyzer</strong> pane opens at the bottom with the <strong>Tables</strong> tab. Expand <code>Sales</code>.</li>
+<li>Sort the columns by <strong>Total Size</strong> descending. Write down the five largest columns in the model, their <strong>Cardinality</strong> and their <strong>Dictionary</strong> size.</li>
+</ol>
+<p><em>Without DAX Studio:</em> in Desktop, open <strong>Model view</strong>, select a column, and in the <strong>Properties</strong> pane expand <strong>Advanced</strong>; there is no size shown, but you can estimate cost from cardinality: add a card with <code>DISTINCTCOUNT ( Sales[OrderLineID] )</code>, <code>DISTINCTCOUNT ( Sales[OrderID] )</code>, <code>DISTINCTCOUNT ( Customers[Email] )</code>, <code>DISTINCTCOUNT ( Sales[LineTotal] )</code>, <code>DISTINCTCOUNT ( Sales[Discount] )</code>. Rank columns by distinct count; the ranking matches VertiPaq Analyzer's size ranking closely.</p>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B1:</strong> The largest columns, in order, are <code>Sales[OrderLineID]</code> (cardinality 169,502), <code>Sales[OrderID]</code> (108,695), <code>Customers[Email]</code> (23,999), <code>Customers[CustomerID]</code>/<code>Sales[CustomerID]</code> (24,000 / 22,726) and <code>Customers[City]</code> (15,185). <code>Sales[LineTotal]</code> has only 1,997 distinct values and <code>Sales[Discount]</code> 7, so they are small despite being decimals. Dictionary size for OrderLineID is several megabytes; its dictionary alone is larger than every numeric column in Sales combined.</p>
+</blockquote>
+<h3 id="b2-decide-what-to-do-about-orderlineid">B2. Decide what to do about OrderLineID</h3>
+<p>OrderLineID is the most expensive column in the model, but it is the one column that ties a return to its sales line: <code>Returns</code> is deliberately <em>not</em> related to <code>Sales</code> (Module 01), and Module 8's <code>Was Returned</code> calculated column uses <code>LOOKUPVALUE</code> on <code>Sales[OrderLineID]</code> and <code>Returns[OrderLineID]</code> instead. You have two options; choose one and write a one-sentence justification in your notes.</p>
+<ul>
+<li><strong>Option 1 (keep):</strong> keep both <code>OrderLineID</code> columns and the LOOKUPVALUE flag. Accept the cost. The model stays simple and <code>Returns</code> stays a proper second fact table related only to the dimensions.</li>
+<li><strong>Option 2 (replace):</strong> compute the flag in Power Query and drop the key from the Sales table:<ol start="21">
+<li><strong>Home → Transform data</strong>. Select <code>Sales</code>. <strong>Home → Merge queries</strong>: match <code>Sales[OrderLineID]</code> to <code>Returns[OrderLineID]</code>, <strong>Left Outer</strong>. Expand only <code>ReturnID</code>.</li>
+<li><strong>Add Column → Conditional column</strong>: name <code>Was Returned</code>, if <code>ReturnID</code> is not null then <code>TRUE</code> else <code>FALSE</code> (set type to True/False). Remove <code>ReturnID</code>.</li>
+<li>Still in <code>Sales</code>, remove <code>OrderLineID</code> (right-click → <strong>Remove</strong>). Leave <code>Returns</code> loaded: Return Count, Refund Amount, Return Rate and the capstone's returns measures all need it, and its own <code>OrderLineID</code> can stay (12,937 rows cost little).</li>
+<li><strong>Close &amp; Apply</strong>. Delete Module 8's DAX <code>Was Returned</code> column (it referenced <code>Sales[OrderLineID]</code> and now errors); the Power Query column of the same name replaces it, so the key influencers visual keeps working.</li>
+</ol>
+</li>
+</ul>
+<p>Both options are defensible. Option 1 is what most production models at Meridian would do while Returns analysis is active; Option 2 is right if the only question is "was this line returned".</p>
+<h3 id="b3-fix-types-columns-and-settings">B3. Fix types, columns and settings</h3>
+<ol start="25">
+<li><strong>Home → Transform data</strong>. In <code>Sales</code>, check the type of <code>OrderDate</code> and <code>ShipDate</code>. They must be <strong>Date</strong>, not <strong>Date/Time</strong>. If either shows the Date/Time icon, change it to Date. Meridian's sales files carry no time component, so there is nothing to split here; the split is in the stretch goals with the web sessions table.</li>
+<li>Set <code>Sales[LineTotal]</code>, <code>Sales[LineCost]</code>, <code>Sales[UnitPrice]</code>, <code>Products[UnitCost]</code>, <code>Products[ListPrice]</code> and <code>Returns[RefundAmount]</code> to <strong>Fixed decimal number</strong> (the <code>$</code> icon). Expect a modest saving: LineTotal has only 1,997 distinct values, so the dictionary was already small; the benefit is value encoding and exact money arithmetic.</li>
+<li>In <code>Customers</code>, remove <code>BirthDate</code>, <code>Gender</code> and <code>MarketingOptIn</code> (nothing in Level 2 uses them). <code>Email</code> is the near-unique free text in this model (23,999 distinct values) and would be the next column to go, but <strong>keep it for now</strong>: Module 10's object-level security exercise hides exactly this column, and the capstone lets you drop it afterwards. Write it in your notes as the remaining candidate.</li>
+<li>In <code>Sales</code>, remove any column no visual or measure uses. Candidates: <code>ShipDate</code> (only if you did not build the Ship Date analysis in Module 4; if you did, keep it), <code>UnitPrice</code> (LineTotal already carries the price effect; keep if a measure uses it). Do not remove <code>Discount</code>, <code>Quantity</code>, <code>LineCost</code>, <code>PromoCode</code>.</li>
+<li><strong>Close &amp; Apply</strong>.</li>
+<li><strong>File → Options and settings → Options → Current file → Data Load</strong> → untick <strong>Auto date/time</strong>. Click <strong>OK</strong>. If any visual used an automatic date hierarchy, rebuild it on <code>Dates</code> columns.</li>
+<li>Save. In File Explorer read the new file size and fill the <em>After</em> column.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Model size</th>
+<th>Before</th>
+<th>After</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.pbix</code> size on disk</td>
+<td>______ MB</td>
+<td>______ MB</td>
+<td>should be smaller; the biggest step is removing OrderLineID (Option 2) or turning off Auto date/time (Option 1)</td>
+</tr>
+<tr>
+<td>VertiPaq Analyzer: <code>Sales</code> table size</td>
+<td>______</td>
+<td>______</td>
+<td>smaller</td>
+</tr>
+<tr>
+<td>VertiPaq Analyzer: largest column</td>
+<td>Sales[OrderLineID]</td>
+<td>______</td>
+<td>OrderID if you kept the key; otherwise Returns[OrderLineID], CustomerID or OrderDate</td>
+</tr>
+</tbody>
+</table>
+<ol start="32">
+<li><strong>DAX Studio → Advanced → View Metrics</strong> again (it re-reads the model). Confirm the new largest column.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B:</strong> The .pbix is smaller than before. The exact bytes depend on your option and your Module 8 content, so we do not quote a number; what must be true is: (a) <code>Sales[LineTotal]</code> shows <strong>Fixed decimal number</strong> (Currency) in Model view, (b) <code>Customers[BirthDate]</code> no longer appears in the Data pane and <code>Customers[Email]</code> is noted as the next candidate, (c) <strong>Auto date/time</strong> is off and no hidden <code>LocalDateTable_</code> tables appear in VertiPaq Analyzer, (d) <code>Total Revenue</code> still reads <strong>$50,613,219.96</strong>.</p>
+</blockquote>
+<h2 id="part-c-replace-the-bad-measures-and-re-measure-15-min">Part C: Replace the bad measures and re-measure (≈15 min)</h2>
+<ol start="33">
+<li>In <strong>Report view</strong> select <code>Bad Online Revenue</code> in the Data pane and read its formula. Now create its replacement in <code>_Measures</code> from <code>snippets/good_measures.dax</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Online Revenue =
+CALCULATE ( [Total Revenue], Stores[Channel] = "Online" )</code></pre>
+<ol start="34">
+<li>Create the remaining five good measures:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Average Order Value (X) =
+AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] )
+
+Customer Count =
+DISTINCTCOUNT ( Sales[CustomerID] )
+
+Margin % =
+DIVIDE ( [Gross Margin], [Total Revenue] )
+
+Top Product Revenue =
+MAXX ( VALUES ( Products[ProductID] ), [Total Revenue] )
+
+Discounted Revenue =
+CALCULATE ( [Total Revenue], Sales[Discount] &gt; 0 )</code></pre>
+<p>Four of these already exist in a file that followed the chain, so do not duplicate them: <code>Online Revenue</code> (Level 1 Module 10 and Module 04, same formula), <code>Average Order Value (X)</code> (Module 05; the Level 1 <code>Average Order Value = DIVIDE ( [Total Revenue], [Order Count] )</code> is a third, equally fast way to the same $465.64), <code>Customer Count</code> (Level 1) and <code>Margin %</code> (Level 1, refactored with VAR in Module 05, which is equivalent). Select each, read its formula, and only create <code>Top Product Revenue</code> and <code>Discounted Revenue</code> as new measures.</p>
+<ol start="35">
+<li>Place a seventh card temporarily with <code>Average Order Value (X)</code> next to <code>Bad Avg Order Value</code>. Both must read <strong>$465.64</strong>. Then read the warning at the bottom of <code>bad_measures.dax</code>: the variant <code>AVERAGEX ( Sales, CALCULATE ( SUM ( Sales[LineTotal] ), ALLEXCEPT ( Sales, Sales[OrderID] ) ) )</code> returns <strong>$590.85</strong> because it averages order totals over 169,502 lines instead of 108,695 orders. Slow and wrong are different problems; always check the number first.</li>
+<li>On the Slow Page, swap one visual at a time: in the first card replace <code>Bad Online Revenue</code> with <code>Online Revenue</code>. <strong>Performance analyzer → Refresh visuals</strong> (first run only). Record the card's DAX query ms in the <em>After</em> column. Repeat for each card, then the matrix (replace all three Bad measures) and the column chart.</li>
+<li>Fill in the Results table. Then delete the six Bad measures from <code>_Measures</code> (right-click → Delete from model) once every visual uses the good version. Keep a copy of the table in your notes; it is the evidence for Marcus.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Bad DAX query ms (Before)</th>
+<th>Good DAX query ms (After)</th>
+<th>Pattern fixed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Online Revenue</td>
+<td></td>
+<td></td>
+<td>Table filter with RELATED → boolean filter</td>
+</tr>
+<tr>
+<td>Average Order Value (X)</td>
+<td></td>
+<td></td>
+<td>Nested FILTER per order → measure in iterator</td>
+</tr>
+<tr>
+<td>Customer Count</td>
+<td></td>
+<td></td>
+<td>SUMMARIZE + COUNTROWS → DISTINCTCOUNT (small or no change expected)</td>
+</tr>
+<tr>
+<td>Margin %</td>
+<td></td>
+<td></td>
+<td>Repeated SUMs + IF → DIVIDE of measures (small change expected)</td>
+</tr>
+<tr>
+<td>Top Product Revenue</td>
+<td></td>
+<td></td>
+<td>Nested iterator over Products × Sales → context transition</td>
+</tr>
+<tr>
+<td>Discounted Revenue</td>
+<td></td>
+<td></td>
+<td>IF inside SUMX (CallbackDataID) → boolean filter</td>
+</tr>
+<tr>
+<td>Matrix (3 measures × 40 stores)</td>
+<td></td>
+<td></td>
+<td>All of the above</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> Every good measure returns the same value as its Bad twin: <strong>$21,886,208.83</strong>, <strong>$465.64</strong>, <strong>22,726</strong>, <strong>46.02%</strong>, <strong>$803,626.14</strong>, <strong>$25,574,280.16</strong>. <code>Top Product Revenue</code> and <code>Discounted Revenue</code> show the largest drop in DAX query ms (typically from hundreds or thousands of ms to tens). <code>Customer Count</code> and <code>Margin %</code> show little change: those were hygiene fixes, not performance fixes, and you should say so in your notes.</p>
+</blockquote>
+<h2 id="part-d-dax-studio-server-timings-15-min">Part D: DAX Studio Server Timings (≈15 min)</h2>
+<ol start="38">
+<li>In <strong>DAX Studio</strong>, on the <strong>Home</strong> ribbon turn on <strong>Server Timings</strong> and <strong>Query Plan</strong> (the Traces group). Also click <strong>Clear Cache</strong> (or use <strong>Clear Cache then Run</strong> from the Run button's dropdown).</li>
+<li>Paste and run this query. Read the <strong>Server Timings</strong> tab: <strong>Total</strong>, <strong>FE</strong>, <strong>SE</strong>, <strong>SE Queries</strong>, <strong>SE Cache</strong>.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">EVALUATE
+SUMMARIZECOLUMNS (
+    Stores[Region],
+    "Top Product", [Bad Top Product Revenue]
+)</code></pre>
+<p>If you already deleted the Bad measures in step 37, define it inline instead:</p>
+<pre class="highlight"><code class="language-dax">DEFINE
+    MEASURE _Measures[Bad Top Product Revenue] =
+        MAXX (
+            Products,
+            SUMX (
+                FILTER ( Sales, Sales[ProductID] = Products[ProductID] ),
+                Sales[LineTotal]
+            )
+        )
+EVALUATE
+SUMMARIZECOLUMNS ( Stores[Region], "Top Product", [Bad Top Product Revenue] )</code></pre>
+<ol start="40">
+<li>Write down: Total ms, FE ms, SE ms, number of SE queries, and whether any xmSQL line contains <strong>CallbackDataID</strong>. Switch to the <strong>Query Plan</strong> tab and look at the <strong>Records</strong> column of the physical plan: find the largest number.</li>
+<li><strong>Clear Cache</strong>, then run the same query with the good measure and then with the TOPN variant from <code>good_measures.dax</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">EVALUATE
+SUMMARIZECOLUMNS (
+    Stores[Region],
+    "Top Product", [Top Product Revenue],
+    "Top Product TOPN",
+        SUMX (
+            TOPN ( 1, VALUES ( Products[ProductID] ), [Total Revenue], DESC ),
+            [Total Revenue]
+        )
+)</code></pre>
+<ol start="42">
+<li>Compare. Expected direction: the good version has far fewer SE queries (a handful, typically one grouped scan by ProductID and Region plus the usual small ones), lower FE time, and no CallbackDataID. The TOPN version performs similarly to the MAXX version; both let the storage engine do one grouped scan. Now also run <code>Bad Discounted Revenue</code> versus <code>Discounted Revenue</code> the same way and confirm the CallbackDataID appears only in the Bad version.</li>
+</ol>
+<p><em>Without DAX Studio:</em> use <strong>Performance analyzer</strong> on a one-visual page: a matrix of <code>Stores[Region]</code> by the measure. Compare DAX query ms for Bad versus good. You will not see the SE query count or CallbackDataID, but the direction and magnitude of the difference are the same evidence.</p>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> All three queries return the same five rows: Online <strong>803,626.14</strong> (the Expedition Paddle 330 is the top product online as well as overall), and one value per physical region. The Bad version shows many more SE queries than the good one and is the only one whose xmSQL mentions CallbackDataID in the Discounted Revenue test. The Records column of the Bad plan shows a number in the hundreds of thousands (Sales materialised); the good plan's largest Records value is in the hundreds (products × regions).</p>
+</blockquote>
+<h2 id="part-e-report-hygiene-10-min">Part E: Report hygiene (≈10 min)</h2>
+<ol start="43">
+<li>On the Slow Page, delete the 169,502-row <strong>Table</strong> visual. If Marcus's team needs line detail, add a <strong>drillthrough</strong> page later scoped to one <code>OrderID</code> (Module 9 of Level 1 covered drillthrough).</li>
+<li>Replace the six cards with one <strong>Card (new)</strong> visual (Visualizations → <em>Card (new)</em>) holding <code>Online Revenue</code>, <code>Average Order Value (X)</code>, <code>Customer Count</code>, <code>Margin %</code>, <code>Top Product Revenue</code>, <code>Discounted Revenue</code> as six callout values. If your release does not show the new card, use a single <strong>Multi-row card</strong>.</li>
+<li>Keep the three slicers, the column chart and the matrix. You now have 7 visuals: 1 card, 3 slicers, 1 chart, 1 matrix, plus the button you add next.</li>
+<li><strong>Insert → Buttons → Apply all slicers</strong> (if your Buttons gallery lists it; otherwise insert a <strong>Blank</strong> button and in Format → <strong>Action</strong> set <strong>Type = Apply all slicers</strong>). Place it under the slicers. The slicers now show a pending state when changed and run once when the button is clicked.</li>
+<li><strong>Optimize → Optimization presets → Query reduction</strong>. Read the dialog: it turns off cross-highlighting by default and adds Apply buttons to slicers and the Filters pane. Accept. Then check <strong>File → Options → Current file → Query reduction</strong> to see the individual settings it changed.</li>
+<li>Try <strong>Optimize → Pause visuals</strong>, change the matrix's rows, and notice it does not re-query until <strong>Refresh visuals</strong> or <strong>Resume</strong>. Resume.</li>
+<li><strong>Performance analyzer → Start recording → Refresh visuals</strong>. Record the total time to last visual and compare with step 14. Rename the page <strong>Operations Overview</strong>.</li>
+<li>Save as <code>Meridian-L2-M09.pbix</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> The page has 7 visuals plus one button. Changing all three slicers then clicking the button sends one round of queries, not three. With Region = Online and Year = 2025 applied, <code>Online Revenue</code> reads <strong>$5,393,310.76</strong> (reference numbers: revenue by channel and year). The total Refresh visuals time is well below the Part A baseline.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L2-M09.pbix</code>.</li>
+<li>What you built: a baseline (<code>perf_before.json</code>), a smaller model with the biggest columns removed or justified, six fast measures with proven-identical results, DAX Studio evidence of FE/SE behaviour, and a seven-visual page with an Apply all slicers button.</li>
+<li>Write Marcus three sentences: what was slow, what you changed, what the numbers are now. Attach the Results table.</li>
+<li>What's next: Module 10 opens this file to add dynamic row-level security. Its tests compare filtered totals to the reference numbers, so your measures must still match.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Aggregation table.</strong> Open <code>snippets/sales_agg.m</code>. <strong>Home → Transform data → New source → Blank query</strong>, <strong>Advanced Editor</strong>, paste, name it <code>Sales_Agg</code>, <strong>Close &amp; Apply</strong>. Relate <code>Sales_Agg[StoreID]</code> → <code>Stores[StoreID]</code> and <code>Sales_Agg[MonthStart]</code> → <code>Dates[Date]</code>; relate <code>Sales_Agg[Category]</code> to the Category dimension from Module 1 if you have it. Create <code>Revenue (Agg) = SUM ( Sales_Agg[Revenue] )</code> and put it next to <code>Total Revenue</code> in a matrix by Year and Region. — <em>Answer:</em> <code>Sales_Agg</code> has <strong>15,269</strong> rows (Month × Store × Category), 11× fewer than Sales; a Date × Store × Category grain would have 91,366 rows, only 1.9× fewer, because Meridian sells few lines per category per store per day, which is why the snippet uses month grain. <code>Revenue (Agg)</code> equals <code>Total Revenue</code> in every Year × Region cell (grand total $50,613,219.96) but cannot answer product- or customer-level questions. In Level 3 you register this table as a <em>user-defined aggregation</em> (Manage aggregations) so the engine redirects queries automatically instead of you choosing the measure.</li>
+<li><strong>Datetime split.</strong> Load <code>shared-data/data/L3-enterprise/web_sessions.csv</code> into a query <code>WebSessions</code>. Check <code>SessionStart</code>'s cardinality with <code>DISTINCTCOUNT</code> or VertiPaq Analyzer. Then in Power Query duplicate the column, set one copy to <strong>Date</strong> (<code>SessionDate</code>) and the other to <strong>Time</strong> (<code>SessionTime</code>), remove the original, Close &amp; Apply, and compare. — <em>Answer:</em> <code>SessionStart</code> is near-unique across 300,000 rows; <code>SessionDate</code> has at most 670 distinct values (2025-01-01 to 2026-10-31) and <code>SessionTime</code> at most 86,400 (seconds) or 1,440 if you round to minutes with <strong>Transform → Time → Round</strong>. The table's size drops substantially. Remove <code>WebSessions</code> again (or disable load) before saving unless you want it in Module 10.</li>
+<li><strong>Count the paths.</strong> In Model view, temporarily set the <code>Sales</code> → <code>Products</code> relationship to <strong>Both</strong> directions, re-run the Part D good query with Clear Cache, and compare SE queries and time. — <em>Answer:</em> results are unchanged, but the engine must consider the reverse path; on this small model the difference is small, which is the point: bidirectional filters cost little until the model is large, and by then they are everywhere. Set it back to <strong>Single</strong>.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Bad Online Revenue</code> returns blank</td>
+<td><code>Stores[Channel]</code> values are <code>Store</code>/<code>Online</code>, case-sensitive match failed or Stores not related</td>
+<td>Check the relationship <code>Sales[StoreID]</code> → <code>Stores[StoreID]</code> exists and the text is exactly <code>"Online"</code></td>
+</tr>
+<tr>
+<td><code>Bad Avg Order Value</code> reads $590.85</td>
+<td>You pasted the ALLEXCEPT variant from the warning comment</td>
+<td>Use the <code>VALUES ( Sales[OrderID] )</code> version; $465.64 is correct</td>
+</tr>
+<tr>
+<td>DAX Studio does not appear in External Tools</td>
+<td>Not installed, or Desktop was open during install</td>
+<td>Install DAX Studio, restart Power BI Desktop</td>
+</tr>
+<tr>
+<td>VertiPaq Analyzer shows <code>LocalDateTable_…</code> tables</td>
+<td>Auto date/time is still on</td>
+<td>Options → Current file → Data Load → untick Auto date/time</td>
+</tr>
+<tr>
+<td>Performance Analyzer times look identical before and after</td>
+<td>Second run served from cache</td>
+<td>Change something, then use <strong>Refresh visuals</strong> once; or Clear Cache in DAX Studio</td>
+</tr>
+<tr>
+<td>After removing <code>OrderLineID</code>, Module 8 visuals show errors</td>
+<td>The DAX <code>Was Returned</code> column's LOOKUPVALUE referenced <code>Sales[OrderLineID]</code></td>
+<td>Delete the DAX column and use the Power Query <code>Was Returned</code> column from Option 2, or restore the column (Option 1)</td>
+</tr>
+<tr>
+<td>Apply all slicers button not in the Buttons gallery</td>
+<td>Older Desktop release</td>
+<td>Insert a Blank button → Format → Action → Type: Apply all slicers; or update Desktop</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-dax">-- Part A (slow, correct): see snippets/bad_measures.dax
+Bad Online Revenue =
+SUMX ( FILTER ( Sales, RELATED ( Stores[Channel] ) = "Online" ), Sales[LineTotal] )
+
+Bad Avg Order Value =
+AVERAGEX (
+    VALUES ( Sales[OrderID] ),
+    VAR CurrentOrder = Sales[OrderID]
+    RETURN SUMX ( FILTER ( Sales, Sales[OrderID] = CurrentOrder ), Sales[LineTotal] )
+)
+
+Bad Customer Count =
+COUNTROWS ( SUMMARIZE ( Sales, Sales[CustomerID] ) )
+
+Bad Margin % =
+IF ( SUM ( Sales[LineTotal] ) = 0, 0,
+    ( SUM ( Sales[LineTotal] ) - SUM ( Sales[LineCost] ) ) / SUM ( Sales[LineTotal] ) )
+
+Bad Top Product Revenue =
+MAXX ( Products,
+    SUMX ( FILTER ( Sales, Sales[ProductID] = Products[ProductID] ), Sales[LineTotal] ) )
+
+Bad Discounted Revenue =
+SUMX ( Sales, IF ( Sales[Discount] &gt; 0, Sales[LineTotal], 0 ) )
+
+-- Part C (fast, identical results): see snippets/good_measures.dax
+-- Online Revenue, Average Order Value (X), Customer Count and Margin % already exist (Level 1, Modules 04-05)
+Online Revenue = CALCULATE ( [Total Revenue], Stores[Channel] = "Online" )
+Average Order Value (X) = AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] )
+Customer Count = DISTINCTCOUNT ( Sales[CustomerID] )
+Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
+Top Product Revenue = MAXX ( VALUES ( Products[ProductID] ), [Total Revenue] )
+Discounted Revenue = CALCULATE ( [Total Revenue], Sales[Discount] &gt; 0 )
+
+-- Part D
+Top Product Revenue (TOPN) =
+SUMX ( TOPN ( 1, VALUES ( Products[ProductID] ), [Total Revenue], DESC ), [Total Revenue] )
+
+-- Stretch
+Revenue (Agg) = SUM ( Sales_Agg[Revenue] )</code></pre>
+<p>Power Query (stretch): <code>snippets/sales_agg.m</code>.</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Cards: $21,886,208.83 · $465.64 · 22,726 · 46.02% · $803,626.14 · $25,574,280.16; table and matrix slowest</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Largest columns: OrderLineID (169,502), OrderID (108,695), Customers[Email] (23,999), CustomerID (24,000 / 22,726), Customers[City] (15,185); LineTotal only 1,997 distinct</td>
+</tr>
+<tr>
+<td>B</td>
+<td>.pbix smaller; LineTotal is Fixed decimal; BirthDate removed, Email kept for Module 10; Auto date/time off; Total Revenue $50,613,219.96</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Good measures equal Bad measures; biggest ms drop on Top Product Revenue and Discounted Revenue; wrong variant of AOV = $590.85</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Online row = 803,626.14; Bad version: many SE queries, Records in the hundreds of thousands; CallbackDataID only in Bad Discounted Revenue</td>
+</tr>
+<tr>
+<td>E</td>
+<td>7 visuals + 1 button; Online Revenue with Region = Online, Year = 2025 = $5,393,310.76</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>Sales_Agg = 15,269 rows; Revenue (Agg) grand total $50,613,219.96</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-08-visual-calcs-advanced-visuals/index.html">← L2 · 08 Visual calculations and advanced visuals</a><a class="pn next" href="../module-10-security/index.html">L2 · 10 Security →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

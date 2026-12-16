@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authoring guide for module writers · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="home">
+<header class="top"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../index.html">Start here</a><a href="../powerbi/index.html">Power BI</a><a href="../tableau/index.html">Tableau</a><a href="../data/index.html">Data</a><a href="../downloads/index.html">Downloads</a><a href="index.html">For instructors</a></nav></header>
+<div class="layout no-sidebar"><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Start here</a> / <a href="index.html">For instructors</a> / Authoring guide for module writers</nav><article class="content"><h1 id="authoring-guide-for-module-writers">Authoring guide for module writers</h1>
+<p>Read this fully before writing a module. Also read <code>docs/DECK_SPEC.md</code>, <code>shared-data/DATA_DICTIONARY.md</code> and <code>shared-data/REFERENCE_NUMBERS.md</code>.</p>
+<h2 id="what-a-module-is">What a module is</h2>
+<p>A folder <code>&lt;course&gt;/level-N/module-MM-&lt;slug&gt;/</code> containing exactly:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>README.md</code></td>
+<td>Module overview: learning objectives (4–6, measurable verbs), prerequisites, estimated time (lecture + lab), file list, how it fits the Meridian story</td>
+</tr>
+<tr>
+<td><code>deck.json</code></td>
+<td>Lecture deck spec (renders to <code>module-MM-&lt;slug&gt;-slides.pptx</code>)</td>
+</tr>
+<tr>
+<td><code>lab.md</code></td>
+<td>Hands-on lab (see template)</td>
+</tr>
+<tr>
+<td><code>quiz.md</code></td>
+<td>10–15 question knowledge check with answer key and one-line explanations</td>
+</tr>
+<tr>
+<td><code>snippets/</code> (optional)</td>
+<td><code>.dax</code>, <code>.m</code>, <code>.sql</code>, <code>.py</code>, <code>.tds</code>, <code>.twb</code>, <code>.tmdl</code>, <code>.json</code> files students copy from, when the lab has more than ~5 formulas</td>
+</tr>
+</tbody>
+</table>
+<p>Capstone modules replace <code>lab.md</code> with <code>project-brief.md</code>, <code>rubric.md</code> and <code>solution-walkthrough.md</code>.</p>
+<h2 id="audience-and-tone">Audience and tone</h2>
+<ul>
+<li>Level 1 assumes an Excel-literate business user with zero exposure to the tool. Level 2 assumes Level 1. Level 3 assumes Level 2.</li>
+<li>Write to the student in second person, plain English, short sentences. Define every term the first time. No jargon without a one-line explanation.</li>
+<li>Instructor-led AND self-paced: speaker notes carry the full lecture narrative. A student who never hears the lecture must be able to read notes + lab and succeed.</li>
+<li>Be concrete and correct about the actual product UI as of 2026 (Power BI Desktop monthly releases, Fabric; Tableau 2025.x). Name menus and panes exactly. When a feature is in preview or license-gated, say so.</li>
+</ul>
+<h2 id="the-meridian-story">The Meridian story</h2>
+<p>Everything uses Meridian Outfitters data. Reuse the narrative: the student is a new analyst on Meridian's analytics team. Each module's lab is a request from a named stakeholder (keep these consistent):</p>
+<ul>
+<li><strong>Dana Whitfield</strong>, CEO: wants the executive view</li>
+<li><strong>Marcus Oyelaran</strong>, VP Retail Operations: store performance, targets, inventory</li>
+<li><strong>Priya Natarajan</strong>, Head of E-commerce: online channel, web sessions, promo codes</li>
+<li><strong>Tomás Reyes</strong>, Merchandising Director: products, categories, brands, returns</li>
+<li><strong>Lena Okafor</strong>, Finance Controller: margin, fiscal year, targets, currency</li>
+<li><strong>Sam Kowalczyk</strong>, IT / Data Platform lead: refresh, gateways, security, governance</li>
+</ul>
+<p>Labs are cumulative: Lab N opens the file saved at the end of Lab N−1 (name files <code>Meridian-L1-M05.pbix</code>, <code>Meridian-L1-M05.twbx</code>, etc.). Every lab also states how to rejoin if the previous file is missing (which files to load fresh).</p>
+<h2 id="lab-rules">Lab rules</h2>
+<p>Use <code>templates/lab_template.md</code>. Non-negotiables:</p>
+<ol>
+<li>Numbered steps, one action per step, exact UI path in bold (<strong>Home → Transform data</strong>).</li>
+<li>A <strong>Checkpoint</strong> box after every major section with a number students can verify, taken from <code>REFERENCE_NUMBERS.md</code> or computed by the same method (state the method, e.g. "SUM of LineTotal for 2025 = $11,815,659.61").</li>
+<li>Every formula (DAX, M, calculated field, LOD, SQL) given in full in a fenced code block, both inline in the step and again in the Answer key section.</li>
+<li>Screenshot placeholders as <code>&gt; 📷 _Screenshot: what it should show_</code> where a picture would help. Never rely on a screenshot to convey a step.</li>
+<li>A <strong>Troubleshooting</strong> table for the 3–6 most likely errors.</li>
+<li><strong>Stretch goals</strong> (2–3) for fast finishers, with answers.</li>
+<li>45–90 minutes. If longer, split into Part A / Part B.</li>
+<li>The lab must exercise what the deck taught, in the same order, and nothing the deck didn't teach (except explicitly labelled stretch goals).</li>
+</ol>
+<h2 id="deck-rules">Deck rules</h2>
+<ul>
+<li>25–45 rendered slides (a quiz counts as 2). Target ~60 minutes of lecture.</li>
+<li>Every slide has speaker notes (60–200 words). Notes are the lecture: explain, give the Meridian example, anticipate the question.</li>
+<li>Vary slide types. Never three <code>bullets</code> slides in a row. Each topic section includes at least one of: diagram, compare, cards, steps, code, demo.</li>
+<li>Numbers on slides must match <code>REFERENCE_NUMBERS.md</code>.</li>
+<li>Use <code>demo</code> slides for live demonstrations the instructor performs; the lab then has students repeat it themselves.</li>
+<li>One <code>quiz</code> per section (3–6 per deck) with an explanation.</li>
+</ul>
+<h2 id="quiz-rules">Quiz rules</h2>
+<p>10–15 questions, mix of multiple choice (4 options), true/false, and 2–3 short scenario questions ("Marcus asks for X; which approach?"). Answer key at the bottom with one-line explanations. Mark 2–3 questions as "exam-style" mapped to the relevant certification objective (PL-300, Tableau Desktop Specialist / Certified Data Analyst).</p>
+<h2 id="honesty">Honesty</h2>
+<p>We cannot run the tools here. Do not claim a screenshot exists. Do not invent product features. If uncertain whether a menu name is exact, describe the location ("the ribbon's Modeling tab") rather than guessing a label. Prefer features that have been stable for years; flag preview features.</p></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

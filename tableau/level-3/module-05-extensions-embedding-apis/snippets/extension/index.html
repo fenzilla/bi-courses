@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Selection Summary</title>
+  <!-- Extensions API library. Pinned major version 1; the file is also in the
+       tableau/extensions-api GitHub repo under lib/ if you prefer to copy it
+       next to this page and load it as src="tableau.extensions.1.latest.js". -->
+  <script src="https://cdn.jsdelivr.net/gh/tableau/extensions-api/lib/tableau.extensions.1.latest.js"></script>
+  <style>
+    body { font-family: system-ui, Segoe UI, Arial, sans-serif; margin: 12px; color: #1f2937; }
+    h2 { font-size: 15px; margin: 0 0 8px; }
+    .tile { display: inline-block; min-width: 140px; margin-right: 12px; padding: 10px 12px;
+            border: 1px solid #d1d5db; border-radius: 6px; background: #f9fafb; }
+    .tile .v { font-size: 22px; font-weight: 600; }
+    .tile .l { font-size: 12px; color: #6b7280; }
+    #status { font-size: 12px; color: #6b7280; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h2>Selected on "Category bar"</h2>
+  <div class="tile"><div class="v" id="count">0</div><div class="l">marks selected</div></div>
+  <div class="tile"><div class="v" id="sum">0.00</div><div class="l">SUM(Line Total)</div></div>
+  <div id="status">Waiting for the dashboard…</div>
+  <script src="app.js"></script>
+</body>
+</html>

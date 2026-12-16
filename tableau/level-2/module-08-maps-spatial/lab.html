@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Maps and spatial analysis · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li class="current"><a href="index.html">08 · Maps and spatial analysis</a></li><li><a href="../module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../module-10-performance/index.html">10 · Performance</a></li><li><a href="../module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 08</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-08-maps-spatial-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-08-store-catchment-maps-and-spatial-analysis">Lab 08: Store catchment — maps and spatial analysis</h1>
+<p><strong>Course:</strong> Tableau · Level 2 · Module 08<br />
+<strong>Time:</strong> 80–90 minutes (Parts A–D ≈ 45 min; Parts E–G ≈ 40 min)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "Show me the store network on a map: how big each store is, what a 50 km catchment looks like, how far every store sits from head office in Denver, which states grew last year, and where our five trailhead events this summer fall relative to stores."<br />
+<strong>You will build:</strong> a layered store catchment map from provided coordinates and from a GeoJSON file, distance and route calculations to HQ, a diverging filled map of state growth, a density map and a custom-geocoded event layer.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M07.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M08.twbx</code></p>
+<blockquote>
+<p><strong>Sheet and source names matter.</strong> Module 9 opens <code>Meridian-L2-M08.twbx</code> and works in the <strong>Meridian Sales</strong> data source, so keep that source's name unchanged and build Part G on the <strong>Meridian Spatial</strong> copy as instructed, never on the main source. Name the sheets as written (<strong>Store Catchment</strong>, <strong>Distance to HQ</strong>, <strong>State YoY</strong> and the rest): Module 10 counts and records them in the workbook, and the capstone reuses the Store Catchment recipe for its two-layer map.</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>shared-data/data/L3-enterprise/stores.geojson</code>, <code>tableau/level-2/module-08-maps-spatial/snippets/trailhead_events.csv</code> and the folder <code>snippets/geocoding/</code> (contains <code>trailhead_event.csv</code>). Everything else is already in the Module 7 workbook.</li>
+<li>Field names: this lab writes <code>[Line Total]</code>, <code>[Order Date]</code>, <code>[Store ID]</code>, <code>[Store Name]</code>, <code>[Channel]</code>, <code>[Region]</code>, <code>[State]</code>, <code>[Latitude]</code>, <code>[Longitude]</code>, <code>[Category]</code>. If your fields still carry the raw CSV names (<code>LineTotal</code>, <code>StoreID</code>...), use those.</li>
+<li>Concepts from the lecture this lab exercises, in deck order: geographic roles and the unknown indicator ("Built-in geographic roles", "What geocodes offline"); generated vs provided coordinates; map layers ("Map layers: several marks cards on one map"); map types ("Three native map types", "Symbol vs filled map"); spatial files and relationships ("Spatial file types", demo "Connect stores.geojson"); MAKEPOINT, DISTANCE, BUFFER, MAKELINE ("MAKEPOINT and DISTANCE", "BUFFER and MAKELINE"); density maps and performance ("Keeping maps fast"); custom geocoding ("Custom geocoding: import your own places"); the map-vs-bar judgment ("When a map is the wrong chart").</li>
+<li><strong>Spatial functions need an extract.</strong> The Module 7 workbook uses an extract, so MAKEPOINT, BUFFER, DISTANCE and MAKELINE are available. On a live connection to the SQLite database they are greyed out.</li>
+<li><strong>Tableau Public users:</strong> spatial functions, marks layers, spatial files and relationships all work in Tableau Public. The custom geocoding import in Part G (step G1) is a Tableau Desktop feature; if the <strong>Map → Geocoding</strong> menu is missing in your build, skip G1–G3 and continue from G4, which does not need it.</li>
+<li>All formulas are also in <code>snippets/spatial.txt</code>.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau and connect to <strong>Text file</strong> → <code>shared-data/data/L1-core/sales_all.csv</code>.</li>
+<li>On the Data Source page drag <code>products.csv</code> and <code>stores.csv</code> onto the canvas to create relationships (Sales–Products on ProductID; Sales–Stores on StoreID).</li>
+<li>Rename: <code>LineTotal</code> → <strong>Line Total</strong>, <code>OrderDate</code> → <strong>Order Date</strong>, <code>StoreID</code> → <strong>Store ID</strong>, <code>StoreName</code> → <strong>Store Name</strong>. Rename the data source <strong>Meridian Sales</strong>.</li>
+<li><strong>Data Source page → Extract</strong> (top right) and create the extract. Spatial functions require it.</li>
+<li>Go to Sheet 1. You can now start Part A.</li>
+</ol>
+<hr />
+<h2 id="part-a-symbol-map-with-a-50-km-buffer-layer-15-min">Part A: Symbol map with a 50 km buffer layer (≈15 min)</h2>
+<h3 id="a1-roles-and-the-store-point">A1. Roles and the store point</h3>
+<ol>
+<li>In the Data pane find <strong>Latitude</strong> and <strong>Longitude</strong> (from Stores). If they show a <code>#</code> icon rather than a globe, right-click each → <strong>Geographic Role → Latitude</strong> and <strong>Geographic Role → Longitude</strong>.</li>
+<li>Right-click <strong>Store Name</strong> → <strong>Geographic Role</strong>. Note that Tableau offers <em>City</em> and other roles here; leave it as <strong>None</strong>. We will use the provided coordinates, not geocoding.</li>
+<li><strong>Analysis → Create Calculated Field</strong>. Name it <strong>Store Point</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">IF [Channel] = "Store" THEN MAKEPOINT([Latitude], [Longitude]) END</code></pre>
+<p>Why the IF: the WEB store carries the Denver head-office coordinates, so a plain MAKEPOINT would draw a 40th point on top of the Denver store. A null geometry draws nothing, so this calc keeps online revenue off every map that uses it, with no filter needed.</p>
+<ol start="4">
+<li>Click <strong>OK</strong>. Store Point appears in the Data pane with a globe icon: it is a spatial field.</li>
+</ol>
+<h3 id="a2-the-symbol-map">A2. The symbol map</h3>
+<ol start="5">
+<li>Create a new worksheet and rename it <strong>Store Catchment</strong>.</li>
+<li>Double-click <strong>Store Point</strong>. Tableau builds a map: <strong>Longitude (generated)</strong> on Columns, <strong>Latitude (generated)</strong> on Rows, <strong>COLLECT(Store Point)</strong> on Detail. You see one dot: all 39 stores are collected into a single mark until you add a dimension.</li>
+<li>Drag <strong>Store ID</strong> to <strong>Detail</strong> on the Marks card. Now 39 dots.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Size</strong>. Drag <strong>Region</strong> to <strong>Color</strong>. Drag <strong>Store Name</strong> to <strong>Tooltip</strong> (or Detail).</li>
+<li>Click <strong>Size</strong> and move the slider to the right until the largest circle is about the size of a fingernail. Click <strong>Color → Edit Colors</strong>; pick the <strong>Tableau 10</strong> palette; set <strong>Opacity</strong> to about 80% and a white <strong>Border</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a US map with 39 coloured circles of nearly equal size in four regional colours; the status bar at the bottom reads 39 marks.</em></p>
+<p>✅ <strong>Checkpoint A1:</strong> the status bar reads <strong>39 marks</strong>. Hover <strong>Meridian Grand Rapids</strong>: SUM(Line Total) = <strong>$823,480.17</strong> (REFERENCE_NUMBERS top store after WEB). Hover <strong>Meridian Portland</strong> in Maine (not Oregon): <strong>$242,526.19</strong>, the smallest. The 39 circles together represent <strong>$28,727,011.13</strong> (total revenue $50,613,219.96 minus Online $21,886,208.83); check it by duplicating the sheet as a crosstab and showing a column grand total.</p>
+</blockquote>
+<h3 id="a3-the-buffer-layer">A3. The buffer layer</h3>
+<ol start="10">
+<li><strong>Analysis → Create Calculated Field</strong>, name <strong>Catchment 50 km</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">BUFFER([Store Point], 50, "km")</code></pre>
+<ol start="11">
+<li>Drag <strong>Catchment 50 km</strong> from the Data pane onto the map canvas. As you drag toward the <strong>top-left</strong> of the map, a drop target labelled <strong>Add a Marks Layer</strong> appears. Drop it there.</li>
+<li>The Marks card now shows two layers: <strong>Catchment 50 km</strong> (top) and <strong>Store Point</strong>. Each has its own card. Expand the <strong>Catchment 50 km</strong> layer and set its mark type to <strong>Map</strong> (the default for polygons), <strong>Color</strong> to a single light grey with <strong>Opacity 30%</strong>, and no border.</li>
+<li>Drag <strong>Store ID</strong> to <strong>Detail</strong> inside the <strong>Catchment 50 km</strong> layer so each store has its own ring.</li>
+<li>The rings currently cover the points. In the Marks card, drag the <strong>Catchment 50 km</strong> layer <strong>below</strong> the <strong>Store Point</strong> layer. The top of the list draws on top.</li>
+<li>Right-click the <strong>Catchment 50 km</strong> layer name → <strong>Disable Selection</strong>. Now clicking a ring passes through to the store beneath.</li>
+<li>Right-click the <strong>Store Point</strong> layer → <strong>Rename</strong> → <strong>Stores</strong>. Rename the other layer <strong>50 km catchment</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: 39 translucent grey circles under the coloured store points; the Marks card lists layers "Stores" above "50 km catchment".</em></p>
+<p>✅ <strong>Checkpoint A2:</strong> zoom into Colorado (scroll wheel, or <strong>Map → Map Options</strong> and use the view toolbar). Exactly <strong>two rings overlap: Denver and Boulder</strong>, which are 38.89 km apart. Colorado Springs is 101.71 km from Denver, so its ring does not touch Denver's. No other pair of Meridian stores is within 100 km, so nowhere else on the map do rings overlap (computed with the haversine formula over all 741 store pairs).</p>
+</blockquote>
+<ol start="17">
+<li><strong>Map → Map Layers</strong>. In the pane set <strong>Style</strong> to <strong>Light</strong>, <strong>Washout</strong> to about 40%, and tick <strong>Terrain</strong>; untick <strong>Streets</strong>. Close the pane.</li>
+</ol>
+<h2 id="part-b-the-same-points-from-a-spatial-file-12-min">Part B: The same points from a spatial file (≈12 min)</h2>
+<ol start="18">
+<li><strong>Data → New Data Source → Spatial file</strong>. Browse to <code>shared-data/data/L3-enterprise/stores.geojson</code> and open it. Look at the Data Source page: columns <strong>StoreID</strong>, <strong>StoreName</strong>, <strong>Region</strong>, <strong>Format</strong> and <strong>Geometry</strong> (globe icon), <strong>39 rows</strong>. This is what a spatial table looks like. Leave this standalone source in place; it is handy for Stretch 1.</li>
+<li>Now bring the file into the Meridian model. <strong>Data → Meridian Sales → Edit Data Source</strong>. In the left pane, under <strong>Connections</strong>, click <strong>Add</strong> → <strong>Spatial file</strong> → <code>stores.geojson</code> again.</li>
+<li>Drag the <strong>stores.geojson</strong> table from the left pane onto the canvas and drop it next to <strong>Stores</strong>. In the relationship editor choose <strong>Store ID</strong> (Stores) = <strong>StoreID</strong> (stores.geojson). Tableau shows a noodle, not a Venn diagram: this is a relationship.</li>
+<li>Rename the fields from the GeoJSON table so you can tell them apart: right-click <strong>StoreName</strong> (stores.geojson) → Rename → <strong>Store Name (geo)</strong>.</li>
+<li>Create a new worksheet <strong>GeoJSON Points</strong>. Double-click <strong>Geometry</strong>. A map with one collected mark appears, with no Latitude or Longitude columns involved anywhere.</li>
+<li>Drag <strong>Store Name (geo)</strong> to <strong>Detail</strong> → 39 marks. Drag <strong>Line Total</strong> to <strong>Size</strong> and <strong>Region</strong> (from Stores) to <strong>Color</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B1:</strong> <strong>39 marks</strong>; <strong>Meridian Grand Rapids</strong> reads <strong>$823,480.17</strong>, the same as Checkpoint A1. The WEB row of Stores has no match in the GeoJSON and so does not appear. Revenue flows through the relationship Stores → Sales exactly as before.</p>
+</blockquote>
+<ol start="24">
+<li>Prove the two paths coincide. Go back to <strong>Store Catchment</strong>, drag <strong>Geometry</strong> onto the <strong>Add a Marks Layer</strong> target. In the new layer set the mark type to <strong>Circle</strong>, Color black, <strong>Opacity 100%</strong>, Size small, and drag <strong>Store Name (geo)</strong> to Detail. Every black dot sits dead centre of a coloured circle: the file's coordinates match the CSV's.</li>
+<li>Right-click the <strong>Geometry</strong> layer → <strong>Hide</strong> (keep it for the screenshot) or <strong>Remove</strong>. Create a calculated field <strong>Shape Type</strong> = <code>SHAPETYPE([Geometry])</code> and drop it on Detail in the GeoJSON Points sheet; the tooltip reads <strong>Point</strong> for every store.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B2:</strong> the black dots are concentric with the coloured circles for all 39 stores; <code>SHAPETYPE([Geometry])</code> returns <strong>Point</strong>.</p>
+</blockquote>
+<h2 id="part-c-distance-from-every-store-to-hq-10-min">Part C: Distance from every store to HQ (≈10 min)</h2>
+<ol start="26">
+<li><strong>Analysis → Create Calculated Field</strong>, name <strong>Km to HQ</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">DISTANCE(MAKEPOINT([Latitude], [Longitude]), MAKEPOINT(39.7392, -104.9903), "km")</code></pre>
+<p>Head office is at 39.7392, −104.9903, which is also the Denver store's position. Latitude goes first in MAKEPOINT.</p>
+<ol start="27">
+<li>New worksheet <strong>Distance to HQ</strong>. Drag <strong>Store Name</strong> to <strong>Rows</strong>, <strong>Km to HQ</strong> to <strong>Columns</strong>. Tableau aggregates it as SUM; with one row per store that is harmless, but change it to <strong>AVG</strong> (right-click the pill → Measure → Average) to be correct if a store ever had two rows.</li>
+<li>Drag <strong>Channel</strong> to <strong>Filters</strong> and keep <strong>Store</strong>. Drag <strong>Store ID</strong> to Filters → <strong>Exclude S013</strong> (Denver, 0 km). You should have 38 bars.</li>
+<li>Sort descending (toolbar sort button). Drag <strong>Region</strong> to <strong>Color</strong>. Drag <strong>Line Total</strong> to <strong>Tooltip</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: 38 horizontal bars from Portland ME (≈2,895 km) at the top down to Boulder (≈39 km) at the bottom, coloured by region; East stores cluster at the top.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> farthest store <strong>Meridian Portland (Maine) ≈ 2,894.9 km</strong>, then <strong>Boston ≈ 2,841.3 km</strong>; nearest <strong>Boulder ≈ 38.9 km</strong>, then <strong>Colorado Springs ≈ 101.7 km</strong>. Show a grand total (<strong>Analysis → Totals → Show Column Grand Totals</strong>, set to Average): <strong>≈ 1,574.4 km</strong> over the 38 stores. These reference values use the haversine formula with an Earth radius of 6,371 km; Tableau's DISTANCE is geodesic on the WGS84 ellipsoid, so expect agreement to within about 0.5% (a few kilometres on the longest bars), not to the decimal.</p>
+</blockquote>
+<h2 id="part-d-origindestination-lines-from-hq-8-min">Part D: Origin–destination lines from HQ (≈8 min)</h2>
+<ol start="30">
+<li><strong>Analysis → Create Calculated Field</strong>, name <strong>HQ to Store</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">MAKELINE(MAKEPOINT(39.7392, -104.9903), MAKEPOINT([Latitude], [Longitude]))</code></pre>
+<ol start="31">
+<li>New worksheet <strong>HQ Routes</strong>. Double-click <strong>HQ to Store</strong>. A map appears with one collected line mark. Drag <strong>Store ID</strong> to <strong>Detail</strong>.</li>
+<li>Drag <strong>Channel</strong> to Filters → keep <strong>Store</strong>; add <strong>Store ID</strong> to Filters → <strong>Exclude S013</strong>. The Denver store's line would run from HQ to itself, a zero-length geometry that renders as nothing or a dot.</li>
+<li>Drag <strong>Region</strong> to <strong>Color</strong>. Set <strong>Size</strong> small. Long lines curve: MAKELINE follows the great circle, so Denver → Boston bows north.</li>
+<li>Drag <strong>Store Point</strong> onto <strong>Add a Marks Layer</strong> so the destinations show as circles; put <strong>Store ID</strong> on that layer's Detail and <strong>Line Total</strong> on its Size.</li>
+<li>Create <strong>Route Length km</strong> = <code>LENGTH([HQ to Store], "km")</code> and add it to the line layer's Tooltip as AVG.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: 38 curved lines fanning out of Denver to every store, coloured by region, with circles at each destination.</em></p>
+<p>✅ <strong>Checkpoint D:</strong> the line layer shows <strong>38 marks</strong>. Hover the Portland (Maine) line: <strong>Route Length km ≈ 2,894.9</strong>, identical to Km to HQ in Part C. LENGTH of a MAKELINE equals DISTANCE between its endpoints.</p>
+</blockquote>
+<h2 id="part-e-filled-map-of-state-revenue-and-a-diverging-yoy-map-15-min">Part E: Filled map of state revenue and a diverging YoY map (≈15 min)</h2>
+<h3 id="e1-revenue-by-state">E1. Revenue by state</h3>
+<ol start="36">
+<li>New worksheet <strong>State Revenue</strong>. Drag <strong>State</strong> to <strong>Detail</strong>. Tableau geocodes the two-letter codes with the State/Province role and draws a map (if it does not, right-click State → Geographic Role → State/Province). Change the mark type to <strong>Map</strong> (filled).</li>
+<li>Drag <strong>Channel</strong> to Filters → keep <strong>Store</strong> (otherwise WEB adds $21.9M to Colorado). Drag <strong>Line Total</strong> to <strong>Color</strong>.</li>
+<li>Check the bottom-right corner of the map: there should be <strong>no unknown indicator</strong>. If one appears, click it → <strong>Edit Locations</strong> and inspect which code did not match; then <strong>Country/Region → Fixed → United States</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E1:</strong> <strong>27 marks</strong> (27 states have stores). Hover <strong>California: $3,095,628.83</strong> (4 stores), <strong>Colorado: $2,318,657.84</strong> (3 stores, WEB excluded), <strong>Pennsylvania: $1,561,465.17</strong> (2 stores). Method: SUM of LineTotal where Channel = Store, grouped by the store's State.</p>
+</blockquote>
+<ol start="39">
+<li>Notice the problem the lecture warned about: Montana (one store, $811,083.59) colours a huge shape while Pennsylvania (two stores, nearly twice the revenue) colours a small one. Totals on areas mislead. Keep this sheet as the "before".</li>
+</ol>
+<h3 id="e2-year-over-year-growth-by-state">E2. Year-over-year growth by state</h3>
+<ol start="40">
+<li>Create three calculated fields:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Revenue 2024
+SUM(IF YEAR([Order Date]) = 2024 THEN [Line Total] END)</code></pre>
+<pre class="highlight"><code class="language-text">// Revenue 2025
+SUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)</code></pre>
+<pre class="highlight"><code class="language-text">// YoY % 2025 vs 2024
+[Revenue 2025] / [Revenue 2024] - 1</code></pre>
+<ol start="41">
+<li>Duplicate <strong>State Revenue</strong> (right-click the tab → Duplicate) and rename the copy <strong>State YoY</strong>. Replace <strong>SUM(Line Total)</strong> on Color with <strong>YoY % 2025 vs 2024</strong>. Right-click the pill → <strong>Format</strong> → Numbers → Percentage, 2 decimals (or set the default number format on the field).</li>
+<li>Click <strong>Color → Edit Colors</strong>. Choose <strong>Red-Blue Diverging</strong> (or Orange-Blue Diverging) and tick <strong>Use Full Color Range</strong>. Click <strong>Advanced</strong> and set <strong>Center</strong> to <strong>0</strong> so that red means decline and blue means growth. Click OK.</li>
+<li>Drag <strong>Revenue 2024</strong> and <strong>Revenue 2025</strong> to <strong>Tooltip</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a red-to-blue state map; Vermont deep blue, Ohio deep red, California and Colorado pale red, Maine grey/uncoloured.</em></p>
+<p>✅ <strong>Checkpoint E2:</strong> the five largest states by revenue read <strong>CA −2.27%</strong>, <strong>CO −1.41%</strong>, <strong>PA −4.72%</strong>, <strong>NC +6.99%</strong>, <strong>AZ +10.04%</strong>. The extremes are <strong>Ohio −16.99%</strong> and <strong>Vermont +53.09%</strong> (Burlington opened June 2024, so 2025 is its first full year). <strong>Maine</strong> shows <strong>no colour</strong>: the Portland ME store opened in June 2025, Revenue 2024 is null and the division returns null. <strong>26 coloured states + 1 null.</strong> Method: per state, SUM(LineTotal) for order year 2025 divided by the same for 2024, minus 1, Channel = Store.</p>
+</blockquote>
+<h3 id="e3-the-honest-companion">E3. The honest companion</h3>
+<ol start="44">
+<li>New worksheet <strong>State Revenue Bars</strong>: <strong>State</strong> on Rows, <strong>Line Total</strong> on Columns, Channel = Store filter, sorted descending. This takes ten seconds and answers "which state is biggest" exactly, which the filled map cannot. In Module 9 you will place the map and the bar side by side with a filter action.</li>
+</ol>
+<h2 id="part-f-density-map-weighted-by-revenue-8-min">Part F: Density map weighted by revenue (≈8 min)</h2>
+<ol start="45">
+<li>New worksheet <strong>Revenue Density</strong>. Double-click <strong>Store Point</strong>, then drag <strong>Store ID</strong> to <strong>Detail</strong>. 39 circles.</li>
+<li>On the Marks card change the mark type from Automatic to <strong>Density</strong>. The circles become soft glows.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Color</strong>. With the Density mark type, a measure on Color becomes the <strong>weight</strong> of each point, so a high-revenue store contributes more heat than a low-revenue one.</li>
+<li>Click <strong>Color</strong>: choose the <strong>Density Multi-color</strong> palette (or a single-hue one for a light base map), and move the <strong>Intensity</strong> slider to about 70%. Click <strong>Size</strong> and widen the smoothing radius until neighbouring stores merge.</li>
+<li>Zoom to the whole US. The hottest patch is the <strong>Northeast corridor</strong> (Albany, Boston, New York, Philadelphia, Pittsburgh within a few hundred km of each other) and the <strong>Colorado Front Range</strong> (Denver, Boulder, Colorado Springs).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> the status bar still reads <strong>39 marks</strong>; density is computed at render time from those 39 weighted points. The darkest glow sits over the Northeast, not over Grand Rapids, even though Grand Rapids is the single largest store, because density shows concentration rather than individual size.</p>
+</blockquote>
+<ol start="50">
+<li><strong>Performance aside (optional, 2 min):</strong> drag <strong>Order Line ID</strong> to Detail. The status bar jumps to <strong>95,912 marks</strong> (the number of physical-store order lines) and the sheet visibly slows. The picture barely changes. Remove <strong>Order Line ID</strong> again: aggregate to the store and let the weight carry the revenue. This is the first card of the "Keeping maps fast" slide in practice.</li>
+</ol>
+<h2 id="part-g-custom-geocoding-and-a-third-layer-of-trailhead-events-15-min">Part G: Custom geocoding and a third layer of trailhead events (≈15 min)</h2>
+<p>Marcus's events team runs five "Meridian trailhead events" this summer. The sites have names Tableau has never heard of, so we teach Tableau where they are, then plot them over the catchment map.</p>
+<h3 id="g1g3-import-custom-geocoding-tableau-desktop">G1–G3. Import custom geocoding (Tableau Desktop)</h3>
+<ol start="51">
+<li>Open <code>snippets/geocoding/trailhead_event.csv</code> in a text editor and read it: a header <strong>Trailhead Event, Latitude, Longitude</strong> and five rows. The first column's header becomes the new geographic role's name; the Latitude and Longitude headers are mandatory and must be spelled exactly so.</li>
+<li><strong>Map → Geocoding → Import Custom Geocoding</strong>. Click the <strong>...</strong> button and select the <strong>folder</strong> <code>snippets/geocoding/</code> (not the file: Tableau imports every CSV in the folder as a role). Click <strong>Import</strong>. Tableau rebuilds its local geocoding data; this takes up to a minute.</li>
+<li>Check it worked: <strong>Map → Geocoding</strong> now offers <strong>Remove Custom Geocoding</strong>, and when you right-click any text field → <strong>Geographic Role</strong>, a new entry <strong>Trailhead Event</strong> appears in the list.</li>
+</ol>
+<h3 id="g4-bring-the-events-into-the-model">G4. Bring the events into the model</h3>
+<ol start="54">
+<li>We need the event rows and the store rows in one data source, because all marks layers of a map must come from the same data source. To keep the main source clean for Module 9, work on a copy: in the Data pane right-click <strong>Meridian Sales</strong> → <strong>Duplicate</strong>. Rename the copy <strong>Meridian Spatial</strong> (right-click → Rename).</li>
+<li><strong>Data → Meridian Spatial → Edit Data Source</strong>. Under <strong>Connections</strong> click <strong>Add</strong> → <strong>Text file</strong> → <code>snippets/trailhead_events.csv</code>.</li>
+<li>On the canvas, <strong>double-click the Stores logical table</strong> to open its physical layer. Drag <strong>trailhead_events.csv</strong> from the left pane and drop it on the <strong>"Drag table here to union"</strong> target just beneath <code>stores.csv</code>. Click the pencil on the union if you want to confirm: two tables, matching columns <strong>Latitude</strong> and <strong>Longitude</strong> merge automatically; <strong>EventID, EventName, Location, EventDate</strong> are new columns, null for store rows; <strong>Store ID, Channel, Region...</strong> are null for event rows. A field <strong>Table Name</strong> appears.</li>
+<li>If Tableau prompts that the extract must be refreshed, click <strong>Refresh</strong> (or <strong>Data → Meridian Spatial → Extract → Refresh</strong>). Close the physical layer.</li>
+<li>Right-click <strong>EventName</strong> → <strong>Geographic Role → Trailhead Event</strong> (the role you imported). Skip this step if you skipped G1–G3.</li>
+</ol>
+<h3 id="g5-plot-the-events">G5. Plot the events</h3>
+<ol start="59">
+<li>New worksheet <strong>Trailhead Events</strong>, using <strong>Meridian Spatial</strong>. Double-click <strong>EventName</strong>. Because it carries the custom role, Tableau geocodes it from your imported coordinates and draws <strong>5 points</strong> using <strong>Latitude (generated)</strong> and <strong>Longitude (generated)</strong>, exactly as it would for a City. (If you skipped the import, use the calc in the next step instead.)</li>
+<li>Create a calculated field <strong>Event Point</strong> in Meridian Spatial:</li>
+</ol>
+<pre class="highlight"><code class="language-text">IF [Table Name] = "trailhead_events.csv" THEN MAKEPOINT([Latitude], [Longitude]) END</code></pre>
+<ol start="61">
+<li>New worksheet <strong>Catchment + Events</strong> from <strong>Meridian Spatial</strong>. Rebuild the catchment map in three drags: double-click <strong>Store Point</strong> (it exists in the copy), <strong>Store ID</strong> to Detail, <strong>Line Total</strong> to Size, <strong>Region</strong> to Color. Drag <strong>Catchment 50 km</strong> onto <strong>Add a Marks Layer</strong>, add <strong>Store ID</strong> to its Detail, set opacity 30%, move it to the bottom, Disable Selection. Store Point and Catchment 50 km are null for event rows (Channel is null), so no filter is needed.</li>
+<li>Drag <strong>Event Point</strong> onto <strong>Add a Marks Layer</strong>. In its card: mark type <strong>Shape</strong>, pick a <strong>star</strong>, Color dark orange, Size medium; <strong>EventName</strong> to <strong>Label</strong> and <strong>Location</strong> and <strong>EventDate</strong> to Tooltip. Event Point is null for store rows, so this layer shows only the 5 events.</li>
+<li>Order the layers: <strong>Events</strong> on top, <strong>Stores</strong>, then <strong>50 km catchment</strong>. Rename them.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the catchment map with five labelled orange stars; the Estes Park star sits inside the Boulder/Denver rings, the Lake Lure star inside Asheville's ring, the other three outside every ring.</em></p>
+<p>✅ <strong>Checkpoint G:</strong> the Events layer shows <strong>5 marks</strong>. Visually, <strong>two events fall inside a 50 km ring</strong>: <strong>Rocky Mountain Trail Fest</strong> (Estes Park, 45.58 km from Boulder) and <strong>Blue Ridge Paddle Weekend</strong> (Lake Lure, 36.51 km from Asheville). <strong>Sierra Alpine Clinic</strong> sits just outside Reno's ring (51.67 km); <strong>Cascade Summit Run</strong> is 94.29 km from Seattle and <strong>Moab Desert Trek</strong> 315.13 km from Salt Lake City. (Haversine distances; Stretch 1 confirms them with a spatial join.)</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L2-M08.twbx</code> (<strong>File → Save As</strong>, type Packaged Workbook). The packaged file carries the extract, the GeoJSON, the events CSV and the custom geocoding.</li>
+<li>What you built: a layered symbol-plus-buffer map from provided coordinates; the same points from a GeoJSON spatial table related on StoreID; DISTANCE, MAKELINE and LENGTH to head office; a filled map that misleads on totals and a diverging one that works on YoY %; a density map weighted by revenue; a custom geographic role and a three-layer map with events.</li>
+<li>What's next: Module 9 (Analytics pane and statistics) opens this file and continues in the <strong>Meridian Sales</strong> source: it clusters stores on revenue, average order value and units, forecasts revenue and fits trend lines. Nothing from today is changed; the <strong>Meridian Spatial</strong> copy is used only by the layered events map.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Spatial join: which events intersect a store catchment?</strong> Use the standalone <strong>stores.geojson</strong> source from step 18: <strong>Edit Data Source → Add → Text file → trailhead_events.csv</strong>; double-click the logical table to open the physical layer; drag trailhead_events.csv beside it to create a <strong>join</strong>. In the join dialog choose <strong>Create Join Calculation</strong> on the left and enter <code>BUFFER([Geometry], 50, "km")</code>; on the right enter <code>MAKEPOINT([Latitude], [Longitude])</code>; click the operator and choose <strong>Intersects</strong>; inner join. — <em>Answer:</em> the joined table has <strong>2 rows</strong>: Rocky Mountain Trail Fest ↔ Meridian Boulder and Blue Ridge Paddle Weekend ↔ Meridian Asheville. If your release does not accept BUFFER inside a join calculation, use a cross join instead (join calculation <code>1</code> = <code>1</code> on both sides → 39 × 5 = 195 rows) and a calculated field <code>DISTANCE([Geometry], MAKEPOINT([Latitude],[Longitude]), "km") &lt;= 50</code> as a filter; the same two pairs survive, and the 195-row table also shows Sierra Alpine Clinic at 51.67 km from Reno just missing the cut. If your release offers a <strong>Distance</strong> join operator, try it with 50 km and compare.</li>
+<li><strong>Dual-axis pie map (the pre-layer technique).</strong> New sheet from Meridian Sales: Longitude on Columns, Latitude on Rows (both as AVG, or as dimensions), <strong>Store ID</strong> on Detail, Channel = Store filter. Drag <strong>Longitude</strong> to Columns a second time; right-click the second pill → <strong>Dual Axis</strong>. On the second Marks card set type <strong>Pie</strong>, <strong>Category</strong> on Color, <strong>Line Total</strong> on <strong>Angle</strong> and on <strong>Size</strong>. — <em>Answer:</em> every store shows a pie with Water Sports as the biggest slice. Denver's mix: Water Sports 39.58%, Camping 14.72%, Climbing 11.78%, Apparel 9.67%, Footwear 9.67%, Hiking 8.75%, Accessories 5.83%. Note how much fiddlier this is than a layer; it survives mainly for pie marks.</li>
+<li><strong>Parameter-driven radius.</strong> Create a parameter <strong>Radius km</strong> (integer, range 10–500, step 10, current 50) and a calc <strong>Catchment (param)</strong> = <code>BUFFER([Store Point], [Radius km], "km")</code>. Replace the buffer layer with it and show the parameter. — <em>Answer:</em> at 60 km the Denver and Colorado Springs rings begin to overlap (the stores are 101.71 km apart, so two 60 km rings meet); at 100 km Denver, Boulder and Colorado Springs form one connected blob, and in the Northeast Albany–Boston (223 km apart) still do not touch; by 150 km Burlington, Albany, Boston, New York and Philadelphia merge into one continuous shape (Pittsburgh, 414 km from Philadelphia, stays separate). <code>AREA([Catchment (param)], "km")</code> at 50 km ≈ 7,854 km² (π × 50²).</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAKEPOINT, BUFFER or DISTANCE is greyed out / "not supported by this data source"</td>
+<td>Live connection to SQLite or another source without spatial support</td>
+<td>Create an extract: <strong>Data → Meridian Sales → Extract Data</strong></td>
+</tr>
+<tr>
+<td>Stores land in the Indian Ocean or Antarctica</td>
+<td>Latitude and Longitude swapped in MAKEPOINT</td>
+<td>MAKEPOINT takes latitude first: <code>MAKEPOINT([Latitude],[Longitude])</code></td>
+</tr>
+<tr>
+<td>A single dot in the middle of nowhere, or one giant circle</td>
+<td>No dimension on Detail, so coordinates are summed/collected across stores</td>
+<td>Put <strong>Store ID</strong> on Detail; if Latitude/Longitude are on shelves, set them to AVG</td>
+</tr>
+<tr>
+<td>Scatter plot with axes instead of a map</td>
+<td>Latitude/Longitude columns lack the geographic roles</td>
+<td>Right-click each → <strong>Geographic Role → Latitude / Longitude</strong></td>
+</tr>
+<tr>
+<td>Clicking a store selects the grey ring</td>
+<td>Buffer layer is above the points or has selection enabled</td>
+<td>Drag the layer to the bottom of the Marks card; right-click → <strong>Disable Selection</strong></td>
+</tr>
+<tr>
+<td>"Fields from a different data source cannot be added as a marks layer"</td>
+<td>Events connected as a separate data source</td>
+<td>All layers must share one data source: union the events into Stores as in Part G, step 56</td>
+</tr>
+<tr>
+<td>Colorado reads about $24M on the State map</td>
+<td>WEB (Online, Denver) is included</td>
+<td>Add <strong>Channel = Store</strong> to Filters</td>
+</tr>
+<tr>
+<td>Maine coloured instead of blank on State YoY</td>
+<td>The YoY calc used ZN() or 0 for 2024</td>
+<td>Leave the division as <code>[Revenue 2025] / [Revenue 2024] - 1</code>; null is the honest answer for a store with no 2024</td>
+</tr>
+<tr>
+<td>The 40th mark appears on the Store Catchment map</td>
+<td>Store Point calc missing the <code>IF [Channel] = "Store"</code> guard</td>
+<td>Edit <strong>Store Point</strong> to the formula in step 3</td>
+</tr>
+<tr>
+<td>Extract warning after adding the union</td>
+<td>The duplicated source is an extract and its schema changed</td>
+<td>Click <strong>Refresh</strong> when prompted, or <strong>Data → Meridian Spatial → Extract → Refresh</strong></td>
+</tr>
+<tr>
+<td>Trailhead Event role not offered</td>
+<td>Import pointed at the file rather than the folder, or Tableau Public</td>
+<td>Re-run <strong>Map → Geocoding → Import Custom Geocoding</strong> on the folder; in Public skip to step 60</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All calculated fields used in this lab, in order:</p>
+<pre class="highlight"><code class="language-text">// Store Point
+IF [Channel] = "Store" THEN MAKEPOINT([Latitude], [Longitude]) END
+
+// Catchment 50 km
+BUFFER([Store Point], 50, "km")
+
+// Shape Type
+SHAPETYPE([Geometry])
+
+// Km to HQ
+DISTANCE(MAKEPOINT([Latitude], [Longitude]), MAKEPOINT(39.7392, -104.9903), "km")
+
+// HQ to Store
+MAKELINE(MAKEPOINT(39.7392, -104.9903), MAKEPOINT([Latitude], [Longitude]))
+
+// Route Length km
+LENGTH([HQ to Store], "km")
+
+// Revenue 2024
+SUM(IF YEAR([Order Date]) = 2024 THEN [Line Total] END)
+
+// Revenue 2025
+SUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)
+
+// YoY % 2025 vs 2024
+[Revenue 2025] / [Revenue 2024] - 1
+
+// Event Point   (Meridian Spatial source)
+IF [Table Name] = "trailhead_events.csv" THEN MAKEPOINT([Latitude], [Longitude]) END
+
+// Stretch 1 join calculations
+BUFFER([Geometry], 50, "km")            Intersects            MAKEPOINT([Latitude], [Longitude])
+// Stretch 1 fallback
+DISTANCE([Geometry], MAKEPOINT([Latitude], [Longitude]), "km") &lt;= 50
+
+// Stretch 3
+BUFFER([Store Point], [Radius km], "km")</code></pre>
+<p>Checkpoint values (method: pandas over <code>sales_all.csv</code> joined to <code>stores.csv</code>; distances by the haversine formula, R = 6,371.0088 km; Tableau's geodesic DISTANCE will differ by &lt; 0.5%):</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>39 marks; Grand Rapids $823,480.17; Portland ME $242,526.19; all physical stores $28,727,011.13</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Only Denver and Boulder rings overlap (38.89 km apart); Colorado Springs–Denver 101.71 km</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>39 marks from Geometry; Grand Rapids $823,480.17</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>GeoJSON points coincide with CSV points; SHAPETYPE = Point</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Farthest Portland ME ≈ 2,894.9 km, Boston ≈ 2,841.3 km; nearest Boulder ≈ 38.9 km, Colorado Springs ≈ 101.7 km; average of 38 stores ≈ 1,574.4 km</td>
+</tr>
+<tr>
+<td>D</td>
+<td>38 lines; Route Length km = Km to HQ</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>27 states; CA $3,095,628.83; CO $2,318,657.84; PA $1,561,465.17</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>CA −2.27%, CO −1.41%, PA −4.72%, NC +6.99%, AZ +10.04%; min OH −16.99%, max VT +53.09%; ME null</td>
+</tr>
+<tr>
+<td>F</td>
+<td>39 marks; hottest glow over the Northeast corridor; 95,912 marks if Order Line ID is on Detail</td>
+</tr>
+<tr>
+<td>G</td>
+<td>5 events; inside a ring: Rocky Mountain Trail Fest (Boulder 45.58 km), Blue Ridge Paddle Weekend (Asheville 36.51 km)</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>2 joined rows (Boulder–Trail Fest, Asheville–Paddle Weekend); Sierra Alpine Clinic 51.67 km from Reno</td>
+</tr>
+<tr>
+<td>Stretch 2</td>
+<td>Denver pie: Water Sports 39.58%, Camping 14.72%, Climbing 11.78%, Apparel 9.67%, Footwear 9.67%, Hiking 8.75%, Accessories 5.83%</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-07-sets-dynamic-interactivity/index.html">← L2 · 07 Sets, groups and dynamic interactivity</a><a class="pn next" href="../module-09-analytics-pane-statistics/index.html">L2 · 09 Analytics pane and statistics →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

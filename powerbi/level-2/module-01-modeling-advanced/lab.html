@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Modeling II — multiple facts and tricky relationships · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li class="current"><a href="index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 01</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-01-modeling-advanced-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-01-multiple-facts-and-tricky-relationships">Lab 01: Multiple facts and tricky relationships</h1>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 01<br />
+<strong>Time:</strong> 90 minutes (Part A + B ≈ 50 min, Part C + D ≈ 40 min; split across two sessions if needed)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "I want returns, monthly targets, stock on hand and the store org chart in the same report as revenue, so that one Region slicer moves everything. Finance says target attainment for 2025 was about 94%; prove it."<br />
+<strong>You will build:</strong> a four-fact model (Sales, Returns, Targets, Inventory) sharing the Products, Stores, Customers and Dates dimensions, plus a seven-row Category dimension that bridges Products and Targets, an Employees table with a flattened parent-child hierarchy, and the first measures on each new fact.<br />
+<strong>Start from:</strong> <code>Meridian-L1-Capstone.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M01.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed (all in <code>shared-data/data/L2-analyst/</code>): <code>returns.csv</code> (12,937 rows), <code>targets_monthly.csv</code> (16,800), <code>employees.csv</code> (255), <code>stores_with_managers.csv</code> (40), <code>inventory_snapshots.csv</code> (147,320).</li>
+<li>Concepts from the lecture this lab exercises, in the same order:<ul>
+<li>Multi-fact star, conformed dimensions, facts never relate to facts (deck section 1) → Part A</li>
+<li>Grain, the Targets problem, the Category bridge (sections 1–2) → Part B</li>
+<li>Role-playing dates, parent-child hierarchy with PATH / PATHLENGTH (section 4) → Parts A and C</li>
+<li>The blank row (section 3) → Part C and Stretch goal 1</li>
+<li>Semi-additive preview and model documentation (section 5) → Part D</li>
+</ul>
+</li>
+<li>Your capstone file contains <strong>Sales</strong> (169,502 rows) related many-to-one, single direction, to <strong>Products</strong> (343), <strong>Stores</strong> (40), <strong>Customers</strong> (24,000) and <strong>Dates</strong> (DAX calculated table, 2022-01-01 to 2026-12-31, marked as date table, fiscal year starting 1 October); an inactive <code>Sales[ShipDate] → Dates[Date]</code> relationship; and a <code>_Measures</code> table with at least Total Revenue, Total Cost, Gross Margin, Margin %, Units Sold, Order Count, Average Order Value and Customer Count. Part A also needs <strong>Line Count</strong>; step A9 tells you how to add it if it is missing.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>Follow <code>powerbi/level-2/starter/README.md</code> (about 20 minutes): it loads the five Level 1 tables, creates the four relationships, pastes the DAX date table and marks it, and creates the core measures with their DAX. Then come back here. Nothing in this lab depends on the capstone's report pages.</p>
+<hr />
+<h2 id="part-a-returns-the-second-fact-20-min">Part A: Returns, the second fact (≈20 min)</h2>
+<h3 id="a1-load-and-inspect">A1. Load and inspect</h3>
+<ol>
+<li>Open <code>Meridian-L1-Capstone.pbix</code>. <strong>File → Save as</strong> → <code>Meridian-L2-M01.pbix</code>.</li>
+<li><strong>Home → Get data → Text/CSV</strong>. Browse to <code>shared-data/data/L2-analyst/returns.csv</code>, click <strong>Open</strong>, then <strong>Transform Data</strong> (not Load).</li>
+<li>In the Power Query editor, rename the query <strong>Returns</strong> (Query Settings pane on the right → Name).</li>
+<li>Check data types by the icon in each column header: <code>ReturnDate</code> must be <strong>Date</strong> (calendar icon), <code>ProductID</code> <strong>Whole Number</strong>, <code>ReturnQuantity</code> <strong>Whole Number</strong>, <code>RefundAmount</code> <strong>Decimal Number</strong>, everything else <strong>Text</strong>. Fix any that differ by clicking the icon and choosing the type.</li>
+<li><strong>Home → Close &amp; Apply</strong>.</li>
+<li>In <strong>Table view</strong>, select Returns and read the row count in the status bar.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Table view with Returns selected and "12,937 rows" in the status bar.</em></p>
+</blockquote>
+<h3 id="a2-relate-returns-to-the-four-dimensions-not-to-sales">A2. Relate Returns to the four dimensions, not to Sales</h3>
+<ol start="7">
+<li>Open <strong>Model view</strong>. If Power BI autodetected any relationship touching Returns, check it against the list below and delete anything else (<strong>Home → Manage relationships</strong> → select → <strong>Delete</strong>). In particular, delete any relationship between <code>Returns[OrderLineID]</code> and <code>Sales[OrderLineID]</code>.</li>
+<li>
+<p>Create four relationships by dragging the Returns column onto the dimension column (or <strong>Home → Manage relationships → New relationship</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>From (many)</th>
+<th>To (one)</th>
+<th>Cardinality</th>
+<th>Cross-filter</th>
+<th>Active</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Returns[ProductID]</code></td>
+<td><code>Products[ProductID]</code></td>
+<td>Many to one (*:1)</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>Returns[StoreID]</code></td>
+<td><code>Stores[StoreID]</code></td>
+<td>Many to one (*:1)</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>Returns[CustomerID]</code></td>
+<td><code>Customers[CustomerID]</code></td>
+<td>Many to one (*:1)</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>Returns[ReturnDate]</code></td>
+<td><code>Dates[Date]</code></td>
+<td>Many to one (*:1)</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The last one is active even though Sales already has a relationship to Dates: Returns is a different table, so it gets its own active path. Do <strong>not</strong> relate <code>Returns[OrderLineID]</code> to <code>Sales[OrderLineID]</code>. It would be a one-to-one relationship between two fact tables. It adds nothing the shared dimensions do not already provide, and it would let a filter on Returns silently filter Sales (and vice versa). Compare the two facts with measures instead.</p>
+</li>
+<li>
+<p>Hide the keys on the many side: right-click each of <code>Returns[ProductID]</code>, <code>Returns[StoreID]</code>, <code>Returns[CustomerID]</code> → <strong>Hide in report view</strong>. Leave <code>OrderLineID</code> visible (it is a degenerate dimension: an identifier with no table of its own).</p>
+</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Model view with Returns below Sales, four solid lines from Returns to Products, Stores, Customers and Dates, each marked * and 1.</em></p>
+</blockquote>
+<h3 id="a3-measures">A3. Measures</h3>
+<ol start="10">
+<li>Select <code>_Measures</code> in the Data pane, then <strong>Table tools → New measure</strong> (or <strong>Modeling → New measure</strong>). Create each of the following, pressing Enter after each. Set the format in <strong>Measure tools</strong>: Whole number with thousands separator for counts, Currency 2 decimals for amounts, Percentage 2 decimals for rates. If <strong>Line Count</strong> is missing from your <code>_Measures</code> table, create it first.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Line Count =
+COUNTROWS ( Sales )</code></pre>
+<pre class="highlight"><code class="language-dax">Return Count =
+COUNTROWS ( Returns )</code></pre>
+<pre class="highlight"><code class="language-dax">Refund Amount =
+SUM ( Returns[RefundAmount] )</code></pre>
+<pre class="highlight"><code class="language-dax">Return Rate =
+DIVIDE ( [Return Count], [Line Count] )</code></pre>
+<ol start="11">
+<li>Keep the names exactly as written: Module 08 and Module 11 use <code>Refund Amount</code> by name (Module 11 adds <code>Net Revenue = [Total Revenue] - [Refund Amount]</code> on a Git branch, so do not create it today).</li>
+<li><strong>Report view</strong> → add a new page named <strong>Returns</strong>. Add three <strong>Card</strong> visuals: Return Count, Refund Amount, Return Rate.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A1:</strong> Cards read <strong>Return Count 12,937</strong>, <strong>Refund Amount $2,828,135.51</strong>, <strong>Return Rate 7.63%</strong>. Method: row count of <code>returns.csv</code>; SUM of <code>RefundAmount</code>; 12,937 ÷ 169,502 = 0.076324.</p>
+</blockquote>
+<h3 id="a4-returns-by-category">A4. Returns by category</h3>
+<ol start="13">
+<li>Add a <strong>Matrix</strong>. Rows: <code>Products[Category]</code>. Values: <code>Return Count</code>, <code>Line Count</code>, <code>Return Rate</code>, <code>Refund Amount</code>. Sort by Return Rate descending (click the column header).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A2:</strong> Matrix matches the "Returns by category" table in REFERENCE_NUMBERS:</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Return Count</th>
+<th>Line Count</th>
+<th>Return Rate</th>
+<th>Refund Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Footwear</td>
+<td>3,836</td>
+<td>24,763</td>
+<td>15.49%</td>
+<td>$668,830.25</td>
+</tr>
+<tr>
+<td>Apparel</td>
+<td>3,785</td>
+<td>27,737</td>
+<td>13.65%</td>
+<td>$624,662.79</td>
+</tr>
+<tr>
+<td>Hiking</td>
+<td>1,369</td>
+<td>23,671</td>
+<td>5.78%</td>
+<td>$252,531.22</td>
+</tr>
+<tr>
+<td>Accessories</td>
+<td>1,285</td>
+<td>24,886</td>
+<td>5.16%</td>
+<td>$130,615.96</td>
+</tr>
+<tr>
+<td>Camping</td>
+<td>1,112</td>
+<td>22,893</td>
+<td>4.86%</td>
+<td>$328,594.28</td>
+</tr>
+<tr>
+<td>Water Sports</td>
+<td>836</td>
+<td>21,808</td>
+<td>3.83%</td>
+<td>$669,341.16</td>
+</tr>
+<tr>
+<td>Climbing</td>
+<td>714</td>
+<td>23,744</td>
+<td>3.01%</td>
+<td>$153,559.85</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>12,937</strong></td>
+<td><strong>169,502</strong></td>
+<td><strong>7.63%</strong></td>
+<td><strong>$2,828,135.51</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Category reaches Returns through Products and Sales through Products, so one Category row filters both facts. If Return Count shows 12,937 on every row, the Returns → Products relationship is missing.</p>
+</blockquote>
+<ol start="14">
+<li>Add a <strong>Slicer</strong> on <code>Dates[Year]</code> and select 2025. Return Count should read <strong>2,982</strong> and Return Rate <strong>7.51%</strong> (returns dated by ReturnDate in 2025 = 2,982; lines dated by OrderDate in 2025 = 39,694; computed with pandas). Note the subtlety: the two facts are filtered by different date columns. Clear the slicer.</li>
+</ol>
+<hr />
+<h2 id="part-b-targets-and-the-category-bridge-30-min">Part B: Targets and the Category bridge (≈30 min)</h2>
+<h3 id="b1-load-targets">B1. Load Targets</h3>
+<ol start="15">
+<li><strong>Home → Get data → Text/CSV</strong> → <code>targets_monthly.csv</code> → <strong>Transform Data</strong>. Rename the query <strong>Targets</strong>. Check types: <code>TargetDate</code> <strong>Date</strong>, <code>Year</code> and <code>Month</code> <strong>Whole Number</strong>, <code>TargetRevenue</code> <strong>Decimal Number</strong>, <code>StoreID</code> and <code>Category</code> <strong>Text</strong>. <strong>Close &amp; Apply</strong>.</li>
+<li>In Table view confirm <strong>16,800 rows</strong> (40 stores × 7 categories × 60 months, January 2022 to December 2026).</li>
+</ol>
+<h3 id="b2-see-the-problem">B2. See the problem</h3>
+<ol start="17">
+<li>Open <strong>Model view</strong>. Try to drag <code>Targets[Category]</code> onto <code>Products[Category]</code>. Power BI opens the relationship dialog with cardinality <strong>Many to many (<em>:</em>)</strong> and a warning, because Category repeats on both sides. Click <strong>Cancel</strong>. This is the grain mismatch from the lecture: Targets is at category grain, Products is at product grain, and there is no table at category grain.</li>
+</ol>
+<h3 id="b3-build-the-category-dimension">B3. Build the Category dimension</h3>
+<ol start="18">
+<li><strong>Modeling → New table</strong> (in Report or Table view; in Model view the button is on the Home tab). Paste and press Enter:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Category =
+DISTINCT ( Products[Category] )</code></pre>
+<p>A seven-row table named <strong>Category</strong> with one column, <strong>Category</strong>, appears in the Data pane. It is refreshed with the model, so a new category added to Products appears automatically.</p>
+<p><em>Power Query alternative (same result):</em> in the Power Query editor right-click <strong>Products → Reference</strong>, rename it <strong>Category</strong>, right-click the Category column → <strong>Remove Other Columns</strong>, then <strong>Home → Remove Rows → Remove Duplicates</strong>, <strong>Close &amp; Apply</strong>. Use this version if the model may later move to DirectQuery. Do one or the other, not both.</p>
+<ol start="19">
+<li>Model view: drag <code>Products[Category]</code> onto <code>Category[Category]</code>. Confirm <strong>Many to one (*:1)</strong>, from Products to Category, cross-filter <strong>Single</strong>, active. Now Category filters Products, and Products filters Sales.</li>
+<li>Create the three Targets relationships:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>From (many)</th>
+<th>To (one)</th>
+<th>Cardinality</th>
+<th>Cross-filter</th>
+<th>Active</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Targets[Category]</code></td>
+<td><code>Category[Category]</code></td>
+<td>Many to one (*:1)</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>Targets[StoreID]</code></td>
+<td><code>Stores[StoreID]</code></td>
+<td>Many to one (*:1)</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>Targets[TargetDate]</code></td>
+<td><code>Dates[Date]</code></td>
+<td>Many to one (*:1)</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<ol start="21">
+<li>Hide <code>Targets[StoreID]</code>, <code>Targets[Category]</code>, <code>Targets[Year]</code> and <code>Targets[Month]</code> (use <code>Dates</code> for years and months so that all facts share one axis). Hide <code>Products[Category]</code>? <strong>No</strong>: later modules write DAX against it and the capstone report uses it. Instead, select <code>Products[Category]</code> in Model view and in the <strong>Properties</strong> pane type this <strong>Description</strong>: "Attribute of Products. For visuals that mix Sales and Targets use Category[Category] instead."</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Model view with the small Category table between Products and Targets, both lines pointing into it with the 1 on the Category side.</em></p>
+</blockquote>
+<h3 id="b4-measures-and-verification">B4. Measures and verification</h3>
+<ol start="22">
+<li>In <code>_Measures</code>, create:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Target Revenue =
+SUM ( Targets[TargetRevenue] )</code></pre>
+<pre class="highlight"><code class="language-dax">Attainment % =
+DIVIDE ( [Total Revenue], [Target Revenue] )</code></pre>
+<p>Format Target Revenue as Currency 0 decimals (targets are whole dollars) and Attainment % as Percentage 2 decimals.</p>
+<ol start="23">
+<li>New page <strong>Targets</strong>. Add a <strong>Table</strong> visual: <code>Dates[Year]</code>, <code>Target Revenue</code>, <code>Total Revenue</code>, <code>Attainment %</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B1:</strong> Table matches "Target vs actual by year" in REFERENCE_NUMBERS:</p>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Target Revenue</th>
+<th>Total Revenue</th>
+<th>Attainment %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>$9,437,682</td>
+<td>$8,207,620.96</td>
+<td>86.97%</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>$10,542,629</td>
+<td>$9,366,952.25</td>
+<td>88.85%</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>$11,456,056</td>
+<td>$10,465,846.94</td>
+<td>91.36%</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>$12,578,883</td>
+<td>$11,815,659.61</td>
+<td>93.93%</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>$13,252,487</td>
+<td>$10,757,140.20</td>
+<td>81.17%</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>$57,267,737</strong></td>
+<td><strong>$50,613,219.96</strong></td>
+<td><strong>88.38%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Marcus's "about 94%" for 2025 is confirmed. 2026 looks low only because targets run to December while sales stop at 31 October; January–October 2026 targets total $11,440,687, giving 94.03% (computed with pandas; Module 6 teaches the DAX for like-for-like comparison).</p>
+</blockquote>
+<ol start="24">
+<li>Add a second <strong>Table</strong>: <code>Category[Category]</code>, <code>Target Revenue</code>, <code>Total Revenue</code>, <code>Attainment %</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B2:</strong> Every category row shows its own target and actual (computed with pandas: SUM of TargetRevenue and SUM of LineTotal grouped by category):</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Target Revenue</th>
+<th>Total Revenue</th>
+<th>Attainment %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accessories</td>
+<td>$3,158,291</td>
+<td>$2,805,470.07</td>
+<td>88.83%</td>
+</tr>
+<tr>
+<td>Apparel</td>
+<td>$5,756,404</td>
+<td>$5,172,548.28</td>
+<td>89.86%</td>
+</tr>
+<tr>
+<td>Camping</td>
+<td>$8,439,453</td>
+<td>$7,476,682.82</td>
+<td>88.59%</td>
+</tr>
+<tr>
+<td>Climbing</td>
+<td>$6,288,292</td>
+<td>$5,572,667.55</td>
+<td>88.62%</td>
+</tr>
+<tr>
+<td>Footwear</td>
+<td>$5,480,534</td>
+<td>$4,873,053.34</td>
+<td>88.92%</td>
+</tr>
+<tr>
+<td>Hiking</td>
+<td>$5,488,731</td>
+<td>$4,873,910.96</td>
+<td>88.80%</td>
+</tr>
+<tr>
+<td>Water Sports</td>
+<td>$22,656,032</td>
+<td>$19,838,886.94</td>
+<td>87.57%</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<ol start="25">
+<li>Now the demonstration from the lecture. Copy the second table (Ctrl+C, Ctrl+V), and in the copy replace <code>Category[Category]</code> with <code>Products[Category]</code> on the rows.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B3:</strong> In the copy, Total Revenue still splits correctly by category, but <strong>Target Revenue shows $57,267,737 on every row</strong> and Attainment % is therefore wrong everywhere. Products can filter Sales but has no relationship path to Targets, so Targets is unfiltered. Keep this visual for a moment, then delete it so nobody copies it; the description you wrote in step 21 explains the rule to future report builders.</p>
+</blockquote>
+<ol start="26">
+<li>Add a <strong>Slicer</strong> on <code>Category[Category]</code>, select Water Sports, and watch both tables respond: Target Revenue $22,656,032 and Total Revenue $19,838,886.94. One slicer now drives two facts through the shared dimension. Clear the slicer.</li>
+</ol>
+<hr />
+<h2 id="part-c-employees-and-the-store-managers-20-min">Part C: Employees and the store managers (≈20 min)</h2>
+<h3 id="c1-replace-stores-with-the-version-that-has-managers">C1. Replace Stores with the version that has managers</h3>
+<ol start="27">
+<li><strong>Home → Transform data</strong>. Select the <strong>Stores</strong> query. In <strong>Applied Steps</strong> click the gear icon next to <strong>Source</strong>. Change the file path to <code>shared-data/data/L2-analyst/stores_with_managers.csv</code> and click <strong>OK</strong>. The columns are identical to <code>stores.csv</code> plus <strong>ManagerEmployeeID</strong> at the end; every downstream step still applies. Check 40 rows and that ManagerEmployeeID is <strong>Text</strong>.</li>
+</ol>
+<p><em>Alternative if your Stores query has heavy transformations you do not want to disturb:</em> load <code>stores_with_managers.csv</code> as a new query named <strong>StoreManagers</strong>, right-click it → untick <strong>Enable load</strong>, then in Stores use <strong>Home → Merge Queries</strong> on StoreID (Left Outer), expand only ManagerEmployeeID.</p>
+<h3 id="c2-load-employees-and-relate-to-stores">C2. Load Employees and relate to Stores</h3>
+<ol start="28">
+<li><strong>Home → New Source → Text/CSV</strong> → <code>employees.csv</code>. Rename <strong>Employees</strong>. Types: <code>HireDate</code> <strong>Date</strong>, everything else <strong>Text</strong>. <strong>Close &amp; Apply</strong>. Confirm <strong>255 rows</strong>.</li>
+<li>Model view: drag <code>Employees[StoreID]</code> onto <code>Stores[StoreID]</code>. Confirm <strong>Many to one (*:1)</strong>, Single, active.</li>
+<li>Do <strong>not</strong> relate <code>Stores[ManagerEmployeeID]</code> to <code>Employees[EmployeeID]</code>. It would be a second relationship between the same two tables; Power BI would make it inactive, and it would create an ambiguous path. Stretch goal 2 shows how to get the manager's name without it.</li>
+<li>In <code>_Measures</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Employee Count =
+COUNTROWS ( Employees )</code></pre>
+<ol start="32">
+<li>New page <strong>Org</strong>. Add a <strong>Table</strong>: <code>Stores[StoreName]</code>, <code>Employee Count</code>. Sort by Employee Count descending.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C1:</strong> Total is <strong>255</strong>. The first row is labelled <strong>(Blank)</strong> with <strong>7</strong> employees. This is the blank row from the lecture: the CEO, the VP Retail Operations and the five regional managers have no StoreID, so Power BI adds a virtual blank row to Stores to hold them. It is correct and informative, not an error. Each real store has between 4 and 9 employees (computed with pandas: count of employees grouped by StoreID). Add a Description to Employees: "One row per employee. Seven head-office employees have no StoreID and appear under (Blank) store."</p>
+</blockquote>
+<h3 id="c3-flatten-the-parent-child-hierarchy">C3. Flatten the parent-child hierarchy</h3>
+<ol start="33">
+<li>In <strong>Table view</strong> select <strong>Employees</strong>, then <strong>Table tools → New column</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Path =
+PATH ( Employees[EmployeeID], Employees[ManagerID] )</code></pre>
+<ol start="34">
+<li>Scroll to Dana Whitfield (E0001): Path is <code>E0001</code>. Marcus Oyelaran (E0002): <code>E0001|E0002</code>. A store manager shows four IDs, an associate five.</li>
+<li>Another new column:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Level =
+PATHLENGTH ( Employees[Path] )</code></pre>
+<ol start="36">
+<li>Set <code>Level</code> summarization to <strong>Don't summarize</strong> (Column tools → Summarization) so that it is not summed by accident.</li>
+<li>On the Org page, add a <strong>Table</strong>: <code>Employees[Level]</code>, <code>Employee Count</code>. Add a <strong>Card</strong> with <code>Employees[Level]</code>; in the Values well change the aggregation to <strong>Maximum</strong> (click the dropdown arrow on the field).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C2:</strong> Maximum Level = <strong>5</strong> (REFERENCE_NUMBERS: deepest hierarchy depth). Employee Count by level: <strong>1, 1, 5, 40, 208</strong> (computed with pandas by walking ManagerID to the root: CEO; VP; five regional managers; 39 store managers plus the E-commerce Manager; 208 associates, senior associates, gear specialists and assistant managers). The longest Path is 29 characters.</p>
+</blockquote>
+<hr />
+<h2 id="part-d-inventory-snapshots-the-semi-additive-warning-15-min">Part D: Inventory snapshots, the semi-additive warning (≈15 min)</h2>
+<ol start="38">
+<li><strong>Home → Get data → Text/CSV</strong> → <code>inventory_snapshots.csv</code> → <strong>Transform Data</strong>. Rename <strong>Inventory</strong>. Types: <code>SnapshotDate</code> <strong>Date</strong>, <code>ProductID</code>, <code>UnitsOnHand</code>, <code>ReorderPoint</code> <strong>Whole Number</strong>, <code>StoreID</code> <strong>Text</strong>. <strong>Close &amp; Apply</strong>. Confirm <strong>147,320 rows</strong> (2,540 store × product combinations × 58 month-ends).</li>
+<li>Model view: relate <code>Inventory[StoreID] → Stores[StoreID]</code>, <code>Inventory[ProductID] → Products[ProductID]</code>, <code>Inventory[SnapshotDate] → Dates[Date]</code>, all Many to one, Single, active. Hide the three key columns.</li>
+<li>In <code>_Measures</code>, create the naive measure with the warning in its name:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Units On Hand (naive, do not use) =
+SUM ( Inventory[UnitsOnHand] )</code></pre>
+<ol start="41">
+<li>New page <strong>Inventory</strong>. Add a <strong>Matrix</strong>: Rows <code>Dates[Year]</code> then <code>Dates[MonthName]</code> (two fields; expand to the next level with the forked-arrow icon in the visual header), Values the naive measure. If MonthName sorts alphabetically, select <code>Dates[MonthName]</code> in the Data pane → <strong>Column tools → Sort by column → MonthNumber</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> Month rows are right: <strong>October 2026 = 134,219</strong>, <strong>January 2026 = 109,641</strong> (REFERENCE_NUMBERS). But the <strong>2026 subtotal = 1,810,662</strong> and the <strong>grand total = 9,892,629</strong>, which is more units than Meridian has ever stocked (computed with pandas: SUM of UnitsOnHand grouped by year and overall; REFERENCE_NUMBERS gives the grand total). Units on hand is semi-additive: it adds across stores and products, not across time. Module 6 replaces this measure with a closing-balance pattern (LASTNONBLANKVALUE). Add a Description to the measure: "Wrong across time. Replaced in Module 6."</p>
+</blockquote>
+<ol start="42">
+<li>Prove the "adds across stores" half: add a <strong>Bar chart</strong> of the naive measure by <code>Stores[Region]</code> with a slicer on <code>Dates[YearMonth]</code> set to 2026-10. Online (WEB) holds about <strong>42.3%</strong> of the 134,219 units (REFERENCE_NUMBERS). Within one snapshot month the SUM is correct.</li>
+</ol>
+<hr />
+<h2 id="documentation-5-min">Documentation (≈5 min)</h2>
+<ol start="43">
+<li>In Model view, select each new table and write a one-sentence <strong>Description</strong> in the Properties pane stating its grain:<ul>
+<li>Returns: "One row per return event, dated by ReturnDate. Refers to a Sales order line but is not related to Sales."</li>
+<li>Targets: "One row per store, category and month (TargetDate = 1st of month). Reaches Sales only through Category, Stores and Dates."</li>
+<li>Category: "Shared dimension of 7 categories (DISTINCT of Products[Category]). Use this, not Products[Category], when a visual mixes Sales and Targets."</li>
+<li>Inventory: "Month-end stock per store and product. Semi-additive: never sum across months."</li>
+</ul>
+</li>
+<li>Create display folders in <code>_Measures</code>: select a measure → Properties → <strong>Display folder</strong>: <code>Returns</code> (Return Count, Refund Amount, Return Rate), <code>Targets</code> (Target Revenue, Attainment %), <code>Org</code> (Employee Count), <code>Inventory</code> (the naive measure).</li>
+</ol>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L2-M01.pbix</code>.</li>
+<li>What you built: a model with four fact tables sharing conformed dimensions; a Category bridge that lets one slicer drive Sales and Targets; a flattened Employees hierarchy (Path, Level); eight new measures with verified values; descriptions and display folders.</li>
+<li>What's next: Module 02 opens this file and goes back into Power Query for M functions, error handling and query folding. It expects Returns, Targets, Category, Employees and Inventory related exactly as in the Answer key relationship table.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Force a (Blank) row.</strong> In Power Query, select Products, click the filter arrow on <code>ProductName</code>, untick <strong>Expedition Paddle 330</strong> (ProductID 1166), <strong>Close &amp; Apply</strong>. On the Returns page the category matrix now has an eighth row <strong>(Blank)</strong>. — <em>Answer:</em> with <code>Total Revenue</code> added to the matrix, the (Blank) row shows <strong>$803,626.14</strong> (REFERENCE_NUMBERS top-10 products), <strong>13</strong> returns and <strong>455</strong> sales lines (computed with pandas). Total Revenue's grand total is unchanged at $50,613,219.96: the orphan rows are still counted, only unlabelled. Remove the filter step afterwards and re-apply; the row disappears. Note that if you had used a native many-to-many relationship the orphan rows would have vanished with no (Blank) warning.</li>
+<li><strong>Store manager name without a second relationship.</strong> On Stores, create a calculated column. — <em>Answer:</em></li>
+</ol>
+<pre class="highlight"><code class="language-dax">Store Manager =
+LOOKUPVALUE (
+    Employees[FullName],
+    Employees[EmployeeID], Stores[ManagerEmployeeID]
+)</code></pre>
+<p>LOOKUPVALUE returns the FullName of the row whose EmployeeID matches, with no relationship involved. Add it to the Org page table. WEB's manager is the E-commerce Manager (E0248). Module 3 explains why this is a row-context calculation.</p>
+<ol start="3">
+<li><strong>Return rate by year.</strong> Add a table of <code>Dates[Year]</code>, <code>Return Count</code>, <code>Line Count</code>, <code>Return Rate</code>. — <em>Answer:</em> 2022 7.13% (1,991 / 27,933), 2023 7.72% (2,466 / 31,924), 2024 7.71% (2,758 / 35,749), 2025 7.51% (2,982 / 39,694), 2026 8.01% (2,740 / 34,202); computed with pandas. Explain to Marcus why each year's rate mixes return-date returns with order-date lines, and what you would need (a Returns[OrderDate] column via merge plus an inactive relationship and USERELATIONSHIP) to align them.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Return Count shows 12,937 on every category row</td>
+<td>Returns → Products relationship missing or inactive</td>
+<td>Model view: create <code>Returns[ProductID] → Products[ProductID]</code>, Many to one, active</td>
+</tr>
+<tr>
+<td>Dragging <code>Targets[Category]</code> to <code>Products[Category]</code> offers only Many to many</td>
+<td>Expected: Category is not unique in Products</td>
+<td>Cancel; build the Category table (step 18) and relate both tables to it</td>
+</tr>
+<tr>
+<td>Target Revenue is the same on every row of a category table</td>
+<td>Rows use <code>Products[Category]</code> instead of <code>Category[Category]</code></td>
+<td>Replace the row field with <code>Category[Category]</code></td>
+</tr>
+<tr>
+<td>"You can't create a relationship… because one of the columns must have unique values"</td>
+<td>Trying to relate Returns to Sales on OrderLineID or Stores to Employees twice</td>
+<td>Don't; use measures (Returns) or LOOKUPVALUE (manager name)</td>
+</tr>
+<tr>
+<td>PATH returns an error about a parent that does not exist</td>
+<td>ManagerID typed as number, or a trailing space, or the column was renamed</td>
+<td>Both columns must be Text; check no cleaning step altered IDs; <code>employees.csv</code> itself is clean</td>
+</tr>
+<tr>
+<td>An eighth (Blank) row appears in a Returns or Inventory visual by Category</td>
+<td>A fact key has no match in Products (did you leave the stretch-goal filter on?)</td>
+<td>Remove the Power Query filter on Products; otherwise investigate the key values</td>
+</tr>
+<tr>
+<td>Attainment % shows blank for Nov and Dec 2026</td>
+<td>Expected: targets exist, sales do not</td>
+<td>DIVIDE returns blank for 0 ÷ target; Module 6 handles partial-year comparison</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>Relationships created in this lab (all Many to one, Single direction, active):</p>
+<table>
+<thead>
+<tr>
+<th>From (many)</th>
+<th>To (one)</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Returns</td>
+<td>Products</td>
+<td>ProductID</td>
+</tr>
+<tr>
+<td>Returns</td>
+<td>Stores</td>
+<td>StoreID</td>
+</tr>
+<tr>
+<td>Returns</td>
+<td>Customers</td>
+<td>CustomerID</td>
+</tr>
+<tr>
+<td>Returns</td>
+<td>Dates</td>
+<td>ReturnDate → Date</td>
+</tr>
+<tr>
+<td>Products</td>
+<td>Category</td>
+<td>Category</td>
+</tr>
+<tr>
+<td>Targets</td>
+<td>Category</td>
+<td>Category</td>
+</tr>
+<tr>
+<td>Targets</td>
+<td>Stores</td>
+<td>StoreID</td>
+</tr>
+<tr>
+<td>Targets</td>
+<td>Dates</td>
+<td>TargetDate → Date</td>
+</tr>
+<tr>
+<td>Employees</td>
+<td>Stores</td>
+<td>StoreID</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>Stores</td>
+<td>StoreID</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>Products</td>
+<td>ProductID</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>Dates</td>
+<td>SnapshotDate → Date</td>
+</tr>
+</tbody>
+</table>
+<p>Deliberately <strong>not</strong> created: Returns → Sales (OrderLineID), Stores → Employees (ManagerEmployeeID), Targets → Products (Category).</p>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-dax">// Part A (in _Measures)
+Line Count =
+COUNTROWS ( Sales )
+
+Return Count =
+COUNTROWS ( Returns )
+
+Refund Amount =
+SUM ( Returns[RefundAmount] )
+
+Return Rate =
+DIVIDE ( [Return Count], [Line Count] )
+
+// Part B: calculated table (Modeling → New table)
+Category =
+DISTINCT ( Products[Category] )
+
+// Part B (in _Measures)
+Target Revenue =
+SUM ( Targets[TargetRevenue] )
+
+Attainment % =
+DIVIDE ( [Total Revenue], [Target Revenue] )
+
+// Part C (in _Measures)
+Employee Count =
+COUNTROWS ( Employees )
+
+// Part C: calculated columns on Employees
+Path =
+PATH ( Employees[EmployeeID], Employees[ManagerID] )
+
+Level =
+PATHLENGTH ( Employees[Path] )
+
+// Part D (in _Measures)
+Units On Hand (naive, do not use) =
+SUM ( Inventory[UnitsOnHand] )
+
+// Stretch goal 2: calculated column on Stores
+Store Manager =
+LOOKUPVALUE (
+    Employees[FullName],
+    Employees[EmployeeID], Stores[ManagerEmployeeID]
+)</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+<th>Source / method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 Return Count</td>
+<td>12,937</td>
+<td>REFERENCE_NUMBERS</td>
+</tr>
+<tr>
+<td>A1 Refund Amount</td>
+<td>$2,828,135.51</td>
+<td>REFERENCE_NUMBERS</td>
+</tr>
+<tr>
+<td>A1 Return Rate</td>
+<td>7.63%</td>
+<td>12,937 ÷ 169,502</td>
+</tr>
+<tr>
+<td>A2 Footwear return rate</td>
+<td>15.49% (3,836 / 24,763)</td>
+<td>REFERENCE_NUMBERS returns by category</td>
+</tr>
+<tr>
+<td>A2 Apparel refunds</td>
+<td>$624,662.79</td>
+<td>REFERENCE_NUMBERS</td>
+</tr>
+<tr>
+<td>A2 (2025 slicer) Return Count</td>
+<td>2,982; rate 7.51%</td>
+<td>pandas: returns with ReturnDate in 2025 ÷ 39,694 lines</td>
+</tr>
+<tr>
+<td>B1 Attainment 2025</td>
+<td>93.93% ($11,815,659.61 / $12,578,883)</td>
+<td>REFERENCE_NUMBERS</td>
+</tr>
+<tr>
+<td>B1 Attainment 2026</td>
+<td>81.17% (94.03% for Jan–Oct targets of $11,440,687)</td>
+<td>REFERENCE_NUMBERS; pandas for Jan–Oct</td>
+</tr>
+<tr>
+<td>B1 Target Revenue total</td>
+<td>$57,267,737; overall attainment 88.38%</td>
+<td>pandas: SUM of TargetRevenue</td>
+</tr>
+<tr>
+<td>B2 Water Sports target / attainment</td>
+<td>$22,656,032 / 87.57%</td>
+<td>pandas</td>
+</tr>
+<tr>
+<td>B3 Target Revenue via Products[Category]</td>
+<td>$57,267,737 on every row</td>
+<td>no filter path</td>
+</tr>
+<tr>
+<td>C1 Employee Count</td>
+<td>255; (Blank) store = 7</td>
+<td>REFERENCE_NUMBERS; pandas: employees with empty StoreID</td>
+</tr>
+<tr>
+<td>C2 Max Level</td>
+<td>5; counts 1 / 1 / 5 / 40 / 208</td>
+<td>REFERENCE_NUMBERS; pandas</td>
+</tr>
+<tr>
+<td>D Units On Hand Oct 2026 / Jan 2026</td>
+<td>134,219 / 109,641</td>
+<td>REFERENCE_NUMBERS</td>
+</tr>
+<tr>
+<td>D naive 2026 subtotal / grand total</td>
+<td>1,810,662 / 9,892,629</td>
+<td>pandas / REFERENCE_NUMBERS</td>
+</tr>
+<tr>
+<td>D WEB share of Oct 2026 units</td>
+<td>42.3%</td>
+<td>REFERENCE_NUMBERS</td>
+</tr>
+<tr>
+<td>Stretch 1 (Blank) revenue</td>
+<td>$803,626.14; 13 returns; 455 lines</td>
+<td>REFERENCE_NUMBERS top 10; pandas</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../../level-1/module-12-capstone/index.html">← L1 · 12 Level 1 capstone — Meridian Sales Performance report</a><a class="pn next" href="../module-02-power-query-advanced/index.html">L2 · 02 Power Query advanced — M, functions, folding, dataflows →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

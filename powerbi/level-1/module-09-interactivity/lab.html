@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Interactivity · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li class="current"><a href="index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 09</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-09-interactivity-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-09-interactivity">Lab 09: Interactivity</h1>
+<p><strong>Course:</strong> Power BI · Level 1 · Module 09<br />
+<strong>Time:</strong> 75 minutes (Parts A–E; stretch goals extra)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "When I click a category I want the trend to show just that category, I want to right-click a city and see that store's page, I want a hover on a product to tell me more, and I want a Reset button because I keep losing track of which filters I set."<br />
+<strong>You will build:</strong> Edited visual interactions, a "Store detail" drill-through page, a "Product tooltip" report page tooltip, two bookmarks with a Reset button and a navigation row, and a Year slicer synced across pages.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M08.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M09.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: none beyond <code>Meridian-L1-M08.pbix</code>. To rejoin: <code>shared-data/data/L1-core/products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code>, <code>sales_all.csv</code>.</li>
+<li>Concepts from the lecture this lab exercises, in lab order: cross-filter vs cross-highlight and Edit interactions (the "Cross-highlight vs cross-filter", "Edit interactions: the three icons" and "Changing an interaction" slides), drill-through pages (the "How a drill-through page works" and "Demo: build the Store detail drill-through page" slides), report page tooltips (the "Report page tooltips in three settings" slide), bookmarks, buttons, navigator and hidden pages (the "What a bookmark captures", "The bookmark workflow", "Button types and actions" and "Button states and the navigator visual" slides), Sync slicers (the "Sync slicers and hidden pages" slide), Q&amp;A (the "The Q&amp;A visual in two minutes" slide, stretch only).</li>
+<li>Your Module 8 file should have two pages. <strong>Overview:</strong> four cards (Total Revenue, Gross Margin, Margin %, Order Count), a revenue-by-month line chart, a revenue-by-category bar chart, a bubble map of revenue by store (Location = State &gt; City, with a visual-level filter <code>Stores[Channel]</code> = Store that keeps the online store off the map), and Year and Region slicers. <strong>Products:</strong> a matrix (Category/Subcategory × Year), a Top 10 products bar chart, a brand donut and a subcategory table.</li>
+<li>Reminder for the whole lab: in Power BI Desktop, buttons and the drill-through back button need <strong>Ctrl + click</strong>. In the Service a plain click works.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Power BI Desktop, <strong>Home → Get data → Text/CSV</strong> and load <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code> and <code>sales_all.csv</code> (rename the last query <strong>Sales</strong>).</li>
+<li>In <strong>Model view</strong>, create one-to-many relationships: <code>Sales[ProductID] → Products[ProductID]</code>, <code>Sales[StoreID] → Stores[StoreID]</code>, <code>Sales[CustomerID] → Customers[CustomerID]</code>, <code>Sales[OrderDate] → Dates[Date]</code>. Select <code>Dates</code>, then <strong>Table tools → Mark as date table</strong> on the <code>Date</code> column. Select <code>Dates[MonthName]</code>, <strong>Column tools → Sort by column → MonthNumber</strong>.</li>
+<li><strong>Home → Enter data</strong>, name the table <code>_Measures</code>, load it, and create these measures on it (<strong>Table tools → New measure</strong>):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Total Revenue = SUM ( Sales[LineTotal] )
+Total Cost = SUM ( Sales[LineCost] )
+Gross Margin = [Total Revenue] - [Total Cost]
+Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
+Units Sold = SUM ( Sales[Quantity] )
+Order Count = DISTINCTCOUNT ( Sales[OrderID] )</code></pre>
+<ol start="4">
+<li>Build a page <strong>Overview</strong> with: four cards (Total Revenue, Gross Margin, Margin %, Order Count), a line chart (X-axis <code>Dates[Year]</code> then <code>Dates[MonthName]</code> as a hierarchy, Y-axis <code>Total Revenue</code>), a clustered bar chart (Y-axis <code>Products[Category]</code>, X-axis <code>Total Revenue</code>), a map (Location <code>Stores[City]</code>, Bubble size <code>Total Revenue</code>), a slicer on <code>Dates[Year]</code> and a slicer on <code>Stores[Region]</code>.</li>
+<li>Build a page <strong>Products</strong> with: a matrix (Rows <code>Products[Category]</code>, <code>Products[Subcategory]</code>; Columns <code>Dates[Year]</code>; Values <code>Total Revenue</code>), a clustered bar chart (Y-axis <code>Products[ProductName]</code>, X-axis <code>Total Revenue</code>, with a visual-level <strong>Top N</strong> filter: Top 10 by <code>Total Revenue</code>), a donut (Legend <code>Products[Brand]</code>, Values <code>Total Revenue</code>) and a table of <code>Products[Subcategory]</code>, <code>Total Revenue</code>, <code>Units Sold</code>.</li>
+<li>Check the Total Revenue card reads <strong>$50,613,219.96</strong>. Save as <code>Meridian-L1-M08.pbix</code> and continue. Budget about 20 extra minutes.</li>
+</ol>
+<hr />
+<h2 id="part-a-edit-interactions-10-min">Part A: Edit interactions (≈10 min)</h2>
+<p>Marcus wants two changes on <strong>Overview</strong>: clicking a Category bar should <strong>filter</strong> the revenue-by-month line (not highlight it), and clicking a city on the map should <strong>not</strong> change the four cards.</p>
+<ol>
+<li>Open <code>Meridian-L1-M08.pbix</code> and go to the <strong>Overview</strong> page.</li>
+<li>Click the <strong>Revenue by Category</strong> bar chart once to select it. This is the <em>source</em> visual.</li>
+<li><strong>Format → Edit interactions</strong> (the Format tab appears in the ribbon when a visual is selected). Small icons appear at the top edge of every other visual.</li>
+<li>On the revenue-by-month <strong>line chart</strong>, click the <strong>funnel (Filter)</strong> icon. It becomes shaded; the highlight icon turns grey.</li>
+<li>Leave the other targets as they are. Click a bar (for example <strong>Water Sports</strong>) to test: the line chart should redraw to show Water Sports revenue only, and the cards should change to the Water Sports totals.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Overview page in Edit interactions mode with the Category bar selected and the funnel icon shaded on the line chart.</em></p>
+</blockquote>
+<ol start="6">
+<li>Click the <strong>map</strong> once to make it the source. The interaction icons move to reflect the new source.</li>
+<li>On <strong>each of the four cards</strong>, click the <strong>None</strong> icon (the circle with a slash). Repeat for all four.</li>
+<li><strong>Format → Edit interactions</strong> again to leave the mode.</li>
+<li>Test: click a bubble on the map. The line and bar charts change; the four cards stay at their company totals. Click the same bubble again to clear the selection.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A:</strong> With no slicer selections, click the <strong>Water Sports</strong> bar. The line chart now shows only Water Sports revenue and the Total Revenue card reads <strong>$19.84M</strong> (hover it: <strong>$19,838,886.94</strong>, REFERENCE_NUMBERS, revenue by category). Then click an empty part of the bar chart to clear, click any city bubble on the map, and confirm the Total Revenue card still reads <strong>$50,613,219.96</strong>.</p>
+</blockquote>
+<h2 id="part-b-the-store-detail-drill-through-page-25-min">Part B: The "Store detail" drill-through page (≈25 min)</h2>
+<h3 id="b1-prepare-the-map">B1. Prepare the map</h3>
+<p>The Module 8 map plots <code>Stores[State]</code> &gt; <code>Stores[City]</code>. A drill-through page keyed on <code>Stores[StoreName]</code> is only offered when the clicked data point contains <code>StoreName</code>, so the map needs to know about store names. One thing to keep: the online store <code>WEB</code> is headquartered in Denver and shares Denver's coordinates, so without the Module 8 visual-level filter (<code>Stores[Channel]</code> = Store) a "Denver" bubble would include $21.9M of online revenue. You will re-point the map and confirm the filter survived.</p>
+<ol>
+<li>On <strong>Overview</strong>, select the <strong>map</strong>.</li>
+<li>In the <strong>Visualizations</strong> pane field wells, drag <code>Stores[StoreName]</code> onto the <strong>Location</strong> well, replacing <code>State</code> and <code>City</code> (drag them out if they do not replace automatically).</li>
+<li>Drag <code>Stores[Latitude]</code> into the <strong>Latitude</strong> well and <code>Stores[Longitude]</code> into the <strong>Longitude</strong> well. If either shows as a sum or average, click its dropdown arrow and choose <strong>Don't summarize</strong>. Bubbles now plot by exact coordinates, with the store name as the label.</li>
+<li>With the map still selected, open the <strong>Filters</strong> pane. Under <strong>Filters on this visual</strong>, the <code>Stores[Channel]</code> card from Module 8 should still read <strong>Store</strong>. If it is missing, drag <code>Stores[Channel]</code> in and tick <strong>Store</strong> only. The online store stays off the map.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the map with 39 bubbles, Location = StoreName, Latitude/Longitude filled, and a Channel visual filter set to Store.</em></p>
+</blockquote>
+<h3 id="b2-create-the-page">B2. Create the page</h3>
+<ol start="5">
+<li>Click the <strong>+</strong> tab at the bottom of the canvas to add a page. Double-click the new tab and rename it <strong>Store detail</strong>.</li>
+<li>With nothing selected on the new page, look at the bottom of the <strong>Visualizations</strong> pane. Under <strong>Drill through</strong>, drag <code>Stores[StoreName]</code> into <strong>Add drill-through fields here</strong>. Leave <strong>Keep all filters</strong> on and <strong>Cross-report</strong> off.</li>
+<li>Notice that Power BI has placed a <strong>back button</strong> (a left arrow) at the top-left of the page. Leave it there.</li>
+<li>Create a measure on the <code>_Measures</code> table (<strong>Table tools → New measure</strong>):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Selected Store = SELECTEDVALUE ( Stores[StoreName], "All stores" )</code></pre>
+<ol start="9">
+<li><strong>Insert → Card</strong>. Put <code>Selected Store</code> in the card's <strong>Fields</strong> well. In <strong>Format visual → Callout value</strong>, set the font size to about 28 and in <strong>General → Title</strong> turn the title <strong>Off</strong>. Place it across the top of the page, to the right of the back button. This is the page title and shows the store's name.</li>
+<li><strong>Insert → Card</strong> twice more: one with <code>Total Revenue</code>, one with <code>Order Count</code>. Place them in a row under the title.</li>
+<li><strong>Insert → Line chart</strong>. X-axis: <code>Dates[Year]</code> then <code>Dates[MonthName]</code> (both fields, so you get a drillable hierarchy; use the <strong>Expand next level</strong> header icon until months appear). Y-axis: <code>Total Revenue</code>. Title: <strong>Revenue by month</strong>.</li>
+<li><strong>Insert → Clustered bar chart</strong>. Y-axis: <code>Products[Category]</code>. X-axis: <code>Total Revenue</code>. Title: <strong>Revenue by category</strong>.</li>
+<li>Arrange the visuals so nothing overlaps. Save.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Store detail page showing "All stores" in the title card, two KPI cards, a line chart and a bar chart, with the back button at top-left.</em></p>
+</blockquote>
+<h3 id="b3-test-the-drill-through">B3. Test the drill-through</h3>
+<ol start="14">
+<li>Go to <strong>Overview</strong>. Clear any slicer selections (hover over a slicer and click its eraser icon).</li>
+<li><strong>Right-click the Denver bubble</strong> on the map → <strong>Drill through → Store detail</strong>. (If the bubble is hard to find, hover bubbles in Colorado; Denver is the one labelled <em>Meridian Denver</em>.)</li>
+<li>The page opens. The title card reads <strong>Meridian Denver</strong>. The <strong>Filters</strong> pane shows a drill-through filter <em>StoreName is Meridian Denver</em>.</li>
+<li><strong>Ctrl + click</strong> the back button to return to Overview.</li>
+<li>Set the Year slicer to <strong>2025</strong> and drill through on Denver again. Because <strong>Keep all filters</strong> is on, the Year filter travels with you.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B:</strong> After drilling through on Denver with no slicers set, Total Revenue reads <strong>$781,737.50</strong> and Order Count reads <strong>1,650</strong>. Method: SUM of <code>LineTotal</code> and DISTINCTCOUNT of <code>OrderID</code> over all rows of <code>sales_all.csv</code> where <code>StoreID = S013</code> (Meridian Denver), all years, computed in Python against the CSVs. The bar chart's longest bar is Water Sports at <strong>$309,397.54</strong>. With Year = 2025 carried over, Total Revenue reads <strong>$182,726.87</strong> and Order Count <strong>374</strong>.</p>
+</blockquote>
+<p>If the drill-through option is missing from the right-click menu, re-check step 2: <code>StoreName</code> must be a field on the map, not just in the Stores table.</p>
+<h2 id="part-c-the-product-tooltip-page-15-min">Part C: The "Product tooltip" page (≈15 min)</h2>
+<p>Tomás would like a hover on the Top 10 products bar to show more than one number.</p>
+<ol>
+<li>Add a new page and rename it <strong>Product tooltip</strong>.</li>
+<li>With nothing selected, open <strong>Format page</strong> (the paintbrush in the Visualizations pane while no visual is selected). Under <strong>Canvas settings</strong>, set <strong>Type</strong> to <strong>Tooltip</strong>. The canvas shrinks to 320 × 240.</li>
+<li>Still in Format page, under <strong>Page information</strong>, turn <strong>Allow use as tooltip</strong> to <strong>On</strong>.</li>
+<li><strong>View → Page view → Actual size</strong> so you can work on the small canvas comfortably.</li>
+<li><strong>Insert → Card</strong> with <code>Products[ProductName]</code> in Fields. Turn its title off and reduce the callout font to about 16. Place it across the top.</li>
+<li><strong>Insert → Multi-row card</strong> with <code>Total Revenue</code>, <code>Units Sold</code> and <code>Margin %</code> in Fields. Place it under the name. (Three separate cards work too; the multi-row card fits the small canvas better.)</li>
+<li>Go to the <strong>Products</strong> page and select the <strong>Top 10 products</strong> bar chart.</li>
+<li><strong>Format visual → General → Tooltips</strong>. Set <strong>Type</strong> to <strong>Report page</strong> and <strong>Page</strong> to <strong>Product tooltip</strong>.</li>
+<li>Hover over the longest bar (<strong>Expedition Paddle 330</strong>). The small page appears with the product's numbers.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: hovering over the Expedition Paddle 330 bar on the Products page, with the Product tooltip page floating beside it.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> Hovering <strong>Expedition Paddle 330</strong> shows Total Revenue <strong>$803,626.14</strong> (REFERENCE_NUMBERS, top 10 products), Units Sold <strong>569</strong> and Margin % <strong>50.87%</strong>. Method for units and margin: SUM of <code>Quantity</code> and (SUM <code>LineTotal</code> − SUM <code>LineCost</code>) ÷ SUM <code>LineTotal</code> for <code>ProductID = 1166</code> in <code>sales_all.csv</code>, all years.</p>
+</blockquote>
+<h2 id="part-d-bookmarks-buttons-and-navigation-20-min">Part D: Bookmarks, buttons and navigation (≈20 min)</h2>
+<h3 id="d1-the-reset-view-bookmark">D1. The "Reset view" bookmark</h3>
+<ol>
+<li>Go to <strong>Overview</strong>. Clear the Year and Region slicers (eraser icon on each). Click an empty part of the canvas so no data point is selected.</li>
+<li><strong>View → Bookmarks</strong> to open the Bookmarks pane. Click <strong>Add</strong>. A bookmark named <em>Bookmark 1</em> appears.</li>
+<li>Double-click it and rename it <strong>Reset view</strong>.</li>
+<li>Click the <strong>three dots</strong> next to <em>Reset view</em>. Make sure <strong>Data</strong> is ticked and <strong>Display</strong> is ticked. <strong>Untick Current page</strong> so the bookmark can be applied from any page without jumping to Overview. Leave <strong>All visuals</strong> selected.</li>
+<li>Test it: select <strong>2025</strong> in the Year slicer and <strong>West</strong> in Region, then click the <strong>Reset view</strong> bookmark in the pane. Both slicers clear.</li>
+</ol>
+<h3 id="d2-the-water-sports-focus-bookmark">D2. The "Water Sports focus" bookmark</h3>
+<ol start="6">
+<li>Still on Overview, click the <strong>Water Sports</strong> bar so the page cross-filters to Water Sports.</li>
+<li>In the Bookmarks pane click <strong>Add</strong>, rename to <strong>Water Sports focus</strong>, and in its three-dot menu make sure <strong>Data</strong> is ticked. (Leave <strong>Current page</strong> ticked for this one; it is meant to take the reader to Overview.)</li>
+<li>Click an empty part of the bar chart to clear the selection, then click the <strong>Water Sports focus</strong> bookmark to confirm the Water Sports selection comes back. If you ever change what the bookmark should show, set the page the way you want it and choose <strong>Update</strong> from the three-dot menu; bookmarks do not update themselves.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Bookmarks pane listing Reset view and Water Sports focus, with the three-dot menu open showing Data ticked and Current page unticked.</em></p>
+</blockquote>
+<h3 id="d3-the-reset-button">D3. The Reset button</h3>
+<ol start="9">
+<li>On Overview, <strong>Insert → Buttons → Bookmark</strong>. A button appears.</li>
+<li>With the button selected, <strong>Format button → Action</strong>: <strong>Type</strong> = <em>Bookmark</em>, <strong>Bookmark</strong> = <em>Reset view</em>.</li>
+<li><strong>Format button → Style → Text</strong>: change the text to <strong>Reset</strong>. Under <strong>Style</strong>, open the <strong>State</strong> dropdown and set a different fill for <strong>On hover</strong> so readers can see it is clickable.</li>
+<li>Place it top-right next to the slicers. Test with <strong>Ctrl + click</strong> after setting a slicer.</li>
+<li><strong>Copy</strong> the button (Ctrl+C), go to <strong>Products</strong> and <strong>paste</strong> it (Ctrl+V) in the same position. Because <em>Current page</em> is unticked, Reset works here too and, after Part E, clears the synced Year slicer on both pages.</li>
+</ol>
+<h3 id="d4-the-navigation-row">D4. The navigation row</h3>
+<p>Use the page navigator (recommended) <strong>or</strong> three individual buttons.</p>
+<p><strong>Option 1: Page navigator</strong></p>
+<ol start="14">
+<li>On <strong>Overview</strong>, <strong>Insert → Buttons → Navigator → Page navigator</strong>. A row of buttons appears, one per page.</li>
+<li><strong>Store detail</strong> and <strong>Product tooltip</strong> appear in it for now. In <strong>Format visual → Pages</strong>, you can also toggle <strong>Show hidden pages</strong> off (it is off by default); after step 21 both pages disappear from the navigator automatically.</li>
+<li>In <strong>Format visual → Grid layout</strong> set <strong>Orientation</strong> to <em>Horizontal</em>. Place the navigator along the top-left of the page. Copy it to the <strong>Products</strong> page in the same position.</li>
+</ol>
+<p><strong>Option 2: Individual buttons</strong></p>
+<ol start="14">
+<li><strong>Insert → Buttons → Page navigation</strong>. In <strong>Format button → Action</strong>, set <strong>Destination</strong> = <em>Overview</em>. Change the button text to <strong>Overview</strong>.</li>
+<li>Repeat for <strong>Products</strong>. You do not need a button for <em>Store detail</em>: it is a drill-through page and readers reach it by right-clicking a store, so it stays out of the navigation row.</li>
+<li>Place the two buttons side by side at the top-left and copy them to the <strong>Products</strong> page.</li>
+</ol>
+<h3 id="d5-hide-the-detail-pages">D5. Hide the detail pages</h3>
+<ol start="17">
+<li>Right-click the <strong>Store detail</strong> page tab → <strong>Hide page</strong>. The tab shows a hidden-page icon.</li>
+<li>Right-click the <strong>Product tooltip</strong> page tab → <strong>Hide page</strong>.</li>
+<li>Go back to Overview and confirm the page navigator (if you used it) now shows only <strong>Overview</strong> and <strong>Products</strong>.</li>
+<li>Verify that hidden pages still work: right-click a store on the map → Drill through → Store detail still opens; hovering the Top 10 bar still shows the tooltip.</li>
+<li>Save.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> On the <strong>Products</strong> page, set Year to <strong>2024</strong> in whatever slicer is there (if Products has no Year slicer yet, do this check after Part E). Ctrl + click <strong>Reset</strong>: the slicer clears and you stay on Products. Ctrl + click the <strong>Water Sports focus</strong> bookmark button or apply it from the pane: you land on Overview with Water Sports selected and the Total Revenue card reading <strong>$19,838,886.94</strong>. The page tabs show <strong>Store detail</strong> and <strong>Product tooltip</strong> with the hidden icon, and they no longer appear in the navigator.</p>
+</blockquote>
+<h2 id="part-e-sync-the-year-slicer-5-min">Part E: Sync the Year slicer (≈5 min)</h2>
+<ol>
+<li>On <strong>Overview</strong>, select the <strong>Year</strong> slicer.</li>
+<li><strong>View → Sync slicers</strong>. The Sync slicers pane opens with a row per page and two columns: <strong>Sync</strong> and <strong>Visible</strong>.</li>
+<li>Tick <strong>Sync</strong> and <strong>Visible</strong> for both <strong>Overview</strong> and <strong>Products</strong>. Leave Store detail and Product tooltip unticked (the drill-through page already receives the Year filter through <em>Keep all filters</em>).</li>
+<li>Go to <strong>Products</strong>. A copy of the Year slicer has appeared; move it next to the Reset button.</li>
+<li>Select <strong>2025</strong> on Products, switch to Overview: the Year slicer shows 2025 there too.</li>
+<li>Ctrl + click <strong>Reset</strong>: both slicers clear. Save as <code>Meridian-L1-M09.pbix</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> With Year = <strong>2025</strong> selected on Products, the Overview Total Revenue card reads <strong>$11,815,659.61</strong> (REFERENCE_NUMBERS, revenue by year) and the matrix on Products shows only the 2025 column. After Reset, the card returns to <strong>$50,613,219.96</strong>.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L1-M09.pbix</code>.</li>
+<li>What you built: a Category bar that filters the trend and a map that leaves the KPI cards alone; a hidden <strong>Store detail</strong> drill-through page keyed on <code>Stores[StoreName]</code> with a <code>Selected Store</code> title; a hidden <strong>Product tooltip</strong> page assigned to the Top 10 products bar; <strong>Reset view</strong> and <strong>Water Sports focus</strong> bookmarks with a Reset button and a navigation row on both main pages; a Year slicer synced across Overview and Products.</li>
+<li>What's next: Module 10 opens this file and applies a Meridian theme, a layout grid, insight titles and a mobile layout to it. It expects the Store detail page, the Product tooltip page, the navigation buttons, the Reset bookmark and the synced slicers to be present.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Q&amp;A visual with a synonym.</strong> On Overview, <strong>Insert → Q&amp;A</strong>. Type <code>total revenue by region in 2025</code>. Then in <strong>Model view</strong>, select the <code>Total Revenue</code> measure, open <strong>Properties → Synonyms</strong> and add <code>sales</code>. Return to the Q&amp;A visual and type <code>sales by region in 2025</code>. — <em>Answer:</em> Both questions produce a bar chart with Online <strong>$5,393,310.76</strong>, East <strong>$2,103,619.50</strong>, West <strong>$1,985,814.16</strong>, Central <strong>$1,329,703.38</strong>, Mountain <strong>$1,003,211.81</strong> (SUM of <code>LineTotal</code> for 2025 by <code>Stores[Region]</code>, computed from the CSVs; Online matches the 2025 Online figure in REFERENCE_NUMBERS). Use the icon at the top-right of the Q&amp;A box to turn the result into a standard visual if you want to keep it.</li>
+<li><strong>A Spotlight bookmark.</strong> On Overview, open the Category bar's <strong>More options (…) → Spotlight</strong>, add a bookmark named <strong>Why Water Sports</strong> with <strong>Display</strong> ticked, clear the spotlight, and attach the bookmark to a new Bookmark button labelled <em>Story</em>. — <em>Answer:</em> Applying the bookmark dims every visual except the Category bar; clicking an empty part of the page removes the spotlight.</li>
+<li><strong>Drill-through from a button.</strong> On Overview, add a <strong>Blank</strong> button, text <em>Open store page</em>, with <strong>Action → Type = Drill through</strong>, <strong>Destination = Store detail</strong>. — <em>Answer:</em> The button is disabled (greyed) until exactly one store is selected on the map; select Meridian Boston, Ctrl + click it, and the Store detail page reads <strong>Meridian Boston</strong> with Total Revenue <strong>$802,016.83</strong> (REFERENCE_NUMBERS, top 10 stores).</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No interaction icons appear after clicking Edit interactions</td>
+<td>No source visual was selected first</td>
+<td>Click the source visual (the one readers will click), then <strong>Format → Edit interactions</strong></td>
+</tr>
+<tr>
+<td>"Drill through → Store detail" is not in the right-click menu on the map</td>
+<td>The map's fields do not include <code>Stores[StoreName]</code></td>
+<td>Put <code>StoreName</code> in the map's Location well (Part B1) or in its Legend; drill-through needs the field in the clicked data point</td>
+</tr>
+<tr>
+<td>Denver shows about $22.7M instead of $781,737.50</td>
+<td>The online store (WEB) shares Denver's coordinates and the Module 8 visual-level filter was lost</td>
+<td>Re-add the visual-level filter <code>Stores[Channel]</code> = Store to the map (Part B1 step 4)</td>
+</tr>
+<tr>
+<td>The title card on Store detail reads "All stores" after drilling through</td>
+<td>The <code>Selected Store</code> measure references the wrong column, or the drill-through filter did not apply</td>
+<td>Check the measure uses <code>Stores[StoreName]</code>; check the Filters pane shows the drill-through filter</td>
+</tr>
+<tr>
+<td>Hovering the Top 10 bar still shows the default tooltip</td>
+<td>The visual's Tooltips type is still <em>Default</em>, or <em>Allow use as tooltip</em> is off</td>
+<td><strong>Format visual → General → Tooltips → Type: Report page</strong>, pick <em>Product tooltip</em>; check the page's <strong>Allow use as tooltip</strong> toggle</td>
+</tr>
+<tr>
+<td>The Reset button jumps to Overview from the Products page</td>
+<td><em>Current page</em> is ticked on the Reset view bookmark</td>
+<td>Three-dot menu on the bookmark → untick <strong>Current page</strong></td>
+</tr>
+<tr>
+<td>Reset leaves a slicer set</td>
+<td>The bookmark was created while the slicer was set, or the slicer was added after the bookmark</td>
+<td>Clear the slicer, then <strong>Update</strong> the bookmark from its three-dot menu</td>
+</tr>
+<tr>
+<td>Buttons do nothing when clicked</td>
+<td>Desktop requires Ctrl + click</td>
+<td>Hold <strong>Ctrl</strong> while clicking; in the Service a plain click works</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-dax">-- Rejoining only (should already exist from Module 7)
+Total Revenue = SUM ( Sales[LineTotal] )
+Total Cost = SUM ( Sales[LineCost] )
+Gross Margin = [Total Revenue] - [Total Cost]
+Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
+Units Sold = SUM ( Sales[Quantity] )
+Order Count = DISTINCTCOUNT ( Sales[OrderID] )
+
+-- Part B
+Selected Store = SELECTEDVALUE ( Stores[StoreName], "All stores" )</code></pre>
+<p>Settings summary:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Category bar → line chart</td>
+<td>Interaction: Filter</td>
+</tr>
+<tr>
+<td>Map → each of four cards</td>
+<td>Interaction: None</td>
+</tr>
+<tr>
+<td>Map</td>
+<td>Location <code>Stores[StoreName]</code>, Latitude/Longitude from Stores, visual filter <code>Channel</code> = Store</td>
+</tr>
+<tr>
+<td>Store detail page</td>
+<td>Drill through: <code>Stores[StoreName]</code>, Keep all filters On, hidden</td>
+</tr>
+<tr>
+<td>Product tooltip page</td>
+<td>Canvas Type: Tooltip, Allow use as tooltip: On, hidden; assigned on Top 10 bar via General → Tooltips → Report page</td>
+</tr>
+<tr>
+<td>Reset view bookmark</td>
+<td>Data ✓, Display ✓, Current page ✗, All visuals</td>
+</tr>
+<tr>
+<td>Water Sports focus bookmark</td>
+<td>Data ✓, Current page ✓, captured with Water Sports bar selected</td>
+</tr>
+<tr>
+<td>Reset button</td>
+<td>Action: Bookmark → Reset view, on Overview and Products</td>
+</tr>
+<tr>
+<td>Navigation</td>
+<td>Page navigator (horizontal) or Page navigation buttons for Overview and Products</td>
+</tr>
+<tr>
+<td>Year slicer</td>
+<td>Sync ✓ Visible ✓ on Overview and Products</td>
+</tr>
+</tbody>
+</table>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Water Sports selected: $19,838,886.94; map click leaves cards at $50,613,219.96</td>
+<td>REFERENCE_NUMBERS, category and grand total</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Meridian Denver: $781,737.50, 1,650 orders; Water Sports $309,397.54; 2025 only: $182,726.87, 374 orders</td>
+<td>SUM LineTotal / DISTINCTCOUNT OrderID where StoreID = S013 in sales_all.csv</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Expedition Paddle 330: $803,626.14, 569 units, 50.87% margin</td>
+<td>REFERENCE_NUMBERS top 10 products; SUM Quantity and margin from sales_all.csv for ProductID 1166</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Reset stays on Products; Water Sports focus lands on Overview at $19,838,886.94; two pages hidden</td>
+<td>—</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Year 2025 synced: $11,815,659.61; after Reset: $50,613,219.96</td>
+<td>REFERENCE_NUMBERS, revenue by year</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>2025 by region: Online $5,393,310.76, East $2,103,619.50, West $1,985,814.16, Central $1,329,703.38, Mountain $1,003,211.81</td>
+<td>SUM LineTotal for 2025 by Stores[Region] from sales_all.csv</td>
+</tr>
+<tr>
+<td>Stretch 3</td>
+<td>Meridian Boston $802,016.83</td>
+<td>REFERENCE_NUMBERS, top 10 stores</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-08-core-visuals/index.html">← L1 · 08 Core visuals</a><a class="pn next" href="../module-10-report-design/index.html">L1 · 10 Report design and storytelling →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

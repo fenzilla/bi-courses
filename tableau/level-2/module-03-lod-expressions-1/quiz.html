@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Level of Detail expressions I · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li class="current"><a href="index.html">03 · Level of Detail expressions I</a></li><li><a href="../module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../module-10-performance/index.html">10 · Performance</a></li><li><a href="../module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 03</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-03-lod-expressions-1-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-03-knowledge-check-level-of-detail-expressions-i">Module 03 knowledge check: Level of Detail expressions I</h1>
+<p>Answer all questions, then check the key at the bottom. Most questions ask you to <strong>predict</strong> what a view will show; work them out before you check. Questions marked <strong>[TDA]</strong> are written in the style of the Tableau Certified Data Analyst exam (domain: Explore and analyze data; Create calculations, including LOD expressions).</p>
+<ol>
+<li>
+<p>A worksheet has <strong>Category</strong> on Rows and <strong>AVG(Line Total)</strong> on Text. The Meridian data is at order-line grain. What does the Water Sports row show?</p>
+<ul>
+<li>A. The average order value of orders containing Water Sports ($984.12)</li>
+<li>B. The average order line value for Water Sports lines ($909.71)</li>
+<li>C. The average revenue per Water Sports product</li>
+<li>D. The average revenue per customer who bought Water Sports</li>
+</ul>
+</li>
+<li>
+<p>True or false: in <code>{FIXED [Order ID] : [Line Total]}</code> the expression after the colon is valid because Line Total is numeric.</p>
+</li>
+<li>
+<p><strong>[TDA]</strong> Which expression returns, on every row, the earliest order date of that row's customer, regardless of the dimensions in the view?</p>
+<ul>
+<li>A. <code>MIN({INCLUDE [Customer ID] : [Order Date]})</code></li>
+<li>B. <code>{FIXED [Customer ID] : MIN([Order Date])}</code></li>
+<li>C. <code>WINDOW_MIN(MIN([Order Date]))</code></li>
+<li>D. <code>{EXCLUDE [Customer ID] : MIN([Order Date])}</code></li>
+</ul>
+</li>
+<li>
+<p>A bar chart has <strong>Region</strong> on Columns and <code>AVG({INCLUDE [Store ID] : SUM([Line Total])})</code> on Rows. Predict the Online bar.</p>
+<ul>
+<li>A. $21,886,208.83, because Online has one store so the average store equals the region total</li>
+<li>B. $465.64, the average order value</li>
+<li>C. $1,265,330.50, the average of all 40 stores</li>
+<li>D. The bar is blank because INCLUDE needs Store ID in the view</li>
+</ul>
+</li>
+<li>
+<p>In the same chart you change the wrapper from AVG to SUM. What happens to the Central bar?</p>
+<ul>
+<li>A. It stays at $766,296.14</li>
+<li>B. It becomes $6,130,369.16, identical to SUM(Line Total) for Central</li>
+<li>C. It becomes 8, the number of stores</li>
+<li>D. Tableau shows an error because SUM cannot wrap an INCLUDE expression</li>
+</ul>
+</li>
+<li>
+<p><strong>[TDA]</strong> A text table has <strong>Region</strong> on Columns and <strong>Category</strong> on Rows, with <code>SUM({EXCLUDE [Category] : SUM([Line Total])})</code> on Text. What is in the Water Sports / Online cell?</p>
+<ul>
+<li>A. $8,479,866.43, Water Sports revenue in Online</li>
+<li>B. $19,838,886.94, Water Sports revenue in all regions</li>
+<li>C. $21,886,208.83, total Online revenue, repeated on every category row of the Online column</li>
+<li>D. $50,613,219.96, the grand total</li>
+</ul>
+</li>
+<li>
+<p>True or false: an EXCLUDE expression wrapped in MIN gives a different result from the same expression wrapped in SUM when each mark corresponds to exactly one value at the coarser level.</p>
+</li>
+<li>
+<p><strong>[TDA]</strong> A view contains <code>% of Total (fixed) = SUM([Line Total]) / SUM({FIXED : SUM([Line Total])})</code>, Region on Rows, and an ordinary (non-context) Region filter set to West only. Predict the West row.</p>
+<ul>
+<li>A. 100%</li>
+<li>B. 18.22% (West revenue divided by the company total)</li>
+<li>C. 0%, because FIXED cannot see filtered rows</li>
+<li>D. An error: a table-scoped LOD cannot be used with a filter</li>
+</ul>
+</li>
+<li>
+<p>You right-click the Region filter from question 8 and choose <strong>Add to Context</strong>. Predict the West row now.</p>
+<ul>
+<li>A. Still 18.22%</li>
+<li>B. 100%</li>
+<li>C. 43.24%</li>
+<li>D. The pill turns grey but the number does not change until you refresh the extract</li>
+</ul>
+</li>
+<li>
+<p><strong>[TDA]</strong> In Tableau's order of operations, which statement is correct?</p>
+<ul>
+<li>A. FIXED, INCLUDE and EXCLUDE are all computed after dimension filters</li>
+<li>B. FIXED is computed after context filters but before dimension filters; INCLUDE and EXCLUDE after dimension filters</li>
+<li>C. All LOD expressions are computed before context filters</li>
+<li>D. LOD expressions are computed last, together with table calculations</li>
+</ul>
+</li>
+<li>
+<p><code>Order Value = {FIXED [Order ID] : SUM([Line Total])}</code>. You drag Order Value to Text on an otherwise empty sheet; Tableau wraps it as <strong>AVG(Order Value)</strong>. Predict the number and explain in one sentence.</p>
+<ul>
+<li>A. $465.64, the average order value</li>
+<li>B. $590.85, higher than the average order value because every order's total is repeated on each of its lines, so multi-line orders are weighted by their line count</li>
+<li>C. $298.60, the average line value</li>
+<li>D. $50,613,219.96, because FIXED with no view dimensions returns the grand total</li>
+</ul>
+</li>
+<li>
+<p>Which of these can you do with <code>Order Value</code> from question 11 that you could <strong>not</strong> do with <code>{INCLUDE [Order ID] : SUM([Line Total])}</code>? Choose the best answer.</p>
+<ul>
+<li>A. Wrap it in AVG</li>
+<li>B. Right-click it and choose Create → Bins, then use the bins as a dimension for a histogram</li>
+<li>C. Use it in a tooltip</li>
+<li>D. Put it on Color as a continuous measure</li>
+</ul>
+</li>
+<li>
+<p><strong>[TDA]</strong> A workbook blends Returns (secondary) onto Sales (primary) with a paperclip on Order Line ID. You add <code>{FIXED [Order ID] : SUM([Refund Amount])}</code> from the secondary source and get the error <em>Cannot blend the secondary data source because one or more fields use an unsupported aggregation</em>. What is the best fix?</p>
+<ul>
+<li>A. Wrap the LOD in ATTR</li>
+<li>B. Change FIXED to INCLUDE</li>
+<li>C. Replace the blend with a relationship between Sales and Returns (Module 1), so the LOD is computed in a single data source</li>
+<li>D. Add Order ID to the Filters shelf and set it to context</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Marcus asks for two things on one dashboard: (1) a running total of monthly revenue for 2026, and (2) a histogram of how many orders fall into each $100 band of order value. Which tool do you use for each, and why? (2–3 sentences)</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>The view is at Category level and the data at line level; AVG averages the lines that feed each mark. The order level exists only if you create it with <code>{FIXED [Order ID] : SUM([Line Total])}</code>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>False</td>
+<td>The expression after the colon must be an aggregate (SUM, MIN, COUNTD, …); a bare field is a syntax error.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td>FIXED on Customer ID with MIN gives one date per customer, attached to every row, independent of the view. A is invalid (no aggregate inside), C is a table calc that depends on the view, D goes the wrong direction.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A</td>
+<td>INCLUDE Store ID computes revenue at Region × Store; Online has a single store (WEB), so the average store is the whole region: $21,886,208.83.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>B</td>
+<td>SUM of the eight Central store totals is simply Central revenue, $6,130,369.16. Wrapping an INCLUDE in SUM returns you to the view-level aggregate, a useful sanity check.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>C</td>
+<td>EXCLUDE Category removes Category from the view's level: Region only. The Online total is replicated on every category row in that column.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>False</td>
+<td>Each mark sees exactly one coarser value, so SUM, MIN, MAX, AVG and ATTR of it are identical.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>B</td>
+<td>FIXED is computed before ordinary dimension filters, so the denominator stays at $50,613,219.96 and West = 9,223,765.26 / 50,613,219.96 = 18.22%.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>B</td>
+<td>Context filters run before FIXED. The denominator becomes West revenue, so West is 100%.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>B</td>
+<td>Extract → data source → context filters → (sets/conditional/Top N) → FIXED → dimension filters → INCLUDE/EXCLUDE → measure filters → table calcs.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B</td>
+<td>$590.85. A FIXED result is row-level and repeated on each line; AVG over 169,502 lines weights a 3-line order three times. The true AOV is <code>SUM([Line Total]) / COUNTD([Order ID])</code> = $465.64.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>B</td>
+<td>Only FIXED results are row-level values that Tableau can bin and use as a dimension. INCLUDE/EXCLUDE results are aggregates that depend on the view.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>C</td>
+<td>LOD expressions are not supported on a blended secondary data source. Relationships (or a join) put both tables in one data source, where the LOD works.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>—</td>
+<td>Model answer: the running total is positional (each month plus the months before it as laid out in the view), so use the table calculation <code>RUNNING_SUM(SUM([Line Total]))</code>. The histogram needs each order's total as a row-level value to bin, which only <code>{FIXED [Order ID] : SUM([Line Total])}</code> provides; create bins of 100 on it and count distinct Order ID. A table calc cannot be binned or used as a dimension, and an LOD cannot see neighbouring marks.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-02-tableau-prep/index.html">← L2 · 02 Tableau Prep Builder</a><a class="pn next" href="../module-04-lod-expressions-2/index.html">L2 · 04 Level of Detail expressions II →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

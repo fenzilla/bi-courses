@@ -1,0 +1,100 @@
+{
+  "scannedAt": "2026-11-19T07:30:00.000Z",
+  "workspaces": [
+    {
+      "id": "a1b2c3d4-0000-4000-8000-000000000007",
+      "name": "Meridian Analytics (Dev)",
+      "state": "Active",
+      "onCapacity": true,
+      "users": [
+        {
+          "name": "Sam Kowalczyk",
+          "principalType": "User",
+          "role": "Admin",
+          "email": "sam.kowalczyk@meridianoutfitters.example"
+        },
+        {
+          "name": "Meridian-BI-Automation",
+          "principalType": "App",
+          "role": "Member",
+          "email": "0a0b0c0d-0000-4000-8000-0000000000a9"
+        },
+        {
+          "name": "Lena Okafor",
+          "principalType": "User",
+          "role": "Contributor",
+          "email": "lena.okafor@meridianoutfitters.example"
+        }
+      ],
+      "semanticModels": [
+        {
+          "id": "d5e6f7a8-0000-4000-8000-00000000000d",
+          "name": "Meridian Enterprise Model",
+          "owner": "sam.kowalczyk@meridianoutfitters.example",
+          "endorsement": "Certified",
+          "hasSensitivityLabel": true,
+          "storageMode": "Abf",
+          "tables": 4,
+          "measures": 3,
+          "measuresWithoutDescription": [
+            "Total Cost",
+            "Margin %"
+          ],
+          "refreshSchedule": {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "times": [
+              "06:00"
+            ],
+            "enabled": true,
+            "localTimeZoneId": "Pacific Standard Time"
+          },
+          "dataSources": [
+            {
+              "type": "Odbc",
+              "details": {
+                "connectionString": "dsn=meridian"
+              },
+              "gatewayId": "77777777-0000-4000-8000-000000000077"
+            }
+          ]
+        }
+      ],
+      "reports": [
+        {
+          "id": "e9f0a1b2-0000-4000-8000-00000000000e",
+          "name": "Meridian Executive",
+          "type": "PowerBIReport",
+          "semanticModelId": "d5e6f7a8-0000-4000-8000-00000000000d",
+          "modifiedBy": "lena.okafor@meridianoutfitters.example",
+          "modifiedAt": "2026-11-12T16:40:00.000Z"
+        },
+        {
+          "id": "b7c8d9e0-0000-4000-8000-00000000001b",
+          "name": "Meridian Store P&L",
+          "type": "PaginatedReport",
+          "semanticModelId": null,
+          "modifiedBy": "lena.okafor@meridianoutfitters.example",
+          "modifiedAt": "2026-11-10T09:12:00.000Z"
+        }
+      ],
+      "dashboards": [
+        "Meridian Executive"
+      ]
+    }
+  ],
+  "summary": {
+    "workspaces": 1,
+    "semanticModels": 1,
+    "reports": 2,
+    "uncertifiedModels": [],
+    "servicePrincipalsWithAccess": [
+      "Meridian-BI-Automation"
+    ]
+  }
+}

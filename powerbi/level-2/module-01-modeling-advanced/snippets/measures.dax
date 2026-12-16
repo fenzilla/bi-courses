@@ -1,0 +1,109 @@
+// =====================================================================
+// Power BI Level 2 - Module 01: Modeling II - multiple facts and
+// tricky relationships. All measures live in _Measures. Calculated
+// tables: Modeling -> New table. Calculated columns: select the table
+// in Table view -> Table tools -> New column.
+// Expected values are for the whole model with no filters applied.
+// Relationships this file assumes (all many-to-one, single, active):
+//   Returns -> Products, Stores, Customers, Dates (ReturnDate)
+//   Products -> Category; Targets -> Category, Stores, Dates (TargetDate)
+//   Employees -> Stores; Inventory -> Stores, Products, Dates (SnapshotDate)
+// =====================================================================
+
+// ---------- Part A: Returns, the second fact ----------
+
+// Only if missing from the Level 1 file. Expected: 169,502
+Line Count =
+COUNTROWS ( Sales )
+
+// Expected: 12,937
+Return Count =
+COUNTROWS ( Returns )
+
+// Expected: $2,828,135.51
+Refund Amount =
+SUM ( Returns[RefundAmount] )
+
+// Expected: 7.63% (12,937 / 169,502). Returns are dated by ReturnDate,
+// lines by OrderDate, so monthly rates mix the two dates.
+Return Rate =
+DIVIDE ( [Return Count], [Line Count] )
+
+// Net Revenue = [Total Revenue] - [Refund Amount] ($47,785,084.45) is added in
+// Module 11 on a Git branch; do not create it here.
+
+// ---------- Part B: Targets and the Category bridge ----------
+
+// Calculated table: 7 rows, one column named Category.
+// Relate Products[Category] -> Category[Category] and
+// Targets[Category] -> Category[Category], both many-to-one, single.
+Category =
+DISTINCT ( Products[Category] )
+
+// Expected: $57,267,737 (targets run to Dec 2026)
+Target Revenue =
+SUM ( Targets[TargetRevenue] )
+
+// Expected: 88.38% overall; 2025 = 93.93%; 2026 = 81.17%
+// (94.03% against Jan-Oct 2026 targets only).
+Attainment % =
+DIVIDE ( [Total Revenue], [Target Revenue] )
+
+// ---------- Part C: Employees and the parent-child hierarchy ----------
+
+// Expected: 255. A table by Stores[StoreName] shows (Blank) = 7:
+// CEO, VP and five regional managers have no StoreID.
+Employee Count =
+COUNTROWS ( Employees )
+
+// Calculated column on Employees. Text like "E0001|E0002|E0003|E0008".
+// Errors if any ManagerID is not an existing EmployeeID (employees.csv is clean).
+Path =
+PATH ( Employees[EmployeeID], Employees[ManagerID] )
+
+// Calculated column on Employees. 1 = CEO ... 5 = associate. MAX = 5.
+// Counts by level: 1, 1, 5, 40, 208. Set summarization to Don't summarize.
+Level =
+PATHLENGTH ( Employees[Path] )
+
+// ---------- Part D: Inventory, semi-additive preview ----------
+
+// Correct within one snapshot month (2026-10-31 = 134,219;
+// 2026-01-31 = 109,641). WRONG across months: 2026 subtotal 1,810,662,
+// grand total 9,892,629. Module 6 replaces this with LASTNONBLANKVALUE.
+Units On Hand (naive, do not use) =
+SUM ( Inventory[UnitsOnHand] )
+
+// ---------- Stretch goals ----------
+
+// Calculated column on Stores. No relationship needed; LOOKUPVALUE
+// finds the Employees row whose EmployeeID equals this store's manager.
+Store Manager =
+LOOKUPVALUE (
+    Employees[FullName],
+    Employees[EmployeeID], Stores[ManagerEmployeeID]
+)
+
+// ---------- Previews shown in the deck (built properly in later modules) ----------
+
+// Module 4: activate the inactive ShipDate relationship for one measure.
+Revenue by Ship Date =
+CALCULATE (
+    [Total Revenue],
+    USERELATIONSHIP ( Sales[ShipDate], Dates[Date] )
+)
+
+// Module 4: let Returns filter Stores for this measure only, instead of
+// setting the relationship to Both for the whole model.
+Stores with Returns =
+CALCULATE (
+    COUNTROWS ( Stores ),
+    CROSSFILTER ( Returns[StoreID], Stores[StoreID], BOTH )
+)
+
+// Module 10: calculated column on Employees, name of the level-3 manager.
+Regional Manager =
+LOOKUPVALUE (
+    Employees[FullName],
+    Employees[EmployeeID], PATHITEM ( Employees[Path], 3 )
+)

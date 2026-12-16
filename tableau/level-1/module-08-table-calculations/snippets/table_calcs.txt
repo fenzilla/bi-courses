@@ -1,0 +1,76 @@
+Module 08: Table calculations — snippets
+Copy from here into the calculation editor or compare with what a Quick Table
+Calculation generated (double-click a pill with the Δ triangle to see its formula).
+Field names are the Module 2 spaced names: [Line Total], [Order Date], [Store Name].
+
+---------------------------------------------------------------------------
+Part A — Running Total (Quick Table Calculation → Running Total)
+Compute Using → Specific Dimensions: tick Month of Order Date, untick Year of Order Date
+---------------------------------------------------------------------------
+RUNNING_SUM(SUM([Line Total]))
+
+---------------------------------------------------------------------------
+Part B — YoY Growth (Quick Table Calculation → Percent Difference)
+Compute Using → Table (down)   [Year on Rows, discrete Month on Columns]
+---------------------------------------------------------------------------
+(ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1))
+  / ABS(LOOKUP(ZN(SUM([Line Total])), -1))
+
+// Plain Difference, for reference
+ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1)
+
+---------------------------------------------------------------------------
+Part C — % of Total by Year (Quick Table Calculation → Percent of Total)
+Compute Using → Table (down)   [Category on Rows, Year on Columns]
+---------------------------------------------------------------------------
+SUM([Line Total]) / TOTAL(SUM([Line Total]))
+
+---------------------------------------------------------------------------
+Part D — Store Rank in Region (Quick Table Calculation → Rank)
+Compute Using → Specific Dimensions: tick Store Name only (Region partitions)
+---------------------------------------------------------------------------
+RANK(SUM([Line Total]))
+
+// Variants
+RANK(SUM([Line Total]), 'asc')     // smallest = 1
+RANK_DENSE(SUM([Line Total]))      // ties share a rank, no gaps after
+RANK_UNIQUE(SUM([Line Total]))     // no ties
+
+---------------------------------------------------------------------------
+Part E — 3-Month Moving Avg (Quick Table Calculation → Moving Average)
+Defaults: previous 2, next 0, current value included
+---------------------------------------------------------------------------
+WINDOW_AVG(SUM([Line Total]), -2, 0)
+
+---------------------------------------------------------------------------
+Part F — Pareto preview (Percent of Total + secondary Running Total)
+Subcategory on Columns sorted by SUM(Line Total) descending; Table (across)
+---------------------------------------------------------------------------
+RUNNING_SUM(SUM([Line Total]) / TOTAL(SUM([Line Total])))
+
+// Equivalent
+RUNNING_SUM(SUM([Line Total])) / WINDOW_SUM(SUM([Line Total]))
+
+---------------------------------------------------------------------------
+Part G — Filter without re-basing (typed by you)
+Calculated field name: Hide Accessories. Drag to Filters, untick Accessories.
+Compute Using → Cell
+---------------------------------------------------------------------------
+LOOKUP(MIN([Category]), 0)
+
+---------------------------------------------------------------------------
+Stretch 2 — Pareto curve position (typed by you)
+Calculated field name: Position. Columns, continuous, Compute Using → Subcategory
+---------------------------------------------------------------------------
+INDEX()
+
+---------------------------------------------------------------------------
+Position functions, for reference
+---------------------------------------------------------------------------
+INDEX()   // 1, 2, 3 ... along the addressing direction
+FIRST()   // offset to the first mark: 0, -1, -2 ...
+LAST()    // offset to the last mark: ..., 2, 1, 0
+SIZE()    // number of marks in the partition
+
+// Show only the last mark of each partition (put on Filters, keep True)
+LAST() = 0

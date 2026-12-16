@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Core chart types · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level" open><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li class="current"><a href="index.html">05 · Core chart types</a></li><li><a href="../module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 05</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-05-core-charts-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-05-marcuss-sales-overview-worksheets">Lab 05: Marcus's Sales Overview worksheets</h1>
+<p><strong>Course:</strong> Tableau · Level 1 · Module 05<br />
+<strong>Time:</strong> 75–90 minutes (Part A ≈ 35 min, Part B ≈ 45 min)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "Give me one worksheet per question: how revenue is trending, which categories and subcategories carry us, whether volume turns into margin, where my best stores are, and whether margin % is holding up as revenue grows."<br />
+<strong>You will build:</strong> seven named worksheets (Revenue Trend, Revenue by Category, Category × Year, Units vs Margin, Store Map, Revenue &amp; Margin %, Subcategory Treemap) that Module 6 makes interactive and Module 9 assembles into a dashboard.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M04.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M05.twbx</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: none new. <code>Meridian-L1-M04.twbx</code> already contains the extract built from <code>shared-data/data/L1-core/</code> (<code>sales_monthly/</code> union related to <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code>).</li>
+<li>Field names below are the spaced names from Module 2 (<code>Order Date</code>, <code>Line Total</code>, <code>Line Cost</code>, <code>Store Name</code>). If you rejoin, rename the fields the same way before you start.</li>
+<li>Concepts from the lecture this lab exercises, in order: choosing a chart by question (slides "From question to chart", "What Show Me needs before it will build each chart"); continuous vs discrete dates and axis formatting ("Horizontal vs vertical bars", "Stacked vs side-by-side bars", "Date parts, date values and exact dates", "Lines, areas and formatting the axes", "Demo: Marcus's revenue trend"); dual axis and the Synchronize decision ("Building a dual-axis combination chart", "When to synchronize, and when not", "Demo: revenue bars with a margin % line"); scatter, highlight table, treemap ("Scatter plots: two measures, one mark per thing", "Highlight table vs heat map", "Treemap vs packed bubbles"); geographic roles and symbol maps on provided coordinates ("How a field becomes a map", "Symbol map vs filled map", "Map layers, background styles and Map Options", "Generated vs provided coordinates, and unknown locations", "Demo: the store symbol map").</li>
+<li><strong>Tableau Public users:</strong> everything in this lab works in Tableau Public. Save with <strong>File → Save to Tableau Public As...</strong> as "Meridian L1 M05" and, on your profile, toggle the viz to hidden.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau and connect to <strong>Text file</strong> → <code>shared-data/data/L1-core/sales_all.csv</code>.</li>
+<li>On the Data Source page, drag <code>products.csv</code> and <code>stores.csv</code> from the left onto the canvas to create <strong>relationships</strong> (the orange "noodles"). Confirm the relationship fields are <code>ProductID</code> = <code>ProductID</code> and <code>StoreID</code> = <code>StoreID</code>.</li>
+<li>Rename the fields with spaces as in the Module 2 rename table (right-click the field in the Data pane → <strong>Rename</strong>): at minimum <code>OrderDate</code> → <code>Order Date</code>, <code>LineTotal</code> → <code>Line Total</code>, <code>LineCost</code> → <code>Line Cost</code>, <code>StoreName</code> → <code>Store Name</code>, <code>StoreID</code> → <code>Store ID</code>. Name the data source <strong>Meridian Sales</strong>.</li>
+<li>Click <strong>Sheet 1</strong>. You can now start Part A. You will not have the Module 3 hierarchies or groups; this lab does not need them.</li>
+</ol>
+<hr />
+<h2 id="part-a-trend-bars-and-the-highlight-table-35-min">Part A: Trend, bars and the highlight table (≈35 min)</h2>
+<h3 id="a1-revenue-trend-line-chart">A1. Revenue Trend (line chart)</h3>
+<ol>
+<li>Open <code>Meridian-L1-M04.twbx</code>. Click the <strong>New Worksheet</strong> icon at the bottom (or <strong>Worksheet → New Worksheet</strong>).</li>
+<li>Drag <strong>Order Date</strong> from the Data pane to <strong>Columns</strong>. The pill reads <code>YEAR(Order Date)</code> and is blue.</li>
+<li>Right-click the pill. Scroll to the <strong>second</strong> block of the menu (the green, continuous date values) and choose <strong>Month</strong> (the one shown as "May 2015" style, not "May"). The pill turns green and reads <code>MONTH(Order Date)</code>.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Rows</strong>. The Marks card should read <strong>Automatic</strong> and draw a line. If it does not, open the mark type dropdown on the Marks card and choose <strong>Line</strong>.</li>
+<li>Right-click the vertical axis → <strong>Format...</strong>. In the Format pane, on the <strong>Axis</strong> tab under <strong>Scale → Numbers</strong>, choose <strong>Currency (Custom)</strong>, set <strong>Decimal places</strong> to 1 and <strong>Display Units</strong> to <strong>Millions (M)</strong>. The axis now reads $0.5M, $1.0M, $1.5M.</li>
+<li>Right-click the date axis along the bottom → <strong>Format...</strong> → under <strong>Scale → Dates</strong> choose <strong>Custom</strong> and type <code>mmm yyyy</code>.</li>
+<li>Double-click the sheet tab at the bottom and rename it <strong>Revenue Trend</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a single green line of 58 monthly points from Jan 2022 to Oct 2026, with a $-in-millions axis and visible summer peaks each year.</em></p>
+<p>✅ <strong>Checkpoint A1:</strong> The line has <strong>58</strong> points (one per month, 2022-01 to 2026-10). Hover the <strong>July 2025</strong> point: the tooltip shows <strong>$1,590,105.83</strong> (REFERENCE_NUMBERS monthly table). The highest point is <strong>July 2026 at $1,667,118.48</strong> and the lowest is <strong>February 2023 at $310,026.09</strong> (SUM of Line Total by month, same method). If you see 12 points labelled January–December, you picked the discrete Month: go back to step 3.</p>
+</blockquote>
+<h3 id="a2-revenue-by-category-sorted-horizontal-bar">A2. Revenue by Category (sorted horizontal bar)</h3>
+<ol start="8">
+<li><strong>Worksheet → New Worksheet</strong>.</li>
+<li>Drag <strong>Category</strong> to <strong>Rows</strong> and <strong>Line Total</strong> to <strong>Columns</strong>. Tableau draws horizontal bars.</li>
+<li>Click the <strong>Sort descending</strong> button on the toolbar (the bar icon with a downward arrow), or hover the <code>Category</code> header and click the small sort icon until Water Sports is at the top.</li>
+<li>On the Marks card click <strong>Label</strong> and tick <strong>Show mark labels</strong>. (Alternatively press the <strong>T</strong> button on the toolbar.)</li>
+<li>Right-click <strong>Line Total</strong> in the Data pane → <strong>Default Properties → Number Format → Currency (Custom)</strong>, Decimal places 0. This formats the labels here and in every later sheet.</li>
+<li>Rename the sheet <strong>Revenue by Category</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A2:</strong> Seven bars, top to bottom: Water Sports <strong>$19,838,887</strong>, Camping <strong>$7,476,683</strong>, Climbing <strong>$5,572,668</strong>, Apparel <strong>$5,172,548</strong>, Hiking <strong>$4,873,911</strong>, Footwear <strong>$4,873,053</strong>, Accessories <strong>$2,805,470</strong> (REFERENCE_NUMBERS "Revenue by category", rounded to whole dollars by the format you set). Note how close Hiking and Footwear are; the sort still puts Hiking first.</p>
+</blockquote>
+<h3 id="a3-category-year-highlight-table">A3. Category × Year (highlight table)</h3>
+<ol start="14">
+<li><strong>Worksheet → New Worksheet</strong>.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Columns</strong>. Leave it as the blue, discrete <code>YEAR(Order Date)</code>.</li>
+<li>Drag <strong>Category</strong> to <strong>Rows</strong>.</li>
+<li>Drag <strong>Line Total</strong> onto the <strong>Text</strong> (label) target of the Marks card. You now have a 5 × 7 crosstab.</li>
+<li>On the Marks card, change the mark type dropdown from <strong>Automatic</strong> to <strong>Square</strong>.</li>
+<li>Drag <strong>Line Total</strong> from the Data pane onto <strong>Color</strong> on the Marks card. The cells fill with a sequential palette; the number stays visible. (Show Me's <strong>highlight table</strong> button does steps 17–19 in one click, but it may rearrange your shelves. Check that Year is still on Columns.)</li>
+<li>Rename the sheet <strong>Category × Year</strong> (type the × with Alt+0215 on Windows, Option+Shift+V on Mac; copy it from this file if that is easier). Later modules refer to the sheet as <strong>Category × Year</strong>; if you typed a plain x, the name <strong>Category x Year</strong> means the same sheet, but rename it now so the names match exactly.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a 5-row by 7-column grid of coloured squares with dollar labels; the Water Sports column is darkest in every row.</em></p>
+<p>✅ <strong>Checkpoint A3:</strong> The cells match the REFERENCE_NUMBERS "Revenue by year × category" table (your labels show whole dollars because of step 12):</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Accessories</th>
+<th style="text-align: right;">Apparel</th>
+<th style="text-align: right;">Camping</th>
+<th style="text-align: right;">Climbing</th>
+<th style="text-align: right;">Footwear</th>
+<th style="text-align: right;">Hiking</th>
+<th style="text-align: right;">Water Sports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2022</td>
+<td style="text-align: right;">461,713.59</td>
+<td style="text-align: right;">885,457.89</td>
+<td style="text-align: right;">1,274,521.48</td>
+<td style="text-align: right;">897,693.20</td>
+<td style="text-align: right;">806,291.58</td>
+<td style="text-align: right;">781,034.05</td>
+<td style="text-align: right;">3,100,909.17</td>
+</tr>
+<tr>
+<td style="text-align: right;">2023</td>
+<td style="text-align: right;">551,256.78</td>
+<td style="text-align: right;">999,704.63</td>
+<td style="text-align: right;">1,428,997.29</td>
+<td style="text-align: right;">1,041,064.40</td>
+<td style="text-align: right;">909,307.05</td>
+<td style="text-align: right;">912,583.97</td>
+<td style="text-align: right;">3,524,038.13</td>
+</tr>
+<tr>
+<td style="text-align: right;">2024</td>
+<td style="text-align: right;">602,224.04</td>
+<td style="text-align: right;">1,106,918.26</td>
+<td style="text-align: right;">1,543,795.22</td>
+<td style="text-align: right;">1,184,058.99</td>
+<td style="text-align: right;">1,025,479.32</td>
+<td style="text-align: right;">1,025,668.62</td>
+<td style="text-align: right;">3,977,702.49</td>
+</tr>
+<tr>
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">678,701.53</td>
+<td style="text-align: right;">1,247,188.08</td>
+<td style="text-align: right;">1,718,974.56</td>
+<td style="text-align: right;">1,286,883.95</td>
+<td style="text-align: right;">1,127,845.58</td>
+<td style="text-align: right;">1,121,234.36</td>
+<td style="text-align: right;">4,634,831.55</td>
+</tr>
+<tr>
+<td style="text-align: right;">2026</td>
+<td style="text-align: right;">511,574.13</td>
+<td style="text-align: right;">933,279.42</td>
+<td style="text-align: right;">1,510,394.27</td>
+<td style="text-align: right;">1,162,967.01</td>
+<td style="text-align: right;">1,004,129.81</td>
+<td style="text-align: right;">1,033,389.96</td>
+<td style="text-align: right;">4,601,405.60</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>The darkest cell is Water Sports 2025 ($4,634,831.55); the lightest is Accessories 2022 ($461,713.59). 2026 is Jan–Oct only, which is why most 2026 cells are lighter than 2025.</p>
+</blockquote>
+<hr />
+<h2 id="part-b-scatter-map-dual-axis-and-treemap-45-min">Part B: Scatter, map, dual axis and treemap (≈45 min)</h2>
+<h3 id="b1-two-calculated-fields">B1. Two calculated fields</h3>
+<p>You need a margin measure for the scatter and for the dual-axis chart. These are <strong>aggregate</strong> calculations (every field is wrapped in SUM), which is why they are correct at any level of detail. Module 7 explains the mechanics; today just copy them exactly.</p>
+<ol start="21">
+<li><strong>Analysis → Create Calculated Field...</strong>. Name it <code>Gross Margin</code> and enter:</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">SUM([Line Total]) - SUM([Line Cost])</code></pre>
+<ol start="22">
+<li>Click <strong>OK</strong>. Create a second calculated field named <code>Margin %</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">[Gross Margin] / SUM([Line Total])</code></pre>
+<ol start="23">
+<li>Right-click <strong>Margin %</strong> in the Data pane → <strong>Default Properties → Number Format → Percentage</strong>, Decimal places <strong>2</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B1:</strong> On a blank worksheet, double-click <strong>Gross Margin</strong>: the single number is <strong>$23,292,778</strong> (grand total margin, REFERENCE_NUMBERS). Double-click <strong>Margin %</strong> on the same sheet: <strong>46.02%</strong>. Delete this scratch sheet (right-click the tab → <strong>Delete Sheet</strong>) or keep it; Module 6 does not mind extra sheets but the seven named ones must exist.</p>
+</blockquote>
+<h3 id="b2-units-vs-margin-scatter-plot">B2. Units vs Margin (scatter plot)</h3>
+<ol start="24">
+<li><strong>Worksheet → New Worksheet</strong>.</li>
+<li>Drag <strong>Quantity</strong> to <strong>Columns</strong>. The pill reads <code>SUM(Quantity)</code> and is green.</li>
+<li>Drag <strong>Gross Margin</strong> to <strong>Rows</strong>. You see a single mark: the level of detail is the whole data set.</li>
+<li>Drag <strong>Subcategory</strong> onto <strong>Detail</strong> on the Marks card. The view breaks into <strong>35</strong> marks, one per subcategory.</li>
+<li>Drag <strong>Category</strong> onto <strong>Color</strong> on the Marks card. The marks take seven colours.</li>
+<li>If the mark type is not already a circle, set the Marks card dropdown to <strong>Circle</strong>.</li>
+<li>Open the <strong>Analytics</strong> pane (tab next to Data, top left). Drag <strong>Trend Line</strong> onto the view and drop it on the <strong>Linear</strong> box. A trend line appears. Right-click the line → <strong>Describe Trend Model</strong> to see the fit, then <strong>Close</strong>. (This is a preview; Module 10 covers analytics objects.)</li>
+<li>Rename the sheet <strong>Units vs Margin</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: 35 coloured circles, Water Sports marks far above the rest at the top of the chart, a faint linear trend line, SUM(Quantity) on the x-axis and Gross Margin on the y-axis.</em></p>
+<p>✅ <strong>Checkpoint B2:</strong> 35 marks. Hover the top mark: <strong>Kayaks</strong> (Water Sports), <strong>6,175 units</strong>, Gross Margin <strong>$2,363,493</strong>. The lowest mark is <strong>Water Bottles</strong> (Accessories), <strong>6,415 units</strong>, Gross Margin <strong>$211,865</strong>. The right-most mark (most units) is <strong>Fleece</strong> (Apparel) at <strong>7,291 units</strong>. (SUM of Quantity and SUM(Line Total) − SUM(Line Cost) by Subcategory, same method as REFERENCE_NUMBERS.) Volume is remarkably flat across subcategories (about 5,000–7,300 units); margin is what separates them.</p>
+</blockquote>
+<h3 id="b3-store-map-symbol-map-on-provided-coordinates">B3. Store Map (symbol map on provided coordinates)</h3>
+<p>Meridian's Stores table already contains <strong>Latitude</strong> and <strong>Longitude</strong>. You will use them instead of letting Tableau geocode City or State.</p>
+<ol start="32">
+<li><strong>Worksheet → New Worksheet</strong>.</li>
+<li>In the Data pane, right-click <strong>Latitude</strong> → <strong>Geographic Role → Latitude</strong>. Right-click <strong>Longitude</strong> → <strong>Geographic Role → Longitude</strong>. Each field now shows a small globe icon.</li>
+<li>Drag <strong>Longitude</strong> to <strong>Columns</strong> and <strong>Latitude</strong> to <strong>Rows</strong>. A background map appears with a single mark in the middle of the US (the pills read <code>AVG(Longitude)</code> and <code>AVG(Latitude)</code>: with nothing on Detail, Tableau averages all 40 stores into one point).</li>
+<li>Drag <strong>Store Name</strong> onto <strong>Detail</strong> on the Marks card. You now have 40 marks.</li>
+<li>Drag <strong>Line Total</strong> onto <strong>Size</strong>. One enormous circle swallows Denver. That is <strong>WEB</strong>: the online store has no physical location, so the Stores table carries Meridian's Denver head-office coordinates as a placeholder, and all $21,886,208.83 of online revenue lands on that one point. It would hide the Colorado stores and make every physical store look tiny.</li>
+<li>Drag <strong>Channel</strong> to the <strong>Filters</strong> shelf. In the dialog, tick <strong>Store</strong> only (WEB is the only <code>Online</code> channel row) and click <strong>OK</strong>. 39 marks remain. (Alternative: right-click the WEB circle → <strong>Exclude</strong>.)</li>
+<li>Drag <strong>Region</strong> onto <strong>Color</strong>.</li>
+<li>Click <strong>Size</strong> on the Marks card and drag the slider left a little so bubbles in Colorado and California do not overlap too much.</li>
+<li><strong>Map → Map Layers</strong>. In the pane, set <strong>Style</strong> to <strong>Light</strong>, push <strong>Washout</strong> to about 50%, and under <strong>Map Layers</strong> keep only <strong>Base</strong>, <strong>Coastlines</strong> and <strong>State/Province Borders</strong> and <strong>State/Province Names</strong> ticked.</li>
+<li><strong>Map → Map Options</strong>: untick <strong>Show Map Search</strong> and <strong>Show View Toolbar</strong> (Marcus's dashboard does not need them); leave <strong>Allow Pan and Zoom</strong> ticked.</li>
+<li>Rename the sheet <strong>Store Map</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a light grey US map with 39 circles in four colours (West, Mountain, Central, East), no mark over Denver larger than its neighbours, and no "unknown" indicator in the bottom-right corner.</em></p>
+<p>✅ <strong>Checkpoint B3:</strong> <strong>39</strong> marks, no "n unknown" indicator (provided coordinates are never geocoded). The three largest circles, by SUM(Line Total): <strong>Meridian Grand Rapids</strong> (Central) <strong>$823,480.17</strong>, <strong>Meridian Colorado Springs</strong> (Mountain) <strong>$811,368.66</strong>, <strong>Meridian Bozeman</strong> (Mountain) <strong>$811,083.59</strong> (REFERENCE_NUMBERS "Top 10 stores", excluding WEB). The smallest is Meridian Portland at $242,526.19 (opened 2024).</p>
+</blockquote>
+<h3 id="b4-revenue-margin-dual-axis-bar-line">B4. Revenue &amp; Margin % (dual-axis bar + line)</h3>
+<ol start="43">
+<li><strong>Worksheet → New Worksheet</strong>.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Columns</strong>; leave it as the blue discrete <code>YEAR(Order Date)</code>.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Rows</strong>. Set the Marks card type to <strong>Bar</strong> if it is not already.</li>
+<li>Drag <strong>Margin %</strong> to <strong>Rows</strong>, dropping it to the right of the <code>SUM(Line Total)</code> pill. You now see two charts stacked vertically.</li>
+<li>Right-click the <strong>Margin %</strong> pill on Rows → <strong>Dual Axis</strong>. The two charts merge and a second axis appears on the right. Both measures probably turn into circles or overlapping bars; that is expected.</li>
+<li>On the Marks card you now have three tabs: <strong>All</strong>, <strong>SUM(Line Total)</strong> and <strong>AGG(Margin %)</strong>. Click the <strong>SUM(Line Total)</strong> tab and set the mark type to <strong>Bar</strong>. Click the <strong>AGG(Margin %)</strong> tab and set the mark type to <strong>Line</strong>.</li>
+<li>Still on the <strong>AGG(Margin %)</strong> tab, click <strong>Label</strong> → tick <strong>Show mark labels</strong>. The line points read 45.92%, 45.93%, 46.01%, 46.09%, 46.11%.</li>
+<li>If Tableau placed <strong>Measure Names</strong> on Color, leave it: it colours the bars and the line differently. Otherwise click <strong>Color</strong> on the AGG(Margin %) tab and choose a contrasting colour.</li>
+<li><strong>Do not synchronize the axes.</strong> Right-click the right-hand axis once and look at the menu: <strong>Synchronize Axis</strong> is there. Leave it unticked. Revenue is in dollars (up to $12M) and Margin % is a fraction (0.46); on one shared scale the line would sit flat on the zero baseline. Different units, independent axes.</li>
+<li>Right-click the right-hand axis → <strong>Edit Axis...</strong> and set the title to <code>Margin %</code>. Close. Right-click the left axis → <strong>Edit Axis...</strong> → title <code>Revenue</code>.</li>
+<li>Rename the sheet <strong>Revenue &amp; Margin %</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: five bars rising from 2022 to 2025 with a lower 2026 bar, a nearly flat line across the top labelled 45.92% through 46.11%, dollar axis on the left and percent axis on the right.</em></p>
+<p>✅ <strong>Checkpoint B4:</strong> Bars read (hover): 2022 <strong>$8,207,620.96</strong>, 2023 <strong>$9,366,952.25</strong>, 2024 <strong>$10,465,846.94</strong>, 2025 <strong>$11,815,659.61</strong>, 2026 <strong>$10,757,140.20</strong> (Jan–Oct). Line labels: <strong>45.92%, 45.93%, 46.01%, 46.09%, 46.11%</strong> (REFERENCE_NUMBERS "Revenue by year", Margin % column). Margin is holding steady, which is Marcus's answer. If your line labels show 0.46, redo step 23.</p>
+</blockquote>
+<h3 id="b5-subcategory-treemap">B5. Subcategory Treemap</h3>
+<ol start="54">
+<li><strong>Worksheet → New Worksheet</strong>.</li>
+<li>In the Data pane, click <strong>Subcategory</strong>, then Ctrl-click (Cmd-click on Mac) <strong>Line Total</strong> so both are selected.</li>
+<li>Open <strong>Show Me</strong> (top right) and click <strong>treemap</strong>. Tableau puts <code>SUM(Line Total)</code> on both <strong>Size</strong> and <strong>Color</strong>, and <strong>Subcategory</strong> on <strong>Label</strong> and <strong>Detail</strong>.</li>
+<li>If labels are not showing, click <strong>Label</strong> on the Marks card and tick <strong>Show mark labels</strong>. Small rectangles will not fit a label; that is normal.</li>
+<li>Optional: drag <strong>Category</strong> onto <strong>Detail</strong> above Subcategory to nest the rectangles by category. (If this changes the layout in a way you dislike, remove it; Module 6 only needs the subcategory level.)</li>
+<li>Rename the sheet <strong>Subcategory Treemap</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B5:</strong> <strong>35</strong> rectangles. Top-left (largest, darkest): <strong>Kayaks $4,903,818</strong>. Smallest: <strong>Water Bottles $487,115</strong>. Water Sports' five subcategories (Kayaks, Dry Bags, PFDs, and two more) together fill about 39% of the area, matching the 39.20% category share in REFERENCE_NUMBERS.</p>
+</blockquote>
+<hr />
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>File → Save As...</strong> → <code>Meridian-L1-M05.twbx</code> (choose <strong>Tableau Packaged Workbook</strong>). Tableau Public: <strong>Save to Tableau Public As...</strong> → "Meridian L1 M05", then hide it on your profile.</li>
+<li>Confirm the seven sheet tabs, left to right: <strong>Revenue Trend</strong>, <strong>Revenue by Category</strong>, <strong>Category × Year</strong>, <strong>Units vs Margin</strong>, <strong>Store Map</strong>, <strong>Revenue &amp; Margin %</strong>, <strong>Subcategory Treemap</strong>.</li>
+<li>What you built: a chart for each of Marcus's questions, each chosen by the shape of the answer; two aggregate calculated fields reused across sheets; a map on provided coordinates with the WEB placeholder filtered out; a dual axis with deliberately independent axes.</li>
+<li>What's next: Module 6 opens this file and adds a Region filter applied to all seven worksheets, a Top N parameter, a context filter and a "Select measure" parameter.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Stacked area of revenue by Category over month.</strong> Duplicate <strong>Revenue Trend</strong> (right-click tab → <strong>Duplicate</strong>), set the mark type to <strong>Area</strong>, drag <strong>Category</strong> to <strong>Color</strong>. Tableau stacks the areas by default (<strong>Analysis → Stack Marks → On</strong>). — <em>Answer:</em> The top edge equals the single line from Revenue Trend. Hover the Water Sports band in <strong>July 2025</strong>: <strong>$888,515.65</strong> of that month's $1,590,105.83 (SUM of Line Total by month and category, same method). Notice how hard it is to compare the Hiking band ($134,437.32) across months when it floats on top of Camping; that is the stacked-chart weakness from the lecture.</li>
+<li><strong>Filled map by State.</strong> New worksheet; double-click <strong>State</strong> (it already has the State/Province geographic role). Tableau builds a symbol map; open <strong>Show Me</strong> and click <strong>filled map</strong>. Drag <strong>Line Total</strong> to <strong>Color</strong>. Add <strong>Channel</strong> to Filters = Store, so WEB's Colorado placeholder does not inflate CO. — <em>Answer:</em> <strong>27</strong> states shaded. Darkest: <strong>California $3,095,628.83</strong>, then <strong>Colorado $2,318,657.84</strong>, then <strong>Pennsylvania $1,561,465.17</strong> (SUM of Line Total by State, physical stores only). Without the Channel filter, Colorado would show $24.2M.</li>
+<li><strong>Side-by-side years.</strong> Duplicate <strong>Revenue by Category</strong>, drag <strong>Order Date</strong> (discrete Year) to <strong>Rows</strong> to the left of Category, then swap to put Year on Columns beside Category. — <em>Answer:</em> 35 bars; every bar starts at zero, so Climbing 2024 ($1,184,058.99) can be compared with Climbing 2025 ($1,286,883.95) directly, which the stacked version cannot do.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dual Axis</strong> is greyed out in the pill menu</td>
+<td>Only one measure on the shelf, or you right-clicked the first pill</td>
+<td>Make sure two measure pills sit on Rows; right-click the <strong>second</strong> one</td>
+</tr>
+<tr>
+<td><strong>Synchronize Axis</strong> is greyed out (if you try it in the stretch)</td>
+<td>The two measures have different data types (e.g. integer Quantity vs decimal Line Total)</td>
+<td>Wrap one in <code>FLOAT()</code> in a calculated field; for the lab chart you do not synchronize anyway</td>
+</tr>
+<tr>
+<td>Map shows "<strong>1 unknown</strong>" or "<strong>n unknown</strong>" bottom-right</td>
+<td>You mapped <strong>City</strong> or <strong>State</strong> and Tableau could not geocode a name, or a geographic role is wrong</td>
+<td>Use the provided <strong>Latitude/Longitude</strong> (step 33); or click the indicator → <strong>Edit Locations</strong>. Never choose <em>Show Data at Default Position</em></td>
+</tr>
+<tr>
+<td>Map shows one mark in the middle of the country</td>
+<td>Nothing on <strong>Detail</strong>, so AVG(Latitude)/AVG(Longitude) collapse to one point</td>
+<td>Drag <strong>Store Name</strong> (or <strong>Store ID</strong>) to Detail</td>
+</tr>
+<tr>
+<td>Trend line shows 12 months labelled January–December</td>
+<td>Discrete <strong>Month</strong> date part chosen (blue pill)</td>
+<td>Right-click the pill and pick <strong>Month</strong> from the second, green block</td>
+</tr>
+<tr>
+<td>Scatter shows one dot</td>
+<td>No dimension on Detail</td>
+<td>Drag <strong>Subcategory</strong> to <strong>Detail</strong></td>
+</tr>
+<tr>
+<td>Margin % shows <strong>0.46</strong> or <strong>4602%</strong></td>
+<td>Default number format not set, or set as percentage on a field already multiplied</td>
+<td>Right-click <strong>Margin %</strong> → Default Properties → Number Format → Percentage, 2 decimals; formula must be <code>[Gross Margin] / SUM([Line Total])</code> with no <code>* 100</code></td>
+</tr>
+<tr>
+<td>Wrong aggregation: axis labelled <strong>AVG(Line Total)</strong> or <strong>CNT(Quantity)</strong></td>
+<td>Default aggregation changed, or you dropped the field with the right mouse button</td>
+<td>Right-click the pill → <strong>Measure → Sum</strong></td>
+</tr>
+<tr>
+<td>Error "Cannot mix aggregate and non-aggregate arguments"</td>
+<td><code>Gross Margin</code> written as <code>[Line Total] - [Line Cost]</code> (row-level) and then used inside <code>Margin %</code></td>
+<td>Use <code>SUM([Line Total]) - SUM([Line Cost])</code> exactly as in step 21</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-tableau">// Gross Margin  (aggregate calculation)
+SUM([Line Total]) - SUM([Line Cost])
+
+// Margin %  (default number format: Percentage, 2 decimals)
+[Gross Margin] / SUM([Line Total])</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>58 monthly points; Jul 2025 = $1,590,105.83; peak Jul 2026 = $1,667,118.48; trough Feb 2023 = $310,026.09</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Water Sports $19,838,886.94 · Camping $7,476,682.82 · Climbing $5,572,667.55 · Apparel $5,172,548.28 · Hiking $4,873,910.96 · Footwear $4,873,053.34 · Accessories $2,805,470.07</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>5 × 7 grid matching the "Revenue by year × category" table; max Water Sports 2025 $4,634,831.55; min Accessories 2022 $461,713.59</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Gross Margin $23,292,778.06; Margin % 46.02%</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>35 marks; Kayaks 6,175 units / $2,363,492.97; Water Bottles 6,415 units / $211,865.10; Fleece 7,291 units (most)</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>39 marks, no unknowns; Grand Rapids $823,480.17, Colorado Springs $811,368.66, Bozeman $811,083.59</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>Bars $8,207,620.96 / $9,366,952.25 / $10,465,846.94 / $11,815,659.61 / $10,757,140.20; line 45.92% / 45.93% / 46.01% / 46.09% / 46.11%</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>35 rectangles; Kayaks $4,903,817.80 largest; Water Bottles $487,114.91 smallest</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>Water Sports, Jul 2025 = $888,515.65</td>
+</tr>
+<tr>
+<td>Stretch 2</td>
+<td>27 states; CA $3,095,628.83, CO $2,318,657.84, PA $1,561,465.17</td>
+</tr>
+<tr>
+<td>Stretch 3</td>
+<td>35 bars; Climbing 2024 $1,184,058.99 vs 2025 $1,286,883.95</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-04-grammar-of-tableau/index.html">← L1 · 04 The grammar of Tableau</a><a class="pn next" href="../module-06-filters-sorting-parameters/index.html">L1 · 06 Filters, sorting and parameters →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

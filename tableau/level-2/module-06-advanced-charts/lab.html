@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Advanced chart types · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li class="current"><a href="index.html">06 · Advanced chart types</a></li><li><a href="../module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../module-10-performance/index.html">10 · Performance</a></li><li><a href="../module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 06</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-06-advanced-charts-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-06-advanced-chart-types">Lab 06: Advanced chart types</h1>
+<p><strong>Course:</strong> Tableau · Level 2 · Module 06<br />
+<strong>Time:</strong> 90 minutes (Parts A–H ≈ 75 min; stretch ≈ 15 min)<br />
+<strong>Stakeholder request:</strong> Dana Whitfield, CEO, asks: "For the 2025 review I want one page I can read in a minute: how category ranks moved, which regions grew, how the year built up month by month, whether we have an 80/20 product problem, what our promo campaigns actually ran, every store against its target, the daily pattern, and three headline numbers with arrows."<br />
+<strong>You will build:</strong> eight worksheets (bump, slope, waterfall, Pareto, Gantt, bullet, calendar heat map, KPI tiles), each an ordinary mark type plus a recipe of shelves, dual axes and calculations, and each verified against a computed checkpoint.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M05.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M06.twbx</code></p>
+<blockquote>
+<p><strong>Sheet names matter.</strong> Module 7 opens <code>Meridian-L2-M06.twbx</code> and expects worksheets named exactly <strong>Bump: Category Rank by Year</strong>, <strong>Slope: Region 2024→2025</strong>, <strong>Waterfall: 2025 Monthly Change</strong>, <strong>Pareto: Products</strong>, <strong>Gantt: Promo Campaigns</strong>, <strong>Bullet: Store Revenue vs Target 2025</strong>, <strong>Calendar: 2025 Daily Revenue</strong> and <strong>KPI Tiles</strong>. Name them as you go. (If your keyboard cannot type → use <code>-&gt;</code>; Module 7 tells you to match whatever you used.)</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: nothing new. <code>Meridian-L2-M05.twbx</code> already contains the Module 1 multi-fact model (Sales, Returns, Targets, Inventory, Employees, Category) with the Level 1 renames, plus the Module 3–5 calculations.</li>
+<li>Field names: this lab writes <code>[Line Total]</code>, <code>[Line Cost]</code>, <code>[Order Date]</code>, <code>[Order ID]</code>, <code>[Category]</code>, <code>[Subcategory]</code>, <code>[Region]</code>, <code>[Store Name]</code>, <code>[Open Date]</code>, <code>[Product Name]</code>, <code>[Promo Code]</code>, <code>[Channel]</code>, <code>[Target Revenue]</code>, <code>[Target Date]</code> and the Dates table's <code>[Year]</code>. If you skipped the renaming your fields are <code>LineTotal</code>, <code>OrderDate</code>, <code>PromoCode</code>, <code>TargetRevenue</code> and so on; use those instead.</li>
+<li>From Module 5 you may already have <code>RANK_DENSE(SUM([Line Total]))</code> and a Pareto sheet. Reuse them where the step says so; the formulas are repeated here in full anyway.</li>
+<li>Concepts from the lecture this lab exercises, in deck order: chart selection rule (slide "When does a chart earn its place?"); bump ("Bump chart: how did the ranks move?"), slope ("Slope chart: two periods, one line each"), waterfall ("Waterfall: the two calculations", "Waterfall recipe"); Pareto ("Pareto: which products make 80% of revenue?", "Pareto: making the x-axis a percent of products"), bullet ("Bullet graph: actual against a target band", demo "Build Marcus's bullet graph"), donut and lollipop ("Donut: two pies on a dual axis, and why it is a trick", "Lollipop vs barbell (DNA)"; stretch); Gantt ("Gantt: how long did each thing run?", "Gantt calculations: LOD start and DATEDIFF size"), sparklines and KPI tiles ("Sparklines and KPI tiles: one row, one number", "KPI tile calculations: ▲▼ via UNICHAR and color by sign"), calendar ("Calendar heat map"); trellis ("Trellis: a grid from INDEX() arithmetic", "Trellis recipe, start to finish"; stretch).</li>
+<li>All formulas are also in <code>snippets/charts.txt</code> with their Compute Using settings.</li>
+<li>Tableau Public users: everything in this lab works in Tableau Public.</li>
+</ul>
+<h3 id="how-the-checkpoint-values-were-computed">How the checkpoint values were computed</h3>
+<p>Every number below was computed with Python (pandas) from <code>sales_all.csv</code>, <code>products.csv</code>, <code>stores.csv</code> and <code>targets_monthly.csv</code> by the same aggregation Tableau performs: revenue = SUM(LineTotal); margin % = (SUM(LineTotal) − SUM(LineCost)) / SUM(LineTotal); orders = count of distinct OrderID; dense rank = pandas <code>rank(method="dense", ascending=False)</code>; promo windows = MIN and MAX of OrderDate per PromoCode; attainment = SUM(LineTotal) / SUM(TargetRevenue) per StoreID for 2025. Where a value also appears in <code>shared-data/REFERENCE_NUMBERS.md</code> it is marked (REF).</p>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau and connect to <strong>Text file</strong> → <code>shared-data/data/L1-core/sales_all.csv</code>.</li>
+<li>On the Data Source page, drag <code>products.csv</code> and <code>stores.csv</code> onto the canvas to create relationships (Sales–Products on ProductID; Sales–Stores on StoreID).</li>
+<li>Drag <code>shared-data/data/L2-analyst/targets_monthly.csv</code> onto the canvas and relate it to <strong>Stores</strong> on StoreID (drag it onto the Stores table, not onto Sales). Part F also needs a year filter that reaches both facts: either add <code>dates.csv</code> related to Sales on OrderDate = Date and to Targets on TargetDate = Date (Module 1 shape), or use the simpler double filter described in Part F step 3.</li>
+<li>Rename the fields you will use: <code>LineTotal</code> → <strong>Line Total</strong>, <code>LineCost</code> → <strong>Line Cost</strong>, <code>OrderDate</code> → <strong>Order Date</strong>, <code>OrderID</code> → <strong>Order ID</strong>, <code>StoreName</code> → <strong>Store Name</strong>, <code>OpenDate</code> → <strong>Open Date</strong>, <code>ProductName</code> → <strong>Product Name</strong>, <code>PromoCode</code> → <strong>Promo Code</strong>, <code>TargetRevenue</code> → <strong>Target Revenue</strong>, <code>TargetDate</code> → <strong>Target Date</strong>.</li>
+<li>Optionally create an extract. Go to Sheet 1. You can now start Part A.</li>
+</ol>
+<hr />
+<h2 id="part-a-bump-category-rank-by-year-10-min">Part A: Bump: Category Rank by Year (≈10 min)</h2>
+<p>How did the seven categories rank against each other in each year from 2022 to 2026?</p>
+<ol>
+<li>New worksheet named <strong>Bump: Category Rank by Year</strong>.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Columns</strong>. Keep the default discrete <strong>YEAR(Order Date)</strong> (blue pill, headers 2022–2026).</li>
+<li>Create a calculated field (<strong>Analysis → Create Calculated Field…</strong>) named <strong>Category Rank</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">RANK_DENSE(SUM([Line Total]))</code></pre>
+<ol start="4">
+<li>Drag <strong>Category Rank</strong> to <strong>Rows</strong>. It arrives as a continuous table calculation (green pill with the Δ triangle).</li>
+<li>Drag <strong>Category</strong> to <strong>Color</strong> on the Marks card. Change the mark type to <strong>Line</strong>.</li>
+<li>Right-click the <strong>Category Rank</strong> pill on Rows → <strong>Edit Table Calculation</strong> → <strong>Compute Using → Specific Dimensions</strong> → tick <strong>Category</strong> only, leave <strong>Year of Order Date</strong> unticked. The tooltip on the pill should now read <em>computed along Category for each Year of Order Date</em>. The ranks run 1 to 7 within each year.</li>
+<li>Right-click the rank axis on the left → <strong>Edit Axis…</strong> → under <strong>Scale</strong> tick <strong>Reversed</strong>. Rank 1 is now at the top.</li>
+<li>Hold <strong>Ctrl</strong> (Cmd on Mac) and drag the <strong>Category Rank</strong> pill on Rows to the right of itself to duplicate it. Right-click the second pill → <strong>Dual Axis</strong>. Right-click the right-hand axis → <strong>Synchronize Axis</strong>. Then right-click it again → <strong>Edit Axis…</strong> → tick <strong>Reversed</strong> as well if it did not inherit it, and finally untick <strong>Show Header</strong> on the right axis.</li>
+<li>On the Marks card you now have two cards. Set the second <strong>Category Rank</strong> card to <strong>Circle</strong>. Increase its size one notch so the circles sit on the line ends. Drag <strong>Category Rank</strong> from the Data pane onto <strong>Label</strong> on the circle card so each circle shows its rank.</li>
+<li>Confirm the Compute Using setting on the second pill is also <strong>Category</strong> only (duplicating usually keeps it; check the tooltip).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: five year columns, seven coloured lines with circles; Water Sports flat along rank 1 at the top, Accessories flat along rank 7 at the bottom; Footwear and Hiking cross between 2022 and 2023 and again between 2024 and 2025; Apparel drops to 6 in 2026.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> Hover the circles and compare with this table (dense rank of SUM(Line Total) within each year, computed with pandas). Water Sports is 1 and Accessories is 7 in every year.</p>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Water Sports</th>
+<th>Camping</th>
+<th>Climbing</th>
+<th>Apparel</th>
+<th>Footwear</th>
+<th>Hiking</th>
+<th>Accessories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>6</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>6</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>The 2026 Apparel drop is real but partly seasonal: 2026 has no November–December, Apparel's peak months. Say so if you show this to Tomás.</p>
+</blockquote>
+<h2 id="part-b-slope-region-20242025-8-min">Part B: Slope: Region 2024→2025 (≈8 min)</h2>
+<p>Which regions grew most from 2024 to 2025?</p>
+<ol>
+<li>New worksheet named <strong>Slope: Region 2024→2025</strong>.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Columns</strong> (discrete <strong>YEAR</strong>). Drag <strong>Order Date</strong> to <strong>Filters</strong>, choose <strong>Years</strong>, tick <strong>2024</strong> and <strong>2025</strong> only.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Rows</strong>. Change the mark type to <strong>Line</strong>. Drag <strong>Region</strong> to <strong>Color</strong>. You have five lines, each joining a 2024 point to a 2025 point.</li>
+<li>Drag <strong>Region</strong> onto <strong>Label</strong>, then drag <strong>Line Total</strong> onto <strong>Label</strong> as well. Click <strong>Label</strong> → tick <strong>Show mark labels</strong> → under <strong>Marks to Label</strong> choose <strong>Line Ends</strong>. Both ends of every line are labelled with region and value.</li>
+<li>Clean up: right-click the axis → untick <strong>Show Header</strong>; <strong>Format → Lines</strong> → set Grid Lines to None; drag the right edge of the view wider so the slopes are shallow enough to read.</li>
+<li>Optional: a tooltip-friendly growth field, so hovering a line shows the percentage:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Region Growth 2024→2025 (table calc, Compute Using: Table (across))
+(ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1))
+  / ABS(LOOKUP(ZN(SUM([Line Total])), -1))</code></pre>
+<p>Drop it on <strong>Tooltip</strong>; it shows on the 2025 end of each line.</p>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: two columns labelled 2024 and 2025; five lines; Online far above the others and climbing steeply; East climbing almost as steeply; Central and Mountain nearly flat.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> The labelled values (SUM of Line Total per Region, computed with pandas; the 2024 and 2025 columns sum to the REF year totals 10,465,846.94 and 11,815,659.61):</p>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>2024</th>
+<th>2025</th>
+<th>Growth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Online</td>
+<td>$4,538,679.80</td>
+<td>$5,393,310.76</td>
+<td>+18.83%</td>
+</tr>
+<tr>
+<td>West</td>
+<td>$1,888,763.99</td>
+<td>$1,985,814.16</td>
+<td>+5.14%</td>
+</tr>
+<tr>
+<td>East</td>
+<td>$1,760,767.17</td>
+<td>$2,103,619.50</td>
+<td>+19.47%</td>
+</tr>
+<tr>
+<td>Central</td>
+<td>$1,297,646.07</td>
+<td>$1,329,703.38</td>
+<td>+2.47%</td>
+</tr>
+<tr>
+<td>Mountain</td>
+<td>$979,989.91</td>
+<td>$1,003,211.81</td>
+<td>+2.37%</td>
+</tr>
+</tbody>
+</table>
+<p>Online (REF: channel table) and East are the growth story; Central and Mountain are flat.</p>
+</blockquote>
+<h2 id="part-c-waterfall-2025-monthly-change-12-min">Part C: Waterfall: 2025 Monthly Change (≈12 min)</h2>
+<p>How did 2025 revenue build up month by month, and which months changed most against the month before?</p>
+<p><strong>C1: contribution waterfall (each bar is a month's revenue; the running total ends at the year total).</strong></p>
+<ol>
+<li>New worksheet named <strong>Waterfall: 2025 Monthly Change</strong>.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Filters</strong> → <strong>Years</strong> → tick <strong>2025</strong> only.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Columns</strong>. Right-click → <strong>Month</strong> in the <strong>upper, discrete</strong> group (Jan … Dec).</li>
+<li>Drag <strong>Line Total</strong> to <strong>Rows</strong>. Right-click the pill → <strong>Quick Table Calculation → Running Total</strong>. Compute Using stays <strong>Table (across)</strong>.</li>
+</ol>
+<pre class="highlight"><code class="language-text">RUNNING_SUM(SUM([Line Total]))</code></pre>
+<ol start="5">
+<li>Change the mark type to <strong>Gantt Bar</strong>. Each mark is now a thin line at the running total.</li>
+<li>Create a calculated field <strong>Neg Revenue</strong> and drag it to <strong>Size</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">-SUM([Line Total])</code></pre>
+<p>The bars now hang from each month's running total down to the previous month's running total. (Gantt draws from the axis value in the direction of Size; a negative size draws back down.)</p>
+<ol start="7">
+<li><strong>Analysis → Totals → Show Row Grand Totals</strong>. A final bar appears at the right running from 0 to the year total.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Label</strong> so each bar shows its month's revenue.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C1:</strong> Hover the top of the June bar: running total <strong>$4,921,695.53</strong> (REF: 2025 YTD through 30 June). Hover December: <strong>$11,815,659.61</strong> (REF: 2025 revenue); the Grand Total bar reads the same. The monthly values (REF: <em>Monthly revenue 2024 vs 2025</em>, 2025 column) and running totals, computed with pandas:</p>
+<table>
+<thead>
+<tr>
+<th>Month</th>
+<th>Revenue</th>
+<th>Running total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jan</td>
+<td>491,865.23</td>
+<td>491,865.23</td>
+</tr>
+<tr>
+<td>Feb</td>
+<td>387,884.28</td>
+<td>879,749.51</td>
+</tr>
+<tr>
+<td>Mar</td>
+<td>661,355.77</td>
+<td>1,541,105.28</td>
+</tr>
+<tr>
+<td>Apr</td>
+<td>850,077.66</td>
+<td>2,391,182.94</td>
+</tr>
+<tr>
+<td>May</td>
+<td>1,188,574.38</td>
+<td>3,579,757.32</td>
+</tr>
+<tr>
+<td>Jun</td>
+<td>1,341,938.21</td>
+<td>4,921,695.53</td>
+</tr>
+<tr>
+<td>Jul</td>
+<td>1,590,105.83</td>
+<td>6,511,801.36</td>
+</tr>
+<tr>
+<td>Aug</td>
+<td>1,363,662.60</td>
+<td>7,875,463.96</td>
+</tr>
+<tr>
+<td>Sep</td>
+<td>949,273.22</td>
+<td>8,824,737.18</td>
+</tr>
+<tr>
+<td>Oct</td>
+<td>679,695.64</td>
+<td>9,504,432.82</td>
+</tr>
+<tr>
+<td>Nov</td>
+<td>784,688.57</td>
+<td>10,289,121.39</td>
+</tr>
+<tr>
+<td>Dec</td>
+<td>1,526,538.22</td>
+<td>11,815,659.61</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<p><strong>C2: change waterfall (each bar is the month-over-month change; ups and downs).</strong></p>
+<ol start="9">
+<li>Duplicate the sheet (right-click the tab → <strong>Duplicate</strong>) and name the copy <strong>Waterfall: 2025 MoM</strong> (this one is not required by Module 7; keep it for your own reference).</li>
+<li>Create <strong>Change</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1)</code></pre>
+<ol start="11">
+<li>Create <strong>Neg Change</strong> and replace <strong>Neg Revenue</strong> on Size with it:</li>
+</ol>
+<pre class="highlight"><code class="language-text">-[Change]</code></pre>
+<ol start="12">
+<li>Replace the running total on Rows: drag <strong>Change</strong> to Rows, right-click → <strong>Quick Table Calculation → Running Total</strong>. Tableau now has a nested table calc (running sum of a difference); check both compute along <strong>Table (across)</strong>.</li>
+<li>Create <strong>Change Sign</strong> and drag it to <strong>Color</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">IF [Change] &gt;= 0 THEN "Up" ELSE "Down" END</code></pre>
+<ol start="14">
+<li>Remove the grand total (<strong>Analysis → Totals</strong> → untick) because the sum of changes is not the year total. The January bar is empty (no previous month in the view).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: January blank; Feb dips; Mar–Jul climb five months running; Aug–Oct fall three months running; Nov recovers; Dec jumps highest of all.</em></p>
+<p>✅ <strong>Checkpoint C2:</strong> Month-over-month changes (2025 monthly revenue minus the previous month, computed from the REF monthly table): Feb <strong>−103,980.95</strong>; Mar <strong>+273,471.49</strong>; Apr <strong>+188,721.89</strong>; May <strong>+338,496.72</strong>; Jun <strong>+153,363.83</strong>; Jul <strong>+248,167.62</strong>; Aug <strong>−226,443.23</strong>; Sep <strong>−414,389.38</strong> (largest fall); Oct <strong>−269,577.58</strong>; Nov <strong>+104,992.93</strong>; Dec <strong>+741,849.65</strong> (largest rise). The running sum of changes at December is <strong>1,034,672.99</strong> = Dec revenue − Jan revenue (1,526,538.22 − 491,865.23). Four bars are coloured Down (Feb, Aug, Sep, Oct) and seven Up; January is blank.</p>
+</blockquote>
+<h2 id="part-d-pareto-products-10-min">Part D: Pareto: Products (≈10 min)</h2>
+<p>How many of the 343 products does it take to reach 80% of all-years revenue?</p>
+<ol>
+<li>New worksheet named <strong>Pareto: Products</strong>. (If your Module 5 Pareto sheet exists, you may duplicate it and skip to step 6.)</li>
+<li>Drag <strong>Product ID</strong> (from Products) to <strong>Columns</strong> and <strong>Product Name</strong> to <strong>Detail</strong> (as in Module 5: two pairs of products share a name, so Product ID gives the true 343 bars). Drag <strong>Line Total</strong> to <strong>Rows</strong>. Right-click the <strong>Product ID</strong> pill → <strong>Sort…</strong> → <strong>Sort By Field</strong>, <strong>Descending</strong>, Field <strong>Line Total</strong>, Aggregation <strong>Sum</strong>.</li>
+<li>Ctrl-drag <strong>SUM(Line Total)</strong> on Rows to duplicate it. Right-click the second pill → <strong>Quick Table Calculation → Running Total</strong>. Right-click it again → <strong>Edit Table Calculation…</strong> → tick <strong>Add Secondary Calculation</strong> → Secondary Calculation Type <strong>Percent of Total</strong>. Both compute along <strong>Table (across)</strong>.</li>
+</ol>
+<pre class="highlight"><code class="language-text">RUNNING_SUM(SUM([Line Total])) / TOTAL(SUM([Line Total]))</code></pre>
+<ol start="4">
+<li>Right-click the second pill → <strong>Dual Axis</strong>. On the Marks card set the first <strong>SUM(Line Total)</strong> card to <strong>Bar</strong> and the second to <strong>Line</strong>. Do <strong>not</strong> synchronize the axes (dollars and percent).</li>
+<li>Right-click the right axis → <strong>Edit Axis…</strong> → <strong>Fixed</strong> from 0 to 1 so the line reads as a clean 0–100%.</li>
+<li>Make the x-axis a percent of products. Create <strong>Pct of Products</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">INDEX() / SIZE()</code></pre>
+<p>Drag it to <strong>Columns</strong>, to the right of Product ID. Right-click it → make sure it is <strong>Continuous</strong> (green). Right-click → <strong>Edit Table Calculation → Specific Dimensions → Product ID</strong> (and Product Name). Now drag <strong>Product ID</strong> from Columns onto <strong>Detail</strong> on both marks cards (drop it on the All card). The axis runs 0 to 1 and there is still one mark per product.</p>
+<ol start="7">
+<li>Open the <strong>Analytics</strong> pane. Drag <strong>Reference Line</strong> onto the view and drop it on the <strong>right-hand (percent) axis</strong> → scope <strong>Entire Table</strong>, Value <strong>Constant</strong> 0.8, Label <strong>Custom</strong> "80% of revenue". Repeat for the <strong>bottom axis</strong> with Constant 0.2, label "20% of products".</li>
+<li>Hover the point where the line crosses 0.8.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: steep bars on the left falling to a long flat tail; a cumulative line that crosses the 80% reference line at roughly the middle of the x-axis, well right of the 20% line.</em></p>
+<p>✅ <strong>Checkpoint D:</strong> The cumulative line reaches 80% at the <strong>172nd</strong> product (<em>Alpine Knives &amp; Tool 890</em>, cumulative <strong>80.16%</strong>; the 171st, <em>Alpine Approach Shoe 880</em>, is at 79.94%). 172 of 343 products = <strong>50.15%</strong> of the catalogue; Pct of Products reads 0.5015 there. At the 20% reference line (69 products) the cumulative share is only <strong>50.02%</strong>. Method: pandas sort of SUM(LineTotal) per ProductID descending, cumulative sum / grand total 50,613,219.96 (REF). Compare with REF ABC classification: A (top 70%) = 130 products. Meridian does <strong>not</strong> follow 80/20. (Built on Product Name instead, the sheet has 341 bars and crosses 80% at the 171st name; the level counts by Product ID.)</p>
+</blockquote>
+<h2 id="part-e-gantt-promo-campaigns-10-min">Part E: Gantt: Promo Campaigns (≈10 min)</h2>
+<p>When did each promo code run? Priya wants the campaign windows, and the data lets you derive them: the first and last Order Date on which each code was used.</p>
+<ol>
+<li>New worksheet named <strong>Gantt: Promo Campaigns</strong>.</li>
+<li>Create two LOD fields (Module 3) so the start and end are row-level values you can use anywhere in the view:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Promo Start
+{FIXED [Promo Code] : MIN([Order Date])}</code></pre>
+<pre class="highlight"><code class="language-text">// Promo End
+{FIXED [Promo Code] : MAX([Order Date])}</code></pre>
+<ol start="3">
+<li>Create <strong>Promo Days</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">DATEDIFF('day', [Promo Start], [Promo End])</code></pre>
+<ol start="4">
+<li>Drag <strong>Promo Code</strong> to <strong>Rows</strong>. Drag <strong>Promo Code</strong> to <strong>Filters</strong> and untick <strong>Null</strong> (the roughly half of lines sold without a code).</li>
+<li>Drag <strong>Promo Start</strong> to <strong>Columns</strong>. Right-click the pill → choose <strong>Exact Date</strong> (continuous, green). The pill reads <strong>Promo Start</strong> with no date part; one mark per code.</li>
+<li>Change the mark type to <strong>Gantt Bar</strong>. Drag <strong>Promo Days</strong> to <strong>Size</strong>; because it is a row-level integer Tableau aggregates it as SUM, and since every row of a code has the same value the sum is wrong. Right-click the <strong>SUM(Promo Days)</strong> pill on Size → <strong>Measure → Minimum</strong>. The bars now span start to end in days.</li>
+<li>Drag <strong>Promo Days</strong> to <strong>Label</strong>, change its aggregation to <strong>Minimum</strong> too.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E1:</strong> All five bars are identical: start <strong>2022-01-01</strong>, end <strong>2026-10-31</strong>, <strong>1,764 days</strong> (pandas MIN/MAX of OrderDate per PromoCode). SPRING10's span is 2022-01-01 → 2026-10-31 like the others. This is correct and it is the finding for Priya: Meridian's promo codes are <strong>always-on discounts</strong>, not campaigns. (For the curious: each code accounts for about 10% of order lines in every month of the year, so there is no seasonal window either.)</p>
+</blockquote>
+<ol start="8">
+<li>Add the year grain to see the LOD version pay off. Drag <strong>Order Date</strong> to <strong>Rows</strong> to the right of Promo Code (discrete <strong>YEAR</strong>). The bars still span 2022–2026 because the FIXED LOD ignores Year. Now create <strong>Promo Start (Year)</strong> and <strong>Promo End (Year)</strong> that include the year in the FIXED declaration, and a matching DATEDIFF; swap them in:</li>
+</ol>
+<pre class="highlight"><code class="language-text">{FIXED [Promo Code], YEAR([Order Date]) : MIN([Order Date])}
+{FIXED [Promo Code], YEAR([Order Date]) : MAX([Order Date])}
+DATEDIFF('day', [Promo Start (Year)], [Promo End (Year)])</code></pre>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E2:</strong> Each code × year bar spans the full calendar year: <strong>364</strong> days for 2022, 2023 and 2025, <strong>365</strong> for 2024 (leap year), and <strong>303</strong> for 2026 (1 Jan → 31 Oct). Remove <strong>YEAR(Order Date)</strong> from Rows and restore the first three fields before you save, so Module 7 gets the simple version.</p>
+</blockquote>
+<ol start="9">
+<li>A Gantt with real variation: duplicate the sheet and name it <strong>Gantt: Store Openings</strong>. Replace Promo Code on Rows with <strong>Store Name</strong>, drag <strong>Open Date</strong> to <strong>Filters</strong> → <strong>Range of dates</strong> → from <strong>2024-01-01</strong>; put <strong>Open Date</strong> on Columns as <strong>Exact Date</strong>; on Size put a new field <strong>Days Trading</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">DATEDIFF('day', [Open Date], #2026-10-31#)</code></pre>
+<p>with aggregation <strong>Minimum</strong>.</p>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E3:</strong> Three bars (pandas: 2026-10-31 minus OpenDate): <strong>Meridian Burlington</strong> opened 2024-06-02, <strong>881</strong> days; <strong>Meridian Tampa</strong> 2024-07-19, <strong>834</strong> days; <strong>Meridian Portland</strong> 2025-06-19, <strong>499</strong> days. Portland's short bar explains its target problem in Part F.</p>
+</blockquote>
+<h2 id="part-f-bullet-store-revenue-vs-target-2025-12-min">Part F: Bullet: Store Revenue vs Target 2025 (≈12 min)</h2>
+<p>Marcus's question: for 2025, where does each store sit against its target, with 60/80/100% bands?</p>
+<ol>
+<li>New worksheet named <strong>Bullet: Store Revenue vs Target 2025</strong>.</li>
+<li>Drag <strong>Store Name</strong> to <strong>Rows</strong>. Drag <strong>Line Total</strong> to <strong>Columns</strong>. Mark type <strong>Bar</strong>.</li>
+<li>Filter to 2025 in a way that reaches <strong>both</strong> facts. In the Module 1 model, drag the Dates table's <strong>Year</strong> (the dimension both Sales and Targets relate to through Order Date and Target Date) to <strong>Filters</strong> and tick <strong>2025</strong>. If you rejoined without a Dates table, instead add two filters: <strong>Order Date → Years → 2025</strong> and <strong>Target Date → Years → 2025</strong>. Either way, check step 7's target total before trusting the chart.</li>
+<li>Drag <strong>Target Revenue</strong> (from Targets) onto <strong>Detail</strong> on the Marks card. Nothing visible changes yet; the Analytics pane can now see it.</li>
+<li>Open the <strong>Analytics</strong> pane. Drag <strong>Reference Line</strong> into the view and drop it on <strong>Cell</strong>. In the dialog: Scope <strong>Per Cell</strong>, Value <strong>SUM(Target Revenue)</strong>, Aggregation <strong>Sum</strong>, Label <strong>None</strong>, Line <strong>thick</strong>. A vertical tick appears in every row at that store's target.</li>
+<li>Drag <strong>Distribution Band</strong> from the Analytics pane and drop it on <strong>Cell</strong>. Scope <strong>Per Cell</strong>; Computation <strong>Percentages</strong> <code>60,80,100</code>; Percent of <strong>SUM(Target Revenue)</strong>; Label <strong>None</strong>; Fill <strong>Below</strong>, a grey palette. Each row now shows three shaded bands behind the bar.</li>
+<li>Create <strong>Attainment</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">SUM([Line Total]) / SUM([Target Revenue])</code></pre>
+<p>Drag it to <strong>Tooltip</strong>, format as percentage with 2 decimals, and sort Store Name <strong>descending by Attainment</strong> (right-click the Store Name pill → <strong>Sort…</strong> → Field, Descending, Attainment). Also hover any bar and read SUM(Target Revenue) in the tooltip; with the filter correct, add a quick check sheet or read the total: the 2025 target across all stores is <strong>12,578,883</strong> (REF).</p>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: forty rows, WEB far longer than the rest; every bar ends short of its target tick, inside the 80–100% band, except Portland whose bar ends in the 60% band.</em></p>
+</blockquote>
+<p><strong>Alternative with Show Me:</strong> on a blank sheet Ctrl-click <strong>Store Name</strong>, <strong>Line Total</strong> and <strong>Target Revenue</strong> in the Data pane, open <strong>Show Me</strong>, choose <strong>bullet graph</strong>. If Tableau draws the target as the bar and revenue as the tick, right-click the axis → <strong>Swap Reference Line Fields</strong>. You still need the year filter and the attainment sort.</p>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> Attainment (pandas: SUM(LineTotal) / SUM(TargetRevenue) per StoreID, 2025 only). Total: $11,815,659.61 / $12,578,883 = <strong>93.93%</strong> (REF). <strong>No store reaches 100%</strong>; 39 stores sit in the 80–100% band and 1 below 80%.</p>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Store</th>
+<th>2025 revenue</th>
+<th>2025 target</th>
+<th>Attainment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Meridian Salt Lake City</td>
+<td>$167,482.23</td>
+<td>$171,723</td>
+<td><strong>97.53%</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Meridian Minneapolis</td>
+<td>$171,196.04</td>
+<td>$176,423</td>
+<td><strong>97.04%</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Meridian San Diego</td>
+<td>$152,174.91</td>
+<td>$157,014</td>
+<td><strong>96.92%</strong></td>
+</tr>
+<tr>
+<td>…</td>
+<td>meridianoutfitters.com (WEB)</td>
+<td>$5,393,310.76</td>
+<td>$5,586,732</td>
+<td>96.54%</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Meridian Tampa</td>
+<td>$197,521.51</td>
+<td>$222,198</td>
+<td><strong>88.89%</strong></td>
+</tr>
+<tr>
+<td>39</td>
+<td>Meridian Boston</td>
+<td>$174,364.10</td>
+<td>$199,742</td>
+<td><strong>87.29%</strong></td>
+</tr>
+<tr>
+<td>40</td>
+<td>Meridian Portland</td>
+<td>$100,981.11</td>
+<td>$186,416</td>
+<td><strong>54.17%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Portland opened 19 June 2025 but carries a full-year target (Part E3), so Marcus should read 54% as a target-setting problem, not a store problem.</p>
+</blockquote>
+<h2 id="part-g-calendar-2025-daily-revenue-8-min">Part G: Calendar: 2025 Daily Revenue (≈8 min)</h2>
+<p>What does a year of daily revenue look like on a calendar?</p>
+<ol>
+<li>New worksheet named <strong>Calendar: 2025 Daily Revenue</strong>.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Filters</strong> → <strong>Years</strong> → <strong>2025</strong>.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Columns</strong>. Right-click → <strong>More → Weekday</strong> (discrete). Headers Sunday … Saturday.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Rows</strong>. Right-click → <strong>Month</strong> (upper, discrete). Drag <strong>Order Date</strong> to <strong>Rows</strong> again, to the right → <strong>More → Week Number</strong> (discrete).</li>
+<li>Change the mark type to <strong>Square</strong>. Drag <strong>Line Total</strong> to <strong>Color</strong>. Drag <strong>Order Date</strong> to <strong>Label</strong> → right-click → <strong>More → Day</strong> (discrete).</li>
+<li>Right-click the <strong>WEEK(Order Date)</strong> header → untick <strong>Show Header</strong>. Click <strong>Color</strong> → <strong>Edit Colors…</strong> → choose a single-hue sequential palette (for example Blue or Orange, not Orange-Blue Diverging). Use <strong>Standard</strong> fit and drag the view so the cells are roughly square.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: twelve month blocks, each a 7-column mini calendar with day numbers; the Saturday and Sunday columns darker in every month; the darkest cell on 7 December.</em></p>
+<p>✅ <strong>Checkpoint G:</strong> Hover the darkest cell: <strong>Sunday 7 December 2025, $91,067.30</strong> (pandas: SUM(LineTotal) per OrderDate in 2025, max). Next: Sat 6 Dec $78,783.22; Sat 13 Dec $75,595.37. Palest: Tue 25 Feb $5,775.02. All 365 days have sales. Weekday totals for 2025: Sat <strong>$2,041,492.95</strong> and Sun <strong>$2,070,230.74</strong> against Mon $1,494,696.07, the weekend lift the data dictionary promises.</p>
+</blockquote>
+<h2 id="part-h-kpi-tiles-10-min">Part H: KPI Tiles (≈10 min)</h2>
+<p>Three headline numbers for Dana with YoY arrows: revenue, orders and margin %, 2025 against 2024.</p>
+<ol>
+<li>New worksheet named <strong>KPI Tiles</strong>. Leave Rows and Columns empty; set the mark type to <strong>Text</strong>.</li>
+<li>Create the calculations below (<strong>Analysis → Create Calculated Field…</strong>, one each):</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Revenue CY
+SUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)</code></pre>
+<pre class="highlight"><code class="language-text">// Revenue PY
+SUM(IF YEAR([Order Date]) = 2024 THEN [Line Total] END)</code></pre>
+<pre class="highlight"><code class="language-text">// Revenue YoY
+[Revenue CY] / [Revenue PY] - 1</code></pre>
+<pre class="highlight"><code class="language-text">// Revenue Arrow
+IF [Revenue YoY] &gt;= 0 THEN UNICHAR(9650) ELSE UNICHAR(9660) END</code></pre>
+<pre class="highlight"><code class="language-text">// Revenue Sign
+IF [Revenue YoY] &gt;= 0 THEN "Up" ELSE "Down" END</code></pre>
+<ol start="3">
+<li>Drag <strong>Revenue CY</strong>, <strong>Revenue YoY</strong> and <strong>Revenue Arrow</strong> to <strong>Label</strong>. Drag <strong>Revenue Sign</strong> to <strong>Color</strong>. Click <strong>Label → ...</strong> (the text editor) and arrange: <code>Revenue 2025</code> on line 1, <code>&lt;AGG(Revenue CY)&gt;</code> large on line 2, <code>&lt;AGG(Revenue Arrow)&gt; &lt;AGG(Revenue YoY)&gt; vs 2024</code> on line 3. Format Revenue CY as currency with 0 decimals and Revenue YoY as percentage with 2 decimals (right-click the field in the Data pane → <strong>Default Properties → Number Format</strong>).</li>
+<li>Click <strong>Color → Edit Colors…</strong>: Up = green or blue, Down = orange or red. The whole tile text takes the color; if you prefer only the arrow coloured, keep the arrow on its own sheet and use the two-sheet trick from the Module 7 dashboard, which is acceptable here.</li>
+<li>Duplicate the sheet twice and name the copies <strong>KPI Tiles - Orders</strong> and <strong>KPI Tiles - Margin</strong>. Replace the five calculations with the Orders and Margin versions:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Orders CY
+COUNTD(IF YEAR([Order Date]) = 2025 THEN [Order ID] END)
+// Orders PY
+COUNTD(IF YEAR([Order Date]) = 2024 THEN [Order ID] END)
+// Orders YoY
+[Orders CY] / [Orders PY] - 1</code></pre>
+<pre class="highlight"><code class="language-text">// Margin % CY
+(SUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)
+
+ - SUM(IF YEAR([Order Date]) = 2025 THEN [Line Cost] END))
+ / SUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)
+// Margin % PY: same with 2024
+// Margin Change (percentage POINTS, a difference not a ratio)
+[Margin % CY] - [Margin % PY]</code></pre>
+<p>For the arrow and sign fields, copy the Revenue versions and swap in <code>[Orders YoY]</code> and <code>[Margin Change]</code>.</p>
+<ol start="6">
+<li>Optional dashboard: <strong>Dashboard → New Dashboard</strong>, drop the three tiles in a horizontal container. Module 7 will add a parameter action to them.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint H:</strong> (REF: <em>Revenue by year</em> 2024 and 2025 rows)</p>
+<table>
+<thead>
+<tr>
+<th>Tile</th>
+<th>2025</th>
+<th>2024</th>
+<th>Change</th>
+<th>Arrow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue</td>
+<td>$11,815,659.61</td>
+<td>$10,465,846.94</td>
+<td><strong>+12.90%</strong></td>
+<td>▲</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td>25,485</td>
+<td>22,860</td>
+<td><strong>+11.48%</strong></td>
+<td>▲</td>
+</tr>
+<tr>
+<td>Margin %</td>
+<td>46.09%</td>
+<td>46.01%</td>
+<td><strong>+0.07 pts</strong> (46.0855 − 46.0128 = 0.0727; shows as 0.08 if you subtract the rounded figures)</td>
+<td>▲</td>
+</tr>
+</tbody>
+</table>
+<p>All three arrows point up. Method: pandas SUM(LineTotal), COUNTD(OrderID) and (SUM(LineTotal) − SUM(LineCost)) / SUM(LineTotal) per year.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L2-M06.twbx</code> (<strong>File → Save As</strong>, type <em>Tableau Packaged Workbook</em>). Check the eight required sheet names.</li>
+<li>What you built: eight advanced charts from ordinary marks: a rank table calc with a reversed dual axis (bump), two-period lines (slope), Gantt bars on a running sum (waterfall), a nested table calc on a dual axis with reference lines (Pareto), DATEDIFF-sized Gantt bars from FIXED LODs (Gantt), reference line plus distribution band from a second fact (bullet), date-part squares (calendar) and UNICHAR arrows coloured by sign (KPI tiles).</li>
+<li>Findings for the stakeholders: Water Sports and Accessories never move (Tomás); Online and East grew ~19% while Central and Mountain were flat (Dana); September was 2025's biggest monthly fall and December its biggest rise (Lena); half the catalogue is needed to reach 80% of revenue (Tomás); promo codes are always-on, not campaigns (Priya); no store hit its 2025 target and Portland's 54% is a target-setting artefact (Marcus).</li>
+<li>What's next: Module 7 opens this file and makes these sheets interactive with sets, set actions, parameter actions and dynamic zone visibility.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Donut: Channel Share.</strong> New sheet. Type <code>MIN(0)</code> into Rows twice (double-click the Rows shelf to type). Right-click the second → <strong>Dual Axis</strong>; right-click an axis → <strong>Synchronize Axis</strong>; hide both headers. First marks card: <strong>Pie</strong>, <strong>Channel</strong> on Color, <strong>SUM(Line Total)</strong> on Angle, Size large. Second marks card: <strong>Pie</strong>, remove Color, set its color to white, Size smaller, <strong>Line Total</strong> on Label. — <em>Answer:</em> Online = <strong>43.24%</strong> of all-years revenue ($21,886,208.83 of $50,613,219.96, REF), Store = 56.76%. Be ready to say why this is a trick: MIN(0) invents an axis so two pies can be stacked; the inner pie is just a cover.</li>
+<li><strong>Lollipop: Subcategories.</strong> New sheet. <strong>Subcategory</strong> on Rows, sorted descending by SUM(Line Total). <strong>Line Total</strong> on Columns twice; second → <strong>Dual Axis</strong> → <strong>Synchronize Axis</strong>. First card <strong>Bar</strong> with Size at the minimum; second card <strong>Circle</strong>. — <em>Answer:</em> 35 lollipops; top three Kayaks <strong>$4,903,817.80</strong>, Dry Bags $4,387,992.34, PFDs $3,799,266.50; bottom three Sunglasses $557,167.23, Headlamps $500,403.16, Water Bottles <strong>$487,114.91</strong> (pandas SUM(LineTotal) per Subcategory).</li>
+<li><strong>Trellis: Category Trends (2 × 4).</strong> Create <strong>Trellis Col</strong> = <code>(INDEX() - 1) % 4</code> and <strong>Trellis Row</strong> = <code>INT((INDEX() - 1) / 4)</code>; right-click each → <strong>Convert to Discrete</strong>. Trellis Col on Columns, Trellis Row on Rows; <strong>Edit Table Calculation</strong> on both → <strong>Specific Dimensions</strong> → tick <strong>Category</strong> only. Then <strong>MONTH(Order Date)</strong> (continuous) to Columns, <strong>SUM(Line Total)</strong> to Rows, <strong>Category</strong> to Detail and to Label (Line Ends), mark type Line. Hide the Col/Row headers. — <em>Answer:</em> a grid of 7 panels in 2 rows of 4 (the eighth cell empty), categories in alphabetical order: row 0 = Accessories, Apparel, Camping, Climbing; row 1 = Footwear, Hiking, Water Sports. Every panel shows a summer peak; Water Sports' line is roughly four times taller than Camping's until you set <strong>Edit Axis → Independent axis ranges for each row or column</strong>.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bump chart shows ranks 1–35 or a single rank of 1</td>
+<td>Compute Using addresses Year (or Table across) instead of Category</td>
+<td>Edit Table Calculation → Specific Dimensions → tick Category only, on both rank pills</td>
+</tr>
+<tr>
+<td>Rank 1 is at the bottom</td>
+<td>Axis not reversed, or only one of the two dual axes reversed</td>
+<td>Edit Axis → Scale → Reversed on both axes, then Synchronize</td>
+</tr>
+<tr>
+<td>Waterfall bars all point the wrong way or float above the running total</td>
+<td>Size is the positive revenue/change</td>
+<td>Size must be <code>-SUM([Line Total])</code> or <code>-[Change]</code></td>
+</tr>
+<tr>
+<td>Waterfall grand total bar is tiny</td>
+<td>Grand total computed with a table calc that has no previous value in a different way, or Size not negative</td>
+<td>Check Size is negative; the total's running sum equals its own sum so it spans 0 to the year total</td>
+</tr>
+<tr>
+<td>Pareto line ends at a value far above 100% or runs flat</td>
+<td>Secondary calculation missing, or Compute Using changed when Product ID moved to Detail</td>
+<td>Edit Table Calculation → Add Secondary Calculation → Percent of Total; set both to Compute Using Product ID</td>
+</tr>
+<tr>
+<td>Gantt bars are hair-thin or span the whole screen</td>
+<td>Size in the wrong units (months) or aggregated as SUM of the LOD</td>
+<td>Use DATEDIFF('day', …) and set the Size aggregation to Minimum</td>
+</tr>
+<tr>
+<td>Bullet graph target tick is the same for every store</td>
+<td>Reference line scope is Entire Table or Per Pane</td>
+<td>Edit the reference line → Scope <strong>Per Cell</strong></td>
+</tr>
+<tr>
+<td>Bullet graph attainment near 25% for every store</td>
+<td>Year filter reached Sales but not Targets</td>
+<td>Filter on the Dates table Year, or add a second filter on Target Date; confirm total target = 12,578,883</td>
+</tr>
+<tr>
+<td>KPI tile shows a box instead of ▲</td>
+<td>Font without the glyph (rare), or UNICHAR typed as a string "9650"</td>
+<td>Use <code>UNICHAR(9650)</code> with no quotes; switch the font to Tableau Book or Arial</td>
+</tr>
+<tr>
+<td>Calendar has a 53rd week row or days in the wrong column</td>
+<td>Week start day differs</td>
+<td>Right-click the data source → Date Properties → Week Start = Sunday; cosmetic only</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (also in <code>snippets/charts.txt</code>):</p>
+<pre class="highlight"><code class="language-text">// Part A: Bump
+Category Rank            = RANK_DENSE(SUM([Line Total]))
+                           Compute Using: Specific Dimensions → Category only
+
+// Part B: Slope (optional tooltip)
+Region Growth 2024→2025  = (ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1))
+                             / ABS(LOOKUP(ZN(SUM([Line Total])), -1))      Table (across)
+
+// Part C: Waterfall
+Running Total (quick TC) = RUNNING_SUM(SUM([Line Total]))                   Table (across)
+Neg Revenue              = -SUM([Line Total])
+Change                   = ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1)
+Neg Change               = -[Change]
+Change Sign              = IF [Change] &gt;= 0 THEN "Up" ELSE "Down" END
+
+// Part D: Pareto
+Cumulative % (quick TC)  = RUNNING_SUM(SUM([Line Total])) / TOTAL(SUM([Line Total]))
+Pct of Products          = INDEX() / SIZE()                                  Compute Using: Product ID (Product Name on Detail)
+Reference lines          = Constant 0.8 (percent axis), Constant 0.2 (Pct of Products axis)
+
+// Part E: Gantt
+Promo Start              = {FIXED [Promo Code] : MIN([Order Date])}
+Promo End                = {FIXED [Promo Code] : MAX([Order Date])}
+Promo Days               = DATEDIFF('day', [Promo Start], [Promo End])      Size, aggregation MIN
+Promo Start (Year)       = {FIXED [Promo Code], YEAR([Order Date]) : MIN([Order Date])}
+Promo End (Year)         = {FIXED [Promo Code], YEAR([Order Date]) : MAX([Order Date])}
+Days Trading             = DATEDIFF('day', [Open Date], #2026-10-31#)
+
+// Part F: Bullet
+Attainment               = SUM([Line Total]) / SUM([Target Revenue])
+Reference line           = Per Cell, SUM(Target Revenue)
+Distribution band        = Per Cell, Percentages 60,80,100 of SUM(Target Revenue)
+
+// Part G: Calendar — no calcs; WEEKDAY on Columns, MONTH + WEEK on Rows, DAY on Label
+
+// Part H: KPI tiles
+Revenue CY               = SUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)
+Revenue PY               = SUM(IF YEAR([Order Date]) = 2024 THEN [Line Total] END)
+Revenue YoY              = [Revenue CY] / [Revenue PY] - 1
+Revenue Arrow            = IF [Revenue YoY] &gt;= 0 THEN UNICHAR(9650) ELSE UNICHAR(9660) END
+Revenue Sign             = IF [Revenue YoY] &gt;= 0 THEN "Up" ELSE "Down" END
+Orders CY / PY           = COUNTD(IF YEAR([Order Date]) = 2025 / 2024 THEN [Order ID] END)
+Orders YoY               = [Orders CY] / [Orders PY] - 1
+Margin % CY              = (SUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)
+
+                            - SUM(IF YEAR([Order Date]) = 2025 THEN [Line Cost] END))
+                            / SUM(IF YEAR([Order Date]) = 2025 THEN [Line Total] END)
+Margin Change            = [Margin % CY] - [Margin % PY]
+
+// Stretch
+Donut                    = MIN(0) on Rows twice, Dual Axis, Pie + Pie
+Lollipop                 = SUM([Line Total]) on Columns twice, Dual Axis, Bar + Circle
+Trellis Col              = (INDEX() - 1) % 4          Discrete, Compute Using: Category
+Trellis Row              = INT((INDEX() - 1) / 4)     Discrete, Compute Using: Category</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Water Sports rank 1 and Accessories rank 7 every year; Footwear/Hiking 5/6 in 2022 and 2025, 6/5 in 2023–2024; 2026: Hiking 4, Footwear 5, Apparel 6</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Online 4,538,679.80 → 5,393,310.76 (+18.83%); East 1,760,767.17 → 2,103,619.50 (+19.47%); West +5.14%; Central +2.47%; Mountain +2.37%</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Running total June = $4,921,695.53; December and Grand Total = $11,815,659.61</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Largest fall Sep −414,389.38; largest rise Dec +741,849.65; running sum of changes at Dec = 1,034,672.99; 4 Down months (Feb, Aug, Sep, Oct)</td>
+</tr>
+<tr>
+<td>D</td>
+<td>172 of 343 products (50.15%) reach 80% (80.16% at Alpine Knives &amp; Tool 890); top 20% of products = 50.02% of revenue</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>All five codes 2022-01-01 → 2026-10-31, 1,764 days</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Per code × year: 364 / 364 / 365 / 364 / 303 days</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Burlington 881 d, Tampa 834 d, Portland 499 d (to 2026-10-31)</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Total 93.93%; top: Salt Lake City 97.53%, Minneapolis 97.04%, San Diego 96.92%; bottom: Tampa 88.89%, Boston 87.29%, Portland 54.17%; none ≥ 100%</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Sun 7 Dec 2025 = $91,067.30 (highest); Tue 25 Feb 2025 = $5,775.02 (lowest)</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Revenue ▲ 12.90%; Orders ▲ 11.48% (25,485 vs 22,860); Margin % ▲ 0.07 pts (46.09% vs 46.01%)</td>
+</tr>
+<tr>
+<td>Stretch</td>
+<td>Online 43.24%; Kayaks $4,903,817.80 top subcategory, Water Bottles $487,114.91 bottom; 7 panels in a 2 × 4 grid</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-05-advanced-table-calcs/index.html">← L2 · 05 Advanced table calculations</a><a class="pn next" href="../module-07-sets-dynamic-interactivity/index.html">L2 · 07 Sets, groups and dynamic interactivity →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

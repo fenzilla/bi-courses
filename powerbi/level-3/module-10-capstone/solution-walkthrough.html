@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solution walkthrough: Level 3 capstone — Meridian Enterprise Analytics Platform · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li class="current"><a href="index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 10</a> / Solution walkthrough</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="project-brief.html">Project brief</a><a href="rubric.html">Rubric</a><a href="solution-walkthrough.html" class="on">Solution walkthrough</a><a href="practice-exam.html">Practice exam</a><a href="module-10-capstone-slides.pptx" download>Slides ⬇</a></nav><h1 id="capstone-solution-walkthrough-meridian-enterprise-analytics-platform">Capstone solution walkthrough: Meridian Enterprise Analytics Platform</h1>
+<p><strong>Course:</strong> Power BI · Level 3 · Module 10 (capstone)<br />
+<strong>Audience:</strong> instructors, graders and panel reviewers; students only after submission<br />
+<strong>Reference build:</strong> <code>Meridian-L3-Capstone/</code> as described below (one good answer, not the only one)</p>
+<p>Twelve parts: (1) the reference architecture, (2) the storage-mode decisions, (3) the model, (4) measures and patterns with expected values, (5) RLS/OLS test matrix, (6) BPA expectations, (7) refresh design, (8) cost sketch, (9) panel review model answers, (10) reports, automation and governance expectations, (11) the reference runbook, (12) the 30-minute grading walkthrough mapped to <code>rubric.md</code>.</p>
+<p><strong>Where the numbers come from.</strong> Values marked <em>REF</em> are quoted from <code>shared-data/REFERENCE_NUMBERS.md</code> (grand totals, Level 2 facts, Level 3 facts, regional managers, and the appendices, including the Level 2 capstone appendix). Values marked <em>computed</em> were produced with pandas over the CSVs or SQLite over <code>shared-data/data/database/meridian.db</code>, with the same conventions (Revenue = SUM(LineTotal), Cost = SUM(LineCost), customers = distinct CustomerID, cohort month = month of first OrderDate, months since = whole calendar months, ABC on all-years revenue with 70/90 cut-offs on cumulative share, currency = daily rate on OrderDate). The Module 4 script <code>powerbi/level-3/module-04-advanced-dax-patterns/snippets/expected_values.py</code> reproduces the cohort, ABC, currency and hierarchy numbers; the capstone-specific ones (web sessions by month, partition sizes, the Denver P&amp;L) are also listed in the <em>Level 3 capstone</em> appendix of REFERENCE_NUMBERS.</p>
+<p>We cannot run Fabric, Desktop or Tabular Editor in this repository, so this walkthrough quotes no measured timings or CU readings; where a grader needs a measurement it says what evidence to look for and what order of magnitude is plausible.</p>
+<hr />
+<h2 id="part-1-the-reference-architecture">Part 1: The reference architecture</h2>
+<h3 id="11-narrative">1.1 Narrative</h3>
+<p>Meridian's problem is not a missing report; it is thirty reports on four disagreeing models in personal workspaces. The platform answers that with one path for data and one model for truth.</p>
+<p>Data lands once. The source extracts (the Level 1–3 CSVs today; the ERP, e-commerce platform and web analytics tool in real life) are copied into the <strong>bronze</strong> area of a Fabric lakehouse as files, untouched. A Dataflow Gen2 and a notebook clean them into <strong>silver</strong> Delta tables: typed, deduplicated (the 18 duplicate rows in <code>products_export_raw</code>), conformed keys. A second notebook builds <strong>gold</strong>: the star schema as Delta tables (<code>fact_sales</code>, <code>fact_returns</code>, <code>fact_targets</code>, <code>fact_inventory</code>, <code>fact_web_sessions</code>, <code>dim_product</code>, <code>dim_store</code>, <code>dim_customer</code>, <code>dim_employee</code>, <code>dim_date</code>, <code>dim_device_channel</code>, <code>dim_exchange_rate</code>, <code>dim_security</code>). Gold is the only layer anything downstream reads.</p>
+<p>One certified semantic model sits on gold. It is <strong>composite</strong>: the core star is Import for speed and full DAX; <code>WebSessions</code> (300,000 rows, growing fastest) is DirectQuery against the lakehouse SQL analytics endpoint, with an Import aggregation table at Date × Device × Channel grain that answers almost every web question in memory; the dimensions shared between the two sides are Dual. Sales refreshes incrementally. Security lives in the model: dynamic RLS on <code>Stores</code> from the security table, OLS hiding customer emails from regional managers. The model carries descriptions, synonyms and verified answers so Copilot answers from the same definitions Lena signed off.</p>
+<p>Everything that reads the model is thin: an executive report with a live connection, a paginated store P&amp;L that is subscribed to store managers, Copilot, and whatever Excel or self-service reports people build on it. Three workspaces (Dev, Test, Prod) on one F SKU, moved by a deployment pipeline with rules. The whole thing is in Git as PBIP/TMDL, notebooks, an <code>.rdl</code>, scripts and documents. A nightly pipeline refreshes, exports, scans and shouts when it fails.</p>
+<h3 id="12-diagram-mermaid">1.2 Diagram (Mermaid)</h3>
+<div class="mermaid">flowchart LR
+  subgraph SRC[Sources]
+    CSV[CSV extracts&lt;br/&gt;L1 / L2 / L3]
+    DB[(SQL Server Express&lt;br/&gt;dbo.WebSessions, Module 1)]
+  end
+  subgraph LH[Fabric lakehouse: Meridian Analytics Prod]
+    B[Bronze&lt;br/&gt;raw files]
+    S[Silver&lt;br/&gt;typed Delta tables]
+    G[Gold&lt;br/&gt;fact_* dim_* Delta]
+    SQL[SQL analytics endpoint]
+    B --&gt;|Dataflow Gen2 + notebook| S --&gt;|notebook| G --&gt; SQL
+  end
+  CSV --&gt;|pipeline copy| B
+  DB -.-&gt;|fallback: DirectQuery via gateway| WS
+  subgraph SM[Certified semantic model: composite]
+    IMP[Import: Sales incremental,&lt;br/&gt;Returns, Targets, Inventory, dims]
+    AGG[Import: WebSessions_Agg&lt;br/&gt;11,858 rows]
+    WS[DirectQuery: WebSessions&lt;br/&gt;300,000 rows]
+    DUAL[Dual: Dates, Device, Channel]
+    RLS[RLS Region Manager / Executive&lt;br/&gt;OLS Customers.Email]
+  end
+  G --&gt;|refresh 02:30| IMP
+  G --&gt;|refresh 02:30| AGG
+  SQL --&gt; WS
+  subgraph CONS[Consumers]
+    EXEC[Thin executive report]
+    PNL[Paginated Store P&amp;L&lt;br/&gt;subscriptions 07:00 on the 1st]
+    COP[Copilot]
+    XLS[Excel / self-service]
+  end
+  SM --&gt; EXEC &amp; PNL &amp; COP &amp; XLS
+  subgraph OPS[Operations]
+    GIT[Git: PBIP/TMDL, .rdl, notebooks, scripts]
+    PIPE[Deployment pipeline Dev → Test → Prod]
+    NIGHT[Nightly pipeline / GitHub Action:&lt;br/&gt;refresh → export → scan → alert]
+  end
+  GIT --&gt; PIPE --&gt; SM
+  NIGHT --&gt; SM</div>
+<p>An acceptable text description names the same boxes and arrows. The grader checks that the diagram matches the build (A2): a student whose model has an aggregation table but whose diagram does not is at Proficient, not Exemplary.</p>
+<h3 id="13-workspaces-and-roles">1.3 Workspaces and roles</h3>
+<table>
+<thead>
+<tr>
+<th>Workspace</th>
+<th>Holds</th>
+<th>Admin</th>
+<th>Member</th>
+<th>Contributor</th>
+<th>Viewer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meridian Analytics (Dev)</td>
+<td>Lakehouse (dev copy or shortcut), model, scratch reports, notebooks</td>
+<td>Sam</td>
+<td>BI developers</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Meridian Analytics (Test)</td>
+<td>Model and reports deployed by pipeline</td>
+<td>Sam</td>
+<td>Pipeline service principal</td>
+<td>Lena (UAT)</td>
+<td>Marcus, Priya</td>
+</tr>
+<tr>
+<td>Meridian Analytics (Prod)</td>
+<td>Lakehouse, certified model, thin report, paginated report</td>
+<td>Sam</td>
+<td>Pipeline service principal only</td>
+<td>—</td>
+<td>App audience: all managers</td>
+</tr>
+</tbody>
+</table>
+<p>Members and above bypass RLS when they open the model directly; that is why Prod has no human Members and consumers reach reports through an app.</p>
+<h2 id="part-2-storage-mode-decisions-and-why">Part 2: Storage-mode decisions and why</h2>
+<h3 id="21-options-table-the-reference-answer-to-brief-section-212">2.1 Options table (the reference answer to brief section 2.1.2)</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Freshness</th>
+<th>Model size</th>
+<th>DAX / feature fit</th>
+<th>Performance</th>
+<th>Cost / licence</th>
+<th>Operational risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. All Import</td>
+<td>Nightly (web sessions too)</td>
+<td>~+25 MB for 300k sessions today; grows ~15k rows/month</td>
+<td>Everything works</td>
+<td>Fastest for every query</td>
+<td>Any F SKU; Pro per author</td>
+<td>Session-level questions need a refresh; model grows without bound; refresh time grows</td>
+</tr>
+<tr>
+<td>B. Import star + DirectQuery WebSessions, no aggregation</td>
+<td>Web live, star nightly</td>
+<td>Smallest</td>
+<td>Some DAX restricted on the DQ table</td>
+<td>Every web visual hits the SQL endpoint: seconds, and CU per query</td>
+<td>Endpoint CU on every web query</td>
+<td>Endpoint outage blanks the Web page; query load unpredictable</td>
+</tr>
+<tr>
+<td><strong>C. Import star + DQ WebSessions + Import aggregation (chosen)</strong></td>
+<td>Web live at session grain, in-memory at day grain</td>
+<td>Star + 11,858-row agg</td>
+<td>Full DAX on the star; web measures written on the detail table</td>
+<td>Aggregation hits in milliseconds; misses only for SessionID-level questions</td>
+<td>Same as A plus occasional endpoint queries</td>
+<td>Aggregation must refresh before the star; one more thing to explain</td>
+</tr>
+<tr>
+<td>D. Direct Lake on gold</td>
+<td>Minutes (reframe after each gold write)</td>
+<td>None in the model; memory on demand</td>
+<td>No calculated columns/tables; calc groups fine; falls back to DQ on guardrails</td>
+<td>Warm: Import-like; cold: first query pays column load; fallback: DQ speed</td>
+<td>Needs an F SKU (any size); memory guardrail per SKU (F2–F8 3 GB)</td>
+<td>Fallback is silent unless monitored; TMDL authoring is web-only or via Tabular Editor; less mature tooling for incremental refresh (not needed)</td>
+</tr>
+<tr>
+<td>E. DirectQuery everything</td>
+<td>Live</td>
+<td>Smallest</td>
+<td>Many restrictions; calc groups and time intelligence slow</td>
+<td>Slowest</td>
+<td>Endpoint CU on every query</td>
+<td>Capacity throttling on a busy Monday</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision (two sentences):</strong> C keeps the full DAX feature set Lena's and Tomás's patterns need (calculation groups, cohort and ABC iterators, PATH columns) on the Import star while giving Priya session-level freshness without importing a table that doubles every two years. D is the natural next step once the gold layer is stable and the team is comfortable monitoring Direct Lake fallback; the reference build publishes a Direct Lake model on gold as a documented experiment, not as the certified model.</p>
+<p>A student who chooses D as the certified model is <strong>not</strong> wrong: grade A1 on the quality of the comparison and whether the build matches. Common weak answers: picking A "because it is simplest" with no growth figure; picking D without mentioning fallback or the guardrails; filling cells with ticks.</p>
+<h3 id="22-per-table-storage-modes">2.2 Per-table storage modes</h3>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Mode</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales (169,502), Returns, Targets, Inventory</td>
+<td>Import</td>
+<td>Full DAX, fast, small; Sales incremental</td>
+</tr>
+<tr>
+<td>Products, Stores, Customers, Employees, Category, ExchangeRates, Security Region Access</td>
+<td>Import</td>
+<td>Dimensions; Security Region Access must be Import for <code>USERPRINCIPALNAME()</code> filters to evaluate in memory</td>
+</tr>
+<tr>
+<td>Dates, Device, Channel</td>
+<td><strong>Dual</strong></td>
+<td>Shared between the Import star and the DQ WebSessions; Dual lets the engine use them in memory for Import/aggregation queries and push them to the source for DQ queries, so the relationship to WebSessions is regular, not limited</td>
+</tr>
+<tr>
+<td>WebSessions (300,000)</td>
+<td>DirectQuery</td>
+<td>Session grain on demand; grows fastest</td>
+</tr>
+<tr>
+<td>WebSessions_Agg (11,858)</td>
+<td>Import, hidden</td>
+<td>Registered under Manage aggregations: Sessions = Count rows, Converted = Sum, Revenue = Sum, GroupBy on SessionDate/Device/Channel</td>
+</tr>
+</tbody>
+</table>
+<p>Expected DAX Studio evidence (Module 1 Part B): with <em>Server Timings</em> on, a query for Sessions by Device shows a single Storage Engine (VertiPaq) event against <code>WebSessions_Agg</code> and the <em>Aggregation hit</em> flag; a query for <code>COUNTROWS ( WebSessions )</code> filtered to one <code>SessionID</code> shows a DirectQuery event with the SQL text. Both screenshots or the exported trace satisfy B2.</p>
+<h2 id="part-3-the-model">Part 3: The model</h2>
+<h3 id="31-tables-the-certified-model-modelmeridian-l3-capstonesemanticmodel">3.1 Tables (the certified model, <code>model/Meridian-L3-Capstone.SemanticModel</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Rows</th>
+<th>Mode</th>
+<th>Source (gold / fallback)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td>169,502</td>
+<td>Import, incremental</td>
+<td><code>fact_sales</code> / dataflow <code>Sales</code></td>
+<td>RangeStart/RangeEnd on OrderDate; hidden keys</td>
+</tr>
+<tr>
+<td>Returns</td>
+<td>12,937</td>
+<td>Import</td>
+<td><code>fact_returns</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Targets</td>
+<td>16,800</td>
+<td>Import</td>
+<td><code>fact_targets</code></td>
+<td>Through <code>Category</code> bridge</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>147,320</td>
+<td>Import</td>
+<td><code>fact_inventory</code></td>
+<td>Semi-additive</td>
+</tr>
+<tr>
+<td>WebSessions</td>
+<td>300,000</td>
+<td>DirectQuery</td>
+<td>SQL endpoint <code>fact_web_sessions</code> / SQL Server <code>dbo.WebSessions</code> (Module 1; ODBC is Import-only)</td>
+<td><code>SessionDate</code> column = date of SessionStart, added in gold (fallback: in M, must fold)</td>
+</tr>
+<tr>
+<td>WebSessions_Agg</td>
+<td>11,858</td>
+<td>Import, hidden</td>
+<td>Group By in gold (<code>agg_web_sessions_daily</code>) or M</td>
+<td>669 days × 3 devices × 6 channels minus empty cells</td>
+</tr>
+<tr>
+<td>Products / Stores / Customers / Employees</td>
+<td>343 / 40 / 24,000 / 255</td>
+<td>Import</td>
+<td><code>dim_*</code></td>
+<td>Employees carries <code>Path</code>, <code>Level1</code>–<code>Level5</code> columns</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>7</td>
+<td>Import</td>
+<td>DAX <code>DISTINCT ( Products[Category] )</code> or <code>dim_category</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Dates</td>
+<td>1,826</td>
+<td><strong>Dual</strong></td>
+<td><code>dim_date</code> (2022-01-01 → 2026-12-31)</td>
+<td>Marked as date table; FY starts 1 Oct</td>
+</tr>
+<tr>
+<td>Device / Channel</td>
+<td>3 / 6</td>
+<td><strong>Dual</strong></td>
+<td><code>dim_device_channel</code></td>
+<td></td>
+</tr>
+<tr>
+<td>ExchangeRates</td>
+<td>8,825</td>
+<td>Import</td>
+<td><code>dim_exchange_rate</code></td>
+<td>RateDate, ToCurrency, Rate</td>
+</tr>
+<tr>
+<td>Currency</td>
+<td>4</td>
+<td>Import</td>
+<td>DAX <code>DATATABLE</code> (USD, EUR, GBP, CAD)</td>
+<td>Disconnected selector</td>
+</tr>
+<tr>
+<td>Security Region Access</td>
+<td>7</td>
+<td>Import, hidden</td>
+<td><code>dim_security</code></td>
+<td>Email, Region (Level 2 Module 10 name)</td>
+</tr>
+<tr>
+<td><code>_Measures</code></td>
+<td>0</td>
+<td>—</td>
+<td></td>
+<td>Measure home, display folders by stakeholder</td>
+</tr>
+<tr>
+<td>Time Calculations</td>
+<td>5 items</td>
+<td>Calculation group</td>
+<td></td>
+<td>Current, PY, YoY %, YTD, Rolling 12M</td>
+</tr>
+<tr>
+<td>ABC Class (optional)</td>
+<td>3</td>
+<td>Import</td>
+<td>DAX</td>
+<td>Disconnected A/B/C for the dynamic pattern</td>
+</tr>
+</tbody>
+</table>
+<p>Relationships: as in the Level 2 capstone (all many-to-one, single direction, Targets via Category, Sales[ShipDate] inactive) plus <code>WebSessions[SessionDate] → Dates[Date]</code>, <code>WebSessions[Device] → Device[Device]</code>, <code>WebSessions[Channel] → Channel[Channel]</code>, <code>WebSessions[CustomerID] → Customers[CustomerID]</code> (regular; 58% blank), and the same three for <code>WebSessions_Agg</code>. <code>ExchangeRates[RateDate] → Dates[Date]</code> is active (one rate per currency per day, so the measure filters ToCurrency). Bidirectional count: 0.</p>
+<h3 id="32-direct-lake-experiment-optional-documented">3.2 Direct Lake experiment (optional, documented)</h3>
+<p>A second model <code>Meridian-Gold-DirectLake</code> created from the lakehouse with the same gold tables, the same measures pasted from TMDL, no calculated columns (the Employees <code>Path</code> columns and <code>Category</code> are materialised in gold instead). The student records: first-query (cold) vs second-query (warm) time for Total Revenue by Year; whether <code>Sessions</code> falls back to DirectQuery (it should not at 300k rows on any SKU); the <em>Direct Lake behavior</em> setting (Automatic / Direct Lake only / DirectQuery only) and what "Direct Lake only" does when a guardrail is hit (query fails instead of silently slowing). This is worth a paragraph in A1 and a bonus remark in F2; it earns no separate points.</p>
+<h2 id="part-4-measures-and-patterns-with-expected-values">Part 4: Measures and patterns with expected values</h2>
+<p>All Level 1–2 measures carry over with their Level 2 capstone values (Net Revenue <strong>$47,785,084.45</strong>, Attainment % To Date 2026 <strong>94.03%</strong>, Units On Hand <strong>134,219</strong>, Average Order Value <strong>$465.64</strong>, Online Revenue % <strong>43.24%</strong>, FY2026 <strong>$12,961,664.15</strong>, Rolling 12M at Oct 2026 <strong>$13,068,366.99</strong>, Like-for-like YoY 2026 <strong>13.18%</strong>; all REF). The Level 3 additions:</p>
+<h3 id="41-web-module-1-written-on-the-detail-table">4.1 Web (Module 1), written on the detail table</h3>
+<pre class="highlight"><code class="language-dax">Sessions = COUNTROWS ( WebSessions )
+Conversions = SUM ( WebSessions[Converted] )
+Conversion Rate = DIVIDE ( [Conversions], [Sessions] )
+Web Revenue Attributed = SUM ( WebSessions[RevenueAttributed] )
+Revenue per Session = DIVIDE ( [Web Revenue Attributed], [Sessions] )
+Identified Sessions = CALCULATE ( [Sessions], NOT ISBLANK ( WebSessions[CustomerID] ) )</code></pre>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Context</th>
+<th>Expected</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sessions</td>
+<td>none</td>
+<td><strong>300,000</strong></td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Sessions by Device</td>
+<td>Desktop / Mobile / Tablet</td>
+<td>105,078 / <strong>174,078</strong> / 20,844</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Conversion Rate</td>
+<td>none; Mobile; Social</td>
+<td><strong>6.38%</strong>; 6.45%; 6.57%</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Web Revenue Attributed</td>
+<td>none</td>
+<td><strong>$4,042,829.24</strong></td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Identified Sessions</td>
+<td>none</td>
+<td>126,000 (42.0%)</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Sessions by month</td>
+<td>Jun 2025 / Dec 2025 / Jul 2026 / Oct 2026</td>
+<td>17,894 / 18,391 / 18,448 / 12,143</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Sessions by year</td>
+<td>2025 / 2026</td>
+<td>167,749 / 132,251</td>
+<td>computed</td>
+</tr>
+</tbody>
+</table>
+<p>All of these must hit the aggregation. A Sessions-by-month visual is the quickest B2 check: 22 bars, instant.</p>
+<h3 id="42-calculation-group-time-calculations">4.2 Calculation group <em>Time Calculations</em></h3>
+<p>Same five items as Level 2 (<code>SELECTEDMEASURE</code>, <code>SAMEPERIODLASTYEAR</code>, <code>DIVIDE</code>, <code>DATESYTD</code>, <code>DATESINPERIOD -12 MONTH</code>); YoY % format string <code>"0.0%"</code>. Matrix with Year on rows, items on columns, Total Revenue: 2026 → PY <strong>$11,815,659.61</strong>, YoY <strong>−9.0%</strong>; 2025 → YoY <strong>12.9%</strong> (REF). Applied to Sessions with Year = 2026: PY 167,749; YoY −21.2% (computed; ten months vs twelve, which the presenter should point out).</p>
+<h3 id="43-cohort-retention-module-4-part-a">4.3 Cohort retention (Module 4 Part A)</h3>
+<pre class="highlight"><code class="language-dax">-- Calculated column on Customers (Import) or materialised in gold
+First Order Month =
+VAR f = CALCULATE ( MIN ( Sales[OrderDate] ) )
+RETURN IF ( ISBLANK ( f ), BLANK (), DATE ( YEAR ( f ), MONTH ( f ), 1 ) )
+
+Active Customers = DISTINCTCOUNT ( Sales[CustomerID] )
+
+Cohort Customers =
+VAR _since = SELECTEDVALUE ( 'Months Since'[Months Since] )
+RETURN
+    CALCULATE (
+        [Active Customers],
+        REMOVEFILTERS ( Dates ),
+        FILTER (
+            VALUES ( Sales[OrderDate] ),
+            DATEDIFF ( RELATED ( Customers[First Order Month] ), Sales[OrderDate], MONTH ) = _since
+        )
+    )
+
+Retention % = DIVIDE ( [Cohort Customers], CALCULATE ( [Cohort Customers], 'Months Since'[Months Since] = 0 ) )</code></pre>
+<p>(The Module 4 lab's exact DAX varies; grade on the values.)</p>
+<table>
+<thead>
+<tr>
+<th>Cohort (First Order Month)</th>
+<th>Months since 0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>6</th>
+<th>12</th>
+<th>24</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024-01</td>
+<td><strong>164</strong></td>
+<td>9 (5.49%)</td>
+<td>11 (6.71%)</td>
+<td><strong>15 (9.15%)</strong></td>
+<td>17 (10.37%)</td>
+<td>7 (4.27%)</td>
+<td>6 (3.66%)</td>
+</tr>
+</tbody>
+</table>
+<p>Cohort sizes 2024 Jan→Dec (<em>computed</em>): 164 · 184 · 212 · 238 · 297 · 310 · 304 · 242 · 191 · 180 · 198 · 333. 58 cohort months in total; largest 2022-07 (1,194). Customers whose first order was in 2025: <strong>1,892</strong> (REF). Common error: counting order lines instead of distinct customers (month 0 then exceeds the cohort size).</p>
+<h3 id="44-abc-classification-module-4-part-b">4.4 ABC classification (Module 4 Part B)</h3>
+<p>Static calculated column on Products (cumulative share of all-years revenue, A ≤ 70%, B ≤ 90%, else C) <strong>and</strong> a dynamic measure that recomputes the class in the current filter context. Expected:</p>
+<table>
+<thead>
+<tr>
+<th>Context</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All products, all years (static = dynamic)</td>
+<td><strong>130</strong></td>
+<td><strong>96</strong></td>
+<td><strong>117</strong></td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Revenue by class</td>
+<td>$35,418,868.13</td>
+<td>$10,066,782.20</td>
+<td>$5,127,569.63</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Boundary products</td>
+<td>last A: 1210 Classic Base Layer 510 (rank 130, 69.98%)</td>
+<td>last B: 1293 Granite Winter Boot 720 (rank 226, 89.87%)</td>
+<td></td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Water Sports only (dynamic)</td>
+<td>24</td>
+<td>12</td>
+<td>13</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>2025 only (dynamic)</td>
+<td>130</td>
+<td>97</td>
+<td>116</td>
+<td>computed</td>
+</tr>
+</tbody>
+</table>
+<p>If the static column and the dynamic measure disagree with no filter applied, the dynamic measure usually uses <code>&lt;</code> instead of <code>&lt;=</code> at the boundary, or ranks ties with <code>RANKX ... SKIP</code>.</p>
+<h3 id="45-currency-selector-module-4-part-e">4.5 Currency selector (Module 4 Part E)</h3>
+<pre class="highlight"><code class="language-dax">Revenue (Selected Currency) =
+VAR _cur = SELECTEDVALUE ( Currency[Currency], "USD" )
+RETURN
+    IF (
+        _cur = "USD",
+        [Total Revenue],
+        SUMX (
+            VALUES ( Dates[Date] ),
+            [Total Revenue]
+
+                * CALCULATE ( SELECTEDVALUE ( ExchangeRates[Rate] ), ExchangeRates[ToCurrency] = _cur )
+        )
+    )</code></pre>
+<table>
+<thead>
+<tr>
+<th>Currency</th>
+<th>2025 revenue</th>
+<th>Method</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USD</td>
+<td>11,815,659.61</td>
+<td></td>
+<td>REF</td>
+</tr>
+<tr>
+<td><strong>EUR</strong></td>
+<td><strong>11,309,440.71</strong></td>
+<td>daily rate on OrderDate (365 days, 0 missing)</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>EUR</td>
+<td>11,276,473.83</td>
+<td>2025 average rate 0.954367 × USD total (accepted at Proficient if labelled)</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>GBP</td>
+<td>10,097,207.28</td>
+<td>daily</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>CAD</td>
+<td>15,101,308.74</td>
+<td>daily</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>EUR, all years</td>
+<td>48,240,285.27</td>
+<td>daily</td>
+<td>computed</td>
+</tr>
+</tbody>
+</table>
+<p>A result between the daily and average figures usually means the rate was looked up on ShipDate, or the iterator ran over <code>Sales</code> rows with <code>RELATED</code> through an inactive relationship.</p>
+<h3 id="46-parent-child-hierarchy-module-4-part-f">4.6 Parent-child hierarchy (Module 4 Part F)</h3>
+<p>Columns on Employees: <code>Path = PATH ( Employees[EmployeeID], Employees[ManagerID] )</code>, <code>Level1..Level5 = LOOKUPVALUE ( Employees[FullName], Employees[EmployeeID], PATHITEM ( Employees[Path], n, TEXT ) )</code>, <code>Depth = PATHLENGTH ( Employees[Path] )</code>; hierarchy <em>Org</em> with the five levels and a <code>Hide Ragged</code> measure pattern (<code>ISINSCOPE</code> + <code>Depth</code>). Revenue rolls up through <code>Stores[ManagerEmployeeID]</code>/<code>Employees[StoreID]</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Depth</th>
+<th>Revenue (subtree)</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0001 Dana Whitfield</td>
+<td>1</td>
+<td>$50,613,219.96</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>E0002 Marcus Oyelaran</td>
+<td>2</td>
+<td>$50,613,219.96</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>E0003 Catherine King (West)</td>
+<td>3</td>
+<td><strong>$9,223,765.26</strong></td>
+<td>REF</td>
+</tr>
+<tr>
+<td>E0007 Benjamin Garcia (Online)</td>
+<td>3</td>
+<td>$21,886,208.83</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>E0008 Heidi Lee (Store Manager)</td>
+<td>4</td>
+<td>$772,687.47</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Depth distribution</td>
+<td>1 / 2 / 3 / 4 / 5</td>
+<td>1 / 1 / 5 / 40 / 208</td>
+<td>computed</td>
+</tr>
+</tbody>
+</table>
+<p>Example path for E0008: <code>E0001|E0002|E0003|E0008</code>; maximum depth 5 (REF: 255 employees, 5 regional managers, 39 store managers).</p>
+<h3 id="47-paginated-pl-dataset-dax-query-behind-the-rdl">4.7 Paginated P&amp;L dataset (DAX query behind the <code>.rdl</code>)</h3>
+<pre class="highlight"><code class="language-dax">DEFINE
+    VAR _store = @Store
+    VAR _month = @Month   // 'Dates'[YearMonth]
+EVALUATE
+SUMMARIZECOLUMNS (
+    Category[Category],
+    TREATAS ( { _store }, Stores[StoreID] ),
+    TREATAS ( { _month }, Dates[YearMonth] ),
+    "Revenue", [Total Revenue],
+    "Cost", [Total Cost],
+    "Margin", [Gross Margin],
+    "Target", [Target Revenue],
+    "Attainment", [Attainment %]
+)</code></pre>
+<p>Expected for <strong>Meridian Denver (S013)</strong> (<em>computed</em>):</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Category</th>
+<th>Revenue</th>
+<th>Cost</th>
+<th>Margin</th>
+<th>Target</th>
+<th>Attainment %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025 (all months)</td>
+<td>Water Sports</td>
+<td>76,887.48</td>
+<td>41,083.78</td>
+<td>35,803.70</td>
+<td>89,633.00</td>
+<td>85.78</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>Camping</td>
+<td>29,448.70</td>
+<td>15,824.72</td>
+<td>13,623.98</td>
+<td>32,256.00</td>
+<td>91.30</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>Climbing</td>
+<td>19,318.56</td>
+<td>10,777.82</td>
+<td>8,540.74</td>
+<td>20,258.00</td>
+<td>95.36</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>Apparel</td>
+<td>16,798.68</td>
+<td>8,897.00</td>
+<td>7,901.68</td>
+<td>17,732.00</td>
+<td>94.74</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>Hiking</td>
+<td>14,842.62</td>
+<td>8,087.26</td>
+<td>6,755.36</td>
+<td>16,241.00</td>
+<td>91.39</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>Footwear</td>
+<td>14,733.57</td>
+<td>8,045.98</td>
+<td>6,687.59</td>
+<td>14,714.00</td>
+<td><strong>100.13</strong></td>
+</tr>
+<tr>
+<td>2025</td>
+<td>Accessories</td>
+<td>10,697.26</td>
+<td>5,870.15</td>
+<td>4,827.11</td>
+<td>11,089.00</td>
+<td>96.47</td>
+</tr>
+<tr>
+<td><strong>2025 total</strong></td>
+<td></td>
+<td><strong>182,726.87</strong> (REF)</td>
+<td>98,586.71</td>
+<td>84,140.16</td>
+<td>201,923.00</td>
+<td><strong>90.49</strong></td>
+</tr>
+<tr>
+<td>Oct 2026 total</td>
+<td></td>
+<td>10,069.36</td>
+<td>5,571.68</td>
+<td>4,497.68</td>
+<td>10,707.00</td>
+<td>94.04</td>
+</tr>
+</tbody>
+</table>
+<p>With Module 6's bands (green ≥ 95%, amber 85–95%, red &lt; 85%) Denver 2025 shows three green cells (Footwear, Accessories, Climbing), four amber (Apparel, Hiking, Camping, Water Sports) and no red; only Footwear is actually over target. A total that reads $182,726.87 with a target of $2,423,076 means the Month parameter was not applied to Targets (all 12 months × 12 is a common slip when the parameter filters Sales through <code>OrderDate</code> but Targets through nothing).</p>
+<h2 id="part-5-security-rls-and-ols">Part 5: Security: RLS and OLS</h2>
+<h3 id="51-roles-tmdl-definitionroles">5.1 Roles (TMDL, <code>definition/roles/</code>)</h3>
+<pre class="highlight"><code class="language-tmdl">role 'Region Manager'
+    modelPermission: read
+
+    tablePermission Stores =
+            VAR userRegions =
+                CALCULATETABLE ( VALUES ( 'Security Region Access'[Region] ), 'Security Region Access'[Email] = USERPRINCIPALNAME () )
+            RETURN
+                Stores[Region] IN userRegions
+
+    tablePermission Customers
+
+        columnPermission Email = none
+
+role Executive
+    modelPermission: read
+
+    tablePermission Stores =
+            CALCULATE ( COUNTROWS ( 'Security Region Access' ), 'Security Region Access'[Email] = USERPRINCIPALNAME (), 'Security Region Access'[Region] = "All" ) &gt; 0</code></pre>
+<p>The role and table names are the Level 2 Module 10 names used throughout Level 3 (<em>Region Manager</em>, <em>Store Manager</em>, <em>Executive</em>; <code>Security Region Access</code>); a student who kept the starter's names has them already. OLS is set in Tabular Editor (select the column → Object Level Security → role → None); Desktop cannot author it but honours it.</p>
+<p><strong>WebSessions and RLS.</strong> <code>Stores</code> does not relate to <code>WebSessions</code>, so the Stores filter never reaches web data, and a filter such as <code>WebSessions[Channel] &lt;&gt; ""</code> only looks like security. The honest options are (a) secure WebSessions by the Online region only: <code>tablePermission WebSessions = "Online" IN userRegions || "All" IN userRegions</code>, so only Benjamin Garcia and executives see web data, or (b) leave web data unsecured and document that it is company-level marketing data with no store attribution. Either is Exemplary if documented; silence is Proficient (C1 = 4).</p>
+<h3 id="52-test-matrix-testsrls-ols-matrixmd-service-dataset-security-test-as-role-or-desktop-view-as">5.2 Test matrix (<code>tests/rls-ols-matrix.md</code>; Service: dataset → Security → test as role, or Desktop View as)</h3>
+<table>
+<thead>
+<tr>
+<th>Email (View as)</th>
+<th>Role</th>
+<th>Total Revenue</th>
+<th>Net Revenue</th>
+<th>Sessions (option a)</th>
+<th>Customers[Email] visible?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>catherine.king@meridianoutfitters.example</td>
+<td>Region Manager (West)</td>
+<td>$9,223,765.26</td>
+<td>$8,701,545.47</td>
+<td>blank</td>
+<td><strong>No</strong> (visual error)</td>
+</tr>
+<tr>
+<td>kari.anderson@meridianoutfitters.example</td>
+<td>Region Manager (Mountain)</td>
+<td>$4,652,022.13</td>
+<td>$4,403,965.18</td>
+<td>blank</td>
+<td>No</td>
+</tr>
+<tr>
+<td>stacie.ross@meridianoutfitters.example</td>
+<td>Region Manager (Central)</td>
+<td>$6,130,369.16</td>
+<td>$5,783,434.91</td>
+<td>blank</td>
+<td>No</td>
+</tr>
+<tr>
+<td>luis.brown@meridianoutfitters.example</td>
+<td>Region Manager (East)</td>
+<td>$8,720,854.58</td>
+<td>$8,237,753.21</td>
+<td>blank</td>
+<td>No</td>
+</tr>
+<tr>
+<td>benjamin.garcia@meridianoutfitters.example</td>
+<td>Region Manager (Online)</td>
+<td>$21,886,208.83</td>
+<td>$20,658,385.68</td>
+<td>300,000</td>
+<td>No</td>
+</tr>
+<tr>
+<td>marcus.oyelaran@meridianoutfitters.example</td>
+<td>Executive</td>
+<td>$50,613,219.96</td>
+<td>$47,785,084.45</td>
+<td>300,000</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>dana.whitfield@meridianoutfitters.example</td>
+<td>Executive</td>
+<td>$50,613,219.96</td>
+<td>$47,785,084.45</td>
+<td>300,000</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>nobody@meridianoutfitters.example</td>
+<td>either</td>
+<td>blank</td>
+<td>blank</td>
+<td>blank</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Revenue and regions REF; Net Revenue by region REF (Level 2 capstone appendix). With option (b) the Sessions column reads 300,000 for everyone in a role.</p>
+<p>The OLS evidence is a visual (table with <code>Customers[Email]</code>) on a scratch page: for Catherine it shows "This visual can't be displayed" style error text referencing a field she has no access to; for Marcus it renders. A student who puts OLS on the Executive role too has misread the brief (C1 = 2).</p>
+<h3 id="53-documented-limitations-a3c1">5.3 Documented limitations (A3/C1)</h3>
+<p>Workspace Admins, Members and Contributors bypass RLS and OLS when they open the model; Prod therefore has no human Members and consumers use the app. Subscriptions run under the subscribing user's identity for Power BI reports, so Marcus's full-company PDF is correct and a store manager's would be filtered; a subscription <em>created by</em> Marcus <em>for</em> a manager carries Marcus's identity unless the manager creates it themselves, which the runbook explains. The aggregation table is hidden and inherits the WebSessions permission. Export to Excel from a visual respects RLS; "Analyze in Excel" does too; a copy of the pbix does not, which is the incident Sam described.</p>
+<h2 id="part-6-bpa-expectations">Part 6: BPA expectations</h2>
+<p>Rule sets: Microsoft's <code>BPARules-PowerBI.json</code> (loaded in Tabular Editor 2 via <strong>Tools → Manage BPA Rules → Add rules from URL</strong>) plus <code>powerbi/level-3/module-05-external-tools/snippets/bpa_rules_meridian.json</code>. After the Module 5 fixes and the capstone additions, the expected result is <strong>0 errors</strong>. Warnings a student may legitimately leave, each with a one-line note in <code>tests/bpa-report.txt</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Rule (typical text)</th>
+<th>Why it fires</th>
+<th>Accepted justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reduce usage of calculated columns</td>
+<td><code>Customers[First Order Month]</code>, <code>Products[ABC Class]</code>, <code>Employees[Path]</code>/<code>Level1–5</code>/<code>Depth</code></td>
+<td>Module 4 patterns; materialising them in gold is the follow-up (Direct Lake needs it anyway)</td>
+</tr>
+<tr>
+<td>Avoid bi-directional relationships</td>
+<td>should not fire</td>
+<td>If it does, the student has one; fix it (B-area deduction)</td>
+</tr>
+<tr>
+<td>Relationship columns should be of integer data type</td>
+<td><code>CustomerID</code> (text <code>C######</code>), <code>StoreID</code>, <code>OrderLineID</code></td>
+<td>Source keys are text; surrogate integer keys are a gold-layer change, noted</td>
+</tr>
+<tr>
+<td>Large tables should be partitioned</td>
+<td>Sales</td>
+<td>Already incremental; rule may not detect policy partitions</td>
+</tr>
+<tr>
+<td>Hide foreign keys</td>
+<td>all facts</td>
+<td>must be fixed, not justified (Error in the Meridian set)</td>
+</tr>
+<tr>
+<td>Provide format string / Add descriptions</td>
+<td>must be fixed</td>
+<td>Errors in the Meridian set</td>
+</tr>
+<tr>
+<td>Use the DIVIDE function</td>
+<td>any <code>/</code></td>
+<td>fix</td>
+</tr>
+<tr>
+<td>Avoid using the IFERROR function / Filter column values with proper syntax</td>
+<td>fix</td>
+<td></td>
+</tr>
+<tr>
+<td>Objects should not start or end with a space; Measures should not be direct references to other measures</td>
+<td>fix or justify</td>
+<td></td>
+</tr>
+<tr>
+<td>Unused columns/tables (Measure Killer)</td>
+<td><code>WebSessions_Agg</code> columns, <code>Security Region Access</code></td>
+<td>Agg columns are used by the engine; Security is read by roles</td>
+</tr>
+</tbody>
+</table>
+<p>Descriptions: Tabular Editor → run <code>set_descriptions_and_formats.csx</code> first, then refine. Check with the BPA rule <em>Add descriptions to visible measures/tables/columns</em>; also eyeball the five verified answers' measures, whose descriptions Copilot reads verbatim: a description like "Sum of LineTotal" is Proficient; "Gross revenue before refunds: Quantity × UnitPrice × (1 − Discount), summed over order lines. Use Net Revenue for revenue after refunds." is Exemplary.</p>
+<p>Copilot prep (Module 9): synonyms on <code>Total Revenue</code> (sales, turnover, income), <code>Net Revenue</code> (revenue after returns), <code>Attainment % To Date</code> (vs target, target achievement), <code>Units On Hand</code> (stock, inventory), <code>Online Revenue %</code> (web share, e-commerce share), <code>Stores[Region]</code>, <code>Products[Category]</code>, <code>Dates[FiscalYear]</code>, <code>Sessions</code>, <code>Conversion Rate</code>. Verified answers: the five Monday numbers with their unfiltered values. Evidence: TMDL diff of <code>definition/cultures/en-US.tmdl</code> (linguistic metadata) or screenshots of the <em>Prep data for AI</em> pane.</p>
+<h2 id="part-7-refresh-design">Part 7: Refresh design</h2>
+<h3 id="71-partitions-on-sales-policy-archive-5-years-refresh-1-month-detect-data-changes-on-shipdate-optional">7.1 Partitions on Sales (policy archive 5 years, refresh 1 month, <em>detect data changes</em> on ShipDate optional)</h3>
+<p>Power BI generates partitions relative to the refresh date: whole years for complete past years, quarters for complete quarters of the current year, months for the current quarter. For a refresh run in <strong>November 2026</strong> the expected list over XMLA (<em>computed</em> row counts):</p>
+<table>
+<thead>
+<tr>
+<th>Partition</th>
+<th>Rows</th>
+<th>Refreshed nightly?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2021</td>
+<td>0</td>
+<td>No (archive; data starts 2022)</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>27,933</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>31,924</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>35,749</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>39,694</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2026Q1 / 2026Q2 / 2026Q3</td>
+<td>7,078 / 11,385 / 12,538</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2026Q410 (October)</td>
+<td><strong>3,201</strong></td>
+<td>No (complete month before the refresh window)</td>
+</tr>
+<tr>
+<td>2026Q411 (November)</td>
+<td>0</td>
+<td><strong>Yes</strong> (refresh window; data ends 31 Oct 2026, so it stays empty until the generator is extended)</td>
+</tr>
+</tbody>
+</table>
+<p>Names follow Power BI's Year / YearQn / YearQnMM scheme (year <code>2022</code>, quarter <code>2026Q1</code>, month = quarter plus two-digit month, <code>2026Q410</code>), the same scheme Modules 3 and 7 quote. If the grader runs the refresh in a different month the names shift; the check is that yearly, quarterly and monthly partitions exist and their sums equal 169,502. With <em>detect data changes</em> on ShipDate, Power BI adds a hidden <code>max(ShipDate)</code> query per partition in the window; because WEB orders ship up to seven days after the order date, a November refresh with a 1-month window would miss late-October shipments if the business cared about ShipDate; the architecture document should either widen the window to 2 months or state that OrderDate is the grain of truth. A student who says this unprompted is at Exemplary on A4.</p>
+<p>Folding evidence: in Power Query, right-click the filter step <code>OrderDate &gt;= RangeStart and OrderDate &lt; RangeEnd</code> → <strong>View Native Query</strong> shows the <code>WHERE</code> clause (SQL endpoint: T-SQL; SQLite ODBC: the ODBC driver folds basic comparisons; if the option is greyed out the student has a non-folding step before the filter, typically a type change on a text date).</p>
+<h3 id="72-schedule-prod">7.2 Schedule (Prod)</h3>
+<table>
+<thead>
+<tr>
+<th>Time (local)</th>
+<th>Step</th>
+<th>Runs as</th>
+<th>Duration (expected)</th>
+<th>Fails first when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01:30</td>
+<td>Pipeline copy: extracts → bronze</td>
+<td>Pipeline</td>
+<td>minutes</td>
+<td>Source share unavailable</td>
+</tr>
+<tr>
+<td>01:45</td>
+<td>Dataflow Gen2 → silver; notebook → gold (incl. <code>agg_web_sessions_daily</code>)</td>
+<td>Pipeline</td>
+<td>5–10 min on F2/F4</td>
+<td>Schema drift (a new column in a CSV)</td>
+</tr>
+<tr>
+<td>02:30</td>
+<td>Semantic model refresh (enhanced refresh API, <code>type: full</code> on the policy, <code>applyRefreshPolicy: true</code>): aggregation and dimensions first by dependency, Sales window partition, no WebSessions refresh (DQ)</td>
+<td>Service principal</td>
+<td>2–5 min</td>
+<td>Credential expiry; capacity throttling; a partition query that stopped folding</td>
+</tr>
+<tr>
+<td>03:00</td>
+<td><code>export.ps1</code>: executive report → PDF to the share</td>
+<td>Service principal</td>
+<td>1–2 min</td>
+<td>Report-level change broke a visual</td>
+</tr>
+<tr>
+<td>03:15</td>
+<td><code>scan.ps1</code>: scanner API → <code>inventory.csv</code></td>
+<td>Service principal (admin API enabled for SPs)</td>
+<td>1 min</td>
+<td>Tenant setting switched off</td>
+</tr>
+<tr>
+<td>07:00 on the 1st</td>
+<td>Paginated subscriptions</td>
+<td>Subscriber</td>
+<td></td>
+<td>Refresh at 02:30 failed → <strong>stale PDF goes out</strong> unless the pipeline's on-failure branch disables the subscription or emails first</td>
+</tr>
+<tr>
+<td>Any failure</td>
+<td>Teams/email notification with the run URL</td>
+<td>Pipeline</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Latency a user sees: Import tables and the aggregation are as of 02:30; WebSessions session-level visuals are as of the last gold write (also 02:30 in this design; Direct Lake or a more frequent gold refresh would shorten it). State these in A4.</p>
+<h3 id="73-failure-handling">7.3 Failure handling</h3>
+<p>The nightly pipeline has three branches: on success nothing; on refresh failure, post the refresh's <code>serviceExceptionJson</code> to the channel, do <strong>not</strong> run the export, and if the date is the 1st, pause the subscriptions (Power BI REST: there is no public "pause subscription" call, so the reference build emails the subscribers a "numbers delayed" message and the runbook tells the on-call person to re-trigger <code>refresh.ps1</code> and then send the subscription manually via <strong>Subscribe → Run now</strong>); on export failure, retry once after five minutes. Enhanced refresh with <code>retryCount: 2</code> handles transient endpoint errors; <code>commitMode: transactional</code> guarantees users never see a half-refreshed model.</p>
+<h2 id="part-8-cost-sketch">Part 8: Cost sketch</h2>
+<p>Prices move; the method is what is graded. The reference uses US list prices as published on the Fabric and Power BI pricing pages at the time of writing (students state their own price date). Rounded figures used below: Fabric pay-as-you-go about <strong>$0.18 per CU-hour</strong>, reserved (1-year) about 41% less; <strong>Pro $14</strong> per user per month; <strong>PPU $24</strong>; a month taken as 730 hours. Verify against the current pricing page before quoting them to a finance committee.</p>
+<table>
+<thead>
+<tr>
+<th>SKU</th>
+<th>CU</th>
+<th>PAYG per month (≈ CU × 730 × $0.18)</th>
+<th>Reserved per month (≈ −41%)</th>
+<th>Direct Lake / model memory guardrail</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F2</td>
+<td>2</td>
+<td>≈ $263</td>
+<td>≈ $155</td>
+<td>3 GB</td>
+<td>Smallest; Copilot available from F2 since 2025 (verify); viewers still need Pro</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>4</td>
+<td>≈ $526</td>
+<td>≈ $310</td>
+<td>3 GB</td>
+<td>Reference choice for year one</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>8</td>
+<td>≈ $1,051</td>
+<td>≈ $620</td>
+<td>3 GB</td>
+<td></td>
+</tr>
+<tr>
+<td>F16</td>
+<td>16</td>
+<td>≈ $2,102</td>
+<td>≈ $1,240</td>
+<td>5 GB</td>
+<td></td>
+</tr>
+<tr>
+<td>F32</td>
+<td>32</td>
+<td>≈ $4,205</td>
+<td>≈ $2,480</td>
+<td>10 GB</td>
+<td></td>
+</tr>
+<tr>
+<td>F64</td>
+<td>64</td>
+<td>≈ $8,410</td>
+<td>≈ $4,960</td>
+<td>25 GB</td>
+<td><strong>Viewers need no Pro licence</strong> at F64 and above</td>
+</tr>
+</tbody>
+</table>
+<p>Sizing logic for Meridian:</p>
+<ol>
+<li><strong>Workloads on the capacity:</strong> nightly pipeline + Dataflow Gen2 + two notebooks (background, smoothed over 24 h); one Import refresh of ~550k fact rows (background); interactive queries from ~60 users on a Monday morning, nearly all answered from memory; DirectQuery misses against the SQL endpoint for session-level questions (interactive, rare); paginated rendering on the 1st; Copilot (interactive, bursty). Nothing here is heavy: the model is well under 100 MB and the 3 GB guardrail is irrelevant for years.</li>
+<li><strong>Start at F2 or F4, measure, then decide.</strong> The Capacity Metrics app shows utilisation and throttling; sustained interactive utilisation above ~70% or any <em>interactive delay</em> throttling means move up one SKU. The reference picks <strong>F4 reserved (≈ $310/month)</strong> for headroom on Monday mornings and Copilot, with F2 as the honest minimum.</li>
+<li><strong>Licences:</strong> authors (2 BI developers, Sam, Lena for UAT) need Pro: 4 × $14 = $56/month. Viewers: 39 store managers + 5 regional managers + 2 executives + ~10 analysts ≈ 56 × $14 = <strong>$784/month</strong> below F64. Total year-one ≈ $310 + $56 + $784 ≈ <strong>$1,150/month</strong> reserved, or ≈ $1,370 PAYG.</li>
+<li><strong>The F64 question:</strong> F64 reserved ≈ $4,960 vs F4 reserved ≈ $310: the extra ≈ $4,650/month buys free viewing, which pays off only above ≈ 4,650 / 14 ≈ <strong>330 viewers</strong> (PAYG: (8,410 − 526) / 14 ≈ 560). Meridian has ~56. Do not buy F64 for licences; buy it if Copilot usage, Fabric workloads or a 10× growth in web data demand it.</li>
+<li><strong>What changes the answer:</strong> rolling the platform out to all 255 employees (≈ $3,570/month in Pro, still under the F64 break-even); heavy notebook workloads; Direct Lake for everything with many concurrent cold queries; a second domain (Finance) sharing the capacity.</li>
+</ol>
+<p>A5 Exemplary requires this shape: arithmetic, a price date, licence counts and the F64 break-even. "F64 because that is what enterprises use" is Developing.</p>
+<h2 id="part-9-panel-review-model-answers">Part 9: Panel review: model answers</h2>
+<p>Reviewers use the scorecard at the end of <code>rubric.md</code>. What a 3/3 answer sounds like:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>A 3/3 answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Cost and when the SKU changes</td>
+<td>"About $1,150 a month reserved on F4 with 60 Pro users, priced on [date]. F4 → F8 when the Capacity Metrics app shows interactive utilisation over 70% for a week or any throttling; F64 only above roughly 330 viewers."</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pro licences</td>
+<td>"Four authors and about 56 viewers; viewers drop to zero at F64, which is not worth it for us."</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Who sees another region</td>
+<td>"Nobody through the app: RLS on Stores filters every fact, tested for eight users, matrix in <code>tests/</code>. A workspace Member would bypass it, so Prod has no human Members; the pipeline service principal is the only Member."</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The secret</td>
+<td>"In Key Vault (or GitHub repository secrets), referenced by name from the scripts; expires in 12 months; the runbook's refresh-fails scenario starts with 'check the expiry'; I would set a calendar reminder at 11 months."</td>
+</tr>
+<tr>
+<td>5</td>
+<td>06:45 refresh failure on the 1st</td>
+<td>"The 07:00 subscription would send yesterday's numbers. The pipeline's failure branch emails the subscribers first; the on-call person re-runs <code>refresh.ps1</code>, then <strong>Run now</strong> on the subscription. Better: move the subscription to 08:00 and gate it; I have not built the gate."</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SQL endpoint down</td>
+<td>"Everything on the Import star and the aggregation keeps working; only session-level web visuals (SessionID drill) error. Direct Lake would have been fully down."</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Why not Direct Lake</td>
+<td>"Calculation groups work, but PATH columns, the ABC column and the cohort column are calculated columns, which Direct Lake does not allow; moving them into gold is the follow-up. Measured: cold first query ~N s vs warm ~M ms on the experiment model."</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Slowest query</td>
+<td>"The cohort matrix: an iterator over customers and dates, around N ms in DAX Studio; acceptable because it is one visual on one page used monthly, and it is Import."</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Changing Net Revenue</td>
+<td>"Edit TMDL in Dev on a branch, PR with the expected-values diff, merge, pipeline Dev → Test (Lena checks <code>tests/expected-values.md</code>), deploy to Prod. Roll back by redeploying the previous Git commit through the pipeline."</td>
+</tr>
+<tr>
+<td>10</td>
+<td>What the next person would not understand</td>
+<td>Any honest specific answer: "why Targets goes through Category", "the aggregation refresh order", "the ragged-hierarchy hiding measure".</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-10-reports-automation-and-governance-what-to-expect">Part 10: Reports, automation and governance: what to expect</h2>
+<p><strong>Thin report.</strong> <code>reports/Meridian-Exec.pbip</code> opens with <em>Live connection to the Power BI semantic model</em> in the status bar; <strong>Transform data</strong> is greyed out; the Data pane shows only the model's tables. Page 1 cards: $50,613,219.96 · $47,785,084.45 · 46.02% · 91.27% (all years to date; 2026: 94.03%) · 43.24% · 134,219. Page 2: Sessions by Device bar (174,078 Mobile), Conversion Rate by Channel (Social 6.57% highest), Sessions by month line (22 points). Page 3: currency slicer with EUR 2025 = 11,309,440.71; Org hierarchy matrix with Catherine King $9,223,765.26 and ragged levels hidden. Paginated report visual or button on page 4.</p>
+<p><strong>Paginated report.</strong> Part 4.7 values. Cascading parameters: Store list from <code>VALUES ( Stores[StoreID] )</code> with StoreName label; Month list filtered to months with sales. Export to PDF, publish to Prod (needs the author's Pro licence; viewing in an F SKU workspace below F64 needs Pro for the viewer too). Subscriptions: <strong>Subscribe → Add new subscription</strong>, schedule monthly on the 1st at 07:00, attachment PDF, parameter values fixed per subscription.</p>
+<p><strong>Automation.</strong> Scripts are judged on structure, not on the tenant: service principal from environment (<code>$env:MERIDIAN_TENANT_ID</code>, <code>$env:MERIDIAN_CLIENT_ID</code>, <code>$env:MERIDIAN_CLIENT_SECRET</code> set by the runner, never in the file), <code>Connect-PowerBIServiceAccount -ServicePrincipal</code>, <code>Invoke-PowerBIRestMethod -Method Post -Url "groups/$ws/datasets/$ds/refreshes" -Body '{"type":"full","commitMode":"transactional","applyRefreshPolicy":true,"retryCount":2}'</code>, a poll loop on <code>GET .../refreshes?$top=1</code> until <code>status</code> is <code>Completed</code> or <code>Failed</code>, <code>exit 1</code> on failure, <code>-WhatIf</code> printing the URLs and bodies. Export: <code>POST groups/{ws}/reports/{id}/ExportTo</code> with <code>{"format":"PDF"}</code>, poll <code>exports/{exportId}</code>, <code>GET .../file</code>. Scan: <code>POST admin/workspaces/getInfo?lineage=True&amp;datasourceDetails=True</code> with the workspace ids, poll <code>admin/workspaces/scanStatus/{id}</code>, <code>GET admin/workspaces/scanResult/{id}</code>, flatten to CSV. A GitHub Actions workflow with <code>on: schedule: - cron: "30 2 * * *"</code>, <code>secrets.MERIDIAN_CLIENT_SECRET</code>, two steps, <code>continue-on-error: false</code> is a complete D2 answer; a Fabric pipeline export with a <em>Semantic model refresh</em> activity and an <em>Office 365 Outlook</em> activity on the failure path is the other.</p>
+<p><strong>Governance pack.</strong> <code>tenant-settings-review.md</code> should contain at least: Export to Excel/CSV (on, security groups), Publish to web (off), External sharing (off or named guests), Certification (on, enabled for the BI team group only), Sensitivity labels (on, mandatory in Prod), Service principals can use Fabric APIs (on, one security group), Admin APIs for service principals (on, same group), Copilot (on, F SKU workspaces), XMLA endpoint read/write (Dev/Test on, Prod read-only), Git integration (on, BI team), Deployment pipelines (on), Analyze in Excel / Live connections (on). The scan inventory should be referenced ("the scan found N models in personal workspaces; the standards doc forbids them from [date]").</p>
+<h2 id="part-11-the-reference-runbook-docsrunbookmd">Part 11: The reference runbook (<code>docs/runbook.md</code>)</h2>
+<blockquote>
+<p><strong>Meridian Enterprise Analytics Platform: runbook (one page)</strong><br />
+Owner: BI team (Sam Kowalczyk, escalation). On-call: this week's BI developer. Links: Prod workspace · nightly pipeline run history · Git repository · Capacity Metrics app · <code>tests/expected-values.md</code>.</p>
+<p><strong>1. Refresh failed (Teams alert from the nightly pipeline, or the 02:30 refresh shows Failed).</strong><br />
+First check: open the refresh history → the error text. <em>Credentials/401/AADSTS</em>: the service principal secret expired → rotate in Key Vault, update the data source credential in Prod, re-run <code>refresh.ps1</code>. <em>Capacity/throttled</em>: Capacity Metrics app → if the background spike is ours, re-run after 03:30; if sustained, raise a ticket to scale the SKU. <em>Query folding / timeout on partition 2026Mxx</em>: open the model in Tabular Editor over XMLA, process that partition alone; if it fails, a source step stopped folding → fix in Dev, deploy. <em>Gold table missing</em>: the notebook failed first; fix upstream, re-run from the pipeline. Tell: Sam; on the 1st, also Lena and Marcus (the P&amp;L PDF will be late); send the subscription with <strong>Run now</strong> once green.</p>
+<p><strong>2. A number is wrong ("the Monday revenue changed").</strong><br />
+First check: <code>tests/expected-values.md</code> against a fresh card in Prod: Total Revenue $50,613,219.96 (all years). If all years is right and a period is wrong, the calculation group or a slicer is involved: check the Time Calculations column is not stuck on PY. If a web number is wrong, run the DAX Studio hit test; a miss means the aggregation table did not refresh or a Dual dimension became Import. If a measure definition changed, <code>git log -p -- definition/tables/_Measures.tmdl</code> shows who and when; redeploy the previous commit through the pipeline (Dev → Test → Prod, ~10 minutes). Tell: the person who reported it, with the before/after and the commit.</p>
+<p><strong>3. A user cannot see data (blank visuals or "can't display this visual").</strong><br />
+First check: <em>Blank everywhere</em>: are they in the app audience and in a model role? Then is their email in the Security table (<code>dim_security</code>)? A new regional manager needs a row there and a gold refresh. <em>Blank for web only</em>: expected for non-Online managers (option a) — tell them. <em>"Field has no access" error on a customer table</em>: OLS on Customers[Email] working as designed; the report page uses Email and should not for managers → remove the field or move the visual to an executive page. <em>They see too much</em>: are they a workspace Member? Remove; use the app. Tell: Sam if it is a security leak (same day, with the scan inventory and the audit log extract).</p>
+</blockquote>
+<p>A runbook at this level earns F4 = 3; a runbook that says "check the logs and fix the problem" is Developing.</p>
+<h2 id="part-12-the-30-minute-grading-walkthrough">Part 12: The 30-minute grading walkthrough</h2>
+<p>Grade the repository, not the presentation (the panel scorecard covers F1–F3). Keep <code>rubric.md</code> open; <code>tests/expected-values.md</code> and <code>tests/rls-ols-matrix.md</code> are the student's claims, which you spot-check.</p>
+<table>
+<thead>
+<tr>
+<th>Minute</th>
+<th>Do</th>
+<th>Rubric</th>
+<th>Pass looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–2</td>
+<td><code>tree -L 2</code> on the folder; <code>git log --oneline | wc -l</code>; <code>cat .gitignore</code>; <code>git ls-files | grep -i cache.abf</code>; <code>git grep -i -E "client_secret|password" -- ':!*.md'</code></td>
+<td>D5, C1 cap</td>
+<td>Structure as in the brief; ≥10 commits; no cache; grep hits only variable names</td>
+</tr>
+<tr>
+<td>2–7</td>
+<td>Open <code>docs/architecture.md</code>. Eight sections? Options table: count options, scan cells for evidence vs ticks. Diagram: compare boxes to the model you are about to open. Cost: arithmetic and price date present? Risks: count and check each has a mitigation.</td>
+<td>A1–A5</td>
+<td>≥3 options filled; diagram matches; F SKU with arithmetic; ≥6 risks</td>
+</tr>
+<tr>
+<td>7–12</td>
+<td>Open <code>Meridian-L3-Capstone.pbip</code> (Desktop). Model view: storage modes (WebSessions DQ, agg Import hidden, Dates/Device/Channel Dual). <strong>Manage aggregations</strong> on <code>WebSessions_Agg</code>: registered? Cards on a scratch page: Total Revenue, Net Revenue, Sessions, Conversion Rate, Web Revenue Attributed, Units On Hand. Incremental refresh dialog on Sales: 5 years / 1 month.</td>
+<td>B1 (counts), B2, B3, B5</td>
+<td>Modes right; 6 of 6 values; policy on</td>
+</tr>
+<tr>
+<td>12–16</td>
+<td>Scratch visuals: matrix Year × Time Calculations (2026 PY $11,815,659.61); cohort matrix (2024-01 → 164, month 3 → 15); ABC table (130/96/117); currency slicer EUR 2025 (11,309,440.71); Org hierarchy (Catherine King $9,223,765.26). Open <code>tests/bpa-report.txt</code>: errors = 0; warnings justified?</td>
+<td>B4, C3</td>
+<td>Five patterns correct; BPA 0 errors</td>
+</tr>
+<tr>
+<td>16–19</td>
+<td><strong>View as</strong>: catherine.king (Region Manager): Total Revenue $9,223,765.26, a table with Customers[Email] errors; marcus.oyelaran (Executive): full and Email renders; nobody@: blank. Compare with <code>tests/rls-ols-matrix.md</code>.</td>
+<td>C1, C2</td>
+<td>Three re-tests agree</td>
+</tr>
+<tr>
+<td>19–22</td>
+<td>Fabric (or screenshots in the repo): lakehouse tables and counts; partitions screenshot or TE2 partition list (sums to 169,502); DAX Studio hit/miss evidence; pipeline Dev → Test → Prod with rules; certification badge. Offline: <code>governance/pipeline.md</code> and <code>automation/README.md</code>.</td>
+<td>B1, B2, B3, D4</td>
+<td>Evidence present and consistent</td>
+</tr>
+<tr>
+<td>22–25</td>
+<td><code>automation/</code>: open each script; find the auth block (env/Key Vault), the poll loop, exit code, dry-run switch; <code>logs/</code>; <code>inventory.csv</code> columns; the pipeline JSON or <code>nightly.yml</code> with cron and failure step.</td>
+<td>D1–D3</td>
+<td>Three scripts, dry-run, schedule, failure path</td>
+</tr>
+<tr>
+<td>25–27</td>
+<td><code>reports/</code>: open the thin report (status bar: live connection; Transform data greyed); page 2 Mobile 174,078; <code>Store-PnL.rdl</code> in Report Builder: parameters cascade; run for S013 / 2025: total $182,726.87, Footwear green. Subscription screenshot.</td>
+<td>E1–E3</td>
+<td>Values match; subscriptions present or documented</td>
+</tr>
+<tr>
+<td>27–29</td>
+<td><code>governance/</code>: three docs present; tenant table 10–12 rows with reasons; standards match the build. <code>docs/runbook.md</code>: one page, three scenarios, real object names.</td>
+<td>C4, F4</td>
+<td>Specific, not generic</td>
+</tr>
+<tr>
+<td>29–30</td>
+<td>Reconcile the panel scorecards into F1–F3; write the three ranked fixes.</td>
+<td>F1–F3</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Typical distribution: strong students separate on A1/A5 (evidence-based options and real arithmetic) and F2 (naming the rejected alternative); most lose points on C1 (WebSessions left unsecured and unmentioned), D2 (a schedule with no failure path) and A4 (no refresh-to-subscription dependency). Students who built the Direct Lake experiment and reported a measured fallback or cold/warm difference almost always score Exemplary on F2.</p>
+<p>Feedback template for the three ranked fixes:</p>
+<ol>
+<li>e.g. "The options table compares Import and composite but Direct Lake is a one-liner with no fallback discussion; add the guardrail, the fallback behaviour and a cold/warm measurement from a Direct Lake model on gold (A1 +2, F2 +1)."</li>
+<li>e.g. "<code>refresh.ps1</code> reads the secret from a literal on line 12; move it to <code>$env:MERIDIAN_CLIENT_SECRET</code> and rotate the secret now (C1 cap lifted: +3, D1 +2)."</li>
+<li>e.g. "The nightly workflow has no failure step and the 07:00 subscription is independent of it; add an on-failure notification and document the Run-now recovery in the runbook (D2 +1, A4 +1, F4 +1)."</li>
+</ol><nav class="prevnext"><a class="pn prev" href="../module-09-copilot-ai/index.html">← L3 · 09 Copilot and AI in Power BI</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default"});</script></body></html>

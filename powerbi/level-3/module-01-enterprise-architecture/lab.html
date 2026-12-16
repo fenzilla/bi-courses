@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Enterprise architecture and composite models · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li class="current"><a href="index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 01</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-01-enterprise-architecture-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-01-a-composite-model-with-aggregations-for-meridian">Lab 01: A composite model with aggregations for Meridian</h1>
+<p><strong>Course:</strong> Power BI · Level 3 · Module 01<br />
+<strong>Time:</strong> 90 minutes (Part A ≈ 25 min, Part B ≈ 35 min, Part C ≈ 20 min, Part D ≈ 10 min). Part C needs a workspace (Pro, PPU or Fabric trial) and has an offline alternative.<br />
+<strong>Stakeholder request:</strong> Priya Natarajan, Head of E-commerce, asks: "I want web sessions next to sales in the one Meridian model everybody trusts: 300,000 rows today, growing by about 12,000 a month, and I will not accept a two-hour refresh." Sam Kowalczyk (IT) adds: "It stays one governed, certified model. No second copy of Sales for the web team."<br />
+<strong>You will build:</strong> a composite model that keeps the Meridian star in Import, holds <code>WebSessions</code> in DirectQuery, answers the common questions from an Import aggregation table at Date × Device × Channel grain (verified in DAX Studio), a thin report on the published model, a DirectQuery-to-semantic-model composite with a local plan table, and a one-page architecture decision record.<br />
+<strong>Start from:</strong> <code>Meridian-L2-Capstone.pbip</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L3-M01.pbip</code> (a folder: <code>Meridian-L3-M01.pbip</code>, <code>Meridian-L3-M01.Report/</code>, <code>Meridian-L3-M01.SemanticModel/</code>), plus <code>Meridian-L3-M01-Thin.pbix</code> and <code>Meridian-L3-M01-Composite.pbix</code> from Part C</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Software: Power BI Desktop (a 2026 monthly release); <strong>DAX Studio</strong> (free, daxstudio.org) for Part B (a <em>Without DAX Studio</em> fallback is given); a text editor for Part D.</li>
+<li>A <strong>DirectQuery-capable database</strong> for Part A. Read <em>Choosing your Part A path</em> below before class so the database is ready; loading takes 5 minutes but installing a server can take longer.</li>
+<li>Files: <code>shared-data/data/L3-enterprise/web_sessions.csv</code>; this module's <code>snippets/</code> folder (<code>web_sessions_sqlserver.sql</code>, <code>web_sessions_directquery.m</code>, <code>web_sessions_fallback_import.m</code>, <code>web_sessions_agg.m</code>, <code>dim_device_channel.m</code>, <code>web_measures.dax</code>, <code>dax_studio_queries.dax</code>, <code>web_plans_2027.csv</code>, <code>adr_template.md</code>).</li>
+<li>Concepts from the lecture this lab exercises, in order: storage modes and the composite warning (the "Storage mode decision table" and "Demo: set storage modes and see the composite warning" slides), DirectQuery design rules ("DirectQuery design rules", "Settings that shape DirectQuery behaviour"), user-defined aggregations and hit/miss verification ("User-defined aggregations in five steps" through "Demo: hit and miss in Server Timings"), shared models, thin reports and chaining ("Composite models: three flavours", "Local vs remote tables in a chained composite", "Chaining: limits, security, who can build", "The golden dataset pattern", "Build permission and discoverability"), the decision itself ("Storage mode decision table" and "When NOT to use a composite model").</li>
+</ul>
+<h3 id="choosing-your-part-a-path">Choosing your Part A path</h3>
+<p>Power BI Desktop can only put a table in DirectQuery mode when the connector supports DirectQuery. <strong>The built-in ODBC connector supports Import only</strong>, and so does Text/CSV. This means the course's <code>meridian.db</code> (SQLite over ODBC) cannot be a DirectQuery source as shipped: DirectQuery over ODBC needs either a connector that advertises it (Snowflake, Databricks, Amazon Redshift and others) or a custom connector built with the Power Query SDK, which is out of scope. Pick one:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What you need</th>
+<th>Time to prepare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. SQL Server</strong> (recommended)</td>
+<td>SQL Server Express, LocalDB or Developer edition (free) or an Azure SQL Database; SSMS or Azure Data Studio. Run <code>snippets/web_sessions_sqlserver.sql</code>, which loads the CSV into <code>dbo.WebSessions</code> with <code>SessionDate</code> and <code>SessionHour</code> computed columns.</td>
+<td>5–10 min after install</td>
+</tr>
+<tr>
+<td><strong>1b. Fabric Lakehouse</strong></td>
+<td>A Fabric trial. Create a Lakehouse <code>MeridianWeb</code>, upload <code>web_sessions.csv</code> to Files, <strong>Load to Tables</strong> (new table <code>websessions</code>). Connect from Desktop through the Lakehouse's <strong>SQL analytics endpoint</strong> in DirectQuery. You will add <code>SessionDate</code> and <code>SessionHour</code> in Power Query (both fold). Module 2 covers Lakehouses properly; here you only need the table.</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><strong>Fallback: Import</strong></td>
+<td>Nothing. Import the CSV with <code>snippets/web_sessions_fallback_import.m</code>. You lose the real DirectQuery behaviour: <strong>Manage aggregations requires a DirectQuery detail table</strong>, so in Part B you simulate the aggregation with a measure switch instead. Every <em>Fallback</em> box tells you what to do.</td>
+<td>2 min</td>
+</tr>
+</tbody>
+</table>
+<p>The lab is written for Path 1; Path 1b differs only where a box says so.</p>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>Follow <code>powerbi/level-3/starter/README.md</code> (30 minutes) to rebuild the Level 2 end state and save it as <code>Meridian-L2-Capstone.pbip</code>. The minimum this lab needs: the Import star (Sales, Products, Stores, Customers, Dates marked as a date table), <code>_Measures</code> with <code>Total Revenue</code> and <code>Net Revenue</code>, the three Level 2 RLS roles (<strong>Region Manager</strong>, <strong>Store Manager</strong>, <strong>Executive</strong>; Part C discusses them) and the PBIP format.</p>
+<hr />
+<h2 id="part-a-add-websessions-in-directquery-25-min">Part A: Add WebSessions in DirectQuery (≈25 min)</h2>
+<ol>
+<li>Prepare the source. <strong>Path 1:</strong> open <code>snippets/web_sessions_sqlserver.sql</code> in SSMS, edit the CSV path on the <code>BULK INSERT</code> line, run it. The final <code>SELECT</code> must return <strong>300000</strong> sessions, <strong>19146</strong> conversions, <strong>4042829.24</strong> revenue and <strong>669</strong> days. <strong>Path 1b:</strong> upload and <em>Load to Tables</em> as described above, then copy the SQL analytics endpoint's server string from the Lakehouse <strong>Settings</strong>.</li>
+<li>Open <code>Meridian-L2-Capstone.pbip</code> in Power BI Desktop. <strong>File → Save as</strong>, type <strong>Power BI project files (*.pbip)</strong>, folder <code>C:\Meridian\L3\</code>, name <code>Meridian-L3-M01</code>.</li>
+<li><strong>Home → Get data → SQL Server</strong>. Server: your instance (for Express typically <code>localhost\SQLEXPRESS</code>; for Path 1b paste the SQL analytics endpoint string). Database: <code>Meridian</code> (Path 1b: the Lakehouse name). <strong>Data connectivity mode: DirectQuery.</strong> Click <strong>OK</strong> and authenticate (Windows for a local instance; organisational account for Fabric).</li>
+<li>In the Navigator tick <code>dbo.WebSessions</code> (Path 1b: <code>websessions</code>) and click <strong>Transform data</strong>, not Load. Compare your query with <code>snippets/web_sessions_directquery.m</code>: it should be just <code>Source</code> and <code>Navigation</code>.</li>
+<li><strong>Path 1b only:</strong> add the two columns the SQL Server script created for you. <strong>Add Column → Custom Column</strong> named <code>SessionDate</code> with <code>Date.From([SessionStart])</code>, set its type to Date; a second custom column <code>SessionHour</code> with <code>Time.Hour([SessionStart])</code>, type Whole Number. Confirm each step's folding indicator stays green (right-click the step → <strong>View Native Query</strong> must be enabled). If a step does not fold, Desktop refuses it in DirectQuery mode: delete it and use the alternative in the Troubleshooting table.</li>
+<li>Rename the query <strong>WebSessions</strong> if needed, then <strong>Home → Close &amp; Apply</strong>.</li>
+<li>Read the dialog that appears: <em>Potential security risk</em>. It warns that you are adding a DirectQuery source to a model that already holds imported data, and that values from the Import tables may be sent to the DirectQuery source as part of queries (for example an <code>IN</code> list of customer IDs). This is the composite-model warning from the "Demo: set storage modes and see the composite warning" slide. Click <strong>OK</strong>.</li>
+<li>Look at the bottom-right of the Desktop window: the status bar now reads <strong>Storage Mode: Mixed</strong>. Click it to see the dialog that lets you switch every table to Import; cancel it.</li>
+<li><strong>Model view</strong>. Select <code>WebSessions</code>; in the <strong>Properties</strong> pane expand <strong>Advanced</strong>: <em>Storage mode</em> = <strong>DirectQuery</strong>. Note the table header shows a DirectQuery indicator (a different colour bar from the Import tables).</li>
+<li>Create the relationship <code>WebSessions[SessionDate]</code> → <code>Dates[Date]</code> (drag the many-side column onto the one side; <strong>Many to one</strong>, <strong>Single</strong>). Create <code>WebSessions[CustomerID]</code> → <code>Customers[CustomerID]</code> the same way. Both lines render as <strong>limited relationships</strong> (the one-side end is drawn open rather than with a "1") because the two tables live in different source groups.</li>
+<li>Hide <code>WebSessions[CustomerID]</code> in report view (right-click → <strong>Hide in report view</strong>). Leave <code>SessionID</code>, <code>SessionStart</code> and <code>SessionHour</code> visible: Part B uses them to force an aggregation miss.</li>
+<li>Select <code>_Measures</code>, <strong>Table tools → New measure</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Sessions = COUNTROWS ( WebSessions )</code></pre>
+<p>Format: Whole number, thousands separator. Set <em>Display folder</em> to <code>Web</code> in the Properties pane.</p>
+<ol start="13">
+<li><strong>Report view</strong>, new page <code>Web</code>. Add a card with <code>Sessions</code> and a clustered bar chart of <code>Sessions</code> by <code>WebSessions[Device]</code>. Open <strong>Optimize → Performance Analyzer → Start recording → Refresh visuals</strong>. Expand the bar chart's entry: it lists a <strong>Direct query</strong> line as well as the DAX query. Note the duration.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Model view with WebSessions in DirectQuery (distinct header bar), two limited relationships to Dates and Customers, and the status bar reading "Storage Mode: Mixed".</em></p>
+<p><strong>Fallback (Import CSV):</strong> in step 3 use <strong>Get data → Text/CSV</strong> → <code>web_sessions.csv</code> → <strong>Transform data</strong>, replace the query with <code>snippets/web_sessions_fallback_import.m</code>, Close &amp; Apply. There is no security dialog and the status bar stays on Import. Do step 10 (the relationships are regular, not limited), 12 and 13; Performance Analyzer shows no Direct query line. Carry on with Part B.</p>
+<p>✅ <strong>Checkpoint A:</strong> The <code>Sessions</code> card reads <strong>300,000</strong>. The bar chart shows <strong>Mobile 174,078 · Desktop 105,078 · Tablet 20,844</strong> (REFERENCE_NUMBERS, web sessions by device). Performance Analyzer lists a <em>Direct query</em> line for the chart (Path 1/1b). The status bar reads <em>Storage Mode: Mixed</em>.</p>
+</blockquote>
+<h2 id="part-b-the-aggregation-table-35-min">Part B: The aggregation table (≈35 min)</h2>
+<h3 id="b1-build-the-aggregation-table-and-the-dual-dimensions">B1. Build the aggregation table and the Dual dimensions</h3>
+<ol start="14">
+<li><strong>Home → Transform data</strong>. In the Queries pane right-click <code>WebSessions</code> → <strong>Reference</strong>. Rename the new query <strong>WebSessions_Agg</strong>. <strong>Home → Advanced Editor</strong>, replace the body with <code>snippets/web_sessions_agg.m</code>, click <strong>Done</strong>. The preview shows three group columns (<code>SessionDate</code>, <code>Device</code>, <code>Channel</code>) and three aggregates (<code>Sessions</code>, <code>Converted</code>, <code>Revenue</code>).</li>
+<li>Right-click the <code>Grouped</code> step → <strong>View Native Query</strong>. The SQL is a single <code>SELECT ... GROUP BY</code>: the Group By folded, so at refresh time the database does the work and Power BI receives 11,858 rows, not 300,000. (Path 1b folds too. If View Native Query is greyed out, see Troubleshooting.)</li>
+<li>Check the <code>Revenue</code> column's type matches <code>WebSessions[RevenueAttributed]</code> exactly (Path 1: both <strong>Fixed decimal number</strong>; Path 1b and fallback: both <strong>Decimal number</strong>). Change the ascribed type in the snippet's <code>Typed</code> step if they differ. Manage aggregations refuses mismatched types.</li>
+<li>Reference <code>WebSessions</code> twice more and paste the two queries from <code>snippets/dim_device_channel.m</code>. Name them <strong>WebDevice</strong> (3 rows) and <strong>WebChannel</strong> (6 rows). Both fold to <code>SELECT DISTINCT</code>.</li>
+<li><strong>Close &amp; Apply</strong>. The three new tables arrive in <strong>DirectQuery</strong> mode because their source query is DirectQuery.</li>
+<li><strong>Model view</strong>. Select <code>WebSessions_Agg</code> → <strong>Properties → Advanced → Storage mode → Import</strong>. Read the dialog: switching to Import is one-way (you cannot switch an Import table back to DirectQuery). Confirm. Desktop runs the folded query once and loads the rows.</li>
+<li>Select <code>WebDevice</code> and <code>WebChannel</code> (Ctrl+click both) → <strong>Storage mode → Dual</strong>. Dual means Power BI keeps an in-memory copy <em>and</em> can push the table down to the source in the same query as <code>WebSessions</code>: hits use the cache, misses join at the database.</li>
+<li>Why not <code>Dates</code> too? Select <code>Dates</code>: the Storage mode box is <strong>Import</strong> and cannot be changed, because <code>Dates</code> is a DAX calculated table and Dual is only available for tables that come from the DirectQuery source. The relationship <code>Dates</code> → <code>WebSessions</code> stays limited; aggregation hits through <code>Dates</code> still work because <code>Dates</code> and <code>WebSessions_Agg</code> are both Import (same source group). Stretch goal 3 shows the alternative.</li>
+<li>Create these relationships (all <strong>Many to one</strong>, <strong>Single</strong>):</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>From (many)</th>
+<th>To (one)</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WebSessions_Agg[SessionDate]</code></td>
+<td><code>Dates[Date]</code></td>
+<td>regular (Import ↔ Import)</td>
+</tr>
+<tr>
+<td><code>WebSessions_Agg[Device]</code></td>
+<td><code>WebDevice[Device]</code></td>
+<td>regular (Import ↔ Dual)</td>
+</tr>
+<tr>
+<td><code>WebSessions_Agg[Channel]</code></td>
+<td><code>WebChannel[Channel]</code></td>
+<td>regular</td>
+</tr>
+<tr>
+<td><code>WebSessions[Device]</code></td>
+<td><code>WebDevice[Device]</code></td>
+<td>regular (same source)</td>
+</tr>
+<tr>
+<td><code>WebSessions[Channel]</code></td>
+<td><code>WebChannel[Channel]</code></td>
+<td>regular (same source)</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B1:</strong> Table view row counts: <code>WebSessions_Agg</code> <strong>11,858</strong>, <code>WebDevice</code> <strong>3</strong>, <code>WebChannel</code> <strong>6</strong>. Method for 11,858: <code>SELECT COUNT(*) FROM (SELECT DISTINCT date(SessionStart), Device, Channel FROM WebSessions)</code> against meridian.db; 669 days × 3 devices × 6 channels would be 12,042, and 184 combinations have no sessions.</p>
+</blockquote>
+<h3 id="b2-manage-aggregations">B2. Manage aggregations</h3>
+<ol start="23">
+<li>In <strong>Model view</strong> right-click <code>WebSessions_Agg</code> → <strong>Manage aggregations</strong>. The dialog lists every column of the aggregation table. For each, choose a <em>Summarization</em>, a <em>Detail table</em> and a <em>Detail column</em>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Aggregation column</th>
+<th>Summarization</th>
+<th>Detail table</th>
+<th>Detail column</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SessionDate</code></td>
+<td>GroupBy</td>
+<td>WebSessions</td>
+<td>SessionDate</td>
+</tr>
+<tr>
+<td><code>Device</code></td>
+<td>GroupBy</td>
+<td>WebSessions</td>
+<td>Device</td>
+</tr>
+<tr>
+<td><code>Channel</code></td>
+<td>GroupBy</td>
+<td>WebSessions</td>
+<td>Channel</td>
+</tr>
+<tr>
+<td><code>Sessions</code></td>
+<td><strong>Count table rows</strong></td>
+<td>WebSessions</td>
+<td>(none)</td>
+</tr>
+<tr>
+<td><code>Converted</code></td>
+<td>Sum</td>
+<td>WebSessions</td>
+<td>Converted</td>
+</tr>
+<tr>
+<td><code>Revenue</code></td>
+<td>Sum</td>
+<td>WebSessions</td>
+<td>RevenueAttributed</td>
+</tr>
+</tbody>
+</table>
+<ol start="24">
+<li>Leave <strong>Precedence</strong> at 0 (it matters only when several aggregation tables could answer the same query; the highest number wins). Click <strong>Apply all</strong>. Desktop hides <code>WebSessions_Agg</code> automatically; an aggregation table must stay hidden. If you get an error naming a column, it is almost always a data-type mismatch (step 16).</li>
+<li>Add the remaining measures to <code>_Measures</code> (display folder <code>Web</code>), from <code>snippets/web_measures.dax</code>. Every one reads the <strong>detail</strong> table; none mentions <code>WebSessions_Agg</code>.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Conversions = SUM ( WebSessions[Converted] )</code></pre>
+<pre class="highlight"><code class="language-dax">Conversion Rate = DIVIDE ( [Conversions], [Sessions] )</code></pre>
+<pre class="highlight"><code class="language-dax">Web Revenue Attributed = SUM ( WebSessions[RevenueAttributed] )</code></pre>
+<pre class="highlight"><code class="language-dax">Revenue per Session = DIVIDE ( [Web Revenue Attributed], [Sessions] )</code></pre>
+<p>Formats: Conversions whole number; Conversion Rate percentage 2 dp; the two revenue measures currency 2 dp.</p>
+<ol start="26">
+<li>On the <code>Web</code> page build three visuals: (a) a clustered bar chart of <code>Sessions</code> by <code>WebDevice[Device]</code>; (b) a matrix with <code>Dates[Year]</code> on rows, <code>WebChannel[Channel]</code> on columns, <code>Sessions</code> as values; (c) a column chart of <code>Sessions</code> by <code>WebSessions[SessionHour]</code>. Visual (c) asks for a column that is not in the aggregation table, so it can only be answered by the detail table.</li>
+<li>Add a card for <code>Conversion Rate</code> and one for <code>Web Revenue Attributed</code>.</li>
+</ol>
+<blockquote>
+<p><strong>Fallback (Import CSV):</strong> right-click <code>WebSessions_Agg</code> → <strong>Manage aggregations</strong> is greyed out or reports that the detail table must be DirectQuery. Skip steps 23–24. Instead keep <code>WebSessions_Agg</code> visible and simulate what the engine does by hand: create <code>Sessions (Agg direct) = SUM ( WebSessions_Agg[Sessions] )</code> and <code>Sessions = COUNTROWS ( WebSessions )</code>, put both in the Device bar chart and the Year × Channel matrix and confirm they agree in every cell; then put <code>Sessions (Agg direct)</code> in the SessionHour chart and watch it fail (blank or a single total), which is exactly the "miss" case the engine detects automatically in a true composite model. Continue with B3 using Performance Analyzer timings instead of DAX Studio event classes.</p>
+<p>✅ <strong>Checkpoint B2:</strong> Bar chart: <strong>Mobile 174,078 · Desktop 105,078 · Tablet 20,844</strong>. Matrix grand total <strong>300,000</strong>; 2025 row <strong>167,749</strong>, 2026 row <strong>132,251</strong>; Organic Search column total <strong>90,043</strong>. Cards: Conversion Rate <strong>6.38%</strong>, Web Revenue Attributed <strong>$4,042,829.24</strong> (REFERENCE_NUMBERS, Level 3 facts). Hour chart: 24 bars between <strong>12,222</strong> (hour 3) and <strong>12,668</strong> (hour 11). (Hour and year values computed with SQLite over <code>WebSessions</code>: <code>GROUP BY strftime('%H', SessionStart)</code> and <code>GROUP BY substr(SessionStart,1,4)</code>.)</p>
+</blockquote>
+<h3 id="b3-prove-the-hits-and-misses-in-dax-studio">B3. Prove the hits and misses in DAX Studio</h3>
+<ol start="28">
+<li><strong>External Tools → DAX Studio</strong>. It connects to the open model. On the <strong>Home</strong> ribbon turn on <strong>Server Timings</strong> (Traces group). From the <strong>Run</strong> button's dropdown choose <strong>Clear Cache then Run</strong> so every test starts cold.</li>
+<li>Paste the first query from <code>snippets/dax_studio_queries.dax</code> (Sessions, Conversions and Revenue by <code>WebDevice[Device]</code>) and run it.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">EVALUATE
+SUMMARIZECOLUMNS (
+    WebDevice[Device],
+    "Sessions", [Sessions],
+    "Conversions", [Conversions],
+    "Revenue", [Web Revenue Attributed]
+)
+ORDER BY WebDevice[Device]</code></pre>
+<ol start="30">
+<li>Read the <strong>Server Timings</strong> tab. Two things prove the <strong>hit</strong>: (1) an event of class <strong>RewriteAttempted</strong> appears; click it and the detail JSON contains <code>"matchingResult": "matchFound"</code> and names <code>WebSessions_Agg</code> as the table used; (2) the storage-engine event is a VertiPaq <strong>Scan</strong> (the xmSQL text mentions <code>WebSessions_Agg</code>), not a SQL event, and the SE time is a few milliseconds. The results are the Checkpoint A numbers, computed without touching the database.</li>
+<li>Paste and run the second query (Sessions by <code>WebSessions[SessionHour]</code>).</li>
+</ol>
+<pre class="highlight"><code class="language-dax">EVALUATE
+SUMMARIZECOLUMNS (
+    WebSessions[SessionHour],
+    "Sessions", [Sessions]
+)
+ORDER BY WebSessions[SessionHour]</code></pre>
+<ol start="32">
+<li>This time the RewriteAttempted event says <code>"matchingResult": "attemptFailed"</code> with a reason that the column is not in the aggregation table, and the storage-engine event has class <strong>SQL</strong> (DirectQuery) with a <code>SELECT ... GROUP BY ... SessionHour</code> statement sent to your database. Total time is visibly higher than the hit. Copy the SQL text into a note for your ADR.</li>
+<li>Run the third query (Sessions and Conversion Rate by <code>Dates[Year]</code>). It is a hit even though <code>Dates</code> is Import and the relationship from <code>Dates</code> to <code>WebSessions</code> is limited, because the engine answers it from <code>WebSessions_Agg</code>, whose relationship to <code>Dates</code> is regular.</li>
+<li>Back in Desktop, run <strong>Performance Analyzer → Refresh visuals</strong> on the <code>Web</code> page: the Device chart and the Year × Channel matrix show no <em>Direct query</em> line any more; the SessionHour chart still does. Record both durations for Part D.</li>
+</ol>
+<p><em>Without DAX Studio:</em> step 34 is your evidence. A visual that hits the aggregation has only a <em>DAX query</em> line in Performance Analyzer; a visual that misses also shows <em>Direct query</em>. Click <em>Copy query</em> on the miss to see the DAX that generated the SQL.</p>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: DAX Studio Server Timings for the Device query showing the RewriteAttempted event with matchFound and a single Scan event; a second capture for the SessionHour query showing attemptFailed and a SQL event.</em></p>
+<p>✅ <strong>Checkpoint B3:</strong> Query 1: hit (<code>matchFound</code>, Scan event); results <strong>105,078 / 6,659 / $1,404,549.59</strong> for Desktop. Query 2: miss (<code>attemptFailed</code>, SQL event); 24 rows. Query 3: hit; <strong>2025 = 167,749 (6.42%)</strong>, <strong>2026 = 132,251 (6.33%)</strong> (conversions ÷ sessions per year: 10,778 ÷ 167,749 and 8,368 ÷ 132,251, computed with SQLite). Save (<strong>Ctrl+S</strong>) as <code>Meridian-L3-M01.pbip</code>.</p>
+</blockquote>
+<h2 id="part-c-publish-thin-report-and-a-composite-over-the-semantic-model-20-min">Part C: Publish, thin report, and a composite over the semantic model (≈20 min)</h2>
+<ol start="35">
+<li><strong>Home → Publish</strong> → choose <strong>Meridian Analytics (Dev)</strong> (the Level 2 workspace; create it if you do not have it, on your Fabric trial if possible). Every later module publishes here. Publishing works without a gateway; <em>refreshing</em> in the Service would need an on-premises data gateway for a local SQL Server and for the CSV folder. We do not refresh today. Both the report and the semantic model <code>Meridian-L3-M01</code> are published.</li>
+<li>In the Service, open the semantic model's <strong>Settings</strong>. Under <strong>Endorsement and discovery</strong> select <strong>Promoted</strong> (or <strong>Certified</strong> if your tenant allows it) and tick <strong>Make discoverable</strong>. Note the <strong>Build permission</strong> concept: anyone who will create a thin report needs Build on this model (workspace Contributor and above have it; viewers need it granted on the model).</li>
+<li>Thin report: in Desktop <strong>File → New</strong>, then <strong>Home → Get data → Power BI semantic models</strong>, select <code>Meridian-L3-M01</code>, <strong>Connect</strong>. The status bar shows <em>Live connection</em>; there is no Transform data button. Build one page: cards for <code>Total Revenue</code>, <code>Net Revenue</code>, <code>Sessions</code>, <code>Conversion Rate</code>; a bar chart of <code>Sessions</code> by <code>WebDevice[Device]</code>. <strong>File → Save as</strong> <code>Meridian-L3-M01-Thin.pbix</code>.</li>
+<li>Now extend the model locally. In the status bar (or at the bottom of the Data pane) click <strong>Make changes to this model</strong>. Read the dialog: Desktop will create a <strong>DirectQuery connection to the Power BI semantic model</strong>. If the button is missing, the tenant setting <em>Allow DirectQuery connections to Power BI semantic models</em> is off, or you lack Build permission; see Troubleshooting. Click <strong>Add a local model</strong>.</li>
+<li><strong>Home → Get data → Text/CSV</strong> → <code>snippets/web_plans_2027.csv</code> → <strong>Transform data</strong>. Set <code>PlanYear</code> to Whole Number and <code>PlannedRevenue</code> to Fixed decimal number; name the query <strong>WebPlans2027</strong>; <strong>Close &amp; Apply</strong>. This is a <strong>local table</strong> (Import) sitting beside the <strong>remote tables</strong> that still live in the published model.</li>
+<li><strong>Model view</strong>. Remote tables show a distinct header (a chain/link icon and the source model's name in Properties); <code>WebPlans2027</code> does not. Create <code>WebPlans2027[Region]</code> → <code>Stores[Region]</code>: Desktop proposes <strong>One to many</strong> from <code>WebPlans2027</code> (5 unique regions) to <code>Stores</code> (40 rows). Keep <strong>Single</strong> direction, from WebPlans2027 to Stores. It is a limited relationship: the plan table is local and <code>Stores</code> is remote.</li>
+<li>Add two measures to the local model (they are stored in this file, not in the published model):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Plan Revenue 2027 = SUM ( WebPlans2027[PlannedRevenue] )</code></pre>
+<pre class="highlight"><code class="language-dax">Plan vs 2026 Actual % =
+    DIVIDE ( [Plan Revenue 2027] - [Total Revenue], [Total Revenue] )</code></pre>
+<ol start="42">
+<li>Build a table visual: <code>WebPlans2027[Region]</code>, <code>Total Revenue</code>, <code>Plan Revenue 2027</code>, <code>Plan vs 2026 Actual %</code>, with a slicer on <code>Dates[Year]</code> set to <strong>2026</strong>. The filter flows WebPlans2027 → Stores → Sales, so <code>Total Revenue</code> shows each region's 2026 revenue next to its 2027 plan. <strong>Save as</strong> <code>Meridian-L3-M01-Composite.pbix</code>.</li>
+<li>Chaining limits to discuss with a neighbour and record in your ADR: (a) a composite over a semantic model may itself be used as a source, but the chain is limited to <strong>three</strong> levels and each hop adds latency and failure points; (b) RLS defined on <code>Meridian-L3-M01</code> still applies to the remote tables, but nothing protects <code>WebPlans2027</code> except this file's own roles; (c) if the model owner renames <code>Stores[Region]</code>, this file breaks; (d) the file needs Build permission on the source for every viewer, and the Service evaluates it with the viewer's identity; (e) the plan table is a copy nobody else sees: the governed answer is to add plans to the shared model, which is Sam's point.</li>
+</ol>
+<blockquote>
+<p><strong>Offline alternative (no workspace):</strong> skip steps 35–38. In <code>Meridian-L3-M01.pbip</code> import <code>web_plans_2027.csv</code> as <code>WebPlans2027</code>, create the same relationship and measures (steps 39–42) on a page named <code>Plans (local draft)</code>, and write the five chaining points from step 43 into your ADR. Note in the ADR which steps you could not perform.</p>
+<p>✅ <strong>Checkpoint C:</strong> The thin report's <code>Total Revenue</code> card reads <strong>$50,613,219.96</strong> and <code>Sessions</code> <strong>300,000</strong>. The composite table with Year = 2026 shows <strong>Online $5,271,057.20 · East $1,845,212.57 · West $1,671,490.67 · Central $1,136,956.07 · Mountain $832,423.69</strong> against plans of 6,500,000 / 2,300,000 / 2,100,000 / 1,400,000 / 1,050,000 (total <strong>$13,350,000</strong>). Online shows <strong>23.3%</strong> plan growth. (2026 revenue by region computed with SQLite: <code>SUM(LineTotal)</code> of Sales joined to Stores for <code>OrderDate</code> in 2026; it reconciles to the 2026 total of $10,757,140.20 in REFERENCE_NUMBERS.)</p>
+</blockquote>
+<h2 id="part-d-the-architecture-decision-record-10-min">Part D: The architecture decision record (≈10 min)</h2>
+<ol start="44">
+<li>Copy <code>snippets/adr_template.md</code> to <code>ADR-001-storage-architecture.md</code> next to your project folder.</li>
+<li>Fill it in, one page, choosing <strong>Import for the star + DirectQuery WebSessions with an Import aggregation table</strong> (option C in the template). Your <em>Context</em> must quote: 169,502 sales lines, 300,000 web sessions growing ~12,000/month, the freshness each stakeholder needs (Lena: daily; Priya: hourly for web; Dana: daily), your licence, and that the model relies on calculation groups and RLS.</li>
+<li>The <em>Options considered</em> table needs every cell filled. Use your measurements: Part B step 30 vs 32 SE times, Performance Analyzer durations from step 34, the 25× row reduction (300,000 → 11,858), and the fact that a pure Import of web sessions would add a 300,000-row refresh to every cycle while a pure DirectQuery would send every click on the executive page to the database.</li>
+<li><em>Consequences</em> must list at least two negatives you accept (for example: SessionID-level questions run as SQL; the Service needs a gateway for two on-premises sources; the aggregation table and detail table could disagree between refreshes) and one trigger for revisiting the decision (for example: web sessions pass 5 million rows, or Meridian adopts Fabric, when Direct Lake, option D, becomes the natural home).</li>
+<li>Hand the ADR to a neighbour: they must be able to find the decision and the two reasons in under a minute.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> The ADR has a status, a date, a one-sentence decision, five options with every cell filled, at least two accepted negatives and one revisit trigger, and fits on one page.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save <code>Meridian-L3-M01.pbip</code> (Ctrl+S). Deliverables: the project folder, <code>Meridian-L3-M01-Thin.pbix</code>, <code>Meridian-L3-M01-Composite.pbix</code>, <code>ADR-001-storage-architecture.md</code>.</li>
+<li>What you built: a composite model (Import star + DirectQuery WebSessions) whose common web questions are answered from an 11,858-row aggregation table without touching the database, proven with DAX Studio; Dual dimensions; a shared, endorsed model with a thin report; a DirectQuery-to-semantic-model composite with a local plan table; a written decision.</li>
+<li>What's next: Module 2 moves the Meridian sources into a Fabric Lakehouse and rebuilds the model on Direct Lake, the option D you rejected today for reasons you can now articulate. It starts from the CSV files, not from your project, and its <code>Meridian-L3-M02.pbip</code> is a live-connected report. <strong>Keep <code>Meridian-L3-M01.pbip</code> safe: Module 3 opens it</strong> to add incremental refresh to the Import star.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Large semantic model storage format (needs Fabric/Premium/PPU capacity).</strong> In the Service open the semantic model's <strong>Settings → Large semantic model storage format</strong> and switch it <strong>On</strong>; then refresh (or reopen) and connect DAX Studio or Tabular Editor to the workspace's XMLA endpoint. — <em>Answer:</em> nothing in the report changes and the model is not faster: the setting changes how the model is stored and removes the 10 GB per-model ceiling (the limit becomes the capacity's memory), enables incremental refresh partitions beyond the small-model limit and is required for some XMLA write operations. The setting is one-way for the workspace default and the model can no longer be downloaded as a pbix. On a Pro-only workspace the toggle is absent.</li>
+<li><strong>Assume referential integrity.</strong> In Model view open the <code>WebSessions</code> → <code>WebDevice</code> relationship, tick <strong>Assume referential integrity</strong> (available because both tables are from the same DirectQuery source), then re-run the last query in <code>snippets/dax_studio_queries.dax</code> with Server Timings on. — <em>Answer:</em> the SQL event changes from <code>LEFT OUTER JOIN</code> to <code>INNER JOIN</code>; results are identical because every session has a device. Had some rows had a <code>Device</code> absent from <code>WebDevice</code>, they would silently disappear from totals, which is why the setting is a promise you make about the source, not an optimisation you switch on blindly.</li>
+<li><strong>A Dual Dates table.</strong> Run the optional section 5 of <code>web_sessions_sqlserver.sql</code> to load <code>dates.csv</code> into <code>dbo.Dates</code>, add it as a DirectQuery table named <code>DatesDb</code>, set it to <strong>Dual</strong>, relate <code>WebSessions[SessionDate]</code> → <code>DatesDb[Date]</code> and <code>WebSessions_Agg[SessionDate]</code> → <code>DatesDb[Date]</code>, then query Sessions by <code>DatesDb[Year]</code>. — <em>Answer:</em> a hit for the aggregation and, for a miss (add <code>SessionHour</code>), a single SQL statement that joins <code>WebSessions</code> to <code>Dates</code> inside the database, instead of Power BI shipping a list of dates to the source. In an enterprise model the date table usually comes from the warehouse for exactly this reason; the Meridian star keeps its DAX <code>Dates</code> only because Levels 1–2 built it that way.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Get data → ODBC</strong> has no DirectQuery option</td>
+<td>The built-in ODBC connector is Import-only</td>
+<td>Use Path 1 (SQL Server) or 1b (Lakehouse SQL endpoint); or accept the Import fallback</td>
+</tr>
+<tr>
+<td>Power Query: <em>This step results in a query that is not supported in DirectQuery mode</em></td>
+<td>A transformation does not fold against the source</td>
+<td>Delete the step. Path 1: the SQL script already provides <code>SessionDate</code>/<code>SessionHour</code>. Path 1b: use <code>Date.From</code> / <code>Time.Hour</code> only, or add the columns in a Lakehouse SQL view</td>
+</tr>
+<tr>
+<td><strong>Manage aggregations</strong> is greyed out / "detail table must be DirectQuery"</td>
+<td><code>WebSessions</code> is Import (fallback path) or you set it to Import by mistake (one-way)</td>
+<td>Follow the <em>Fallback</em> boxes; or rebuild the WebSessions query from the database in DirectQuery</td>
+</tr>
+<tr>
+<td>Manage aggregations error on <code>Revenue</code> or <code>Converted</code></td>
+<td>Data types differ between aggregation and detail column</td>
+<td>Step 16: make both Fixed decimal (SQL) or both Decimal (Lakehouse/CSV); <code>Converted</code> must be Whole Number on both sides</td>
+</tr>
+<tr>
+<td>DAX Studio shows <code>attemptFailed</code> for the Device query</td>
+<td>A relationship is missing or the wrong way round, or the Device column used is <code>WebSessions[Device]</code> instead of <code>WebDevice[Device]</code></td>
+<td>Check the five relationships in step 22; use the dimension's column in the visual</td>
+</tr>
+<tr>
+<td><code>WebSessions_Agg</code> cannot be set to Dual</td>
+<td>Dual is only offered for tables that can be queried at the source; after Import it is fixed</td>
+<td>Correct: the aggregation table should be Import. Dual is for the dimensions</td>
+</tr>
+<tr>
+<td><em>Potential security risk</em> dialog appears again on every refresh</td>
+<td>Expected the first time a new DirectQuery source is combined with Import data</td>
+<td>Click OK; <strong>File → Options → Security</strong> controls the prompt</td>
+</tr>
+<tr>
+<td><strong>Make changes to this model</strong> missing in the thin report</td>
+<td>Tenant setting <em>Allow DirectQuery connections to Power BI semantic models</em> off, no Build permission, or the model is in a workspace you cannot access</td>
+<td>Ask the Fabric admin; confirm Build; use the Offline alternative</td>
+</tr>
+<tr>
+<td>Composite table shows the same <code>Total Revenue</code> on every region</td>
+<td>Relationship direction is Stores → WebPlans2027 or inactive</td>
+<td>Step 40: WebPlans2027 (one) → Stores (many), single direction, active</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas and settings used in this lab, in order:</p>
+<pre class="highlight"><code class="language-m">// WebSessions (DirectQuery) — Path 1
+let
+    Source = Sql.Database("localhost\SQLEXPRESS", "Meridian"),
+    WebSessions = Source{[Schema = "dbo", Item = "WebSessions"]}[Data]
+in
+    WebSessions</code></pre>
+<pre class="highlight"><code class="language-m">// WebSessions_Agg — reference of WebSessions, then set to Import
+let
+    Source = WebSessions,
+    Grouped = Table.Group(
+        Source,
+        {"SessionDate", "Device", "Channel"},
+        {
+            {"Sessions",  each Table.RowCount(_), Int64.Type},
+            {"Converted", each List.Sum([Converted]), Int64.Type},
+            {"Revenue",   each List.Sum([RevenueAttributed]), Currency.Type}
+        }
+    ),
+    Typed = Table.TransformColumnTypes(Grouped, {{"SessionDate", type date}})
+in
+    Typed</code></pre>
+<pre class="highlight"><code class="language-m">// WebDevice (Dual); WebChannel is identical with "Channel"
+let
+    Source = WebSessions,
+    Column = Table.SelectColumns(Source, {"Device"}),
+    Distinct = Table.Distinct(Column)
+in
+    Distinct</code></pre>
+<p>Storage modes: <code>WebSessions</code> DirectQuery · <code>WebSessions_Agg</code> Import (hidden) · <code>WebDevice</code>, <code>WebChannel</code> Dual · everything else Import.</p>
+<p>Manage aggregations: SessionDate/Device/Channel → GroupBy on the same WebSessions columns; Sessions → Count table rows (WebSessions); Converted → Sum (WebSessions[Converted]); Revenue → Sum (WebSessions[RevenueAttributed]); precedence 0.</p>
+<pre class="highlight"><code class="language-dax">Sessions = COUNTROWS ( WebSessions )
+Conversions = SUM ( WebSessions[Converted] )
+Conversion Rate = DIVIDE ( [Conversions], [Sessions] )
+Web Revenue Attributed = SUM ( WebSessions[RevenueAttributed] )
+Revenue per Session = DIVIDE ( [Web Revenue Attributed], [Sessions] )
+Plan Revenue 2027 = SUM ( WebPlans2027[PlannedRevenue] )
+Plan vs 2026 Actual % =
+    DIVIDE ( [Plan Revenue 2027] - [Total Revenue], [Total Revenue] )</code></pre>
+<pre class="highlight"><code class="language-dax">-- DAX Studio: hit
+EVALUATE
+SUMMARIZECOLUMNS ( WebDevice[Device], "Sessions", [Sessions],
+    "Conversions", [Conversions], "Revenue", [Web Revenue Attributed] )
+-- DAX Studio: miss
+EVALUATE
+SUMMARIZECOLUMNS ( WebSessions[SessionHour], "Sessions", [Sessions] )
+-- DAX Studio: hit through Dates
+EVALUATE
+SUMMARIZECOLUMNS ( Dates[Year], "Sessions", [Sessions],
+    "Conversion Rate", [Conversion Rate] )</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Sessions 300,000; Mobile 174,078 · Desktop 105,078 · Tablet 20,844; Direct query line present; Storage Mode: Mixed</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>WebSessions_Agg 11,858 rows; WebDevice 3; WebChannel 6</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Matrix total 300,000 (2025: 167,749; 2026: 132,251; Organic Search 90,043); Conversion Rate 6.38%; Web Revenue Attributed $4,042,829.24; hours 12,222–12,668</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Device query = hit (matchFound, Scan), Desktop 105,078 / 6,659 / $1,404,549.59; Hour query = miss (attemptFailed, SQL); Year query = hit, 2025 6.42%, 2026 6.33%</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Thin: Total Revenue $50,613,219.96, Sessions 300,000; composite 2026: Online $5,271,057.20 · East $1,845,212.57 · West $1,671,490.67 · Central $1,136,956.07 · Mountain $832,423.69; plan total $13,350,000</td>
+</tr>
+<tr>
+<td>D</td>
+<td>One-page ADR: decision, 5 options filled, ≥2 negatives, 1 revisit trigger</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../../level-2/module-12-capstone/index.html">← L2 · 12 Level 2 capstone — Meridian Executive Analytics</a><a class="pn next" href="../module-02-fabric-for-bi/index.html">L3 · 02 Microsoft Fabric for the BI developer →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

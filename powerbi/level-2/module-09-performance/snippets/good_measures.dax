@@ -1,0 +1,46 @@
+// Module 09, Lab 9, Part C: the fast equivalents. Each returns exactly the same
+// value as its "Bad" twin in bad_measures.dax.
+// Four of the six already exist in a file that followed the chain: Online Revenue
+// (Level 1 M10 / Module 04), Average Order Value (X) (Module 05), Customer Count and
+// Margin % (Level 1; Module 05's VAR refactor is equivalent). Do not duplicate them.
+// Assumes the Level 1 measures exist: Total Revenue, Total Cost, Gross Margin.
+// If not, create them first:
+//   Total Revenue = SUM ( Sales[LineTotal] )
+//   Total Cost    = SUM ( Sales[LineCost] )
+//   Gross Margin  = [Total Revenue] - [Total Cost]
+
+// 1. Boolean filter on the dimension column.             Expected: $21,886,208.83
+Online Revenue =
+CALCULATE ( [Total Revenue], Stores[Channel] = "Online" )
+
+// 2. One grouped scan via context transition.            Expected: $465.64
+//    (Level 1's Average Order Value = DIVIDE ( [Total Revenue], [Order Count] ) is also correct.)
+Average Order Value (X) =
+AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] )
+
+// 3. Say what you mean.                                   Expected: 22,726
+Customer Count =
+DISTINCTCOUNT ( Sales[CustomerID] )
+
+// 4. Reuse measures; DIVIDE handles the zero case.        Expected: 46.02%
+Margin % =
+DIVIDE ( [Gross Margin], [Total Revenue] )
+
+// 5. Context transition instead of FILTER per product.    Expected: $803,626.14
+Top Product Revenue =
+MAXX ( VALUES ( Products[ProductID] ), [Total Revenue] )
+
+// 5b. Equivalent with TOPN, used in Part D for comparison.
+Top Product Revenue (TOPN) =
+SUMX (
+    TOPN ( 1, VALUES ( Products[ProductID] ), [Total Revenue], DESC ),
+    [Total Revenue]
+)
+
+// 6. Boolean filter replaces the IF.                      Expected: $25,574,280.16
+Discounted Revenue =
+CALCULATE ( [Total Revenue], Sales[Discount] > 0 )
+
+// Stretch: read the aggregation table built in Power Query (Sales_Agg).
+Revenue (Agg) =
+SUM ( Sales_Agg[Revenue] )

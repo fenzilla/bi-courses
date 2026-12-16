@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: DAX II — evaluation context · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li class="current"><a href="index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 03</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-03-evaluation-context-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-03-predict-build-inspect-evaluation-context-in-practice">Lab 03: Predict, build, inspect — evaluation context in practice</h1>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 03<br />
+<strong>Time:</strong> 90 minutes (Part A 25 · Part B 15 · Part C 15 · Part D 15 · Part E 5, plus reading)<br />
+<strong>Stakeholder request:</strong> Tomás Reyes, Merchandising Director, asks: "I want lifetime revenue on every product and a first-order date on every customer as attributes I can slice by, and I want to know why the last analyst's 'product revenue' column showed fifty million dollars on every row."<br />
+<strong>You will build:</strong> five calculated columns (two of them deliberately wrong, then deleted), a four-measure context inspector, two AVERAGEX comparison measures, and two DAX queries in DAX query view.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M02.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M03.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: none to load. All formulas are in <code>snippets/calculated_columns.dax</code>, <code>snippets/measures.dax</code> and <code>snippets/queries.dax</code>.</li>
+<li>Concepts from the lecture this lab exercises, in order (slide titles quoted): row context in calculated columns and why SUM ignores it ("Row context: what it is and is not", "Prediction 1: SUM in a calculated column"), RELATED and RELATEDTABLE ("Reaching across relationships from a row"), context transition with CALCULATE ("CALCULATE turns the current row into filters", "Context transition, step by step"), the hidden CALCULATE around measures inside iterators ("The hidden CALCULATE around every measure" and the quiz that follows "Expanded tables, lightly"), the context inspector ("The context inspector: four measures", "Demo: watching context move"), DAX query view ("DAX query view: EVALUATE and DEFINE MEASURE"), EARLIER vs VAR ("EARLIER vs VAR for the same ranking", "Ranking products two ways"; stretch only).</li>
+<li><strong>The rule of this lab:</strong> every step marked ✍️ asks you to write a prediction <em>before</em> you press Enter. Write it in a text file or on paper. The checkpoints tell you whether you were right. A wrong prediction you can explain afterwards is worth more than a right one you cannot.</li>
+<li>The model already has <code>_Measures</code> with <code>Total Revenue = SUM ( Sales[LineTotal] )</code> from Level 1. If it does not, create it first (Rejoining, step 4).</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Power BI Desktop, <strong>Home → Get data → Text/CSV</strong>, and load <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code> and <code>sales_all.csv</code> from <code>shared-data/data/L1-core/</code>. Rename the queries <code>Products</code>, <code>Stores</code>, <code>Customers</code>, <code>Dates</code>, <code>Sales</code>. (The Returns, Targets, Employees and Inventory tables from Modules 01–02 are not used in this lab; load them only if you want the full chain.)</li>
+<li>In <strong>Model view</strong>, create one-to-many, single-direction relationships: <code>Sales[ProductID]</code> → <code>Products[ProductID]</code>, <code>Sales[StoreID]</code> → <code>Stores[StoreID]</code>, <code>Sales[CustomerID]</code> → <code>Customers[CustomerID]</code>, <code>Sales[OrderDate]</code> → <code>Dates[Date]</code>.</li>
+<li>Select <code>Dates</code>, <strong>Table tools → Mark as date table</strong>, column <code>Date</code>. <strong>File → Options and settings → Options → Current file → Data Load</strong>, untick <strong>Auto date/time</strong>.</li>
+<li><strong>Home → Enter data</strong>, name the table <code>_Measures</code>, <strong>Load</strong>. Select it, <strong>Table tools → New measure</strong>: <code>Total Revenue = SUM ( Sales[LineTotal] )</code>, format Currency, 2 decimals. Hide <code>Column1</code>.</li>
+</ol>
+<p>Check: a card with <code>Total Revenue</code> reads <strong>$50,613,219.96</strong> and <code>Sales</code> has 169,502 rows in Table view.</p>
+<hr />
+<h2 id="part-a-row-context-in-calculated-columns-predicted-25-min">Part A: Row context in calculated columns, predicted (≈25 min)</h2>
+<p>Work in <strong>Table view</strong> (the grid icon on the left). Select a table in the <strong>Data</strong> pane, then <strong>Table tools → New column</strong>. Each column's formula goes in the formula bar; press <strong>Enter</strong> to commit.</p>
+<h3 id="a1-the-wrong-way-on-purpose">A1. The wrong way, on purpose</h3>
+<ol>
+<li>Select the <code>Sales</code> table. <strong>Table tools → New column</strong>.</li>
+<li>✍️ <strong>Predict:</strong> you are about to create <code>All Revenue Wrong = SUM ( Sales[LineTotal] )</code> as a column on Sales. What will the first row show? What will the last row show? Write both down.</li>
+<li>Enter the formula:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">All Revenue Wrong =
+SUM ( Sales[LineTotal] )</code></pre>
+<ol start="4">
+<li>Scroll the grid. Look at ten rows at random, then scroll to the bottom.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Table view of Sales with the All Revenue Wrong column showing 50,613,219.96 on every visible row.</em></p>
+<p>✅ <strong>Checkpoint A1:</strong> Every one of the 169,502 rows shows <strong>50,613,219.96</strong>. Method: SUM of LineTotal over the entire Sales table, because a calculated column has a row context (the current row) but no filter context, and SUM aggregates whatever is in the filter context, which is everything. If your prediction was "this line's revenue", that is the mistake the lecture warned about; write one sentence on why it is wrong before continuing.</p>
+</blockquote>
+<h3 id="a2-reaching-the-one-side-with-related">A2. Reaching the one side with RELATED</h3>
+<ol start="5">
+<li>Still on <code>Sales</code>, <strong>Table tools → New column</strong>.</li>
+<li>✍️ <strong>Predict:</strong> <code>Sales[Category] = RELATED ( Products[Category] )</code>. Will each row show one category, all seven, or an error? Why can a bare RELATED work here when SUM could not?</li>
+<li>Enter:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Category =
+RELATED ( Products[Category] )</code></pre>
+<ol start="8">
+<li>Click the column header's drop-down arrow and look at the filter list of distinct values.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A2:</strong> Each row shows exactly one category; the header filter lists <strong>7</strong> distinct values. RELATED follows the many-to-one relationship from the current Sales row to its single matching Products row. Row context does cross a relationship, but only when you ask it to with RELATED.</p>
+</blockquote>
+<h3 id="a3-three-ways-to-get-product-revenue-two-of-them-right">A3. Three ways to get product revenue, two of them right</h3>
+<ol start="9">
+<li>Select the <code>Products</code> table. <strong>Table tools → New column</strong>.</li>
+<li>
+<p>✍️ <strong>Predict</strong> all three results before building any of them:</p>
+<ul>
+<li><code>Product Revenue Wrong = SUM ( Sales[LineTotal] )</code></li>
+<li><code>Product Revenue = CALCULATE ( SUM ( Sales[LineTotal] ) )</code></li>
+<li><code>Product Revenue X = SUMX ( RELATEDTABLE ( Sales ), Sales[LineTotal] )</code><br />
+Which two will agree? What will the third show?</li>
+</ul>
+</li>
+<li>
+<p>Create the first column:</p>
+</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Product Revenue Wrong =
+SUM ( Sales[LineTotal] )</code></pre>
+<ol start="12">
+<li>Create the second. With <code>Products</code> still selected, <strong>Table tools → New column</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Product Revenue =
+CALCULATE ( SUM ( Sales[LineTotal] ) )</code></pre>
+<ol start="13">
+<li>Create the third:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Product Revenue X =
+SUMX ( RELATEDTABLE ( Sales ), Sales[LineTotal] )</code></pre>
+<ol start="14">
+<li>Select <code>Product Revenue</code> and <code>Product Revenue X</code>; in the <strong>Column tools</strong> ribbon set <strong>Format → Currency</strong>, 2 decimals.</li>
+<li>Click the <code>Product Revenue</code> column header to sort; click again so the largest value is on top (the arrow in the header points down).</li>
+<li>Compare the three columns across the first ten rows.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Products sorted by Product Revenue descending; Expedition Paddle 330 on top at $803,626.14, with Product Revenue X equal on every row and Product Revenue Wrong reading 50,613,219.96 throughout.</em></p>
+<p>✅ <strong>Checkpoint A3:</strong> <code>Product Revenue Wrong</code> = <strong>50,613,219.96</strong> on all 343 rows (same reason as A1). <code>Product Revenue</code> and <code>Product Revenue X</code> agree on every row; the top product is <strong>Expedition Paddle 330</strong> at <strong>$803,626.14</strong>, followed by Thermal Dry Bag 270 ($760,446.93) and Storm Paddle 160 ($751,826.08), matching REFERENCE_NUMBERS. Method: CALCULATE performs context transition, turning the current Products row into a filter on Products that flows to Sales; RELATEDTABLE does the same because it is CALCULATETABLE in disguise.</p>
+</blockquote>
+<h3 id="a4-customer-attributes-with-context-transition">A4. Customer attributes with context transition</h3>
+<ol start="17">
+<li>Select the <code>Customers</code> table. <strong>Table tools → New column</strong>.</li>
+<li>✍️ <strong>Predict:</strong> <code>First Order Date = CALCULATE ( MIN ( Sales[OrderDate] ) )</code>. What will a customer who has never ordered show? What would the column show without CALCULATE?</li>
+<li>Enter:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">First Order Date =
+CALCULATE ( MIN ( Sales[OrderDate] ) )</code></pre>
+<ol start="20">
+<li>Set <strong>Column tools → Format → Date</strong> (any short date format).</li>
+<li><strong>Table tools → New column</strong> again:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Order Count =
+CALCULATE ( DISTINCTCOUNT ( Sales[OrderID] ) )</code></pre>
+<ol start="22">
+<li>Verify with a visual. Switch to <strong>Report view</strong> and add a new page named <code>Lab 3</code>. Select <code>_Measures</code> in the Data pane and create a helper measure:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Customer Rows =
+COUNTROWS ( Customers )</code></pre>
+<ol start="23">
+<li>Insert a <strong>Card</strong> visual and drop <code>Customer Rows</code> onto it (it reads 24,000). With the card selected, drag <code>Customers[First Order Date]</code> into the <strong>Filters pane</strong> under <em>Filters on this visual</em>, change the filter type to <strong>Advanced filtering</strong>, and set <em>is on or after</em> <code>1/1/2025</code> <strong>And</strong> <em>is before</em> <code>1/1/2026</code>. Click <strong>Apply filter</strong>.</li>
+<li>Insert a second <strong>Card</strong> with <code>Customer Rows</code>. In the Filters pane, drag <code>Customers[Order Count]</code> onto this visual, <strong>Advanced filtering</strong>, <em>is greater than or equal to</em> <code>2</code>, <strong>Apply filter</strong>.</li>
+<li>Insert a third <strong>Card</strong> with <code>Customer Rows</code> and a visual-level filter on <code>Customers[First Order Date]</code> of type <strong>Advanced filtering</strong>, <em>is blank</em>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A4:</strong> Customers whose <code>First Order Date</code> falls in 2025 = <strong>1,892</strong>. Customers with <code>Order Count</code> ≥ 2 = <strong>20,959</strong>. Both are in REFERENCE_NUMBERS (Customer analytics). Also: <strong>1,274</strong> customers show a blank <code>First Order Date</code> and a blank <code>Order Count</code> (24,000 − 22,726 buyers); a blank, not zero, because the transitioned filter leaves no Sales rows and MIN or DISTINCTCOUNT of nothing is blank. Without CALCULATE, <code>First Order Date</code> would read <strong>2022-01-01</strong> on every row (the MIN of the whole Sales table).</p>
+</blockquote>
+<p>The filters are visual-level, so they do not affect Part B. Build Part B on a fresh page anyway.</p>
+<h2 id="part-b-making-filter-context-visible-15-min">Part B: Making filter context visible (≈15 min)</h2>
+<p>Now the other context. Measures have no row context; they live in whatever filter context the visual gives them. You will build four tiny measures that <em>report</em> that context.</p>
+<ol start="26">
+<li>In <strong>Report view</strong>, select <code>_Measures</code> in the Data pane. <strong>Table tools → New measure</strong>, four times:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Rows In Context =
+COUNTROWS ( Sales )</code></pre>
+<pre class="highlight"><code class="language-dax">Categories In Context =
+COUNTROWS ( VALUES ( Products[Category] ) )</code></pre>
+<pre class="highlight"><code class="language-dax">Is Category Filtered =
+ISFILTERED ( Products[Category] )</code></pre>
+<pre class="highlight"><code class="language-dax">Selected Year =
+SELECTEDVALUE ( Dates[Year], "Multiple" )</code></pre>
+<ol start="27">
+<li>Add a new page named <code>Inspector</code>. Insert a <strong>Matrix</strong>: <code>Products[Category]</code> on <strong>Rows</strong>, <code>Dates[Year]</code> on <strong>Columns</strong>, and all four measures in <strong>Values</strong>. (If Year shows a hierarchy, pick the plain <code>Year</code> column.)</li>
+<li>✍️ <strong>Predict</strong> the four values in the cell Camping × 2025, and the four values in the bottom-right grand total, before reading them.</li>
+<li>Read the Camping × 2025 cell and the grand total cell.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the inspector matrix; the Camping / 2025 cell reads 5,277 · 1 · True · 2025 and the grand total reads 169,502 · 7 · False · Multiple.</em></p>
+<p>✅ <strong>Checkpoint B1:</strong> Camping × 2025: <strong>Rows In Context 5,277</strong>, <strong>Categories In Context 1</strong>, <strong>Is Category Filtered True</strong>, <strong>Selected Year 2025</strong>. Grand total: <strong>169,502 · 7 · False · Multiple</strong>. Method: the cell's filter context (Category = Camping, Year = 2025) flows to Sales and leaves 5,277 lines (the count of 2025 Camping order lines); the total cell has no matrix filters at all. Cross-check: <code>Total Revenue</code> in the same cell is $1,718,974.56 (REFERENCE_NUMBERS year × category).</p>
+</blockquote>
+<ol start="30">
+<li>Add a <strong>Slicer</strong> on <code>Stores[Region]</code> and select <strong>West</strong>. ✍️ <strong>Predict</strong> which of the four measures change in the Camping × 2025 cell and which do not.</li>
+<li>Observe. <code>Rows In Context</code> falls in every cell. <code>Is Category Filtered</code> and <code>Selected Year</code> are unchanged.</li>
+<li>Add a second <strong>Slicer</strong> on <code>Products[Category]</code> and select <strong>Camping</strong>. ✍️ <strong>Predict</strong> <code>Categories In Context</code> and <code>Is Category Filtered</code> in the Total row.</li>
+<li>Observe: the Total row now shows one category and <code>Is Category Filtered</code> = True, because the filter now comes from the slicer rather than from the matrix row.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B2:</strong> With only the Region = West slicer, the grand total <code>Rows In Context</code> equals the number of Sales lines sold in West stores and <code>Is Category Filtered</code> is still <strong>False</strong> in the grand total (a filter on Stores flows to Sales but not up to Products). With Category = Camping also selected, every cell including totals shows <code>Is Category Filtered</code> = <strong>True</strong> and <code>Categories In Context</code> = <strong>1</strong>. Clear both slicers before Part C.</p>
+</blockquote>
+<h2 id="part-c-the-context-transition-trap-15-min">Part C: The context transition trap (≈15 min)</h2>
+<p>A measure reference inside an iterator carries a hidden CALCULATE. Here that is harmless; next it is not.</p>
+<ol start="34">
+<li>In <code>_Measures</code>, create two measures (format both Currency, 2 decimals):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Avg Line Revenue Wrong =
+AVERAGEX ( Sales, [Total Revenue] )</code></pre>
+<pre class="highlight"><code class="language-dax">Avg Line Revenue =
+AVERAGEX ( Sales, Sales[LineTotal] )</code></pre>
+<ol start="35">
+<li>✍️ <strong>Predict:</strong> on a card with no filters, are the two equal? Think about what <code>[Total Revenue]</code> does on each iterated Sales row.</li>
+<li>Add two <strong>Card</strong> visuals with the two measures.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C1:</strong> Both read <strong>$298.60</strong>. Method: total revenue $50,613,219.96 ÷ 169,502 lines. They agree because <code>[Total Revenue]</code> transitions each Sales row into a filter on <em>all</em> its columns, including <code>OrderLineID</code>, which is unique; the filter therefore matches exactly one Sales row, and SUM of one row's LineTotal is that row's LineTotal. The "Wrong" one is not numerically wrong here, only slower and needlessly indirect. If Sales had duplicate rows (no unique key), the measure version would double-count them (lecture table "The trap: context transition on duplicate rows").</p>
+</blockquote>
+<ol start="37">
+<li>Now a case where the hidden CALCULATE changes everything. Create:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Avg Product Revenue =
+AVERAGEX ( Products, [Total Revenue] )</code></pre>
+<pre class="highlight"><code class="language-dax">Avg Product Revenue No Transition =
+AVERAGEX ( Products, SUM ( Sales[LineTotal] ) )</code></pre>
+<ol start="38">
+<li>✍️ <strong>Predict</strong> both before adding them to cards. Hint: there are 343 products.</li>
+<li>Add two cards.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C2:</strong> <code>Avg Product Revenue</code> = <strong>$147,560.41</strong>. <code>Avg Product Revenue No Transition</code> = <strong>$50,613,219.96</strong>. Method for the first: <code>[Total Revenue]</code> is a measure, so each Products row transitions into a filter and returns that product's lifetime revenue; AVERAGEX averages the non-blank results. All 343 Meridian products have at least one sale (verified in Python: <code>sales.groupby("ProductID").LineTotal.sum()</code> has 343 rows), so the average is $50,613,219.96 ÷ 343 = $147,560.41. <strong>Caution:</strong> AVERAGEX skips blanks, so if any product had no sales the divisor would be smaller than 343; always check the count of non-blank values before dividing by the table's row count. Method for the second: with a raw SUM there is no CALCULATE, no transition, so all 343 iterations return the grand total and their average is the grand total.</p>
+</blockquote>
+<ol start="40">
+<li>One more, to see the blank-skipping rule bite: create and card it.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Avg Customer Revenue =
+AVERAGEX ( Customers, [Total Revenue] )</code></pre>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C3:</strong> <strong>$2,227.11</strong>, which is $50,613,219.96 ÷ <strong>22,726</strong> buyers, not ÷ 24,000 customers ($2,108.88). The 1,274 customers with no orders return blank from <code>[Total Revenue]</code> and AVERAGEX ignores them. This is the same number as Level 1's <code>Revenue per Customer</code>, reached by a different route.</p>
+</blockquote>
+<h2 id="part-d-dax-query-view-15-min">Part D: DAX query view (≈15 min)</h2>
+<ol start="41">
+<li>Click the <strong>DAX query view</strong> icon in the left-hand view bar (fourth icon, below Model view). If it is missing, <strong>File → Options and settings → Options → Preview features</strong> and enable it, then restart Power BI Desktop (it has been generally available since 2024, so this is rarely needed).</li>
+<li>In the query editor, replace any sample text with:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">EVALUATE
+SUMMARIZECOLUMNS (
+    Products[Category],
+    "Revenue", [Total Revenue]
+)
+ORDER BY [Revenue] DESC</code></pre>
+<ol start="43">
+<li>Click <strong>Run</strong> (or press F5). Compare the seven rows with REFERENCE_NUMBERS, <em>Revenue by category</em>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D1:</strong> Water Sports <strong>19,838,886.94</strong>, Camping <strong>7,476,682.82</strong>, Climbing <strong>5,572,667.55</strong>, Apparel <strong>5,172,548.28</strong>, Hiking <strong>4,873,910.96</strong>, Footwear <strong>4,873,053.34</strong>, Accessories <strong>2,805,470.07</strong>. SUMMARIZECOLUMNS evaluates the measure in one filter context per category, exactly as a matrix row does.</p>
+</blockquote>
+<ol start="44">
+<li>Prototype a measure without adding it to the model. Replace the query with:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">DEFINE
+    MEASURE _Measures[Revenue per Order] =
+        DIVIDE ( [Total Revenue], DISTINCTCOUNT ( Sales[OrderID] ) )
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    Products[Category],
+    "Revenue", [Total Revenue],
+    "Revenue per Order", [Revenue per Order]
+)
+ORDER BY [Revenue] DESC</code></pre>
+<ol start="45">
+<li>Run it. ✍️ <strong>Predict</strong> first: will the per-category values be above or below the overall $465.64, and why might <em>all</em> of them be below it?</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D2:</strong> Revenue per Order by category: Water Sports <strong>984.12</strong>, Camping <strong>348.92</strong>, Climbing <strong>252.08</strong>, Hiking <strong>220.30</strong>, Footwear <strong>211.09</strong>, Apparel <strong>203.38</strong>, Accessories <strong>121.33</strong>. Method (Python, same as the DAX): for each category, SUM of LineTotal ÷ distinct OrderID among that category's lines. Six of seven are below the overall $465.64 because an order containing lines from several categories is counted once in each category's order count, but each category only gets its own lines' revenue. Only Water Sports, with high-value items, exceeds the overall figure.</p>
+</blockquote>
+<ol start="46">
+<li>Optional: in the query editor, right-click the query-scoped measure name (or use the lightbulb / <strong>Update model with changes</strong> action that appears above the DEFINE block) to add <code>Revenue per Order</code> to the model. If you do, it lands in <code>_Measures</code>; format it as Currency.</li>
+</ol>
+<h2 id="part-e-clean-up-and-save-5-min">Part E: Clean up and save (≈5 min)</h2>
+<ol start="47">
+<li>In <strong>Table view</strong>, select <code>Sales</code>. Right-click the <code>All Revenue Wrong</code> column header → <strong>Delete</strong>. Confirm.</li>
+<li>Select <code>Products</code>. Delete <code>Product Revenue Wrong</code>. Keep <code>Product Revenue</code>; you may delete <code>Product Revenue X</code> if you prefer one column (no later module uses either column, but Module 09's VertiPaq Analyzer pass will show you what a calculated column costs).</li>
+<li>Keep <code>Sales[Category]</code>, <code>Customers[First Order Date]</code>, <code>Customers[Order Count]</code>, and all measures from Parts B and C except <code>Avg Product Revenue No Transition</code>, which you should delete (it is a teaching artefact, and its name tells the next analyst nothing).</li>
+<li><strong>File → Save as</strong> → <code>Meridian-L2-M03.pbix</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> The Data pane shows no column or measure with "Wrong" or "No Transition" in its name. A card with <code>Total Revenue</code> still reads <strong>$50,613,219.96</strong>.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L2-M03.pbix</code>.</li>
+<li>What you built: three correct calculated columns driven by context transition (<code>Products[Product Revenue]</code>, <code>Customers[First Order Date]</code>, <code>Customers[Order Count]</code>) plus <code>Sales[Category]</code> via RELATED; a four-measure context inspector you will reuse in Modules 04–07; AVERAGEX measures that show when the hidden CALCULATE matters; two DAX queries including a DEFINE MEASURE prototype.</li>
+<li>What's next: Module 04 opens this file and uses the inspector matrix to show what CALCULATE's filter arguments, ALL, ALLSELECTED and KEEPFILTERS do to the filter context you can now see.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol start="51">
+<li><strong>Rank products two ways.</strong> On <code>Products</code>, add <code>Revenue Rank (EARLIER)</code> and <code>Revenue Rank</code> using the EARLIER and VAR formulas from <code>snippets/calculated_columns.dax</code> (lecture slide "Ranking products two ways"). Sort by <code>Revenue Rank</code>. — <em>Answer:</em> both columns agree on every row; Expedition Paddle 330 = 1, Thermal Dry Bag 270 = 2, Storm Paddle 160 = 3. There are no ties in product revenue (verified in Python), so there are no duplicate ranks. Then break the VAR version on purpose: replace <code>ThisRevenue</code> inside FILTER with <code>Products[Product Revenue]</code> and observe that every row turns blank (the lecture quiz after "Rules of thumb for row context": both references resolve to the inner row, the comparison is always false, FILTER returns no rows, COUNTROWS of an empty table is blank).</li>
+<li><strong>A sliceable first-order year.</strong> On <code>Customers</code>, add <code>First Order Year = YEAR ( Customers[First Order Date] )</code> and use it as a slicer against <code>Total Revenue</code>. — <em>Answer:</em> it works as a slicer because it is a stored column; the count of customers per first-order year is 2022: 11,410 · 2023: 5,288 · 2024: 2,853 · 2025: 1,892 · 2026: 1,283 (Python: <code>sales.groupby("CustomerID").OrderDate.min().dt.year.value_counts()</code>), and customers with no orders show a blank year. Note that <code>YEAR ( BLANK () )</code> returns 1899 in some DAX contexts; if you see 1899 rows, wrap the formula: <code>IF ( ISBLANK ( Customers[First Order Date] ), BLANK (), YEAR ( Customers[First Order Date] ) )</code>.</li>
+<li><strong>Prove the hidden CALCULATE.</strong> Create <code>Sum Of Product Revenue = SUMX ( Products, [Total Revenue] )</code> and <code>Sum Of Product Revenue No Transition = SUMX ( Products, SUM ( Sales[LineTotal] ) )</code>. — <em>Answer:</em> the first equals the grand total $50,613,219.96; the second equals 343 × $50,613,219.96 = <strong>$17,360,334,446.28</strong>. Delete both afterwards.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"A single value for column 'LineTotal' in table 'Sales' cannot be determined"</td>
+<td>You referenced a bare column in a measure (no row context)</td>
+<td>Wrap it in an aggregation (<code>SUM</code>) or iterate with <code>SUMX ( Sales, ... )</code></td>
+</tr>
+<tr>
+<td><code>Product Revenue</code> shows 50,613,219.96 on every row</td>
+<td>You typed <code>SUM</code> without <code>CALCULATE</code> (that is the Wrong column)</td>
+<td>Add <code>CALCULATE ( ... )</code> around the SUM, or use <code>SUMX ( RELATEDTABLE ( Sales ), ... )</code></td>
+</tr>
+<tr>
+<td><code>RELATED ( Products[Category] )</code> errors with "column cannot be found or may not be used"</td>
+<td>No active relationship from Sales to Products, or you are on the wrong table</td>
+<td>Check Model view: <code>Sales[ProductID]</code> → <code>Products[ProductID]</code> must be active; RELATED only works from the many side</td>
+</tr>
+<tr>
+<td>Checkpoint A4 gives a count other than 1,892 or 20,959</td>
+<td>The Filters pane filter is on the wrong field, or an older slicer is still active on the page</td>
+<td>Clear all slicers; the Advanced filter must be on <code>Customers[First Order Date]</code> (on or after 2025-01-01 and before 2026-01-01) or <code>Customers[Order Count]</code> ≥ 2</td>
+</tr>
+<tr>
+<td>Inspector grand total shows <code>Selected Year</code> = 2026 instead of Multiple</td>
+<td>A page or report-level filter on Year, or a slicer, is active</td>
+<td>Look at the Filters pane header for "filters applied" badges; clear them</td>
+</tr>
+<tr>
+<td>DAX query view is not in the view bar</td>
+<td>Older Desktop build, or the preview setting is off</td>
+<td>Update Power BI Desktop (monthly release) or enable it under Options → Preview features, then restart</td>
+</tr>
+<tr>
+<td>SUMMARIZECOLUMNS result shows an eighth, blank Category row</td>
+<td>A Sales row has a ProductID not present in Products</td>
+<td>Run <code>EVALUATE FILTER ( Sales, ISBLANK ( RELATED ( Products[ProductID] ) ) )</code>; with the shipped data this returns no rows</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-dax">-- Part A: calculated columns
+-- Sales
+All Revenue Wrong =
+SUM ( Sales[LineTotal] )                              -- 50,613,219.96 on every row; deleted in Part E
+
+Category =
+RELATED ( Products[Category] )
+
+-- Products
+Product Revenue Wrong =
+SUM ( Sales[LineTotal] )                              -- 50,613,219.96 on every row; deleted in Part E
+
+Product Revenue =
+CALCULATE ( SUM ( Sales[LineTotal] ) )               -- top: Expedition Paddle 330, 803,626.14
+
+Product Revenue X =
+SUMX ( RELATEDTABLE ( Sales ), Sales[LineTotal] )    -- identical to Product Revenue
+
+-- Customers
+First Order Date =
+CALCULATE ( MIN ( Sales[OrderDate] ) )               -- 1,892 customers in 2025; 1,274 blank
+
+Order Count =
+CALCULATE ( DISTINCTCOUNT ( Sales[OrderID] ) )       -- 20,959 customers with &gt;= 2
+
+-- helper measure for the checks
+Customer Rows =
+COUNTROWS ( Customers )
+
+-- Part B: context inspector (measures in _Measures)
+Rows In Context =
+COUNTROWS ( Sales )
+
+Categories In Context =
+COUNTROWS ( VALUES ( Products[Category] ) )
+
+Is Category Filtered =
+ISFILTERED ( Products[Category] )
+
+Selected Year =
+SELECTEDVALUE ( Dates[Year], "Multiple" )
+
+-- Part C: context transition inside iterators
+Avg Line Revenue Wrong =
+AVERAGEX ( Sales, [Total Revenue] )                  -- 298.60
+
+Avg Line Revenue =
+AVERAGEX ( Sales, Sales[LineTotal] )                 -- 298.60
+
+Avg Product Revenue =
+AVERAGEX ( Products, [Total Revenue] )               -- 147,560.41
+
+Avg Product Revenue No Transition =
+AVERAGEX ( Products, SUM ( Sales[LineTotal] ) )      -- 50,613,219.96; deleted in Part E
+
+Avg Customer Revenue =
+AVERAGEX ( Customers, [Total Revenue] )              -- 2,227.11
+
+-- Part D: DAX query view
+EVALUATE
+SUMMARIZECOLUMNS ( Products[Category], "Revenue", [Total Revenue] )
+ORDER BY [Revenue] DESC
+
+DEFINE
+    MEASURE _Measures[Revenue per Order] =
+        DIVIDE ( [Total Revenue], DISTINCTCOUNT ( Sales[OrderID] ) )
+EVALUATE
+SUMMARIZECOLUMNS (
+    Products[Category],
+    "Revenue", [Total Revenue],
+    "Revenue per Order", [Revenue per Order]
+)
+ORDER BY [Revenue] DESC
+
+-- Stretch 1
+Revenue Rank (EARLIER) =
+COUNTROWS (
+    FILTER ( Products, Products[Product Revenue] &gt; EARLIER ( Products[Product Revenue] ) )
+) + 1
+
+Revenue Rank =
+VAR ThisRevenue = Products[Product Revenue]
+RETURN
+    COUNTROWS ( FILTER ( Products, Products[Product Revenue] &gt; ThisRevenue ) ) + 1
+
+-- Stretch 2
+First Order Year =
+IF ( ISBLANK ( Customers[First Order Date] ), BLANK (), YEAR ( Customers[First Order Date] ) )
+
+-- Stretch 3
+Sum Of Product Revenue =
+SUMX ( Products, [Total Revenue] )                   -- 50,613,219.96
+
+Sum Of Product Revenue No Transition =
+SUMX ( Products, SUM ( Sales[LineTotal] ) )          -- 17,360,334,446.28</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td><code>All Revenue Wrong</code> = 50,613,219.96 on all 169,502 rows</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>7 distinct values in <code>Sales[Category]</code></td>
+</tr>
+<tr>
+<td>A3</td>
+<td><code>Product Revenue</code> = <code>Product Revenue X</code>; top Expedition Paddle 330 $803,626.14; <code>Product Revenue Wrong</code> = 50,613,219.96 everywhere</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>1,892 customers with First Order Date in 2025; 20,959 with Order Count ≥ 2; 1,274 blank</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Camping × 2025: 5,277 · 1 · True · 2025; grand total: 169,502 · 7 · False · Multiple</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Region slicer: Is Category Filtered stays False in total; Category slicer: True everywhere, 1 category in total</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Both $298.60</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>$147,560.41 vs $50,613,219.96</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>$2,227.11 (÷ 22,726 buyers, not ÷ 24,000)</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>Category revenues match REFERENCE_NUMBERS (Water Sports 19,838,886.94 … Accessories 2,805,470.07)</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Revenue per Order: Water Sports 984.12 · Camping 348.92 · Climbing 252.08 · Hiking 220.30 · Footwear 211.09 · Apparel 203.38 · Accessories 121.33</td>
+</tr>
+<tr>
+<td>E</td>
+<td>No "Wrong" or "No Transition" objects remain; Total Revenue $50,613,219.96</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-02-power-query-advanced/index.html">← L2 · 02 Power Query advanced — M, functions, folding, dataflows</a><a class="pn next" href="../module-04-calculate/index.html">L2 · 04 DAX III — CALCULATE and filter modifiers →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

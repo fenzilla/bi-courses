@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Stories, publishing and sharing · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level" open><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li class="current"><a href="index.html">11 · Stories, publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 11</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-11-stories-publishing-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-11-the-meridian-growth-story-build-publish-share">Lab 11: The Meridian Growth Story: build, publish, share</h1>
+<p><strong>Course:</strong> Tableau · Level 1 · Module 11<br />
+<strong>Time:</strong> 75 minutes (Part A 25 · Part B 25 · Part C 15 · Part D 10)<br />
+<strong>Stakeholder request:</strong> Dana Whitfield, CEO, asks: "I'm presenting five years of Meridian to the board. Give me a story I can click through in five steps, put it somewhere the board can open it, and send Lena a PDF and a slide for the pack."<br />
+<strong>You will build:</strong> a five-point Tableau story, a published workbook (Tableau Public or Tableau Cloud), a separately published <strong>Meridian Sales</strong> data source, and PDF / PowerPoint / Excel exports.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M10.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M11.twbx</code> plus the link to your published viz</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>Meridian-L1-M10.twbx</code>. If rejoining: <code>shared-data/data/L1-core/sales_all.csv</code>, <code>products.csv</code>, <code>stores.csv</code>.</li>
+<li>Accounts: Part B offers two paths. <strong>Public path:</strong> a free Tableau Public account (public.tableau.com). <strong>Cloud path:</strong> a Tableau Cloud trial or student site where your site role is <strong>Creator</strong>. If you have neither, follow the <em>Offline alternative</em> at the end of Part B.</li>
+<li>Concepts from the lecture this lab exercises: story points, captions, Update/Revert, navigator styles and story size (slides "What a story is", "Building a story, point by point", "Story or dashboard?", "Navigator styles (Layout tab)", "Demo: the first two points of the Meridian Growth Story"); Save to Tableau Public, hide from profile, download toggle, embed code ("What Tableau Public is", "Tableau Public: limits and strengths", "Publishing to Tableau Public"); projects, Publish Workbook options, web authoring, subscriptions, alerts, Bridge ("Tableau Cloud vs Tableau Server" through "Also in the sharing toolbox"); publishing a data source and Replace Data Source ("Publish the data source separately: why Sam insists"); exports ("Export options: handing over a static copy", "Demo: three exports in three minutes").</li>
+<li>Sheet and field names below are those used in Labs 02–10: fields <code>Order Date</code>, <code>Line Total</code>, <code>Channel</code>, <code>Category</code>; sheets <em>Revenue Trend</em>, <em>Revenue by Category</em>, <em>Category × Year</em>, <em>Store Map</em>, the four KPI sheets (<em>KPI Revenue</em>, <em>KPI Margin %</em>, <em>KPI Orders</em>, <em>KPI AOV</em>) and the dashboards <em>Sales Overview</em> and <em>Products</em>. The sheet <em>Revenue by Year</em> that you build in Part A is new: Module 1 used that name on the old data source, but Lab 2 deleted those sheets.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau Desktop (or Tableau Public). <strong>Connect → Text file</strong> → <code>sales_all.csv</code>.</li>
+<li>On the Data Source page, <strong>Add</strong> <code>products.csv</code> and <code>stores.csv</code> from the left pane and drag each onto the canvas to relate them on <code>ProductID</code> and <code>StoreID</code> (relationship, not join).</li>
+<li>Rename the data source to <strong>Meridian Sales</strong> (double-click its name at the top left of the Data Source page) and rename the fields as in the Module 2 rename table, at minimum <code>OrderDate</code> → <strong>Order Date</strong>, <code>LineTotal</code> → <strong>Line Total</strong>, <code>LineCost</code> → <strong>Line Cost</strong>, <code>StoreName</code> → <strong>Store Name</strong>, <code>StoreID</code> → <strong>Store ID</strong>.</li>
+<li>Switch the connection to <strong>Extract</strong> (top right) and save the extract when prompted.</li>
+<li>Build three quick sheets: <strong>Revenue Trend</strong> (<code>Order Date</code> as continuous MONTH on Columns, <code>SUM(Line Total)</code> on Rows, line), <strong>Revenue by Category</strong> (<code>Category</code> on Rows, <code>SUM(Line Total)</code> on Columns, sorted descending bar), and a <strong>KPI Revenue</strong> text sheet (<code>SUM(Line Total)</code> on Text). Build a dashboard <strong>Sales Overview</strong> (fixed 1200 × 800) holding the three.</li>
+<li>Save as <code>Meridian-L1-M10.twbx</code> and continue. Your story will have simpler visuals than a classmate's but every checkpoint number will match.</li>
+</ol>
+<hr />
+<h2 id="part-a-build-the-meridian-growth-story-25-min">Part A: Build the "Meridian Growth Story" (≈25 min)</h2>
+<p>The story needs five points. Points 1 and 4 reuse existing content; points 2, 3 and 5 need three small new worksheets. Build the worksheets first.</p>
+<h3 id="a1-three-supporting-worksheets">A1. Three supporting worksheets</h3>
+<ol>
+<li><strong>Worksheet → New Worksheet</strong>. Rename it <strong>Revenue by Year</strong> (double-click the tab).</li>
+<li>Drag <code>Order Date</code> to <strong>Columns</strong>. Right-click the pill → choose the discrete <strong>Year</strong> (the blue one near the top of the menu).</li>
+<li>Drag <code>Line Total</code> to <strong>Rows</strong> (it becomes <code>SUM(Line Total)</code>). Marks card type: <strong>Bar</strong>.</li>
+<li>Drag <code>Line Total</code> to <strong>Label</strong> on the Marks card so each bar shows its value.</li>
+<li>Drag <code>Line Total</code> to <strong>Label</strong> a second time. Right-click this second pill → <strong>Quick Table Calculation → Percent Difference</strong>. It computes year over year (Table across is correct here).</li>
+<li>Right-click the YoY pill → <strong>Format…</strong> → Numbers: Percentage, 1 decimal place.</li>
+<li><strong>Worksheet → New Worksheet</strong>. Rename it <strong>Seasonality by Category</strong>.</li>
+<li>Drag <code>Order Date</code> to <strong>Columns</strong>, right-click → discrete <strong>Month</strong> (shows Jan … Dec).</li>
+<li>Drag <code>Line Total</code> to <strong>Rows</strong>. Drag <code>Category</code> to <strong>Color</strong>. Marks type: <strong>Line</strong>.</li>
+<li>Drag <code>Category</code> to <strong>Filters</strong> → tick only <strong>Water Sports</strong> and <strong>Apparel</strong> → <strong>OK</strong>. (This is the version Dana wants; the full seven-line version is a stretch goal.)</li>
+<li><strong>Worksheet → New Worksheet</strong>. Rename it <strong>Online Share by Year</strong>.</li>
+<li>Drag <code>Order Date</code> to <strong>Columns</strong> as discrete <strong>Year</strong>. Drag <code>Line Total</code> to <strong>Rows</strong>. Drag <code>Channel</code> (from Stores) to <strong>Color</strong>. Marks type: <strong>Bar</strong>.</li>
+<li>Right-click the <code>SUM(Line Total)</code> pill on Rows → <strong>Quick Table Calculation → Percent of Total</strong>.</li>
+<li>Right-click the same pill → <strong>Compute Using → Channel</strong>. Each year now stacks to 100%.</li>
+<li>Drag <code>Line Total</code> to <strong>Label</strong>, right-click → <strong>Quick Table Calculation → Percent of Total</strong>, right-click → <strong>Compute Using → Channel</strong>, then <strong>Format…</strong> → Percentage, 2 decimals.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Online Share by Year showing five 100% stacked bars with the Online segment labelled 36.04% in 2022 and 49.00% in 2026.</em></p>
+<p>✅ <strong>Checkpoint A1:</strong> On <em>Revenue by Year</em>, the 2025 bar is labelled <strong>$11,815,659.61</strong> and its YoY label reads <strong>12.9%</strong>. On <em>Online Share by Year</em>, the Online segment reads <strong>36.04%</strong> (2022), <strong>39.77%</strong> (2023), <strong>43.37%</strong> (2024), <strong>45.65%</strong> (2025), <strong>49.00%</strong> (2026). Method: SUM(Line Total) by Year; Online % = Online revenue ÷ total revenue for that year, from REFERENCE_NUMBERS "Revenue by channel and year".</p>
+</blockquote>
+<h3 id="a2-the-story">A2. The story</h3>
+<ol start="16">
+<li><strong>Story → New Story</strong>. Double-click the new tab and rename it <strong>Meridian Growth Story</strong>.</li>
+<li>In the <strong>Story</strong> pane (left), find <strong>Size</strong> at the bottom. Choose <strong>Custom size</strong> and type <strong>1200 × 900</strong> (our dashboards are 1200 × 800; the extra height makes room for the navigator).</li>
+<li><strong>Point 1.</strong> Drag the <strong>Sales Overview</strong> dashboard from the Story pane onto the canvas. Click <strong>Add a caption</strong> and type: <code>Meridian sold $50.6M across 2022–2026</code>.</li>
+<li><strong>Point 2.</strong> Click <strong>Blank</strong> in the Story pane (a new empty point appears in the navigator). Drag <strong>Revenue by Year</strong> onto it. Caption: <code>Revenue grew about 12% a year: $8.2M in 2022 to $11.8M in 2025</code>.</li>
+<li>On this point, click the 2026 bar, right-click → <strong>Exclude</strong> (2026 is January–October only, so it would look like a drop). Two small buttons appear above the point: click <strong>Update</strong> to save the excluded state to the point.</li>
+<li>Now click <strong>Revert</strong> once to see what it does: nothing changes, because Update already saved the state. (If you had clicked Revert before Update, 2026 would have returned.)</li>
+<li><strong>Point 3.</strong> <strong>Blank</strong> → drag <strong>Seasonality by Category</strong>. Caption: <code>Seasonality: Water Sports peaks in summer, Apparel in Nov–Dec</code>.</li>
+<li><strong>Point 4.</strong> <strong>Blank</strong> → drag <strong>Revenue by Category</strong>. It still carries the Module 6 <code>Selected Measure</code> and Margin % filter; set <strong>Select Measure</strong> to Revenue and, if the sheet does not already show a % of total label, drag <code>Line Total</code> to <strong>Label</strong>, right-click → <strong>Quick Table Calculation → Percent of Total</strong>. Caption: <code>Water Sports is 39.2% of all revenue: one category, two-fifths of the business</code>.</li>
+<li><strong>Point 5.</strong> <strong>Blank</strong> → drag <strong>Online Share by Year</strong>. Caption: <code>Online has grown from 36% of revenue in 2022 to 49% in 2026</code>.</li>
+<li>Click the <strong>Layout</strong> tab in the Story pane. Under <strong>Navigator style</strong> confirm <strong>Caption boxes</strong> is selected (try <strong>Numbers</strong> and <strong>Dots</strong> to see the difference, then return to Caption boxes). Leave <strong>Show arrows</strong> ticked.</li>
+<li>Click the first caption in the navigator, then press <strong>F7</strong> (Presentation mode) and click through all five points. Press <strong>Esc</strong> to exit.</li>
+<li>Rename the workbook's story tab if needed and <strong>File → Save</strong> as <code>Meridian-L1-M11.twbx</code> (keep saving as you go).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the story in Presentation mode on point 4, Caption boxes navigator across the top, Water Sports bar labelled 39.20%.</em></p>
+<p>✅ <strong>Checkpoint A2:</strong> The navigator shows exactly <strong>5</strong> caption boxes. Point 4's Water Sports bar is labelled <strong>39.20%</strong> (REFERENCE_NUMBERS "Revenue by category": $19,838,886.94 ÷ $50,613,219.96). Point 2 shows four bars (2022–2025) because the exclusion was saved with <strong>Update</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="part-b-publish-25-min-choose-one-path">Part B: Publish (≈25 min). Choose ONE path.</h2>
+<h3 id="path-1-tableau-public">Path 1: Tableau Public</h3>
+<ol start="28">
+<li>Check every data source is an extract: in the <strong>Data</strong> menu, each data source should show <strong>Extract</strong> ticked. If not, <strong>Data → Meridian Sales → Extract Data… → Extract</strong>.</li>
+<li><strong>File → Save to Tableau Public As…</strong> (in the Tableau Public app: <strong>File → Save to Tableau Public</strong>). Sign in with your Public account.</li>
+<li>Name the workbook <strong>Meridian L1 M11 – Growth Story</strong> and click <strong>Save</strong>. Wait for the upload; your browser opens the viz page.</li>
+<li>On the viz page click the <strong>settings (gear) / Edit Details</strong> control. Turn <strong>off</strong> <strong>Show Viz on Profile</strong>. Click <strong>Save</strong>.</li>
+<li>In the same settings, turn <strong>off</strong> <strong>Allow workbook and data download</strong> (Meridian data is synthetic, but practise protecting it). Save.</li>
+<li>Click <strong>Share</strong>. Copy the <strong>Link</strong> into a text file named <code>Meridian-L1-M11-link.txt</code>. Then copy the <strong>Embed Code</strong> (an <code>&lt;iframe&gt;</code>/<code>&lt;div&gt;</code> HTML snippet) into the same file.</li>
+<li>Test: open a <strong>private/incognito</strong> browser window and paste the link. The story should open, with the Caption boxes navigator, without you being signed in.</li>
+<li>Go to your profile page (click your name). Confirm the Growth Story does <strong>not</strong> appear in your gallery.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B (Public):</strong> The link opens in a private window and shows 5 story points; the viz is absent from your public profile; the viz page shows no Download button for the workbook.</p>
+</blockquote>
+<h3 id="path-2-tableau-cloud-trial-or-student-site">Path 2: Tableau Cloud (trial or student site)</h3>
+<ol start="36">
+<li>In your browser, sign in to your Tableau Cloud site. Click <strong>Explore</strong> in the left navigation.</li>
+<li><strong>New → Project</strong>. Name: <strong>Meridian Analytics (Dev)</strong>. Description: <code>Development project for Level 1 Tableau labs</code>. <strong>Create</strong>.</li>
+<li>Back in Desktop: <strong>Server → Sign In…</strong>. Enter your Cloud URL (for example <code>https://10ax.online.tableau.com</code> or the pod shown in your browser), sign in, pick your site if asked.</li>
+<li><strong>Server → Publish Workbook…</strong>.</li>
+<li><strong>Project:</strong> Meridian Analytics (Dev). <strong>Name:</strong> <code>Meridian L1 M11 – Growth Story</code>. <strong>Description:</strong> <code>Dana's five-point board story</code>. <strong>Tags:</strong> <code>meridian, sales, level-1</code>.</li>
+<li><strong>Sheets → Edit</strong>: untick the three new helper worksheets (<em>Revenue by Year</em>, <em>Seasonality by Category</em>, <em>Online Share by Year</em>) and any other helper sheets; keep <strong>Sales Overview</strong> and <strong>Meridian Growth Story</strong> ticked. (The story still works; hidden sheets are published but not shown as tabs.)</li>
+<li><strong>Permissions:</strong> leave at project defaults. <strong>Data Sources:</strong> leave as <em>Embedded in workbook</em> for now (Part C changes this).</li>
+<li><strong>More Options:</strong> tick <strong>Show sheets as tabs</strong> and <strong>Include external files</strong>. Click <strong>Publish</strong>. When the upload completes your browser opens the published workbook.</li>
+<li>Open the <strong>Sales Overview</strong> view in the browser. Click <strong>Edit</strong> (top toolbar) to enter <strong>web authoring</strong>. In the sheet list at the bottom, open <strong>Revenue by Category</strong>, drag <code>Region</code> to the <strong>Filters</strong> shelf → <strong>OK</strong>, right-click the pill → <strong>Show Filter</strong>. Click <strong>Publish</strong> (or <strong>Save</strong>) in the web authoring toolbar, then <strong>Done</strong>.</li>
+<li>Back on the view, click <strong>Watch → Subscriptions</strong>. Choose <strong>Weekly</strong>, a day and time, format <strong>Image</strong>, tick <strong>Don't send if view is empty</strong>, subject <code>Weekly Sales Overview</code>. <strong>Subscribe</strong>.</li>
+<li>Open the <strong>Meridian Growth Story</strong> view and step to point 2 (the yearly bars). A data-driven alert needs a continuous numeric axis, so a text-only KPI has none. In Desktop, create one more sheet <strong>KPI Revenue (alert)</strong>: drag <code>Line Total</code> to <strong>Rows</strong> (a single bar with a continuous axis). Republish the workbook (<strong>Server → Publish Workbook</strong>, same name, overwrite) with this sheet ticked.</li>
+<li>In the browser open <strong>KPI Revenue (alert)</strong>. Click the <strong>revenue axis</strong> to select it, then <strong>Watch → Alerts → Create</strong>. Condition: <strong>Above or equal to</strong>, threshold <strong>50,000,000</strong>, frequency <strong>Once daily at most</strong>, subject <code>Revenue passed $50M</code>. <strong>Create Alert</strong>. Because total revenue is $50,613,219.96 the alert is already true and will fire on its next check.</li>
+<li>Click the <strong>Meridian Sales</strong> data source (workbook page → <strong>Data Sources</strong> tab, or after Part C the published source) and look for <strong>Extract Refreshes</strong>. Note the message: an extract built from a local file cannot be scheduled from Cloud without <strong>Tableau Bridge</strong>. Write one sentence in <code>Meridian-L1-M11-link.txt</code> explaining why (Cloud cannot reach a file on your laptop; Bridge, installed inside the network, would run the refresh). Copy the workbook URL into the same file.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Cloud workbook page showing the Sales Overview and Meridian Growth Story tabs, with the Watch menu open.</em></p>
+<p>✅ <strong>Checkpoint B (Cloud):</strong> The workbook sits in <strong>Meridian Analytics (Dev)</strong> with two visible tabs; a subscription appears under your name → <strong>My Content → Subscriptions</strong>; one alert appears under <strong>My Content → Alerts</strong> with threshold <strong>$50,000,000</strong>; the Region filter you added in web authoring is visible on Revenue by Category.</p>
+</blockquote>
+<h3 id="offline-alternative-no-public-or-cloud-account">Offline alternative (no Public or Cloud account)</h3>
+<p>Complete Part A and Part D in full. For Part B, write a half-page <code>publish-plan.md</code> that lists, for the Cloud path: the project name, the workbook name and tags, which sheets you would publish and why, which More Options you would tick, the subscription schedule, the alert condition and the view it would attach to, and why the extract refresh needs Tableau Bridge. Then do Part C using <strong>File → Export As Packaged Data Source</strong> (see C-offline).</p>
+<hr />
+<h2 id="part-c-publish-the-data-source-separately-15-min">Part C: Publish the data source separately (≈15 min)</h2>
+<p>Sam wants one trusted <strong>Meridian Sales</strong> source other analysts can reuse.</p>
+<ol start="49">
+<li>In Desktop (signed in to Cloud for Path 2): <strong>Server → Publish Data Source → Meridian Sales</strong>.</li>
+<li><strong>Project:</strong> Meridian Analytics (Dev). <strong>Name:</strong> <code>Meridian Sales</code>. <strong>Description:</strong> <code>Order-line sales 2022–2026 (58 monthly files unioned) related to Products, Stores, Customers and Dates. Extract.</code> <strong>Tags:</strong> <code>meridian, sales</code>.</li>
+<li>Leave <strong>Update workbook to use the published data source</strong> ticked if offered. Click <strong>Publish</strong>. Your browser opens the published data source page; note the <strong>Extract Refreshes</strong> tab (Bridge needed for schedules).</li>
+<li>If the workbook did not switch automatically: in Desktop, <strong>Data → New Data Source → Tableau Server</strong>, choose <strong>Meridian Sales</strong> in Meridian Analytics (Dev), <strong>Connect</strong>. Then <strong>Data → Replace Data Source…</strong>: Current = the embedded <em>Meridian Sales</em>, Replacement = <em>Meridian Sales (Tableau Cloud)</em> → <strong>OK</strong>.</li>
+<li>In the Data pane, the data source now shows the published (server) icon. Right-click the old embedded source → <strong>Close</strong> once nothing uses it.</li>
+<li>Open the <strong>Meridian Growth Story</strong> and check every point still renders. <strong>File → Save</strong>.</li>
+<li><strong>Public path:</strong> Tableau Public cannot host a separate published data source. Instead <strong>Data → Meridian Sales → Add to Saved Data Sources…</strong> and save <code>Meridian Sales.tdsx</code> (choose the packaged type) next to your workbook. This is the file-based equivalent: a reusable, shareable data source. Open it in a new workbook (<strong>Connect → Saved Data Sources</strong>) to confirm it works.</li>
+<li><strong>C-offline:</strong> same as step 55.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> Point 1 of the story still shows total revenue <strong>$50,613,219.96</strong> after the replacement; the Data pane shows one data source. Cloud: the data source appears under <strong>Meridian Analytics (Dev) → Data Sources</strong>. Public/offline: <code>Meridian Sales.tdsx</code> exists and opens in a new workbook.</p>
+</blockquote>
+<hr />
+<h2 id="part-d-exports-for-the-board-pack-10-min">Part D: Exports for the board pack (≈10 min)</h2>
+<ol start="57">
+<li>Open the <strong>Sales Overview</strong> dashboard tab. <strong>File → Print to PDF…</strong>. Range: <strong>Active sheet</strong>. Paper: <strong>Letter</strong> (or A4), <strong>Landscape</strong>, Scaling <strong>Automatic</strong>. <strong>OK</strong> → save as <code>Meridian-Sales-Overview.pdf</code>.</li>
+<li><strong>File → Export As PowerPoint…</strong>. Tick <strong>Sales Overview</strong> and <strong>Meridian Growth Story</strong>. Save as <code>Meridian-Board.pptx</code>. Open it: a title slide plus one image slide per selected item.</li>
+<li>Open the <strong>Category × Year</strong> highlight table worksheet (or build one: <code>YEAR(Order Date)</code> on Columns, <code>Category</code> on Rows, <code>SUM(Line Total)</code> on Text). <strong>Worksheet → Export → Crosstab to Excel</strong>. Excel opens; save as <code>Meridian-Category-by-Year.xlsx</code>.</li>
+<li>Optional: <strong>Dashboard → Export Image…</strong> on Sales Overview → <code>Meridian-Sales-Overview.png</code>.</li>
+<li><strong>File → Save</strong> as <code>Meridian-L1-M11.twbx</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> In the Excel export, Water Sports 2025 = <strong>$4,634,831.55</strong> and Camping 2025 = <strong>$1,718,974.56</strong> (REFERENCE_NUMBERS "Revenue by year × category"). The PDF is one landscape page; the PowerPoint has 3 slides (title + 2).</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L1-M11.twbx</code>. Keep <code>Meridian-L1-M11-link.txt</code> (or <code>publish-plan.md</code>) and the three export files.</li>
+<li>What you built: a five-point story with insight captions and a Caption boxes navigator; a published workbook (hidden on Public, or in a Cloud Dev project with a subscription and an alert); a separately published / packaged Meridian Sales data source; PDF, PowerPoint and Excel exports.</li>
+<li>What's next: Module 12, the capstone, opens this file and asks for three dashboards plus a story, published.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li>Make the Seasonality point show all seven categories and add a sixth story point that <strong>duplicates</strong> point 3 (Story pane → <strong>Duplicate</strong>) with the filter set to <strong>Camping</strong> only, caption <code>Camping follows the same summer pattern</code>. — <em>Answer:</em> Duplicate copies the current point; change the Category filter to Camping on the copy and click <strong>Update</strong>. Camping's peak months are June–July, matching Water Sports.</li>
+<li>(Cloud) Change the alert so it fires when any <strong>yearly</strong> revenue bar exceeds <strong>$11M</strong> using the <em>Revenue by Year</em> axis. Which years trigger it? — <em>Answer:</em> Only <strong>2025</strong> ($11,815,659.61); 2026 is $10,757,140.20 (Jan–Oct) and 2024 is $10,465,846.94.</li>
+<li>Save the workbook also as a <code>.twb</code> (<strong>File → Save As → Tableau Workbook</strong>) and compare file sizes with the <code>.twbx</code>. Open the <code>.twb</code> on a machine without the data folder: what happens? — <em>Answer:</em> The <code>.twb</code> is a few hundred KB of XML with no data; Tableau cannot find the extract/CSV and asks you to locate it. The <code>.twbx</code> is many MB because the <code>.hyper</code> extract is zipped inside.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Story shows a dashboard squashed with scrollbars</td>
+<td>Story size smaller than the dashboard</td>
+<td>Story pane → Size → Custom 1200 × 900 (at least the dashboard's size plus ~100 px height)</td>
+</tr>
+<tr>
+<td>My filter change on a point disappeared</td>
+<td>Clicked Revert, or moved to another point without Update</td>
+<td>Re-apply the change and click <strong>Update</strong> above the point</td>
+</tr>
+<tr>
+<td>"Save to Tableau Public" is greyed out or errors about live data</td>
+<td>A data source is still a live connection</td>
+<td>Data → [source] → Extract Data…, then try again</td>
+</tr>
+<tr>
+<td>Publish Workbook: "the data source contains a file that is not accessible"</td>
+<td>Local file connection without packaging</td>
+<td>Tick <strong>Include external files</strong> in More Options, or use an extract</td>
+</tr>
+<tr>
+<td>Watch → Alerts is greyed out / "select a continuous axis"</td>
+<td>The view has no continuous numeric axis (text KPI)</td>
+<td>Alert on a bar or line sheet; select the axis first</td>
+</tr>
+<tr>
+<td>Replace Data Source leaves fields with red exclamation marks</td>
+<td>Field names differ between embedded and published source</td>
+<td>Right-click the broken field → <strong>Replace References…</strong> and pick the matching field</td>
+</tr>
+<tr>
+<td>Cloud refresh schedule cannot be created</td>
+<td>Extract is from a local file; Cloud cannot reach it</td>
+<td>Needs Tableau Bridge on a machine inside the network; note it and move on</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>No calculated fields are written in this lab; the three computations are quick table calculations:</p>
+<pre class="highlight"><code class="language-text">Revenue by Year, YoY label:
+  SUM([Line Total])  →  Quick Table Calculation: Percent Difference (Table across)
+Revenue by Category, share label:
+  SUM([Line Total])  →  Quick Table Calculation: Percent of Total
+Online Share by Year, bar and label:
+  SUM([Line Total])  →  Quick Table Calculation: Percent of Total  →  Compute Using: Channel</code></pre>
+<p>Equivalent explicit formulas, if you prefer to type them:</p>
+<pre class="highlight"><code class="language-text">// YoY % (table calc, Table across)
+(ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1)) / ABS(LOOKUP(ZN(SUM([Line Total])), -1))
+
+// Share of total (table calc)
+SUM([Line Total]) / TOTAL(SUM([Line Total]))</code></pre>
+<p>Story captions, in order:</p>
+<ol>
+<li>Meridian sold $50.6M across 2022–2026</li>
+<li>Revenue grew about 12% a year: $8.2M in 2022 to $11.8M in 2025</li>
+<li>Seasonality: Water Sports peaks in summer, Apparel in Nov–Dec</li>
+<li>Water Sports is 39.2% of all revenue: one category, two-fifths of the business</li>
+<li>Online has grown from 36% of revenue in 2022 to 49% in 2026</li>
+</ol>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>2022 $8,207,620.96 · 2023 $9,366,952.25 (+14.13%) · 2024 $10,465,846.94 (+11.73%) · 2025 $11,815,659.61 (+12.90%); Online % 36.04 / 39.77 / 43.37 / 45.65 / 49.00</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>5 caption boxes; Water Sports 39.20%; point 2 shows 2022–2025 only</td>
+</tr>
+<tr>
+<td>B (Public)</td>
+<td>Link opens in private window; viz hidden from profile; download disabled</td>
+</tr>
+<tr>
+<td>B (Cloud)</td>
+<td>Workbook in Meridian Analytics (Dev), 2 tabs; 1 subscription (weekly); 1 alert (≥ $50,000,000); Region filter visible</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Total revenue still $50,613,219.96 from the published / packaged source</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Excel: Water Sports 2025 $4,634,831.55; Camping 2025 $1,718,974.56; PDF 1 page; PPTX 3 slides</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-10-formatting-best-practices/index.html">← L1 · 10 Formatting and visual best practices</a><a class="pn next" href="../module-12-capstone/index.html">L1 · 12 Level 1 capstone — Meridian Sales Performance dashboard →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

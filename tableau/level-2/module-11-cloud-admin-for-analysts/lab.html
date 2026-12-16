@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Tableau Cloud/Server for analysts · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../module-10-performance/index.html">10 · Performance</a></li><li class="current"><a href="index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 11</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-11-cloud-admin-for-analysts-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-11-meridian-analytics-on-tableau-cloud">Lab 11: Meridian Analytics on Tableau Cloud</h1>
+<p><strong>Course:</strong> Tableau · Level 2 · Module 11<br />
+<strong>Time:</strong> 80–90 minutes (Parts A–F; Part F is the Desktop / Tableau Public path and takes 10 minutes on its own)<br />
+<strong>Stakeholder request:</strong> Sam Kowalczyk, IT / Data Platform lead, asks: "Set up a proper Dev/Prod structure for the analytics team, publish one trusted Sales data source that shows each regional manager only their own region, and make it so Marcus's dashboards stay fresh and documented without you babysitting them."<br />
+<strong>You will build:</strong> a <code>Meridian Analytics</code> project tree with groups and templates, a published data source <strong>Meridian Sales (RLS)</strong> secured by an entitlement-table data source filter and tested as each regional manager, the published workbook with a subscription and an alert, certification and documentation on the data source, a quick usage review, and a parameter-driven simulation of the same security logic for Desktop/Public.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M10.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M11.twbx</code> plus the published data source <strong>Meridian Sales (RLS)</strong></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>Meridian-L2-M10.twbx</code>; <code>shared-data/data/L2-analyst/security_region_access.csv</code>; <code>snippets/formulas.txt</code> (every formula in this lab); <code>snippets/sample_admin_insights.csv</code> (Part E fallback).</li>
+<li>A <strong>Tableau Cloud site</strong> where you are a Site Administrator Creator: a Tableau Cloud trial, a developer site, or a student site your instructor created. Tableau Server 2025.x works too; differences are marked <strong>Server:</strong>.</li>
+<li>Tableau Desktop 2025.x (Creator trial is fine). Parts A–E need Desktop <em>and</em> the site. Part F needs only Desktop or Tableau Public.</li>
+<li>Concepts from the lecture this lab exercises, in order: projects, locked permissions, site roles, templates and groups (slides "Tableau Cloud and Server, top to bottom", "Projects: the unit of governance", "Locked vs customizable permissions", "Site roles: the ceiling on what a user can ever do", "Permission templates and the capabilities behind them", "Groups: assign to groups, not users"); publishing data sources, credentials, refresh and Bridge ("Embedded vs prompted credentials", "Publishing a data source and scheduling its refresh", "Tableau Bridge: when Tableau Cloud cannot reach your data", demo "Publish Meridian Sales and look at the schedule options"); row-level security, the entitlement calculation, the All rows and Filter as User ("Four ways to filter rows by user", "Manual user filter vs entitlement table", "The entitlement calculation", "Making the All rows work: join design", "Where RLS is enforced, and how to test it", demo "Testing as Catherine, Luis and Marcus"); subscriptions, alerts, custom views ("Subscriptions, alerts, custom views, comments, Pulse"); certification, lineage, quality warnings, impact analysis ("Certification, lineage and quality warnings", "Impact analysis before you rename a field"); Admin Insights and lifecycle ("Admin Insights: usage data for the site", "Content lifecycle: keep, fix, or retire").</li>
+<li><strong>No Cloud site?</strong> Do Part F, read Parts A–E, and answer the checkpoint questions from the lecture notes. <strong>Tableau Public users:</strong> Public has no projects, permissions, users, published data sources, refresh schedules, subscriptions, alerts, certification or lineage. Each part below starts with an <em>Offline alternative</em> line that tells you what to do instead.</li>
+</ul>
+<h3 id="site-preparation-5-min-once">Site preparation (5 min, once)</h3>
+<p>The RLS test in Part B uses Desktop's <strong>Filter as User</strong>, which can only list users who exist on the site. Add the seven people from <code>security_region_access.csv</code> as users:</p>
+<ol>
+<li>
+<p>In Tableau Cloud, open the left navigation → <strong>Users</strong> → <strong>Add Users</strong> → enter the email addresses, one per line:<br />
+    <pre class="highlight"><code class="language-text">catherine.king@meridianoutfitters.example
+kari.anderson@meridianoutfitters.example
+stacie.ross@meridianoutfitters.example
+luis.brown@meridianoutfitters.example
+benjamin.garcia@meridianoutfitters.example
+marcus.oyelaran@meridianoutfitters.example
+dana.whitfield@meridianoutfitters.example</code></pre><br />
+    Site role <strong>Viewer</strong>. Tableau sends invitations; the <code>.example</code> domain never delivers them and nobody needs to accept, because Filter as User only needs the account to exist on the site.</p>
+</li>
+<li>
+<p>If your site rejects these addresses (some trial sites require a verifiable domain), use seven test addresses you control instead, and in Part B edit a copy of <code>security_region_access.csv</code> so its <code>Email</code> column holds the same seven addresses in the same order. Every checkpoint number stays the same.</p>
+</li>
+</ol>
+<blockquote>
+<p><strong>Server:</strong> Users → Add Users → New User. You can give them site role Unlicensed; Filter as User still finds them.</p>
+</blockquote>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau Desktop, connect to <strong>Text file</strong> → <code>shared-data/data/L1-core/sales_all.csv</code>. On the Data Source page drag <code>stores.csv</code> and <code>products.csv</code> (same folder) onto the canvas and relate them on <strong>StoreID</strong> and <strong>ProductID</strong>. Rename the data source (click its name at the top left) to <strong>Meridian Sales</strong>.</li>
+<li>In the Data pane rename <code>LineTotal</code> → <code>Line Total</code>, <code>StoreID</code> → <code>Store ID</code>, <code>OrderDate</code> → <code>Order Date</code>, <code>OrderID</code> → <code>Order ID</code>.</li>
+<li>Build one sheet, <strong>Revenue by Region</strong>: <code>Region</code> on Rows, <code>SUM(Line Total)</code> on Text. It should total <strong>$50,613,219.96</strong>. Build a second sheet, <strong>Monthly Revenue</strong>: <code>Order Date</code> (continuous Month) on Columns, <code>SUM(Line Total)</code> on Rows, line mark. Create a dashboard <strong>Sales Overview</strong> containing both.</li>
+<li>Save as <code>Meridian-L2-M10.twbx</code> and continue. You are missing Returns, Targets, Inventory and Employees, which this lab does not use.</li>
+</ol>
+<hr />
+<h2 id="part-a-project-structure-groups-and-templates-15-min">Part A: Project structure, groups and templates (≈15 min)</h2>
+<p><em>Offline alternative:</em> sketch the tree below on paper and write, for each group, which template it gets on Dev and on Prod. The answer key has the finished table.</p>
+<h3 id="a1-the-project-tree">A1. The project tree</h3>
+<ol>
+<li>Sign in to your Tableau Cloud site in a browser. In the left navigation click <strong>Explore</strong>. Set the view to <strong>All Projects</strong> if the dropdown at the top left shows something else.</li>
+<li>Click <strong>New</strong> → <strong>Project</strong>. Name it <strong>Meridian Analytics</strong>. Description: <code>Published content for the Meridian analytics team. Dev is a sandbox; Prod is locked and certified.</code> Click <strong>Create</strong>.</li>
+<li>Open <strong>Meridian Analytics</strong>. Click <strong>New</strong> → <strong>Project</strong> again and create <strong>Dev</strong> (description <code>Sandbox. Analysts may publish and edit permissions on their own content.</code>). Repeat for <strong>Prod</strong> (description <code>Production. Permissions are locked to the project.</code>).</li>
+<li>Go back to <strong>Explore → All Projects</strong> and confirm the tree reads <em>Meridian Analytics → Dev, Prod</em>.</li>
+</ol>
+<h3 id="a2-groups">A2. Groups</h3>
+<ol start="5">
+<li>Left navigation → <strong>Groups</strong> → <strong>Add Group</strong> (choose a local group if asked). Name it <strong>Meridian Viewers</strong>. Repeat for <strong>Meridian Analysts</strong>.</li>
+<li>Open <strong>Meridian Viewers</strong> → <strong>Add Users</strong> → tick the seven Meridian users you added in Site preparation.</li>
+<li>Open <strong>Meridian Analysts</strong> → <strong>Add Users</strong> → tick yourself. (On a real site this group would hold the analytics team.)</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Groups page listing Meridian Analysts (1 user) and Meridian Viewers (7 users) plus the built-in All Users group.</em></p>
+</blockquote>
+<h3 id="a3-permissions-on-dev">A3. Permissions on Dev</h3>
+<ol start="8">
+<li><strong>Explore → Meridian Analytics</strong>. Hover <strong>Dev</strong>, open its actions menu (the <strong>…</strong> button) → <strong>Permissions</strong>.</li>
+<li>At the top of the dialog, confirm the asset permissions setting reads <strong>Customizable</strong> (the default for a new project). Leave it.</li>
+<li>Click <strong>+ Add Group/User Rule</strong>. Pick <strong>Meridian Analysts</strong>. In the row that appears, set the template for <strong>Projects</strong> to <strong>Publish</strong>, for <strong>Workbooks</strong> to <strong>Publish</strong>, and for <strong>Data Sources</strong> to <strong>Publish</strong>. (Each content type has its own dropdown in the row; the tabs or columns across the top of the dialog switch between content types.) The Publish template includes every Explore capability plus Overwrite and Move; this is "Explore + Publish on Dev". Click <strong>Save</strong>.</li>
+<li>Add a second rule: <strong>Meridian Viewers</strong> → template <strong>View</strong> for Projects, Workbooks and Data Sources. <strong>Save</strong>.</li>
+<li>Click any cell in the Meridian Viewers row and read the capability list: View, Filter, View Comments, Add Comments, Download Image/PDF, Download Summary Data and Share Customized are allowed; Download Full Data, Web Edit and Download Workbook/Save As are not. This is the row that keeps the RLS extract from leaking in Part B.</li>
+</ol>
+<h3 id="a4-permissions-on-prod-locked">A4. Permissions on Prod, locked</h3>
+<ol start="13">
+<li>Back in <strong>Meridian Analytics</strong>, open <strong>Prod</strong> → <strong>…</strong> → <strong>Permissions</strong>.</li>
+<li>At the top of the dialog, next to the asset permissions setting, click the edit link and change <strong>Customizable</strong> to <strong>Locked</strong>. Tick the option to apply the lock to nested projects if it is offered. Confirm.</li>
+<li>Add the rule <strong>Meridian Viewers</strong> → <strong>View</strong> for Projects, Workbooks and Data Sources.</li>
+<li>Add the rule <strong>Meridian Analysts</strong> → <strong>View</strong> for Workbooks and Data Sources, and <strong>None</strong> for Projects. Analysts can see Prod but cannot publish into it; promotion to Prod is a project-leader action.</li>
+<li>Still in the Prod permissions dialog (or on the project's page, depending on your site version), find the <strong>Project leaders</strong> area and add yourself as project leader of <strong>Meridian Analytics</strong> (the parent, so Dev and Prod inherit it). Project leaders can certify data sources, move content and change permissions without being administrators.</li>
+<li>Open a workbook or data source you already have on the site (any one), <strong>…</strong> → <strong>Permissions</strong>, and look for the <strong>Effective permissions</strong> or user-lookup area at the bottom of the dialog: type <code>catherine.king</code> and read what she can do. On content in Prod, every capability beyond the View set must show as denied.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Prod permissions dialog with "Locked" at the top and two rules, Meridian Viewers = View and Meridian Analysts = View.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> Explore → All Projects shows <strong>Meridian Analytics</strong> with nested <strong>Dev</strong> and <strong>Prod</strong>. Prod's permissions dialog says <strong>Locked</strong>; Dev's says <strong>Customizable</strong>. Groups page: <strong>Meridian Viewers</strong> (7 users) and <strong>Meridian Analysts</strong> (1 user). On Dev, Meridian Analysts have <strong>Publish</strong> on Projects, Workbooks and Data Sources; on Prod they have <strong>View</strong>. Method: open each dialog and read the rule rows.</p>
+</blockquote>
+<h2 id="part-b-row-level-security-with-the-entitlement-table-30-min">Part B: Row-level security with the entitlement table (≈30 min)</h2>
+<p><em>Offline alternative:</em> do steps B1–B4 in Desktop or Tableau Public exactly as written (the join and the calculation work anywhere), skip B5–B7, and jump to Part F, which tests the same logic with a parameter.</p>
+<h3 id="b1-add-the-entitlement-table">B1. Add the entitlement table</h3>
+<ol start="19">
+<li>Open <code>Meridian-L2-M10.twbx</code> in Tableau Desktop. Click the <strong>Data Source</strong> tab (bottom left) to open the <strong>Meridian Sales</strong> data source.</li>
+<li>In the left pane, under <strong>Connections</strong>, click <strong>Add</strong> → <strong>Text file</strong> → <code>shared-data/data/L2-analyst/security_region_access.csv</code> → <strong>Open</strong>. The new connection appears in the Connections list; its file is listed under <strong>Files</strong>.</li>
+<li><strong>Double-click the Stores logical table</strong> on the canvas. It opens as its own canvas: this is the <strong>physical layer</strong> of the Stores table, where joins live.</li>
+<li>Drag <code>security_region_access.csv</code> from the left pane onto the physical-layer canvas, to the right of <code>stores.csv</code>. Tableau proposes a join and opens the join dialog.</li>
+</ol>
+<h3 id="b2-make-it-a-cross-join">B2. Make it a cross join</h3>
+<p>The CSV has one row per manager. Catherine's row says <code>West</code>; Marcus's and Dana's say <code>All</code>, which matches no store, so a join on Region would drop them and they would see nothing. Instead, pair every store with every entitlement row and let the calculation choose.</p>
+<ol start="23">
+<li>
+<p>In the join dialog, set the join type to <strong>Inner</strong>. In the left field dropdown choose <strong>Create Join Calculation…</strong> and type:<br />
+    <pre class="highlight"><code class="language-text">1</code></pre><br />
+    Click <strong>OK</strong>. In the right field dropdown choose <strong>Create Join Calculation…</strong> and type <code>1</code> again. Click <strong>OK</strong>. The join reads <code>1 = 1</code>.</p>
+</li>
+<li>
+<p>Close the join dialog and click the <strong>data grid</strong> below the canvas. The Stores physical table now has <strong>280 rows</strong> (40 stores × 7 entitlement rows). Each store appears seven times, once per entitlement row.</p>
+</li>
+<li>Click the back arrow (or the data source name) at the top left of the physical canvas to return to the logical layer. Stores is still one logical table, still related to Sales on <code>Store ID</code>. Nothing else changed.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Stores physical layer showing stores.csv joined to security_region_access.csv with the join clause 1 = 1 and 280 rows in the grid.</em></p>
+</blockquote>
+<h3 id="b3-rename-the-entitlement-fields">B3. Rename the entitlement fields</h3>
+<ol start="26">
+<li>In the data grid, find the two new columns from the CSV. Rename them so they cannot be confused with the Stores fields: the CSV's <code>Email</code> → <strong>Email</strong> (keep it) and the CSV's <code>Region</code> → <strong>Entitled Region</strong> (click the column header dropdown → <strong>Rename</strong>, or rename later in the Data pane). The Stores region stays <strong>Region</strong>.</li>
+</ol>
+<h3 id="b4-the-rls-calculation-as-a-data-source-filter">B4. The RLS calculation, as a data source filter</h3>
+<ol start="27">
+<li>
+<p>Go to any worksheet. <strong>Analysis → Create Calculated Field</strong>. Name it <strong>RLS Filter</strong>:<br />
+    <pre class="highlight"><code class="language-text">[Email] = USERNAME()
+AND (
+    [Entitled Region] = [Region]
+    OR [Entitled Region] = "All"
+)</code></pre><br />
+    Click <strong>OK</strong>. It is a Boolean: true for the rows the signed-in user may see.</p>
+</li>
+<li>
+<p>Why <code>USERNAME()</code>: it returns the signed-in user's <strong>site username</strong>. On Tableau Cloud the username is the email address, so the entitlement table must contain emails exactly as the site stores them, lower case. <code>USERFULLNAME()</code> returns the display name ("Catherine King"); never use it for security, because display names are not unique and can be changed.</p>
+</li>
+<li>Return to the <strong>Data Source</strong> tab. At the top right of the page, under <strong>Filters</strong>, click <strong>Add</strong>. In the dialog click <strong>Add…</strong>, pick <strong>RLS Filter</strong>, tick <strong>True</strong>, <strong>OK</strong>, <strong>OK</strong>. The filter now reads <code>RLS Filter: True</code> in the Filters area. A data source filter travels with the published data source and cannot be removed by a workbook author, unlike a filter on the Filters shelf.</li>
+<li>Still on the Data Source page, switch the connection from <strong>Live</strong> to <strong>Extract</strong> (top right). Click <strong>Edit</strong> next to Extract and confirm there are no extract filters; leave storage as <strong>Logical Tables</strong>. When you later publish, Tableau builds the extract. Data source filters that contain user functions are <em>not</em> baked into the extract; they are applied at query time, so one extract serves every user.</li>
+<li>Go to a worksheet. The view is now empty, or shows nothing for revenue: in Desktop, <code>USERNAME()</code> returns your own account, which has no row in the entitlement table, so no rows pass. This is the secure default and is expected. (If you want to see data while you build, temporarily use Part F's parameter calc instead; remove it before publishing.)</li>
+</ol>
+<h3 id="b5-publish-the-data-source">B5. Publish the data source</h3>
+<ol start="32">
+<li><strong>Server → Sign In…</strong> Enter your Tableau Cloud site address (<code>https://&lt;pod&gt;.online.tableau.com/</code>), then your credentials, and pick the site.</li>
+<li><strong>Server → Publish Data Source → Meridian Sales</strong>. In the dialog:<ul>
+<li><strong>Project:</strong> Meridian Analytics / <strong>Dev</strong></li>
+<li><strong>Name:</strong> <code>Meridian Sales (RLS)</code></li>
+<li><strong>Description:</strong> <code>Meridian Outfitters sales, 2022-01 to 2026-10, with row-level security by region from security_region_access. Regional managers see their region; executives see all.</code></li>
+<li><strong>Tags:</strong> <code>meridian</code>, <code>rls</code></li>
+<li><strong>Permissions:</strong> leave as the project's (Dev is customizable, so the dialog may show the project rules you set in Part A).</li>
+<li><strong>Authentication:</strong> this section only appears for connections that need credentials. File connections do not, so it may be absent; if your source includes a database connection, choose <strong>Embedded password</strong>.</li>
+<li>Untick <strong>Update workbook to use the published data source</strong> for now; you will replace the data source deliberately in Part C.</li>
+</ul>
+</li>
+<li>Click <strong>Publish</strong>. Tableau creates the extract, uploads it and opens the data source page on the site in your browser.</li>
+<li>On the data source page read the tabs: <strong>Connections</strong>, <strong>Extract Refreshes</strong>, <strong>Connected Workbooks</strong> (empty for now), and, if your site has Data Management, <strong>Lineage</strong>. The header shows the owner (you) and the project (Dev).</li>
+</ol>
+<h3 id="b6-test-as-each-regional-manager">B6. Test as each regional manager</h3>
+<ol start="36">
+<li>Back in Desktop, create a <strong>new workbook</strong> (<strong>File → New</strong>) so the test uses only the published source. <strong>Data → New Data Source → Tableau Server</strong> (this connector covers Tableau Cloud too) → pick <strong>Meridian Sales (RLS)</strong> from Dev → <strong>Connect</strong>.</li>
+<li>Build <strong>Revenue by Region</strong>: <code>Region</code> on Rows, <code>Line Total</code> on Text (it aggregates as SUM). Show the grand total: <strong>Analysis → Totals → Show Column Grand Totals</strong>. As yourself, the view is empty.</li>
+<li>In the <strong>bottom-right corner of the status bar</strong>, click your username and choose <strong>Filter as User</strong> (the control appears once Desktop is connected to a site). Pick <strong>catherine.king@meridianoutfitters.example</strong>. The view shows one row: <strong>West = 9,223,765.26</strong>.</li>
+<li>
+<p>Repeat for each user and record the value:</p>
+<table>
+<thead>
+<tr>
+<th>Filter as User</th>
+<th>Rows shown</th>
+<th>SUM(Line Total)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>catherine.king@…</td>
+<td>West</td>
+<td>9,223,765.26</td>
+</tr>
+<tr>
+<td>kari.anderson@…</td>
+<td>Mountain</td>
+<td>4,652,022.13</td>
+</tr>
+<tr>
+<td>stacie.ross@…</td>
+<td>Central</td>
+<td>6,130,369.16</td>
+</tr>
+<tr>
+<td>luis.brown@…</td>
+<td>East</td>
+<td>8,720,854.58</td>
+</tr>
+<tr>
+<td>benjamin.garcia@…</td>
+<td>Online</td>
+<td>21,886,208.83</td>
+</tr>
+<tr>
+<td>marcus.oyelaran@…</td>
+<td>all five regions</td>
+<td>50,613,219.96</td>
+</tr>
+<tr>
+<td>dana.whitfield@…</td>
+<td>all five regions</td>
+<td>50,613,219.96</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Add a second sheet, <strong>Total Only</strong>, with just <code>Line Total</code> on Text and no Stores field. Filter as User → Catherine again. It must read <strong>9,223,765.26</strong>, not 50,613,219.96. Data source filters are applied to every query, including ones that never mention the Stores table.</p>
+</li>
+<li><strong>If Total Only shows the grand total for Catherine</strong>, the data source filter is not reaching Sales-only queries on your version. Use the fallback in <code>snippets/formulas.txt</code>: in the original workbook, open the <strong>Sales</strong> logical table's physical layer, join <code>stores.csv</code> on <code>Store ID</code> and then <code>security_region_access.csv</code> on the join calculation <code>1 = 1</code>, rebuild <strong>RLS Filter</strong> from those fields, re-add it as the data source filter and republish. Then repeat steps 36–40.</li>
+<li>Choose <strong>Filter as User → (your own account)</strong> or close the dropdown to return to your own identity. Save this test workbook as <code>Meridian-L2-M11-rlstest.twbx</code> (optional).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Desktop status bar with "Filter as User: catherine.king@meridianoutfitters.example" and the Revenue by Region sheet showing only West, 9,223,765.26.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> Filter as User gives <strong>West 9,223,765.26</strong>, <strong>Mountain 4,652,022.13</strong>, <strong>Central 6,130,369.16</strong>, <strong>East 8,720,854.58</strong>, <strong>Online 21,886,208.83</strong> for the five regional managers, and <strong>50,613,219.96</strong> across five rows for Marcus and Dana. Your own account sees nothing. Method: SUM(LineTotal) grouped by Stores.Region over all years (REFERENCE_NUMBERS, "Revenue by region"). If a manager sees every region, check that the filter is a <em>data source</em> filter, not a Filters-shelf filter, and that the Email column matches the site username exactly.</p>
+</blockquote>
+<h2 id="part-c-publish-the-workbook-refresh-schedule-subscription-and-alert-15-min">Part C: Publish the workbook, refresh schedule, subscription and alert (≈15 min)</h2>
+<p><em>Offline alternative:</em> in Tableau Public, publish the Part F workbook to your profile (hidden from the gallery) and note that Public offers none of: scheduled refresh (Public refreshes only Google Sheets sources), subscriptions or alerts. Write one sentence on how you would deliver Marcus his Monday email without them (answer in the key).</p>
+<h3 id="c1-point-the-workbook-at-the-published-source-and-publish-it">C1. Point the workbook at the published source and publish it</h3>
+<ol start="43">
+<li>Open <code>Meridian-L2-M10.twbx</code> again (the one with your dashboards). <strong>Data → New Data Source → Tableau Server</strong> → <strong>Meridian Sales (RLS)</strong> (Dev) → <strong>Connect</strong>.</li>
+<li><strong>Data → Replace Data Source…</strong>: Current = <strong>Meridian Sales</strong>, Replacement = <strong>Meridian Sales (RLS)</strong> → <strong>OK</strong>. Every sheet now uses the published source. If a sheet shows a red exclamation on a field, right-click the field → <strong>Replace References</strong> and pick the matching field (the names are identical, so this is rare).</li>
+<li>Right-click the old <strong>Meridian Sales</strong> data source in the Data pane → <strong>Close</strong>. All views are now empty in Desktop (you have no entitlement row), which is correct.</li>
+<li><strong>Server → Publish Workbook</strong>. Project <strong>Meridian Analytics / Dev</strong>, name <strong>Meridian Executive</strong>. Under <strong>Data Sources</strong>, click <strong>Edit</strong> and confirm the connection to the published data source is <strong>Embedded password</strong> (so subscriptions and alerts can run without a login; the option may read <strong>Embedded password</strong> or <strong>Allow refresh access</strong> depending on the connection). Tick <strong>Show sheets as tabs</strong>. <strong>Publish</strong>.</li>
+<li>The workbook opens in the browser. As a site administrator with no entitlement row you see empty views; that is the data source filter working. There is no Filter as User in the browser on Tableau Cloud (it is a Desktop feature, and Impersonate is Server only). If you want to see data in the browser as yourself, do stretch goal 1 later; otherwise trust the Desktop test from Part B.</li>
+</ol>
+<h3 id="c2-refresh-schedule-and-the-bridge-reality">C2. Refresh schedule, and the Bridge reality</h3>
+<ol start="48">
+<li>In the browser open <strong>Meridian Sales (RLS)</strong> → <strong>Extract Refreshes</strong> tab → the button to create a new refresh.</li>
+<li>Read what the site tells you. Because the data source is built from a local CSV, Tableau Cloud reports that this connection type needs <strong>Tableau Bridge</strong> and offers no Cloud-run schedule. This is the expected outcome, and the lesson: Cloud cannot read your disk.</li>
+<li>Decide, and write your decision in the data source description (Part D): <em>(a)</em> keep the extract static, which is fine for a training dataset that never changes; <em>(b)</em> install Bridge (Windows) and schedule through it; or <em>(c)</em> move the CSVs to Google Drive, OneDrive, Box or Dropbox and rebuild the connection with that connector, which Cloud refreshes itself. If you take option (c), the Extract Refreshes tab lets you create a schedule: pick <strong>Weekly</strong>, <strong>Monday</strong>, an early-morning time, <strong>Full refresh</strong>.</li>
+<li>Note that the <strong>workbook</strong> itself never needs a refresh: it reads the published extract live, so whatever keeps the data source fresh keeps every connected workbook fresh.</li>
+</ol>
+<blockquote>
+<p><strong>Server:</strong> schedules are predefined by the server administrator; pick one from the list. Bridge is not needed because Server sits inside your network, but the server machine must be able to reach the file path (use a UNC path, not <code>C:\Users\...</code>).</p>
+</blockquote>
+<h3 id="c3-subscription-and-alert">C3. Subscription and alert</h3>
+<ol start="52">
+<li>Open the <strong>Meridian Executive</strong> workbook → the <strong>Sales Overview</strong> dashboard (Level 1 Module 9; if you started Level 2 from the starter, use Module 7's <strong>Drill-into-set</strong> or Module 10's <strong>Fast Dashboard</strong> instead). In the toolbar click <strong>Watch</strong> → <strong>Subscriptions</strong>. Subscribe yourself, schedule <strong>Weekly</strong> on <strong>Monday</strong> around 08:00, format <strong>Image</strong> (or PDF), subject <code>Meridian Sales Overview, weekly</code>. Tick the option to send only when the data has been refreshed if you want to avoid duplicate emails. <strong>Subscribe</strong>.</li>
+<li>Open a sheet with a continuous numeric axis: Level 1's <strong>Revenue Trend</strong>, Module 5's <strong>Rolling 12M</strong>, or the rejoining workbook's <strong>Monthly Revenue</strong>. Click the revenue axis to select it, then <strong>Watch</strong> → <strong>Alerts</strong> → create an alert. Condition: <strong>Above</strong> <code>1500000</code>. Frequency: <strong>Once</strong>, then as often as the site checks. Add yourself as recipient. <strong>Create Alert</strong>. July 2025 (1,590,105.83) and December 2025 (1,526,538.22) satisfy the condition, so the alert is true immediately; on a refreshing source this would email you after the next refresh.</li>
+<li>In the toolbar, open <strong>View</strong> → <strong>Save Custom View</strong>: set Region = Online if a Region filter exists on the dashboard (add a quick filter in Desktop and republish if not), name it <code>Online only</code>, and save. This is what Dana would do for herself.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Watch menu on the published dashboard showing Subscriptions and Alerts, with one weekly subscription listed.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> <strong>Meridian Executive</strong> is in <strong>Meridian Analytics / Dev</strong> and its Data Sources section shows <strong>Meridian Sales (RLS)</strong> as a published connection. The data source's Extract Refreshes tab shows either the Bridge requirement message (file source) or one weekly schedule (cloud-drive source). <strong>My Content → Subscriptions</strong> lists one weekly subscription, and <strong>My Content → Alerts</strong> lists one alert on monthly revenue &gt; 1,500,000. Method: open each page and count.</p>
+</blockquote>
+<h2 id="part-d-certify-document-warn-trace-lineage-10-min">Part D: Certify, document, warn, trace lineage (≈10 min)</h2>
+<p><em>Offline alternative:</em> write the certification note and the data quality warning text (steps 56 and 58) in the workbook's <strong>Describe</strong> box for the data source (right-click the data source in the Data pane → <strong>Properties</strong>/ description) and list, from your own workbook, every sheet that uses <code>Line Total</code> (impact analysis by hand).</p>
+<ol start="55">
+<li>Open <strong>Meridian Sales (RLS)</strong> on the site. On its page, edit the <strong>description</strong> (the About / description area near the top; click to edit) and append your Part C refresh decision, e.g. <code>Static extract for training; no refresh scheduled. Owner: analytics team.</code></li>
+<li>Open the data source's actions menu (<strong>…</strong>) and choose the certification item (as a project leader or site administrator you see it; the dialog asks for a note). Certify it with the note: <code>Certified by the Meridian analytics team. Source of truth for sales revenue, 2022–2026. RLS by region.</code> The certified badge now appears next to the name everywhere the source is listed, and the source sorts first when a Creator connects to data.</li>
+<li>If your site has Data Management, open the <strong>Lineage</strong> tab. Read the chain: the two CSV files (external assets) → <strong>Meridian Sales (RLS)</strong> → <strong>Meridian Executive</strong> → its sheets → owner. Click <strong>Line Total</strong> in the field list and read which sheets use it. Without Data Management, open the <strong>Connected Workbooks</strong> tab instead: it lists <strong>Meridian Executive</strong> and is the impact list for the whole data source.</li>
+<li>Impact analysis: Tomás wants <code>Line Total</code> renamed to <code>Net Revenue</code>. Count the sheets that reference it (lineage or Connected Workbooks → open the workbook → every sheet with revenue). Write the count in your description. Then set a <strong>data quality warning</strong> (actions menu → the data quality warning item; Data Management only): type <strong>Under maintenance</strong>, message <code>Line Total may be renamed Net Revenue on &lt;date&gt;; confirm your sheets afterwards.</code>, and tick the high-visibility option so it shows when viewers open dependent views. Without Data Management, put the same sentence in the description.</li>
+<li>Do <strong>not</strong> actually rename the field. A renamed field breaks every connected sheet (red exclamation marks). The safe pattern is to add <code>Net Revenue</code> as a new field, keep <code>Line Total</code>, republish, migrate sheets, then retire the old field. Remove the warning when the work is done (or now, after reading it).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> The data source shows the <strong>certified</strong> badge with your note, a description that includes the refresh decision, and (Data Management) a data quality warning or (otherwise) the warning sentence in the description. Connected Workbooks or Lineage lists <strong>Meridian Executive</strong>. The field impact count for <code>Line Total</code> equals the number of revenue sheets in your Module 10 workbook (method: count them; for the rejoining workbook it is 2).</p>
+</blockquote>
+<h2 id="part-e-usage-data-with-admin-insights-or-the-sample-file-10-min">Part E: Usage data, with Admin Insights or the sample file (≈10 min)</h2>
+<p><em>Offline alternative:</em> use the sample CSV below in Desktop or Tableau Public; it is the same shape as the Admin Insights "Site Content" and "TS Events" fields you would use.</p>
+<ol start="60">
+<li><strong>If your site exposes Admin Insights</strong> (left navigation → <strong>Explore</strong> → project <strong>Admin Insights</strong>, visible to site administrators): open the starter workbook and find the dashboard about traffic to views. Identify the most-viewed view in the last 90 days, then open the stale content view and count items with no views in that window. Record both.</li>
+<li><strong>Otherwise</strong>, in Desktop connect to <code>snippets/sample_admin_insights.csv</code> (Text file). Build:<ul>
+<li><strong>Most viewed</strong>: <code>View</code> and <code>Workbook</code> on Rows, <code>Views_90d</code> on Columns, sort descending. Top bar: <strong>Sales Overview</strong> (Meridian Executive) = <strong>1,842</strong> views, 61 unique viewers.</li>
+<li><strong>Stale content</strong>: <code>View</code>, <code>Project</code>, <code>Owner</code>, <code>Last_Viewed</code> on Rows; drag <code>Views_90d</code> to Filters, choose <strong>At most 0</strong> (or create <code>Is Stale = [Views_90d] = 0</code> and filter True). <strong>7</strong> views qualify, and 5 of them sit in the <strong>Default</strong> project or an <em>Archive</em> workbook: the Default project is where unplanned publishing collects.</li>
+<li><strong>Where attention goes</strong>: <code>Project</code> on Rows, <code>SUM(Views_90d)</code> on Text: Prod <strong>8,015</strong>, Dev <strong>132</strong>, Default <strong>19</strong>, of <strong>8,166</strong> total.</li>
+</ul>
+</li>
+<li>Write two actions for Sam in the workbook's caption: move the 7 stale views to an <code>Archive</code> project with View-only for administrators, then delete after 30 days; and ask the owner of <strong>Book1 / Sheet 1</strong> (luis.brown) whether it is needed. Save the sheets in your <code>Meridian-L2-M11.twbx</code> as a separate data source.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> Sample file: most viewed = <strong>Sales Overview, 1,842</strong>; stale (0 views in 90 days) = <strong>7</strong>; total views = <strong>8,166</strong>, of which Prod = <strong>8,015</strong>. Method: sort by <code>Views_90d</code>; count rows where <code>Views_90d</code> = 0; SUM(<code>Views_90d</code>). Real Admin Insights: your two numbers, written down with the date.</p>
+</blockquote>
+<h2 id="part-f-desktop-public-alternative-the-simulate-user-parameter-10-min">Part F: Desktop / Public alternative, the Simulate User parameter (≈10 min)</h2>
+<p>Desktop's <strong>Server → Create User Filter</strong> and <strong>Filter as User</strong> both need a site connection, and Tableau Public has no users, so <code>USERNAME()</code> cannot be demonstrated there. A parameter stands in for the signed-in user and proves the calculation logic.</p>
+<ol start="63">
+<li>Open your <code>Meridian-L2-M10.twbx</code>-based workbook (the one with the cross-joined Stores table from B1–B3; if you skipped B4 it still has the 280-row Stores table). If the data source is still the published one from Part C, duplicate the workbook first and use the embedded <strong>Meridian Sales</strong> copy, or re-do B1–B3 on a fresh connection to the three CSVs.</li>
+<li>Right-click in the Data pane → <strong>Create Parameter</strong>. Name <strong>Simulate User</strong>, data type <strong>String</strong>, allowable values <strong>List</strong>. Click <strong>Add values from</strong> → <strong>Email</strong> (from the entitlement table) so the seven emails populate; current value <code>catherine.king@meridianoutfitters.example</code>. <strong>OK</strong>. Right-click the parameter → <strong>Show Parameter</strong>.</li>
+<li>
+<p><strong>Analysis → Create Calculated Field</strong> → <strong>RLS Filter (simulated)</strong>:<br />
+    <pre class="highlight"><code class="language-text">[Email] = [Simulate User]
+AND (
+    [Entitled Region] = [Region]
+    OR [Entitled Region] = "All"
+)</code></pre></p>
+</li>
+<li>
+<p>Create a sheet <strong>Simulated Region View</strong>: <code>Region</code> on Rows, <code>Line Total</code> on Text, grand totals on. Drag <strong>RLS Filter (simulated)</strong> to the <strong>Filters</strong> shelf and tick <strong>True</strong>. Right-click the pill → <strong>Apply to Worksheets → All Using This Data Source</strong> so the dashboards follow.</p>
+</li>
+<li>
+<p>Create <strong>Viewing as</strong>:<br />
+    <pre class="highlight"><code class="language-text">[Simulate User]</code></pre><br />
+    and insert it in the sheet title (<strong>Worksheet → Show Title</strong>, double-click the title, <strong>Insert → Viewing as</strong>) so the audience sees whose data is on screen.</p>
+</li>
+<li>
+<p>Step through the parameter: Catherine → West 9,223,765.26; Kari → Mountain 4,652,022.13; Stacie → Central 6,130,369.16; Luis → East 8,720,854.58; Benjamin → Online 21,886,208.83; Marcus and Dana → five rows totalling 50,613,219.96.</p>
+</li>
+<li>Explain in a caption why this is a demonstration, not security: a viewer can change the parameter. Only <code>USERNAME()</code> evaluated by Tableau Cloud or Server, behind a data source filter, is enforced.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Simulated Region View with the Simulate User parameter control set to marcus.oyelaran@… and five region rows totalling 50,613,219.96.</em></p>
+<p>✅ <strong>Checkpoint F:</strong> Changing <strong>Simulate User</strong> reproduces the Checkpoint B table exactly; selecting Marcus or Dana shows all five regions and <strong>50,613,219.96</strong>. Method: same as Checkpoint B.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L2-M11.twbx</code> (File → Save As, packaged workbook). It contains the cross-joined Stores table, <strong>RLS Filter</strong>, the <strong>Simulate User</strong> parameter sheet, and the Part E usage sheets. The published assets are <strong>Meridian Sales (RLS)</strong> (certified, Dev) and <strong>Meridian Executive</strong> (Dev), with a subscription and an alert.</li>
+<li>What you built: a governed project tree with group-based templates and a locked Prod; a published, certified data source whose data source filter enforces region access per signed-in user; a scheduled delivery (subscription) and a threshold alert; a documented impact analysis; and a usage review.</li>
+<li>What's next: the Module 12 capstone publishes your final deliverable to <strong>Prod</strong> (as project leader you move it), expects RLS on the capstone data source, and asks for certification, a subscription and an alert in the rubric.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>See data in the browser as yourself.</strong> Add a row for your own site email with Region <code>All</code> to a copy of <code>security_region_access.csv</code>, repoint the connection to the copy, republish the data source (overwrite). — <em>Answer:</em> Your account now passes <code>RLS Filter</code>; the published dashboard shows $50,613,219.96 for you and still one region for each manager. On a real site you would instead add yourself to an executives group and use <code>ISMEMBEROF("Meridian Executives")</code> as the OR branch (formula in <code>snippets/formulas.txt</code>).</li>
+<li><strong>Group-based RLS without the table.</strong> Create site groups <code>Meridian West</code>, <code>Meridian Mountain</code>, <code>Meridian Central</code>, <code>Meridian East</code>, <code>Meridian Online</code> and <code>Meridian Executives</code>, put each manager in their group, and build <code>RLS Filter (groups)</code> from <code>snippets/formulas.txt</code> as a data source filter on a copy of the data source. — <em>Answer:</em> Filter as User gives the same Checkpoint B numbers. Trade-off: no entitlement table to refresh, but group membership lives in Tableau rather than in data, and ISMEMBEROF() needs the exact group names.</li>
+<li><strong>Promote to Prod.</strong> As project leader, move <strong>Meridian Sales (RLS)</strong> and <strong>Meridian Executive</strong> to <strong>Prod</strong> (actions menu → Move). — <em>Answer:</em> The items take Prod's locked rules: Meridian Analysts drop from Publish to View, and the Effective permissions check for <code>catherine.king</code> shows View only. Moving a data source keeps its certification and Connected Workbooks; the workbook's connection follows automatically because it references the data source by its site identity, not its project path.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filter as User lists no Meridian users</td>
+<td>The users were not added to the site, or Desktop is not signed in to that site</td>
+<td>Users → Add Users (Site preparation); Server → Sign In and reconnect to the published source</td>
+</tr>
+<tr>
+<td>A manager sees every region</td>
+<td><code>RLS Filter</code> is on the Filters shelf, or was not added as a data source filter, or the extract was created before the filter and the workbook still uses the old embedded source</td>
+<td>Data Source page → Filters → Add → RLS Filter = True; republish; Replace Data Source in the workbook</td>
+</tr>
+<tr>
+<td>A manager sees nothing (and so do Marcus and Dana)</td>
+<td><code>Email</code> values do not match site usernames (case, spaces, a different domain); or the join was made on Region instead of <code>1 = 1</code></td>
+<td>Compare <code>Email</code> to Users page values; rebuild the join as a cross join and check 280 rows</td>
+</tr>
+<tr>
+<td>Stores grid shows 40 rows, not 280</td>
+<td>The join dialog was closed before the second join calculation was entered, so Tableau used a default field match</td>
+<td>Reopen the join (click the join icon in the physical layer) and set both sides to the join calculation <code>1</code></td>
+</tr>
+<tr>
+<td>Revenue doubles or more for Marcus</td>
+<td>Two entitlement rows match the same store for one user (e.g., a duplicated <code>All</code> row, or you added yourself twice)</td>
+<td>De-duplicate the CSV; one row per user per region</td>
+</tr>
+<tr>
+<td>Publish Data Source is greyed out</td>
+<td>Not signed in to the site</td>
+<td>Server → Sign In…, then retry</td>
+</tr>
+<tr>
+<td>The site says a Bridge client is required</td>
+<td>File-based connection on Tableau Cloud (expected in C2)</td>
+<td>Keep the extract static, use a cloud-drive connector, or install Bridge</td>
+</tr>
+<tr>
+<td>Certify option is missing</td>
+<td>You are not a project leader or site administrator for that project</td>
+<td>Add yourself as project leader of Meridian Analytics (A4) and reload</td>
+</tr>
+<tr>
+<td>No Lineage tab or Data Quality Warning item</td>
+<td>Site has no Data Management add-on</td>
+<td>Use Connected Workbooks and the description instead, as written in Part D</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (also in <code>snippets/formulas.txt</code>):</p>
+<pre class="highlight"><code class="language-text">-- B2: join calculation, typed on BOTH sides of the Stores x security_region_access join (cross join, 280 rows)
+1
+
+-- B4: RLS Filter (Boolean; Data Source page -&gt; Filters -&gt; Add -&gt; RLS Filter -&gt; True)
+[Email] = USERNAME()
+AND (
+    [Entitled Region] = [Region]
+    OR [Entitled Region] = "All"
+)
+
+-- F: parameter Simulate User (String, List of the 7 emails), then:
+RLS Filter (simulated) =
+[Email] = [Simulate User]
+AND (
+    [Entitled Region] = [Region]
+    OR [Entitled Region] = "All"
+)
+
+Viewing as = [Simulate User]
+
+-- Stretch 2: group-based alternative (data source filter = True)
+(ISMEMBEROF("Meridian West")     AND [Region] = "West")
+OR (ISMEMBEROF("Meridian Mountain") AND [Region] = "Mountain")
+OR (ISMEMBEROF("Meridian Central")  AND [Region] = "Central")
+OR (ISMEMBEROF("Meridian East")     AND [Region] = "East")
+OR (ISMEMBEROF("Meridian Online")   AND [Region] = "Online")
+OR  ISMEMBEROF("Meridian Executives")</code></pre>
+<p>Part A permission design:</p>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Mode</th>
+<th>Meridian Viewers</th>
+<th>Meridian Analysts</th>
+<th>Project leader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meridian Analytics</td>
+<td>Customizable</td>
+<td>View</td>
+<td>View</td>
+<td>you (inherited by Dev and Prod)</td>
+</tr>
+<tr>
+<td>Dev</td>
+<td>Customizable</td>
+<td>View</td>
+<td>Publish (Projects, Workbooks, Data Sources)</td>
+<td>inherited</td>
+</tr>
+<tr>
+<td>Prod</td>
+<td>Locked (applies to nested)</td>
+<td>View</td>
+<td>View (Workbooks, Data Sources); None (Projects)</td>
+<td>inherited</td>
+</tr>
+</tbody>
+</table>
+<p>Part C offline alternative, model answer: without subscriptions, deliver Marcus's Monday email by sharing the Tableau Public link or exporting an image from Desktop by hand; the honest answer is that scheduled delivery is a Cloud/Server feature and Public cannot do it.</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Tree Meridian Analytics → Dev (Customizable), Prod (Locked); groups Meridian Viewers (7), Meridian Analysts (1); Analysts = Publish on Dev, View on Prod</td>
+</tr>
+<tr>
+<td>B</td>
+<td>West 9,223,765.26 · Mountain 4,652,022.13 · Central 6,130,369.16 · East 8,720,854.58 · Online 21,886,208.83 · Marcus/Dana 50,613,219.96 (five rows) · you: nothing</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Meridian Executive in Dev with published connection to Meridian Sales (RLS); Bridge message or one weekly schedule; one weekly subscription; one alert &gt; 1,500,000 on a monthly revenue sheet</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Certified badge + note; description with refresh decision; Connected Workbooks / Lineage lists Meridian Executive; data quality warning or its sentence in the description</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Sales Overview 1,842 views; 7 stale views; 8,166 total views, Prod 8,015, Dev 132, Default 19</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Same values as B driven by the Simulate User parameter; Marcus/Dana 50,613,219.96</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>Your account sees 50,613,219.96; managers unchanged</td>
+</tr>
+<tr>
+<td>Stretch 3</td>
+<td>After the move, Meridian Analysts have View on both items; certification preserved</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-10-performance/index.html">← L2 · 10 Performance</a><a class="pn next" href="../module-12-capstone/index.html">L2 · 12 Level 2 capstone — Meridian Executive Analytics →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

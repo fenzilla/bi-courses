@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Modeling II — multiple facts and tricky relationships · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li class="current"><a href="index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 01</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-01-modeling-advanced-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-01-knowledge-check-modeling-ii-multiple-facts-and-tricky-relationships">Module 01 knowledge check: Modeling II — multiple facts and tricky relationships</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[PL-300]</strong> are written in the style of the PL-300 exam (domain: <em>Model the data</em>).</p>
+<ol>
+<li>
+<p>Meridian's model has Sales (order-line grain) and Returns (one row per return, each referring to one OrderLineID). What is the correct way to relate them?</p>
+<ul>
+<li>A. Returns[OrderLineID] → Sales[OrderLineID], one-to-one</li>
+<li>B. Returns[OrderLineID] → Sales[OrderLineID], many-to-one</li>
+<li>C. Do not relate them; relate Returns to the same dimensions Sales uses</li>
+<li>D. Merge Returns into Sales in Power Query</li>
+</ul>
+</li>
+<li>
+<p>True or false: a dimension table used by several fact tables with the same keys and labels is called a <em>conformed</em> dimension.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> Targets has one row per StoreID, Category and month. Products has 343 rows with a repeating Category column. You need a single Category slicer to filter both Sales and Targets with single-direction filtering and correct totals. What should you do?</p>
+<ul>
+<li>A. Create a many-to-many relationship between Targets[Category] and Products[Category]</li>
+<li>B. Create a Category table with DISTINCT ( Products[Category] ), then relate Products and Targets to it many-to-one</li>
+<li>C. Set the Sales → Products relationship to Both</li>
+<li>D. Add a Category column to Sales with RELATED and relate Targets to it</li>
+</ul>
+</li>
+<li>
+<p>Which of the following is <strong>not</strong> a documented risk of setting cross-filter direction to Both?</p>
+<ul>
+<li>A. Ambiguous filter paths once a second fact table is added</li>
+<li>B. Slower queries because filters also flow through the fact table</li>
+<li>C. Row-level security filters leaking into unrelated dimensions</li>
+<li>D. The relationship can no longer be many-to-one</li>
+</ul>
+</li>
+<li>
+<p>True or false: when a fact row's foreign key has no match in the dimension, a native many-to-many relationship shows the orphan rows under a (Blank) row just like a one-to-many relationship does.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> A report shows Units On Hand from monthly inventory snapshots. The measure is SUM ( Inventory[UnitsOnHand] ). Month-level values are correct but year totals are far too high. What kind of measure is this, and where is the fix?</p>
+<ul>
+<li>A. Non-additive; fix by removing the Dates relationship</li>
+<li>B. Semi-additive; fix with a closing-balance pattern such as LASTNONBLANKVALUE</li>
+<li>C. Additive; fix by setting the relationship to Both</li>
+<li>D. Degenerate; fix by hiding the Year column</li>
+</ul>
+</li>
+<li>
+<p>Which column in the Meridian model is the best example of a <strong>degenerate dimension</strong>?</p>
+<ul>
+<li>A. Products[Category]</li>
+<li>B. Sales[OrderID]</li>
+<li>C. Stores[Region]</li>
+<li>D. Dates[FiscalYear]</li>
+</ul>
+</li>
+<li>
+<p>True or false: in a type 2 slowly changing dimension, changing a product's category overwrites the old value so that all historical sales report the new category.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> Employees[ManagerID] refers to Employees[EmployeeID]. You need a drill-down hierarchy from CEO to associate. What should you create?</p>
+<ul>
+<li>A. A many-to-one relationship from Employees[ManagerID] to Employees[EmployeeID]</li>
+<li>B. A bidirectional relationship between Employees and Stores</li>
+<li>C. Calculated columns using PATH, PATHLENGTH and PATHITEM, then a hierarchy on the level columns</li>
+<li>D. A second Dates table</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> Sales has OrderDate and ShipDate, both related to Dates[Date]. Revenue by Ship Date must use the ShipDate relationship without changing the default behaviour of other measures. Which function do you use inside CALCULATE?</p>
+<ul>
+<li>A. CROSSFILTER</li>
+<li>B. USERELATIONSHIP</li>
+<li>C. RELATED</li>
+<li>D. TREATAS</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Tomás wants a Products slicer that lists only products that have ever been returned. A colleague proposes setting the Returns → Products relationship to Both. What do you recommend instead, and why? (2–3 sentences)</p>
+</li>
+<li>
+<p><strong>Scenario.</strong> Marcus notices that after you loaded Employees and related it to Stores, a table of StoreName by Employee Count shows a (Blank) store with 7 employees and asks you to filter it out. What do you tell him? (2–3 sentences)</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>C</td>
+<td>Facts never relate to facts; the shared dimensions (Products, Stores, Customers, Dates) line the two facts up, and measures compare them.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>True</td>
+<td>Conformed dimensions are the hub of a multi-fact star; one Stores slicer filters Sales, Returns, Targets and Inventory.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td>A seven-row Category dimension gives both facts a many-to-one, single-direction path with referential integrity; A works but loses the blank row and performance, C and D do not give Targets a path.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>D</td>
+<td>Cardinality is independent of cross-filter direction; A, B and C are the three documented risks.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>False</td>
+<td>Native many-to-many relationships do not materialise the blank row; orphan rows silently drop from filtered visuals, which is a reason to prefer a bridge.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>B</td>
+<td>Units on hand adds across stores and products but not across time; the correct aggregation over a period is the last snapshot (Module 6).</td>
+</tr>
+<tr>
+<td>7</td>
+<td>B</td>
+<td>OrderID is an identifier with no attributes of its own, so it stays in the fact table and is counted with DISTINCTCOUNT.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>False</td>
+<td>Type 2 adds a new row with validity dates and a new surrogate key, preserving history; overwriting is type 1.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>C</td>
+<td>A table cannot be related to itself; PATH flattens the ancestry into text and PATHITEM extracts one column per level.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>B</td>
+<td>USERELATIONSHIP activates the inactive ShipDate relationship for that CALCULATE only; CROSSFILTER changes direction, not which relationship is used.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>—</td>
+<td>Model answer: keep the relationship Single and either put the Return Count measure in the slicer's visual-level filters with "is not blank", or write a measure using CROSSFILTER. Setting Both affects every visual, slows queries and can create ambiguous paths or RLS leakage once more facts exist; the measure-level solution is scoped to the one visual that needs it.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>—</td>
+<td>Model answer: the (Blank) row is Power BI's virtual row for the seven head-office employees (CEO, VP, five regional managers) whose StoreID is empty; it is correct data, not an error. Rather than filter it away, label it in the table's description, or add a "Head office" row to Stores if the business wants a name for it. Filtering the blank row would make the total 248 and hide real people.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../../level-1/module-12-capstone/index.html">← L1 · 12 Level 1 capstone — Meridian Sales Performance report</a><a class="pn next" href="../module-02-power-query-advanced/index.html">L2 · 02 Power Query advanced — M, functions, folding, dataflows →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

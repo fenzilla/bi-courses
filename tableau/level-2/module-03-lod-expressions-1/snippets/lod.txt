@@ -1,0 +1,65 @@
+Module 03: Level of Detail expressions I — every calculated field used in the lab
+Field names assume the Module 2 "Meridian Sales" data source (renamed fields with spaces).
+If your fields are unrenamed, use [LineTotal], [OrderDate], [CustomerID], [OrderID], [StoreID].
+
+-- Part A ---------------------------------------------------------------
+// First Order Date
+{FIXED [Customer ID] : MIN([Order Date])}
+
+// Cohort Year            (convert to a discrete dimension after creating)
+YEAR([First Order Date])
+
+// Is New Customer
+YEAR([Order Date]) = [Cohort Year]
+
+-- Part B ---------------------------------------------------------------
+// Order Value
+{FIXED [Order ID] : SUM([Line Total])}
+
+// Order Value (bin)      Right-click Order Value > Create > Bins, size 100
+
+// Order Value Band
+IF [Order Value] < 100 THEN 'Under $100'
+ELSEIF [Order Value] < 500 THEN '$100-500'
+ELSEIF [Order Value] < 1000 THEN '$500-1,000'
+ELSE '$1,000+' END
+
+// Average Order Value    (the correct one)
+SUM([Line Total]) / COUNTD([Order ID])
+
+-- Part C ---------------------------------------------------------------
+// Store Revenue (INCLUDE)
+{INCLUDE [Store ID] : SUM([Line Total])}
+// place on the view wrapped in AVG  ->  AVG([Store Revenue (INCLUDE)])
+// compare with SUM wrapper          ->  SUM([Store Revenue (INCLUDE)]) = SUM([Line Total])
+
+-- Part D ---------------------------------------------------------------
+// Region Total (EXCLUDE)
+{EXCLUDE [Category] : SUM([Line Total])}
+
+// % of Region
+SUM([Line Total]) / SUM({EXCLUDE [Category] : SUM([Line Total])})
+
+-- Part E ---------------------------------------------------------------
+// Company Total (fixed)
+{FIXED : SUM([Line Total])}
+// shorthand with identical meaning: {SUM([Line Total])}
+
+// % of Total (fixed)
+SUM([Line Total]) / SUM({FIXED : SUM([Line Total])})
+
+// % of Total (table calc)  -- Level 1 version, for comparison
+SUM([Line Total]) / TOTAL(SUM([Line Total]))
+
+-- Stretch --------------------------------------------------------------
+// Customer Lifetime Revenue
+{FIXED [Customer ID] : SUM([Line Total])}
+
+// Customer Lifetime Band
+IF [Customer Lifetime Revenue] < 500 THEN 'Under $500'
+ELSEIF [Customer Lifetime Revenue] < 2000 THEN '$500-2,000'
+ELSEIF [Customer Lifetime Revenue] < 5000 THEN '$2,000-5,000'
+ELSE '$5,000+' END
+
+// Days Since First Order    (row level; one value per line)
+DATEDIFF('day', [First Order Date], [Order Date])

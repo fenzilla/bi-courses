@@ -1,0 +1,42 @@
+# Lab 7 stretch 2: run list_and_refresh.ps1 every night from GitHub Actions.
+# Copy to .github/workflows/nightly-refresh.yml in a repository that contains snippets/.
+#
+# Secrets (Settings → Secrets and variables → Actions): PBI_TENANT_ID, PBI_CLIENT_ID, PBI_CLIENT_SECRET.
+# The secret is injected as an environment variable at run time; it is never in the repo.
+# In production, read it from Azure Key Vault with azure/login + azure/get-keyvault-secrets instead.
+name: Nightly Meridian refresh
+
+on:
+  schedule:
+    - cron: "30 10 * * *"      # 10:30 UTC = 02:30 Pacific (PST). Cron in GitHub is always UTC.
+  workflow_dispatch:           # manual "Run workflow" button
+    inputs:
+      dry_run:
+        description: "Print the requests instead of sending them"
+        type: boolean
+        default: false
+
+jobs:
+  refresh:
+    runs-on: windows-latest    # MicrosoftPowerBIMgmt runs on PowerShell 7 on Windows or Linux; Windows is the tested path
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MicrosoftPowerBIMgmt
+        shell: pwsh
+        run: Install-Module MicrosoftPowerBIMgmt -Scope CurrentUser -Force
+
+      - name: Refresh Meridian Enterprise Model
+        shell: pwsh
+        env:
+          PBI_CLIENT_SECRET: ${{ secrets.PBI_CLIENT_SECRET }}
+        run: |
+          $extra = @{}
+          if ('${{ inputs.dry_run }}' -eq 'true') { $extra['WhatIf'] = $true }
+          ./snippets/list_and_refresh.ps1 -ServicePrincipal `
+              -TenantId '${{ secrets.PBI_TENANT_ID }}' `
+              -ClientId '${{ secrets.PBI_CLIENT_ID }}' `
+              -WorkspaceName 'Meridian Analytics (Dev)' `
+              -DatasetName 'Meridian Enterprise Model' @extra
+          # The script exits 1 if the refresh ends Failed, which fails the job and emails the repo owner.

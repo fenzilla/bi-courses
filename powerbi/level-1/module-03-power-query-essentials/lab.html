@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Power Query essentials · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li class="current"><a href="index.html">03 · Power Query essentials</a></li><li><a href="../module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 03</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-03-power-query-essentials-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-03-power-query-essentials">Lab 03: Power Query essentials</h1>
+<p><strong>Course:</strong> Power BI · Level 1 · Module 03<br />
+<strong>Time:</strong> 75 minutes (Part A ≈ 40 min, Part B ≈ 20 min, Part C ≈ 10 min)<br />
+<strong>Stakeholder request:</strong> Tomás Reyes, Merchandising Director, asks: "Here is the product master straight out of the ERP. Can you make it usable so the category totals stop splitting?" Marcus Oyelaran, VP Retail Operations, adds: "And load the 2026 store budget while you are in there."<br />
+<strong>You will build:</strong> a clean 343-row Products query built from the raw ERP export (replacing the Module 2 Products query), a 480-row StoreBudget2026 query, and a quick profile of the Sales query.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M02.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M03.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed:<ul>
+<li><code>shared-data/data/L1-core/messy/products_export_raw.csv</code></li>
+<li><code>shared-data/data/L1-core/messy/store_budget_2026_wide.csv</code></li>
+<li><code>shared-data/data/L1-core/products.csv</code> (for comparison only)</li>
+</ul>
+</li>
+<li>Concepts from the lecture this lab exercises, in lecture order: the editor layout and Applied Steps (the "The editor at a glance", "The four ribbon tabs you will use" and "Applied Steps: a recipe, not an edit" slides), data types and the automatic Changed Type step (the "Three number types: which one?" and "The Changed Type step and locale" slides), Remove Top Rows / Use First Row as Headers / Remove Duplicates (the "Rows first: skip, promote, deduplicate" slide), Trim / Capitalize Each Word / Replace Values / Split Column (the "Text cleaners on the Transform tab", "Replace Values and Fill Down" and "Split Column and Merge Columns" slides), Unpivot (the "Unpivot: twelve columns become one" and "The unpivot step in M" slides), Column profile and the "top 1000 rows" setting (the "Three profiling tools on the View tab" slide).</li>
+<li>Power Query shows a <strong>preview</strong> (roughly the first 1,000 rows). Row counts you can trust come from <strong>Table view</strong> in Power BI Desktop after <strong>Close &amp; Apply</strong>, or from Column profile with <em>entire data set</em> switched on.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Power BI Desktop and create a blank report.</li>
+<li><strong>Home → Get data → Text/CSV</strong>, load <code>stores.csv</code>, <code>customers.csv</code> and <code>dates.csv</code> from <code>shared-data/data/L1-core/</code> (click <strong>Load</strong> each time).</li>
+<li><strong>Home → Get data → Text/CSV</strong>, load <code>sales_all.csv</code> and rename the query <strong>Sales</strong> (right-click the query in the Data pane → <strong>Rename</strong>). This stands in for the folder-combined Sales query from Module 2; the row count is the same (169,502).</li>
+<li><strong>Home → Get data → Text/CSV</strong>, load <code>products.csv</code>. You now have the five queries Module 2 produced: Products, Stores, Customers, Dates, Sales.</li>
+<li>Save as <code>Meridian-L1-M02.pbix</code> and continue.</li>
+</ol>
+<hr />
+<h2 id="part-a-tomass-raw-product-export-40-min">Part A: Tomás's raw product export (≈40 min)</h2>
+<h3 id="a1-connect-and-reset-the-automatic-steps">A1. Connect and reset the automatic steps</h3>
+<ol>
+<li>Open <code>Meridian-L1-M02.pbix</code>. <strong>Home → Transform data</strong> to open the Power Query editor.</li>
+<li><strong>Home → New Source → Text/CSV</strong>. Browse to <code>shared-data/data/L1-core/messy/products_export_raw.csv</code> and click <strong>Open</strong>.</li>
+<li>In the preview dialog, note that the first row reads <em>Meridian Outfitters - Product Master Export</em> and most of the first two rows are blank. Click <strong>OK</strong> (in the editor this button loads the query without leaving Power Query).</li>
+<li>In <strong>Query Settings → Applied Steps</strong> (right pane) you should see three steps: <em>Source</em>, <em>Promoted Headers</em>, <em>Changed Type</em>. Both of the automatic steps are wrong because the real header is on row 3. Click the <strong>X</strong> next to <strong>Changed Type</strong>, then the <strong>X</strong> next to <strong>Promoted Headers</strong>. Only <em>Source</em> remains.</li>
+<li>Click <strong>Source</strong>. The preview shows columns <strong>Column1</strong> to <strong>Column12</strong>, with the title text in Column1 row 1, the "Exported:" line in row 2, and the real headers (Product Id, SKU, ...) in row 3.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Source step selected, columns Column1–Column12, first two rows mostly null, third row containing the real header names.</em></p>
+</blockquote>
+<h3 id="a2-remove-the-junk-rows-and-promote-headers">A2. Remove the junk rows and promote headers</h3>
+<ol start="6">
+<li><strong>Home → Remove Rows → Remove Top Rows</strong>. Type <strong>2</strong> and click <strong>OK</strong>. A step <em>Removed Top Rows</em> appears; the header row is now the first row.</li>
+<li><strong>Home → Use First Row as Headers</strong>. The columns are now named <strong>Product Id, SKU, Product Name, Category, Subcategory, Brand, Unit Cost ($), List Price, Weight_g, LaunchDate, Status, Color/Size</strong>.</li>
+<li>Power Query added another automatic <strong>Changed Type</strong> step. Delete it (click its <strong>X</strong>). You will set types yourself in step A7, after cleaning. Your Applied Steps now read: <em>Source, Removed Top Rows, Promoted Headers</em>.</li>
+<li>Click the formula bar (if hidden, <strong>View → Formula Bar</strong>) with <em>Removed Top Rows</em> selected. Read, do not edit:</li>
+</ol>
+<pre class="highlight"><code class="language-m">= Table.Skip(Source, 2)</code></pre>
+<h3 id="a3-clean-category-and-product-name">A3. Clean Category and Product Name</h3>
+<ol start="10">
+<li><strong>View</strong> tab → tick <strong>Column distribution</strong> and <strong>Column quality</strong>. Under the <strong>Category</strong> header you should see <strong>24 distinct</strong> values (the preview holds every row of this small file, so the count is exact).</li>
+<li>Select the <strong>Category</strong> column. <strong>Transform → Format → Trim</strong>. Distinct drops (the trailing-space variants such as <code>Climbing</code> merge with <code>Climbing</code>).</li>
+<li>With <strong>Category</strong> still selected, <strong>Transform → Format → Capitalize Each Word</strong>. Distinct now reads <strong>7</strong>: Accessories, Apparel, Camping, Climbing, Footwear, Hiking, Water Sports. Check that <strong>Water Sports</strong> has a capital W and a capital S: Capitalize Each Word works word by word, so the two-word category survives.</li>
+<li>Select <strong>Product Name</strong>. <strong>Transform → Format → Trim</strong> (26 names in the raw file have a leading or trailing space).</li>
+<li>Select <strong>Product Name</strong> again. <strong>Transform → Format → Clean</strong> (removes any non-printing characters; there are none in this file, but it is a cheap habit).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A3:</strong> Column distribution under <strong>Category</strong> shows <strong>7 distinct</strong>. If it shows more, click the <em>Trimmed Text</em> step and confirm Category was the selected column.</p>
+</blockquote>
+<h3 id="a4-fix-the-two-money-columns">A4. Fix the two money columns</h3>
+<ol start="15">
+<li>Select <strong>Unit Cost ($)</strong>. <strong>Transform → Replace Values</strong>. In <strong>Value To Find</strong> type <code>N/A</code>. In <strong>Replace With</strong> type <code>null</code> (the four lower-case letters; Power Query reads this as the empty value, not as text). Click <strong>OK</strong>. The 13 <code>N/A</code> cells become <code>null</code>.</li>
+<li>With <strong>Unit Cost ($)</strong> selected, click the <strong>ABC</strong> type icon on its header → <strong>Fixed decimal number</strong>. No errors appear because every remaining value is a plain number or null.</li>
+<li>Select <strong>List Price</strong>. <strong>Transform → Replace Values</strong>. <strong>Value To Find</strong> <code>$</code>, <strong>Replace With</strong> left empty. Click <strong>OK</strong>. The 31 values such as <code>$34.99</code> become <code>34.99</code>.</li>
+<li>With <strong>List Price</strong> selected, click the type icon → <strong>Fixed decimal number</strong>.</li>
+</ol>
+<p>The formula bar for step 15 shows:</p>
+<pre class="highlight"><code class="language-m">= Table.ReplaceValue(#"Cleaned Text", "N/A", null, Replacer.ReplaceValue, {"Unit Cost ($)"})</code></pre>
+<h3 id="a5-remove-duplicate-rows">A5. Remove duplicate rows</h3>
+<ol start="19">
+<li>Click the <strong>Product Id</strong> header, then press <strong>Ctrl+A</strong> to select every column.</li>
+<li><strong>Home → Remove Rows → Remove Duplicates</strong>. The export contained 18 exact duplicate rows; the step <em>Removed Duplicates</em> appears.</li>
+</ol>
+<pre class="highlight"><code class="language-m">= Table.Distinct(#"Changed Type")</code></pre>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A5 (preview):</strong> Column quality under <strong>Unit Cost ($)</strong> should now report <strong>12 empty</strong> (13 before deduplication: one of the <code>N/A</code> rows was a duplicate). The authoritative row count (343) is confirmed after Close &amp; Apply in A8.</p>
+</blockquote>
+<h3 id="a6-split-colorsize">A6. Split Color/Size</h3>
+<ol start="21">
+<li>Select <strong>Color/Size</strong>. <strong>Transform → Split Column → By Delimiter</strong>.</li>
+<li>In the dialog choose <strong>--Custom--</strong> and type a space, a slash and a space: <code>/</code> (three characters). Leave <strong>Each occurrence of the delimiter</strong> selected. Click <strong>OK</strong>. Two columns appear: <strong>Color/Size.1</strong> and <strong>Color/Size.2</strong>.</li>
+<li>Delete the automatic <strong>Changed Type</strong> step that followed the split (both new columns are text anyway; you will type everything in A7).</li>
+<li>Double-click the header <strong>Color/Size.1</strong> and rename it <strong>Color</strong>. Rename <strong>Color/Size.2</strong> to <strong>Size</strong>. Power Query records both in one <em>Renamed Columns</em> step.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Color and Size columns side by side, e.g. "Forest Green" and "One Size", with no leading space in Size.</em></p>
+</blockquote>
+<h3 id="a7-rename-columns-to-match-productscsv-and-set-all-types">A7. Rename columns to match products.csv and set all types</h3>
+<ol start="25">
+<li>Rename the remaining headers (double-click each) so they match <code>products.csv</code> exactly:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Raw header</th>
+<th>New name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product Id</td>
+<td>ProductID</td>
+</tr>
+<tr>
+<td>Product Name</td>
+<td>ProductName</td>
+</tr>
+<tr>
+<td>Unit Cost ($)</td>
+<td>UnitCost</td>
+</tr>
+<tr>
+<td>List Price</td>
+<td>ListPrice</td>
+</tr>
+</tbody>
+</table>
+<p>SKU, Category, Subcategory, Brand, Weight_g, LaunchDate, Status, Color and Size already match.</p>
+<ol start="26">
+<li>Set the data type of each column by clicking its type icon:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ProductID, Weight_g</td>
+<td>Whole Number</td>
+</tr>
+<tr>
+<td>UnitCost, ListPrice</td>
+<td>Fixed Decimal Number (already set)</td>
+</tr>
+<tr>
+<td>LaunchDate</td>
+<td>Date</td>
+</tr>
+<tr>
+<td>SKU, ProductName, Category, Subcategory, Brand, Status, Color, Size</td>
+<td>Text</td>
+</tr>
+</tbody>
+</table>
+<p>Tip: select several columns with Ctrl+click, then <strong>Transform → Data Type</strong> to set them together. Power Query merges consecutive type changes into one <em>Changed Type</em> step.</p>
+<ol start="27">
+<li>In <strong>Query Settings → Properties → Name</strong>, change the query name from <em>products_export_raw</em> to <strong>ProductsClean</strong> and press Enter.</li>
+</ol>
+<h3 id="a8-make-it-the-products-query">A8. Make it the Products query</h3>
+<ol start="28">
+<li>In the <strong>Queries</strong> pane, right-click the old <strong>Products</strong> query (loaded from products.csv in Module 2) → <strong>Rename</strong> → <code>Products_Original</code>.</li>
+<li>Right-click <strong>Products_Original</strong> → untick <strong>Enable load</strong>. The query name turns italic: it stays in the file for reference but no longer creates a table in the model. (Alternative: right-click → <strong>Delete</strong>. Nothing depends on it, so either is fine. If you keep it, it stays load-disabled for the rest of Level 1; Modules 4–10 never touch it and Module 11 deletes it before publishing.)</li>
+<li>Right-click <strong>ProductsClean</strong> → <strong>Rename</strong> → <code>Products</code>.</li>
+<li><strong>Home → Close &amp; Apply</strong>. Wait for the load to finish.</li>
+<li>In Power BI Desktop switch to <strong>Table view</strong> (the grid icon on the left). Select <strong>Products</strong> in the Data pane. The status bar at the bottom shows the row count.</li>
+<li>Build a quick check in <strong>Report view</strong>: a <strong>Table</strong> visual with <strong>Category</strong> and <strong>Count of ProductID</strong> (drag ProductID in, then use the field's dropdown → <strong>Count</strong>). Add a <strong>Card</strong> with <strong>ProductID</strong> set to <strong>Count</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Table view showing Products with 343 rows in the status bar; the first columns ProductID, SKU, ProductName, Category.</em></p>
+<p>✅ <strong>Checkpoint A:</strong><br />
+- Table view status bar: <strong>343 rows</strong> for Products (361 after promoting headers, minus 18 duplicates).<br />
+- The table visual lists <strong>7 categories</strong>; <strong>Water Sports = 49</strong> products (Apparel 53, Camping 49, Hiking 48, Climbing 48, Footwear 48, Accessories 48).<br />
+- In Power Query, Column quality on <strong>UnitCost</strong> shows <strong>12 empty</strong> values; in a report, a card with <strong>Count of UnitCost</strong> shows <strong>331</strong> (343 − 12).<br />
+- Method: <code>products.csv</code> row count and <code>Category</code> value counts computed with pandas; <code>N/A</code> count on the deduplicated raw export.</p>
+</blockquote>
+<h2 id="part-b-marcuss-wide-budget-file-20-min">Part B: Marcus's wide budget file (≈20 min)</h2>
+<ol start="34">
+<li><strong>Home → Transform data</strong>. <strong>Home → New Source → Text/CSV</strong> → <code>shared-data/data/L1-core/messy/store_budget_2026_wide.csv</code> → <strong>Open</strong> → <strong>OK</strong>.</li>
+<li>Inspect the result: 40 rows (S001–S039 and WEB), 13 columns: <strong>StoreID, Budget Jan, Budget Feb, ... Budget Dec</strong>. This time the automatic <em>Promoted Headers</em> and <em>Changed Type</em> steps are correct; keep them.</li>
+<li>Select the <strong>StoreID</strong> column (only that one). <strong>Transform → Unpivot Columns → Unpivot Other Columns</strong>. The twelve month columns collapse into two: <strong>Attribute</strong> (the old header) and <strong>Value</strong> (the number).</li>
+</ol>
+<pre class="highlight"><code class="language-m">= Table.UnpivotOtherColumns(#"Changed Type", {"StoreID"}, "Attribute", "Value")</code></pre>
+<ol start="37">
+<li>Rename <strong>Attribute</strong> to <strong>Month</strong> and <strong>Value</strong> to <strong>Budget</strong> (double-click each header).</li>
+<li>Select <strong>Month</strong>. <strong>Transform → Replace Values</strong>. <strong>Value To Find</strong> <code>Budget</code> (the word followed by one space), <strong>Replace With</strong> empty. Click <strong>OK</strong>. Values now read <code>Jan</code>, <code>Feb</code>, ... <code>Dec</code>.</li>
+</ol>
+<pre class="highlight"><code class="language-m">= Table.ReplaceValue(#"Renamed Columns", "Budget ", "", Replacer.ReplaceText, {"Month"})</code></pre>
+<ol start="39">
+<li>Set types: <strong>StoreID</strong> → Text, <strong>Month</strong> → Text, <strong>Budget</strong> → Whole Number (budgets are whole dollars; Fixed Decimal Number is also acceptable).</li>
+<li>Rename the query <strong>StoreBudget2026</strong> in Query Settings → Properties.</li>
+<li><strong>Home → Close &amp; Apply</strong>. In <strong>Table view</strong> select StoreBudget2026 and read the row count. In Report view, a card with <strong>Budget</strong> (default Sum) gives the total.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B:</strong> StoreBudget2026 has <strong>480 rows</strong> (40 stores × 12 months). Sum of Budget = <strong>50,881,000</strong>. Month column distribution shows <strong>12 distinct</strong> values, each appearing 40 times. (Method: pandas <code>melt</code> on the wide file; sum of all month columns.)</p>
+</blockquote>
+<h2 id="part-c-profile-the-sales-query-10-min">Part C: Profile the Sales query (≈10 min)</h2>
+<ol start="42">
+<li><strong>Home → Transform data</strong>. Select the <strong>Sales</strong> query in the Queries pane.</li>
+<li><strong>View</strong> tab → tick <strong>Column profile</strong> (leave quality and distribution on). A profile pane opens below the preview.</li>
+<li>Look at the bottom-left of the editor window. The status bar reads <strong>Column profiling based on top 1000 rows</strong>. Click it and choose <strong>Column profiling based on entire data set</strong>. Wait a few seconds while Power Query scans all 169,502 rows.</li>
+<li>Click the <strong>Discount</strong> column header. In the <strong>Column statistics</strong> panel read <strong>Min</strong> and <strong>Max</strong>, and in <strong>Value distribution</strong> count the bars.</li>
+<li>Click the <strong>LineTotal</strong> column header. Read <strong>Empty</strong> and <strong>Error</strong> in Column statistics.</li>
+<li>Click <strong>Close &amp; Apply</strong>. <strong>File → Save As</strong> → <code>Meridian-L1-M03.pbix</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> Discount: <strong>Min 0</strong>, <strong>Max 0.3</strong>, <strong>7 distinct</strong> values (0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3). LineTotal: <strong>Empty 0</strong>, <strong>Error 0</strong>. (Method: pandas <code>min</code>, <code>max</code>, <code>nunique</code>, <code>isna().sum()</code> on <code>sales_all.csv</code>.) If Discount's Count reads 1000, you are still profiling the top 1,000 rows; repeat step 44.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L1-M03.pbix</code>.</li>
+<li>What you built: a <strong>Products</strong> query that turns Tomás's raw ERP export into the same 343-row, 15-column shape as <code>products.csv</code>, recorded as a replayable recipe; a <strong>StoreBudget2026</strong> query unpivoted to 480 store-month rows; and a profiled <strong>Sales</strong> query. The old Products query remains as <em>Products_Original</em> with load disabled.</li>
+<li>What's next: Module 4 opens this file, builds a Customers table from three differently shaped regional files (append and merge), and adds a folder-path parameter. It expects <strong>Products</strong> to be the query built from <code>messy/products_export_raw.csv</code> and <strong>StoreBudget2026</strong> to exist.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Robustness test.</strong> In the Products query, click the gear icon next to <em>Removed Top Rows</em> and change 2 to 3. What happens downstream, and why? Restore it to 2. — <em>Answer:</em> <em>Promoted Headers</em> now promotes the first data row (product 1221), so the column names become "1221", "MO-APP-1221", ... and every later step that names a column (Trimmed Text on "Category", Replace Values on "Unit Cost ($)") fails with "The column 'Category' of the table wasn't found". Steps depend on the shape produced by the step before them.</li>
+<li><strong>Merge Columns.</strong> In the Products query, use <strong>Add Column → Merge Columns</strong> on Brand and ProductName with a space separator and name it <em>BrandProduct</em>. Then delete the step. — <em>Answer:</em> a new column such as "Cascadia Gear Storm Pants &amp; Short 480"; Brand and ProductName are kept because you used Add Column rather than Transform. The step in M is <code>Table.AddColumn(..., "BrandProduct", each Text.Combine({[Brand], [ProductName]}, " "), type text)</code>.</li>
+<li><strong>Pivot it back.</strong> Reference StoreBudget2026 (right-click → <strong>Reference</strong>), select <strong>Month</strong>, <strong>Transform → Pivot Column</strong>, Values column = Budget, aggregation = Sum. — <em>Answer:</em> you get back the 40-row wide layout with one column per month; the pivot needs an aggregation choice because the dialog cannot know each StoreID–Month pair is unique. Delete this reference query afterwards (or disable its load) so it does not enter the model.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After Use First Row as Headers the columns are named <em>Meridian Outfitters - Product Master Export</em>, Column2, ...</td>
+<td>Remove Top Rows was skipped or the automatic Promoted Headers step was not deleted</td>
+<td>Delete steps back to <em>Source</em>, then Remove Top Rows = 2 before promoting headers</td>
+</tr>
+<tr>
+<td>Setting UnitCost to a number type shows <strong>Error</strong> cells</td>
+<td><code>N/A</code> was not replaced with null first, or you typed <code>"null"</code> with quotes</td>
+<td>Click the gear on <em>Replaced Value</em>, make sure <strong>Replace With</strong> is the bare word <code>null</code></td>
+</tr>
+<tr>
+<td>ListPrice still text or some values show Error after type change</td>
+<td>The <code>$</code> replace was skipped, or Replace Values matched the whole value instead of the <code>$</code> character</td>
+<td>Replace <code>$</code> with nothing on the text column <em>before</em> changing type</td>
+</tr>
+<tr>
+<td>Category shows 8 or more distinct values after cleaning</td>
+<td>Trim or Capitalize Each Word was applied to a different column, or Clean was used instead of Trim</td>
+<td>Click each text step and check the column name in the formula bar; redo on <strong>Category</strong></td>
+</tr>
+<tr>
+<td>Size column starts with a space (" One Size")</td>
+<td>Split delimiter was <code>/</code> instead of <code>/</code></td>
+<td>Gear icon on <em>Split Column by Delimiter</em> → Custom → type space-slash-space</td>
+</tr>
+<tr>
+<td>Products shows 361 rows after Close &amp; Apply</td>
+<td>Remove Duplicates was applied with only one column selected, or not at all</td>
+<td>Select all columns (Ctrl+A) before <strong>Remove Duplicates</strong></td>
+</tr>
+<tr>
+<td>"A query with the name 'Products' already exists"</td>
+<td>You renamed ProductsClean before renaming the old Products</td>
+<td>Rename or delete the old query first</td>
+</tr>
+<tr>
+<td>Column profile shows Count 1000 for Discount</td>
+<td>Profiling is still based on the top 1,000 rows</td>
+<td>Click the status bar text → <em>Column profiling based on entire data set</em></td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (as produced by the UI; read-only in this module):</p>
+<pre class="highlight"><code class="language-m">// Part A, Products
+= Table.Skip(Source, 2)
+= Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true])
+= Table.TransformColumns(#"Promoted Headers", {{"Category", Text.Trim, type text}})
+= Table.TransformColumns(#"Trimmed Text", {{"Category", Text.Proper, type text}})
+= Table.TransformColumns(#"Capitalized Each Word", {{"Product Name", Text.Trim, type text}})
+= Table.TransformColumns(#"Trimmed Text1", {{"Product Name", Text.Clean, type text}})
+= Table.ReplaceValue(#"Cleaned Text", "N/A", null, Replacer.ReplaceValue, {"Unit Cost ($)"})
+= Table.TransformColumnTypes(#"Replaced Value", {{"Unit Cost ($)", Currency.Type}})
+= Table.ReplaceValue(#"Changed Type", "$", "", Replacer.ReplaceText, {"List Price"})
+= Table.TransformColumnTypes(#"Replaced Value1", {{"List Price", Currency.Type}})
+= Table.Distinct(#"Changed Type1")
+= Table.SplitColumn(#"Removed Duplicates", "Color/Size",
+    Splitter.SplitTextByDelimiter(" / ", QuoteStyle.Csv), {"Color/Size.1", "Color/Size.2"})
+= Table.RenameColumns(#"Split Column by Delimiter", {{"Color/Size.1", "Color"}, {"Color/Size.2", "Size"},
+    {"Product Id", "ProductID"}, {"Product Name", "ProductName"}, {"Unit Cost ($)", "UnitCost"}, {"List Price", "ListPrice"}})
+= Table.TransformColumnTypes(#"Renamed Columns", {{"ProductID", Int64.Type}, {"Weight_g", Int64.Type},
+    {"LaunchDate", type date}, {"SKU", type text}, {"ProductName", type text}, {"Category", type text},
+    {"Subcategory", type text}, {"Brand", type text}, {"Status", type text}, {"Color", type text}, {"Size", type text}})
+
+// Part B, StoreBudget2026
+= Table.UnpivotOtherColumns(#"Changed Type", {"StoreID"}, "Attribute", "Value")
+= Table.RenameColumns(#"Unpivoted Other Columns", {{"Attribute", "Month"}, {"Value", "Budget"}})
+= Table.ReplaceValue(#"Renamed Columns", "Budget ", "", Replacer.ReplaceText, {"Month"})
+= Table.TransformColumnTypes(#"Replaced Value", {{"StoreID", type text}, {"Month", type text}, {"Budget", Int64.Type}})</code></pre>
+<p>Notes: <code>Currency.Type</code> is how M writes Fixed Decimal Number; <code>Int64.Type</code> is Whole Number. Step names such as <code>#"Trimmed Text1"</code> get a number suffix when the same action is repeated; yours may differ slightly depending on the order you worked in.</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A3</td>
+<td>Category: 7 distinct values</td>
+<td><code>value_counts()</code> after strip + title-case on the raw export</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>UnitCost: 12 empty (13 before dedup)</td>
+<td>count of <code>N/A</code> in <code>products_export_raw.csv</code> after <code>drop_duplicates()</code></td>
+</tr>
+<tr>
+<td>A</td>
+<td>Products: 343 rows; Water Sports 49; Count of UnitCost 331</td>
+<td>361 raw rows − 18 duplicates; <code>products.csv</code> Category counts (Apparel 53, Camping 49, Water Sports 49, Hiking 48, Climbing 48, Footwear 48, Accessories 48)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>StoreBudget2026: 480 rows; Sum of Budget 50,881,000; 12 distinct months</td>
+<td>40 × 12; sum of the 12 month columns in the wide file</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Discount min 0, max 0.3, 7 distinct; LineTotal 0 empty, 0 error</td>
+<td>pandas on <code>sales_all.csv</code></td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-02-get-data/index.html">← L1 · 02 Getting data</a><a class="pn next" href="../module-04-power-query-intermediate/index.html">L1 · 04 Power Query intermediate →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

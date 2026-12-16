@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Level of Detail expressions II · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li class="current"><a href="index.html">04 · Level of Detail expressions II</a></li><li><a href="../module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../module-10-performance/index.html">10 · Performance</a></li><li><a href="../module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 04</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-04-lod-expressions-2-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-04-level-of-detail-expressions-ii">Lab 04: Level of Detail expressions II</h1>
+<p><strong>Course:</strong> Tableau · Level 2 · Module 04<br />
+<strong>Time:</strong> 80–90 minutes (Parts A–D ≈ 45 min; Parts E–G ≈ 35 min; stretch goals optional)<br />
+<strong>Stakeholder request:</strong> Tomás Reyes, Merchandising Director, asks: "How loyal are our customers, really? I want the repeat-purchase rate, how much revenue comes from new versus returning customers each year, how big a basket is, and which product leads each subcategory." Priya Natarajan, Head of E-commerce, adds: "And when I filter to Online, I need to know whether a share is of the whole company or of the online channel. Also, who are our high-value customers, and how many have ever returned something?"<br />
+<strong>You will build:</strong> nine worksheets driven by LOD expressions: a repeat-rate KPI and histogram, a new-vs-returning stacked bar, a basket-size diagnostic, a share-of-category view that behaves correctly under a Region filter, a nested-LOD top-product list, lifetime value bands with a parameter-driven threshold, and a cross-fact returns metric.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M03.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M04.twbx</code></p>
+<blockquote>
+<p><strong>Sheet names matter.</strong> Module 5 opens <code>Meridian-L2-M04.twbx</code> and expects the calculated fields <strong>Orders per Customer</strong>, <strong>Customer Lifetime Revenue</strong> and <strong>CLV Band</strong>, and the parameter <strong>CLV Threshold</strong>, named exactly as written here.</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: nothing new if you have <code>Meridian-L2-M03.twbx</code>. It already contains the Module 1 model (Sales related to Products, Stores, Customers, Dates; Returns as a second base table related to Products, Stores, Customers and Dates, not to Sales; Targets, Inventory, Employees and the Category table) and the Module 3 calculations. Work in the <strong>Meridian Sales</strong> source; the Module 2 Prep outputs are not used.</li>
+<li>Field names: this lab writes the renamed fields with spaces: <code>[Order ID]</code>, <code>[Order Line ID]</code>, <code>[Order Date]</code>, <code>[Customer ID]</code>, <code>[Line Total]</code>, <code>[Quantity]</code>, <code>[Category]</code>, <code>[Subcategory]</code>, <code>[Product Name]</code>, <code>[Region]</code>, <code>[Return ID]</code>. If your fields are unrenamed (<code>OrderID</code>, <code>LineTotal</code>, …) use those instead.</li>
+<li>Module 3 fields this lab reuses: <strong>First Order Date</strong> <code>{FIXED [Customer ID] : MIN([Order Date])}</code>, <strong>Cohort Year</strong> <code>YEAR([First Order Date])</code>, <strong>Order Value</strong> <code>{FIXED [Order ID] : SUM([Line Total])}</code>.</li>
+<li>Concepts from the lecture this lab exercises, in deck order: nested LODs and multi-dimension FIXED (slides "Nested LOD: the max-of-sums pattern", "How Tableau evaluates a nested LOD", "LOD with multiple dimensions"; Part E); the LOD vs table calc decision and the three-numbers example ("The decision table", "One question, three numbers: Kayaks' share of Water Sports with Region = Online"; Part D); the pattern cookbook ("Pattern 1: repeat purchase rate" to "Pattern 6: customers who bought X and Y"; Parts A, B, C, F and stretch 1); LODs across relationships and parameters inside LODs ("An LOD aggregates the table that owns the measure", "The unrelated case and other relationship rules", "Parameters and sets inside LODs"; Parts F and G); the diagnostic crosstab ("Debugging an LOD that returns the wrong number"; used in Parts A and C).</li>
+<li>Tableau Public users: everything in this lab works in Tableau Public. Save to your profile as "Meridian L2 M04" and hide it from your gallery.</li>
+<li>All formulas are also in <code>snippets/lod2.txt</code>.</li>
+</ul>
+<h3 id="expected-values-how-they-were-computed">Expected values: how they were computed</h3>
+<p>Every checkpoint number below is either quoted from <code>shared-data/REFERENCE_NUMBERS.md</code> or computed with Python (pandas) over <code>shared-data/data/L1-core/sales_all.csv</code> (169,502 rows) joined to <code>products.csv</code> on ProductID and <code>stores.csv</code> on StoreID, and over <code>shared-data/data/L2-analyst/returns.csv</code> (12,937 rows). The method is stated beside each number, for example "COUNTD of OrderID per CustomerID, then count of customers with ≥ 2".</p>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau Desktop and connect to <strong>Text file</strong> → <code>shared-data/data/L1-core/sales_all.csv</code>.</li>
+<li>On the Data Source page, drag <code>products.csv</code>, <code>stores.csv</code> and <code>customers.csv</code> onto the canvas to create relationships (Sales–Products on ProductID; Sales–Stores on StoreID; Sales–Customers on CustomerID). Then drag <code>shared-data/data/L2-analyst/returns.csv</code> onto <strong>Customers</strong> (not onto Sales) and accept CustomerID = CustomerID, then drag the Returns table onto <strong>Products</strong> (ProductID) and <strong>Stores</strong> (StoreID), so Returns is a second base table related to the dimensions, as in Module 1. Dates, Targets, Inventory and Employees are not needed.</li>
+<li>Rename the fields used above (right-click → <strong>Rename</strong>): <code>OrderID</code> → <strong>Order ID</strong>, <code>OrderLineID</code> → <strong>Order Line ID</strong>, <code>OrderDate</code> → <strong>Order Date</strong>, <code>CustomerID</code> (Sales) → <strong>Customer ID</strong>, <code>LineTotal</code> → <strong>Line Total</strong>, <code>ProductName</code> → <strong>Product Name</strong>, <code>ReturnID</code> → <strong>Return ID</strong>.</li>
+<li>Create an extract (<strong>Data Source page → Extract</strong>, then <strong>Sheet 1</strong> and save the extract when prompted). LODs run much faster on Hyper.</li>
+<li>Recreate the three Module 3 fields listed under <em>Before you start</em> (<strong>Analysis → Create Calculated Field</strong>). You can now start Part A.</li>
+</ol>
+<hr />
+<h2 id="part-a-repeat-purchase-rate-12-min">Part A: Repeat purchase rate (≈12 min)</h2>
+<p>Tomás's first question: what share of customers who ever bought came back for a second order?</p>
+<ol>
+<li>Create a new worksheet and rename it <strong>Repeat Rate</strong>.</li>
+<li><strong>Analysis → Create Calculated Field</strong>. Name it <strong>Orders per Customer</strong> and enter:</li>
+</ol>
+<pre class="highlight"><code class="language-text">{FIXED [Customer ID] : COUNTD([Order ID])}</code></pre>
+<ol start="3">
+<li>Click <strong>OK</strong>. The new field lands under Measures because it is numeric. Hover it in the Data pane: the tooltip shows the formula.</li>
+<li>Create <strong>Is Repeat Customer</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">[Orders per Customer] &gt;= 2</code></pre>
+<ol start="5">
+<li>Create <strong>Repeat Purchase Rate</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">COUNTD(IF [Is Repeat Customer] THEN [Customer ID] END) / COUNTD([Customer ID])</code></pre>
+<ol start="6">
+<li>Drag <strong>Repeat Purchase Rate</strong> to <strong>Text</strong> on the Marks card. Right-click the pill → <strong>Format…</strong> → Numbers → Percentage, 1 decimal.</li>
+<li>Before trusting the number, build the diagnostic crosstab from the lecture: new worksheet <strong>Diag Orders per Customer</strong>; drag <strong>Customer ID</strong> to Rows, <strong>Orders per Customer</strong> to Text, then <strong>Order ID</strong> to Text as well and change its aggregation to <strong>COUNTD</strong> (right-click the pill → Measure → Count (Distinct)). The two columns must be identical on every row. Scroll to any customer and check. Keep this sheet; you can hide it later (right-click the tab → <strong>Hide Sheet</strong>).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Repeat Rate sheet showing a single text mark reading 92.2%; the Diag sheet beside it with matching Orders per Customer and CNTD(Order ID) columns.</em></p>
+<p>✅ <strong>Checkpoint A1:</strong> <strong>Repeat Purchase Rate = 92.2%</strong> (REFERENCE_NUMBERS: customers with ≥2 orders = 20,959 of 22,726 buyers, 92.2%). Method: COUNTD of OrderID per CustomerID; count customers with ≥ 2; divide by customers with ≥ 1. If you see 100%, you have Customer ID on the view. If you see a higher number, you used COUNT instead of COUNTD.</p>
+</blockquote>
+<p>Now the distribution of customers by how many orders they placed.</p>
+<ol start="8">
+<li>New worksheet <strong>Orders Histogram</strong>. Drag <strong>Orders per Customer</strong> to <strong>Columns</strong>. It arrives as SUM. Right-click the pill → <strong>Dimension</strong>, then right-click again → <strong>Discrete</strong>. You get one header per order count, 1 to 17.</li>
+<li>Drag <strong>Customer ID</strong> to <strong>Rows</strong> and change it to <strong>Count (Distinct)</strong> (right-click → Measure → Count (Distinct)).</li>
+<li>Drag <strong>Is Repeat Customer</strong> to <strong>Color</strong>. The "1" bar is False, every other bar True.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A2:</strong> Bar heights (method: customers grouped by distinct order count): <strong>1 order = 1,767</strong>, 2 = 2,466, 3 = 3,181, <strong>4 = 3,612</strong> (the peak), 5 = 3,527, 6 = 2,977, 7 = 2,159, 8 = 1,405, 9 = 830, 10 = 415, 11 = 213, 12 = 106, 13 = 47, 14 = 13, 15 = 3, 16 = 3, <strong>17 = 2</strong>. The bars sum to 22,726 buyers. Average orders per buyer = 4.78 (REFERENCE_NUMBERS).</p>
+</blockquote>
+<h2 id="part-b-new-vs-returning-revenue-by-year-10-min">Part B: New vs returning revenue by year (≈10 min)</h2>
+<p>A customer is <em>New</em> in the year of their first order and <em>Returning</em> in every later year. The status belongs to the order, not to the customer.</p>
+<ol>
+<li>New worksheet <strong>Customer Status by Year</strong> (Module 3 already has a sheet named <em>New vs Returning</em>; Tableau needs a different name).</li>
+<li>Create <strong>Customer Status</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">IF YEAR([Order Date]) = [Cohort Year] THEN "New" ELSE "Returning" END</code></pre>
+<p>(If <strong>Cohort Year</strong> is missing, create it first as <code>YEAR({FIXED [Customer ID] : MIN([Order Date])})</code>.)</p>
+<ol start="3">
+<li>Drag <strong>Order Date</strong> to <strong>Columns</strong>; keep the default discrete <strong>YEAR(Order Date)</strong>.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Rows</strong> and <strong>Customer Status</strong> to <strong>Color</strong>. You have stacked bars by year.</li>
+<li>To read the New share per year, right-click <strong>SUM(Line Total)</strong> on Rows → <strong>Quick Table Calculation → Percent of Total</strong>, then right-click the Δ pill → <strong>Compute Using → Customer Status</strong> so each year's two segments sum to 100%. (This is a case from the decision table where a table calc is the simplest tool: the dimension is in the view and the result should follow the view.) Note the values, then right-click the pill → <strong>Clear Table Calculation</strong> to return to dollars.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Label</strong> so the bars show their values.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: five stacked bars; 2022 is entirely one colour (New); the New segment shrinks every year while Returning grows.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> Method: SUM of LineTotal by YEAR(OrderDate) × status, where status compares the order's year with the customer's first-order year.</p>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>New</th>
+<th>Returning</th>
+<th>Total</th>
+<th>New %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>$8,207,620.96</td>
+<td>$0.00</td>
+<td>$8,207,620.96</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>$3,804,289.00</td>
+<td>$5,562,663.25</td>
+<td>$9,366,952.25</td>
+<td>40.6%</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>$2,146,906.17</td>
+<td>$8,318,940.77</td>
+<td>$10,465,846.94</td>
+<td>20.5%</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>$1,448,347.65</td>
+<td>$10,367,311.96</td>
+<td>$11,815,659.61</td>
+<td>12.3%</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>$954,223.29</td>
+<td>$9,802,916.91</td>
+<td>$10,757,140.20</td>
+<td>8.9%</td>
+</tr>
+</tbody>
+</table>
+<p>The totals match REFERENCE_NUMBERS "Revenue by year". New customers per year (COUNTD of Customer ID where status = New): 11,410 / 5,288 / 2,853 / <strong>1,892</strong> (REFERENCE_NUMBERS: customers whose first order was in 2025) / 1,283.</p>
+</blockquote>
+<h2 id="part-c-basket-size-and-the-avg-trap-10-min">Part C: Basket size and the AVG trap (≈10 min)</h2>
+<ol>
+<li>New worksheet <strong>Basket Size</strong>.</li>
+<li>Create <strong>Lines per Order</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">{FIXED [Order ID] : COUNT([Order Line ID])}</code></pre>
+<ol start="3">
+<li>Drag <strong>Lines per Order</strong> to <strong>Text</strong> and change the aggregation to <strong>AVG</strong> (right-click → Measure → Average). Read the value: about <strong>1.98</strong>. This is the AVG trap from the lecture: Tableau averages across 169,502 lines, so a four-line order counts four times.</li>
+<li>Remove it. Create <strong>Avg Lines per Order</strong> (the COUNTD trick: divide by the number of orders):</li>
+</ol>
+<pre class="highlight"><code class="language-text">COUNT([Order Line ID]) / COUNTD([Order ID])</code></pre>
+<ol start="5">
+<li>Create <strong>Avg Items per Order</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">SUM([Quantity]) / COUNTD([Order ID])</code></pre>
+<ol start="6">
+<li>Drag both to the view (double-click each; they stack under <strong>Measure Values</strong>). Format to 2 decimals.</li>
+<li>Optional proof of the reciprocal trick: create <strong>Order Count via LOD</strong> as <code>SUM(1 / [Lines per Order])</code> and add it to the view. It equals COUNTD([Order ID]).</li>
+<li>Histogram: new worksheet <strong>Lines per Order Dist</strong>. Drag <strong>Lines per Order</strong> to Columns (convert to Dimension, Discrete) and <strong>Order ID</strong> to Rows as Count (Distinct).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> <strong>Avg Lines per Order = 1.56</strong> (169,502 lines / 108,695 orders; REFERENCE_NUMBERS: average basket size 1.56). <strong>Avg Items per Order = 1.93</strong> (210,224 units / 108,695 orders). The wrong AVG([Lines per Order]) reads <strong>1.98</strong> (method: mean of the per-order line count repeated on each line). <strong>Order Count via LOD = 108,695</strong>. Histogram: 1 line = 65,521 orders, 2 = 29,999, 3 = 8,717, 4 = 4,458.</p>
+</blockquote>
+<h2 id="part-d-share-of-category-inside-a-filtered-view-13-min">Part D: Share of category inside a filtered view (≈13 min)</h2>
+<p>Priya's question. Build Kayaks' share of Water Sports two ways and watch what a Region filter does to each.</p>
+<ol>
+<li>New worksheet <strong>Category Share</strong>.</li>
+<li>Drag <strong>Category</strong> to <strong>Filters</strong>, choose only <strong>Water Sports</strong>. Drag <strong>Subcategory</strong> to Rows and <strong>Line Total</strong> to Columns. Five bars: Dry Bags, Kayaks, PFDs, Paddleboards, Paddles.</li>
+<li>Create <strong>Category Revenue (FIXED)</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">{FIXED [Category] : SUM([Line Total])}</code></pre>
+<ol start="4">
+<li>Create <strong>% of Category (FIXED)</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">SUM([Line Total]) / SUM([Category Revenue (FIXED)])</code></pre>
+<ol start="5">
+<li>Create <strong>% of Category (EXCLUDE)</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">SUM([Line Total]) / SUM({EXCLUDE [Subcategory] : SUM([Line Total])})</code></pre>
+<ol start="6">
+<li>Drag <strong>% of Category (FIXED)</strong> and <strong>% of Category (EXCLUDE)</strong> to <strong>Label</strong> (hold Ctrl while dropping the second, or use Measure Values). Format both as percentages with 2 decimals. With no Region filter they agree.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D1 (no Region filter):</strong> Kayaks = <strong>$4,903,817.80</strong> of Water Sports <strong>$19,838,886.94</strong> (REFERENCE_NUMBERS: Water Sports revenue) → <strong>24.72%</strong> by both formulas. Method: SUM of LineTotal where Subcategory = Kayaks over SUM where Category = Water Sports.</p>
+</blockquote>
+<ol start="7">
+<li>Drag <strong>Region</strong> to <strong>Filters</strong> and choose only <strong>Online</strong>. Show the filter card (right-click the pill → <strong>Show Filter</strong>) so you can toggle it later.</li>
+<li>Read the two labels on the Kayaks bar. They now differ. The FIXED version still divides by all Water Sports because FIXED is evaluated before the Region dimension filter; the EXCLUDE version divides by <em>online</em> Water Sports because EXCLUDE is evaluated after it.</li>
+<li>Right-click the <strong>Region</strong> pill on Filters → <strong>Add to Context</strong>. The pill turns grey. The FIXED label now matches the EXCLUDE label, because context filters run before FIXED. Remove it from context again (right-click → <strong>Remove from Context</strong>) so the sheet demonstrates the difference.</li>
+<li>Write one sentence in the sheet caption (<strong>Worksheet → Show Caption</strong>) saying which number answers "share of total Water Sports" and which answers "share of online Water Sports".</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: five horizontal bars for Water Sports subcategories with the Region filter set to Online; the Kayaks bar carries two labels, 10.57% and 24.73%.</em></p>
+<p>✅ <strong>Checkpoint D2 (Region = Online, not in context):</strong> Kayaks online = <strong>$2,097,088.10</strong>. <strong>% of Category (FIXED) = 10.57%</strong> (2,097,088.10 / 19,838,886.94: online Kayaks as a share of all Water Sports). <strong>% of Category (EXCLUDE) = 24.73%</strong> (2,097,088.10 / 8,479,866.43: online Kayaks as a share of online Water Sports). With Region in context, both read 24.73%. Method: SUM of LineTotal filtered by Subcategory, Category and Region (via stores.csv) as described.</p>
+</blockquote>
+<h2 id="part-e-nested-lod-top-product-per-subcategory-12-min">Part E: Nested LOD: top product per subcategory (≈12 min)</h2>
+<p>Tomás wants the leading product in each of the 35 subcategories, as a filterable list.</p>
+<ol>
+<li>New worksheet <strong>Top Product per Subcategory</strong>.</li>
+<li>Create <strong>Product Revenue in Subcategory</strong> (the inner LOD; saving it as its own field makes the next step readable and lets Tableau reuse one query):</li>
+</ol>
+<pre class="highlight"><code class="language-text">{FIXED [Subcategory], [Product Name] : SUM([Line Total])}</code></pre>
+<ol start="3">
+<li>Create <strong>Top Product Revenue in Subcategory</strong> (the outer LOD). Write it in full as the course curriculum states it, so you can see the nesting:</li>
+</ol>
+<pre class="highlight"><code class="language-text">{FIXED [Subcategory] : MAX({FIXED [Subcategory], [Product Name] : SUM([Line Total])})}</code></pre>
+<ol start="4">
+<li>Create <strong>Is Top Product</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">{FIXED [Subcategory], [Product Name] : SUM([Line Total])} = [Top Product Revenue in Subcategory]</code></pre>
+<ol start="5">
+<li>Drag <strong>Category</strong>, <strong>Subcategory</strong> and <strong>Product Name</strong> to Rows, in that order. Drag <strong>Line Total</strong> to Text. You see 343 products.</li>
+<li>Drag <strong>Is Top Product</strong> to <strong>Filters</strong> and tick <strong>True</strong>. The list collapses to one product per subcategory.</li>
+<li>Add <strong>Top Product Revenue in Subcategory</strong> to Text (as <strong>MIN</strong>, so Tableau does not sum the repeated value) and confirm it equals SUM(Line Total) on every row.</li>
+<li>Right-click the <strong>Line Total</strong> text and sort the rows descending to find the overall leader.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a text table of 35 rows, one per subcategory, with Category, Subcategory and the winning Product Name; Paddles → Expedition Paddle 330 at the top when sorted.</em></p>
+<p>✅ <strong>Checkpoint E:</strong> Exactly <strong>35 rows</strong> (one per subcategory; no ties in this data). <strong>Kayaks → Expedition Kayak 960, $662,568.73</strong>. <strong>Jackets → Ultralight Jacket 520, $168,851.21</strong>. Overall leader: <strong>Paddles → Expedition Paddle 330, $803,626.14</strong> (REFERENCE_NUMBERS: top product). Also: Dry Bags → Thermal Dry Bag 270 ($760,446.93), PFDs → Summit PFD 410 ($682,404.39), Tents → Trail Tent 690 ($290,181.63), Hiking Boots → Classic Hiking Boot 250 ($91,993.97, the smallest winner). The 35 winners total <strong>$9,363,829.40</strong> (Analysis → Totals → Show Column Grand Totals). Method: SUM of LineTotal by Subcategory × ProductName; keep the max row per Subcategory.</p>
+</blockquote>
+<h2 id="part-f-customer-lifetime-value-bands-and-a-threshold-parameter-12-min">Part F: Customer lifetime value bands and a threshold parameter (≈12 min)</h2>
+<ol>
+<li>New worksheet <strong>CLV Bands</strong>.</li>
+<li>Create <strong>Customer Lifetime Revenue</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">{FIXED [Customer ID] : SUM([Line Total])}</code></pre>
+<ol start="3">
+<li>Create <strong>CLV Band</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">IF [Customer Lifetime Revenue] &lt; 500 THEN "&lt;$500"
+ELSEIF [Customer Lifetime Revenue] &lt; 2000 THEN "$500-2k"
+ELSEIF [Customer Lifetime Revenue] &lt; 5000 THEN "$2k-5k"
+ELSE "$5k+" END</code></pre>
+<ol start="4">
+<li>Drag <strong>CLV Band</strong> to Rows. Drag <strong>Customer ID</strong> to Text as <strong>Count (Distinct)</strong> and <strong>Line Total</strong> to Text (it joins Measure Values). Sort the bands manually (right-click <strong>CLV Band</strong> → <strong>Sort… → Manual</strong>) into the order &lt;$500, $500-2k, $2k-5k, $5k+.</li>
+<li>Create the parameter: right-click in the Data pane → <strong>Create Parameter…</strong>. Name <strong>CLV Threshold</strong>, Data type <strong>Float</strong>, Current value <strong>5000</strong>, Allowable values <strong>Range</strong>, Minimum 500, Maximum 10000, Step size 500. Click <strong>OK</strong>, then right-click the parameter → <strong>Show Parameter</strong>.</li>
+<li>Create <strong>High Value</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">[Customer Lifetime Revenue] &gt;= [CLV Threshold]</code></pre>
+<ol start="7">
+<li>New worksheet <strong>High Value Customers</strong>. Drag <strong>High Value</strong> to Rows and <strong>Customer ID</strong> (Count (Distinct)) to Text. Move the parameter slider and watch the True count change.</li>
+<li>The parameter can also live <em>inside</em> the braces. Create <strong>High Value Lines</strong> to prove it:</li>
+</ol>
+<pre class="highlight"><code class="language-text">{FIXED [Customer ID] : SUM(IF [Line Total] &gt;= [CLV Threshold] / 10 THEN 1 END)}</code></pre>
+<p>Drag it to the Diag sheet next to Customer ID and change the parameter: the values re-query. A parameter is a constant at query time, so it is legal anywhere inside an LOD.</p>
+<ol start="9">
+<li>Optional: right-click <strong>High Value</strong> → <strong>Create → Set</strong> to get a set you can reuse in Module 7's set actions.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> Method: SUM of LineTotal per CustomerID, binned with the band boundaries above (lower bound inclusive).</p>
+<table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Customers</th>
+<th>Revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt;$500</td>
+<td>2,338</td>
+<td>$648,744.79</td>
+</tr>
+<tr>
+<td>$500-2k</td>
+<td>9,515</td>
+<td>$11,906,063.47</td>
+</tr>
+<tr>
+<td>$2k-5k</td>
+<td>9,510</td>
+<td>$29,625,640.81</td>
+</tr>
+<tr>
+<td>$5k+</td>
+<td>1,363</td>
+<td>$8,432,770.89</td>
+</tr>
+</tbody>
+</table>
+<p>Totals: 22,726 customers, $50,613,219.96. <strong>High Value = True at 5,000 → 1,363 customers</strong>; at 2,500 → 8,181; at 10,000 → 12. Largest lifetime revenue = $12,636.23; median = $1,922.77.</p>
+</blockquote>
+<h2 id="part-g-cross-fact-lod-who-has-ever-returned-8-min">Part G: Cross-fact LOD: who has ever returned? (≈8 min)</h2>
+<p>Return ID lives in the <strong>Returns</strong> table, a second base table related to Customers, Products, Stores and Dates (Module 1), not to Sales. An LOD that counts it must fix on a key that Returns can reach: the <strong>Customers</strong> table's Customer ID, which Sales reaches too.</p>
+<ol>
+<li>New worksheet <strong>Returners</strong>.</li>
+<li>Create <strong>Returns per Customer</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">{FIXED [Customer ID (Customers)] : COUNT([Return ID])}</code></pre>
+<p>Use the <strong>Customer ID</strong> from the <strong>Customers</strong> table: drag it from the Customers group of the Data pane into the editor (when two tables carry the same field name, Tableau writes the second as <code>[Customer ID (Customers)]</code>; if your Customers key is still called <code>CustomerID</code>, use that). The Sales copy of Customer ID has no relationship path to Returns and would return one repeated value for every customer (the unrelated case from the lecture); the Returns table's own <code>CustomerID (Returns)</code> counts returns but has no path to Sales.</p>
+<ol start="3">
+<li>Create <strong>Ever Returned</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">[Returns per Customer] &gt; 0</code></pre>
+<ol start="4">
+<li>Create <strong>Share Who Ever Returned</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">COUNTD(IF [Ever Returned] THEN [Customer ID] END) / COUNTD([Customer ID])</code></pre>
+<ol start="5">
+<li>Drag <strong>Share Who Ever Returned</strong> to Text; format as a percentage.</li>
+<li>Now the denominator trap: duplicate the sheet and, in the copy, replace <code>[Customer ID]</code> in the denominator with the <strong>Customers</strong> table's CustomerID field (create <strong>Share Who Ever Returned (all customers)</strong>). The share drops, because the dimension table contributes all 24,000 customers, including 1,274 who never bought.</li>
+<li>Drag <strong>Returns per Customer</strong> to the Diag sheet: customers with no returns show <strong>Null</strong>, not 0. Wrap it in <code>ZN()</code> if you ever chart the count.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint G:</strong> <strong>9,483 customers</strong> have at least one return (method: distinct CustomerID in returns.csv; every one also appears in sales). <strong>Share Who Ever Returned = 41.7%</strong> (9,483 / 22,726 buyers). <strong>Share (all customers) = 39.5%</strong> (9,483 / 24,000). Returns per Customer ranges 1–7 among returners. Tomás wants the share of <em>buyers</em>, 41.7%; say so in the sheet caption.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L2-M04.twbx</code> (<strong>File → Save As</strong>, type Packaged Workbook).</li>
+<li>What you built: nine LOD-driven sheets plus two diagnostics; the reusable fields Orders per Customer, Lines per Order, Customer Lifetime Revenue, CLV Band, Is Top Product; the parameter CLV Threshold.</li>
+<li>What you learned: a FIXED value is a row-level value and AVG of it is weighted by rows; FIXED ignores dimension filters while EXCLUDE respects them; nesting computes the inner LOD first; across relationships the measure's table sets the grain and two copies of a key give two denominators.</li>
+<li>What's next: Module 5 opens this file and builds advanced table calculations (WINDOW functions, LOOKUP, RANK variants) on top of these fields.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Bought both Camping and Water Sports.</strong> Create <code>Bought Camping = {FIXED [Customer ID] : SUM(IF [Category] = "Camping" THEN 1 END)} &gt; 0</code>, the same for Water Sports, and <code>Bought Both = [Bought Camping] AND [Bought Water Sports]</code>. Count customers where Bought Both is true. — <em>Answer:</em> <strong>8,513</strong> customers (37.5% of 22,726 buyers). 13,709 bought Camping and 13,248 bought Water Sports at least once. Method: set intersection of distinct CustomerID per category in sales_all.csv joined to products.csv.</li>
+<li><strong>Average days between orders.</strong> Create <code>Customer Span Days = DATEDIFF('day', {FIXED [Customer ID] : MIN([Order Date])}, {FIXED [Customer ID] : MAX([Order Date])})</code> and <code>Avg Gap per Customer = [Customer Span Days] / ([Orders per Customer] - 1)</code> (NULL for one-order customers because of division by zero handled with <code>IF [Orders per Customer] &gt; 1 THEN … END</code>). To average it across customers rather than lines, build a sheet with Customer ID on Rows and MIN(Avg Gap per Customer) on Text, then <strong>Analysis → Totals → Show Column Grand Totals</strong> with the total set to Average; or compute <code>SUM([Avg Gap per Customer] / {FIXED [Customer ID] : COUNT([Order Line ID])}) / COUNTD(IF [Is Repeat Customer] THEN [Customer ID] END)</code>. — <em>Answer:</em> <strong>294.8 days</strong> (mean over the 20,959 repeat customers of (last order − first order) / (orders − 1)). Note: the mean of all individual consecutive gaps is 249.4 days (median 177); that version needs a LOOKUP table calc on a customer × order-date sheet, not an LOD, which is a good example for the decision table.</li>
+<li><strong>Top product per subcategory in 2025 only.</strong> Add a YEAR(Order Date) filter to Part E. The list changes because FIXED ignores the filter. — <em>Answer:</em> make YEAR(Order Date) a context filter (right-click → Add to Context), or add <code>YEAR([Order Date])</code> to both FIXED dimension lists; either way the flag is then evaluated per year.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repeat Purchase Rate shows 100%</td>
+<td>Customer ID (or another customer-level field) is on the view, so each mark is one customer</td>
+<td>Remove it; the KPI needs a single mark</td>
+</tr>
+<tr>
+<td>"Cannot mix aggregate and non-aggregate arguments" when comparing an LOD to SUM(Line Total)</td>
+<td>A FIXED result is row-level</td>
+<td>Wrap the LOD in SUM/MIN/ATTR, or compare row-level to row-level as in Is Top Product</td>
+</tr>
+<tr>
+<td>AVG([Lines per Order]) reads 1.98</td>
+<td>AVG over lines weights multi-line orders</td>
+<td>Use COUNT([Order Line ID]) / COUNTD([Order ID])</td>
+</tr>
+<tr>
+<td>% of Category (FIXED) does not change when Region is filtered</td>
+<td>Expected: FIXED runs before dimension filters</td>
+<td>Add Region to context, or use the EXCLUDE version</td>
+</tr>
+<tr>
+<td>Part E shows 343 rows after filtering Is Top Product</td>
+<td>The filter is on False or on both values</td>
+<td>Edit the filter and tick True only</td>
+</tr>
+<tr>
+<td>Returns per Customer is the same number for every customer</td>
+<td>The LOD is fixed on the Sales copy of Customer ID, which has no path to Returns (the unrelated case), or built on a blended secondary source</td>
+<td>Fix on the <strong>Customers</strong> table's Customer ID, the dimension both base tables share; relate, do not blend</td>
+</tr>
+<tr>
+<td>Share Who Ever Returned = 39.5% instead of 41.7%</td>
+<td>Denominator uses the Customers table's key (24,000)</td>
+<td>Use the Sales table's Customer ID for "share of buyers"</td>
+</tr>
+<tr>
+<td>Parameter change does nothing</td>
+<td>The calc references a literal 5000, not the parameter</td>
+<td>Replace the literal with [CLV Threshold]</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-text">// Part A
+Orders per Customer      = {FIXED [Customer ID] : COUNTD([Order ID])}
+Is Repeat Customer       = [Orders per Customer] &gt;= 2
+Repeat Purchase Rate     = COUNTD(IF [Is Repeat Customer] THEN [Customer ID] END) / COUNTD([Customer ID])
+
+// Part B (Cohort Year from Module 3 = YEAR({FIXED [Customer ID] : MIN([Order Date])}))
+Customer Status          = IF YEAR([Order Date]) = [Cohort Year] THEN "New" ELSE "Returning" END
+
+// Part C
+Lines per Order          = {FIXED [Order ID] : COUNT([Order Line ID])}
+Avg Lines per Order      = COUNT([Order Line ID]) / COUNTD([Order ID])
+Avg Items per Order      = SUM([Quantity]) / COUNTD([Order ID])
+Order Count via LOD      = SUM(1 / [Lines per Order])
+
+// Part D
+Category Revenue (FIXED) = {FIXED [Category] : SUM([Line Total])}
+% of Category (FIXED)    = SUM([Line Total]) / SUM([Category Revenue (FIXED)])
+% of Category (EXCLUDE)  = SUM([Line Total]) / SUM({EXCLUDE [Subcategory] : SUM([Line Total])})
+
+// Part E
+Product Revenue in Subcategory     = {FIXED [Subcategory], [Product Name] : SUM([Line Total])}
+Top Product Revenue in Subcategory = {FIXED [Subcategory] : MAX({FIXED [Subcategory], [Product Name] : SUM([Line Total])})}
+Is Top Product                     = {FIXED [Subcategory], [Product Name] : SUM([Line Total])} = [Top Product Revenue in Subcategory]
+
+// Part F  (parameter CLV Threshold: Float, current 5000, range 500-10000 step 500)
+Customer Lifetime Revenue = {FIXED [Customer ID] : SUM([Line Total])}
+CLV Band                  = IF [Customer Lifetime Revenue] &lt; 500 THEN "&lt;$500"
+                            ELSEIF [Customer Lifetime Revenue] &lt; 2000 THEN "$500-2k"
+                            ELSEIF [Customer Lifetime Revenue] &lt; 5000 THEN "$2k-5k"
+                            ELSE "$5k+" END
+High Value                = [Customer Lifetime Revenue] &gt;= [CLV Threshold]
+High Value Lines          = {FIXED [Customer ID] : SUM(IF [Line Total] &gt;= [CLV Threshold] / 10 THEN 1 END)}
+
+// Part G  (Customer ID from the Customers table, the dimension Sales and Returns share)
+Returns per Customer      = {FIXED [Customer ID (Customers)] : COUNT([Return ID])}
+Ever Returned             = [Returns per Customer] &gt; 0
+Share Who Ever Returned   = COUNTD(IF [Ever Returned] THEN [Customer ID] END) / COUNTD([Customer ID])
+
+// Stretch
+Bought Camping            = {FIXED [Customer ID] : SUM(IF [Category] = "Camping" THEN 1 END)} &gt; 0
+Bought Water Sports       = {FIXED [Customer ID] : SUM(IF [Category] = "Water Sports" THEN 1 END)} &gt; 0
+Bought Both               = [Bought Camping] AND [Bought Water Sports]
+Customer Span Days        = DATEDIFF('day', {FIXED [Customer ID] : MIN([Order Date])}, {FIXED [Customer ID] : MAX([Order Date])})
+Avg Gap per Customer      = IF [Orders per Customer] &gt; 1 THEN [Customer Span Days] / ([Orders per Customer] - 1) END</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Repeat Purchase Rate 92.2% (20,959 / 22,726)</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Histogram: 1 order 1,767; peak 4 orders 3,612; max 17 orders (2 customers)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2025: New $1,448,347.65, Returning $10,367,311.96 (12.3% New); 2023 40.6%, 2024 20.5%, 2026 8.9% New; 1,892 new customers in 2025</td>
+</tr>
+<tr>
+<td>C</td>
+<td>1.56 lines/order; 1.93 items/order; wrong AVG 1.98; 108,695 orders</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>Kayaks 24.72% of Water Sports ($4,903,817.80 / $19,838,886.94)</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Region = Online: FIXED 10.57%, EXCLUDE 24.73% ($2,097,088.10 / $8,479,866.43)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>35 rows; Kayaks → Expedition Kayak 960 $662,568.73; Jackets → Ultralight Jacket 520 $168,851.21; winners total $9,363,829.40</td>
+</tr>
+<tr>
+<td>F</td>
+<td>2,338 / 9,515 / 9,510 / 1,363 customers; $648,744.79 / $11,906,063.47 / $29,625,640.81 / $8,432,770.89; High Value at 5,000 = 1,363</td>
+</tr>
+<tr>
+<td>G</td>
+<td>9,483 returners; 41.7% of buyers; 39.5% of all 24,000 customers</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>8,513 customers bought both Camping and Water Sports</td>
+</tr>
+<tr>
+<td>Stretch 2</td>
+<td>294.8 days average gap per repeat customer (249.4 over all consecutive gaps)</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-03-lod-expressions-1/index.html">← L2 · 03 Level of Detail expressions I</a><a class="pn next" href="../module-05-advanced-table-calcs/index.html">L2 · 05 Advanced table calculations →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

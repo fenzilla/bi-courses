@@ -1,0 +1,103 @@
+// Tableau Level 1, Module 07: Calculated fields I
+// Copy each calculation into Analysis → Create Calculated Field.
+// Field names are the spaced names from Module 02 (e.g. [Order Date], [Unit Price]).
+// If you rejoined from sales_all.csv, rename the fields the same way before pasting.
+// Put every one of these in a Data pane folder called "Calculations".
+
+// ---------- Part A ----------
+
+// Order Lead Time (days)
+// Days between the order and the shipment.
+// Store sales ship the same day, so this is 0 for stores.
+DATEDIFF('day', [Order Date], [Ship Date])
+
+
+// ---------- Part B ----------
+
+// Is Discounted
+[Discount] > 0
+
+// Is Online
+[Store ID] = "WEB"
+
+// Discount Amount
+// Dollars given away on this line, before rounding. SUM over all lines = $3,982,066.65.
+// (Gross SUM(Quantity * Unit Price) minus SUM(Line Total) gives $3,982,188.11, $121.46 more,
+// because each Line Total is rounded to cents in the source file. Quote the row-level SUM.)
+[Quantity] * [Unit Price] * [Discount]
+
+
+// ---------- Part C ----------
+
+// Price Band
+IF [Unit Price] < 50 THEN "Under $50"
+ELSEIF [Unit Price] < 150 THEN "$50–150"
+ELSEIF [Unit Price] < 500 THEN "$150–500"
+ELSE "$500+"
+END
+
+// Season
+// Meteorological seasons on the order month.
+CASE DATEPART('month', [Order Date])
+    WHEN 12 THEN "Winter"
+    WHEN 1 THEN "Winter"
+    WHEN 2 THEN "Winter"
+    WHEN 3 THEN "Spring"
+    WHEN 4 THEN "Spring"
+    WHEN 5 THEN "Spring"
+    WHEN 6 THEN "Summer"
+    WHEN 7 THEN "Summer"
+    WHEN 8 THEN "Summer"
+    WHEN 9 THEN "Fall"
+    WHEN 10 THEN "Fall"
+    WHEN 11 THEN "Fall"
+END
+
+// Customer Age at Order
+// Counts year boundaries crossed, so it can be one year high before the birthday.
+DATEDIFF('year', [Birth Date], [Order Date])
+
+// Age Band
+IF [Customer Age at Order] < 25 THEN "Under 25"
+ELSEIF [Customer Age at Order] < 35 THEN "25–34"
+ELSEIF [Customer Age at Order] < 45 THEN "35–44"
+ELSEIF [Customer Age at Order] < 55 THEN "45–54"
+ELSEIF [Customer Age at Order] < 65 THEN "55–64"
+ELSE "65+"
+END
+
+
+// ---------- Part D ----------
+
+// Average Order Value
+// Ratio of sums: total revenue over distinct orders.
+SUM([Line Total]) / COUNTD([Order ID])
+
+// Order Year Label
+// Meridian's fiscal year starts 1 October: Oct 2025 belongs to FY2026.
+"FY" + STR(
+    IF DATEPART('month', [Order Date]) >= 10
+    THEN YEAR([Order Date]) + 1
+    ELSE YEAR([Order Date])
+    END
+)
+
+// Share of Revenue (deliberately broken, then fixed)
+// Step 1 — type this and read the error "Cannot mix aggregate and
+// non-aggregate arguments with this function":
+// [Line Total] / SUM([Line Total])
+// Step 2 — fix by aggregating both sides (this returns 1 per mark;
+// a true % of total is a table calculation, Module 08):
+SUM([Line Total]) / SUM([Line Total])
+
+
+// ---------- Stretch goals ----------
+
+// SKU Category Code
+SPLIT([SKU], '-', 2)
+
+// Promo Label
+IFNULL([Promo Code], "No promo")
+
+// Is Weekend Order
+DATEPART('weekday', [Order Date]) IN (1, 7)

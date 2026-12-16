@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: DAX III — CALCULATE and filter modifiers · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li class="current"><a href="index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 04</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-04-calculate-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-04-marcuss-share-and-rank-pack">Lab 04: Marcus's share-and-rank pack</h1>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 04<br />
+<strong>Time:</strong> 85 minutes (Part A–B ≈ 35 min, Part C–E ≈ 50 min; split across two sittings if needed)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "Give me shares, ranks and a top-ten number that still make sense when I click a slicer, and tell me how the stores alone are doing against target."<br />
+<strong>You will build:</strong> about eighteen measures using CALCULATE with ALL, ALLEXCEPT, ALLSELECTED, REMOVEFILTERS, KEEPFILTERS, boolean filters, USERELATIONSHIP, CROSSFILTER, RANKX and TOPN, plus the matrices that prove each one.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M03.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M04.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: none to load. All formulas are in <code>snippets/measures.dax</code> for copying; type them if you can, the typos are where the learning happens.</li>
+<li>Concepts from the lecture this lab exercises, in order (slide titles quoted): the four steps of CALCULATE and overwrite ("The four steps of CALCULATE", "Your first CALCULATE, read with the four steps", "A boolean filter is sugar for FILTER ( ALL ( column ), condition )", "Several filter arguments at once"), the modifier family and KEEPFILTERS ("The six modifiers", "Which filters survive?", "KEEPFILTERS: intersect instead of overwrite", "Table filters: FILTER over a table vs over VALUES or ALL of a column"), the % of total family ("Three denominators, three measures", "Worked matrix: Year by Category", "Build the share matrix live", "ALLSELECTED: powerful, and easy to misuse"), USERELATIONSHIP and CROSSFILTER ("One Dates table, five roles", "USERELATIONSHIP: activate the ShipDate path for one measure", "CROSSFILTER: change a relationship's direction for one measure"), RANKX and TOPN ("RANKX and TOPN on the Meridian model", "RANKX and TOPN: the details that bite", "'Ignore the slicer' patterns"), common mistakes ("Five common mistakes").</li>
+<li>Every percentage measure in this lab is formatted <strong>Measure tools → Format → Percentage</strong>, 2 decimal places. Every currency measure is Currency, 2 decimals. Ranks are Whole number.</li>
+<li>Create every measure with the <code>_Measures</code> table selected in the Data pane, then <strong>Table tools → New measure</strong>.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li><strong>Home → Get data → Text/CSV</strong>: load <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code>, <code>sales_all.csv</code> from <code>shared-data/data/L1-core/</code> and <code>returns.csv</code>, <code>targets_monthly.csv</code> from <code>shared-data/data/L2-analyst/</code>. Rename the queries <code>Products</code>, <code>Stores</code>, <code>Customers</code>, <code>Dates</code>, <code>Sales</code>, <code>Returns</code>, <code>Targets</code>.</li>
+<li><strong>Modeling → New table</strong>: <code>Category = DISTINCT ( Products[Category] )</code>.</li>
+<li>In <strong>Model view</strong> create single-direction, one-to-many relationships: <code>Sales[ProductID] → Products[ProductID]</code>, <code>Sales[StoreID] → Stores[StoreID]</code>, <code>Sales[CustomerID] → Customers[CustomerID]</code>, <code>Sales[OrderDate] → Dates[Date]</code> (active), <code>Sales[ShipDate] → Dates[Date]</code> (<strong>untick Make this relationship active</strong>), <code>Returns[ProductID] → Products[ProductID]</code>, <code>Returns[StoreID] → Stores[StoreID]</code>, <code>Returns[CustomerID] → Customers[CustomerID]</code>, <code>Returns[ReturnDate] → Dates[Date]</code> (never Returns → Sales: facts relate only to dimensions, as in Module 01), <code>Targets[StoreID] → Stores[StoreID]</code>, <code>Targets[TargetDate] → Dates[Date]</code>, <code>Targets[Category] → Category[Category]</code>, <code>Products[Category] → Category[Category]</code>.</li>
+<li>Select <code>Dates</code>, <strong>Table tools → Mark as date table</strong> on <code>Date</code>. Turn off Auto date/time (<strong>File → Options and settings → Options → Current file → Data Load</strong>).</li>
+<li><strong>Home → Enter data</strong>, name the table <code>_Measures</code>, load, hide <code>Column1</code>. Create: <code>Total Revenue = SUM ( Sales[LineTotal] )</code>, <code>Line Count = COUNTROWS ( Sales )</code>, <code>Order Count = DISTINCTCOUNT ( Sales[OrderID] )</code>, <code>Return Count = COUNTROWS ( Returns )</code>, <code>Target Revenue = SUM ( Targets[TargetRevenue] )</code>, <code>Attainment % = DIVIDE ( [Total Revenue], [Target Revenue] )</code>.</li>
+</ol>
+<p>Check: a card with <code>Total Revenue</code> reads $50,613,219.96, <code>Return Count</code> 12,937, <code>Target Revenue</code> $57,267,737.00. Inventory and Employees are not used in this lab, so you can skip them when rejoining.</p>
+<hr />
+<h2 id="part-a-the-of-total-family-20-min">Part A: The % of total family (≈20 min)</h2>
+<p>Marcus's first page is a Category → Subcategory matrix with three different "share" columns. Each one is <code>[Total Revenue]</code> divided by <code>[Total Revenue]</code> with some filters removed; the whole exercise is choosing which.</p>
+<ol>
+<li>Add a new report page named <strong>Shares</strong>. Insert a <strong>Matrix</strong>. Drag <code>Products[Category]</code> then <code>Products[Subcategory]</code> onto <strong>Rows</strong> (two levels), and <code>Total Revenue</code> onto <strong>Values</strong>. Sort by Total Revenue descending (click the column header).</li>
+<li>Create the warm-up measure. Put it in the matrix: it reads the same number on every row because the Category filter is removed and nothing else is filtered.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue All Categories =
+CALCULATE ( [Total Revenue], ALL ( Products[Category] ) )</code></pre>
+<ol start="3">
+<li>Expand the Water Sports row (click the <strong>+</strong> or use the "Expand all down one level" arrows at the top of the matrix). On the Subcategory rows <code>Revenue All Categories</code> is <strong>not</strong> the grand total: ALL removed only the Category filter, and the Subcategory filter still restricts Sales. This is the "ALL on the wrong column" lesson in miniature.</li>
+<li>Create the share of grand total. <code>REMOVEFILTERS ()</code> with no arguments removes every filter in the model, so this percentage never moves when a slicer is clicked.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">% of Total Revenue =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], REMOVEFILTERS () )
+)</code></pre>
+<ol start="5">
+<li>Format it as Percentage, 2 decimals, and add it to the matrix.</li>
+<li>Create the share of parent. On a Subcategory row the filter context holds both Category and Subcategory (and any other Products column the visual uses). <code>ALLEXCEPT ( Products, Products[Category] )</code> removes every Products filter except Category, so the denominator is the category total.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">% of Category (parent) =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], ALLEXCEPT ( Products, Products[Category] ) )
+)</code></pre>
+<ol start="7">
+<li>Format and add it. Collapse and expand rows: on Category rows it reads 100.00% (numerator and denominator are the same), on Subcategory rows the five subcategories of each category sum to 100.00%.</li>
+<li>Create the share of visual total:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">% of Visual Total =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], ALLSELECTED () )
+)</code></pre>
+<ol start="9">
+<li>Format and add it. With no slicer on the page it equals <code>% of Total Revenue</code> on Category rows; the next steps make them differ.</li>
+<li>Insert a <strong>Slicer</strong> on <code>Products[Category]</code>. Hold Ctrl and select <strong>Camping</strong>, <strong>Hiking</strong> and <strong>Climbing</strong>.</li>
+<li>Read the three Category rows that remain. <code>% of Total Revenue</code> still shows each category's share of the whole company. <code>% of Visual Total</code> now shows each category's share of the three selected, and the three add to 100.00%. <code>% of Category (parent)</code> still reads 100.00% on Category rows.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Shares matrix with three categories visible; the % of Total Revenue column reads 14.77%, 11.01%, 9.63% and the % of Visual Total column reads 41.71%, 31.09%, 27.19%.</em></p>
+</blockquote>
+<ol start="12">
+<li>Clear the slicer (the eraser icon) before moving on.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A:</strong> With no slicer, the Water Sports row reads <strong>Total Revenue $19,838,886.94</strong>, <strong>Revenue All Categories $50,613,219.96</strong>, <strong>% of Total Revenue 39.20%</strong>, <strong>% of Category (parent) 100.00%</strong>, <strong>% of Visual Total 39.20%</strong>. Expanded: <strong>Kayaks</strong> reads <strong>% of Category (parent) 24.72%</strong> and <strong>Sleeping Bags</strong> (under Camping) <strong>22.26%</strong>. With Camping, Hiking and Climbing selected in the slicer, <code>% of Visual Total</code> reads <strong>Camping 41.71%, Climbing 31.09%, Hiking 27.19%</strong>, while <code>% of Total Revenue</code> stays at <strong>14.77%, 11.01%, 9.63%</strong>.<br />
+Method: category revenue and shares are from <code>REFERENCE_NUMBERS.md</code>. Subcategory shares were computed in Python by joining <code>sales_all.csv</code> to <code>products.csv</code> on ProductID and summing <code>LineTotal</code> by Category and Subcategory: Kayaks $4,903,817.80 ÷ Water Sports $19,838,886.94 = 24.72%; Sleeping Bags $1,664,000.88 ÷ Camping $7,476,682.82 = 22.26%. Visual-total shares divide each category by the sum of the three, $17,923,261.33.</p>
+</blockquote>
+<h2 id="part-b-boolean-filters-and-keepfilters-15-min">Part B: Boolean filters and KEEPFILTERS (≈15 min)</h2>
+<ol start="13">
+<li>Add a page named <strong>Channel</strong>. Create the two channel measures. Each boolean filter argument is shorthand for <code>FILTER ( ALL ( Stores[Channel] ), Stores[Channel] = "..." )</code>: one column, compared with a constant, replacing any existing Channel filter. If your file came from the Level 1 capstone it already has <code>Online Revenue</code> (Level 1 Module 10) with exactly this formula: keep it and create only <code>Store Revenue</code>. Module 05 and Module 09 use both names.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Online Revenue =
+CALCULATE ( [Total Revenue], Stores[Channel] = "Online" )</code></pre>
+<pre class="highlight"><code class="language-dax">Store Revenue =
+CALCULATE ( [Total Revenue], Stores[Channel] = "Store" )</code></pre>
+<ol start="14">
+<li>Create the share and format it as Percentage, 2 decimals. (Level 1's <code>Online Share = DIVIDE ( [Online Revenue], [Total Revenue] )</code>, if you have it, gives the same number; this version makes the two channels explicit and is the one the Level 2 capstone names.)</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Online Share % =
+DIVIDE ( [Online Revenue], [Online Revenue] + [Store Revenue] )</code></pre>
+<ol start="15">
+<li>Insert three <strong>Card</strong> visuals for the three measures, then a <strong>Matrix</strong> with <code>Dates[Year]</code> on Rows and <code>Online Revenue</code>, <code>Store Revenue</code>, <code>Online Share %</code> in Values. The Year filter on each row is on <code>Dates</code>, a different column from the one the boolean filter replaces, so it is kept and combined with AND.</li>
+<li>Now the KEEPFILTERS comparison. Create the overwrite version first:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Water Sports Revenue =
+CALCULATE ( [Total Revenue], Products[Category] = "Water Sports" )</code></pre>
+<ol start="17">
+<li>And the intersect version:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Water Sports Revenue (Keep) =
+CALCULATE (
+    [Total Revenue],
+    KEEPFILTERS ( Products[Category] = "Water Sports" )
+)</code></pre>
+<ol start="18">
+<li>Add two cards, one per measure, and a <strong>Slicer</strong> on <code>Products[Category]</code>. With nothing selected both cards read $19,838,886.94.</li>
+<li>Select <strong>Camping</strong> in the slicer. The first card does not move: its filter argument replaced the slicer's filter on the same column. The second card goes <strong>(Blank)</strong>: KEEPFILTERS intersected Camping with Water Sports and nothing was left.</li>
+<li>Ctrl-click to add <strong>Water Sports</strong> to the selection. Both cards read $19,838,886.94 again: the intersection of {Camping, Water Sports} and {Water Sports} is Water Sports.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Channel page with the Category slicer on Camping; the Water Sports Revenue card reads $19,838,886.94 and the (Keep) card reads (Blank).</em></p>
+<p>✅ <strong>Checkpoint B:</strong> Cards read <strong>Online Revenue $21,886,208.83</strong>, <strong>Store Revenue $28,727,011.13</strong>, <strong>Online Share % 43.24%</strong>. The Year matrix reads <strong>Online Share % 36.04% (2022), 39.77% (2023), 43.37% (2024), 45.65% (2025), 49.00% (2026)</strong>. With the Category slicer on Camping: <strong>Water Sports Revenue $19,838,886.94</strong>, <strong>Water Sports Revenue (Keep) (Blank)</strong>.<br />
+Method: Online and Store revenue and the yearly Online % are the "Revenue by channel and year" table in <code>REFERENCE_NUMBERS.md</code> (Online = the WEB store = Region Online). 43.24% = 21,886,208.83 ÷ 50,613,219.96. Store Revenue = 50,613,219.96 − 21,886,208.83.</p>
+</blockquote>
+<h2 id="part-c-userelationship-and-crossfilter-15-min">Part C: USERELATIONSHIP and CROSSFILTER (≈15 min)</h2>
+<p>Priya's team wants revenue by the month goods shipped. The data dictionary tells you what to expect: store sales ship the same day, WEB orders ship 0–7 days later (average lag 2.29 days), so only the WEB store will differ.</p>
+<ol start="21">
+<li>Add a page named <strong>Ship date</strong>. Create the role-playing measure. <code>USERELATIONSHIP</code> activates the inactive <code>Sales[ShipDate] → Dates[Date]</code> relationship for this CALCULATE only and suspends the OrderDate one.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue by Ship Date =
+CALCULATE (
+    [Total Revenue],
+    USERELATIONSHIP ( Sales[ShipDate], Dates[Date] )
+)</code></pre>
+<ol start="22">
+<li>Create the difference measure (Currency, 2 decimals):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Ship vs Order Difference =
+[Revenue by Ship Date] - [Total Revenue]</code></pre>
+<ol start="23">
+<li>Insert a <strong>Matrix</strong> with <code>Dates[Year]</code> then <code>Dates[MonthName]</code> on Rows (if your Dates table has <code>YearMonth</code>, use that single column instead), and <code>Total Revenue</code>, <code>Revenue by Ship Date</code>, <code>Ship vs Order Difference</code> in Values. Sort <code>MonthName</code> by <code>MonthNumber</code> if the months appear alphabetically (<strong>select the column in the Data pane → Column tools → Sort by column</strong>).</li>
+<li>Add a <strong>Slicer</strong> on <code>Stores[StoreID]</code> and select <strong>WEB</strong>. Every month now shows a non-zero difference. Scroll to 2026: September 2026 has the largest gap of all 58 months, and <strong>November 2026</strong> shows shipped revenue with no order revenue, because late-October orders shipped in November.</li>
+<li>Change the slicer to any physical store, for example <strong>S025</strong>. The difference column is 0.00 on every row: same-day shipping.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Ship date matrix filtered to WEB; the Sep 2026 row shows $601,959.21, $648,018.47 and $46,059.26.</em></p>
+</blockquote>
+<ol start="26">
+<li>Now CROSSFILTER. Add a <strong>Matrix</strong> with <code>Products[Category]</code> on Rows and <code>Total Revenue</code>, <code>Target Revenue</code> in Values. <code>Target Revenue</code> shows <strong>$57,267,737.00 on every row</strong>: the filter is on <code>Products</code>, and the single-direction <code>Products → Category</code> relationship does not let it climb to the <code>Category</code> table that <code>Targets</code> is related to. (If you set that relationship to Both in Module 01, it already works; set it back to Single in Model view to see the problem, because the ambiguity risk is why we avoid Both in the model.)</li>
+<li>Fix it in a measure, not in the model. <code>CROSSFILTER</code> makes the relationship bidirectional for this CALCULATE only. Adjust the table and column names if your Module 01 Category table is named differently.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Target Revenue via Products =
+CALCULATE (
+    [Target Revenue],
+    CROSSFILTER ( Products[Category], 'Category'[Category], Both )
+)</code></pre>
+<ol start="28">
+<li>Add it to the matrix. Each category now shows its own target. Then add the "switch it off" variant, which returns company revenue on every row because the Sales → Products relationship is ignored:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue Ignoring Products =
+CALCULATE (
+    [Total Revenue],
+    CROSSFILTER ( Sales[ProductID], Products[ProductID], None )
+)</code></pre>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> With the StoreID slicer on WEB, the <strong>Sep 2026</strong> row reads <strong>Total Revenue $601,959.21</strong>, <strong>Revenue by Ship Date $648,018.47</strong>, <strong>Ship vs Order Difference $46,059.26</strong> (the largest monthly difference in <code>REFERENCE_NUMBERS.md</code>); <strong>Nov 2026</strong> reads <strong>(Blank), $34,992.01, $34,992.01</strong>. With a physical store selected, every difference is <strong>$0.00</strong>. On the Category matrix: <code>Target Revenue</code> <strong>$57,267,737.00</strong> on every row; <code>Target Revenue via Products</code> <strong>Water Sports $22,656,032.00, Camping $8,439,453.00, Accessories $3,158,291.00</strong>; <code>Revenue Ignoring Products</code> <strong>$50,613,219.96</strong> on every row.<br />
+Method: WEB monthly revenue was summed in Python from <code>sales_all.csv</code> (StoreID = WEB) once by month of <code>OrderDate</code> and once by month of <code>ShipDate</code>; the September 2026 gap of $46,059.26 matches the reference file, and the average lag of 2.29 days is from <code>REFERENCE_NUMBERS.md</code>. Targets by category are SUM of <code>TargetRevenue</code> in <code>targets_monthly.csv</code> grouped by Category.</p>
+</blockquote>
+<h2 id="part-d-ranking-and-top-n-20-min">Part D: Ranking and top N (≈20 min)</h2>
+<ol start="29">
+<li>Add a page named <strong>Ranks</strong>. Create the category rank. The first argument must be <code>ALL ( Products[Category] )</code>: in a Category row only one category is visible, and RANKX needs the other six to rank against.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Category Rank =
+RANKX ( ALL ( Products[Category] ), [Total Revenue] )</code></pre>
+<ol start="30">
+<li>Format as Whole number. Insert a <strong>Table</strong> visual with <code>Products[Category]</code>, <code>Total Revenue</code>, <code>Category Rank</code>. Sort by <code>Category Rank</code>. Note that the Total row also shows a rank of 1; stretch goal 3 fixes that.</li>
+<li>Create the in-region rank. <code>ALLEXCEPT ( Stores, Stores[Region] )</code> removes the Store filter but keeps Region, so each store competes only with the stores in its own region.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Store Rank in Region =
+RANKX ( ALLEXCEPT ( Stores, Stores[Region] ), [Total Revenue] )</code></pre>
+<ol start="32">
+<li>Insert a <strong>Matrix</strong> with <code>Stores[Region]</code> then <code>Stores[StoreName]</code> on Rows and <code>Total Revenue</code>, <code>Store Rank in Region</code> in Values. Expand all. Each region has its own 1, 2, 3…; the Online region has a single store ranked 1.</li>
+<li>Create the top-ten measure. <code>TOPN</code> returns a 10-row table of products; CALCULATE accepts that table as a filter on <code>Products</code>.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Top 10 Products Revenue =
+CALCULATE (
+    [Total Revenue],
+    TOPN ( 10, ALL ( Products ), [Total Revenue] )
+)</code></pre>
+<ol start="34">
+<li>Create its share of company revenue:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Top 10 Products Share % =
+DIVIDE ( [Top 10 Products Revenue], CALCULATE ( [Total Revenue], REMOVEFILTERS ( Products ) ) )</code></pre>
+<ol start="35">
+<li>Add two cards. Then add a <strong>Table</strong> with <code>Products[ProductName]</code> and <code>Total Revenue</code>, sorted descending, and check the first ten names against the "Top 10 products by revenue" table in <code>REFERENCE_NUMBERS.md</code>; their total is the card value.</li>
+<li><em>If time:</em> make N adjustable. <strong>Modeling → New parameter → Numeric range</strong>. Name <strong>Top N</strong>, Data type Whole number, Minimum 1, Maximum 20, Increment 1, Default 10, tick <strong>Add slicer to this page</strong>. Power BI creates a <code>Top N</code> table and a <code>[Top N Value]</code> measure. Then:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Top N Products Revenue =
+CALCULATE (
+    [Total Revenue],
+    TOPN ( [Top N Value], ALL ( Products ), [Total Revenue] )
+)</code></pre>
+<ol start="37">
+<li>Add a card for it and move the slicer to 5, 10 and 20.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Ranks page; the Category table shows Water Sports 1 through Accessories 7; the Top 10 Products Revenue card reads $6,881,731.20.</em></p>
+<p>✅ <strong>Checkpoint D:</strong> <code>Category Rank</code>: <strong>Water Sports 1, Camping 2, Climbing 3, Apparel 4, Hiking 5, Footwear 6, Accessories 7</strong>. <code>Store Rank in Region</code> #1 per region: <strong>Central = Meridian Grand Rapids ($823,480.17), Mountain = Meridian Colorado Springs ($811,368.66), East = Meridian Boston ($802,016.83), West = Meridian Flagstaff ($784,552.54), Online = meridianoutfitters.com</strong>. <strong>Top 10 Products Revenue $6,881,731.20</strong>, <strong>Top 10 Products Share % 13.60%</strong>. <code>Top N Products Revenue</code>: <strong>N = 5 → $3,660,872.27; N = 20 → $12,040,102.87</strong>.<br />
+Method: category order is the "Revenue by category" table in <code>REFERENCE_NUMBERS.md</code> (Hiking beats Footwear by $857.62). Store leaders were computed in Python by summing <code>LineTotal</code> per StoreID in <code>sales_all.csv</code>, joining to <code>stores.csv</code> for Region and taking the maximum per Region; Grand Rapids, Colorado Springs, Boston and Flagstaff also appear in the reference "Top 10 stores" table. Top 10 sum = the ten values in "Top 10 products by revenue" added together (803,626.14 + 760,446.93 + … + 615,770.19); top 5 and top 20 sums were computed the same way from the full product ranking.</p>
+</blockquote>
+<h2 id="part-e-target-attainment-for-physical-stores-10-min">Part E: Target attainment for physical stores (≈10 min)</h2>
+<p>Marcus wants attainment for the stores he runs, excluding WEB. Both numerator and denominator need the same boolean filter; <code>Stores[Channel]</code> reaches <code>Sales</code> and <code>Targets</code> through their relationships to <code>Stores</code>.</p>
+<ol start="38">
+<li>Add a page named <strong>Attainment</strong>. The overall measure already exists from Module 01 (Percentage, 2 decimals); select it in the Data pane and confirm the formula. Create it only if you rejoined without it:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Attainment % =
+DIVIDE ( [Total Revenue], [Target Revenue] )</code></pre>
+<ol start="39">
+<li>Then the stores-only version:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Attainment % (Stores only) =
+DIVIDE (
+    CALCULATE ( [Total Revenue], Stores[Channel] = "Store" ),
+    CALCULATE ( [Target Revenue], Stores[Channel] = "Store" )
+)</code></pre>
+<ol start="40">
+<li>Insert a <strong>Matrix</strong> with <code>Dates[Year]</code> on Rows and <code>Attainment %</code>, <code>Attainment % (Stores only)</code> in Values. The 2026 row is low in both: actuals stop at October 2026 while targets run to December.</li>
+<li>Add a slicer on <code>Stores[Channel]</code> and select <strong>Online</strong>. <code>Attainment %</code> changes to the online figure; <code>Attainment % (Stores only)</code> does <strong>not</strong> change, because its boolean filters replace the slicer's filter on the same column. That is the "ignore the slicer" pattern from the deck, and it is exactly what Marcus asked for.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> The Total row reads <strong>Attainment % 88.38%</strong> and <strong>Attainment % (Stores only) 85.51%</strong>. By year, <code>Attainment %</code> reads <strong>86.97%, 88.85%, 91.36%, 93.93%, 81.17%</strong> (from <code>REFERENCE_NUMBERS.md</code>) and <code>Attainment % (Stores only)</code> reads <strong>83.16%, 85.04%, 88.28%, 91.85%, 79.03%</strong>.<br />
+Method: <code>targets_monthly.csv</code> joined to <code>stores.csv</code> on StoreID, filtered to Channel = Store, SUM of <code>TargetRevenue</code> = $33,595,199.00; store revenue = $28,727,011.13; 28,727,011.13 ÷ 33,595,199.00 = 85.51%. Yearly values use the same filter per Year. Overall 88.38% = 50,613,219.96 ÷ 57,267,737.00 (all targets including Nov–Dec 2026).</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>File → Save as</strong> <code>Meridian-L2-M04.pbix</code>.</li>
+<li>What you built: the three % of total measures and the matrix that shows why they differ; boolean-filter channel measures and the KEEPFILTERS pair; Revenue by Ship Date with USERELATIONSHIP and two CROSSFILTER measures; Category Rank, Store Rank in Region, Top 10 (and Top N) Products Revenue; store-only attainment.</li>
+<li>What's next: Module 05 opens this file and goes deeper into the iterators that RANKX and TOPN belong to (SUMX, AVERAGEX, CONCATENATEX) and into VAR/RETURN. Keep the measure names exactly as written here.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li>
+<p><strong>% of Region Total, two ways.</strong> On a new page add a matrix with <code>Stores[Region]</code> on Rows, <code>Total Revenue</code>, and a slicer on <code>Stores[Channel]</code> set to <strong>Store</strong>. Create two measures and explain why West reads differently in each.<br />
+<em>Answer:</em><br />
+    <pre class="highlight"><code class="language-dax">% of Region Total (keep other Stores filters) =
+DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALL ( Stores[Region] ) ) )
+
+% of Region Total (all Stores filters removed) =
+DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALL ( Stores ) ) )</code></pre><br />
+    With the slicer on Store, the first reads <strong>West 32.11%, East 30.36%, Central 21.34%, Mountain 16.19%</strong> (denominator = store revenue $28,727,011.13: <code>ALL ( Stores[Region] )</code> removes only Region, so the Channel slicer survives). The second reads <strong>West 18.22%, East 17.23%, Central 12.11%, Mountain 9.19%</strong> (denominator = $50,613,219.96: <code>ALL ( Stores )</code> removes every filter on every Stores column, Channel included). Name the column when the other filters on the same table must survive; name the table when they must not. Method: region revenue from <code>REFERENCE_NUMBERS.md</code> divided by each denominator.</p>
+</li>
+<li>
+<p><strong>A CALCULATETABLE.</strong> Build a calculated table of the categories sold online, then a measure that counts them.<br />
+<em>Answer:</em> <strong>Modeling → New table</strong>:<br />
+    <pre class="highlight"><code class="language-dax">Online Categories =
+CALCULATETABLE ( VALUES ( Products[Category] ), Stores[Channel] = "Online" )</code></pre><br />
+    The table has <strong>7 rows</strong> (every category sells online). As a measure, <code>Online Category Count = COUNTROWS ( CALCULATETABLE ( VALUES ( Products[Category] ), Stores[Channel] = "Online" ) )</code> returns <strong>7</strong>. Same filter semantics as CALCULATE; it just returns a table.</p>
+</li>
+<li>
+<p><strong>Blank the rank on the total row.</strong> <code>Category Rank</code> shows 1 on the Total row of the table visual.<br />
+<em>Answer:</em><br />
+    <pre class="highlight"><code class="language-dax">Category Rank (safe) =
+IF ( ISINSCOPE ( Products[Category] ), RANKX ( ALL ( Products[Category] ), [Total Revenue] ) )</code></pre><br />
+<code>ISINSCOPE</code> is true only on rows where <code>Products[Category]</code> is the grouping level, so the Total row returns BLANK. <code>HASONEVALUE ( Products[Category] )</code> also works here but behaves differently when a slicer leaves a single category.</p>
+</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>% of Total Revenue</code> changes when a slicer is clicked</td>
+<td>Denominator uses <code>ALL ( Products[Category] )</code> or <code>ALLSELECTED ()</code> instead of <code>REMOVEFILTERS ()</code></td>
+<td>Use <code>REMOVEFILTERS ()</code> with no arguments for a true grand total</td>
+</tr>
+<tr>
+<td><code>% of Category (parent)</code> reads 100% on Subcategory rows</td>
+<td>Denominator uses <code>ALL ( Products[Subcategory] )</code> while the matrix also filters other Products columns, or ALLEXCEPT lists the wrong column</td>
+<td>Use <code>ALLEXCEPT ( Products, Products[Category] )</code></td>
+</tr>
+<tr>
+<td><code>Category Rank</code> shows 1 on every row</td>
+<td>RANKX's table is <code>VALUES ( Products[Category] )</code> or the bare column</td>
+<td>First argument must be <code>ALL ( Products[Category] )</code></td>
+</tr>
+<tr>
+<td>Error: "The USERELATIONSHIP function can only use the two columns references participating in relationship"</td>
+<td>The ShipDate relationship was never created, or columns are swapped with a different Dates column</td>
+<td>In Model view create <code>Sales[ShipDate] → Dates[Date]</code> and leave it inactive</td>
+</tr>
+<tr>
+<td><code>Revenue by Ship Date</code> equals <code>Total Revenue</code> for WEB too</td>
+<td>The ShipDate relationship is active and the OrderDate one inactive (or both point to OrderDate)</td>
+<td>Check the dashed line is on ShipDate; the measure name tells you which should be active</td>
+</tr>
+<tr>
+<td><code>Target Revenue via Products</code> still shows one number on every row</td>
+<td>Category table or column named differently from <code>'Category'[Category]</code>, or the relationship Products → Category is missing</td>
+<td>Match the names in your Module 01 file; confirm the relationship exists in Model view</td>
+</tr>
+<tr>
+<td>Error on <code>CALCULATE ( [Total Revenue], [Total Revenue] &gt; ... )</code> style filters</td>
+<td>A measure inside a boolean filter argument</td>
+<td>Write <code>FILTER ( VALUES ( ... ), [measure] &gt; ... )</code> instead</td>
+</tr>
+<tr>
+<td><code>Water Sports Revenue (Keep)</code> never goes blank</td>
+<td>KEEPFILTERS omitted, or the slicer is on <code>Category[Category]</code> (the Category table) instead of <code>Products[Category]</code></td>
+<td>Slice on <code>Products[Category]</code>, the same column the filter argument uses</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (also in <code>snippets/measures.dax</code>):</p>
+<pre class="highlight"><code class="language-dax">// Part A: % of total family
+Revenue All Categories =
+CALCULATE ( [Total Revenue], ALL ( Products[Category] ) )
+
+% of Total Revenue =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], REMOVEFILTERS () )
+)
+
+% of Category (parent) =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], ALLEXCEPT ( Products, Products[Category] ) )
+)
+
+% of Visual Total =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], ALLSELECTED () )
+)
+
+// Part B: boolean filters and KEEPFILTERS
+Online Revenue =
+CALCULATE ( [Total Revenue], Stores[Channel] = "Online" )
+
+Store Revenue =
+CALCULATE ( [Total Revenue], Stores[Channel] = "Store" )
+
+Online Share % =
+DIVIDE ( [Online Revenue], [Online Revenue] + [Store Revenue] )
+
+Water Sports Revenue =
+CALCULATE ( [Total Revenue], Products[Category] = "Water Sports" )
+
+Water Sports Revenue (Keep) =
+CALCULATE (
+    [Total Revenue],
+    KEEPFILTERS ( Products[Category] = "Water Sports" )
+)
+
+// Part C: USERELATIONSHIP and CROSSFILTER
+Revenue by Ship Date =
+CALCULATE (
+    [Total Revenue],
+    USERELATIONSHIP ( Sales[ShipDate], Dates[Date] )
+)
+
+Ship vs Order Difference =
+[Revenue by Ship Date] - [Total Revenue]
+
+Target Revenue via Products =
+CALCULATE (
+    [Target Revenue],
+    CROSSFILTER ( Products[Category], 'Category'[Category], Both )
+)
+
+Revenue Ignoring Products =
+CALCULATE (
+    [Total Revenue],
+    CROSSFILTER ( Sales[ProductID], Products[ProductID], None )
+)
+
+// Part D: ranking and top N
+Category Rank =
+RANKX ( ALL ( Products[Category] ), [Total Revenue] )
+
+Store Rank in Region =
+RANKX ( ALLEXCEPT ( Stores, Stores[Region] ), [Total Revenue] )
+
+Top 10 Products Revenue =
+CALCULATE (
+    [Total Revenue],
+    TOPN ( 10, ALL ( Products ), [Total Revenue] )
+)
+
+Top 10 Products Share % =
+DIVIDE ( [Top 10 Products Revenue], CALCULATE ( [Total Revenue], REMOVEFILTERS ( Products ) ) )
+
+Top N Products Revenue =
+CALCULATE (
+    [Total Revenue],
+    TOPN ( [Top N Value], ALL ( Products ), [Total Revenue] )
+)
+
+// Part E: target attainment (Attainment % exists from Module 01; shown for rejoiners)
+Attainment % =
+DIVIDE ( [Total Revenue], [Target Revenue] )
+
+Attainment % (Stores only) =
+DIVIDE (
+    CALCULATE ( [Total Revenue], Stores[Channel] = "Store" ),
+    CALCULATE ( [Target Revenue], Stores[Channel] = "Store" )
+)
+
+// Stretch
+% of Region Total (keep other Stores filters) =
+DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALL ( Stores[Region] ) ) )
+
+% of Region Total (all Stores filters removed) =
+DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALL ( Stores ) ) )
+
+Online Categories =
+CALCULATETABLE ( VALUES ( Products[Category] ), Stores[Channel] = "Online" )
+
+Online Category Count =
+COUNTROWS ( CALCULATETABLE ( VALUES ( Products[Category] ), Stores[Channel] = "Online" ) )
+
+Category Rank (safe) =
+IF ( ISINSCOPE ( Products[Category] ), RANKX ( ALL ( Products[Category] ), [Total Revenue] ) )</code></pre>
+<p>Formats: Percentage 2 dp for every <code>%</code> measure and both Attainment measures; Currency 2 dp for revenue, difference and target measures; Whole number for the two ranks.</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Water Sports 39.20% · Kayaks 24.72% of Water Sports · Sleeping Bags 22.26% of Camping · visual total with 3 categories: 41.71% / 31.09% / 27.19%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>$21,886,208.83 · $28,727,011.13 · 43.24% · by year 36.04 / 39.77 / 43.37 / 45.65 / 49.00% · (Keep) card blank on Camping</td>
+</tr>
+<tr>
+<td>C</td>
+<td>WEB Sep 2026: $601,959.21 vs $648,018.47, +$46,059.26 · Nov 2026 $34,992.01 · Water Sports target $22,656,032.00 · Revenue Ignoring Products $50,613,219.96</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Water Sports 1 … Accessories 7 · Grand Rapids / Colorado Springs / Boston / Flagstaff · $6,881,731.20 (13.60%) · N=5 $3,660,872.27, N=20 $12,040,102.87</td>
+</tr>
+<tr>
+<td>E</td>
+<td>88.38% overall · 85.51% stores only · stores by year 83.16 / 85.04 / 88.28 / 91.85 / 79.03%</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-03-evaluation-context/index.html">← L2 · 03 DAX II — evaluation context</a><a class="pn next" href="../module-05-iterators-variables/index.html">L2 · 05 DAX IV — iterators and variables →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

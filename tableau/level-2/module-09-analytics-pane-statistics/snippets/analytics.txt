@@ -1,0 +1,105 @@
+Module 09: Analytics pane and statistics — snippets
+Copy from here into the calculation editor. Field names assume the Module 2
+renames: [Line Total], [Line Cost], [Order Date], [Order ID], [Store ID],
+[Store Name], [Square Feet], [Quantity], [Unit Price], [Discount], [Channel].
+Every MODEL_ calc is a TABLE CALCULATION: after placing it, right-click the
+pill → Edit Table Calculation → Compute Using → Specific Dimensions → Store Name.
+
+---------------------------------------------------------------------------
+Rejoining only (fields that should already exist from earlier modules)
+---------------------------------------------------------------------------
+// Discount Amount (L1 M07)
+[Quantity] * [Unit Price] * [Discount]
+
+// Margin % (L1 M06)
+(SUM([Line Total]) - SUM([Line Cost])) / SUM([Line Total])
+
+// Average Order Value (L1 M07)
+SUM([Line Total]) / COUNTD([Order ID])
+
+// Order Value (L2 M03)
+{FIXED [Order ID] : SUM([Line Total])}
+
+---------------------------------------------------------------------------
+Part A — Revenue Forecast (no formulas; Analytics pane → Forecast)
+Forecast Options: Forecast Length = Exactly 6 Months
+                  Source Data → Ignore Last = 0 Months   (Oct 2026 is complete)
+                  Seasonality = Automatic (Describe Forecast must say 12)
+                  Prediction Intervals = 95%
+---------------------------------------------------------------------------
+
+---------------------------------------------------------------------------
+Part B — Discount vs Margin (Analytics pane → Trend Line → Linear;
+Edit Trend Lines → untick "Allow a trend line per color")
+---------------------------------------------------------------------------
+// Gross
+[Quantity] * [Unit Price]
+
+// Discount Rate
+SUM([Discount Amount]) / SUM([Gross])
+
+Expected Describe Trend Model (n = 35): R-Squared ≈ 0.009, p ≈ 0.589,
+slope ≈ -1.137, intercept ≈ 0.541.
+
+---------------------------------------------------------------------------
+Part C — Store Clusters (Analytics pane → Cluster; no formulas)
+Filter: Channel = Store (removes WEB)
+Variables: SUM(Line Total), AGG(Average Order Value), SUM(Quantity)
+Number of Clusters: 3
+Save: drag the Clusters pill into the Data pane → rename "Store Cluster"
+Edit Group members: "New stores", "Established – higher AOV", "Established – lower AOV"
+---------------------------------------------------------------------------
+
+---------------------------------------------------------------------------
+Part D — Order Value Box Plot (Analytics pane → Box Plot → Cell)
+Category on Columns; MIN([Order Value]) on Rows; Order ID on Detail.
+Use MIN (or AVG), never SUM: the order's value repeats on every line.
+---------------------------------------------------------------------------
+
+---------------------------------------------------------------------------
+Part E — Revenue vs Size (predictive modeling functions)
+Filter: Channel = Store. Square Feet on Columns as a DIMENSION. Store Name on Detail.
+Compute Using → Specific Dimensions → Store Name for every Δ pill.
+---------------------------------------------------------------------------
+// Predicted Revenue   (linear model is the default)
+MODEL_QUANTILE(0.5, SUM([Line Total]), ATTR([Square Feet]))
+
+// Revenue Residual
+SUM([Line Total]) - [Predicted Revenue]
+
+// Revenue Percentile vs Size   (0 = far below the model, 1 = far above)
+MODEL_PERCENTILE(SUM([Line Total]), ATTR([Square Feet]))
+
+// Size Performance Flag
+IF [Revenue Percentile vs Size] < 0.10 THEN "Under-performer"
+ELSEIF [Revenue Percentile vs Size] > 0.90 THEN "Over-performer"
+ELSE "As expected"
+END
+
+// Scratch: the same prediction with a random forest (compare, then delete)
+MODEL_QUANTILE("model=rf", 0.5, SUM([Line Total]), ATTR([Square Feet]))
+
+// Scratch: Gaussian process variant
+MODEL_QUANTILE("model=gp", 0.5, SUM([Line Total]), ATTR([Square Feet]))
+
+// Reference: an 80% prediction band with two predictors
+MODEL_QUANTILE(0.9, SUM([Line Total]), ATTR([Square Feet]), SUM([Quantity]))
+MODEL_QUANTILE(0.1, SUM([Line Total]), ATTR([Square Feet]), SUM([Quantity]))
+
+Expected OLS (Python): slope -1.193 $/sq ft, intercept $749,729.64, R² 0.0043, p 0.693.
+
+---------------------------------------------------------------------------
+Part F — Explain Data (no formulas)
+Water Sports filter; continuous Month on Columns; SUM(Line Total) bars.
+Select July 2026 ($899,520.62) → lightbulb icon in the tooltip → Explain Data.
+---------------------------------------------------------------------------
+
+---------------------------------------------------------------------------
+Part G — Category Band
+Analytics pane → Distribution Band → Table → Computation: Percentiles 25, 75
+Parameter: Revenue Target (Float, current value 6000000, Currency format)
+Analytics pane → Reference Line → Table → Value: Revenue Target; Label: Custom
+---------------------------------------------------------------------------
+Target: <Value>
+
+Expected band: $4,873,482.15 to $6,524,675.19.

@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Advanced Prep and automation · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li class="current"><a href="index.html">02 · Advanced Prep and automation</a></li><li><a href="../module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 02</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-02-advanced-prep-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-02-the-meridian-production-flow">Lab 02: The Meridian production flow</h1>
+<p><strong>Course:</strong> Tableau · Level 3 · Module 02<br />
+<strong>Time:</strong> 90 minutes (Part A ≈ 15 min, Part B ≈ 20 min, Part C ≈ 20 min, Part D ≈ 15 min, Part E ≈ 10 min, Part F ≈ 10 min). Part E can be finished after class; its scripts run offline.<br />
+<strong>Stakeholder request:</strong> Sam Kowalczyk, IT / Data Platform lead, asks: "The Level 2 flow is good, but it runs when somebody remembers to run it, from whoever's laptop has the files. I need it on a schedule, loading only the new month, and I need to know when it breaks." Priya Natarajan, Head of E-commerce, adds: "While you are in there, score every customer on recency, frequency and spend so my team can target the right ones, and get the 300,000 web sessions into a Hyper file every night without anyone clicking."<br />
+<strong>You will build:</strong> Two Prep flows and three Python scripts. <code>Meridian-L3-M02.tfl</code> is the Level 2 flow, parameterised (<code>InputFolder</code>, <code>RunYear</code>) and extended with a TabPy script step that scores customers (RFM) and publishes <strong>Meridian Customers (RFM)</strong>. <code>Meridian-L3-M02-sales.tfl</code> is a new flow that unions the <code>sales_monthly/</code> folder with incremental refresh into <code>sales_clean</code> and publishes <strong>Meridian Sales (Clean)</strong>. <code>snippets/rfm_score.py</code> is the script step; <code>snippets/build_hyper.py</code> builds <code>web_sessions.hyper</code> with pantab; <code>snippets/publish_datasource.py</code> publishes it with tableauserverclient. Both flows run on Prep Conductor, the second as a linked task after the first.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M02.tfl</code> (the Level 2 flow). Module 1's published source <em>Meridian Sales (Certified)</em> is not needed. (See <em>Rejoining</em> below.)<br />
+<strong>Save as:</strong> <code>Meridian-L3-M02.tfl</code>, <code>Meridian-L3-M02-sales.tfl</code>, the <code>snippets/</code> folder, and <code>Meridian-L3-M02.twbx</code>.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed:<ul>
+<li><code>shared-data/data/L1-core/sales_monthly/</code> (58 files, <code>sales_2022-01.csv</code> … <code>sales_2026-10.csv</code>)</li>
+<li><code>shared-data/data/L1-core/sales_all.csv</code>, <code>customers_regional/*.csv</code>, <code>messy/products_export_raw.csv</code>, <code>category_managers.csv</code> (the inputs of the Level 2 flow)</li>
+<li><code>shared-data/data/L3-enterprise/web_sessions.csv</code> (300,000 rows)</li>
+<li>This module's <code>snippets/</code>: <code>sales_2026-11.csv</code> (40 new order lines you drop into the folder in Part B), <code>rfm_score.py</code>, <code>build_hyper.py</code>, <code>publish_datasource.py</code></li>
+</ul>
+</li>
+<li>Software: <strong>Tableau Prep Builder 2025.x</strong> and <strong>Tableau Desktop 2025.x</strong> (Creator). <strong>Python 3.9+</strong> with <code>pandas</code>; for Part C also <code>tabpy</code>; for the real (non dry-run) Part E also <code>pantab</code> and <code>tableauserverclient</code>. A <strong>Tableau Cloud</strong> site with projects <strong>Dev</strong> and <strong>Prod</strong> (create them if you own the site). The <strong>Data Management</strong> add-on is needed for schedules and linked tasks in Part D; the lab gives a fallback.</li>
+<li>Concepts from the lecture this lab exercises, in order: publishing and Conductor (slides "The production chain, with the clock attached", "Publishing a flow to Tableau Cloud", "What Prep Conductor adds", "Who can do what, and where"), parameters ("Flow parameters", demo "Demo: parameterise and run with prompts"), incremental refresh ("Incremental refresh in a flow"), wildcard unions and drift ("Wildcard unions and schema drift", "Silent drift versus loud failure"), script steps and TabPy ("Script steps: Python (TabPy) and R (Rserve)", "The get_output_schema contract", "Connecting Prep to TabPy"), published outputs ("Writing outputs to a database"), promotion ("Versioning and promotion: Dev → Test → Prod"), pantab ("pantab: a DataFrame becomes a .hyper"), tableauserverclient ("tableauserverclient: sign in with a PAT, publish, refresh"), monitoring and the failure playbook ("Monitoring: what to watch and where", "When a run fails: the playbook").</li>
+<li>Version note: dialog labels follow Prep Builder 2024–2025 releases. Where a label differs on your release, the Tableau Help pages linked on the resources slide are authoritative. Date-typed parameters exist only in 2023.2 and later; this lab uses a Number for <code>RunYear</code> so it works everywhere.</li>
+<li><strong>Work on a copy of the data folder.</strong> Parts B and F add files to <code>sales_monthly/</code>. Copy <code>shared-data/data/L1-core</code> to a working folder (for example <code>C:\meridian\L1-core</code> or <code>~/meridian/L1-core</code>) and point <code>InputFolder</code> at the copy. The wrap-up tells you how to leave it clean.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>Open Prep Builder and rebuild the two branches this lab touches from Lab L2-02: (1) <strong>Sales</strong> input on <code>sales_all.csv</code> → clean step <strong>Add Month</strong> with <code>DATETRUNC("month", [OrderDate])</code> → aggregate <strong>Store Month</strong> (group StoreID, Month; SUM LineTotal → Revenue, COUNTD OrderID → Orders) → clean <strong>Store Month Out</strong> → CSV output <code>store_month.csv</code>; (2) the three regional customer inputs conformed and unioned into <strong>Union Customers</strong> (24,000 rows; formulas in the L2-02 answer key). The products branch is not used today. Save as <code>Meridian-L2-M02.tfl</code> and continue.</p>
+<hr />
+<h2 id="part-a-parameterise-the-level-2-flow-15-min">Part A: Parameterise the Level 2 flow (≈15 min)</h2>
+<h3 id="a1-inputfolder-in-every-input-path">A1. <code>InputFolder</code> in every input path</h3>
+<ol>
+<li>Open <strong>Tableau Prep Builder</strong> → <strong>Open a Flow</strong> → <code>Meridian-L2-M02.tfl</code>. <strong>File → Save As</strong> → <code>Meridian-L3-M02.tfl</code>.</li>
+<li>On the toolbar click the <strong>Parameters</strong> icon (the <code>(P)</code> button, left of Run Flow) → <strong>Create Parameter</strong>. Name <strong>InputFolder</strong>, Data type <strong>String</strong>, Current value: the full path of your working copy of <code>L1-core</code> (e.g. <code>C:\meridian\L1-core</code>, no trailing slash). Allowable values <strong>All</strong>. Leave <strong>Require selection at run time</strong> unticked. Click <strong>OK</strong>.</li>
+<li>Click the <strong>Sales</strong> input step. In the <strong>Settings</strong> tab, find the file path (<strong>File path</strong> or the connection line under <em>Connections</em>). Click the <strong>parameter icon</strong> beside it (a small <code>(P)</code>; in some releases it is in the field's <strong>⋯</strong> menu → <strong>Insert Parameter</strong>) and choose <strong>InputFolder</strong>. Delete the hard-coded folder portion so the path reads:</li>
+</ol>
+<pre class="highlight"><code class="language-text">&lt;InputFolder&gt;\sales_all.csv</code></pre>
+<p>On macOS use <code>/</code> instead of <code>\</code>. The preview under the path shows the resolved file; the row count should not change.</p>
+<ol start="4">
+<li>Still on the <strong>Sales</strong> input step, in the field list <strong>tick <code>CustomerID</code></strong> (Lab L2-02 unticked everything but OrderID, OrderDate, StoreID and LineTotal). Part C needs it.</li>
+<li>Repeat step 3 for the other input steps: <strong>West</strong> → <code>&lt;InputFolder&gt;\customers_regional\customers_west.csv</code>, <strong>Central</strong>, <strong>East</strong>, <strong>products_export_raw</strong> → <code>&lt;InputFolder&gt;\messy\products_export_raw.csv</code>, <strong>Category Managers</strong> → <code>&lt;InputFolder&gt;\category_managers.csv</code>.</li>
+<li>Click any downstream step. Nothing should show an error badge. If an input shows a red exclamation, open its Settings: a typo in the path or a missing backslash after <code>&lt;InputFolder&gt;</code> is the usual cause.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Sales input step's Settings tab with the file path reading <code>&lt;InputFolder&gt;\sales_all.csv</code> and the parameter list showing InputFolder = your folder.</em></p>
+</blockquote>
+<h3 id="a2-runyear-in-a-filter-and-an-output-name">A2. <code>RunYear</code> in a filter and an output name</h3>
+<ol start="7">
+<li><strong>Parameters → Create Parameter</strong>: name <strong>RunYear</strong>, type <strong>Number (whole)</strong>, Current value <strong>2025</strong>, Allowable values <strong>All</strong>. Tick <strong>Require selection at run time</strong> (if your release has no such option, the run will simply use the current value; set it to 2025). <strong>OK</strong>.</li>
+<li>Click the <strong>Add Month</strong> clean step (the Store Month branch). On the step toolbar click <strong>Filter Values</strong> → <strong>Calculation</strong> (or <strong>⋯ → Filter → Calculation…</strong>). Enter:</li>
+</ol>
+<pre class="highlight"><code class="language-text">YEAR([OrderDate]) = [RunYear]</code></pre>
+<p>Click <strong>Save</strong>. The profile pane now shows 2025 only (sample permitting). This filters the store-month branch only; the customer-scoring branch you add in Part C hangs off the Sales input <em>above</em> this step and sees every year.</p>
+<ol start="9">
+<li>Click the <strong>store_month.csv</strong> output step. In the output pane, click the parameter icon beside the file name and insert <strong>RunYear</strong> so the name reads:</li>
+</ol>
+<pre class="highlight"><code class="language-text">store_month_&lt;RunYear&gt;.csv</code></pre>
+<p>Leave the Hyper output's name unchanged for now.</p>
+<ol start="10">
+<li>Click <strong>Run Flow ▶ → the store_month CSV output</strong>. Because <code>RunYear</code> requires selection, a <strong>Parameters</strong> dialog opens first. Keep <strong>2025</strong> and click <strong>Run</strong>. The run summary names the file written.</li>
+<li>Run the same output again and enter <strong>2026</strong>. Two CSVs now exist in your output folder.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Run Flow parameter prompt showing RunYear = 2025, and the output pane with the file name <code>store_month_&lt;RunYear&gt;.csv</code>.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> <code>store_month_2025.csv</code> has <strong>475</strong> rows; SUM(Revenue) <strong>$11,815,659.61</strong>; SUM(Orders) <strong>25,485</strong>. <code>store_month_2026.csv</code> has <strong>400</strong> rows (40 stores × 10 months); SUM(Revenue) <strong>$10,757,140.20</strong>; SUM(Orders) <strong>21,946</strong>. Method: pandas groupby StoreID × month on <code>sales_all.csv</code> filtered to the year; 2025 and 2026 revenue match the <em>Revenue by year</em> table in <code>REFERENCE_NUMBERS.md</code>. Open a CSV in a text editor or Desktop to read the row count.</p>
+</blockquote>
+<hr />
+<h2 id="part-b-incremental-refresh-over-sales_monthly-20-min">Part B: Incremental refresh over <code>sales_monthly/</code> (≈20 min)</h2>
+<p>This is a <strong>second flow</strong>, kept separate so its schedule and incremental settings are independent.</p>
+<h3 id="b1-wildcard-union-input">B1. Wildcard union input</h3>
+<ol start="12">
+<li><strong>File → New</strong> (a new flow). <strong>Connect to Data → To a File → Text file</strong> → your working copy <code>L1-core\sales_monthly\sales_2022-01.csv</code>.</li>
+<li>Create the parameter again (parameters belong to a flow): <strong>Parameters → Create Parameter</strong> → <strong>InputFolder</strong>, String, your <code>L1-core</code> path, Allowable values All.</li>
+<li>Click the input step. In the Settings tab, open the <strong>Tables</strong> sub-tab (next to <strong>Settings / Tables / Data Sample / Changes</strong>). Select <strong>Union multiple tables</strong>. <strong>Search in:</strong> the <code>sales_monthly</code> folder (replace the folder part with the parameter so it reads <code>&lt;InputFolder&gt;\sales_monthly</code>); <strong>Include subfolders:</strong> off; <strong>Matching Pattern:</strong> </li>
+</ol>
+<pre class="highlight"><code class="language-text">sales_*.csv</code></pre>
+<p>Click <strong>Apply</strong>. The step name changes to the folder or keeps the first file's name; rename it <strong>Sales Monthly</strong>.</p>
+<ol start="15">
+<li>Read the input: <strong>58 tables</strong>, <strong>15 fields</strong> (the 13 sales columns plus <strong>File Paths</strong> and <strong>Table Names</strong>). Open the <strong>Data Sample</strong> tab and choose <strong>Use all data</strong> for this lab so the profile counts match the checkpoints during design (a 170k-row file is fine; return to sampling for bigger inputs).</li>
+<li>Check the types: <strong>OrderDate</strong> and <strong>ShipDate</strong> should be Date; <strong>ProductID</strong> Number (whole); <strong>Discount</strong>, <strong>UnitPrice</strong>, <strong>LineTotal</strong>, <strong>LineCost</strong> Number (decimal). Fix any guess with the type icon.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B1:</strong> The input step shows <strong>169,502 rows</strong>, <strong>58</strong> tables. Method: <code>wc -l</code> over the 58 files minus headers; equals <code>sales_all.csv</code>.</p>
+</blockquote>
+<h3 id="b2-a-check-step-and-the-output">B2. A check step and the output</h3>
+<ol start="17">
+<li><strong>+</strong> after <em>Sales Monthly</em> → <strong>Clean Step</strong>, name it <strong>Conform Sales</strong>. Create a calculated field <strong>Null StoreID</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">IF ISNULL([StoreID]) THEN 1 ELSE 0 END</code></pre>
+<p>Its card shows one value, <strong>0</strong>, with 169,502 rows. This is the "make silent failures loud" check from the lecture; Part F shows it fire.</p>
+<ol start="18">
+<li><strong>+</strong> after <em>Conform Sales</em> → <strong>Output</strong>. <strong>Save to file</strong>, type <strong>Tableau Data Extract (.hyper)</strong>, name <strong>sales_clean.hyper</strong>, write option <strong>Create table</strong>. Rename the step <strong>Out sales_clean</strong>.</li>
+<li><strong>Run Flow ▶</strong> (all outputs). This first run is a full load: the summary reports <strong>169,502 rows</strong> written.</li>
+</ol>
+<h3 id="b3-switch-on-incremental-refresh">B3. Switch on incremental refresh</h3>
+<ol start="20">
+<li>Click the <strong>Sales Monthly</strong> input step. In the Settings tab find <strong>Set up Incremental Refresh</strong> (in some releases a toggle labelled <strong>Enable incremental refresh</strong>) and switch it <strong>on</strong>.</li>
+<li><strong>Input field:</strong> choose <strong>OrderDate</strong>. (Only date, datetime and number fields are offered; this is the value Prep compares.)</li>
+<li><strong>Output:</strong> choose <strong>Out sales_clean</strong>. <strong>Output field:</strong> <strong>OrderDate</strong>. (Prep reads MAX(OrderDate) from this field in the existing output.)</li>
+<li>Click the <strong>Out sales_clean</strong> output step. Change <strong>Write Options</strong> to <strong>Append to table</strong>. If you leave <em>Create table</em>, every run overwrites the file and incremental has nothing to compare against.</li>
+<li>Open the <strong>Run Flow ▶</strong> drop-down. It now offers <strong>Incremental refresh</strong> and <strong>Full refresh</strong>. Choose <strong>Incremental refresh</strong>. The summary reports <strong>0 rows</strong> written (nothing in the folder is newer than 2026-10-31).</li>
+<li>Copy this module's <code>snippets/sales_2026-11.csv</code> into your working <code>sales_monthly/</code> folder. Right-click the <strong>Sales Monthly</strong> input step → <strong>Refresh</strong>; the Tables tab now lists <strong>59</strong> files.</li>
+<li><strong>Run Flow ▶ → Incremental refresh</strong> again. The summary reports <strong>40 rows</strong> written.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the input step's incremental refresh settings (Input field OrderDate → Output Out sales_clean, field OrderDate) and a run summary line reading 40 rows.</em></p>
+</blockquote>
+<ol start="27">
+<li><strong>File → Save As</strong> → <code>Meridian-L3-M02-sales.tfl</code>.</li>
+<li>Verify in <strong>Tableau Desktop</strong>: <strong>Connect → To a File → More…</strong> → <code>sales_clean.hyper</code>. On a sheet, drag the table's <strong>Count</strong> to Text, then <strong>OrderDate</strong> (MAX) and <strong>LineTotal</strong> (SUM).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B:</strong> Run 1: <strong>169,502</strong> rows. Run 2 (incremental): <strong>0</strong> rows. Run 3 after the drop-in: <strong>40</strong> rows. <code>sales_clean.hyper</code> now holds <strong>169,542 rows</strong>, MAX(OrderDate) <strong>2026-11-18</strong>, SUM(LineTotal) <strong>$50,626,243.10</strong> (= $50,613,219.96 + $13,023.14), <strong>23</strong> new orders (SO-208801 … SO-208823; Module 1's <code>new_rows_2026-11.csv</code> uses SO-208696 … SO-208709, so the two test files never collide). Method: pandas concat of the 59 files; the 40 new rows use real CustomerIDs, ProductIDs (Active products, UnitPrice = ListPrice) and StoreIDs, LineTotal = Quantity × UnitPrice × (1 − Discount) rounded to cents.</p>
+<p>ℹ️ If your release greys out incremental refresh on a wildcard-union input, point the input at the single file <code>sales_all.csv</code> for steps 20–24, then add <code>sales_2026-11.csv</code> as a second input unioned in a <strong>Union</strong> step. The incremental mechanics (max value in output, strictly greater, Append) are the same; the row counts above still hold.</p>
+</blockquote>
+<hr />
+<h2 id="part-c-a-tabpy-script-step-that-scores-customers-20-min">Part C: A TabPy script step that scores customers (≈20 min)</h2>
+<p>Back in <strong><code>Meridian-L3-M02.tfl</code></strong> (File → Open Recent).</p>
+<h3 id="c1-aggregate-to-one-row-per-customer">C1. Aggregate to one row per customer</h3>
+<ol start="29">
+<li>Click the <strong>Sales</strong> input step and click <strong>+</strong> → <strong>Aggregate</strong>. (This creates a second branch off the input, parallel to <em>Add Month</em>, so the <code>RunYear</code> filter does not apply.) Name it <strong>Customer RFM Input</strong>.</li>
+<li>Drag <strong>CustomerID</strong> into <strong>Grouped Fields</strong>. Into <strong>Aggregated Fields</strong> drag <strong>OrderDate</strong> and set its aggregation to <strong>MAX</strong>; drag <strong>OrderID</strong> and set <strong>Count Distinct</strong>; drag <strong>LineTotal</strong> and keep <strong>SUM</strong>.</li>
+<li><strong>+</strong> → <strong>Clean Step</strong>, name it <strong>Name RFM Fields</strong>. Rename <strong>OrderDate → LastOrderDate</strong>, <strong>OrderID → Orders</strong>, <strong>LineTotal → Revenue</strong>. Check types: LastOrderDate Date, Orders Number (whole), Revenue Number (decimal). Field order: CustomerID, LastOrderDate, Orders, Revenue.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C1:</strong> <strong>22,726 rows</strong> (customers who purchased; <code>REFERENCE_NUMBERS.md</code> grand totals). SUM(Revenue) <strong>$50,613,219.96</strong>; MAX(LastOrderDate) <strong>2026-10-31</strong>. If you see fewer rows, the Sales input is sampled: Data Sample → <strong>Use all data</strong>, or trust Run Flow.</p>
+</blockquote>
+<h3 id="c2-start-tabpy-and-connect-prep">C2. Start TabPy and connect Prep</h3>
+<ol start="32">
+<li>In a terminal, in the Python environment that has pandas:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">pip install tabpy pandas
+tabpy</code></pre>
+<p>TabPy prints <code>Web service listening on port 9004</code>. Leave this terminal open.</p>
+<ol start="33">
+<li>In Prep Builder: <strong>Help → Settings and Performance → Manage Analytics Extension Connection</strong>. Select <strong>Tableau Python (TabPy) Server</strong>; <strong>Server</strong> <code>localhost</code>, <strong>Port</strong> <code>9004</code>; leave <strong>Sign in with a username and password</strong> unticked (a local TabPy with no password file accepts anonymous calls); <strong>Require SSL</strong> unticked. Click <strong>Sign In</strong> (or <strong>OK</strong>). Prep shows the connection as established.</li>
+<li>Run the script standalone first, so you know the numbers Prep must reproduce. From the repo root:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">python3 -I tableau/level-3/module-02-advanced-prep/snippets/rfm_score.py shared-data/data/L1-core/sales_all.csv</code></pre>
+<p>It aggregates exactly like step 30, calls the same function Prep will call, asserts the schema contract and prints the segment counts in Checkpoint C.</p>
+<h3 id="c3-the-script-step">C3. The script step</h3>
+<ol start="35">
+<li><strong>+</strong> after <em>Name RFM Fields</em> → <strong>Script</strong>. In the script pane: <strong>Connection type</strong> → <strong>Tableau Python (TabPy) Server</strong>. <strong>File name</strong> → <strong>Browse</strong> → <code>snippets/rfm_score.py</code>. <strong>Function name</strong> → type <code>rfm_score</code> exactly. Name the step <strong>Score RFM</strong>.</li>
+<li>Prep calls <code>get_output_schema()</code> and then runs <code>rfm_score</code> on the step's rows (the sample while designing). The profile pane shows the <strong>10</strong> output fields: <code>CustomerID, Recency, Frequency, Monetary, R, F, M, RFM Score, RFM Segment, Scored As Of</code>. Open the <strong>RFM Segment</strong> card: seven values.</li>
+<li>How the script scores (read <code>snippets/rfm_score.py</code>): <strong>Recency</strong> = days from each customer's <code>LastOrderDate</code> to the latest <code>LastOrderDate</code> in the data (2026-10-31); <strong>Frequency</strong> = <code>Orders</code>; <strong>Monetary</strong> = <code>Revenue</code>. Each is ranked (ties broken by CustomerID) and cut into five equal bands → scores 1–5, with <strong>R = 5 for the most recent</strong>. Segments:</li>
+</ol>
+<pre class="highlight"><code class="language-text">Champions       R ≥ 4 and F ≥ 4 and M ≥ 4
+Loyal           F ≥ 4 (not Champions)
+Big Spenders    M ≥ 4 (not above)
+Recent          R ≥ 4 (not above)
+At Risk         R ≤ 2 and (F ≥ 3 or M ≥ 3)
+Lost            R ≤ 2 (the rest)
+Needs Attention everything else (R = 3 with low F and M)</code></pre>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Score RFM script step with Connection type TabPy, file rfm_score.py, function rfm_score, and the profile pane showing the RFM Segment card with seven values.</em></p>
+</blockquote>
+<h3 id="c4-join-back-to-all-24000-customers">C4. Join back to all 24,000 customers</h3>
+<ol start="38">
+<li>Drag the <strong>Union Customers</strong> step (from Lab L2-02 Part B) onto <strong>Score RFM</strong> and release on <strong>Join</strong>. Name it <strong>Join RFM</strong>. Join clause <strong>CustomerID = CustomerID</strong>. Join type <strong>Left</strong> with <em>Union Customers</em> on the left (click <strong>Swap</strong> if needed). Summary of Join Results: left <strong>24,000</strong> included, right <strong>22,726</strong> included; <strong>1,274</strong> customers have no match.</li>
+<li><strong>+</strong> → <strong>Clean Step</strong>, name it <strong>Customers RFM Out</strong>. Remove the duplicate <strong>CustomerID-1</strong> and <strong>Table Names</strong> (if still present). Create calculated field <strong>RFM Segment Final</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">IFNULL([RFM Segment], "Never purchased")</code></pre>
+<p>Remove <strong>RFM Segment</strong> and rename <strong>RFM Segment Final → RFM Segment</strong>.</p>
+<ol start="40">
+<li><strong>+</strong> → <strong>Output</strong>: <strong>Save to file</strong>, <strong>.hyper</strong>, name <strong>customers_rfm.hyper</strong>, <strong>Create table</strong>. Rename the step <strong>Out Customers RFM</strong>. <strong>Run Flow ▶</strong> for this output (enter any RunYear at the prompt; it does not affect this branch). <strong>File → Save</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> <code>customers_rfm.hyper</code> has <strong>24,000 rows</strong>. RFM Segment counts: <strong>Loyal 5,687 · Lost 3,573 · Recent 3,493 · Champions 3,404 · Big Spenders 2,644 · Needs Attention 2,026 · At Risk 1,899 · Never purchased 1,274</strong> (scored customers 22,726). Each of R, F, M has <strong>4,545</strong> customers in bands 1–4 and <strong>4,546</strong> in band 5. SUM(Monetary) <strong>$50,613,219.96</strong>; <strong>775</strong> customers score 555; <strong>1,099</strong> score 111. Method: <code>python3 -I snippets/rfm_score.py</code> (pandas; quintile = ceil(rank × 5 ÷ 22,726) with ties broken by CustomerID). If Prep's counts differ by a handful, your TabPy sample ran; run the output, not the preview. If they differ widely, check step 31's field names: the script reads <code>CustomerID</code>, <code>LastOrderDate</code>, <code>Orders</code>, <code>Revenue</code>.</p>
+</blockquote>
+<hr />
+<h2 id="part-d-publish-schedule-link-15-min">Part D: Publish, schedule, link (≈15 min)</h2>
+<h3 id="d1-published-data-source-outputs">D1. Published data source outputs</h3>
+<ol start="41">
+<li>In <strong><code>Meridian-L3-M02.tfl</code></strong> click <strong>Out Customers RFM</strong>. Change <strong>Save output to</strong> → <strong>Publish as data source</strong>. <strong>Server:</strong> sign in to your Tableau Cloud site (<strong>Server → Sign In</strong> if prompted). <strong>Project:</strong> <strong>Prod</strong>. <strong>Name:</strong> <code>Meridian Customers (RFM)</code>. <strong>Description:</strong> "One row per customer with RFM scores and segment; rebuilt nightly by Meridian-L3-M02 after the sales flow." <strong>Write Options:</strong> <strong>Replace data</strong>.<br />
+<em>Why not Append?</em> Scores are recomputed for every customer on every run (a customer who buys today moves segment), so the whole table is replaced. Incremental refresh belongs on the sales table in the next step, where rows only ever arrive.</li>
+<li>Open <strong><code>Meridian-L3-M02-sales.tfl</code></strong>. Click <strong>Out sales_clean</strong>. Add a <strong>second output</strong> from <em>Conform Sales</em> (keep the local Hyper for checking): <strong>Publish as data source</strong>, project <strong>Prod</strong>, name <code>Meridian Sales (Clean)</code>, <strong>Write Options: Append to table</strong>. Click the <strong>Sales Monthly</strong> input, open its incremental refresh settings and add this output too: <strong>Output</strong> <code>Meridian Sales (Clean)</code>, <strong>Output field</strong> <code>OrderDate</code>. Run it once with <strong>Full refresh</strong> to create the published table (169,542 rows), then save.</li>
+</ol>
+<h3 id="d2-publish-both-flows">D2. Publish both flows</h3>
+<ol start="43">
+<li>In each flow: <strong>Server → Publish Flow</strong>. <strong>Project: Dev</strong> first (promotion to Prod is Stretch 2). The dialog lists the file inputs; because Cloud cannot read your folder, choose the option to <strong>upload</strong> (embed) each file, or, if you keep the data in cloud storage your site can reach, repoint the inputs now. Set the <strong>InputFolder</strong> parameter value for the server as prompted (for embedded files the value is ignored). Publish <code>Meridian-L3-M02-sales</code> and <code>Meridian-L3-M02</code>.</li>
+<li>On Tableau Cloud open each flow's page. Click <strong>Run Now</strong> on <code>Meridian-L3-M02-sales</code> and wait; <strong>Run History</strong> shows a run with rows per output.</li>
+<li><code>Meridian-L3-M02</code> contains a script step, so it runs on the site only if an admin has set <strong>Settings → Extensions → Analytics Extensions</strong> to a TabPy the site can reach over HTTPS with credentials. If your site has none (the usual case for a trial), use the fallback below.</li>
+</ol>
+<h3 id="d3-schedule-and-link-needs-data-management">D3. Schedule and link (needs Data Management)</h3>
+<ol start="46">
+<li>Flow page of <code>Meridian-L3-M02-sales</code> → <strong>Scheduled Tasks → New Task</strong>. Schedule <strong>Daily</strong>, 02:00 in your time zone; refresh type <strong>Incremental refresh</strong>; parameter values as published. <strong>Create Task</strong>.</li>
+<li><strong>Scheduled Tasks → New Linked Task</strong>. Step 1: <code>Meridian-L3-M02-sales</code> (Incremental). Step 2: <code>Meridian-L3-M02</code> (Full), output <code>Meridian Customers (RFM)</code>. Under <em>If this task fails</em>: <strong>Stop remaining tasks</strong>. Same daily schedule. <strong>Create</strong>. (A linked task replaces the single task from step 46; delete the single one if the site now shows both.)</li>
+<li>Flow page → <strong>⋯ → Subscribe</strong> (or <strong>Notifications</strong>): add yourself for failure emails; check with the site admin that <strong>Settings → General → Manage Notifications → Flow run failures</strong> is on.</li>
+</ol>
+<p><strong>Fallback without Data Management or without a site analytics extension.</strong> Run both flows from Prep Builder on your laptop in order: <code>Meridian-L3-M02-sales</code> (Incremental refresh) then <code>Meridian-L3-M02</code> (Run Flow → All outputs). Prep Builder is signed in to the site, so the <em>Publish as data source</em> outputs write to the Prod project exactly as Conductor would. Record the dependency in each flow's description on the site ("Run after Meridian-L3-M02-sales").</p>
+<h3 id="d4-verify-and-save-the-workbook">D4. Verify and save the workbook</h3>
+<ol start="49">
+<li><strong>Tableau Desktop → Connect → Tableau Server</strong> (your Cloud site) → <strong>Meridian Customers (RFM)</strong>. New sheet: <strong>RFM Segment</strong> to Rows, <strong>CNT(Customers)</strong> (or the table's Count) to Columns; sort descending. Rename the sheet <strong>RFM Segments</strong>.</li>
+<li><strong>Data → New Data Source → Tableau Server → Meridian Sales (Clean)</strong>. Sheet <strong>Sales Clean Check</strong>: table Count, MAX(OrderDate), SUM(LineTotal) on Text.</li>
+<li><strong>File → Save As</strong> → <code>Meridian-L3-M02.twbx</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> On the site, project <strong>Prod</strong> lists <strong>Meridian Customers (RFM)</strong> (24,000 rows; the RFM Segments bar chart shows Loyal 5,687 at the top and Never purchased 1,274) and <strong>Meridian Sales (Clean)</strong> (169,542 rows, MAX(OrderDate) 2026-11-18, SUM(LineTotal) $50,626,243.10). <code>Meridian-L3-M02-sales</code> shows at least one successful run in <strong>Run History</strong>; with Data Management, a <strong>Linked Task</strong> with two steps exists.</p>
+</blockquote>
+<hr />
+<h2 id="part-e-hyper-and-publish-from-python-10-min-finish-after-class-if-needed">Part E: Hyper and publish from Python (≈10 min; finish after class if needed)</h2>
+<ol start="52">
+<li>Dry run first; it needs only pandas and writes nothing:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">cd &lt;repo root&gt;
+python3 -I tableau/level-3/module-02-advanced-prep/snippets/build_hyper.py \
+    --csv shared-data/data/L3-enterprise/web_sessions.csv --out web_sessions.hyper --dry-run</code></pre>
+<p>Read the schema it prints: <code>SessionStart datetime64</code>, <code>PagesViewed int64</code>, <code>AddedToCart bool</code>, <code>CustomerID string</code> with 126,000 identified sessions.</p>
+<ol start="53">
+<li>Real run: <code>pip install pantab</code>, then the same command without <code>--dry-run</code>. The script writes the file, reads it back with <code>pantab.frame_from_hyper</code> and prints the count.</li>
+<li>Open <code>web_sessions.hyper</code> in Desktop (<strong>Connect → More…</strong>). Drag the table's <strong>Count</strong> to Text; add <strong>Device</strong> to Rows.</li>
+<li>Publish, dry run:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">python3 -I tableau/level-3/module-02-advanced-prep/snippets/publish_datasource.py \
+    --server https://10ax.online.tableau.com --site &lt;your-site-content-url&gt; \
+    --project Dev --name "Meridian Web Sessions" --file web_sessions.hyper --refresh --dry-run</code></pre>
+<p>It prints the eight calls it would make (PAT sign-in, project lookup, publish with <code>Overwrite</code>, refresh, sign-out) and exits.</p>
+<ol start="56">
+<li>Real run: in Tableau Cloud, <strong>My Account Settings → Personal Access Tokens → Create Token</strong>, name <code>meridian-lab</code>. Export it, never paste it into a script:</li>
+</ol>
+<pre class="highlight"><code class="language-bash">export TABLEAU_PAT_NAME=meridian-lab
+export TABLEAU_PAT_SECRET='&lt;the token value&gt;'     # Windows PowerShell: $env:TABLEAU_PAT_SECRET='...'
+pip install tableauserverclient</code></pre>
+<p>Run the publish command without <code>--dry-run</code>. The output lists the published id and the refresh job id (for a Hyper you just uploaded the refresh is instant and harmless).</p>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> <code>build_hyper.py</code> reports <strong>300,000 rows</strong>, 11 columns, SessionStart 2025-01-01 00:06:49 → 2026-10-31 23:54:21; in Desktop, Count = <strong>300,000</strong>, by Device <strong>Mobile 174,078 · Desktop 105,078 · Tablet 20,844</strong> (<code>REFERENCE_NUMBERS.md</code>, Level 3 facts). After publishing, project <strong>Dev</strong> lists <strong>Meridian Web Sessions</strong>. Dry-run outputs end with <code>[dry-run]</code> and create no file and no network call.</p>
+</blockquote>
+<hr />
+<h2 id="part-f-failure-drill-10-min">Part F: Failure drill (≈10 min)</h2>
+<p>Two kinds of failure: the one that stays silent and the one that stops the run. Write both up in a short <strong>failure log</strong> (what you saw, the cause, the fix, the prevention). Do this in your working copy of the data, not in <code>shared-data/</code>.</p>
+<h3 id="f1-silent-drift-in-the-union">F1. Silent drift in the union</h3>
+<ol start="57">
+<li>Copy <code>sales_2026-11.csv</code> in your working <code>sales_monthly/</code> folder to <strong><code>sales_2026-12.csv</code></strong>. Open the copy in a text editor. In the header, change <code>StoreID</code> to <strong><code>Store ID</code></strong> (with a space). Replace every <code>2026-11-</code> with <code>2026-12-</code> so the rows are new to the incremental field. Save.</li>
+<li>In <code>Meridian-L3-M02-sales.tfl</code>, right-click <strong>Sales Monthly</strong> → <strong>Refresh</strong>. Open the <strong>Tables</strong> tab: 60 files. Open the <strong>Mismatched Fields</strong> list on the input step (the Settings area shows a count such as "2 mismatched fields" with a <strong>Show only mismatched fields</strong> filter): <strong>Store ID</strong> is present in 1 of 60 tables and <strong>StoreID</strong> in 59.</li>
+<li>Click <strong>Conform Sales</strong>. The <strong>Null StoreID</strong> card now shows two values: <strong>0</strong> and <strong>1</strong>, with <strong>40</strong> rows at 1. Nothing is red. This is the silent failure: without that card you would notice nothing until a dashboard showed a blank store.</li>
+<li><strong>Run Flow ▶ → Incremental refresh</strong>. Summary: <strong>40 rows</strong> written. <code>sales_clean.hyper</code> now has 169,582 rows, 40 of them with a null StoreID. Log it: <em>symptom</em>: 40 new rows with null StoreID, no error; <em>cause</em>: header renamed to <code>Store ID</code> in <code>sales_2026-12.csv</code>; <em>detected by</em>: the Null StoreID check (and Mismatched Fields).</li>
+<li>Fix in the flow: on the input step's mismatched field list, select <strong>Store ID</strong> and <strong>StoreID</strong> and choose <strong>Merge Fields</strong> (drag one onto the other, or <strong>⋯ → Merge Fields</strong>). The Null StoreID card returns to a single <strong>0</strong>.</li>
+<li>The already-appended bad rows do not fix themselves: incremental refresh never revisits them. <strong>Run Flow ▶ → Full refresh</strong>. Summary: <strong>169,582 rows</strong> written, Null StoreID = 0 for all rows. Log the prevention: the producer's layout is documented in the data source description, and the Null StoreID check stays in the flow.</li>
+</ol>
+<h3 id="f2-a-loud-failure-in-a-join">F2. A loud failure in a join</h3>
+<ol start="63">
+<li>In your working copy, open <code>category_managers.csv</code> and change the header <code>Category</code> to <strong><code>Product Category</code></strong>. Save.</li>
+<li>In <code>Meridian-L3-M02.tfl</code>, right-click the <strong>Category Managers</strong> input → <strong>Refresh</strong>. The <strong>Join Managers</strong> step shows a red error badge, and so does every step downstream of it; the join clause reads <code>Category = Category</code> with the right side flagged as missing. Hover the badge: Prep reports that a field the join needs is not found (wording varies by release; copy the exact text into your log).</li>
+<li><strong>Run Flow ▶ → Out Products hyper</strong>. The run fails; the error names the step and the missing field. On Conductor this is the run that would turn red in Run History and send the failure email.</li>
+<li>Fix: restore the header in the file (the upstream fix) and <strong>Refresh</strong> the input; the badges clear. If you <em>could not</em> change the file, the in-flow fix is a clean step between the input and the join that renames <strong>Product Category → Category</strong>.</li>
+<li><strong>Check for suspended tasks.</strong> On Tableau Cloud, a scheduled task that fails several times in a row is <strong>suspended</strong>. Flow page → <strong>Scheduled Tasks</strong>: if any task shows <em>Suspended</em>, open <strong>⋯ → Resume</strong>. Note this as the last line of the playbook: a flow nobody resumes stays off.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> F1: Null StoreID = 1 for <strong>40</strong> rows after the drift, <strong>0</strong> after the merge and full refresh; <code>sales_clean.hyper</code> = <strong>169,582</strong> rows (169,502 + 40 + 40), SUM(LineTotal) <strong>$50,639,266.24</strong>. F2: the Join Managers step shows an error badge; the run fails; after the header is restored, <strong>343</strong> rows with <strong>0</strong> null CategoryManager (Lab L2-02 Checkpoint C2). Method: pandas; the December copy is the November file re-dated, so it adds another $13,023.14.</p>
+</blockquote>
+<hr />
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save <code>Meridian-L3-M02.tfl</code>, <code>Meridian-L3-M02-sales.tfl</code>, <code>snippets/</code>, your failure log, and <code>Meridian-L3-M02.twbx</code>.</li>
+<li><strong>Leave the data clean:</strong> delete <code>sales_2026-12.csv</code> and <code>sales_2026-11.csv</code> from your working <code>sales_monthly/</code> (back to 58 files), restore the <code>Category</code> header in <code>category_managers.csv</code>, and run <code>Meridian-L3-M02-sales</code> with <strong>Full refresh</strong> once so <code>sales_clean</code> returns to 169,502 rows. Never edit <code>shared-data/data/</code>.</li>
+<li>What you built: two parameterised flows (InputFolder, RunYear with a run-time prompt); an incrementally refreshed sales table proven with runs of 169,502 → 0 → 40 rows; a TabPy script step with a <code>get_output_schema</code> contract scoring 22,726 customers into seven segments and joined to all 24,000; published sources <em>Meridian Customers (RFM)</em> and <em>Meridian Sales (Clean)</em> in Prod, scheduled and linked on Conductor (or run manually); a pantab-built 300,000-row Hyper published with tableauserverclient; and a documented silent and loud failure with fixes.</li>
+<li>What's next: Module 3 (Advanced dashboard design and design systems) opens <code>Meridian-L3-M01.twbx</code> (the Module 1 workbook on <em>Meridian Sales (Certified)</em>; <code>Meridian-L3-M02.twbx</code> is a check workbook, not a link in the chain) and builds the Meridian component library and template dashboards. <em>Meridian Customers (RFM)</em> and <em>Meridian Sales (Clean)</em> return in the Module 10 capstone.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>A date-driven RunYear.</strong> Replace the number parameter with a calculated default: create a parameter <strong>AsOfDate</strong> (Date type, 2023.2+) and filter <code>YEAR([OrderDate]) = YEAR([AsOfDate])</code>; set it to 2026-10-31. — <em>Answer:</em> same as RunYear = 2026: <strong>400 rows</strong>, <strong>$10,757,140.20</strong>. On releases without date parameters, keep RunYear and note in the flow description that Conductor stores one value per task, so a 2025 task and a 2026 task of the same flow can coexist.</li>
+<li><strong>Promote Dev → Prod.</strong> Publish <code>Meridian-L3-M02-sales</code> a second time into project <strong>Prod</strong> with the same name; on the Prod flow set the InputFolder parameter to the production path (or re-embed the files) and move the schedule to the Prod copy. Open <strong>⋯ → Revision History</strong> on the Dev flow. — <em>Answer:</em> two flows with the same name in two projects is normal and intended; permissions on Prod should allow only the platform team to publish (Project → Permissions → lock to project). Revision History lists one entry per publish and offers <strong>Restore</strong>; the Dev copy keeps its history after you publish Prod.</li>
+<li><strong>Yesterday's failures in one script.</strong> Using tableauserverclient, list flow runs: after signing in as in <code>publish_datasource.py</code>, call <code>runs, _ = server.flow_runs.get()</code> and print <code>run.flow_id, run.status, run.started_at, run.completed_at</code> for each; filter <code>status != "Success"</code>. — <em>Answer:</em> after Part F2 on Conductor you see one <code>Failed</code> run for <code>Meridian-L3-M02</code> with the missing-field text; on a site where everything succeeded the list is empty. Extend it with the row-count check from the lecture (compare <code>completed_at</code> dates to trading days) and schedule it with your OS scheduler.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input step turns red after inserting <code>&lt;InputFolder&gt;</code></td>
+<td>Missing <code>\</code> (or <code>/</code>) between the parameter and the file name, or a trailing slash in the parameter value</td>
+<td>Path must read <code>&lt;InputFolder&gt;\sales_all.csv</code>; parameter value has no trailing slash</td>
+</tr>
+<tr>
+<td>Run Flow does not prompt for RunYear</td>
+<td><strong>Require selection at run time</strong> unticked, or an older release without the option</td>
+<td>Tick it in the parameter's edit dialog; otherwise set Current value before each run</td>
+</tr>
+<tr>
+<td>Second incremental run writes 169,502 rows, not 0</td>
+<td>Output write option still <strong>Create table</strong>, or the output was deleted/moved</td>
+<td>Set <strong>Append to table</strong>; keep <code>sales_clean.hyper</code> where the output points</td>
+</tr>
+<tr>
+<td>Incremental run after the drop-in writes 0 rows</td>
+<td>Input not refreshed (59 files not seen), or the new file's dates are not later than 2026-10-31</td>
+<td>Right-click input → <strong>Refresh</strong>; check <code>OrderDate</code> values in the file</td>
+</tr>
+<tr>
+<td>Script step error before any run: schema or type mismatch</td>
+<td><code>get_output_schema()</code> columns differ from what <code>rfm_score</code> returns, or step 31 field names differ from <code>CustomerID, LastOrderDate, Orders, Revenue</code></td>
+<td>Run <code>python3 -I snippets/rfm_score.py</code> (it asserts the contract); fix the renames in <em>Name RFM Fields</em></td>
+</tr>
+<tr>
+<td>Script step: connection refused / cannot reach TabPy</td>
+<td><code>tabpy</code> not running, or Prep connected to a different port</td>
+<td>Keep the <code>tabpy</code> terminal open; <strong>Help → Settings and Performance → Manage Analytics Extension Connection</strong> → localhost 9004</td>
+</tr>
+<tr>
+<td>Published flow with the script step fails on Cloud</td>
+<td>Site has no Analytics Extension configured, or it cannot reach your TabPy</td>
+<td>Use the Part D fallback (run from Prep Builder); ask the admin about <strong>Settings → Extensions → Analytics Extensions</strong></td>
+</tr>
+<tr>
+<td><code>build_hyper.py</code> real run: <code>ModuleNotFoundError: pantab</code></td>
+<td>Not installed in the Python you ran</td>
+<td><code>pip install pantab</code> in that environment; dry-run needs only pandas</td>
+</tr>
+<tr>
+<td><code>publish_datasource.py</code>: 401 or "sign in failed"</td>
+<td>PAT expired (unused tokens expire after 15 days), wrong <code>--site</code>, or env vars not set</td>
+<td>Create a new token; <code>--site</code> is the content URL after <code>/site/</code>; <code>echo $TABLEAU_PAT_NAME</code></td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas and settings used in this lab, in order:</p>
+<pre class="highlight"><code class="language-text">// A1 — input paths (one per input step)
+&lt;InputFolder&gt;\sales_all.csv
+&lt;InputFolder&gt;\customers_regional\customers_west.csv   (and _central, _east)
+&lt;InputFolder&gt;\messy\products_export_raw.csv
+&lt;InputFolder&gt;\category_managers.csv
+
+// A2 — Add Month step filter (Filter Values → Calculation)
+YEAR([OrderDate]) = [RunYear]
+// A2 — CSV output name
+store_month_&lt;RunYear&gt;.csv
+
+// B1 — wildcard union: Search in &lt;InputFolder&gt;\sales_monthly, pattern
+sales_*.csv
+// B2 — Conform Sales check
+Null StoreID = IF ISNULL([StoreID]) THEN 1 ELSE 0 END
+// B3 — incremental refresh: input field OrderDate → output Out sales_clean,
+//      output field OrderDate; output write option Append to table
+
+// C1 — aggregate Customer RFM Input: Grouped = CustomerID;
+//      Aggregated = MAX(OrderDate) → LastOrderDate, COUNTD(OrderID) → Orders,
+//      SUM(LineTotal) → Revenue
+// C3 — script step: TabPy, file snippets/rfm_score.py, function rfm_score
+//      (schema: get_output_schema in the same file)
+// C4 — Customers RFM Out
+RFM Segment Final = IFNULL([RFM Segment], "Never purchased")
+
+// D1 — outputs: Publish as data source, project Prod
+//      Meridian Customers (RFM): Replace data
+//      Meridian Sales (Clean):   Append to table (+ incremental on OrderDate)</code></pre>
+<pre class="highlight"><code class="language-python"># C — the contract Prep checks before running (from snippets/rfm_score.py)
+def get_output_schema():
+    return pd.DataFrame({
+        "CustomerID": prep_string(), "Recency": prep_int(),
+        "Frequency": prep_int(),     "Monetary": prep_decimal(),
+        "R": prep_int(), "F": prep_int(), "M": prep_int(),
+        "RFM Score": prep_string(),  "RFM Segment": prep_string(),
+        "Scored As Of": prep_string()})</code></pre>
+<pre class="highlight"><code class="language-bash"># E — commands
+python3 -I snippets/build_hyper.py --csv shared-data/data/L3-enterprise/web_sessions.csv --out web_sessions.hyper [--dry-run]
+python3 -I snippets/publish_datasource.py --server &lt;url&gt; --site &lt;content-url&gt; --project Dev \
+    --name "Meridian Web Sessions" --file web_sessions.hyper --refresh [--dry-run]</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>2025: 475 rows · $11,815,659.61 · 25,485 orders; 2026: 400 rows · $10,757,140.20 · 21,946 orders</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>169,502 rows from 58 files</td>
+</tr>
+<tr>
+<td>B</td>
+<td>runs: 169,502 → 0 → 40; <code>sales_clean</code> 169,542 rows; MAX(OrderDate) 2026-11-18; $50,626,243.10; 23 new orders SO-208801…SO-208823</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>22,726 customers; $50,613,219.96; MAX(LastOrderDate) 2026-10-31</td>
+</tr>
+<tr>
+<td>C</td>
+<td>24,000 rows; Loyal 5,687 · Lost 3,573 · Recent 3,493 · Champions 3,404 · Big Spenders 2,644 · Needs Attention 2,026 · At Risk 1,899 · Never purchased 1,274; bands 4,545 ×4 + 4,546; 775 × "555", 1,099 × "111"</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Prod: Meridian Customers (RFM) 24,000 rows; Meridian Sales (Clean) 169,542 rows; ≥1 successful run; linked task (Data Management)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>300,000 rows; Mobile 174,078 · Desktop 105,078 · Tablet 20,844; Dev: Meridian Web Sessions</td>
+</tr>
+<tr>
+<td>F</td>
+<td>F1: 40 null StoreID → 0 after merge + full refresh; 169,582 rows; $50,639,266.24. F2: join error badge, failed run; 343 rows / 0 null managers after the fix</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>400 rows · $10,757,140.20</td>
+</tr>
+<tr>
+<td>Stretch 3</td>
+<td>one Failed run for Meridian-L3-M02 after F2 (if run on Conductor)</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-01-enterprise-data-architecture/index.html">← L3 · 01 Enterprise data architecture</a><a class="pn next" href="../module-03-dashboard-design-systems/index.html">L3 · 03 Advanced dashboard design and design systems →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

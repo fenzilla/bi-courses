@@ -1,0 +1,51 @@
+-- Module 11 formulas, in lab order. Field names assume the Meridian Sales data
+-- source from Modules 1-10 (fields renamed with spaces: Line Total, Store ID...).
+-- Fields from security_region_access.csv are renamed in Part B to
+-- [Email] and [Entitled Region] (the CSV's Region column) so they do not clash
+-- with Stores [Region].
+
+-- Part B, step B2: join calculation used on BOTH sides of the physical join
+-- (Stores  x  security_region_access) to create a cross join (40 x 7 = 280 rows)
+1
+
+-- Part B, step B4: the row-level security calculation (Boolean)
+-- Add as a Data Source Filter: Data Source page -> Filters -> Add -> RLS Filter -> True
+RLS Filter =
+[Email] = USERNAME()
+AND (
+    [Entitled Region] = [Region]
+    OR [Entitled Region] = "All"
+)
+
+-- Part B, optional sheet title (display only, never for security)
+Signed in as = USERFULLNAME()
+
+-- Part B, group-based alternative (needs site groups named Meridian West, ... )
+RLS Filter (groups) =
+(ISMEMBEROF("Meridian West")     AND [Region] = "West")
+OR (ISMEMBEROF("Meridian Mountain") AND [Region] = "Mountain")
+OR (ISMEMBEROF("Meridian Central")  AND [Region] = "Central")
+OR (ISMEMBEROF("Meridian East")     AND [Region] = "East")
+OR (ISMEMBEROF("Meridian Online")   AND [Region] = "Online")
+OR  ISMEMBEROF("Meridian Executives")
+
+-- Part B, fallback if a Sales-only sheet is NOT filtered by the data source filter:
+-- move the entitlement join into the Sales logical table (physical layer):
+--   Sales  INNER JOIN  stores  ON [Store ID] = [StoreID (stores)]
+--          INNER JOIN  security_region_access  ON  1 = 1   (join calculation)
+-- then recreate RLS Filter with the fields from that table and re-add it as a
+-- data source filter.
+
+-- Part F (Desktop / Tableau Public): simulate a signed-in user with a parameter
+-- Parameter "Simulate User": String, List, values = the 7 emails in
+-- security_region_access.csv, current value catherine.king@meridianoutfitters.example
+RLS Filter (simulated) =
+[Email] = [Simulate User]
+AND (
+    [Entitled Region] = [Region]
+    OR [Entitled Region] = "All"
+)
+-- Put RLS Filter (simulated) on the Filters shelf = True and show the parameter.
+
+-- Part F, label
+Viewing as = [Simulate User]

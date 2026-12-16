@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: DAX IV — iterators and variables · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li class="current"><a href="index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 05</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-05-iterators-variables-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-05-knowledge-check-dax-iv-iterators-and-variables">Module 05 knowledge check: DAX IV — iterators and variables</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[PL-300]</strong> are written in the style of that certification exam (objective: <em>Model the data → Create model calculations by using DAX</em>; <em>Optimize model performance</em>).</p>
+<ol>
+<li>
+<p>Which statement correctly describes how <code>SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )</code> is evaluated?</p>
+<ul>
+<li>A. It multiplies the sum of Quantity by the sum of UnitPrice</li>
+<li>B. It evaluates the expression once per visible row of Sales in a row context, then sums the results</li>
+<li>C. It creates a hidden calculated column at refresh time and sums it</li>
+<li>D. It evaluates the expression once in the filter context and returns that value</li>
+</ul>
+</li>
+<li>
+<p>True or false: <code>SUM ( Sales[LineTotal] )</code> and <code>SUMX ( Sales, Sales[LineTotal] )</code> return the same value in every filter context.</p>
+</li>
+<li>
+<p>In <code>AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] )</code>, what makes <code>[Total Revenue]</code> return the revenue of just the current order?</p>
+<ul>
+<li>A. AVERAGEX filters the Sales table before each row</li>
+<li>B. VALUES creates a relationship between OrderID and LineTotal</li>
+<li>C. The measure's implicit CALCULATE performs context transition, turning the current OrderID into a filter</li>
+<li>D. AVERAGEX always evaluates its expression at the order grain</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You need a measure that returns the number of orders whose total revenue exceeds $1,000, respecting all slicers on the page. Which formula should you use?</p>
+<ul>
+<li>A. <code>COUNTROWS ( FILTER ( Sales, Sales[LineTotal] &gt; 1000 ) )</code></li>
+<li>B. <code>CALCULATE ( [Order Count], Sales[LineTotal] &gt; 1000 )</code></li>
+<li>C. <code>COUNTROWS ( FILTER ( VALUES ( Sales[OrderID] ), [Total Revenue] &gt; 1000 ) )</code></li>
+<li>D. <code>COUNTX ( Sales, IF ( Sales[LineTotal] &gt; 1000, Sales[OrderID] ) )</code></li>
+</ul>
+</li>
+<li>
+<p>True or false: A variable declared with VAR at the top of a measure is re-evaluated every time it is referenced, so its value can change inside a later CALCULATE.</p>
+</li>
+<li>
+<p>A measure is written as follows and placed on a card with no filters. What does it display?</p>
+<pre class="highlight"><code class="language-dax">Revenue 2025 (test) =
+VAR Rev = [Total Revenue]
+RETURN
+    CALCULATE ( Rev, Dates[Year] = 2025 )</code></pre>
+<ul>
+<li>A. $11,815,659.61, the 2025 revenue</li>
+<li>B. $50,613,219.96, the grand total</li>
+<li>C. BLANK, because Rev is out of scope inside CALCULATE</li>
+<li>D. An error, because CALCULATE cannot take a variable as its first argument</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> A report shows <code>Weighted Avg Discount</code> by Store. For the Online store it displays 7.32% while <code>AVERAGE ( Sales[Discount] )</code> displays 7.31%; by Year the two differ by up to 0.1 points. Lena asks what the weighted version means. Which explanation is correct?</p>
+<ul>
+<li>A. It is the same as the simple average but rounded differently</li>
+<li>B. It weights each line's discount by the gross dollars of that line, so large lines count more than small ones</li>
+<li>C. It averages the discount per order instead of per line</li>
+<li>D. It excludes lines with a zero discount</li>
+</ul>
+</li>
+<li>
+<p>Which function returns the first non-blank value from its arguments, making it the cleanest way to substitute a default?</p>
+<ul>
+<li>A. IFERROR</li>
+<li>B. ISBLANK</li>
+<li>C. COALESCE</li>
+<li>D. DIVIDE</li>
+</ul>
+</li>
+<li>
+<p>True or false: <code>AVERAGEX ( VALUES ( Products[ProductID] ), [Total Revenue] )</code> filtered to a store that sold 308 of 343 products divides by 343.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> A measure <code>SUMX ( Sales, IF ( Sales[Discount] &gt; 0, Sales[LineTotal], 0 ) )</code> is slow on a 60-million-row Sales table. You must return the same result faster. What should you do?</p>
+<ul>
+<li>A. Replace it with <code>CALCULATE ( SUM ( Sales[LineTotal] ), Sales[Discount] &gt; 0 )</code></li>
+<li>B. Wrap the SUMX in IFERROR</li>
+<li>C. Store the result in a VAR before the SUMX</li>
+<li>D. Replace SUMX with SUM and keep the IF</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You need a text value for a card that lists the three categories with the highest revenue in the current filter context, highest first, separated by commas. Which function must the formula use?</p>
+<ul>
+<li>A. CONCATENATE</li>
+<li>B. CONCATENATEX with TOPN and an ORDER BY argument</li>
+<li>C. RANKX with a text format string</li>
+<li>D. COMBINEVALUES</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Tomás asks for "average revenue per product in each category". A colleague proposes a calculated column on Products, <code>Product Revenue = CALCULATE ( [Total Revenue] )</code>, and a measure <code>AVERAGE ( Products[Product Revenue] )</code>. You propose <code>AVERAGEX ( VALUES ( Products[ProductID] ), [Total Revenue] )</code>. Explain which to choose and why, in 2–3 sentences, including how each behaves when a Year slicer is applied.</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>An iterator evaluates its expression for each row of the (already filtered) table in a row context, then aggregates; nothing is stored.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>True</td>
+<td>SUM ( column ) is internally rewritten as SUMX over the column's table; the two are identical.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>C</td>
+<td>Measures carry an implicit CALCULATE; in a row context that triggers context transition, so the current row's values become filters.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>C</td>
+<td>The question is at order grain, so iterate VALUES ( OrderID ) and let the measure transition into each order; A, B and D test individual lines.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>False</td>
+<td>A VAR is evaluated once, in the context where it is declared, and is then a constant for the rest of the block.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>B</td>
+<td>Rev was snapshotted in the unfiltered context before CALCULATE ran, so CALCULATE receives a constant; the Year filter changes nothing.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>B</td>
+<td>Weighted Avg Discount = SUMX ( Discount × Qty × Price ) ÷ SUM ( Qty × Price ); each line's discount is weighted by its gross value.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>C</td>
+<td>COALESCE walks its arguments and returns the first that is not blank; IFERROR handles errors, ISBLANK only tests, DIVIDE handles zero/blank denominators.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>False</td>
+<td>AVERAGEX ignores rows whose expression returns BLANK, so it divides by the 308 products with revenue (Meridian Portland: $787.42, not $707.07).</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A</td>
+<td>A boolean filter in CALCULATE is applied by the storage engine in one scan; the IF forces per-row formula-engine work. D is invalid (SUM takes a column, not an expression).</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B</td>
+<td>CONCATENATEX ( TOPN ( 3, VALUES ( Products[Category] ), [Total Revenue] ), Products[Category], ", ", [Total Revenue], DESC ) builds the sorted string.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>—</td>
+<td>Model answer: choose the AVERAGEX measure. The calculated column is computed once at refresh with no filter context, so its value is each product's all-time revenue and does not change when a Year slicer is applied; the AVERAGE of it is therefore wrong for any filtered view and costs storage. The AVERAGEX measure iterates the products visible in the current context, transitions into each one's revenue for the selected year, and skips products with no sales in that period, so it responds to every slicer.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-04-calculate/index.html">← L2 · 04 DAX III — CALCULATE and filter modifiers</a><a class="pn next" href="../module-06-time-intelligence/index.html">L2 · 06 DAX V — time intelligence →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

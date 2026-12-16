@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Getting data · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li class="current"><a href="index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 02</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-02-get-data-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-02-sam-hands-over-the-raw-extracts">Lab 02: Sam hands over the raw extracts</h1>
+<p><strong>Course:</strong> Power BI · Level 1 · Module 02<br />
+<strong>Time:</strong> 75 minutes<br />
+<strong>Stakeholder request:</strong> Sam Kowalczyk, IT / Data Platform lead, asks: "Stop building on that one-off <code>sales_all.csv</code>. Here are the real extracts: the four reference files, the workbook some teams still keep, and the folder our point-of-sale system drops a sales file into every month. Build on those so a new month just works."<br />
+<strong>You will build:</strong> a <code>.pbix</code> whose model holds five tables (Products, Stores, Customers, Dates, Sales) loaded from the CSV extracts, with Sales combined from the 58 monthly files in <code>sales_monthly/</code>, and the Module 1 card and column chart pointing at the new Sales table.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M01.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M02.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed, all in <code>shared-data/data/L1-core/</code>:<ul>
+<li><code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code></li>
+<li><code>meridian_core.xlsx</code></li>
+<li>the folder <code>sales_monthly/</code> (58 files, <code>sales_2022-01.csv</code> … <code>sales_2026-10.csv</code>)</li>
+<li>Stretch goal only: <code>shared-data/database/meridian.db</code></li>
+</ul>
+</li>
+<li>Copy the whole <code>L1-core</code> folder somewhere stable on your machine (for example <code>C:\Meridian\L1-core</code>). The Folder connector stores the full path, so do not move it afterwards.</li>
+<li>Concepts from the lecture this lab exercises, in order:<ul>
+<li>Text/CSV dialog: file origin, delimiter, data type detection (the "The Text/CSV dialog: three decisions" and "What type detection guesses for Meridian columns" slides)</li>
+<li>Transform data vs Load; renaming the query before Close &amp; Apply (the "Demo: connecting to products.csv" and "Load vs Transform data" slides)</li>
+<li>Excel sheets in the Navigator; CSV vs Excel (the "Excel: sheets, tables and named ranges", "CSV or Excel?" and "Reading the Navigator" slides)</li>
+<li>Folder connector → Combine &amp; Transform Data; helper queries; <code>Source.Name</code> (the "Combine files, step by step", "The helper queries Combine files generates" and "What the main query looks like in M" slides)</li>
+<li>Data source settings and Refresh (the "Data source settings, credentials and privacy levels" and "What happens when you click Refresh" slides)</li>
+<li>Stretch only: ODBC with SQLite (the "Databases via ODBC: SQLite as the example" slide)</li>
+</ul>
+</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>Open Power BI Desktop with a blank report and save it as <code>Meridian-L1-M01.pbix</code>. You do not need the Module 1 query; this lab deletes it anyway. In Part D, where the lab says to re-point the existing card and column chart, build them fresh instead (the steps tell you how). Everything else is identical.</p>
+<hr />
+<h2 id="part-a-the-four-dimension-files-via-textcsv-20-min">Part A: The four dimension files via Text/CSV (≈20 min)</h2>
+<p>A <em>dimension</em> is a reference table that describes things: products, stores, customers, dates. You load each from its own CSV, using the same routine four times.</p>
+<ol>
+<li>Open <code>Meridian-L1-M01.pbix</code>.</li>
+<li><strong>Home → Get data → Text/CSV</strong>. Browse to <code>products.csv</code> and click <strong>Open</strong>.</li>
+<li>Read the three drop-downs at the top of the dialog without changing them: <strong>File Origin</strong> should be <em>65001: Unicode (UTF-8)</em>, <strong>Delimiter</strong> should be <em>Comma</em>, <strong>Data Type Detection</strong> should be <em>Based on first 200 rows</em>.</li>
+<li>Look at the preview. You should see 13 columns beginning with ProductID, SKU, ProductName, and dates in the form 2020-07-01. If instead you see one wide column, the delimiter guess is wrong: set it to Comma.</li>
+<li>Click <strong>Transform Data</strong> (not Load). The Power Query editor opens.</li>
+<li>In the <strong>Query Settings</strong> pane on the right, the <strong>Name</strong> box reads <code>products</code>. Change it to <code>Products</code> and press Enter.</li>
+<li>In <strong>Applied Steps</strong> you should see <em>Source</em>, <em>Promoted Headers</em>, <em>Changed Type</em>. Click <em>Changed Type</em> and confirm in the column headers that <strong>LaunchDate</strong> shows a calendar icon (Date) and <strong>UnitCost</strong> shows the decimal icon (1.2).</li>
+<li>In the status bar at the bottom left, if the row count is missing or says "based on top 1000 rows", click that text and choose <strong>Column profiling based on entire data set</strong>. The bar should read <strong>343 rows</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Power Query editor with the Products query selected, Applied Steps showing Source / Promoted Headers / Changed Type, and the status bar reading 343 rows.</em></p>
+</blockquote>
+<ol start="9">
+<li>Without leaving the editor, add the next file: <strong>Home → New Source → Text/CSV</strong>, browse to <code>stores.csv</code>, <strong>Open</strong>, read the three drop-downs, click <strong>OK</strong>. (Inside the editor the button is OK rather than Transform Data, because you are already in the editor.)</li>
+<li>Rename the new query <code>Stores</code>. Check <strong>OpenDate</strong> is a Date and <strong>Latitude</strong> / <strong>Longitude</strong> are Decimal Numbers. Row count: <strong>40</strong>.</li>
+<li>Repeat for <code>customers.csv</code>: <strong>Home → New Source → Text/CSV</strong>, rename to <code>Customers</code>. Check <strong>BirthDate</strong> and <strong>JoinDate</strong> are Dates and <strong>MarketingOptIn</strong> is True/False (the checkbox icon). Row count: <strong>24,000</strong>.</li>
+<li>Repeat for <code>dates.csv</code>: rename to <code>Dates</code>. Check <strong>Date</strong> is a Date type, <strong>DateKey</strong> a Whole Number, <strong>IsWeekend</strong> True/False. Row count: <strong>1,826</strong>.</li>
+<li><strong>Home → Close &amp; Apply</strong>. Watch the load dialog; four new tables appear in the <strong>Data</strong> pane in Report view alongside the Module 1 query.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A:</strong> In <strong>Table view</strong> (the grid icon on the left), click each table and read the status bar: Products <strong>343 rows</strong>, Stores <strong>40 rows</strong>, Customers <strong>24,000 rows</strong>, Dates <strong>1,826 rows</strong>. All four query names in the Data pane are capitalised exactly: <code>Products</code>, <code>Stores</code>, <code>Customers</code>, <code>Dates</code>.</p>
+</blockquote>
+<h2 id="part-b-the-excel-workbook-and-why-we-dont-use-it-10-min">Part B: The Excel workbook, and why we don't use it (≈10 min)</h2>
+<p>Some Meridian teams maintain <code>meridian_core.xlsx</code> by hand. You will load one sheet, compare it with the CSV, and then remove it. The point is to see how an Excel sheet arrives differently from a CSV.</p>
+<ol start="14">
+<li><strong>Home → Get data → Excel workbook</strong>. Browse to <code>meridian_core.xlsx</code> and click <strong>Open</strong>.</li>
+<li>The <strong>Navigator</strong> lists five items with the worksheet icon: Products, Stores, Customers, Dates, Sales_2026. Tick <strong>Stores</strong> only. The right pane previews it.</li>
+<li>Click <strong>Transform Data</strong>.</li>
+<li>In the editor, look at the Applied Steps for the new query: <em>Source</em>, <em>Navigation</em>, <em>Promoted Headers</em>, <em>Changed Type</em>. The <em>Navigation</em> step is the one that picked the sheet; a CSV has no such step.</li>
+<li>Rename the query <code>StoresExcel</code>.</li>
+<li>Count the columns: <strong>13</strong>. Compare with the <code>Stores</code> query, which has <strong>12</strong>. The extra column is <strong>ManagerEmployeeID</strong>, which the workbook owners added and the system extract does not carry. Both have <strong>40 rows</strong>.</li>
+<li>In the Queries pane, right-click <strong>StoresExcel → Delete</strong>. Confirm. We standardise on the CSV extracts for Level 1; the Excel workbook is a second, hand-maintained copy that could drift from the system.</li>
+<li><strong>Home → Close &amp; Apply</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B:</strong> The Data pane shows Products, Stores, Customers, Dates and your Module 1 sales query, and nothing called StoresExcel or Stores (2). You can state the one column difference between the sheet and the CSV: <code>ManagerEmployeeID</code>.</p>
+</blockquote>
+<h2 id="part-c-sales-from-the-folder-of-monthly-files-25-min">Part C: Sales from the folder of monthly files (≈25 min)</h2>
+<ol start="22">
+<li><strong>Home → Get data → More…</strong>, type <code>folder</code> in the search box, select <strong>Folder</strong>, click <strong>Connect</strong>.</li>
+<li>Click <strong>Browse…</strong>, select the <code>sales_monthly</code> folder (the folder itself, not a file inside it), click <strong>OK</strong>, then <strong>OK</strong> again.</li>
+<li>A dialog lists the files in the folder. Scroll: there should be <strong>58</strong> rows, <code>sales_2022-01.csv</code> through <code>sales_2026-10.csv</code>, each with Extension <code>.csv</code>. If you see other files (for example a stray <code>.xlsx</code> or <code>desktop.ini</code>), stop and remove them from the folder before continuing.</li>
+<li>Click the arrow on the <strong>Combine</strong> button and choose <strong>Combine &amp; Transform Data</strong>.</li>
+<li>The <strong>Combine Files</strong> dialog opens. It shows a sample file (<strong>First file</strong>, <code>sales_2022-01.csv</code>) and the familiar three drop-downs: File Origin <em>65001</em>, Delimiter <em>Comma</em>, Data Type Detection <em>Based on first 200 rows</em>. Check the preview shows 13 columns starting with OrderID, OrderLineID, OrderDate. Click <strong>OK</strong>.</li>
+<li>The Power Query editor opens. In the Queries pane on the left you now see a group <strong>Transform File from sales_monthly</strong> containing a sub-folder <strong>Helper Queries</strong> with four items: <strong>Parameter1 (Sample File Parameter1)</strong>, <strong>Sample File</strong>, <strong>Transform File</strong>, <strong>Transform Sample File</strong>. These are the generated recipe. Do not delete or rename them.</li>
+<li>Select the main query, named <code>sales_monthly</code>. Rename it <code>Sales</code> in the Query Settings pane.</li>
+<li>Read its Applied Steps: <em>Source</em>, <em>Filtered Hidden Files1</em>, <em>Invoke Custom Function1</em>, <em>Renamed Columns1</em>, <em>Removed Other Columns1</em>, <em>Expanded Table Column1</em>, <em>Changed Type</em>. Click the last step.</li>
+<li>Scroll the columns. The first column is <strong>Source.Name</strong> (the file each row came from), followed by the 13 sales columns. Confirm <strong>OrderDate</strong> and <strong>ShipDate</strong> are Dates, <strong>Quantity</strong> a Whole Number, <strong>UnitPrice</strong>, <strong>Discount</strong>, <strong>LineTotal</strong>, <strong>LineCost</strong> Decimal Numbers, and <strong>ProductID</strong> a Whole Number.</li>
+<li>Click <strong>Home → Close &amp; Apply</strong>. The load dialog processes all 58 files; this takes a few seconds.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Queries pane showing the "Transform File from sales_monthly" group with its four helper queries, and the Sales query selected with Source.Name as the first column.</em></p>
+</blockquote>
+<ol start="32">
+<li>Switch to <strong>Table view</strong>, select the <strong>Sales</strong> table. The status bar reads <strong>169,502 rows</strong>.</li>
+<li>Click the <strong>Source.Name</strong> column header. The status bar now also reports the number of distinct values for the selected column: <strong>58</strong>.</li>
+<li>Alternative check (also useful later): in <strong>Report view</strong>, add a <strong>Card</strong> visual and drag <strong>Sales → Source.Name</strong> into its field well. Click the field's drop-down arrow and choose <strong>Count (Distinct)</strong>. The card reads <strong>58</strong>. Delete the card afterwards or keep it on a scratch page.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> Sales has <strong>169,502 rows</strong> (identical to <code>sales_all.csv</code> from Module 1, because the 58 monthly files are the same data split by month) and <strong>58 distinct Source.Name values</strong>. If the row count is higher, a file was read twice or an extra file is in the folder (step 24). If lower, open the Power Query editor and look for an Error in the Transform File column.</p>
+</blockquote>
+<h2 id="part-d-retire-the-module-1-query-and-re-point-the-visuals-15-min">Part D: Retire the Module 1 query and re-point the visuals (≈15 min)</h2>
+<ol start="35">
+<li><strong>Home → Transform data</strong> to open the editor. In the Queries pane, right-click the Module 1 query, which is named <code>sales_all</code> (Power BI named it after the file in Lab 1) → <strong>Delete</strong>. Power BI warns that the table is used in the report; confirm.</li>
+<li><strong>Home → Close &amp; Apply</strong>.</li>
+<li>Back in Report view, the Module 1 card and column chart show errors or empty field wells, because their table no longer exists. For each visual:<ul>
+<li>Select the card. In the <strong>Visualizations → Build visual</strong> pane, remove the broken field (hover → X) and drag <strong>Sales → LineTotal</strong> into the field well. The default aggregation is Sum. The card reads <strong>$50,613,219.96</strong>. (If it shows 50.61M, that is the same number in compact format.)</li>
+<li>Select the column chart. Remove the broken fields. Drag <strong>Sales → OrderDate</strong> to the <strong>X-axis</strong> and <strong>Sales → LineTotal</strong> to the <strong>Y-axis</strong>. If the X-axis shows a date hierarchy, click the drop-down on the OrderDate field and choose <strong>OrderDate</strong> rather than Date Hierarchy, then right-click the axis field and choose <strong>Year</strong>, or simply drill the hierarchy to Year level with the hierarchy buttons; either way you want one column per year.</li>
+<li>If you are rejoining without the Module 1 file, build the card and the column chart fresh with the same fields.</li>
+</ul>
+</li>
+<li>Hover the 2025 column: the tooltip reads <strong>$11,815,659.61</strong> (shown as 11,815,659.61 or 11.82M depending on format).</li>
+<li>Optional tidy-up: <strong>Home → Transform data (arrow) → Data source settings</strong>. Note that the file lists each CSV path and the folder path separately, and that the Excel workbook is gone. Close.</li>
+<li><strong>Home → Refresh</strong>. Watch the dialog refresh every table; it should finish without error. This is what will pick up <code>sales_2026-11.csv</code> when Sam's system produces it.</li>
+<li><strong>File → Save As</strong> → <code>Meridian-L1-M02.pbix</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> The Data pane shows exactly five tables: <strong>Products, Stores, Customers, Dates, Sales</strong>. The card reads <strong>$50,613,219.96</strong> (Sum of LineTotal, no filters). The 2025 column reads <strong>$11,815,659.61</strong>. Refresh completes with no errors.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L1-M02.pbix</code>.</li>
+<li>What you built:<ul>
+<li>Four dimension tables from CSV extracts, each inspected and renamed before loading.</li>
+<li>A Sales table combined from 58 monthly files with the Folder connector, verified against the Module 1 single-file total.</li>
+<li>A model with no dependency on the one-off <code>sales_all.csv</code>, ready to pick up new months on Refresh.</li>
+</ul>
+</li>
+<li>What's next: Module 3 opens this file and expects queries named Products, Stores, Customers, Dates and Sales. You will replace Products with a cleaned version of a messy ERP export inside the Power Query editor.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li>
+<p><strong>Connect to the SQLite database via ODBC.</strong> Install the 64-bit <strong>SQLite ODBC Driver</strong> by Christian Werner (sqliteodbc). Then <strong>Home → Get data → More… → Other → ODBC → Connect</strong>. Leave <strong>Data source name (DSN)</strong> as <em>(None)</em>, expand <strong>Advanced options</strong>, and paste this connection string, adjusting the path:</p>
+<pre class="highlight"><code class="language-text">Driver={SQLite3 ODBC Driver};Database=C:\Meridian\database\meridian.db;</code></pre>
+<p>Click <strong>OK</strong>. On the credentials prompt choose <strong>Default or Custom</strong>, leave both boxes blank, click <strong>Connect</strong>. In the Navigator, tick <strong>Stores</strong> and click <strong>Transform Data</strong>; rename the query <code>StoresDB</code>, then disable its load (right-click → untick <strong>Enable load</strong>) so it does not enter the model.<br />
+<em>Answer:</em> StoresDB shows <strong>40 rows</strong> and the same 12 columns as the CSV plus <strong>ManagerEmployeeID</strong> (13 columns), matching the Excel sheet. If you get "Data source name not found and no default driver specified", the driver name inside the braces does not match what is installed: open Windows <strong>ODBC Data Sources (64-bit)</strong> → <strong>Drivers</strong> tab and copy the exact name (it is usually <code>SQLite3 ODBC Driver</code>).</p>
+</li>
+<li>
+<p><strong>Prove the folder is self-updating.</strong> Create a copy of <code>sales_2026-10.csv</code> in another folder, then temporarily move it into <code>sales_monthly/</code> and click <strong>Home → Refresh</strong>. Check the Sales row count and the card, then move the file back out and refresh again.<br />
+<em>Answer:</em> With the duplicate present, Sales has <strong>172,703 rows</strong> (169,502 + the 3,201 lines in <code>sales_2026-10.csv</code>), Source.Name has <strong>59</strong> distinct values, and the card rises to <strong>$51,399,618.44</strong> (an extra $786,398.48, October 2026 counted twice). After moving the copy out and refreshing, the count returns to <strong>169,502</strong> and the card to <strong>$50,613,219.96</strong>. The lesson: the folder is read in full on every refresh, so folder hygiene matters.</p>
+</li>
+<li>
+<p><strong>Find the file behind a number.</strong> Add a <strong>Table</strong> visual with <strong>Source.Name</strong> and <strong>LineTotal</strong>. Sort by LineTotal descending.<br />
+<em>Answer:</em> The top file is <code>sales_2025-07.csv</code> at <strong>$1,590,105.83</strong> (July 2025, the busiest month in REFERENCE_NUMBERS); <code>sales_2024-07.csv</code> shows <strong>$1,313,512.59</strong>. This is why <code>Source.Name</code> is worth keeping.</p>
+</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text/CSV preview shows one wide column</td>
+<td>Delimiter guessed wrong</td>
+<td>Set <strong>Delimiter</strong> to Comma in the dialog</td>
+</tr>
+<tr>
+<td>Table loaded but the Data pane shows a name like <code>sales_monthly</code> or <code>products</code></td>
+<td>Query not renamed before Close &amp; Apply</td>
+<td><strong>Home → Transform data</strong>, rename in Query Settings, <strong>Close &amp; Apply</strong></td>
+</tr>
+<tr>
+<td>New queries do not appear after editing</td>
+<td>You clicked Close instead of Close &amp; Apply</td>
+<td>Reopen the editor and click <strong>Home → Close &amp; Apply</strong></td>
+</tr>
+<tr>
+<td>Sales row count is not 169,502</td>
+<td>Extra or duplicated file in the folder, or a file failed to read</td>
+<td>Check the folder has exactly 58 <code>.csv</code> files; in the editor, look for Error values in the Sales query and click one to read the message</td>
+</tr>
+<tr>
+<td>Combine Files dialog shows wrong columns</td>
+<td>Sample file is not a sales file</td>
+<td>Choose a different sample from the drop-down, or clean the folder</td>
+</tr>
+<tr>
+<td>"Could not find file" or "The folder path doesn't exist" on Refresh</td>
+<td>Folder moved after connecting</td>
+<td><strong>Home → Transform data (arrow) → Data source settings → Change Source…</strong> and browse to the new location</td>
+</tr>
+<tr>
+<td>Card shows a blank or an error after deleting the old query</td>
+<td>Visual still references the deleted table</td>
+<td>Remove the broken field from the field well and drag <code>Sales[LineTotal]</code> in</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>No DAX or M was written in this lab. The only code is the optional ODBC connection string:</p>
+<pre class="highlight"><code class="language-text">Driver={SQLite3 ODBC Driver};Database=C:\Meridian\database\meridian.db;</code></pre>
+<p>Query names expected at the end: <code>Products</code>, <code>Stores</code>, <code>Customers</code>, <code>Dates</code>, <code>Sales</code> (plus the four helper queries in the <em>Transform File from sales_monthly</em> group, which do not load).</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: Products / Stores / Customers / Dates rows</td>
+<td>343 / 40 / 24,000 / 1,826</td>
+</tr>
+<tr>
+<td>B: Columns in Excel Stores sheet vs stores.csv</td>
+<td>13 vs 12; extra column <code>ManagerEmployeeID</code></td>
+</tr>
+<tr>
+<td>C: Sales rows</td>
+<td>169,502</td>
+</tr>
+<tr>
+<td>C: Distinct Source.Name</td>
+<td>58</td>
+</tr>
+<tr>
+<td>D: Card, Sum of LineTotal</td>
+<td>$50,613,219.96</td>
+</tr>
+<tr>
+<td>D: 2025 column</td>
+<td>$11,815,659.61</td>
+</tr>
+<tr>
+<td>Stretch 1: StoresDB rows / columns</td>
+<td>40 / 13</td>
+</tr>
+<tr>
+<td>Stretch 3: top file by LineTotal</td>
+<td>sales_2025-07.csv, $1,590,105.83</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-01-landscape/index.html">← L1 · 01 The BI landscape and the Power BI ecosystem</a><a class="pn next" href="../module-03-power-query-essentials/index.html">L1 · 03 Power Query essentials →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

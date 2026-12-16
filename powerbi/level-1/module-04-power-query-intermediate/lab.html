@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Power Query intermediate · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li class="current"><a href="index.html">04 · Power Query intermediate</a></li><li><a href="../module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 04</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-04-power-query-intermediate-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-04-one-customer-list-for-priya">Lab 04: One customer list for Priya</h1>
+<p><strong>Course:</strong> Power BI · Level 1 · Module 04<br />
+<strong>Time:</strong> 75–90 minutes (Parts A–D; the stretch goals are extra)<br />
+<strong>Stakeholder request:</strong> Priya Natarajan, Head of E-commerce, asks: "Marketing has three regional customer extracts in three different layouts. I need one clean list of every customer, with a proper join date and loyalty tier, before the holiday e-mail campaign."<br />
+<strong>You will build:</strong> a <code>DataFolder</code> parameter, three staging queries that conform the regional files to one schema, a 24,000-row <code>Customers</code> table made by appending them, a <code>Manager</code> column on <code>Products</code> via a merge, and a Group By summary that reveals Meridian's three newest stores.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M03.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M04.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed (all under <code>shared-data/data/L1-core/</code>):<ul>
+<li><code>customers_regional/customers_west.csv</code>, <code>customers_central.csv</code>, <code>customers_east.csv</code></li>
+<li><code>messy/products_export_raw.csv</code> (the source of your Products query since Module 3), <code>stores.csv</code>, <code>sales_monthly/</code> (already loaded)</li>
+<li><code>messy/sales_2024-07_legacy_format.csv</code> (stretch goal only)</li>
+</ul>
+</li>
+<li>Concepts from the lecture this lab exercises, in the same order: parameters (the "Parameters: one place to change the folder path" and "Before and after: the Source step with a parameter" slides), Append vs Merge and conforming a schema (the "Append vs Merge" and "The Meridian append" slides), conditional and custom columns, <code>Date.FromText</code>, splitting names (the "Conditional columns", "Custom columns", "Parsing text dates" and "Splitting \"Last, First\"" slides), Enable load and groups (the "Reference vs Duplicate", "Three housekeeping tools" and "A tidy query architecture for Meridian" slides), merge and expand with join kinds (the "The six join kinds", "Join kinds on Meridian data" and "Merge, then expand" slides), Reference and Group By (the "Group By" and "Sales lines by store" slides), Combine Files and the odd file (the "How Combine Files works, and where it breaks" and "The odd file" slides, stretch).</li>
+<li>Power BI Desktop runs on Windows, so paths in this lab use backslashes. Replace <code>C:\Users\&lt;you&gt;\Documents\bi-courses</code> with wherever your copy of the repository lives.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>Open a new Power BI Desktop file and load, with <strong>Home → Get data → Text/CSV</strong>, then <strong>Load</strong>: <code>products.csv</code> (343 rows), <code>stores.csv</code> (40 rows), <code>customers.csv</code> (24,000 rows), <code>dates.csv</code> (1,826 rows). Then <strong>Home → Get data → More… → Folder</strong>, browse to <code>sales_monthly</code>, <strong>Combine → Combine &amp; Transform Data</strong>, accept the defaults, rename the query <code>Sales</code> (169,502 rows) and <strong>Close &amp; Apply</strong>. You will not have the cleaned Products or StoreBudget2026 from Module 3; that does not affect this lab, except that your Products Source step names <code>\products.csv</code> instead of <code>\messy\products_export_raw.csv</code> in Part A. Save as <code>Meridian-L1-M03.pbix</code> and continue.</p>
+<hr />
+<h2 id="part-a-the-datafolder-parameter-10-min">Part A: The DataFolder parameter (≈10 min)</h2>
+<p>A parameter is a named value that queries can refer to. You will store the path to your <code>L1-core</code> folder once and point queries at it, so the file survives being moved or handed to a colleague.</p>
+<ol>
+<li>Open <code>Meridian-L1-M03.pbix</code>. <strong>Home → Transform data</strong> to open the Power Query editor.</li>
+<li><strong>Home → Manage Parameters → New Parameter</strong>.</li>
+<li>In the dialog set <strong>Name</strong> = <code>DataFolder</code>, tick <strong>Required</strong>, <strong>Type</strong> = <code>Text</code>, <strong>Suggested Values</strong> = <code>Any value</code>.</li>
+<li><strong>Current Value</strong> = the full path to your <code>L1-core</code> folder with <strong>no trailing backslash</strong>, for example <code>C:\Users\&lt;you&gt;\Documents\bi-courses\shared-data\data\L1-core</code>. Click <strong>OK</strong>. The parameter appears in the Queries pane with a small parameter icon.</li>
+<li>In the Queries pane select <strong>Products</strong>. In <strong>Applied Steps</strong> click <strong>Source</strong>.</li>
+<li>
+<p>Look at the formula bar (if hidden: <strong>View → Formula Bar</strong>). You see something like:</p>
+<pre class="highlight"><code class="language-m">= Csv.Document(File.Contents("C:\Users\&lt;you&gt;\Documents\bi-courses\shared-data\data\L1-core\messy\products_export_raw.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.None])</code></pre>
+<p>The file is <code>messy\products_export_raw.csv</code>, because Module 3 made the cleaned ERP export the model's <code>Products</code> query. (The Module 2 query from <code>products.csv</code> is still in the Queries pane as the load-disabled, italic <code>Products_Original</code>; leave it alone.) Change only the folder part of the path.</p>
+</li>
+<li>
+<p>Replace the quoted path inside <code>File.Contents(...)</code> so the step reads (keep your own options record after the comma exactly as it was):</p>
+<pre class="highlight"><code class="language-m">= Csv.Document(File.Contents(DataFolder &amp; "\messy\products_export_raw.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.None])</code></pre>
+<p>The <code>&amp;</code> joins two pieces of text. Press <strong>Enter</strong>. The preview should look exactly as before.</p>
+<p>Now do the same for the folder query. Select <strong>Sales</strong>, click its <strong>Source</strong> step, and replace the literal folder path so it reads:</p>
+<pre class="highlight"><code class="language-m">= Folder.Files(DataFolder &amp; "\sales_monthly")</code></pre>
+<p>The helper queries (<code>Sample File</code>, <code>Transform Sample File</code>, <code>Transform File</code>) need no change; they take the file content from the main query. Module 11 relies on this step when it re-points the model to SharePoint.</p>
+</li>
+<li>
+<p>Prove the parameter works: select <strong>DataFolder</strong>, change <strong>Current Value</strong> to a path that does not exist (add <code>_x</code> to the end), then select <strong>Products</strong>. The preview shows a <em>DataSource.Error: could not find file</em> message. Change the value back; the preview recovers.</p>
+</li>
+<li>Right-click <strong>DataFolder → Move To Group → New Group…</strong>, name it <code>Parameters</code>, <strong>OK</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Products query selected, Source step highlighted, and the formula bar showing <code>DataFolder &amp; "\messy\products_export_raw.csv"</code>.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> Products still shows <strong>343</strong> rows and Sales still <strong>169,502</strong> (the status bar at the bottom left; if it says "Column profiling based on top 1000 rows", click that text and choose <strong>Column profiling based on entire data set</strong>). Breaking and restoring the parameter path in step 8 proves every reference follows the parameter.</p>
+</blockquote>
+<h2 id="part-b-conform-and-append-the-three-regional-files-40-min">Part B: Conform and append the three regional files (≈40 min)</h2>
+<p>Append matches columns <strong>by name</strong>, so each file must end up with exactly these 12 columns, with these names and types:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CustomerID, FirstName, LastName, Email, Gender, City, State, LoyaltyTier, Segment</td>
+<td>Text</td>
+</tr>
+<tr>
+<td>BirthDate, JoinDate</td>
+<td>Date</td>
+</tr>
+<tr>
+<td>MarketingOptIn</td>
+<td>True/False</td>
+</tr>
+</tbody>
+</table>
+<p>The West file already has this layout and becomes the reference. Central and East must be made to match. Each of the three becomes a <em>staging query</em> with load disabled.</p>
+<h3 id="b1-west-the-reference-layout">B1. West (the reference layout)</h3>
+<ol start="10">
+<li><strong>Home → New Source → Text/CSV</strong>. Browse to <code>customers_regional\customers_west.csv</code>, <strong>Open</strong>, then <strong>OK</strong> in the preview dialog.</li>
+<li>In the Query Settings pane (right), rename the query to <code>Customers_West</code>.</li>
+<li>Power Query added a <strong>Changed Type</strong> step automatically. Check the types in the column headers: <code>BirthDate</code> and <code>JoinDate</code> should show the calendar icon (Date) and <code>MarketingOptIn</code> the True/False icon. If <code>MarketingOptIn</code> shows <strong>ABC</strong> (Text), select it and <strong>Home → Data Type → True/False</strong>.</li>
+<li>
+<p>Click the <strong>Source</strong> step and, as in Part A, replace the path:</p>
+<pre class="highlight"><code class="language-m">= Csv.Document(File.Contents(DataFolder &amp; "\customers_regional\customers_west.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None])</code></pre>
+</li>
+<li>
+<p>Right-click <strong>Customers_West</strong> in the Queries pane and <strong>untick Enable load</strong>. The name turns italic. This query exists only to feed the append.</p>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B1:</strong> <code>Customers_West</code> has <strong>10,465</strong> rows and <strong>12</strong> columns. (Switch profiling to the entire data set as in Checkpoint A to see the true row count.)</p>
+</blockquote>
+<h3 id="b2-central-combined-name-us-dates-renamed-headers-lowercase-tier-yn">B2. Central (combined name, US dates, renamed headers, lowercase tier, Y/N)</h3>
+<ol start="15">
+<li><strong>Home → New Source → Text/CSV</strong> → <code>customers_regional\customers_central.csv</code> → <strong>Open</strong> → <strong>OK</strong>. Rename the query <code>Customers_Central</code>. The headers are: <code>Cust ID, Full Name, E-mail, Joined, DOB, City, ST, Tier, Segment, Gender, Opt In</code>.</li>
+<li>In <strong>Applied Steps</strong>, right-click the automatic <strong>Changed Type</strong> step → <strong>Delete</strong>. You will set every type deliberately, so that the query behaves the same on any machine. (Yes to the confirmation.)</li>
+<li>Select the <strong>Full Name</strong> column. <strong>Transform → Split Column → By Delimiter</strong>. Choose <strong>Space</strong>, <strong>Left-most delimiter</strong>, <strong>OK</strong>. You get <code>Full Name.1</code> and <code>Full Name.2</code>. (M equivalent for reference: <code>Text.BeforeDelimiter([Full Name], " ")</code> and <code>Text.AfterDelimiter([Full Name], " ")</code>. Every name in this file has exactly two words, which was verified against the data; in real data check for middle names before trusting a split.)</li>
+<li>Rename columns by double-clicking each header: <code>Cust ID</code> → <code>CustomerID</code>, <code>Full Name.1</code> → <code>FirstName</code>, <code>Full Name.2</code> → <code>LastName</code>, <code>E-mail</code> → <code>Email</code>, <code>Joined</code> → <code>JoinDate</code>, <code>DOB</code> → <code>BirthDate</code>, <code>ST</code> → <code>State</code>, <code>Tier</code> → <code>LoyaltyTier</code>. Leave <code>Opt In</code> as it is for now.</li>
+<li>
+<p>Select <code>JoinDate</code>, hold <strong>Ctrl</strong> and select <code>BirthDate</code>. Right-click a header → <strong>Change Type → Using Locale…</strong>. <strong>Data Type</strong> = <code>Date</code>, <strong>Locale</strong> = <code>English (United States)</code>, <strong>OK</strong>. Row 1 should now show JoinDate <strong>2013-12-21</strong> and BirthDate <strong>1955-01-06</strong> (displayed in your own date format). The step the dialog writes is:</p>
+<pre class="highlight"><code class="language-m">= Table.TransformColumnTypes(#"Renamed Columns", {{"JoinDate", type date}, {"BirthDate", type date}}, "en-US")</code></pre>
+</li>
+<li>
+<p>Select <code>LoyaltyTier</code>. <strong>Transform → Format → Capitalize Each Word</strong>. <code>silver</code> becomes <code>Silver</code>, <code>none</code> becomes <code>None</code>. (M equivalent: <code>Text.Proper([LoyaltyTier])</code>.)</p>
+</li>
+<li>
+<p><strong>Add Column → Custom Column</strong>. <strong>New column name</strong> = <code>MarketingOptIn</code>. Formula:</p>
+<pre class="highlight"><code class="language-m">= [Opt In] = "Y"</code></pre>
+<p>Click <strong>OK</strong>. The new column holds <code>TRUE</code>/<code>FALSE</code>. (The dialog's bottom-left corner says <em>No syntax errors have been detected</em> when the formula is valid.)</p>
+</li>
+<li>
+<p>Select <code>MarketingOptIn</code> → <strong>Home → Data Type → True/False</strong> (a custom column starts as type <em>Any</em>). Then select <code>Opt In</code> → <strong>Home → Remove Columns</strong>.</p>
+</li>
+<li>Set the remaining text types in one go: select <code>CustomerID</code>, <code>FirstName</code>, <code>LastName</code>, <code>Email</code>, <code>City</code>, <code>State</code>, <code>LoyaltyTier</code>, <code>Segment</code>, <code>Gender</code> (Ctrl-click) → <strong>Home → Data Type → Text</strong>.</li>
+<li>
+<p>Click the <strong>Source</strong> step and parameterize the path:</p>
+<pre class="highlight"><code class="language-m">= Csv.Document(File.Contents(DataFolder &amp; "\customers_regional\customers_central.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None])</code></pre>
+</li>
+<li>
+<p>Right-click <strong>Customers_Central → untick Enable load</strong>.</p>
+</li>
+</ol>
+<p>The columns are in a different order from West. That does not matter: Append matches by name, and the result takes the column order of the first table.</p>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Customers_Central with 12 columns, row 1 reading C000003 · Deborah · Palmer · … · 2013-12-21 · 1955-01-06 · … · Silver · Weekend Warrior · F · TRUE.</em></p>
+<p>✅ <strong>Checkpoint B2:</strong> <strong>5,483</strong> rows, <strong>12</strong> columns. Turn on <strong>View → Column distribution</strong>: <code>LoyaltyTier</code> shows <strong>4</strong> distinct values. <strong>View → Column quality</strong> on <code>JoinDate</code> shows <strong>0%</strong> Error and <strong>0%</strong> Empty.</p>
+</blockquote>
+<h3 id="b3-east-last-first-names-dd-mon-yyyy-dates-tier-codes-10">B3. East ("Last, First" names, dd-Mon-yyyy dates, tier codes, 1/0)</h3>
+<ol start="26">
+<li><strong>Home → New Source → Text/CSV</strong> → <code>customers_regional\customers_east.csv</code> → <strong>Open</strong> → <strong>OK</strong>. Rename the query <code>Customers_East</code>. Headers: <code>customer_id, customer_name, email, gender, birth_date, city, state, join_date, loyalty_tier_code, segment, marketing_opt_in</code>.</li>
+<li>Delete the automatic <strong>Changed Type</strong> step as in step 16. All columns are now Text, which is what the date functions below expect.</li>
+<li>
+<p>Split the name with two custom columns. <strong>Add Column → Custom Column</strong>, name <code>LastName</code>:</p>
+<pre class="highlight"><code class="language-m">= Text.BeforeDelimiter([customer_name], ",")</code></pre>
+<p><strong>OK</strong>. Again <strong>Add Column → Custom Column</strong>, name <code>FirstName</code>:</p>
+<pre class="highlight"><code class="language-m">= Text.Trim(Text.AfterDelimiter([customer_name], ","))</code></pre>
+<p><code>Text.Trim</code> removes the space that follows the comma. (UI alternative: <strong>Split Column → By Delimiter → Comma</strong>, then <strong>Transform → Format → Trim</strong> on the second part, then rename.)</p>
+</li>
+<li>
+<p>Parse the two dates with custom columns that state the pattern and culture. <strong>Add Column → Custom Column</strong>, name <code>BirthDate</code>:</p>
+<pre class="highlight"><code class="language-m">= Date.FromText([birth_date], [Format = "dd-MMM-yyyy", Culture = "en-US"])</code></pre>
+<p>And again, name <code>JoinDate</code>:</p>
+<pre class="highlight"><code class="language-m">= Date.FromText([join_date], [Format = "dd-MMM-yyyy", Culture = "en-US"])</code></pre>
+<p>Row 1 should read BirthDate <strong>1985-10-08</strong> and JoinDate <strong>2015-08-09</strong>. Select both new columns → <strong>Home → Data Type → Date</strong>.</p>
+</li>
+<li>
+<p>Select <code>loyalty_tier_code</code> → <strong>Home → Data Type → Whole Number</strong>. Then <strong>Add Column → Conditional Column</strong>. <strong>New column name</strong> = <code>LoyaltyTier</code>. Build four clauses (use <strong>Add Clause</strong>), each with Column Name <code>loyalty_tier_code</code>, Operator <code>equals</code>:</p>
+<table>
+<thead>
+<tr>
+<th>If value</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>None</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Bronze</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Silver</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Gold</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Else</strong> = <code>null</code>. Click <strong>OK</strong>. The step M reads:</p>
+<pre class="highlight"><code class="language-m">= Table.AddColumn(#"Changed Type1", "LoyaltyTier", each if [loyalty_tier_code] = 0 then "None" else if [loyalty_tier_code] = 1 then "Bronze" else if [loyalty_tier_code] = 2 then "Silver" else if [loyalty_tier_code] = 3 then "Gold" else null)</code></pre>
+<p>Set <code>LoyaltyTier</code> → <strong>Data Type → Text</strong>. (Alternative taught in the lecture: a 4-row <code>TierLookup</code> table from Enter Data and a Left Outer merge; see Stretch goal 2.)</p>
+</li>
+<li>
+<p>Select <code>marketing_opt_in</code> → <strong>Home → Data Type → True/False</strong>. Power Query converts <code>1</code> to <code>TRUE</code> and <code>0</code> to <code>FALSE</code> directly. Rename it <code>MarketingOptIn</code>.</p>
+</li>
+<li>Remove the columns you have replaced: select <code>customer_name</code>, <code>birth_date</code>, <code>join_date</code>, <code>loyalty_tier_code</code> → <strong>Home → Remove Columns</strong>.</li>
+<li>Rename the rest: <code>customer_id</code> → <code>CustomerID</code>, <code>email</code> → <code>Email</code>, <code>gender</code> → <code>Gender</code>, <code>city</code> → <code>City</code>, <code>state</code> → <code>State</code>, <code>segment</code> → <code>Segment</code>. Select <code>CustomerID</code>, <code>FirstName</code>, <code>LastName</code>, <code>Email</code>, <code>Gender</code>, <code>City</code>, <code>State</code>, <code>Segment</code> → <strong>Home → Data Type → Text</strong>.</li>
+<li>
+<p>Click <strong>Source</strong> and parameterize:</p>
+<pre class="highlight"><code class="language-m">= Csv.Document(File.Contents(DataFolder &amp; "\customers_regional\customers_east.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None])</code></pre>
+</li>
+<li>
+<p>Right-click <strong>Customers_East → untick Enable load</strong>.</p>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B3:</strong> <strong>8,052</strong> rows, <strong>12</strong> columns. Row 1: C000001 · Andrew · Evans · 1985-10-08 · 2015-08-09 · Bronze · TRUE. <code>LoyaltyTier</code> distribution shows <strong>4</strong> distinct values and no nulls (if everything is null, see Troubleshooting).</p>
+</blockquote>
+<h3 id="b4-append-into-customersall">B4. Append into CustomersAll</h3>
+<ol start="36">
+<li>Select <strong>Customers_West</strong>. <strong>Home → Append Queries → Append Queries as New</strong> (the small arrow under the button opens the choice).</li>
+<li>Choose <strong>Three or more tables</strong>. In the left list select <code>Customers_Central</code> and click <strong>Add</strong>, then <code>Customers_East</code> and <strong>Add</strong>. The right list reads West, Central, East. <strong>OK</strong>.</li>
+<li>Rename the new query <code>CustomersAll</code>. Scroll right: there must be exactly <strong>12</strong> columns. A 13th or 14th column means a name in one staging query does not match; go back and fix the spelling (the extra column's header tells you which one).</li>
+<li>Check the type icons. If any column shows <strong>ABC123</strong> (Any), the inputs had different types; set it now (<code>BirthDate</code>, <code>JoinDate</code> → Date, <code>MarketingOptIn</code> → True/False, the rest Text).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Append dialog with Three or more tables selected and the three staging queries listed.</em></p>
+<p>✅ <strong>Checkpoint B4:</strong> <code>CustomersAll</code> has <strong>24,000</strong> rows (10,465 + 5,483 + 8,052) and 12 columns. <strong>Column distribution</strong> on <code>LoyaltyTier</code> = <strong>4</strong> distinct (ignore the "unique" figure, which counts values occurring only once). <strong>Column quality</strong> on <code>JoinDate</code> = <strong>0%</strong> Empty, <strong>0%</strong> Error. Optional deeper check: hover the distribution bars or, after Close &amp; Apply, build a table visual of Count of CustomerID by LoyaltyTier: None <strong>10,737</strong>, Bronze <strong>7,318</strong>, Silver <strong>4,073</strong>, Gold <strong>1,872</strong>.</p>
+</blockquote>
+<h3 id="b5-replace-the-original-customers-query">B5. Replace the original Customers query</h3>
+<ol start="40">
+<li>In the Queries pane right-click the old <strong>Customers</strong> query (from <code>customers.csv</code>) → <strong>Delete</strong>. Power BI warns that the table and anything built on it will be removed; nothing in Labs 1–3 used it, so click <strong>Delete</strong>.</li>
+<li>Rename <strong>CustomersAll</strong> to <code>Customers</code>. Make sure <strong>Enable load</strong> is ticked for it.</li>
+<li>Select <code>Customers_West</code>, Ctrl-click <code>Customers_Central</code> and <code>Customers_East</code> → right-click → <strong>Move To Group → New Group…</strong> → <code>Staging</code> → <strong>OK</strong>.</li>
+<li><strong>View → Query Dependencies</strong>. Trace the three staging queries into <code>Customers</code> and <code>DataFolder</code> into every file query. Close the window.</li>
+<li><strong>Home → Close &amp; Apply</strong>. Wait for the load. In <strong>Table view</strong> (left icon bar) select <code>Customers</code>; the status bar reads <strong>24,000 rows</strong>. Note that the <code>Data</code> pane does not list the three staging queries.</li>
+<li><strong>File → Save As</strong> <code>Meridian-L1-M04.pbix</code>. Keep saving as you go.</li>
+</ol>
+<p>A note for later modules: the original <code>customers.csv</code> had a <code>Region</code> column that the regional extracts do not carry, so your <code>Customers</code> table has 12 columns and no <code>Region</code>. Nothing in Level 1 needs it: every region visual from Module 5 to the capstone uses <code>Stores[Region]</code>, which reaches Sales through the Sales → Stores relationship. (If you ever need a customer region, derive it from <code>State</code> with a small Enter Data lookup and a merge, exactly as you did for <code>CategoryManager</code> in Part C; the State → Region mapping is in <code>shared-data/data/L1-core/stores.csv</code>.)</p>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B5:</strong> Table view shows <code>Customers</code> with <strong>24,000</strong> rows and 12 columns; the Data pane shows <code>Customers</code>, <code>Dates</code>, <code>Products</code>, <code>Sales</code>, <code>StoreBudget2026</code>, <code>Stores</code> but no <code>Customers_West</code>/<code>Central</code>/<code>East</code>.</p>
+</blockquote>
+<h2 id="part-c-merge-products-with-a-categorymanager-lookup-12-min">Part C: Merge Products with a CategoryManager lookup (≈12 min)</h2>
+<p>Tomás wants each product to carry the name of its category manager. That table does not exist, so you type it.</p>
+<ol start="46">
+<li>
+<p><strong>Home → Transform data</strong>. <strong>Home → Enter Data</strong>. In the grid, rename the first column <code>Category</code> and the second <code>Manager</code> (double-click the header). Type these 7 rows:</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Manager</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camping</td>
+<td>Harper Lindqvist</td>
+</tr>
+<tr>
+<td>Hiking</td>
+<td>Devon Achebe</td>
+</tr>
+<tr>
+<td>Climbing</td>
+<td>Rosa Kaminski</td>
+</tr>
+<tr>
+<td>Water Sports</td>
+<td>Theo Marchetti</td>
+</tr>
+<tr>
+<td>Apparel</td>
+<td>Imani Castellanos</td>
+</tr>
+<tr>
+<td>Footwear</td>
+<td>Noor Haddad</td>
+</tr>
+<tr>
+<td>Accessories</td>
+<td>Felix Brandt</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Name</strong> = <code>CategoryManager</code>. <strong>OK</strong>. Set both columns to <strong>Text</strong> if they are not already.<br />
+47. Select <strong>Products</strong>. <strong>Home → Merge Queries</strong> (the top half of the button, which modifies Products rather than creating a new query).<br />
+48. In the dialog, click the <strong>Category</strong> column header in the Products preview. In the dropdown choose <code>CategoryManager</code>, then click its <strong>Category</strong> column. <strong>Join Kind</strong> = <code>Left Outer (all from first, matching from second)</code>. Leave fuzzy matching unticked. Read the message at the bottom: <em>The selection matches 343 of 343 rows from the first table</em>. <strong>OK</strong>.<br />
+49. A new column <code>CategoryManager</code> appears with the word <em>Table</em> in every cell. Click the <strong>expand icon</strong> (double arrow) in its header. <strong>Untick (Select All Columns)</strong>, tick <strong>Manager</strong> only, <strong>untick Use original column name as prefix</strong>. <strong>OK</strong>.<br />
+50. Diagnostic: in Applied Steps click the <strong>gear icon</strong> next to <strong>Merged Queries</strong>. Change <strong>Join Kind</strong> to <code>Left Anti (rows only in first)</code> → <strong>OK</strong>. The preview shows <strong>0</strong> rows: every product found a manager. Open the gear again and set it back to <strong>Left Outer</strong>.<br />
+51. Optional: right-click <strong>CategoryManager → untick Enable load</strong> and move it to the <code>Staging</code> group. The manager now lives on Products, so the lookup does not need to be a model table.</p>
+</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Merge dialog with Category selected in both tables, Left Outer chosen, and the "343 of 343 rows" message.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> <code>Products</code> still has <strong>343</strong> rows; <strong>Column quality</strong> on <code>Manager</code> shows <strong>0%</strong> Empty. Switching the step to Left Anti shows <strong>0</strong> rows. (Products has 343 rows across 7 categories, 48–53 products each; e.g. Camping = 49, counted from <code>products.csv</code>.)</p>
+</blockquote>
+<h2 id="part-d-group-by-sales-and-compare-with-stores-12-min">Part D: Group By Sales and compare with Stores (≈12 min)</h2>
+<p>Marcus has a hunch that some stores barely register in the sales data. Count order lines per store and find out why.</p>
+<ol start="52">
+<li>Right-click <strong>Sales</strong> → <strong>Reference</strong>. Rename the new query <code>SalesByStore</code>. Its only step is <code>Source</code>, which is the <code>Sales</code> query itself; if Sales changes later, this summary follows. (The preview may take a few seconds: it evaluates all 58 monthly files.)</li>
+<li>
+<p><strong>Home → Group By</strong>. Keep <strong>Basic</strong>. <strong>Group by</strong> = <code>StoreID</code>. <strong>New column name</strong> = <code>LineCount</code>, <strong>Operation</strong> = <code>Count Rows</code>. <strong>OK</strong>. The M reads:</p>
+<pre class="highlight"><code class="language-m">= Table.Group(Source, {"StoreID"}, {{"LineCount", each Table.RowCount(_), Int64.Type}})</code></pre>
+</li>
+<li>
+<p><strong>Home → Merge Queries</strong>. Click <code>StoreID</code> in SalesByStore, choose <code>Stores</code>, click its <code>StoreID</code>. Join Kind <strong>Left Outer</strong>. The message reads <em>40 of 40 rows</em>. <strong>OK</strong>.</p>
+</li>
+<li>Expand the <code>Stores</code> column: tick <code>StoreName</code>, <code>OpenDate</code>, <code>Region</code> only; untick the prefix option. <strong>OK</strong>.</li>
+<li>Click the sort arrow on <code>LineCount</code> → <strong>Sort Ascending</strong>.</li>
+<li>Read the top of the list. The three smallest counts belong to <strong>S038 Meridian Portland (814, opened 2025-06-19)</strong>, <strong>S039 Meridian Tampa (1,345, opened 2024-07-19)</strong> and <strong>S037 Meridian Burlington (1,394, opened 2024-06-02)</strong>. The next store, S024 Madison, has 2,252. The three newest stores simply have had less time to sell. At the other end, <code>WEB</code> has <strong>73,590</strong> lines.</li>
+<li>Right-click <strong>SalesByStore → untick Enable load</strong>, move it to <code>Staging</code>. It is a check, not a model table.</li>
+<li><strong>Home → Close &amp; Apply</strong>, then <strong>Save</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: SalesByStore sorted ascending by LineCount with S038, S039, S037 at the top and their OpenDate values visible.</em></p>
+<p>✅ <strong>Checkpoint D:</strong> <code>SalesByStore</code> has <strong>40</strong> rows. Bottom three by LineCount: S038 = <strong>814</strong>, S039 = <strong>1,345</strong>, S037 = <strong>1,394</strong>. WEB = <strong>73,590</strong>. All three low stores have an <code>OpenDate</code> in 2024 or 2025. (Method: group <code>sales_all.csv</code> by <code>StoreID</code> and count rows; the 58 monthly files hold the same 169,502 lines.)</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L1-M04.pbix</code>.</li>
+<li>What you built: a <code>DataFolder</code> parameter used by the Products, Sales and Customers staging sources; three staging queries (load disabled) conformed to one 12-column schema and appended into a 24,000-row <code>Customers</code> table; <code>Products</code> with a <code>Manager</code> column from a Left Outer merge; a <code>SalesByStore</code> Group By check that explains the three low-volume stores.</li>
+<li>What's next: Module 5 opens this file and relates <code>Sales</code> to <code>Products</code>, <code>Stores</code>, <code>Customers</code> and <code>Dates</code> in a star schema. It expects <code>Customers</code> to be the appended table, <code>Products</code> to carry the <code>Manager</code> column, and the <code>DataFolder</code> parameter to exist. The load-disabled queries (<code>Products_Original</code>, the three <code>Customers_*</code> staging queries, <code>SalesByStore</code> and, if you disabled it, <code>CategoryManager</code>) do not appear as tables and need no attention.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>The odd file in the folder.</strong> In File Explorer, copy the whole <code>sales_monthly</code> folder to a new folder <code>sales_monthly_test</code> next to it, then copy <code>messy\sales_2024-07_legacy_format.csv</code> into <code>sales_monthly_test</code>. In Power Query, <strong>Home → New Source → More… → Folder</strong>, browse to <code>sales_monthly_test</code>, <strong>OK → Combine → Combine &amp; Transform Data</strong>, accept the sample file and <strong>OK</strong>. Check the row count and the Column quality of <code>OrderID</code>. Then fix it. — <em>Answer:</em> the combined query has <strong>173,095</strong> rows (169,502 + 3,593) and <code>OrderID</code>, <code>Quantity</code> and <code>LineTotal</code> are null for 3,593 rows (about 2% Empty), because Combine Files expands only the columns of the sample file and the legacy file calls them <code>Order No</code>, <code>Qty</code> and <code>Net Amount</code>. No error is raised. Fix: in Applied Steps click <strong>Filtered Hidden Files1</strong>, then on the <code>Name</code> column use the filter → <strong>Text Filters → Does Not Contain…</strong> → <code>legacy</code> → <strong>OK</strong> (accept <em>Insert step</em>). The row count returns to <strong>169,502</strong>. Excluding is correct here because the legacy file is a duplicate of July 2024, which <code>sales_2024-07.csv</code> already supplies. If it were the only copy of that month, you would conform it in its own query (rename the three columns, parse <code>Net Amount</code> with <strong>Change Type → Using Locale → Decimal Number, English (United States)</strong> to strip the <code>$</code> and thousands separator, parse the dates the same way) and append it. Delete the test query and its helper group when done, and do not point your real <code>Sales</code> query at the test folder.</li>
+<li><strong>Tier mapping by merge instead of conditional column.</strong> In <code>Customers_East</code>, replace step 30 with a lookup: <strong>Enter Data</strong> with columns <code>Code</code> (Whole Number) and <code>Tier</code> (Text), rows 0/None, 1/Bronze, 2/Silver, 3/Gold, named <code>TierLookup</code> (load disabled). Merge <code>Customers_East</code> with <code>TierLookup</code> on <code>loyalty_tier_code</code> = <code>Code</code>, Left Outer, expand <code>Tier</code>, rename to <code>LoyaltyTier</code>. — <em>Answer:</em> the match message reads <em>8,052 of 8,052 rows</em>; switching the merge to Left Anti gives 0 rows; <code>Customers</code> still appends to 24,000 rows with 4 distinct tiers. The merge approach scales to dozens of codes; the conditional column is quicker for four.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CustomersAll</code> has 13 or more columns</td>
+<td>A column name in one staging query does not match the others exactly (case, hyphen, space)</td>
+<td>Read the extra column's header, go to that staging query and rename; Append matches by name only</td>
+</tr>
+<tr>
+<td><em>DataSource.Error: could not find file</em> after editing Source</td>
+<td>Missing <code>&amp;</code>, a trailing backslash in the parameter value, or a typo in the file part</td>
+<td>Compare with the Answer key; the parameter value ends in <code>L1-core</code>, the file part starts with <code>\</code></td>
+</tr>
+<tr>
+<td>Central dates show <em>Error</em> after Change Type</td>
+<td>Plain <strong>Change Type → Date</strong> used a non-US locale</td>
+<td>Delete that step; use <strong>Change Type → Using Locale → English (United States)</strong></td>
+</tr>
+<tr>
+<td><code>Date.FromText</code> gives <em>We couldn't parse the input</em> or <em>cannot convert type Date to Text</em></td>
+<td>The automatic Changed Type step already converted the column to Date, or the Format pattern is wrong (<code>mm</code> is minutes)</td>
+<td>Delete the auto Changed Type step (step 27); use <code>dd-MMM-yyyy</code> with capital <code>MMM</code></td>
+</tr>
+<tr>
+<td>Every <code>LoyaltyTier</code> in East is null</td>
+<td>Conditional column compared a number column to the text <code>"0"</code>, or <code>loyalty_tier_code</code> was still Text</td>
+<td>Set <code>loyalty_tier_code</code> to Whole Number first, then compare to the number 0</td>
+</tr>
+<tr>
+<td>Some <code>Manager</code> values are null after the merge</td>
+<td>A Category in <code>CategoryManager</code> is spelled differently or has a trailing space</td>
+<td>Flip the merge to Left Anti to see which products failed; fix the lookup text (Trim/Clean)</td>
+</tr>
+<tr>
+<td>Status bar says "1000 rows" or profiling based on top 1000</td>
+<td>Preview default</td>
+<td>Click the status bar text → <strong>Column profiling based on entire data set</strong></td>
+</tr>
+<tr>
+<td>Deleting <code>Customers</code> warns about dependent items</td>
+<td>Expected: the table was loaded in Module 2</td>
+<td>Click Delete; nothing in Labs 1–3 used it</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-m">// Part A: Products Source step (keep your own options record; the file is \products.csv only if you rejoined)
+= Csv.Document(File.Contents(DataFolder &amp; "\messy\products_export_raw.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.None])
+// Part A: Sales Source step
+= Folder.Files(DataFolder &amp; "\sales_monthly")
+
+// Part B1: Customers_West Source
+= Csv.Document(File.Contents(DataFolder &amp; "\customers_regional\customers_west.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None])
+
+// Part B2: Customers_Central
+// name split (UI: Split Column by Space, left-most) equals
+= Text.BeforeDelimiter([Full Name], " ")
+= Text.AfterDelimiter([Full Name], " ")
+// dates with locale (written by Change Type → Using Locale)
+= Table.TransformColumnTypes(#"Renamed Columns", {{"JoinDate", type date}, {"BirthDate", type date}}, "en-US")
+// equivalent custom column form
+= Date.FromText([JoinDate], [Format = "MM/dd/yyyy", Culture = "en-US"])
+// tier casing (UI: Format → Capitalize Each Word)
+= Text.Proper([LoyaltyTier])
+// opt-in
+= [Opt In] = "Y"
+// Source
+= Csv.Document(File.Contents(DataFolder &amp; "\customers_regional\customers_central.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None])
+
+// Part B3: Customers_East
+= Text.BeforeDelimiter([customer_name], ",")                 // LastName
+= Text.Trim(Text.AfterDelimiter([customer_name], ","))       // FirstName
+= Date.FromText([birth_date], [Format = "dd-MMM-yyyy", Culture = "en-US"])
+= Date.FromText([join_date], [Format = "dd-MMM-yyyy", Culture = "en-US"])
+= Table.AddColumn(#"Changed Type1", "LoyaltyTier", each if [loyalty_tier_code] = 0 then "None" else if [loyalty_tier_code] = 1 then "Bronze" else if [loyalty_tier_code] = 2 then "Silver" else if [loyalty_tier_code] = 3 then "Gold" else null)
+= Csv.Document(File.Contents(DataFolder &amp; "\customers_regional\customers_east.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None])
+
+// Part B4: Append (written by Append Queries as New)
+= Table.Combine({Customers_West, Customers_Central, Customers_East})
+
+// Part C: merge and expand (written by the dialogs)
+= Table.NestedJoin(#"Previous Step", {"Category"}, CategoryManager, {"Category"}, "CategoryManager", JoinKind.LeftOuter)
+= Table.ExpandTableColumn(#"Merged Queries", "CategoryManager", {"Manager"}, {"Manager"})
+
+// Part D: SalesByStore
+= Sales                                                      // Source of the Reference
+= Table.Group(Source, {"StoreID"}, {{"LineCount", each Table.RowCount(_), Int64.Type}})
+= Table.NestedJoin(#"Grouped Rows", {"StoreID"}, Stores, {"StoreID"}, "Stores", JoinKind.LeftOuter)
+= Table.ExpandTableColumn(#"Merged Queries", "Stores", {"StoreName", "OpenDate", "Region"}, {"StoreName", "OpenDate", "Region"})</code></pre>
+<p>Checkpoint values (method: counted with Python's <code>csv</code> module over the files in <code>shared-data/data/L1-core/</code>; the three regional files together reproduce <code>customers.csv</code> exactly, and sales lines per store come from grouping <code>sales_all.csv</code> by <code>StoreID</code>, which equals the 58 monthly files combined):</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Products 343 rows; Sales 169,502 rows; parameter break/restore works</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Customers_West 10,465 rows, 12 columns</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Customers_Central 5,483 rows, 12 columns, 4 distinct tiers, 0 null JoinDate</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Customers_East 8,052 rows, 12 columns, 4 distinct tiers, 0 null tiers</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>CustomersAll 24,000 rows; LoyaltyTier 4 distinct (None 10,737 / Bronze 7,318 / Silver 4,073 / Gold 1,872); JoinDate 0% empty</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Table view: Customers 24,000 rows; no staging tables in the Data pane</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Products 343 rows; Manager 0% empty; Left Anti = 0 rows</td>
+</tr>
+<tr>
+<td>D</td>
+<td>SalesByStore 40 rows; S038 814, S039 1,345, S037 1,394; WEB 73,590; total 169,502</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>173,095 rows before the filter, 169,502 after</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-03-power-query-essentials/index.html">← L1 · 03 Power Query essentials</a><a class="pn next" href="../module-05-data-modeling/index.html">L1 · 05 Data modeling fundamentals →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

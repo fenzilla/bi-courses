@@ -1,0 +1,68 @@
+// Lab 02 — every Prep calculation, in lab order (Tableau calculation syntax)
+
+// A3 — Products: List Price arrives as text with $ on 31 values
+List Price Clean = FLOAT( REPLACE( [List Price], "$", "" ) )
+// Custom Split on " / " generates the equivalent of:
+Color = TRIM( SPLIT( [Color/Size], " / ", 1 ) )
+Size  = TRIM( SPLIT( [Color/Size], " / ", 2 ) )
+
+// B2 — Conform West
+MarketingOptIn = [MarketingOptIn] = "True"
+
+// B3 — Conform Central
+FirstName   = TRIM( SPLIT( [Full Name], " ", 1 ) )      // via Custom Split
+LastName    = TRIM( SPLIT( [Full Name], " ", 2 ) )
+JoinDate    = DATEPARSE( "MM/dd/yyyy", [Joined] )
+BirthDate   = DATEPARSE( "MM/dd/yyyy", [DOB] )
+LoyaltyTier =
+CASE [Tier]
+    WHEN "none"   THEN "None"
+    WHEN "bronze" THEN "Bronze"
+    WHEN "silver" THEN "Silver"
+    WHEN "gold"   THEN "Gold"
+END
+MarketingOptIn = [Opt In] = "Y"
+
+// B4 — Conform East
+LastName    = TRIM( SPLIT( [customer_name], ", ", 1 ) )  // via Custom Split
+FirstName   = TRIM( SPLIT( [customer_name], ", ", 2 ) )
+JoinDate    = DATEPARSE( "dd-MMM-yyyy", [join_date] )
+BirthDate   = DATEPARSE( "dd-MMM-yyyy", [birth_date] )
+LoyaltyTier =
+CASE [loyalty_tier_code]
+    WHEN 0 THEN "None"
+    WHEN 1 THEN "Bronze"
+    WHEN 2 THEN "Silver"
+    WHEN 3 THEN "Gold"
+END
+MarketingOptIn = [marketing_opt_in] = 1
+
+// C3 — Sales: month key before the Aggregate step
+Month = DATETRUNC( "month", [OrderDate] )
+// Aggregate step: Grouped Fields = StoreID, Month
+//                 Aggregated Fields = SUM(LineTotal) -> Revenue, COUNT DISTINCT(OrderID) -> Orders
+
+// Stretch 2 — Region from State (union step)
+Region =
+CASE [State]
+    WHEN "AZ" THEN "West" WHEN "WA" THEN "West" WHEN "NV" THEN "West" WHEN "CA" THEN "West"
+    WHEN "UT" THEN "West" WHEN "OR" THEN "West" WHEN "ID" THEN "West"
+    WHEN "CO" THEN "Mountain" WHEN "NM" THEN "Mountain" WHEN "MT" THEN "Mountain" WHEN "WY" THEN "Mountain"
+    WHEN "TX" THEN "Central" WHEN "MN" THEN "Central" WHEN "MI" THEN "Central" WHEN "WI" THEN "Central"
+    WHEN "IL" THEN "Central" WHEN "MO" THEN "Central" WHEN "OH" THEN "Central"
+    ELSE "East"
+END
+
+// Desktop-only path — coalescing calculations across the unioned raw columns
+JoinDate = IFNULL( [JoinDate],
+             IFNULL( DATEPARSE("MM/dd/yyyy", [Joined]), DATEPARSE("dd-MMM-yyyy", [join_date]) ) )
+LoyaltyTier = IFNULL( [LoyaltyTier],
+             IFNULL( CASE [Tier] WHEN "none" THEN "None" WHEN "bronze" THEN "Bronze"
+                                 WHEN "silver" THEN "Silver" WHEN "gold" THEN "Gold" END,
+                     CASE [loyalty_tier_code] WHEN 0 THEN "None" WHEN 1 THEN "Bronze"
+                                              WHEN 2 THEN "Silver" WHEN 3 THEN "Gold" END ) )
+FirstName = IFNULL( [FirstName],
+             IFNULL( TRIM(SPLIT([Full Name], " ", 1)), TRIM(SPLIT([customer_name], ", ", 2)) ) )
+LastName  = IFNULL( [LastName],
+             IFNULL( TRIM(SPLIT([Full Name], " ", 2)), TRIM(SPLIT([customer_name], ", ", 1)) ) )
+MarketingOptIn = IFNULL( [MarketingOptIn] = "True", IFNULL( [Opt In] = "Y", [marketing_opt_in] = 1 ) )

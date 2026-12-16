@@ -1,0 +1,39 @@
+// Lab 07 stretch goals
+
+// ---- Stretch 1: calculation group "Currency", column "Unit" ----
+// Item USD (ordinal 0)
+SELECTEDMEASURE ()
+
+// Item K (ordinal 1); dynamic format string:  "#,0.0 \K"
+SELECTEDMEASURE () / 1000
+
+// Precedence (property of each calculation group):
+//   Currency 20, Time Calculations 10  → K applied first (inner); 2025 Current 11,815.7 K, YoY % 12.9%
+//   Swap them                           → YoY % computed first, then /1000 → shows 0.0%
+// Rule: scaling / currency conversion must run inside ratio items.
+// Total Revenue in K (grand total) = 50,613.2 K
+
+// ---- Stretch 2: GROUPBY with CURRENTGROUP (DAX query view) ----
+EVALUATE
+GROUPBY (
+    ADDCOLUMNS ( Sales, "Cat", RELATED ( Products[Category] ) ),
+    [Cat],
+    "Rev", SUMX ( CURRENTGROUP (), Sales[LineTotal] )
+)
+ORDER BY [Rev] DESC
+// Water Sports 19,838,886.94 ; Camping 7,476,682.82 ; Climbing 5,572,667.55 ; Apparel 5,172,548.28 ;
+// Hiking 4,873,910.96 ; Footwear 4,873,053.34 ; Accessories 2,805,470.07
+
+// ---- Stretch 3: top 3 products per category with GENERATE ----
+EVALUATE
+GENERATE (
+    VALUES ( Products[Category] ),
+    TOPN (
+        3,
+        ADDCOLUMNS ( VALUES ( Products[ProductName] ), "Rev", [Total Revenue] ),
+        [Rev], DESC
+    )
+)
+ORDER BY Products[Category], [Rev] DESC
+// 21 rows. Water Sports: Expedition Paddle 330 803,626.14 ; Thermal Dry Bag 270 760,446.93 ;
+//          Storm Paddle 160 751,826.08

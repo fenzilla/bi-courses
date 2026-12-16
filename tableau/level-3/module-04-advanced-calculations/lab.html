@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Advanced calculations and data scaffolding · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li class="current"><a href="index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 04</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-04-advanced-calculations-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-04-advanced-calculations-and-data-scaffolding">Lab 04: Advanced calculations and data scaffolding</h1>
+<p><strong>Course:</strong> Tableau · Level 3 · Module 04<br />
+<strong>Time:</strong> 90 minutes (Parts A–C ≈ 45 min; Parts D–F ≈ 45 min; stretch goal optional)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "Show me every month for every store, including the ones with nothing sold, and tell me how long each store-product line has been sitting at zero stock." Priya Natarajan, Head of E-commerce, adds: "I have eight campaigns with start and end dates; how many were live on any given day and what did we sell while they ran?" Lena Okafor wants a rolling-12-months and a fiscal-year-to-date figure that she can re-anchor to any month-end, Tomás Reyes wants the category code and the Pro flag pulled out of SKU and product name, and Dana Whitfield wants to see whether the customers acquired in 2024 keep coming back.<br />
+<strong>You will build:</strong> a scaffolded month view that contrasts Show Missing Values with real Dates rows; an inventory aging sheet driven by a FIXED last-movement date and an Anchor Date parameter; a Campaign Days table built from an inequality join to Dates; In Range / Same Period LY / FYTD measures driven by parameters; six regex and SPLIT parsing fields; a quarterly retention curve for the 2024 cohorts.<br />
+<strong>Start from:</strong> <code>Meridian-L3-M03.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L3-M04.twbx</code></p>
+<blockquote>
+<p><strong>Field names matter.</strong> The Module 10 capstone reuses the <strong>Anchor Date</strong> and <strong>Months Back</strong> parameters and <strong>Revenue In Range</strong> by name on its Stores tab, and Module 5 Part E opens this workbook to add its <em>Category bar</em> sheet. Name them exactly as written here.</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: everything is already in your workbook's <strong>Meridian Sales</strong> data source (Sales, Dates, Products, Stores, Customers, Inventory). New in this lab: <code>snippets/campaigns.csv</code> (8 rows, invented campaigns) for Part C. Keep <code>shared-data/data/L1-core/dates.csv</code> and <code>sales_all.csv</code> nearby for Part C and for Rejoining.</li>
+<li>Field names: this lab writes <code>[Order Date]</code>, <code>[Line Total]</code>, <code>[Store ID]</code>, <code>[Product ID]</code>, <code>[Customer ID]</code>, <code>[Promo Code]</code>, <code>[Product Name]</code>, <code>[Snapshot Date]</code>, <code>[Units On Hand]</code>, <code>[Date]</code> (from Dates). If your fields were never renamed they are <code>OrderDate</code>, <code>LineTotal</code>, <code>StoreID</code>, <code>ProductID</code>, <code>CustomerID</code>, <code>PromoCode</code>, <code>ProductName</code>, <code>SnapshotDate</code>, <code>UnitsOnHand</code>; use those.</li>
+<li>If your Module 3 workbook is connected to the <strong>published</strong> certified data source (Module 1), you cannot add tables to it. Parts A, B, D, E and F work on the published source as-is; Part C creates its own small local data source, so nothing in the published source needs to change.</li>
+<li>Concepts from the lecture this lab exercises, in deck order: padding vs scaffold rows and the <code>ZN(LOOKUP())</code> trick (slides "Two kinds of densification", "When Tableau pads", "Padding vs real scaffold rows", "Making a padded cell show zero"); the Dates scaffold, events in progress and inventory aging ("The Dates scaffold in the Meridian model", "Four scaffold patterns", "Events in progress: the scaffold join", "Inventory aging with a FIXED LOD", demo "Portland × Camping: the missing April", "Row explosion: do the arithmetic before you scaffold"); Anchor Date vs TODAY(), In Range, LY and FYTD ("Anchor parameter vs TODAY()", "Dynamic range: last N months", "Same period last year and fiscal YTD"); regex functions ("Regular expression functions in Tableau", "Regex applied to Meridian strings", "Build a regex you can trust"); the retention recipe ("Retention curve recipe", "Retention: the calculations"); maintainable calcs ("Writing calculations your colleagues can maintain"); the Sankey mechanism ("Advanced: a Sankey-style flow from a union scaffold", "Advanced: the Sankey calculations", stretch only).</li>
+<li>All formulas are also in <code>snippets/calcs.txt</code>, in lab order, each with a <code>//</code> comment in the format the deck prescribes.</li>
+<li><strong>How the checkpoint values were computed.</strong> Every number below was produced with Python (pandas) over <code>shared-data/data/L1-core/sales_all.csv</code> joined to <code>products.csv</code>, <code>stores.csv</code> and <code>customers.csv</code>, <code>shared-data/data/L2-analyst/inventory_snapshots.csv</code>, and <code>snippets/campaigns.csv</code>. Methods: monthly revenue = <code>groupby(month).LineTotal.sum()</code> re-indexed to the full month range with zero fill; last movement = <code>max(SnapshotDate where UnitsOnHand &gt; 0)</code> per (StoreID, ProductID); months since = whole calendar months between that date and 2026-10-31; campaign revenue = sum of LineTotal for OrderDate between StartDate and EndDate inclusive; rolling windows use the same strict <code>&gt;</code> start and inclusive <code>&lt;=</code> end as the Tableau calc; regex counts use Python <code>re</code> with the same patterns; retention = distinct customers per (first-order quarter, order quarter) ÷ cohort size. Rolling 12 months ($13,068,366.99), FY2026 ($12,961,664.15), October 2026 ($786,398.48), rolling 12 ending 2025-10-31 ($11,543,712.01) and units on hand at 2026-10-31 (134,219) are also in <code>shared-data/REFERENCE_NUMBERS.md</code>.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau Desktop. <strong>Connect → Text file</strong> → <code>shared-data/data/L1-core/sales_all.csv</code>.</li>
+<li>On the Data Source page, drag <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code> and <code>dates.csv</code> from the left pane onto the canvas, one at a time, so each is related to Sales. Confirm the relationship fields: Sales–Products <strong>ProductID = ProductID</strong>; Sales–Stores <strong>StoreID = StoreID</strong>; Sales–Customers <strong>CustomerID = CustomerID</strong>; Sales–Dates <strong>OrderDate = Date</strong>.</li>
+<li>Add <code>shared-data/data/L2-analyst/inventory_snapshots.csv</code>: drag it onto <strong>Stores</strong> (StoreID = StoreID), then relate it to <strong>Products</strong> (ProductID = ProductID) and to <strong>Dates</strong> (SnapshotDate = Date). Rename the table <strong>Inventory</strong>.</li>
+<li>Rename the data source <strong>Meridian Sales</strong>. Rename fields (right-click → <strong>Rename</strong>): <code>OrderDate</code> → <strong>Order Date</strong>, <code>LineTotal</code> → <strong>Line Total</strong>, <code>StoreID</code> → <strong>Store ID</strong>, <code>ProductID</code> → <strong>Product ID</strong>, <code>CustomerID</code> → <strong>Customer ID</strong>, <code>PromoCode</code> → <strong>Promo Code</strong>, <code>ProductName</code> → <strong>Product Name</strong>, <code>SnapshotDate</code> → <strong>Snapshot Date</strong>, <code>UnitsOnHand</code> → <strong>Units On Hand</strong>.</li>
+<li>Create <strong>First Order Date</strong> (<code>{FIXED [Customer ID] : MIN([Order Date])}</code>), which Part F needs. Optionally <strong>Data Source → Extract</strong>. Go to Sheet 1. You are at the Module 3 end state as far as this lab needs.</li>
+</ol>
+<hr />
+<h2 id="part-a-the-dates-scaffold-vs-show-missing-values-15-min">Part A: The Dates scaffold vs Show Missing Values (≈15 min)</h2>
+<p>Marcus's first request is the base pattern: every month, even the empty ones. Store <strong>S038 Meridian Portland (ME)</strong> opened on 19 June 2025 and sold no Camping in April 2026.</p>
+<ol>
+<li>Open <code>Meridian-L3-M03.twbx</code>. <strong>Worksheet → New Worksheet</strong>; name it <strong>Padding</strong>.</li>
+<li>Drag <strong>Order Date</strong> (Sales) to Columns. Right-click the pill → choose the <strong>discrete Month</strong> that shows "May 2015"-style labels (the second <em>Month</em> entry). Drag <strong>Line Total</strong> to Text.</li>
+<li>Drag <strong>Store ID</strong> to Filters → tick <strong>S038</strong> only. Drag <strong>Category</strong> (Products) to Filters → tick <strong>Camping</strong> only. Read the columns: <strong>16</strong> months from June 2025 to October 2026. April 2026 is simply absent.</li>
+<li>Right-click the <strong>MONTH(Order Date)</strong> pill → <strong>Show Missing Values</strong>. A 17th column, <strong>April 2026</strong>, appears with an empty cell. This is domain padding: Tableau filled the gap between the first and last month present; there is still no row behind it.</li>
+<li>Double-click <strong>SUM(Line Total)</strong> on Text and change it to <code>ZN(SUM([Line Total]))</code>. April is still blank. ZN wrapped a SUM that was never evaluated.</li>
+<li>Replace it with the table calculation below. Right-click the pill → <strong>Compute Using → Table (across)</strong>. April now reads <strong>$0</strong>.</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Revenue (padded to zero): LOOKUP forces the padded cell to be evaluated
+ZN(LOOKUP(SUM([Line Total]), 0))</code></pre>
+<ol start="7">
+<li>Change the Store filter to <strong>S037</strong> (Burlington). The axis now runs from <strong>June 2024</strong>, Burlington's first sale: padding follows the data domain. Change it back to <strong>S038</strong>.</li>
+<li>Duplicate the sheet (right-click the tab → <strong>Duplicate</strong>); name the copy <strong>Scaffold</strong>. Remove <strong>MONTH(Order Date)</strong> from Columns and drag <strong>Date</strong> from the <strong>Dates</strong> table to Columns, as the same discrete Month. Set Text back to plain <code>ZN(SUM([Line Total]))</code>.</li>
+<li>Read the view: <strong>60</strong> columns, January 2022 to December 2026, almost all $0. Dates rows do not care about Sales filters; this is the power and the trap.</li>
+<li>Drag <strong>Date</strong> (Dates) to Filters → <strong>Range of Dates</strong> → <strong>1 June 2025</strong> to <strong>31 October 2026</strong>. Now <strong>17</strong> months, April 2026 = <strong>$0</strong> with no table calculation. Change the Store filter to <strong>S037</strong> and back: the axis does not move.</li>
+<li>Create a calculated field <strong>Has Sales</strong> and drop it on <strong>Color</strong>: April shows as "No sales", a true zero rather than missing data.</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Has Sales: labels real scaffold months with no Sales rows
+IF ISNULL(SUM([Line Total])) THEN "No sales" ELSE "Sales" END</code></pre>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Scaffold sheet with 17 month columns, June 2025 to October 2026, April 2026 reading $0 and coloured "No sales".</em></p>
+<p>✅ <strong>Checkpoint A:</strong> S038 × Camping, June 2025 – October 2026: <strong>17</strong> months, <strong>16</strong> with sales, April 2026 = <strong>$0</strong>. Total for the window <strong>$32,272.75</strong> over <strong>101</strong> order lines (method: filter sales_all to StoreID S038 and Camping products, sum LineTotal, count rows). Spot values: Aug 2025 <strong>$5,194.05</strong>, Jan 2026 <strong>$161.99</strong>, Jul 2026 <strong>$3,176.35</strong>. With Date (Dates) on Columns and no date filter you see <strong>60</strong> months.</p>
+</blockquote>
+<h2 id="part-b-inventory-aging-with-a-scaffold-and-a-fixed-lod-15-min">Part B: Inventory aging with a scaffold and a FIXED LOD (≈15 min)</h2>
+<p>Inventory already relates to Dates on <strong>Snapshot Date = Date</strong> (Level 2, Module 1). The snapshots are dense: <strong>2,540</strong> store × product combinations × <strong>58</strong> month-ends = <strong>147,320</strong> rows. Aging asks how long each combination has sat at zero.</p>
+<ol start="12">
+<li>Create a parameter: right-click in the Data pane → <strong>Create Parameter…</strong>. Name <strong>Anchor Date</strong>, data type <strong>Date</strong>, current value <strong>31/10/2026</strong> (2026-10-31), allowable values <strong>All</strong>. Right-click it → <strong>Show Parameter</strong>.</li>
+<li>Create <strong>Last Movement Date</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Last Movement Date: per store x product, the latest month-end with stock on hand
+{FIXED [Store ID], [Product ID] :
+    MAX(IF [Units On Hand] &gt; 0 THEN [Snapshot Date] END)}</code></pre>
+<ol start="14">
+<li>Create <strong>Months Since Last Movement</strong> and <strong>Aging Bucket</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Months Since Last Movement: 0 = in stock at the anchor
+DATEDIFF('month', [Last Movement Date], [Anchor Date])</code></pre>
+<pre class="highlight"><code class="language-text">// Aging Bucket
+IF [Months Since Last Movement] = 0 THEN "0 - In stock"
+ELSEIF [Months Since Last Movement] &lt;= 2 THEN "1-2 months"
+ELSEIF [Months Since Last Movement] &lt;= 6 THEN "3-6 months"
+ELSE "7+ months" END</code></pre>
+<ol start="15">
+<li>New worksheet <strong>Inventory aging</strong>. Drag <strong>Months Since Last Movement</strong> to Rows; right-click the pill → <strong>Dimension</strong> and <strong>Discrete</strong>. Drag <strong>Inventory (Count)</strong> to Text, then right-click it → change to a count of distinct combinations instead: replace it with the calculation <code>COUNTD([Store ID] + "|" + STR([Product ID]))</code> named <strong>Combos</strong>. Add <strong>Snapshot Date</strong> to Filters → single date <strong>31 October 2026</strong> so each combination is counted once.</li>
+<li>Read the rows: <strong>0</strong> months → <strong>2,498</strong> combos; <strong>1</strong> → <strong>36</strong>; <strong>2</strong> → <strong>5</strong>; <strong>4</strong> → <strong>1</strong>. The 42 combinations with any months since are exactly the ones with zero units at the anchor.</li>
+<li>Create <strong>Units at Anchor</strong> and <strong>Zero-Stock Combos</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Units at Anchor: closing balance; a SUM over time is meaningless
+SUM(IF [Snapshot Date] = [Anchor Date] THEN [Units On Hand] END)</code></pre>
+<pre class="highlight"><code class="language-text">// Zero-Stock Combos: store x product rows with no units on the snapshot in view
+SUM(IF [Units On Hand] = 0 THEN 1 ELSE 0 END)</code></pre>
+<ol start="18">
+<li>New worksheet <strong>Zero stock trend</strong>. Drag <strong>Date</strong> (Dates) to Columns as discrete Month, <strong>Zero-Stock Combos</strong> to Rows, <strong>Date</strong> (Dates) to Filters → Range <strong>1 November 2025</strong> to <strong>31 October 2026</strong>. Twelve bars. Because the axis comes from the Dates scaffold, a month with no snapshot (none exist in Meridian, but a late load would create one) would still appear.</li>
+<li>Add <strong>Units at Anchor</strong> to the tooltip or a separate sheet: <strong>134,219</strong>. Change <strong>Anchor Date</strong> to 30 September 2026 and watch both the aging counts and Units at Anchor (<strong>169,301</strong>) move. Set it back to 2026-10-31.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Inventory aging text table with four rows (0, 1, 2, 4 months) and the Zero stock trend bar chart from Nov 2025 to Oct 2026.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> Combinations with zero units on 2026-10-31 = <strong>42</strong> (West 15 · Central 12 · East 10 · Mountain 5 · Online 0). Months since last movement: <strong>2,498 / 36 / 5 / 1</strong> for 0 / 1 / 2 / 4 months (no other values). Zero-stock combos by month-end Nov 2025 → Oct 2026: <strong>52, 57, 59, 33, 17, 7, 9, 4, 7, 9, 18, 42</strong>. Units at Anchor (2026-10-31) = <strong>134,219</strong> (REFERENCE_NUMBERS). Method: inventory_snapshots.csv grouped by (StoreID, ProductID); last movement = max SnapshotDate with UnitsOnHand &gt; 0; months since = calendar-month difference to 2026-10-31.</p>
+</blockquote>
+<h2 id="part-c-events-in-progress-the-campaign-scaffold-15-min">Part C: Events in progress: the campaign scaffold (≈15 min)</h2>
+<p>Priya's eight campaigns are one row each with a start and an end. To count how many were live on a day you need one row per campaign per day: a scaffold join to Dates. This part builds a small local data source so nothing in the published source changes.</p>
+<ol start="20">
+<li>Open <code>snippets/campaigns.csv</code> in a text editor to see the shape: <code>CampaignID, CampaignName, Owner, StartDate, EndDate</code>, eight rows, 2–6 weeks each, March 2025 to August 2026. Two of them (Black Friday Week, Holiday Gift Guide) overlap for seven days in December 2025.</li>
+<li><strong>Data → New Data Source → Text file</strong> → <code>shared-data/data/L1-core/dates.csv</code>. On the Data Source page, double-click the <strong>dates.csv</strong> logical table to open its physical layer.</li>
+<li>Drag <code>snippets/campaigns.csv</code> from the left pane into the physical layer, next to dates.csv. In the join dialog choose <strong>Inner</strong>. For the first clause pick <strong>StartDate</strong> on the Campaigns side and <strong>Date</strong> on the Dates side, then click the <strong>=</strong> between them and change the operator to <strong>&lt;=</strong>. Click <strong>Add new join clause</strong>: <strong>EndDate</strong> on the Campaigns side, operator <strong>&gt;=</strong>, <strong>Date</strong> on the Dates side. The logical condition is:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Join condition (entered as two clauses in the join dialog)
+[Start Date] &lt;= [Date] AND [End Date] &gt;= [Date]</code></pre>
+<ol start="23">
+<li>Close the physical layer. Rename the logical table <strong>Campaign Days</strong>. Check the row count on the data grid or with a quick sheet: <strong>220</strong> rows (8 campaigns × 1,826 days = 14,608 candidates; only in-window days survive).</li>
+<li>Back on the canvas, drag <code>sales_all.csv</code> next to Campaign Days to create a relationship: <strong>Date = OrderDate</strong>. Rename the data source <strong>Meridian Campaigns</strong> and rename <code>StartDate</code> → <strong>Start Date</strong>, <code>EndDate</code> → <strong>End Date</strong>, <code>CampaignID</code> → <strong>Campaign ID</strong>, <code>CampaignName</code> → <strong>Campaign Name</strong>, <code>LineTotal</code> → <strong>Line Total</strong>.</li>
+<li>New worksheet <strong>Active campaigns</strong>. Drag <strong>Date</strong> to Columns as continuous <strong>Day</strong> (green). Create <strong>Active Campaigns</strong> = <code>COUNTD([Campaign ID])</code> and drag it to Rows. A step-like line: 0 most days, 1 during a campaign, <strong>2</strong> only from <strong>1 to 7 December 2025</strong>.</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Active Campaigns: concurrent campaigns on a day
+COUNTD([Campaign ID])</code></pre>
+<ol start="26">
+<li>New worksheet <strong>Campaign revenue</strong>. Drag <strong>Campaign Name</strong> to Rows, <strong>Line Total</strong> to Text, and add <strong>Campaign Days</strong> = <code>DATEDIFF('day', MIN([Start Date]), MIN([End Date])) + 1</code> beside it. Sort by Line Total descending.</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Campaign Days
+DATEDIFF('day', MIN([Start Date]), MIN([End Date])) + 1</code></pre>
+<ol start="27">
+<li>Read the totals. Note that the grand total <strong>$8,791,874.83</strong> counts the seven overlap days twice (once per campaign). Revenue on days with at least one live campaign, counted once, is <strong>$8,364,409.10</strong>; the difference, <strong>$427,465.73</strong>, is 1–7 December 2025.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Campaign revenue table with eight rows sorted descending, Summer Trail 2026 at the top with $2,324,024.33 and 42 days.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> Campaign Days has <strong>220</strong> rows. Days 2025-01-01 to 2026-10-31 (669): <strong>456</strong> with no campaign, <strong>206</strong> with one, <strong>7</strong> with two. Revenue by campaign (method: sum LineTotal for OrderDate between Start and End inclusive): Summer Trail 2026 <strong>$2,324,024.33</strong> (42 days) · Summer Trail <strong>$2,062,060.44</strong> (42) · Holiday Gift Guide <strong>$1,304,570.15</strong> (24) · Fall Layers <strong>$749,281.30</strong> (28) · Black Friday Week <strong>$701,055.49</strong> (14) · Spring Kickoff <strong>$640,060.18</strong> (28) · Memorial Day Paddle <strong>$543,946.57</strong> (14) · New Year Reset <strong>$466,876.37</strong> (28). Average daily revenue inside a campaign $39,269.53 vs $31,158.75 outside.</p>
+</blockquote>
+<h2 id="part-d-dynamic-date-ranges-with-parameters-15-min">Part D: Dynamic date ranges with parameters (≈15 min)</h2>
+<p>Back in the <strong>Meridian Sales</strong> data source. Lena wants rolling and fiscal windows she can re-anchor without editing a calculation.</p>
+<ol start="28">
+<li>The <strong>Anchor Date</strong> parameter from Part B is workbook-wide; reuse it. Create a second parameter <strong>Months Back</strong>: data type <strong>Integer</strong>, current value <strong>12</strong>, allowable values <strong>Range</strong> 1 to 36, step 1. Show both parameters.</li>
+<li>Create <strong>In Range</strong>, <strong>Revenue In Range</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// In Range: last N months ending on the anchor day (strict &gt; excludes the day 12 months back)
+[Order Date] &gt; DATEADD('month', -[Months Back], [Anchor Date])
+AND [Order Date] &lt;= [Anchor Date]</code></pre>
+<pre class="highlight"><code class="language-text">// Revenue In Range
+SUM(IF [In Range] THEN [Line Total] END)</code></pre>
+<ol start="30">
+<li>New worksheet <strong>Dynamic range</strong>. Drag <strong>Revenue In Range</strong> to Text. It reads <strong>$13,068,366.99</strong>: November 2025 to October 2026. Change <strong>Months Back</strong> to 3: <strong>$3,416,629.92</strong>; to 6: <strong>$7,988,364.99</strong>; back to 12.</li>
+<li>Create <strong>In Range LY</strong>, <strong>Revenue In Range LY</strong> and <strong>Range Growth %</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// In Range LY: the same window shifted back one year
+[Order Date] &gt; DATEADD('year', -1, DATEADD('month', -[Months Back], [Anchor Date]))
+AND [Order Date] &lt;= DATEADD('year', -1, [Anchor Date])</code></pre>
+<pre class="highlight"><code class="language-text">// Revenue In Range LY
+SUM(IF [In Range LY] THEN [Line Total] END)</code></pre>
+<pre class="highlight"><code class="language-text">// Range Growth %
+([Revenue In Range] - [Revenue In Range LY]) / [Revenue In Range LY]</code></pre>
+<ol start="32">
+<li>Add both to the sheet: LY <strong>$11,543,712.01</strong>, growth <strong>13.21%</strong>.</li>
+<li>Create <strong>Fiscal Year Start</strong>, <strong>In FYTD</strong>, <strong>Revenue FYTD</strong> (Meridian's fiscal year starts 1 October):</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Fiscal Year Start: 1 October of the fiscal year containing the anchor
+IF MONTH([Anchor Date]) &gt;= 10
+THEN MAKEDATE(YEAR([Anchor Date]), 10, 1)
+ELSE MAKEDATE(YEAR([Anchor Date]) - 1, 10, 1) END</code></pre>
+<pre class="highlight"><code class="language-text">// In FYTD
+[Order Date] &gt;= [Fiscal Year Start] AND [Order Date] &lt;= [Anchor Date]</code></pre>
+<pre class="highlight"><code class="language-text">// Revenue FYTD
+SUM(IF [In FYTD] THEN [Line Total] END)</code></pre>
+<ol start="34">
+<li>Add <strong>Revenue FYTD</strong>. With the anchor at 2026-10-31 it reads <strong>$786,398.48</strong>: October 2026 is the first month of FY2027. Change <strong>Anchor Date</strong> to <strong>30 September 2026</strong>: <strong>$12,961,664.15</strong>, the full FY2026. Set the anchor back to 2026-10-31.</li>
+<li>In the Data pane, right-click any field → <strong>Group by → Folder</strong>, then create folders <strong>Dates &amp; Ranges</strong>, <strong>Inventory</strong>, <strong>Parsing</strong>, <strong>Retention</strong> and drag today's fields into them. Open each calculation and confirm the <code>//</code> comment line is there (copy from <code>snippets/calcs.txt</code> if not).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> Anchor 2026-10-31, Months Back 12: Revenue In Range <strong>$13,068,366.99</strong>; LY <strong>$11,543,712.01</strong>; growth <strong>13.21%</strong>. Months Back 3 → <strong>$3,416,629.92</strong>; 6 → <strong>$7,988,364.99</strong>. Revenue FYTD at anchor 2026-10-31 = <strong>$786,398.48</strong>; at anchor 2026-09-30 = <strong>$12,961,664.15</strong>. Anchor 2025-12-31 with 12 back = <strong>$11,815,659.61</strong> (calendar 2025). Method: sum LineTotal with <code>OrderDate &gt; anchor − N months</code> and <code>OrderDate &lt;= anchor</code>.</p>
+</blockquote>
+<h2 id="part-e-string-parsing-with-regular-expressions-12-min">Part E: String parsing with regular expressions (≈12 min)</h2>
+<p>Tomás wants structure pulled out of codes and names. One line each.</p>
+<ol start="36">
+<li>Create the six fields below (all in the <strong>Parsing</strong> folder):</li>
+</ol>
+<pre class="highlight"><code class="language-text">// SKU Category Code: MO-CAM-1001 -&gt; CAM
+REGEXP_EXTRACT([SKU], 'MO-([A-Z]{3})-')</code></pre>
+<pre class="highlight"><code class="language-text">// Promo Pct: BF25 -&gt; 25, LOYAL5 -&gt; 5, blank -&gt; NULL
+INT(REGEXP_EXTRACT([Promo Code], '(\d+)$'))</code></pre>
+<pre class="highlight"><code class="language-text">// Promo Family: strip the trailing digits
+REGEXP_REPLACE([Promo Code], '\d+$', '')</code></pre>
+<pre class="highlight"><code class="language-text">// Email Domain: negative token counts from the right
+SPLIT([Email], '@', -1)</code></pre>
+<pre class="highlight"><code class="language-text">// Is Pro Product: \b is a word boundary
+REGEXP_MATCH([Product Name], '\bPro\b')</code></pre>
+<pre class="highlight"><code class="language-text">// SKU Number: the last four digits, equals Product ID
+INT(REGEXP_EXTRACT([SKU], '-(\d{4})$'))</code></pre>
+<ol start="37">
+<li>New worksheet <strong>Parsing check</strong>. Drag <strong>SKU Category Code</strong> to Rows, <strong>Category</strong> to Rows, <strong>Products (Count)</strong> to Text. Seven rows, each code paired with exactly one category: ACC 48, APP 53, CAM 49, CLI 48, FOO 48, HIK 48, WAT 49.</li>
+<li>Clear the sheet. <strong>Promo Pct</strong> to Rows (discrete), <strong>Line Total</strong> to Text. Four rows plus Null. Add <code>AVG([Discount])</code> beside it: Promo Pct ÷ 100 equals the average discount on every row, a free data-quality check.</li>
+<li>Clear. <strong>Email Domain</strong> to Rows, <strong>Customers (Count)</strong> to Text: three domains.</li>
+<li>Clear. <strong>Is Pro Product</strong> to Rows, <strong>Products (Count)</strong> and <strong>Line Total</strong> to Text: <strong>32</strong> True.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> SKU Category Code: 7 codes, one category each (CAM 49 · APP 53 · WAT 49 · ACC/CLI/FOO/HIK 48). Promo Pct revenue: 5 → <strong>$5,160,483.19</strong> · 10 → <strong>$10,050,926.73</strong> (SPRING10 + FALL10) · 15 → <strong>$4,561,681.34</strong> · 25 → <strong>$4,080,750.16</strong>; Promo Pct ÷ 100 = Discount on 100% of promo lines. Email Domain: <strong>mail.example.org 8,014 · example.com 8,010 · inbox.example.net 7,976</strong> (= 24,000). Is Pro Product: <strong>32</strong> products, revenue <strong>$4,191,487.08</strong>. Method: Python <code>re</code> with the same patterns over products.csv, sales_all.csv and customers.csv.</p>
+</blockquote>
+<h2 id="part-f-retention-curve-with-a-fixed-cohort-and-the-dates-scaffold-15-min">Part F: Retention curve with a FIXED cohort and the Dates scaffold (≈15 min)</h2>
+<p>Dana wants to know whether 2024's new customers come back. <strong>First Order Date</strong> exists from Level 2 Module 3 (or Rejoining step 5).</p>
+<ol start="41">
+<li>Create the four fields (folder <strong>Retention</strong>):</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Cohort Quarter: the quarter of the customer's first order
+DATETRUNC('quarter', [First Order Date])</code></pre>
+<pre class="highlight"><code class="language-text">// Cohort Size: fixed so quarter filters cannot shrink it
+{FIXED [Cohort Quarter] : COUNTD([Customer ID])}</code></pre>
+<pre class="highlight"><code class="language-text">// Quarters Since Cohort
+DATEDIFF('quarter', [Cohort Quarter], [Order Date])</code></pre>
+<pre class="highlight"><code class="language-text">// Retention %: distinct active customers over the fixed cohort size
+COUNTD([Customer ID]) / MIN([Cohort Size])</code></pre>
+<ol start="42">
+<li>New worksheet <strong>Retention</strong>. Drag <strong>Quarters Since Cohort</strong> to Columns (right-click → <strong>Dimension</strong>, <strong>Discrete</strong>). Drag <strong>Retention %</strong> to Rows; format as percentage with 1 decimal. Drag <strong>Cohort Quarter</strong> to Color (as the discrete <strong>Quarter</strong> of a date, e.g. "Q1 2024").</li>
+<li>Drag <strong>Cohort Quarter</strong> to Filters → <strong>Range of Dates</strong> → <strong>1 January 2024</strong> to <strong>31 December 2024</strong>. Four lines, all starting at 100% at quarter 0.</li>
+<li>Add <strong>Cohort Size</strong> to Detail and to the tooltip: Q1 2024 <strong>560</strong>, Q2 <strong>845</strong>, Q3 <strong>737</strong>, Q4 <strong>711</strong>.</li>
+<li>The last point of each line (2026-Q4) is October 2026 only. Create <strong>Partial Quarter</strong> = <code>[Order Date] &gt; #2026-09-30#</code> and drop it on Shape, or simply annotate the point. Do not delete it: Dana should see that the drop is a partial quarter, not churn.</li>
+<li>Where is the scaffold? Every 2024 cohort is active in every later quarter, so no quarter is missing from this view. If a cohort went silent, the mark would vanish; replacing <strong>Quarters Since Cohort</strong> with <strong>Quarter of Date (Dates)</strong> on Columns keeps the quarter as a real row with a zero. Try it: the axis changes to calendar quarters and nothing disappears.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: four retention lines from quarter 0 at 100% dropping to 20–30% and oscillating, with a dip at every Q1 and a flagged partial last point.</em></p>
+<p>✅ <strong>Checkpoint F:</strong> 2024-Q1 cohort = <strong>560</strong> customers. Retention % by quarters since cohort 1 → 11: <strong>22.9, 25.9, 27.1, 20.0, 27.0, 29.1, 28.4, 18.2, 26.2, 29.3, 9.5</strong> (last = partial 2026-Q4). Active counts: 128, 145, 152, 112, 151, 163, 159, 102, 147, 164, 53. Cohort sizes Q2–Q4 2024: <strong>845 / 737 / 711</strong>; their quarter-1 retention 26.2% / 27.0% / 19.0%. Method: first order per CustomerID, cohort = its quarter; distinct customers per (cohort, order quarter) ÷ cohort size.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L3-M04.twbx</code> (<strong>File → Save As</strong>, type <strong>Tableau Packaged Workbook</strong>; it must include the <code>Meridian Campaigns</code> data source and <code>campaigns.csv</code>).</li>
+<li>What you built: a scaffolded month view (Padding vs Scaffold), inventory aging with a FIXED last-movement date and an Anchor Date parameter, a 220-row Campaign Days scaffold with Active Campaigns and campaign revenue, In Range / LY / FYTD measures driven by Anchor Date and Months Back, six parsing fields, and a retention curve for the 2024 cohorts; all calcs commented and in folders.</li>
+<li>What's next: Module 5 opens <code>Meridian-L3-M04.twbx</code> to add the <em>Category bar</em> sheet and the <em>Extension test</em> dashboard (saved as <code>Meridian-L3-M05.twbx</code>); its embed page, REST, Metadata and VizQL Data Service parts run against your Cloud site. The capstone reuses <strong>Anchor Date</strong>, <strong>Months Back</strong> and <strong>Revenue In Range</strong> by name.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Category → Channel flow (Sankey-style) via a union scaffold.</strong> Recipe, in the Meridian Sales source or a copy: (a) On the Data Source page, drag <code>sales_all.csv</code> onto the Sales table to create a <strong>Union</strong> of Sales with itself; Tableau adds a <strong>Table Name</strong> field. (b) Create <strong>Path</strong> = <code>IF [Table Name] = "sales_all.csv" THEN 1 ELSE 49 END</code>, then right-click it → <strong>Create → Bins</strong>, size <strong>1</strong>. (c) New sheet: <strong>Path (bin)</strong> to Columns, right-click → <strong>Show Missing Values</strong>; 49 columns appear although only two exist in the data. That is deliberate densification. (d) Create <strong>T</strong> = <code>(INDEX() - 25) / 4</code>, <strong>Sigmoid</strong> = <code>1 / (1 + EXP(1) ^ -[T])</code>, <strong>Left Position</strong> = <code>RUNNING_SUM(SUM([Line Total])) / TOTAL(SUM([Line Total]))</code> computed along <strong>Category</strong>, <strong>Right Position</strong> = the same computed along <strong>Channel</strong>, <strong>Curve</strong> = <code>[Left Position] + ([Right Position] - [Left Position]) * [Sigmoid]</code>. (e) Put <strong>Curve</strong> on Rows, <strong>Category</strong> and <strong>Channel</strong> on Detail, Marks = Line, <strong>Size</strong> = <code>SUM([Line Total])</code>, and set each table calc's <strong>Compute Using</strong>: T along Path (bin); Left Position along Category (restart none); Right Position along Channel. — <em>Answer:</em> 14 ribbons. Widest: Water Sports → Store <strong>$11,359,020.51</strong> (22.4% of revenue), then Water Sports → Online <strong>$8,479,866.43</strong>. Thinnest: Accessories → Online <strong>$1,216,313.58</strong>. A production Sankey uses polygons and a line-width calc; the learning goal here is that 47 of the 49 points per ribbon are padded cells that only table calcs can see.</li>
+<li><strong>Live anchor.</strong> Add a string parameter <strong>Anchor Mode</strong> with values "Use today" / "Pick a date" and <strong>Effective Anchor</strong> = <code>IF [Anchor Mode] = "Use today" THEN TODAY() ELSE [Anchor Date] END</code>; swap it into In Range. — <em>Answer:</em> with today after 2026-10-31 the rolling 12 falls month by month because data ends on 2026-10-31; anchoring on <code>DATEADD('day', -1, DATETRUNC('month', TODAY()))</code> (last complete month-end) is the usual fix.</li>
+<li><strong>Aging at another anchor.</strong> Set Anchor Date to <strong>2026-01-31</strong> and read Zero-Stock Combos and Units at Anchor. — <em>Answer:</em> <strong>59</strong> zero-stock combinations, <strong>109,641</strong> units (REFERENCE_NUMBERS).</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>April 2026 still blank after wrapping in ZN</td>
+<td>The cell is padded (Show Missing Values); SUM was never evaluated</td>
+<td>Use <code>ZN(LOOKUP(SUM([Line Total]), 0))</code> with Compute Using → Table (across), or put <strong>Date (Dates)</strong> on the shelf instead of Order Date</td>
+</tr>
+<tr>
+<td>Scaffold sheet shows 60 months from 2022</td>
+<td>Dates rows ignore Sales filters</td>
+<td>Filter on <strong>Date (Dates)</strong> as a range; never filter the scaffold with a Sales field</td>
+</tr>
+<tr>
+<td>Join dialog only offers <code>=</code></td>
+<td>Cross-database join (campaigns.csv in a different connection)</td>
+<td>Add campaigns.csv to the <strong>same</strong> text-file connection (the dates.csv connection's left pane); or join on a calculation <code>1 = 1</code> and add a data source filter <code>[Date] &gt;= [Start Date] AND [Date] &lt;= [End Date]</code>; both give 220 rows</td>
+</tr>
+<tr>
+<td>Campaign Days shows 14,608 rows</td>
+<td>Operators left at <code>=</code> or one clause missing</td>
+<td>Re-open the join: clause 1 <strong>StartDate &lt;= Date</strong>, clause 2 <strong>EndDate &gt;= Date</strong></td>
+</tr>
+<tr>
+<td>"Cannot mix aggregate and non-aggregate" on Retention %</td>
+<td>Cohort Size used bare</td>
+<td>Wrap it: <code>COUNTD([Customer ID]) / MIN([Cohort Size])</code></td>
+</tr>
+<tr>
+<td>Retention % reads 100% in every quarter</td>
+<td>Denominator computed in the view, not FIXED</td>
+<td>Cohort Size must be <code>{FIXED [Cohort Quarter] : COUNTD([Customer ID])}</code></td>
+</tr>
+<tr>
+<td>Promo Pct sorts 10, 15, 25, 5</td>
+<td>REGEXP_EXTRACT returns text</td>
+<td>Wrap in <code>INT()</code></td>
+</tr>
+<tr>
+<td>Months Since Last Movement is Null for some rows</td>
+<td>Last Movement Date is Null (never any stock) or Anchor earlier than all snapshots</td>
+<td>None in Meridian; check the Anchor Date parameter value</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All calculations used in this lab, in order (also in <code>snippets/calcs.txt</code>):</p>
+<pre class="highlight"><code class="language-text">// Part A
+ZN(SUM([Line Total]))
+ZN(LOOKUP(SUM([Line Total]), 0))                       // Compute Using: Table (across)
+IF ISNULL(SUM([Line Total])) THEN "No sales" ELSE "Sales" END
+
+// Part B   (parameter Anchor Date: Date, default 2026-10-31)
+{FIXED [Store ID], [Product ID] : MAX(IF [Units On Hand] &gt; 0 THEN [Snapshot Date] END)}
+DATEDIFF('month', [Last Movement Date], [Anchor Date])
+IF [Months Since Last Movement] = 0 THEN "0 - In stock"
+ELSEIF [Months Since Last Movement] &lt;= 2 THEN "1-2 months"
+ELSEIF [Months Since Last Movement] &lt;= 6 THEN "3-6 months" ELSE "7+ months" END
+COUNTD([Store ID] + "|" + STR([Product ID]))
+SUM(IF [Snapshot Date] = [Anchor Date] THEN [Units On Hand] END)
+SUM(IF [Units On Hand] = 0 THEN 1 ELSE 0 END)
+
+// Part C   (join Campaigns to Dates: [Start Date] &lt;= [Date] AND [End Date] &gt;= [Date])
+COUNTD([Campaign ID])
+DATEDIFF('day', MIN([Start Date]), MIN([End Date])) + 1
+
+// Part D   (parameter Months Back: Integer, default 12, range 1-36)
+[Order Date] &gt; DATEADD('month', -[Months Back], [Anchor Date]) AND [Order Date] &lt;= [Anchor Date]
+SUM(IF [In Range] THEN [Line Total] END)
+[Order Date] &gt; DATEADD('year', -1, DATEADD('month', -[Months Back], [Anchor Date]))
+AND [Order Date] &lt;= DATEADD('year', -1, [Anchor Date])
+SUM(IF [In Range LY] THEN [Line Total] END)
+([Revenue In Range] - [Revenue In Range LY]) / [Revenue In Range LY]
+IF MONTH([Anchor Date]) &gt;= 10 THEN MAKEDATE(YEAR([Anchor Date]), 10, 1)
+ELSE MAKEDATE(YEAR([Anchor Date]) - 1, 10, 1) END
+[Order Date] &gt;= [Fiscal Year Start] AND [Order Date] &lt;= [Anchor Date]
+SUM(IF [In FYTD] THEN [Line Total] END)
+
+// Part E
+REGEXP_EXTRACT([SKU], 'MO-([A-Z]{3})-')
+INT(REGEXP_EXTRACT([Promo Code], '(\d+)$'))
+REGEXP_REPLACE([Promo Code], '\d+$', '')
+SPLIT([Email], '@', -1)
+REGEXP_MATCH([Product Name], '\bPro\b')
+INT(REGEXP_EXTRACT([SKU], '-(\d{4})$'))
+
+// Part F
+DATETRUNC('quarter', [First Order Date])
+{FIXED [Cohort Quarter] : COUNTD([Customer ID])}
+DATEDIFF('quarter', [Cohort Quarter], [Order Date])
+COUNTD([Customer ID]) / MIN([Cohort Size])
+[Order Date] &gt; #2026-09-30#
+
+// Stretch 1 (Sankey)
+IF [Table Name] = "sales_all.csv" THEN 1 ELSE 49 END
+(INDEX() - 25) / 4
+1 / (1 + EXP(1) ^ -[T])
+RUNNING_SUM(SUM([Line Total])) / TOTAL(SUM([Line Total]))
+[Left Position] + ([Right Position] - [Left Position]) * [Sigmoid]</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>S038 × Camping Jun 2025–Oct 2026: 17 months, 16 with sales, Apr 2026 = $0; window total $32,272.75 (101 lines); 60 months without a Dates filter</td>
+</tr>
+<tr>
+<td>B</td>
+<td>42 zero-unit combos at 2026-10-31 (W 15 · C 12 · E 10 · M 5); months since 0/1/2/4 = 2,498/36/5/1; zero-stock by month Nov 25→Oct 26 = 52, 57, 59, 33, 17, 7, 9, 4, 7, 9, 18, 42; Units at Anchor 134,219</td>
+</tr>
+<tr>
+<td>C</td>
+<td>220 Campaign Days rows; 456/206/7 days with 0/1/2 campaigns; Summer Trail 2026 $2,324,024.33 · Summer Trail $2,062,060.44 · Holiday Gift Guide $1,304,570.15 · Fall Layers $749,281.30 · Black Friday Week $701,055.49 · Spring Kickoff $640,060.18 · Memorial Day Paddle $543,946.57 · New Year Reset $466,876.37; total $8,791,874.83, deduped $8,364,409.10</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Rolling 12 $13,068,366.99; LY $11,543,712.01; +13.21%; 3 months $3,416,629.92; 6 months $7,988,364.99; FYTD @2026-10-31 $786,398.48; @2026-09-30 $12,961,664.15</td>
+</tr>
+<tr>
+<td>E</td>
+<td>7 SKU codes (CAM 49, APP 53, WAT 49, others 48); Promo Pct 5/10/15/25 → $5,160,483.19 / $10,050,926.73 / $4,561,681.34 / $4,080,750.16; domains 8,014 / 8,010 / 7,976; 32 Pro products, $4,191,487.08</td>
+</tr>
+<tr>
+<td>F</td>
+<td>2024-Q1 cohort 560; retention Q+1…Q+11 = 22.9, 25.9, 27.1, 20.0, 27.0, 29.1, 28.4, 18.2, 26.2, 29.3, 9.5 (partial); cohorts Q2–Q4 = 845 / 737 / 711</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-03-dashboard-design-systems/index.html">← L3 · 03 Advanced dashboard design and design systems</a><a class="pn next" href="../module-05-extensions-embedding-apis/index.html">L3 · 05 Extensions, embedding and APIs →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

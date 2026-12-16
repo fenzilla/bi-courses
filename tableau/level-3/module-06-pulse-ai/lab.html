@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Tableau Pulse and AI · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li class="current"><a href="index.html">06 · Tableau Pulse and AI</a></li><li><a href="../module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 06</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-06-pulse-ai-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-06-tableau-pulse-and-ai-audited">Lab 06: Tableau Pulse and AI, audited</h1>
+<p><strong>Course:</strong> Tableau · Level 3 · Module 06<br />
+<strong>Time:</strong> 90 minutes (Part A ≈ 30 min; Parts B–D ≈ 15 min each; Part E ≈ 15 min)<br />
+<strong>Stakeholder request:</strong> Dana Whitfield, CEO, asks: "I want five numbers in my inbox every Monday: revenue, margin, orders, online share and return rate, with a sentence on what moved and why." Lena Okafor, Finance Controller, adds: "Nothing generated by an AI reaches Dana until it has been checked against the numbers Finance signed off." Sam Kowalczyk, IT, adds: "And I need a spec I can govern."<br />
+<strong>You will build:</strong> five Tableau Pulse metric definitions on the certified published source with goals from the 2026 targets, a validation log for the insights Pulse (and Tableau Agent) produce, two corrected AI-drafted calculations, two Explain Data readings verified by hand, and a metrics specification document.<br />
+<strong>Start from:</strong> <code>Meridian-L3-M05.twbx</code> and the published data source <em>Meridian Sales (Certified)</em> from Module 1 (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L3-M06.twbx</code> plus <code>pulse-metrics-spec.md</code></p>
+<blockquote>
+<p><strong>Licensing and fallbacks.</strong> Tableau Pulse needs a <strong>Tableau Cloud</strong> site (a trial site is fine) with Pulse enabled by the site admin. Tableau Agent additionally needs the <strong>Tableau+</strong> edition with generative AI enabled. Explain Data works in Tableau Desktop 2025.x and web authoring. Every part below has a <strong>Fallback</strong> box: if you cannot run the live feature you complete the same part as a design-and-validation exercise using <code>snippets/ai_outputs.md</code>. The fallback path is graded identically; the point of the lab is the validation, not the clicking. Pulse and Agent menu labels change with each quarterly Cloud release: where a label here does not match, use the location described and note the difference in your spec.</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>shared-data/data/L1-core/sales_all.csv</code>, <code>products.csv</code>, <code>stores.csv</code>, <code>dates.csv</code>; <code>shared-data/data/L2-analyst/targets_monthly.csv</code>, <code>returns.csv</code>; this module's <code>snippets/ai_outputs.md</code> and <code>snippets/pulse-metrics-spec-template.md</code>.</li>
+<li>Reference: <code>shared-data/REFERENCE_NUMBERS.md</code>, especially <em>Revenue by year</em>, <em>Monthly revenue 2024 vs 2025</em>, <em>Revenue by channel and year</em>, <em>Target vs actual by year</em>, the Tableau Level 1 <em>Monthly series</em> table, and the <strong>Level 3 Module 6 appendix</strong> (values computed for this lab: 2026 monthly metrics, Water Sports July 2025 detail, Portland ME detail).</li>
+<li>Concepts from the lecture this lab exercises, in deck order: the feature map and what is retired (slides "What Tableau calls AI, as of 2026", "Where each feature runs and what it costs", "Generative versus statistical AI in Tableau"); the Pulse object model and defining a metric ("The Pulse object model", "Defining a metric", demo "Define the Revenue metric live"); insight types ("Insight types Pulse can generate"); following and digests ("Following, digests and mobile"); Pulse limits ("Pulse versus a dashboard", "Requirements and limitations to state up front"); Tableau Agent and its failure modes ("What Tableau Agent can do in web authoring", "Requirements and failure modes", "Agent's rolling 12-month suggestion, corrected", demo "Prompting Tableau Agent"); Explain Data ("Running and reading Explain Data", "Water Sports, July 2025: what the numbers say"); governance and the validation log ("Governing AI features on a Tableau Cloud site", "The validation log: one row per AI statement", "An AI sentence about Meridian is a claim, not a fact…").</li>
+<li>Field names: the certified source uses the Level 2 names with spaces (Module 1's wrap-up restored <code>Line Total</code>, <code>Line Cost</code> and <code>Target Revenue</code> after its rename demonstration): <code>[Line Total]</code>, <code>[Line Cost]</code>, <code>[Order Date]</code>, <code>[Order ID]</code>, <code>[Order Line ID]</code>, <code>[Store ID]</code>, <code>[Store Name]</code>, <code>[Region]</code>, <code>[Channel]</code>, <code>[Category]</code>, <code>[Subcategory]</code>, <code>[Brand]</code>, <code>[Open Date]</code>, plus <code>[Return ID]</code>, <code>[Return Date]</code> from Returns and <code>[Target Revenue]</code>, <code>[Target Date]</code> from Targets. If your source still has raw CSV names (<code>LineTotal</code>, <code>OrderDate</code> …), use those.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file-or-the-published-source">Rejoining if you don't have the previous file or the published source</h3>
+<ol>
+<li>Open Tableau Desktop → <strong>Connect → Text file</strong> → <code>shared-data/data/L1-core/sales_all.csv</code>.</li>
+<li>On the Data Source page drag <code>products.csv</code> and <code>stores.csv</code> onto the canvas to relate them (Sales–Products on ProductID; Sales–Stores on StoreID). Drag <code>shared-data/data/L2-analyst/returns.csv</code> and relate Sales–Returns on OrderLineID. Drag <code>targets_monthly.csv</code> and relate Stores–Targets on StoreID (Targets is only used for the goal computation in Part A step 3; a loose relationship is fine for that).</li>
+<li>Rename: <code>LineTotal</code> → <strong>Line Total</strong>, <code>LineCost</code> → <strong>Line Cost</strong>, <code>OrderDate</code> → <strong>Order Date</strong>, <code>OrderID</code> → <strong>Order ID</strong>, <code>OrderLineID</code> → <strong>Order Line ID</strong>, <code>StoreName</code> → <strong>Store Name</strong>, <code>OpenDate</code> → <strong>Open Date</strong>, <code>TargetRevenue</code> → <strong>Target Revenue</strong>, <code>ReturnID</code> → <strong>Return ID</strong>, <code>ReturnDate</code> → <strong>Return Date</strong>.</li>
+<li><strong>Data Source page → Extract</strong>, then create the calculated fields below (<strong>Analysis → Create Calculated Field…</strong>):</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Revenue
+SUM([Line Total])
+
+// Margin %
+(SUM([Line Total]) - SUM([Line Cost])) / SUM([Line Total])
+
+// Orders
+COUNTD([Order ID])
+
+// Online Share %
+SUM(IF [Channel] = "Online" THEN [Line Total] END) / SUM([Line Total])
+
+// Return Rate
+COUNT([Return ID]) / COUNT([Order Line ID])</code></pre>
+<ol start="5">
+<li>Drag <strong>Revenue</strong> to Text on Sheet 1: it must read <strong>50,613,219.96</strong>. If you have a Tableau Cloud site, <strong>Server → Publish Data Source…</strong>, name it <em>Meridian Sales (Certified)</em>, embed the extract, and (as a site admin) certify it. Without a site, continue with the fallback boxes.</li>
+</ol>
+<hr />
+<h2 id="part-a-define-five-pulse-metrics-30-min">Part A: Define five Pulse metrics (≈30 min)</h2>
+<p>Pulse builds metrics from <strong>metric definitions</strong> on a <strong>published</strong> data source. You define each measure once; followers choose adjustable filter values; Pulse writes the insights. Before defining anything, compute the Revenue goal.</p>
+<h3 id="a1-compute-the-revenue-goal-from-the-2026-targets">A.1 Compute the Revenue goal from the 2026 targets</h3>
+<p>Lena's rule: the monthly Revenue goal in Pulse is the <strong>average 2026 monthly target</strong> across all stores and categories.</p>
+<ol>
+<li>In Desktop, new worksheet named <strong>Target 2026</strong>.</li>
+<li>Drag <strong>Target Date</strong> to <strong>Filters</strong>, choose <strong>Years</strong>, tick <strong>2026</strong> only.</li>
+<li>Drag <strong>Target Revenue</strong> to Text. Read the value: <strong>13,252,487</strong>. This matches the 2026 row of <em>Target vs actual by year</em> in REFERENCE_NUMBERS.</li>
+<li>Create a calculated field:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Target 2026 Monthly Average
+SUM([Target Revenue]) / 12</code></pre>
+<ol start="5">
+<li>Replace Text with <strong>Target 2026 Monthly Average</strong>. It reads <strong>1,104,373.92</strong>. Round to <strong>1,104,374</strong> for the goal.</li>
+<li>Optional: drag <strong>Target Date</strong> (Month, discrete) to Rows to see the monthly profile: January $580,333 up to July $1,777,435; the goal is an average, so Pulse will show summer months well above goal and winter months below. Write that caveat down for Part E.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A.1:</strong> 2026 total target <strong>$13,252,487</strong> (SUM of TargetRevenue where Year = 2026: 40 stores × 7 categories × 12 months = 3,360 rows); monthly average <strong>$1,104,373.92</strong>.</p>
+</blockquote>
+<h3 id="a2-define-the-revenue-metric-the-demo-repeated">A.2 Define the Revenue metric (the demo, repeated)</h3>
+<ol>
+<li>Sign in to your Tableau Cloud site. In the left navigation click <strong>Pulse</strong>.</li>
+<li>Click <strong>New Metric Definition</strong> (top right; the label may read <em>Create Definition</em> on your release).</li>
+<li><strong>Data source:</strong> pick <em>Meridian Sales (Certified)</em>. Pulse lists only published sources with a date field.</li>
+<li><strong>Name:</strong> <code>Revenue</code>. <strong>Description:</strong> <code>Net revenue after discount: SUM of Line Total by Order Date. Goal = 2026 target monthly average. Owner: Lena Okafor.</code></li>
+<li><strong>Measure:</strong> <code>Line Total</code>; <strong>Aggregation:</strong> <code>Sum</code>.</li>
+<li><strong>Time dimension:</strong> <code>Order Date</code>.</li>
+<li><strong>Definition filters:</strong> none (the certified source already carries the Module 1 data policy; do not add a Region filter here, that is what adjustable filters are for).</li>
+<li><strong>Adjustable metric filters:</strong> add <code>Region</code> and <code>Category</code>.</li>
+<li><strong>Goal:</strong> <code>1104374</code>; direction <strong>Higher is better</strong> (the label may be <em>Favorable direction: Up</em>).</li>
+<li><strong>Number format:</strong> Currency, symbol <code>$</code>, <strong>0</strong> decimals, abbreviate large numbers (so $786K reads cleanly in a digest).</li>
+<li><strong>Insight settings</strong> (sometimes under an <em>Insights</em> or <em>Advanced</em> tab): under dimensions Pulse may use to explain changes, allow <strong>Region, Category, Channel</strong> only; leave all insight types enabled for now.</li>
+<li><strong>Comparisons:</strong> keep <strong>Previous period</strong> and <strong>Previous year</strong>.</li>
+<li><strong>Save definition</strong>. Pulse opens the first metric created from it (no adjustable filter values applied). Click <strong>Follow</strong>.</li>
+<li>Read the metric page. The current period should be <strong>October 2026</strong>. If Pulse shows a later, nearly empty month because it uses today's date as current, change the time granularity to <strong>Month</strong> and step back one period; note this behaviour for Part E.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Revenue metric page in Pulse with the headline $786K for October 2026, a goal line at $1.1M, and the first insight sentences below the sparkline.</em></p>
+</blockquote>
+<h3 id="a3-define-margin-ratio-metric">A.3 Define Margin % (ratio metric)</h3>
+<p>Pulse definitions carry one measure. A ratio needs the <strong>advanced definition</strong> option, where you write a calculation instead of picking one field.</p>
+<ol>
+<li><strong>Pulse → New Metric Definition</strong>; same data source; name <code>Margin %</code>; description <code>Gross margin as a share of revenue: (Revenue − Cost) ÷ Revenue. Owner: Lena Okafor.</code></li>
+<li>In the <strong>Measure</strong> section choose the option to define the measure with a calculation (labelled <strong>Advanced definition</strong> or <strong>Custom calculation</strong> depending on release). Enter:</li>
+</ol>
+<pre class="highlight"><code class="language-text">(SUM([Line Total]) - SUM([Line Cost])) / SUM([Line Total])</code></pre>
+<ol start="3">
+<li><strong>Time dimension:</strong> <code>Order Date</code>. <strong>Adjustable filters:</strong> <code>Region</code>, <code>Category</code>, <code>Brand</code>. <strong>Goal:</strong> <code>0.46</code>, higher is better.</li>
+<li><strong>Number format:</strong> Percentage, <strong>1</strong> decimal.</li>
+<li><strong>Insight settings:</strong> allow <code>Category</code>, <code>Brand</code>, <code>Channel</code>. <strong>Disable</strong> <em>Top contributors</em> for this metric: contribution to a ratio is not additive and Pulse's driver sentences are misleading for ratios.</li>
+<li>Save, <strong>Follow</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Fallback if your site has no advanced definition option:</strong> in Desktop add <code>Margin %</code> (the formula above) to the published data source as a calculated field, republish the source, then define the Pulse metric with <strong>Measure = Margin %</strong>, aggregation shown as the field's own aggregation. If Pulse refuses an aggregate calculated field on your release, record that in the spec and define the metric on paper.</p>
+</blockquote>
+<h3 id="a4-define-orders-online-share-and-return-rate">A.4 Define Orders, Online Share % and Return Rate</h3>
+<p>Repeat A.2 three times with these settings.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Measure / calculation</th>
+<th>Time dimension</th>
+<th>Adjustable filters</th>
+<th>Goal</th>
+<th>Format</th>
+<th>Insight settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Orders</strong></td>
+<td><code>Order ID</code>, aggregation <strong>Count (Distinct)</strong></td>
+<td>Order Date</td>
+<td>Region, Channel</td>
+<td><code>2124</code>, higher is better (2025 average month: 25,485 ÷ 12 = 2,123.75)</td>
+<td>Number, 0 decimals</td>
+<td>Allow Region, Channel; all insight types on</td>
+</tr>
+<tr>
+<td><strong>Online Share %</strong></td>
+<td>Advanced: <code>SUM(IF [Channel] = "Online" THEN [Line Total] END) / SUM([Line Total])</code></td>
+<td>Order Date</td>
+<td>Region, Category</td>
+<td><code>0.50</code>, higher is better</td>
+<td>Percentage, 1 decimal</td>
+<td>Allow Region, Category; disable Top contributors (ratio)</td>
+</tr>
+<tr>
+<td><strong>Return Rate</strong></td>
+<td>Advanced: <code>COUNT([Return ID]) / COUNT([Order Line ID])</code></td>
+<td><strong>Order Date</strong> (returns are attached to the order line they belong to)</td>
+<td>Category, Region</td>
+<td><code>0.075</code>, <strong>lower is better</strong></td>
+<td>Percentage, 2 decimals</td>
+<td>Allow Category, Region; disable Top contributors (ratio)</td>
+</tr>
+</tbody>
+</table>
+<p>Notes while you define them:</p>
+<ul>
+<li><strong>Return Rate's time dimension is a design decision.</strong> With <code>Order Date</code>, a month's rate is "returns of that month's orders", which is low for the newest months because their returns have not happened yet (October 2026 reads <strong>3.09%</strong>). With <code>Return Date</code>, the rate is "returns received this month ÷ orders placed this month", which is inflated in January by December's gifts (January 2026 reads <strong>17.35%</strong>). Lena chooses Order Date and accepts that the latest two months are immature. Write both numbers in the spec.</li>
+<li>Pulse cannot put two measures in one definition, which is why Online Share % is a ratio definition rather than "Online revenue next to total revenue".</li>
+</ul>
+<h3 id="a5-follow-recommend-and-set-the-digest">A.5 Follow, recommend, and set the digest</h3>
+<ol>
+<li>Open each of the five metrics and confirm <strong>Following</strong> shows on all five.</li>
+<li>On the Revenue metric, open the metric menu (⋯) → <strong>Recommend</strong> → group <strong>Executives</strong> (create the group as a site admin if it does not exist; add yourself). Recommended metrics appear on the Pulse home page of every member.</li>
+<li>Click your avatar → <strong>My Account Settings</strong> (or Pulse → <strong>Preferences</strong>). Under Pulse digest, set <strong>Frequency: Weekly</strong>, day <strong>Monday</strong>, channel <strong>Email</strong>. If your admin has connected the Tableau for Slack app, add <strong>Slack</strong>.</li>
+<li>Optional: in the Tableau Mobile app, sign in to the site; the five followed metrics appear on the home screen.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Pulse home page listing Revenue, Margin %, Orders, Online Share %, Return Rate as followed metrics, with the weekly digest preference dialog open.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> Revenue metric for <strong>October 2026 = $786,398</strong> (REFERENCE_NUMBERS monthly series: $786,398.48), below the goal of <strong>$1,104,374</strong>. Margin % for October 2026 = <strong>45.6%</strong> (45.61%). Orders October 2026 = <strong>2,094</strong>. Online Share % October 2026 = <strong>48.4%</strong> (48.38%). Return Rate (Order Date basis) October 2026 = <strong>3.09%</strong>; for <strong>July 2026</strong> it reads <strong>6.86%</strong> (310 returns of 4,519 lines). Five metrics followed, one weekly digest.</p>
+<p><strong>Fallback for all of Part A (no Tableau Cloud / no Pulse):</strong> complete A.1 in Desktop (it needs no Cloud), then fill in the summary table of <code>snippets/pulse-metrics-spec-template.md</code> with every setting above as if you had clicked it, including the goal computation, the Return Rate time-dimension decision and the insight-settings choices. Build a Desktop worksheet named <strong>Monthly Metrics</strong>: <code>Order Date</code> (Month, continuous) on Columns, Measure Values on Rows with <strong>Revenue, Margin %, Orders, Online Share %, Return Rate</strong>, and check the October 2026 values against Checkpoint A. This worksheet is also useful if you <em>do</em> have Pulse: it is your independent check.</p>
+</blockquote>
+<hr />
+<h2 id="part-b-read-and-validate-the-revenue-insights-15-min">Part B: Read and validate the Revenue insights (≈15 min)</h2>
+<p>Pulse writes its insights with a language model over numbers it computed. The numbers are usually right; the framing is sometimes not. Validate three live insights (or three provided ones) using the <strong>validation log</strong> format from the lecture.</p>
+<ol>
+<li>In Desktop create the validation log as a text file <code>validation-log.md</code> with this header (you will paste it into the spec in Part E):</li>
+</ol>
+<pre class="highlight"><code class="language-text">
+| # | Source | AI statement | Reference value and where it came from | Match? | Action |
+|---|---|---|---|---|---|</code></pre>
+<ol start="2">
+<li>Open the <strong>Revenue</strong> metric in Pulse. Set the time granularity to <strong>Month</strong> and the current period to <strong>October 2026</strong>. Read the insight cards below the chart: typically a period-over-period sentence, a prior-year sentence, a top-contributor sentence and, in the history section, a record-high note.</li>
+<li><strong>Validate the period-over-period insight.</strong> Pulse should say October 2026 is down about <strong>31.8%</strong> versus September 2026. Reference: $786,398.48 vs $1,152,825.72 (Level 1 <em>Monthly series</em>: Aug / Sep 2026 and Last month) → ($786,398.48 − $1,152,825.72) ÷ $1,152,825.72 = <strong>−31.79%</strong>. Log it.</li>
+<li><strong>Validate the prior-year insight.</strong> Pulse should say up about <strong>15.7%</strong> versus October 2025 ($679,695.64, <em>Monthly revenue 2024 vs 2025</em> table). ($786,398.48 − $679,695.64) ÷ $679,695.64 = <strong>+15.70%</strong>, +$106,702.84. Log it.</li>
+<li><strong>Validate the top-contributor insight.</strong> Pulse should name <strong>Online</strong> as the top contributor to the year-over-year increase. Reference (Module 6 appendix, <em>Oct 2026 vs Oct 2025 by region</em>): Online +$66,677.14, East +$25,899.39, Mountain +$8,450.59, Central +$6,165.65, West −$489.93. If Pulse instead explains the <strong>month-over-month</strong> fall, the top detractor is again Online (−$221,469.23) and by category Water Sports (−$291,587.28). Log whichever Pulse produced.</li>
+<li><strong>Validate a fourth insight if offered:</strong> the record-high note. Reference: peak month overall <strong>2026-07 = $1,667,118.48</strong>; previous peak <strong>2025-07 = $1,590,105.83</strong>; (1,667,118.48 − 1,590,105.83) ÷ 1,590,105.83 = <strong>+4.84%</strong>.</li>
+<li>For any mismatch, record the correct value and the likely cause (wrong comparison period, sign, denominator, or a grain issue).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Revenue metric's insight cards for October 2026 next to a text editor with four validation-log rows filled in.</em></p>
+<p>✅ <strong>Checkpoint B (live):</strong> three of your logged insights agree with the references to one decimal place: <strong>−31.79%</strong>, <strong>+15.70%</strong>, top contributor <strong>Online +$66,677</strong>. Record high <strong>July 2026 $1,667,118.48</strong>.</p>
+<p><strong>Fallback (and required for everyone as the audit exercise):</strong> open <code>snippets/ai_outputs.md</code>, Part 1. Log all <strong>eight</strong> sentences P1–P8. For each, find the reference (Monthly series; <em>Revenue by year</em>; Module 6 appendix for Orders and Return Rate) and give a verdict.</p>
+<p>✅ <strong>Checkpoint B (fallback):</strong> exactly <strong>3 of the 8</strong> sentences are wrong. P3 names the wrong contributor (<strong>Online</strong> +$66,677.14, not West, whose change is −$489.93; the $25,899 figure is East's). P5 compares ten months of 2026 to <strong>twelve</strong> months of 2025: like-for-like Jan–Oct 2025 is $9,504,432.82 and 2026 is <strong>+13.18% ahead</strong>, not 8.96% behind. P7 has the sign flipped: 2,094 vs 1,819 orders is <strong>+15.12%</strong>. P8 is arithmetically correct (380 ÷ 2,190 = 17.35%) but needs an <strong>Annotate</strong> verdict: it is the Return Date basis and December's orders returned in January inflate it; on the Order Date basis January 2026 is 9.77% (214 ÷ 2,190). P1, P2, P4, P6 are correct.</p>
+</blockquote>
+<hr />
+<h2 id="part-c-tableau-agent-reviewed-and-corrected-15-min">Part C: Tableau Agent, reviewed and corrected (≈15 min)</h2>
+<p>Tableau Agent (formerly Einstein Copilot for Tableau) drafts visualizations and calculations from a prompt in Tableau Cloud web authoring. It is fast and fluent, and it is wrong often enough that every formula is reviewed like a junior analyst's. Whether or not you have Agent, you will end this part with two <strong>corrected</strong> calculations in Desktop and the proof that they are right.</p>
+<h3 id="c1-with-tableau-agent-tableau-sites-only">C.1 With Tableau Agent (Tableau+ sites only)</h3>
+<ol>
+<li>In Tableau Cloud, open <em>Meridian Sales (Certified)</em> → <strong>New Workbook</strong> (web authoring). Open the <strong>Tableau Agent</strong> panel (the sparkle icon in the toolbar; if it is absent your site lacks the licence or the admin has not enabled generative AI: go to C.2).</li>
+<li>Prompt: <code>Show revenue by category for 2025 with each category's share of total</code>. Accept the suggested viz.</li>
+<li>Review it: (a) is <strong>Order Date</strong> filtered to <strong>2025</strong>? (b) is the share computed <strong>within 2025</strong> (a table calculation <code>SUM([Line Total]) / TOTAL(SUM([Line Total]))</code> across categories) or across all years (a FIXED LOD)? (c) hover Water Sports: it must read <strong>$4,634,831.55</strong> and <strong>39.23%</strong>. If the share reads 39.20%, Agent divided by the all-years total; fix it with the table calculation.</li>
+<li>Prompt: <code>Create a rolling 12-month revenue calculation</code>. Open the calculation it inserts. Check the window offsets: the correct window is <strong>−11 to 0</strong> (twelve periods including the current one). Correct it if needed.</li>
+<li>Prompt: <code>Explain the Rolling 12-Month Revenue calculation</code>. Compare the explanation to the formula as it now stands. Note whether the explanation describes the corrected formula or the original intent; log the result.</li>
+<li>Download the workbook (<strong>File → Download</strong>) if you want to keep the web version; the graded sheets are the Desktop ones in C.3.</li>
+</ol>
+<h3 id="c2-without-tableau-agent-critique-the-provided-outputs">C.2 Without Tableau Agent: critique the provided outputs</h3>
+<p>Open <code>snippets/ai_outputs.md</code>, Part 2 (A1–A4). For each calculation write a validation-log row: is it correct for the stated prompt? If not, what is wrong and what is the correct formula? Compute or look up the number each version produces.</p>
+<h3 id="c3-build-the-checks-in-desktop-everyone">C.3 Build the checks in Desktop (everyone)</h3>
+<ol>
+<li>Open <code>Meridian-L3-M05.twbx</code> (or your rejoined workbook). New worksheet named <strong>Category Share 2025</strong>.</li>
+<li>Drag <strong>Order Date</strong> to Filters → <strong>Years</strong> → tick <strong>2025</strong>. Drag <strong>Category</strong> to Rows, <strong>Revenue</strong> to Text. Create:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Category Share of Total
+SUM([Line Total]) / TOTAL(SUM([Line Total]))</code></pre>
+<ol start="3">
+<li>Drag <strong>Category Share of Total</strong> to Text (Measure Values). Right-click the pill → <strong>Compute Using → Table (down)</strong>. Format as percentage, 2 decimals. Water Sports reads <strong>$4,634,831.55 · 39.23%</strong>; Camping 14.55%; Climbing 10.89%; Apparel 10.56%; Footwear 9.55%; Hiking 9.49%; Accessories 5.74%.</li>
+<li>New worksheet named <strong>Rolling 12 Check</strong>. Drag <strong>Order Date</strong> to Columns as <strong>Month</strong> (continuous, green). Drag <strong>Revenue</strong> to Rows. Create both versions:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Rolling 12-Month Revenue (correct)
+WINDOW_SUM(SUM([Line Total]), -11, 0)
+
+// Rolling 13 (Agent draft, wrong) - keep for the review
+WINDOW_SUM(SUM([Line Total]), -12, 0)</code></pre>
+<ol start="5">
+<li>Drag <strong>Rolling 12-Month Revenue (correct)</strong> to Rows (dual axis or a second row). Right-click the pill → <strong>Compute Using → Table (across)</strong>. Hover the October 2026 mark: <strong>$13,068,366.99</strong>. Add the wrong version to Tooltip and hover again: <strong>$13,748,062.63</strong> (it adds October 2025).</li>
+<li>New worksheet named <strong>Margin Check</strong> with <strong>Margin %</strong> (ratio of sums) and this wrong version side by side on Text:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Margin % (Agent draft, wrong: average of ratios)
+AVG(([Line Total] - [Line Cost]) / [Line Total])</code></pre>
+<p>Ratio of sums reads <strong>46.02%</strong>; average of line ratios reads <strong>44.61%</strong>.</p>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> Water Sports 2025 <strong>$4,634,831.55 = 39.23%</strong> (<em>2025 revenue by category</em>); rolling 12 months to October 2026 <strong>$13,068,366.99</strong> (<em>Rolling 12 months ending 2026-10-31</em>), and the −12 window gives <strong>$13,748,062.63</strong>; Margin % <strong>46.02%</strong> vs the wrong <strong>44.61%</strong>. In the provided outputs exactly <strong>3 of the 4</strong> calculations are wrong: <strong>A1</strong> (13 months), <strong>A3</strong> (average of ratios), <strong>A4</strong> (share of <strong>orders</strong>, 43.39% overall, presented as share of revenue, 43.24%; correct formula is the Online Share % field from Rejoining step 4). <strong>A2 is correct</strong> given Compute Using across categories with the 2025 filter.</p>
+</blockquote>
+<hr />
+<h2 id="part-d-explain-data-on-the-anomaly-month-and-the-smallest-store-15-min">Part D: Explain Data on the anomaly month and the smallest store (≈15 min)</h2>
+<p>Explain Data is deterministic statistics about one mark. It proposes; you verify. If Explain Data is disabled on your data source or site, read the steps, use the reference values, and write the same two verification notes.</p>
+<h3 id="d1-water-sports-july-2025">D.1 Water Sports, July 2025</h3>
+<ol>
+<li>New worksheet named <strong>Water Sports Months</strong>. Drag <strong>Order Date</strong> to Columns as <strong>Month</strong> (continuous). Drag <strong>Category</strong> to Filters → tick <strong>Water Sports</strong> only. Drag <strong>Revenue</strong> to Rows. Hover July 2025: <strong>$888,515.65</strong> (Level 1 <em>Monthly series</em>: Water Sports, Jul 2025).</li>
+<li>Click the July 2025 mark. In the tooltip click the <strong>Explain Data</strong> (lightbulb) icon, or <strong>Analysis → Explain Data</strong> with the mark selected. If the icon is missing, check <strong>Data → <source> → Explain Data Settings…</strong> and your site's Explain Data setting.</li>
+<li>Read <strong>Underlying characteristics</strong> first. Record: does Explain Data attribute the value to <em>many records</em>, to <em>extreme records</em>, or to a <em>high average</em>? Reference (Module 6 appendix): 919 order lines, 1,160 units, average line <strong>$966.83</strong> versus the all-time Water Sports average line of <strong>$909.71</strong>. Expect "many records" with a modest average effect.</li>
+<li>Read <strong>Contributing dimensions</strong>. Explain Data may propose <strong>Subcategory</strong>, <strong>Region</strong> or <strong>Brand</strong>. Reference mix for the month: Kayaks $225,715.64 · Dry Bags $186,839.01 · PFDs $167,322.37 · Paddleboards $162,686.51 · Paddles $145,952.12; Online $408,374.73 (439 lines) · East $171,141.60 · West $131,816.21 · Central $97,237.58 · Mountain $79,945.53; Meridian brand $263,065.81. This is the normal Water Sports mix, so a strong dimension explanation would be surprising.</li>
+<li>Read <strong>Contributing measures</strong> and <strong>Other things to look at</strong>; copy the proposals into your notes as <em>leads</em>.</li>
+<li><strong>Verify one explanation by hand:</strong> build a second sheet <strong>WS Jul 2025 Mix</strong> with Category = Water Sports, Order Date = July 2025 (Filters), <strong>Subcategory</strong> on Rows and <strong>Revenue</strong> on Text; compare to the reference list above. Then compute the month-over-month and year-over-year movement: June 2025 Water Sports = <strong>$719,315.98</strong> (+23.5%); July 2024 Water Sports = <strong>$692,326.07</strong> (+28.3%). Write two sentences: Explain Data describes a high-volume month with a slightly elevated average line and an ordinary mix; the business explanation is the summer peak in a seasonal category compounded by ~12% annual growth.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Explain Data pane open on the July 2025 Water Sports mark, with the Underlying characteristics section expanded.</em></p>
+</blockquote>
+<h3 id="d2-the-smallest-store-meridian-portland-me">D.2 The smallest store, Meridian Portland (ME)</h3>
+<ol>
+<li>New worksheet named <strong>Store Revenue</strong>. Drag <strong>Store Name</strong> and <strong>Store ID</strong> to Rows, <strong>Revenue</strong> to Columns, sort ascending. Filter <strong>Channel</strong> to <strong>Store</strong>. The smallest bar is <strong>S038 Meridian Portland = $242,526.19</strong> (<em>Bottom 5 stores</em>). Note there are two Meridian Portlands (S002 Oregon, S038 Maine), which is why Store ID is on the view.</li>
+<li>Select the S038 mark → <strong>Explain Data</strong>. Expect <em>Underlying characteristics</em> to say the store has <strong>fewer records</strong> (814 lines; the next smallest, Tampa, has 1,345) and possibly a contributing dimension of <strong>Order Date (Year)</strong>: no rows before 2025.</li>
+<li><strong>Verify by hand:</strong> drag <strong>Open Date</strong> to Tooltip or the Rows: Portland ME opened <strong>2025-06-19</strong> (<em>Store opening dates, newest three</em>). Build <strong>Store Revenue Since Jun 2025</strong>: filter <strong>Order Date ≥ 2025-06-19</strong>, Channel = Store, Store ID on Rows, Revenue on Columns, sorted. Portland ME is <strong>rank 20 of 39</strong> ($242,526.19 against a 39-store mean of <strong>$242,477.52</strong> for the same window; the smallest over that window is S020 at $206,742.59).</li>
+<li>Write a three-sentence note for Marcus: Explain Data correctly reports fewer records; the cause is the opening date, not performance; since opening, Portland ME is a median store.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> Water Sports July 2025 <strong>$888,515.65</strong>, <strong>919 lines</strong>, average line <strong>$966.83</strong> vs <strong>$909.71</strong> norm; Kayaks <strong>$225,715.64</strong>; Online <strong>$408,374.73</strong>. Portland ME <strong>$242,526.19</strong>, <strong>814 lines</strong>, opened <strong>2025-06-19</strong>, 2025 $100,981.11 + 2026 $141,545.08; like-for-like rank <strong>20 of 39</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="part-e-write-the-pulse-metrics-specification-15-min">Part E: Write the Pulse metrics specification (≈15 min)</h2>
+<p>Sam governs what is written down. Copy <code>snippets/pulse-metrics-spec-template.md</code> to your module folder as <code>pulse-metrics-spec.md</code> and fill it in.</p>
+<ol>
+<li>Complete the <strong>summary table</strong> for the five metrics with the exact settings from Part A (definition, source, grain, filters, goal and direction, owner, insight settings) and a <strong>validation number</strong> per metric. Use these (all REFERENCE_NUMBERS or the Module 6 appendix):</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Period</th>
+<th>Value</th>
+<th>Second check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue</td>
+<td>October 2026</td>
+<td>$786,398.48</td>
+<td>Jan–Oct 2026 $10,757,140.20 (+13.18% vs Jan–Oct 2025 $9,504,432.82)</td>
+</tr>
+<tr>
+<td>Margin %</td>
+<td>October 2026</td>
+<td>45.61%</td>
+<td>2026 YTD 46.11%; all years 46.02%</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td>October 2026</td>
+<td>2,094</td>
+<td>Jan–Oct 2026 21,946 (+13.91% vs 19,266)</td>
+</tr>
+<tr>
+<td>Online Share %</td>
+<td>October 2026</td>
+<td>48.38%</td>
+<td>2026 YTD 49.00%; record month Sep 2026 52.22%</td>
+</tr>
+<tr>
+<td>Return Rate (Order Date basis)</td>
+<td>July 2026</td>
+<td>6.86% (310 ÷ 4,519)</td>
+<td>2026 orders to date 7.12% (2,436 ÷ 34,202); Return Date basis 8.01% (2,740 ÷ 34,202)</td>
+</tr>
+</tbody>
+</table>
+<ol start="2">
+<li>Fill the <strong>detail block</strong> for each metric. Owners: Revenue and Margin % → Lena Okafor; Orders → Marcus Oyelaran; Online Share % → Priya Natarajan; Return Rate → Tomás Reyes. Recommend Revenue and Margin % to <em>Executives</em>; Orders to <em>Retail Ops</em>; Online Share % to <em>E-commerce</em>; Return Rate to <em>Merchandising</em>.</li>
+<li>Under <strong>Known caveats</strong> write at least: the goal is an annual average so seasonal months deviate by design; Return Rate's time-dimension decision and both numbers; the synthetic data ends 31 October 2026 so "current period" may need stepping back; one measure per definition.</li>
+<li>Paste your <strong>validation log</strong> from Parts B and C under the Governance notes, with the planted-error count.</li>
+<li>Fill the <strong>Governance notes</strong>: enablement settings used (Settings → General: Pulse deployment scope; Einstein generative AI if Agent was used; Explain Data availability), data access tested as a regional manager (sign in as <code>catherine.king@meridianoutfitters.example</code> if your site has the Module 1 users: her Revenue metric must show West only), auditing location (Admin Insights, Module 7), cost (Pulse included; Agent requires Tableau+), change control (renaming a field in the certified source breaks definitions silently).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> <code>pulse-metrics-spec.md</code> has five rows with validation numbers, five detail blocks with owners and caveats, a validation log containing <strong>12</strong> rows (P1–P8, A1–A4) with <strong>6</strong> planted errors identified (3 sentences: P3, P5, P7; 3 calcs: A1, A3, A4) plus the P8 annotation, and the governance notes completed.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save the Desktop workbook as <code>Meridian-L3-M06.twbx</code> with worksheets <strong>Target 2026</strong>, <strong>Monthly Metrics</strong>, <strong>Category Share 2025</strong>, <strong>Rolling 12 Check</strong>, <strong>Margin Check</strong>, <strong>Water Sports Months</strong>, <strong>WS Jul 2025 Mix</strong>, <strong>Store Revenue</strong>, <strong>Store Revenue Since Jun 2025</strong>. Save <code>pulse-metrics-spec.md</code> (and <code>validation-log.md</code> if separate) next to it.</li>
+<li>What you built: five governed Pulse metric definitions with goals from the 2026 targets and a weekly digest; a validation log proving which AI statements and formulas were right; two corrected Agent-style calculations; two Explain Data readings verified by hand; a metrics spec Sam can govern.</li>
+<li>What's next: Module 7 (Governance and administration) folds the spec's governance notes into Meridian's governance framework and uses Admin Insights to audit Pulse activity. The Level 3 capstone requires Pulse metrics with documented validation.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Regional metric check.</strong> In Pulse, open Revenue with adjustable filter <strong>Region = Online</strong> and validate its year-over-year insight for October 2026. — <em>Answer:</em> Online October 2026 = $380,489.98 vs October 2025 $313,812.84 = <strong>+21.25%</strong> (Module 6 appendix). Jan–Oct 2026 Online = $5,271,057.20 vs $4,280,138.47 = +23.15%.</li>
+<li><strong>Risky monopoly.</strong> Which metric and filter would surface Pulse's "risky monopoly" insight for Meridian, and what number should it quote? — <em>Answer:</em> Revenue with insight dimension Category: Water Sports is <strong>42.78%</strong> of 2026 revenue (39.23% in 2025; <em>Water Sports share of revenue 2025 · 2026</em>). In July 2026 alone it is 53.96%.</li>
+<li><strong>Agent round-trip.</strong> If you have Tableau Agent, ask it to <em>explain</em> the wrong A3 formula from <code>ai_outputs.md</code> without telling it the formula is wrong. Does it flag the average-of-ratios problem unprompted? — <em>Answer:</em> varies by release; log the result either way. The validation that matters is the one you did in C.3: 46.02% vs 44.61%.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pulse</strong> does not appear in the left navigation</td>
+<td>Site admin has not enabled Pulse, or your site is Tableau Server</td>
+<td><strong>Settings → General → Tableau Pulse deployment</strong> (admin). Pulse is Cloud-only; use the Part A fallback on Server</td>
+</tr>
+<tr>
+<td>The certified source is not listed when creating a definition</td>
+<td>Source has no date field, is not published, or you lack permission</td>
+<td>Publish from Desktop with <code>Order Date</code> present; check <strong>Permissions → View / Connect</strong> on the source</td>
+</tr>
+<tr>
+<td>Current period shows a nearly empty month after October 2026</td>
+<td>Pulse uses today's date; the synthetic data ends 2026-10-31</td>
+<td>Set granularity to Month and step back to October 2026; note it in the spec</td>
+</tr>
+<tr>
+<td>No advanced definition / calculation option for Margin %</td>
+<td>Release or edition difference</td>
+<td>Use the A.3 fallback: a calculated field in the published source, or define on paper</td>
+</tr>
+<tr>
+<td><strong>Tableau Agent</strong> icon missing in web authoring</td>
+<td>Site is not Tableau+ or generative AI is disabled in <strong>Settings → General</strong></td>
+<td>Use C.2 (provided outputs); do not try to install anything</td>
+</tr>
+<tr>
+<td><strong>Explain Data</strong> icon missing from the tooltip</td>
+<td>Disabled for the data source or the site; or the view has a table calc / blend that Explain Data cannot analyze</td>
+<td><strong>Data → <source> → Explain Data Settings…</strong>; use a plain SUM view as in D.1</td>
+</tr>
+<tr>
+<td>Rolling 12 shows $13,748,062.63</td>
+<td>Window −12 to 0 (13 months) or Compute Using is not across months</td>
+<td>Use −11 to 0; <strong>Compute Using → Table (across)</strong> with Month(Order Date) continuous</td>
+</tr>
+<tr>
+<td>Category shares sum to more than 100% or Water Sports reads 39.20%</td>
+<td>TOTAL computed down a different direction, or a FIXED LOD over all years</td>
+<td><strong>Compute Using → Table (down)</strong> with Category on Rows and the 2025 filter in place</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-text">// Rejoining / published source fields
+// Revenue
+SUM([Line Total])
+
+// Margin %
+(SUM([Line Total]) - SUM([Line Cost])) / SUM([Line Total])
+
+// Orders
+COUNTD([Order ID])
+
+// Online Share %
+SUM(IF [Channel] = "Online" THEN [Line Total] END) / SUM([Line Total])
+
+// Return Rate
+COUNT([Return ID]) / COUNT([Order Line ID])
+
+// Part A.1
+// Target 2026 Monthly Average
+SUM([Target Revenue]) / 12
+
+// Part A.3 Pulse advanced definition, Margin %
+(SUM([Line Total]) - SUM([Line Cost])) / SUM([Line Total])
+
+// Part A.4 Pulse advanced definitions
+// Online Share %
+SUM(IF [Channel] = "Online" THEN [Line Total] END) / SUM([Line Total])
+// Return Rate
+COUNT([Return ID]) / COUNT([Order Line ID])
+
+// Part C.3
+// Category Share of Total   (Compute Using: Table (down), Order Date filtered to 2025)
+SUM([Line Total]) / TOTAL(SUM([Line Total]))
+
+// Rolling 12-Month Revenue (correct)   (Compute Using: Table (across), Month(Order Date))
+WINDOW_SUM(SUM([Line Total]), -11, 0)
+
+// Rolling 13 (Agent draft, wrong)
+WINDOW_SUM(SUM([Line Total]), -12, 0)
+
+// Margin % (Agent draft, wrong: average of ratios)
+AVG(([Line Total] - [Line Cost]) / [Line Total])</code></pre>
+<p>Pulse definition settings (Part A):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Measure</th>
+<th>Time</th>
+<th>Adjustable filters</th>
+<th>Goal</th>
+<th>Format</th>
+<th>Insight dimensions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue</td>
+<td>SUM Line Total</td>
+<td>Order Date</td>
+<td>Region, Category</td>
+<td>1,104,374 ↑</td>
+<td>$ 0 dp</td>
+<td>Region, Category, Channel</td>
+</tr>
+<tr>
+<td>Margin %</td>
+<td>ratio calc</td>
+<td>Order Date</td>
+<td>Region, Category, Brand</td>
+<td>0.46 ↑</td>
+<td>% 1 dp</td>
+<td>Category, Brand, Channel; Top contributors off</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td>COUNTD Order ID</td>
+<td>Order Date</td>
+<td>Region, Channel</td>
+<td>2,124 ↑</td>
+<td># 0 dp</td>
+<td>Region, Channel</td>
+</tr>
+<tr>
+<td>Online Share %</td>
+<td>ratio calc</td>
+<td>Order Date</td>
+<td>Region, Category</td>
+<td>0.50 ↑</td>
+<td>% 1 dp</td>
+<td>Region, Category; Top contributors off</td>
+</tr>
+<tr>
+<td>Return Rate</td>
+<td>ratio calc</td>
+<td>Order Date</td>
+<td>Category, Region</td>
+<td>0.075 ↓</td>
+<td>% 2 dp</td>
+<td>Category, Region; Top contributors off</td>
+</tr>
+</tbody>
+</table>
+<p>Provided-output verdicts (<code>snippets/ai_outputs.md</code>):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Accept</td>
+<td>$786,398.48 vs $1,152,825.72 = −31.79%</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Accept</td>
+<td>vs $679,695.64 = +15.70%, +$106,702.84</td>
+</tr>
+<tr>
+<td>P3</td>
+<td><strong>Reject</strong></td>
+<td>Top contributor is Online +$66,677.14; West is −$489.93; $25,899 is East</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Accept</td>
+<td>Peak month 2026-07 $1,667,118.48; previous 2025-07 $1,590,105.83; +4.84%</td>
+</tr>
+<tr>
+<td>P5</td>
+<td><strong>Reject</strong></td>
+<td>Compares Jan–Oct 2026 to full-year 2025; like-for-like is +13.18% ($10,757,140.20 vs $9,504,432.82)</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Accept</td>
+<td>$13,068,366.99 vs $11,543,712.01 = +13.21%</td>
+</tr>
+<tr>
+<td>P7</td>
+<td><strong>Reject</strong></td>
+<td>2,094 vs 1,819 = <strong>+15.12%</strong>, not down</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>Annotate</td>
+<td>380 ÷ 2,190 = 17.35% on the Return Date basis; Order Date basis 9.77%; December orders returned in January</td>
+</tr>
+<tr>
+<td>A1</td>
+<td><strong>Reject</strong></td>
+<td>−12..0 is 13 months: $13,748,062.63; correct −11..0 = $13,068,366.99</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Accept</td>
+<td>Correct with Compute Using across categories and the 2025 filter</td>
+</tr>
+<tr>
+<td>A3</td>
+<td><strong>Reject</strong></td>
+<td>Average of ratios 44.61%; ratio of sums 46.02%</td>
+</tr>
+<tr>
+<td>A4</td>
+<td><strong>Reject</strong></td>
+<td>Share of distinct orders (43.39% all years; 48.97% in 2026), not share of revenue (43.24%; 49.00%)</td>
+</tr>
+</tbody>
+</table>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A.1</td>
+<td>2026 target $13,252,487; monthly average $1,104,373.92</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Oct 2026: Revenue $786,398.48 · Margin % 45.61% · Orders 2,094 · Online Share 48.38% · Return Rate 3.09% (Order Date basis; Jul 2026 6.86%)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>−31.79% · +15.70% · Online +$66,677.14 · record Jul 2026 $1,667,118.48; fallback: 3 of 8 sentences wrong (P3, P5, P7), P8 annotated</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Water Sports 2025 $4,634,831.55 / 39.23% · rolling 12 $13,068,366.99 (wrong $13,748,062.63) · Margin 46.02% vs 44.61%; 3 of 4 calcs wrong (A1, A3, A4)</td>
+</tr>
+<tr>
+<td>D</td>
+<td>WS Jul 2025 $888,515.65, 919 lines, avg $966.83 vs $909.71; Portland ME $242,526.19, 814 lines, opened 2025-06-19, rank 20 of 39 since opening</td>
+</tr>
+<tr>
+<td>E</td>
+<td>5 metrics specified; 12-row log; 6 planted errors found</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-05-extensions-embedding-apis/index.html">← L3 · 05 Extensions, embedding and APIs</a><a class="pn next" href="../module-07-governance-administration/index.html">L3 · 07 Governance and administration →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

@@ -1,0 +1,168 @@
+// Power BI Level 2 - Module 05: DAX IV - iterators and variables
+// All measures live in the _Measures table. Formatted in the DAX Formatter long style.
+// Expected values are for the whole model (no filters), computed in Python over sales_all.csv.
+
+// ---------- Rejoining: base measures from Level 1 Lab 07 (skip if you have Meridian-L2-M04.pbix) ----------
+
+Total Revenue =
+SUM ( Sales[LineTotal] )                            -- $50,613,219.96
+
+Total Cost =
+SUM ( Sales[LineCost] )                             -- $27,320,441.90
+
+Gross Margin =
+[Total Revenue] - [Total Cost]                      -- $23,292,778.06
+
+Margin % =
+DIVIDE ( [Gross Margin], [Total Revenue] )          -- 46.02%
+
+Order Count =
+DISTINCTCOUNT ( Sales[OrderID] )                    -- 108,695
+
+Line Count =
+COUNTROWS ( Sales )                                 -- 169,502
+
+Average Order Value =
+DIVIDE ( [Total Revenue], [Order Count] )           -- $465.64
+
+Average Discount =
+AVERAGE ( Sales[Discount] )                         -- 7.2868%
+
+// ---------- Part A: Lena's discount measures (SUMX) ----------
+
+// Expected: $3,982,066.65 (format: Currency, 2 decimals)
+// Note: [Gross Revenue] - [Total Revenue] = $3,982,188.11; the $121.46 gap is per-line cent rounding of LineTotal.
+Discount Amount =
+SUMX (
+    Sales,
+    Sales[Quantity] * Sales[UnitPrice] * Sales[Discount]
+)
+
+// Expected: $54,595,408.07
+Gross Revenue =
+SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )
+
+// Expected: 7.29% (format: Percentage, 2 decimals)
+Discount % =
+DIVIDE ( [Discount Amount], [Gross Revenue] )
+
+// ---------- Part B: Priya's order profile (context transition over VALUES ( Sales[OrderID] )) ----------
+
+// Expected: $465.64 - matches Average Order Value because every order has revenue
+Average Order Value (X) =
+AVERAGEX ( VALUES ( Sales[OrderID] ), [Total Revenue] )
+
+// Expected: $294.98
+Median Order Value =
+MEDIANX ( VALUES ( Sales[OrderID] ), [Total Revenue] )
+
+// Expected: $7,229.94 (order SO-168464, 2025)
+Max Order Value =
+MAXX ( VALUES ( Sales[OrderID] ), [Total Revenue] )
+
+// Expected: 1.56 (format: Decimal number, 2 decimals)
+Average Basket Lines =
+AVERAGEX ( VALUES ( Sales[OrderID] ), [Line Count] )
+
+// ---------- Part C: patterns ----------
+
+// Expected: 7.2938% (vs Average Discount 7.2868%); 2022: 7.43% vs 7.33%
+Weighted Avg Discount =
+DIVIDE (
+    SUMX (
+        Sales,
+        Sales[Discount] * Sales[Quantity] * Sales[UnitPrice]
+    ),
+    [Gross Revenue]
+)
+
+// Expected: $19,792,052.45 (39.1% of revenue)
+Revenue of Orders over $1,000 =
+SUMX (
+    FILTER ( VALUES ( Sales[OrderID] ), [Total Revenue] > 1000 ),
+    [Total Revenue]
+)
+
+// Expected: 12,367 (format: Whole number)
+Orders over $1,000 =
+COUNTROWS (
+    FILTER ( VALUES ( Sales[OrderID] ), [Total Revenue] > 1000 )
+)
+
+// Expected: $147,560.41 (all 343 products have sales). Meridian Portland (S038): $787.42 over 308 products that sold there.
+// AVERAGEX skips products whose [Total Revenue] is BLANK in the current filter context.
+Average Product Revenue =
+AVERAGEX ( VALUES ( Products[ProductID] ), [Total Revenue] )
+
+// Expected: "Water Sports, Camping, Climbing"
+Top 3 Categories =
+CONCATENATEX (
+    TOPN ( 3, VALUES ( Products[Category] ), [Total Revenue] ),
+    Products[Category],
+    ", ",
+    [Total Revenue], DESC
+)
+
+// ---------- Part D: refactor with VAR / RETURN (results unchanged) ----------
+
+// Expected: 46.02%
+Margin % =
+VAR Revenue = [Total Revenue]
+VAR Cost = [Total Cost]
+VAR Margin = Revenue - Cost
+RETURN
+    DIVIDE ( Margin, Revenue )
+
+// Expected: 7.29%. Debug by changing the RETURN line to DiscountDollars ($3,982,066.65) or GrossDollars ($54,595,408.07).
+Discount % =
+VAR DiscountDollars =
+    SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] * Sales[Discount] )
+VAR GrossDollars =
+    SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )
+RETURN
+    DIVIDE ( DiscountDollars, GrossDollars )
+
+// Expected: $465.64. A variable can hold a table.
+Average Order Value (X) =
+VAR Orders = VALUES ( Sales[OrderID] )
+RETURN
+    AVERAGEX ( Orders, [Total Revenue] )
+
+// ---------- Part E: the VAR-outside-CALCULATE trap ----------
+
+// WRONG: returns $50,613,219.96. Revenue was evaluated before CALCULATE added the Channel filter,
+// so CALCULATE receives a constant and the filter is silently ignored.
+Store Revenue (wrong) =
+VAR Revenue = [Total Revenue]
+RETURN
+    CALCULATE ( Revenue, Stores[Channel] = "Store" )
+
+// RIGHT: $28,727,011.13 (2025: $6,422,348.85)
+Store Revenue =
+CALCULATE ( [Total Revenue], Stores[Channel] = "Store" )
+
+// ALSO RIGHT: the VAR is declared inside the modified filter context
+Store Revenue (var) =
+CALCULATE (
+    VAR Revenue = [Total Revenue]
+    RETURN
+        Revenue,
+    Stores[Channel] = "Store"
+)
+
+// ---------- Stretch goals ----------
+
+// Expected: $66.88 overall (28,727,011.13 / 429,554 sq ft). Central 110.77, Mountain 95.42, West 56.91, East 53.38, Online BLANK.
+Revenue per Square Foot =
+DIVIDE (
+    CALCULATE ( [Total Revenue], Stores[Channel] = "Store" ),
+    SUMX ( VALUES ( Stores[StoreID] ), CALCULATE ( MAX ( Stores[SquareFeet] ) ) )
+)
+
+// Expected: $25,574,280.16 (91,627 discounted lines). One storage-engine scan.
+Discounted Lines Revenue =
+CALCULATE ( [Total Revenue], Sales[Discount] > 0 )
+
+// Same result, slower: the IF is evaluated per row by the formula engine. For comparison only; do not keep.
+Discounted Lines Revenue (IF) =
+SUMX ( Sales, IF ( Sales[Discount] > 0, Sales[LineTotal] ) )

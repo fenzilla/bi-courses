@@ -1,0 +1,51 @@
+ComplaintID,CustomerID,ProductName,ComplaintText,KnownReason
+CP-001,C004318,Ultralight Jacket 520,"Ordered a medium based on your chart and it fits like a small. Need to exchange for a large.",Wrong size
+CP-002,C020703,Classic Hiking Boot 250,"These boots are a full size too tight across the toes. I normally wear a 10 and these 10s pinch badly.",Wrong size
+CP-003,C011204,Trail Jacket 350,"The sleeves end above my wrists and the chest is baggy. Sizing is way off.",Wrong size
+CP-004,C000871,Ridge Hiking Boot 760,"Too big. My heel slips with every step even with thick socks. Returning for a half size down.",Wrong size
+CP-005,C019877,Thermal Jacket 440,"Runs enormous. I am an XL everywhere else and this XL could fit two of me.",Wrong size
+CP-006,C007733,Lite Hiking Boot 860,"Length is fine but the width is far too narrow for my feet. Do you stock a wide version?",Wrong size
+CP-007,C015020,Alpine Jacket 230,"Bought the women's small for my daughter and it is more like a kids' size. Sending it back.",Wrong size
+CP-008,C002241,Summit Hiking Boot 150,"I measured my foot exactly as the guide says and still ended up a size too small. Frustrating.",Wrong size
+CP-009,C023116,Granite Jacket 690,"The large is too long in the body and too short in the arms. Odd cut, does not fit me.",Wrong size
+CP-010,C009914,Thermal Hiking Boot 720,"Got the 9 as usual, these feel like an 8. Please swap for a 10 and I will keep them.",Wrong size
+CP-011,C013385,Thermal Harnesse 510,"Harness waist belt will not cinch small enough for me even at the tightest setting. Wrong size for my build.",Wrong size
+CP-012,C006502,Alpine Jacket 590,"Shoulders are too tight to layer a fleece underneath. I need to go up a size.",Wrong size
+CP-013,C017649,Classic Hiking Boot 250,"Half size too large. I can fit a finger behind my heel. Want to exchange.",Wrong size
+CP-014,C001177,Ultralight Jacket 520,"Fit is not what I expected, the hem rides up and the sleeves are long. I think I need the smaller size.",Wrong size
+CP-015,C021930,Summit PFD 410,"The PFD is too snug across the chest when fully buckled, I need the next size up to be safe on the water.",Wrong size
+CP-016,C008066,Lite Hiking Boot 860,"My usual size 11 in your brand but these are tight at the arch. Exchange for 11.5 please.",Wrong size
+CP-017,C012458,Trail Jacket 350,"Children's size 10 fits my 7 year old. Your sizing is very generous.",Wrong size
+CP-018,C003392,Trail Tent 440,"Changed my plans for the summer, we will not be camping after all. Tent is unopened, please refund.",Changed mind
+CP-019,C018205,Expedition Paddle 330,"I found a paddle I liked better at a local shop. This one is still in the wrapper.",Changed mind
+CP-020,C005640,Alpine Daypack 250,"Decided I do not need a second daypack after all. Returning unused.",Changed mind
+CP-021,C022781,Alpine Headlamp 940,"Bought this on impulse during the sale and I already have two headlamps. Can I return it?",Changed mind
+CP-022,C010329,Pro Tent 870,"Nothing wrong with the tent, it is just more than we need for weekend trips. Going for the smaller one instead.",Changed mind
+CP-023,C016872,Storm Kayak 710,"My partner surprised me with a kayak for my birthday so I no longer need the one I ordered.",Changed mind
+CP-024,C000458,Ridge Harnesse 640,"I have decided to stop climbing for a while, so I would like to return the harness. Tags still attached.",Changed mind
+CP-025,C014093,Thermal Daypack 270,"The colour is fine and it works fine, I just do not love it. Returning within the 30 day window.",Changed mind
+CP-026,C019511,Thermal Dry Bag 270,"Ordered two and only need one. Returning the spare, unopened.",Changed mind
+CP-027,C007185,Granite Daypack 720,"Returning this. No issue with the product, I simply changed my mind about the trip.",Changed mind
+CP-028,C011967,Alpine Headlamp 970,"The headlamp flickers and then dies after about ten minutes, even with brand new batteries.",Defective
+CP-029,C024000,Lite Tent 310,"One of the poles snapped the first time I set it up. The sleeve also has a tear near the seam.",Defective
+CP-030,C002830,Expedition Kayak 960,"There is a hairline crack in the hull near the drain plug. It takes on water. Clearly a manufacturing fault.",Defective
+CP-031,C015744,Pro Daypack 330,"The main zipper separated on day two. Stitching around the shoulder strap is also coming undone.",Defective
+CP-032,C006071,Ultralight Jacket 520,"The waterproof coating is peeling off in sheets after one wash following the care label.",Defective
+CP-033,C020156,Alpine PFD 270,"Two of the buckles will not click shut. For a life jacket that is not acceptable.",Defective
+CP-034,C009428,Storm Paddle 160,"The blade is loose on the shaft and rotates while paddling. Arrived like this out of the box.",Defective
+CP-035,C013902,Thermal Hiking Boot 130,"Sole is separating from the upper on the left boot after three short walks.",Defective
+CP-036,C017318,Granite Kayak 470,"The seat mount was missing two bolts and the ones present were stripped. Cannot assemble it.",Defective
+CP-037,C004665,Thermal Headlamp 650,"Charging port is dead. Tried three cables. Unit never powered on.",Defective
+CP-038,C021044,Granite Jacket 690,"Listing said four exterior pockets and a hood. The jacket has two pockets and no hood.",Not as described
+CP-039,C008792,Trail Kayak 330,"The product page says 10.5 feet and 42 pounds. It is 9 feet and noticeably heavier.",Not as described
+CP-040,C012210,Alpine Daypack 250,"Advertised as 25 litres, but it will not hold what my old 20 litre pack holds. Photos were misleading.",Not as described
+CP-041,C001598,Ridge Tent 450,"Described as a 4 person tent. Two adults barely fit. Not what was described.",Not as described
+CP-042,C023590,Pro Headlamp 900,"Website says 900 lumens, this is nowhere near as bright as my 400 lumen lamp. Misleading description.",Not as described
+CP-043,C005023,Trail Jacket 350,"Colour is nothing like the photo, it is olive green not the teal shown. Also not the fabric described.",Not as described
+CP-044,C018846,Lite Kayak 720,"Ordered on the 2nd for a trip on the 12th with express shipping. It arrived on the 19th. Too late to use.",Arrived late
+CP-045,C010781,Trail Tent 690,"Delivery took three weeks instead of the promised five days. We had to borrow a tent for our holiday.",Arrived late
+CP-046,C014357,Thermal Jacket 440,"This was a birthday present and it showed up a week after the birthday despite the delivery estimate.",Arrived late
+CP-047,C019230,Summit Hiking Boot 150,"The boots arrived after the hike I bought them for. The tracking said delivered on the 5th; it came on the 14th.",Arrived late
+CP-048,C003117,Expedition Kayak 620,"Your site timed out at checkout so I ordered again and now I have two kayaks and two charges. Please take one back.",Duplicate order
+CP-049,C016414,Ultralight Daypack 490,"I received two identical daypacks but only meant to order one. Order numbers end in 4412 and 4413.",Duplicate order
+CP-050,C007900,Alpine Headlamp 820,"Charged twice and shipped twice for the same headlamp. Returning the second one for a refund.",Duplicate order

@@ -1,0 +1,462 @@
+// Power BI Level 3 · Module 04 · Lab 4: advanced DAX patterns
+// Every formula used in lab.md, in lab order. Copy one object at a time.
+// Measures go in the _Measures table unless a comment says otherwise.
+// Verified values: run snippets/expected_values.py (pandas over shared-data/data).
+
+// =====================================================================
+// Part A · Cohort retention
+// =====================================================================
+
+// A1 · calculated column on Customers (Modeling → New column while Customers is selected)
+Cohort Month =
+VAR FirstOrder = CALCULATE ( MIN ( Sales[OrderDate] ) )
+RETURN
+    IF (
+        NOT ISBLANK ( FirstOrder ),
+        DATE ( YEAR ( FirstOrder ), MONTH ( FirstOrder ), 1 )
+    )
+
+// A2 · disconnected table (Modeling → New table)
+Months Since =
+SELECTCOLUMNS ( GENERATESERIES ( 0, 24, 1 ), "Months Since", [Value] )
+
+// A3 · measures
+Cohort Size =
+CALCULATE ( COUNTROWS ( Customers ), REMOVEFILTERS ( 'Months Since' ) )
+
+Retained Customers =
+VAR CohortStart = SELECTEDVALUE ( Customers[Cohort Month] )
+VAR Offset = SELECTEDVALUE ( 'Months Since'[Months Since] )
+VAR PeriodStart = EDATE ( CohortStart, Offset )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( Sales[CustomerID] ),
+        DATESBETWEEN ( Dates[Date], PeriodStart, EOMONTH ( PeriodStart, 0 ) )
+    )
+
+Retention % =
+DIVIDE ( [Retained Customers], [Cohort Size] )
+
+// =====================================================================
+// Part B · ABC classification
+// =====================================================================
+
+// B1 · static: calculated column on Products
+ABC Class =
+VAR ProductRevenue = CALCULATE ( SUM ( Sales[LineTotal] ) )
+VAR RevenueByProduct =
+    GROUPBY (
+        Sales,
+        Sales[ProductID],
+        "@Rev", SUMX ( CURRENTGROUP (), Sales[LineTotal] )
+    )
+VAR AllRevenue = SUMX ( RevenueByProduct, [@Rev] )
+VAR Cumulated =
+    SUMX ( FILTER ( RevenueByProduct, [@Rev] >= ProductRevenue ), [@Rev] )
+VAR Share = DIVIDE ( Cumulated, AllRevenue )
+RETURN
+    SWITCH ( TRUE (), Share <= 0.70, "A", Share <= 0.90, "B", "C" )
+
+// B2 · what-if parameter: Modeling → New parameter → Numeric range
+//      Name "ABC A Threshold", Decimal number, Min 0.5, Max 0.9, Increment 0.05, Default 0.7
+//      Desktop generates:
+//      ABC A Threshold = GENERATESERIES ( 0.5, 0.9, 0.05 )
+//      ABC A Threshold Value = SELECTEDVALUE ( 'ABC A Threshold'[ABC A Threshold], 0.7 )
+
+// B3 · dynamic: measure
+ABC Class (Dynamic) =
+VAR CutA = [ABC A Threshold Value]
+VAR CutB = 0.90
+VAR ThisRevenue = [Total Revenue]
+VAR RevenueByProduct =
+    CALCULATETABLE (
+        ADDCOLUMNS ( VALUES ( Products[ProductID] ), "@Rev", [Total Revenue] ),
+        ALLSELECTED ( Products )
+    )
+VAR AllRevenue = SUMX ( RevenueByProduct, [@Rev] )
+VAR Cumulated =
+    SUMX ( FILTER ( RevenueByProduct, [@Rev] >= ThisRevenue ), [@Rev] )
+VAR Share = DIVIDE ( Cumulated, AllRevenue )
+RETURN
+    IF (
+        HASONEVALUE ( Products[ProductID] ),
+        SWITCH ( TRUE (), Share <= CutA, "A", Share <= CutB, "B", "C" )
+    )
+
+A Products (Dynamic) =
+COUNTROWS ( FILTER ( VALUES ( Products[ProductID] ), [ABC Class (Dynamic)] = "A" ) )
+
+// B4 · running total without a date (Pareto curve)
+Product Rank =
+RANKX ( ALLSELECTED ( Products[ProductID] ), [Total Revenue] )
+
+Total Revenue All =
+CALCULATE ( [Total Revenue], ALLSELECTED ( Products ) )
+
+Cumulative Revenue by Rank =
+VAR ThisRevenue = [Total Revenue]
+VAR RevenueByProduct =
+    CALCULATETABLE (
+        ADDCOLUMNS ( VALUES ( Products[ProductID] ), "@Rev", [Total Revenue] ),
+        ALLSELECTED ( Products )
+    )
+RETURN
+    SUMX ( FILTER ( RevenueByProduct, [@Rev] >= ThisRevenue ), [@Rev] )
+
+Cumulative Share =
+DIVIDE ( [Cumulative Revenue by Rank], [Total Revenue All] )
+
+// =====================================================================
+// Part C · Dynamic price-band segmentation
+// =====================================================================
+
+// C1 · disconnected table (Modeling → New table). Max of the top band is a large number, not BLANK.
+Price Bands =
+DATATABLE (
+    "Band", STRING, "Min", DOUBLE, "Max", DOUBLE, "Sort", INTEGER,
+    {
+        { "Under $50", 0, 50, 1 },
+        { "$50–150", 50, 150, 2 },
+        { "$150–500", 150, 500, 3 },
+        { "$500+", 500, 1000000, 4 }
+    }
+)
+
+// C2 · measures
+Revenue by Band =
+SUMX (
+    'Price Bands',
+    CALCULATE (
+        [Total Revenue],
+        FILTER (
+            VALUES ( Sales[UnitPrice] ),
+            Sales[UnitPrice] >= 'Price Bands'[Min]
+                && Sales[UnitPrice] < 'Price Bands'[Max]
+        )
+    )
+)
+
+Lines by Band =
+SUMX (
+    'Price Bands',
+    CALCULATE (
+        COUNTROWS ( Sales ),
+        FILTER (
+            VALUES ( Sales[UnitPrice] ),
+            Sales[UnitPrice] >= 'Price Bands'[Min]
+                && Sales[UnitPrice] < 'Price Bands'[Max]
+        )
+    )
+)
+
+// =====================================================================
+// Part D · Basket affinity
+// =====================================================================
+
+// D1 · disconnected copy of Products (Modeling → New table). Delete any auto-detected relationship.
+Products Filter =
+SELECTCOLUMNS (
+    Products,
+    "ProductID", Products[ProductID],
+    "ProductName", Products[ProductName],
+    "Category", Products[Category],
+    "Subcategory", Products[Subcategory]
+)
+
+// D2 · measures
+Orders with Selected Product =
+VAR Chosen = SELECTEDVALUE ( 'Products Filter'[ProductID] )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( Sales[OrderID] ),
+        REMOVEFILTERS ( Products ),
+        Sales[ProductID] = Chosen
+    )
+
+Products Also Bought =
+VAR Chosen = SELECTEDVALUE ( 'Products Filter'[ProductID] )
+VAR OrdersWithChosen =
+    CALCULATETABLE (
+        VALUES ( Sales[OrderID] ),
+        REMOVEFILTERS ( Products ),
+        Sales[ProductID] = Chosen
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( Chosen )
+            && SELECTEDVALUE ( Products[ProductID] ) <> Chosen,
+        CALCULATE (
+            DISTINCTCOUNT ( Sales[OrderID] ),
+            TREATAS ( OrdersWithChosen, Sales[OrderID] )
+        )
+    )
+
+// Equivalent set-based form (same result, usually slower):
+Products Also Bought (INTERSECT) =
+VAR Chosen = SELECTEDVALUE ( 'Products Filter'[ProductID] )
+VAR OrdersWithChosen =
+    CALCULATETABLE (
+        VALUES ( Sales[OrderID] ),
+        REMOVEFILTERS ( Products ),
+        Sales[ProductID] = Chosen
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( Chosen )
+            && SELECTEDVALUE ( Products[ProductID] ) <> Chosen,
+        COUNTROWS ( INTERSECT ( VALUES ( Sales[OrderID] ), OrdersWithChosen ) )
+    )
+
+// =====================================================================
+// Part E · Currency conversion
+// =====================================================================
+
+// E1 · load shared-data/data/L3-enterprise/exchange_rates.csv as ExchangeRates (RateDate: Date; Rate: Decimal number)
+// E2 · disconnected selector table (Home → Enter data): one column Currency with USD, EUR, GBP, CAD
+//      or as a calculated table:
+Currency Selector =
+DATATABLE ( "Currency", STRING, { { "USD" }, { "EUR" }, { "GBP" }, { "CAD" } } )
+
+// E3 · daily-rate conversion (LOOKUPVALUE form; ExchangeRates may stay disconnected)
+Revenue (Selected Currency) =
+VAR Cur = SELECTEDVALUE ( 'Currency Selector'[Currency], "USD" )
+RETURN
+    IF (
+        Cur = "USD",
+        [Total Revenue],
+        SUMX (
+            VALUES ( Dates[Date] ),
+            [Total Revenue]
+                * LOOKUPVALUE (
+                    ExchangeRates[Rate],
+                    ExchangeRates[RateDate], Dates[Date],
+                    ExchangeRates[ToCurrency], Cur
+                )
+        )
+    )
+
+// E4 · average-rate approximation. Needs the relationship ExchangeRates[RateDate] → Dates[Date] (many-to-one)
+Revenue (Average Rate) =
+VAR Cur = SELECTEDVALUE ( 'Currency Selector'[Currency], "USD" )
+VAR AvgRate =
+    CALCULATE ( AVERAGE ( ExchangeRates[Rate] ), ExchangeRates[ToCurrency] = Cur )
+RETURN
+    [Total Revenue] * IF ( Cur = "USD", 1, AvgRate )
+
+Conversion Difference =
+[Revenue (Selected Currency)] - [Revenue (Average Rate)]
+
+// E5 · safety check: dates in the period with sales but no rate row for the selected currency
+Days Without Rate =
+VAR Cur = SELECTEDVALUE ( 'Currency Selector'[Currency], "USD" )
+RETURN
+    IF (
+        Cur <> "USD",
+        COUNTROWS (
+            FILTER (
+                VALUES ( Dates[Date] ),
+                NOT ISBLANK ( [Total Revenue] )
+                    && ISBLANK (
+                        LOOKUPVALUE (
+                            ExchangeRates[Rate],
+                            ExchangeRates[RateDate], Dates[Date],
+                            ExchangeRates[ToCurrency], Cur
+                        )
+                    )
+            )
+        )
+    )
+
+// E6 · optional dynamic format string for Revenue (Selected Currency) (Measure tools → Format → Dynamic)
+SWITCH (
+    SELECTEDVALUE ( 'Currency Selector'[Currency], "USD" ),
+    "EUR", "€#,##0.00",
+    "GBP", "£#,##0.00",
+    "CAD", "C$#,##0.00",
+    "$#,##0.00"
+)
+
+// =====================================================================
+// Part F · Employees ragged hierarchy
+// =====================================================================
+
+// F1 · calculated columns on Employees (Path exists from Module 03; add it if missing)
+Path =
+PATH ( Employees[EmployeeID], Employees[ManagerID] )
+
+Depth =
+PATHLENGTH ( Employees[Path] )
+
+Level 1 =
+LOOKUPVALUE ( Employees[FullName], Employees[EmployeeID], PATHITEM ( Employees[Path], 1 ) )
+
+Level 2 =
+VAR Node = PATHITEM ( Employees[Path], 2 )
+RETURN
+    IF (
+        ISBLANK ( Node ),
+        Employees[Level 1],
+        LOOKUPVALUE ( Employees[FullName], Employees[EmployeeID], Node )
+    )
+
+Level 3 =
+VAR Node = PATHITEM ( Employees[Path], 3 )
+RETURN
+    IF (
+        ISBLANK ( Node ),
+        Employees[Level 2],
+        LOOKUPVALUE ( Employees[FullName], Employees[EmployeeID], Node )
+    )
+
+Level 4 =
+VAR Node = PATHITEM ( Employees[Path], 4 )
+RETURN
+    IF (
+        ISBLANK ( Node ),
+        Employees[Level 3],
+        LOOKUPVALUE ( Employees[FullName], Employees[EmployeeID], Node )
+    )
+
+Level 5 =
+VAR Node = PATHITEM ( Employees[Path], 5 )
+RETURN
+    IF (
+        ISBLANK ( Node ),
+        Employees[Level 4],
+        LOOKUPVALUE ( Employees[FullName], Employees[EmployeeID], Node )
+    )
+
+// F2 · calculated column on Stores (Stores needs ManagerEmployeeID from stores_with_managers.csv)
+Manager Path =
+LOOKUPVALUE ( Employees[Path], Employees[EmployeeID], Stores[ManagerEmployeeID] )
+
+// F3 · measures
+Browse Depth =
+ISINSCOPE ( Employees[Level 1] ) + ISINSCOPE ( Employees[Level 2] )
+    + ISINSCOPE ( Employees[Level 3] ) + ISINSCOPE ( Employees[Level 4] )
+    + ISINSCOPE ( Employees[Level 5] )
+
+Revenue by Manager =
+VAR BrowseDepth = [Browse Depth]
+VAR NodeID =
+    CALCULATE ( MIN ( Employees[EmployeeID] ), Employees[Depth] = BrowseDepth )
+VAR Result =
+    CALCULATE (
+        [Total Revenue],
+        REMOVEFILTERS ( Employees ),
+        FILTER ( ALL ( Stores ), PATHCONTAINS ( Stores[Manager Path], NodeID ) )
+    )
+RETURN
+    IF ( BrowseDepth = 0, [Total Revenue], IF ( ISBLANK ( NodeID ), BLANK (), Result ) )
+
+// =====================================================================
+// Part G · Events in progress (open orders)
+// =====================================================================
+
+Open Orders =
+VAR AsOf = MAX ( Dates[Date] )
+RETURN
+    COUNTROWS (
+        FILTER ( ALL ( Sales ), Sales[OrderDate] <= AsOf && Sales[ShipDate] > AsOf )
+    )
+
+// Respects slicers on Stores / Products / Customers; removes only the Dates filter
+Open Orders (Respects Slicers) =
+VAR AsOf = MAX ( Dates[Date] )
+RETURN
+    CALCULATE (
+        COUNTROWS ( Sales ),
+        REMOVEFILTERS ( Dates ),
+        Sales[OrderDate] <= AsOf,
+        Sales[ShipDate] > AsOf
+    )
+
+Open Order Count =
+VAR AsOf = MAX ( Dates[Date] )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( Sales[OrderID] ),
+        REMOVEFILTERS ( Dates ),
+        Sales[OrderDate] <= AsOf,
+        Sales[ShipDate] > AsOf
+    )
+
+// =====================================================================
+// Stretch · New / returning / lost customers
+// =====================================================================
+
+Active Customers =
+DISTINCTCOUNT ( Sales[CustomerID] )
+
+New Customers =
+VAR PeriodStart = MIN ( Dates[Date] )
+VAR CustomersNow = VALUES ( Sales[CustomerID] )
+VAR CustomersBefore =
+    CALCULATETABLE (
+        VALUES ( Sales[CustomerID] ),
+        REMOVEFILTERS ( Dates ),
+        Dates[Date] < PeriodStart
+    )
+RETURN
+    COUNTROWS ( EXCEPT ( CustomersNow, CustomersBefore ) )
+
+Returning Customers =
+VAR PeriodStart = MIN ( Dates[Date] )
+VAR CustomersNow = VALUES ( Sales[CustomerID] )
+VAR CustomersBefore =
+    CALCULATETABLE (
+        VALUES ( Sales[CustomerID] ),
+        REMOVEFILTERS ( Dates ),
+        Dates[Date] < PeriodStart
+    )
+RETURN
+    COUNTROWS ( INTERSECT ( CustomersNow, CustomersBefore ) )
+
+Lost Customers =
+VAR PeriodStart = MIN ( Dates[Date] )
+VAR CustomersNow = VALUES ( Sales[CustomerID] )
+VAR CustomersBefore =
+    CALCULATETABLE (
+        VALUES ( Sales[CustomerID] ),
+        REMOVEFILTERS ( Dates ),
+        Dates[Date] < PeriodStart
+    )
+RETURN
+    COUNTROWS ( EXCEPT ( CustomersBefore, CustomersNow ) )
+
+Lost Customers (vs Prior Year) =
+VAR CustomersNow = VALUES ( Sales[CustomerID] )
+VAR CustomersPY =
+    CALCULATETABLE ( VALUES ( Sales[CustomerID] ), SAMEPERIODLASTYEAR ( Dates[Date] ) )
+RETURN
+    COUNTROWS ( EXCEPT ( CustomersPY, CustomersNow ) )
+
+// =====================================================================
+// Deck only (slide 25) · period comparison with a disconnected selector
+// =====================================================================
+
+Period Selector =
+DATATABLE (
+    "Period", STRING, "Sort", INTEGER,
+    {
+        { "Selected period", 1 },
+        { "Previous year", 2 },
+        { "Rolling 12 months", 3 },
+        { "Fiscal year to date", 4 }
+    }
+)
+
+Revenue for Period =
+SWITCH (
+    SELECTEDVALUE ( 'Period Selector'[Period], "Selected period" ),
+    "Selected period", [Total Revenue],
+    "Previous year", [Revenue PY],
+    "Rolling 12 months", [Revenue Rolling 12M],
+    "Fiscal year to date", [Revenue FYTD]
+)
+
+Comparison Dates =
+ALLNOBLANKROW ( Dates )
+
+Revenue (Comparison Period) =
+CALCULATE ( [Total Revenue], TREATAS ( VALUES ( 'Comparison Dates'[Date] ), Dates[Date] ) )

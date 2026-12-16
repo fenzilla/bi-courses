@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Incremental refresh and advanced Power Query · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li class="current"><a href="index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 03</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-03-incremental-refresh-advanced-m-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-03-incremental-refresh-on-sales-and-a-paging-m-function">Lab 03: Incremental refresh on Sales and a paging M function</h1>
+<p><strong>Course:</strong> Power BI · Level 3 · Module 03<br />
+<strong>Time:</strong> 90 minutes (Parts A, B, D and E for everyone; Parts C and F need a capacity or are dry-runs)<br />
+<strong>Stakeholder request:</strong> Sam Kowalczyk, IT / Data Platform lead, asks: "The nightly refresh reloads five years of Sales that have not changed, and we are about to get ten times the volume. Make refresh load only what moved, let me see and control the partitions, and give me a refresh script I can run from the pipeline. While you are in Power Query, build the store-events API load properly so it does not break in the service."<br />
+<strong>You will build:</strong> a <code>Sales</code> table sourced from <code>meridian.db</code> over ODBC with a folding <code>RangeStart</code>/<code>RangeEnd</code> filter and an incremental refresh policy (archive 5 years, refresh 1 month, detect data changes on <code>ShipDate</code>); a published model whose partitions you inspect and bootstrap over XMLA; <code>fnGetPages</code>, a <code>List.Generate</code> paging function with schema-drift handling, first over local JSON files and then in its <code>Web.Contents</code> form; a recursive M function; and a PowerShell enhanced-refresh script.<br />
+<strong>Start from:</strong> <code>Meridian-L3-M01.pbip</code>, the Module 1 composite model (Import star + <code>WebSessions</code>, <code>WebSessions_Agg</code>, <code>WebDevice</code>, <code>WebChannel</code>); Module 2's <code>Meridian-L3-M02.pbip</code> is a live connection with no Power Query and is <strong>not</strong> used here (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L3-M03.pbip</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed (all under <code>shared-data/data/</code> unless stated):<ul>
+<li><code>database/meridian.db</code> (SQLite; table <code>Sales</code>, 169,502 rows)</li>
+<li><code>powerbi/level-3/module-03-incremental-refresh-advanced-m/snippets/api_sim/page_1.json</code> … <code>page_5.json</code> (the simulated API)</li>
+<li><code>snippets/*.m</code>, <code>snippets/*.json</code>, <code>snippets/PartF_EnhancedRefresh.ps1</code> (copy from these rather than retyping long code)</li>
+</ul>
+</li>
+<li>Software: Power BI Desktop (latest monthly release); the <strong>64-bit SQLite3 ODBC driver</strong> (same bitness as Desktop) for Part A; for Part B's service refresh an <strong>on-premises data gateway</strong> on your machine with the same driver installed; <strong>Tabular Editor 2</strong> (free) and optionally <strong>SQL Server Management Studio</strong> for Parts B–C; <strong>PowerShell</strong> with <code>MicrosoftPowerBIMgmt</code> for Part F.</li>
+<li>Workspace: a Fabric trial or Premium/PPU workspace gives you the XMLA endpoint (Parts B–C, F). A Pro workspace runs incremental refresh but hides the partitions; the lab says what to do at each point.</li>
+<li>Concepts from the lecture this lab exercises, in order: the six steps of incremental refresh and the policy dialog ("Incremental refresh in six steps", "The policy dialog, line by line"), partitions and the bootstrap problem ("How partitions are created and managed", "Folding, sources that qualify, and the bootstrap problem", "Partition management over XMLA with TMSL"), detect data changes ("Detect data changes: what the service actually runs"), the hybrid-table checkbox ("Import partitions vs the real-time DirectQuery partition"), recursion with <code>@</code>, typed generics, schema drift, <code>Web.Contents</code> options and <code>List.Generate</code> (the five <code>code</code> slides from "Recursion: the @ operator" to "Paging a JSON API with List.Generate"), enhanced refresh ("Enhanced refresh: one REST call, specific partitions").</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>You need an Import model with a <code>Sales</code> table (<code>OrderDate</code>, <code>ShipDate</code>), <code>Dates</code> marked as a date table and <code>Total Revenue</code> in <code>_Measures</code>. Module 1's web tables are not required for this lab. If you do not have <code>Meridian-L3-M01.pbip</code>:</p>
+<ol>
+<li>Follow <code>powerbi/level-3/starter/README.md</code> (30 minutes) and save the result as <code>Meridian-L3-M01.pbip</code>; or open <code>Meridian-L2-Capstone.pbip</code> and <strong>File → Save as</strong> that name. (A Level 2 <code>Meridian-L2-M02.pbix</code> or later also works: it already holds <code>RangeStart</code>/<code>RangeEnd</code> and the <code>FilterRange</code> step on the CSV source.)</li>
+<li>Confirm a card with <code>Total Revenue</code> reads <strong>$50,613,219.96</strong>. You can start Part A; step 1a creates the two parameters.</li>
+</ol>
+<hr />
+<h2 id="part-a-sales-from-meridiandb-with-a-folding-filter-and-the-policy-25-min">Part A: Sales from meridian.db with a folding filter and the policy (≈25 min)</h2>
+<p>Incremental refresh runs your <code>Sales</code> query once per partition with <code>RangeStart</code>/<code>RangeEnd</code> set to that partition's boundaries. For that to help, the filter must <strong>fold</strong> into a <code>WHERE</code> clause at the source. The CSV folder cannot do that, so you repoint <code>Sales</code> to the SQLite database over ODBC and keep the query name, column names and types unchanged so that relationships and measures survive.</p>
+<ol>
+<li>Open <code>Meridian-L3-M01.pbip</code>. <strong>File → Save as</strong>, type <strong>Power BI project files (*.pbip)</strong>, name <code>Meridian-L3-M03</code>, so Module 1's project stays untouched. <strong>Home → Transform data</strong>.<ul>
+<li><strong>1a. The two parameters.</strong> In the Queries pane look for <code>RangeStart</code> and <code>RangeEnd</code> (parameter icon, type <strong>Date/Time</strong>). The Level 3 starter and Module 1 do not have them, so create them: <strong>Home → Manage Parameters → New Parameter</strong>: Name <code>RangeStart</code>, <strong>Required</strong> ticked, Type <strong>Date/Time</strong>, Current Value <code>1/1/2022 12:00:00 AM</code>; click <strong>New</strong> and add <code>RangeEnd</code>, Date/Time, <code>12/31/2026 12:00:00 AM</code>. <strong>OK</strong>. The names, the type and the capital letters must be exact: the Incremental refresh dialog looks for them.</li>
+</ul>
+</li>
+<li>
+<p>Select <strong>Sales</strong> and open <strong>Home → Advanced Editor</strong>. Note the current structure (a single CSV, a folder combine, or, if you rejoined from a Level 2 file, a <code>FilterRange</code> step already). Select all the text and replace it with the following (<code>snippets/PartA_Sales_ODBC.m</code>), changing the path to your own copy of <code>meridian.db</code>:</p>
+<pre class="highlight"><code class="language-m">let
+    Source = Odbc.DataSource(
+        "Driver={SQLite3 ODBC Driver};Database=C:\Users\&lt;you&gt;\Documents\bi-courses\shared-data\data\database\meridian.db",
+        [HierarchicalNavigation = true]),
+    Navigation = Source{[Name = "Sales", Kind = "Table"]}[Data],
+    FilterRange = Table.SelectRows(Navigation,
+        each [OrderDate] &gt;= DateTime.ToText(RangeStart, "yyyy-MM-dd")
+         and [OrderDate] &lt;  DateTime.ToText(RangeEnd,   "yyyy-MM-dd")),
+    ChangedType = Table.TransformColumnTypes(FilterRange, {
+        {"OrderDate", type date}, {"ShipDate", type datetime},
+        {"ProductID", Int64.Type}, {"Quantity", Int64.Type},
+        {"UnitPrice", type number}, {"Discount", type number},
+        {"LineTotal", Currency.Type}, {"LineCost", Currency.Type}})
+in
+    ChangedType</code></pre>
+<p><strong>Done</strong>. If a credentials prompt appears, choose <strong>Default or Custom</strong> with both boxes empty and <strong>Connect</strong>. If the <code>Navigation</code> step errors, delete it, click the table icon in the <code>Source</code> preview next to <strong>Sales</strong> and let the Navigator generate its own step; rename it <code>Navigation</code>.<br />
+3. Read the filter before moving on. SQLite stores dates as ISO text (<code>2026-10-31</code>), so the query compares text with text: <code>DateTime.ToText(RangeStart, "yyyy-MM-dd")</code> turns the Date/Time parameter into <code>"2022-01-01"</code>, and ISO text sorts in date order. The interval is <strong>half-open</strong>: <code>&gt;=</code> at the start, <code>&lt;</code> at the end, so no row can fall into two partitions. If your source had a real date/datetime column you would write <code>[OrderDate] &gt;= RangeStart and [OrderDate] &lt; RangeEnd</code> (datetime column) or wrap the parameters in <code>DateTime.Date(...)</code> (date column); the parameters themselves must stay Date/Time because the policy dialog insists on it.<br />
+4. Click the <strong>FilterRange</strong> step. Hover its <strong>folding indicator</strong> (the small icon left of the step name): it should report that the step folds. Right-click <strong>FilterRange → View Native Query</strong>. You should read a SQL statement ending in something like <code>where "OrderDate" &gt;= '2022-01-01' and "OrderDate" &lt; '2026-12-31'</code>. This is the proof Sam needs: the database does the filtering.</p>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Native Query dialog showing a SELECT from "Sales" with the WHERE clause on "OrderDate" containing both parameter values as literals.</em></p>
+</blockquote>
+</li>
+<li>
+<p>Click <strong>ChangedType</strong>. View Native Query is probably greyed out here: the SQLite driver does not translate type casts. That is acceptable. Folding only has to reach the filter; from this step on the engine processes <strong>only the rows the partition's WHERE clause returned</strong>, not the whole table. Had you placed the type change <em>before</em> the filter, the filter would not fold and every partition would download all 169,502 rows.</p>
+</li>
+<li>Prove the filter works: select <strong>RangeStart</strong>, set <strong>Current Value</strong> to <code>1/1/2025 12:00:00 AM</code>; select <strong>RangeEnd</strong>, set <code>1/1/2026 12:00:00 AM</code>; select <strong>Sales</strong>. The status bar reads <strong>39,694</strong> rows (2025 lines). Restore <code>1/1/2022</code> and <code>12/31/2026</code> and confirm <strong>169,502</strong>.</li>
+<li>If your model still has the folder-combine helper queries (<code>Sample File</code>, <code>Parameter1</code>, <code>Transform Sample File</code>, <code>Transform File</code>), they are no longer referenced; delete them. Keep any Level 2 functions (<code>fnCleanText</code>, <code>fnParseDate</code>, <code>fnNormalizeSales</code>) if present, and leave Module 1's <code>WebSessions</code>, <code>WebSessions_Agg</code>, <code>WebDevice</code> and <code>WebChannel</code> queries alone.</li>
+<li><strong>Home → Close &amp; Apply</strong>. The model reloads Sales from the database. Check <code>Total Revenue</code> on a card: <strong>$50,613,219.96</strong>. The inactive <code>ShipDate → Dates[Date]</code> relationship from Level 2 still works; Date and Date/Time share one underlying type.</li>
+<li>In <strong>Report view</strong>, in the <strong>Data</strong> pane, right-click <strong>Sales → Incremental refresh</strong>. The dialog <em>Incremental refresh and real-time data</em> opens. Switch <strong>Incrementally refresh this table</strong> on.</li>
+<li>Set <strong>Archive data starting</strong> <code>5</code> <strong>Years</strong> before refresh date, and <strong>Incrementally refresh data starting</strong> <code>1</code> <strong>Months</strong> before refresh date. Read the explanation text the dialog generates under the settings: it describes the windows relative to the date of each refresh. On 19 November 2026 the archive window starts 1 November 2021 and the refresh window is November 2026.</li>
+<li>Under optional settings: leave <strong>Get the latest data in real time with DirectQuery</strong> unticked (it needs Premium, PPU or Fabric capacity and would add a DirectQuery partition after the refresh window; if your workspace is on a capacity you may try it in a stretch goal). Leave <strong>Only refresh complete month</strong> unticked: Meridian wants today's sales tonight.</li>
+<li>Tick <strong>Detect data changes</strong> and choose <strong>ShipDate</strong>. The list offers only Date/Time columns, which is why step 2 typed <code>ShipDate</code> as <code>datetime</code>. Before reloading a partition the service will ask the database for <code>MAX(ShipDate)</code> inside that partition's OrderDate range and skip the partition if the value has not moved. The ideal column is a <code>LastModified</code> timestamp that you never otherwise analyse; Sales has none, so <code>ShipDate</code> is the stand-in: a late shipment of an October order moves October's maximum and triggers a reload. It is a compromise and you should say so in the model's documentation.</li>
+<li><strong>Apply</strong>. Nothing visible changes in Desktop: the policy is metadata that only the service acts on; Desktop keeps the full table. Hover <strong>Sales</strong> in the Data pane: the table now carries the incremental refresh icon. <strong>File → Save</strong> (<code>Meridian-L3-M03.pbip</code>).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A:</strong> <code>FilterRange</code> folds (View Native Query shows a <code>WHERE</code> on <code>"OrderDate"</code> with both literals); the 2025 window gives <strong>39,694</strong> rows and the full window <strong>169,502</strong>; <code>Total Revenue</code> = <strong>$50,613,219.96</strong>; the Incremental refresh dialog shows 5 Years / 1 Months with Detect data changes on <code>ShipDate</code>.</p>
+</blockquote>
+<p><strong>If you cannot install the ODBC driver:</strong> keep <code>Sales</code> on the CSV source, add the policy anyway (steps 9–13) and read the yellow warning the dialog shows: <em>Unable to confirm if the M query can be folded</em>. The service will still create partitions, but every partition will read the whole folder and filter locally, so refresh gets slower, not faster. Continue with Part B to see the UI; your partition row counts will still match.</p>
+<h2 id="part-b-publish-first-refresh-inspect-the-partitions-15-min">Part B: Publish, first refresh, inspect the partitions (≈15 min)</h2>
+<ol start="14">
+<li><strong>Home → Publish</strong>. Choose <strong>Meridian Analytics (Dev)</strong>. When the dialog finishes, open the workspace in the browser. (If your Module 1 <code>WebSessions</code> table is DirectQuery on a local SQL Server, the service will also want a gateway connection for it; map it in step 15 or, for this lab only, switch that table to the Import fallback.)</li>
+<li>The service must reach <code>meridian.db</code> on your machine, so it needs a gateway. Install the <strong>on-premises data gateway</strong> on your laptop (standard mode; personal mode also refreshes ODBC sources if you prefer the lighter install) and install the same 64-bit SQLite ODBC driver on it. In the service, open the semantic model's <strong>Settings → Gateway and cloud connections</strong>, map the ODBC data source to your gateway (create the connection with <strong>Authentication method = Anonymous</strong> or <strong>Basic</strong> with blank values, matching what Desktop used), and <strong>Apply</strong>. If the gateway is impossible in your classroom, skip to step 18 and use the Pro route in step 19; your Desktop checkpoints still hold.</li>
+<li>On the semantic model, click <strong>Refresh now</strong>. This is the <strong>first refresh</strong>: the service applies the policy, creates the partitions, and loads every one of them, so it takes about as long as a full load. Open <strong>Settings → Refresh → Refresh history</strong> when it finishes and note the duration.</li>
+<li>Click <strong>Refresh now</strong> a second time and compare durations in the refresh history. The second refresh touches only the November 2026 partition and, because detect data changes compares <code>MAX(ShipDate)</code>, may do almost nothing. This is the number Sam cares about.</li>
+<li>
+<p><strong>Capacity route (Fabric / Premium / PPU):</strong> in the workspace, <strong>Workspace settings → License info</strong> (or <strong>Premium</strong>) shows the <strong>Workspace connection</strong> string <code>powerbi://api.powerbi.com/v1.0/myorg/&lt;workspace&gt;</code>; copy it. Make sure the capacity's <strong>XMLA endpoint</strong> is <strong>Read Write</strong> (capacity settings; a Fabric trial allows it). Open <strong>Tabular Editor 2 → File → Open → From DB</strong>, paste the connection string as <strong>Server</strong>, choose the Azure AD / Microsoft Entra sign-in, and pick the database <strong>Meridian-L3-M03</strong>. In the TOM Explorer expand <strong>Tables → Sales → Partitions</strong>. You should see the partitions the policy created, named after their periods in Power BI's <strong>Year / YearQn / YearQnMM</strong> scheme: year partitions for the complete archived years (<code>2022</code>), quarter partitions for the complete quarters of the current year (<code>2026Q1</code>), and month partitions named quarter-plus-month for the rest (<code>2026Q410</code> is October 2026). With a first refresh in November 2026 expect: an empty <code>2021</code> year partition (the archive window starts in November 2021), <strong><code>2022</code>, <code>2023</code>, <code>2024</code>, <code>2025</code></strong>, <strong><code>2026Q1</code>, <code>2026Q2</code>, <code>2026Q3</code></strong>, <strong><code>2026Q410</code></strong> (October) and <strong><code>2026Q411</code></strong> (November, the refresh partition). <strong>The exact set depends on the day you refresh</strong>: a refresh in January 2027 would show <code>2026</code> as one year partition and <code>2027Q101</code> as the refresh partition. Write the exact partition names down; Part C, Part F, Module 7's refresh script and the capstone all need them.</p>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Tabular Editor 2 TOM Explorer with Sales → Partitions expanded, showing one partition per period and the policy icon on the table.</em></p>
+</blockquote>
+</li>
+<li>
+<p><strong>Pro route:</strong> the XMLA endpoint is not available, so the partitions cannot be listed. You can still prove the data landed in full: in the published report (or in Desktop) build a matrix with <code>Dates[Year]</code> on rows and a measure <code>Sales Lines = COUNTROWS ( Sales )</code>. Read it against Checkpoint B. The refresh history confirms incremental refresh is active by the drop in duration between the first and second refresh.</p>
+</li>
+<li>
+<p>Whichever route you took, verify the row counts per period from the published model. On a capacity you can run this DAX query in <strong>DAX Studio</strong> connected to the same XMLA endpoint, or in Desktop's <strong>DAX query view</strong>:</p>
+<pre class="highlight"><code class="language-dax">EVALUATE
+SUMMARIZECOLUMNS (
+    Dates[Year],
+    "Lines", COUNTROWS ( Sales ),
+    "Revenue", [Total Revenue]
+)
+ORDER BY Dates[Year]</code></pre>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B:</strong> lines per year (one year partition each for 2022–2025, and the 2026 quarters and months together): <strong>2022 = 27,933</strong>, <strong>2023 = 31,924</strong>, <strong>2024 = 35,749</strong>, <strong>2025 = 39,694</strong>, <strong>2026 = 34,202</strong>; total <strong>169,502</strong>. Within 2026 (November 2026 refresh): <code>2026Q1</code> = <strong>7,078</strong>, <code>2026Q2</code> = <strong>11,385</strong>, <code>2026Q3</code> = <strong>12,538</strong>, <code>2026Q410</code> = <strong>3,201</strong>, <code>2026Q411</code> = <strong>0</strong> (the data ends 31 October 2026). The second service refresh is markedly shorter than the first.</p>
+</blockquote>
+<h2 id="part-c-the-bootstrap-technique-over-xmla-10-min-capacity-required-otherwise-read-and-predict">Part C: The bootstrap technique over XMLA (≈10 min; capacity required, otherwise read and predict)</h2>
+<p>A five-year first load of a large table can exceed the refresh timeout. The remedy: create the partitions <strong>without data</strong> by applying the refresh policy over XMLA, then load partitions one at a time. You practise it on a second copy so your Part B model stays intact.</p>
+<ol start="21">
+<li>In Desktop, <strong>File → Save as</strong> <code>Meridian-L3-M03-Bootstrap.pbip</code> and <strong>Home → Publish</strong> it to the same workspace. <strong>Do not</strong> click Refresh now in the service. The published model holds whatever Desktop had loaded, as a single partition.</li>
+<li>In <strong>Tabular Editor 2</strong>, <strong>File → Open → From DB</strong>, same server, database <strong>Meridian-L3-M03-Bootstrap</strong>. Right-click <strong>Sales → Apply Refresh Policy</strong>. (Equivalent C# in the <strong>Advanced Scripting</strong> tab, <code>snippets/PartC_ApplyRefreshPolicy.cs.txt</code>: <code>Model.Tables["Sales"].ApplyRefreshPolicy();</code>.) Press <strong>Ctrl+S</strong> to save the change to the service. Expand <strong>Partitions</strong>: the single partition has been replaced by the policy's period partitions, all <strong>empty</strong>. Note the exact name of the 2022 partition (expect <code>2022</code>).</li>
+<li>
+<p>Load only 2022. <strong>Option 1, SSMS:</strong> connect Object Explorer to the workspace connection string (Analysis Services, Microsoft Entra authentication), right-click the database → <strong>New Query → XMLA</strong>, paste the TMSL (<code>snippets/PartC_RefreshPartition2022.json</code>), replace the partition name if yours differs, <strong>Execute</strong>:</p>
+<pre class="highlight"><code class="language-json">{
+  "refresh": {
+    "type": "full",
+    "applyRefreshPolicy": false,
+    "objects": [
+      { "database": "Meridian-L3-M03-Bootstrap", "table": "Sales", "partition": "2022" }
+    ]
+  }
+}</code></pre>
+<p><strong>Option 2, Tabular Editor 2:</strong> in the Advanced Scripting tab run <code>Model.Tables["Sales"].Partitions["2022"].RequestRefresh(RefreshType.Full);</code> and <strong>Ctrl+S</strong>; the refresh executes on save.<br />
+24. <code>applyRefreshPolicy: false</code> matters: with <code>true</code>, the service would re-apply the policy first and start loading the refresh window as well. The companion snippet <code>PartC_RefreshWithEffectiveDate.json</code> shows the other use of the flag: <code>"applyRefreshPolicy": true</code> with <code>"effectiveDate": "2026-11-19"</code> makes the service compute the windows as if today were that date, which is how you build or rebuild history in a controlled way.<br />
+25. Verify with the DAX query from step 20 against the bootstrap model: only <strong>2022</strong> has rows. Then, if time allows, refresh <code>2023</code> the same way, and finally run a normal <strong>Refresh now</strong> in the service: the policy loads the remaining partitions. Delete the bootstrap model from the workspace when you are done.</p>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> after Apply Refresh Policy every partition is empty and <code>COUNTROWS ( Sales )</code> = <strong>0</strong>; after the 2022-only refresh it reads <strong>27,933</strong>, and the 2022 row of the step-20 query shows <strong>$8,207,620.96</strong>; every other year is blank. Students without a capacity: predict these three numbers from REFERENCE_NUMBERS and check them against the answer key.</p>
+</blockquote>
+<h2 id="part-d-fngetpages-paging-a-json-api-with-listgenerate-20-min">Part D: fnGetPages — paging a JSON API with List.Generate (≈20 min)</h2>
+<p>Priya's team exposes store events (clinics, demo days, trail cleanups) through a paged JSON API: <code>GET /events?page=n</code> returns a record with <code>page</code>, <code>total_pages</code>, <code>next</code> and a <code>data</code> array of about 20 events. Many classrooms block external APIs, so you build and test the function against five local files that have exactly that shape, then write the <code>Web.Contents</code> version side by side. The files contain deliberate <strong>schema drift</strong>: <code>page_4.json</code> has no <code>Attendees</code> field and <code>page_5.json</code> adds a <code>Sponsor</code> field.</p>
+<ol start="26">
+<li>Open <code>snippets/api_sim/page_1.json</code> in a text editor and read the shape: <code>{"page": 1, "page_size": 20, "total_pages": 5, "next": "events?page=2", "data": [ { "EventID": "EV-1001", "StoreID": "S0xx", ... } ] }</code>. Open <code>page_4.json</code> and <code>page_5.json</code> and find the drift.</li>
+<li>
+<p><strong>Home → Transform data → Home → New Source → Blank Query</strong>. Rename it <code>fnGetPages</code>. <strong>Home → Advanced Editor</strong>, paste (<code>snippets/PartD_fnGetPages_local.m</code>):</p>
+<pre class="highlight"><code class="language-m">let
+    fnGetPages = (folder as text) as table =&gt;
+        let
+            fnGetPage = (n as number) as nullable record =&gt;
+                try Json.Document(File.Contents(folder &amp; "page_" &amp; Text.From(n) &amp; ".json"))
+                otherwise null,
+            schema = {"EventID", "StoreID", "StoreName", "EventDate", "EventType", "Attendees", "Cost"},
+            pages = List.Generate(
+                () =&gt; [n = 1, body = fnGetPage(1)],
+                each [body] &lt;&gt; null and List.Count([body][data]) &gt; 0,
+                each [n = [n] + 1, body = fnGetPage([n] + 1)],
+                each Table.SelectColumns(Table.FromRecords([body][data]), schema, MissingField.UseNull)),
+            combined = Table.Combine(pages),
+            typed = Table.TransformColumnTypes(combined, {
+                {"EventID", type text}, {"StoreID", type text}, {"StoreName", type text},
+                {"EventDate", type date}, {"EventType", type text},
+                {"Attendees", Int64.Type}, {"Cost", Currency.Type}})
+        in
+            typed
+in
+    fnGetPages</code></pre>
+<p><strong>Done</strong>. The query shows the function's parameter form.<br />
+28. Read it with the lecture's four-part description of <code>List.Generate</code>. <strong>Initial state:</strong> a record with the page number and page 1's parsed body. <strong>Continue while:</strong> the body exists and its <code>data</code> array is not empty. <strong>Next state:</strong> page number plus one and the next body; <code>fnGetPage</code> wraps the read in <code>try ... otherwise null</code>, so the missing <code>page_6.json</code> ends the loop instead of raising an error. <strong>Selector:</strong> turn the page's records into a table and immediately select the fixed <code>schema</code> with <code>MissingField.UseNull</code>, so page 4 gains a null <code>Attendees</code> column and page 5 loses <code>Sponsor</code> before anything is combined. <code>Table.Combine</code> unions the five tables and the types are set once, at the end, because combining tables of different column types yields type <code>any</code>. Note the type annotations: <code>folder as text</code>, <code>n as number</code>, <code>as nullable record</code>, <code>as table</code>.<br />
+29. Create the table. <strong>New Source → Blank Query</strong>, rename <code>StoreEvents</code>, Advanced Editor (<code>snippets/PartD_StoreEvents.m</code>), with your own path and a trailing backslash:</p>
+<pre class="highlight"><code class="language-m">let
+    Source = fnGetPages("C:\Users\&lt;you&gt;\Documents\bi-courses\powerbi\level-3\module-03-incremental-refresh-advanced-m\snippets\api_sim\")
+in
+    Source</code></pre>
+<p>If a privacy prompt appears, choose <strong>Ignore Privacy Levels checks for this file</strong> for the lab only, or set the folder's privacy level to <strong>Organizational</strong> under <strong>Data source settings</strong>. The preview shows <strong>100</strong> rows and <strong>7</strong> columns. Scroll to rows from page 4: <code>Attendees</code> is <code>null</code>. There is no <code>Sponsor</code> column.</p>
+</li>
+<li>
+<p>Now the real-API version, for reading. <strong>New Source → Blank Query</strong>, rename <code>fnGetPagesWeb</code>, untick <strong>Enable load</strong> on the StoreEvents query's right-click menu first and keep it unticked for this one too, paste (<code>snippets/PartD_fnGetPages_web.m</code>):</p>
+<pre class="highlight"><code class="language-m">let
+    fnGetPagesWeb = () as table =&gt;
+        let
+            fnGetPage = (n as number) as nullable record =&gt;
+                try Json.Document(Web.Contents(
+                        "https://api.example.com",
+                        [ RelativePath = "events",
+                          Query = [ page = Text.From(n), page_size = "20" ],
+                          Headers = [ Accept = "application/json" ] ]))
+                otherwise null,
+            schema = {"EventID", "StoreID", "StoreName", "EventDate", "EventType", "Attendees", "Cost"},
+            pages = List.Generate(
+                () =&gt; [n = 1, body = fnGetPage(1)],
+                each [body] &lt;&gt; null and List.Count([body][data]) &gt; 0,
+                each [n = [n] + 1, body = fnGetPage([n] + 1)],
+                each Table.SelectColumns(Table.FromRecords([body][data]), schema, MissingField.UseNull)),
+            combined = Table.Combine(pages),
+            typed = Table.TransformColumnTypes(combined, {
+                {"EventID", type text}, {"StoreID", type text}, {"StoreName", type text},
+                {"EventDate", type date}, {"EventType", type text},
+                {"Attendees", Int64.Type}, {"Cost", Currency.Type}})
+        in
+            typed
+in
+    fnGetPagesWeb</code></pre>
+<p>Do not invoke it: <code>api.example.com</code> is a reserved example domain and returns nothing useful. Compare it with <code>fnGetPages</code>: <strong>only <code>fnGetPage</code> differs</strong>. <code>File.Contents(folder &amp; ...)</code> became <code>Web.Contents(baseUrl, [RelativePath, Query, Headers])</code>.</p>
+</li>
+<li>
+<p>The version that <strong>breaks scheduled refresh</strong> is the one most people write first (<code>snippets/PartD_StoreEvents.m</code>, bottom):</p>
+<pre class="highlight"><code class="language-m">Json.Document(Web.Contents("https://api.example.com/events?page=" &amp; Text.From(n)))</code></pre>
+<p>The request the API receives is identical, but the service resolves data sources <strong>statically</strong> before refresh. A first argument that depends on <code>n</code> cannot be resolved, so the published model reports a dynamic data source and refresh is disabled. With <code>RelativePath</code> and <code>Query</code>, the service registers one static source, <code>https://api.example.com</code>, and refresh works. Re-enable <strong>Enable load</strong> on <code>StoreEvents</code> (leave both functions as function queries; they never load).</p>
+</li>
+<li>
+<p><strong>Home → Close &amp; Apply</strong>. In Report view, drop a table visual with <code>StoreEvents[EventType]</code> and a count of <code>EventID</code>, then a card with the sum of <code>Attendees</code> and a card with the sum of <code>Cost</code>.</p>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> <code>StoreEvents</code> has <strong>100</strong> rows and 7 columns; <strong>20</strong> rows have a null <code>Attendees</code> (all from page 4); SUM of <code>Attendees</code> = <strong>5,431</strong>; SUM of <code>Cost</code> = <strong>$147,455.11</strong>; the most frequent <code>EventType</code> is <strong>Trail Cleanup</strong> with <strong>20</strong> events. (Computed with Python over the five JSON files; method: sum of the fields, count by <code>EventType</code>.)</p>
+</blockquote>
+<h2 id="part-e-a-recursive-function-to-read-5-min">Part E: A recursive function, to read <code>@</code> (≈5 min)</h2>
+<ol start="33">
+<li>
+<p><strong>Transform data → New Source → Blank Query</strong>, rename <code>Recursion_Demo</code>, untick <strong>Enable load</strong>, paste (<code>snippets/PartE_Recursion.m</code>):</p>
+<pre class="highlight"><code class="language-m">let
+    fnFactorial = (n as number) as number =&gt;
+        if n &lt;= 1 then 1 else n * @fnFactorial(n - 1),
+
+    fnMonthStarts = (start as date, finish as date) as list =&gt;
+        if start &gt; finish then {}
+        else {start} &amp; @fnMonthStarts(Date.AddMonths(start, 1), finish),
+
+    Result = [
+        Fact5       = fnFactorial(5),
+        Months2026  = fnMonthStarts(#date(2026, 1, 1), #date(2026, 10, 1)),
+        MonthCount  = List.Count(Months2026),
+        Months_Gen  = List.Generate(() =&gt; #date(2026, 1, 1), each _ &lt;= #date(2026, 10, 1),
+                                    each Date.AddMonths(_, 1))
+    ]
+in
+    Result</code></pre>
+</li>
+<li>
+<p>Click the record's values in the preview. <code>Fact5</code> = <code>120</code>. <code>Months2026</code> is a list of ten month-start dates and <code>MonthCount</code> = <code>10</code>. <code>Months_Gen</code> is the same list built with <code>List.Generate</code>. Now delete one <code>@</code> and press Done: the error <em>The name 'fnFactorial' wasn't recognized</em> appears, because inside a <code>let</code>, a name is not in scope within its own definition; <code>@</code> reaches into the enclosing scope. Put the <code>@</code> back. Rule for production code: recursion for small, naturally recursive problems and for reading generated code; <code>List.Generate</code> for anything that might run hundreds of times.</p>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> <code>Fact5</code> = <strong>120</strong>, <code>MonthCount</code> = <strong>10</strong>, and <code>Months_Gen</code> lists the same ten dates from 2026-01-01 to 2026-10-01.</p>
+</blockquote>
+<h2 id="part-f-enhanced-refresh-from-powershell-10-min-dry-run-without-an-app-registration">Part F: Enhanced refresh from PowerShell (≈10 min; dry run without an app registration)</h2>
+<ol start="35">
+<li>
+<p>Open <code>snippets/PartF_EnhancedRefresh.ps1</code> in VS Code or the PowerShell ISE. Read the body first:</p>
+<pre class="highlight"><code class="language-powershell">$body = @{
+    type           = "full"            # full | dataOnly | calculate | clearValues | automatic
+    commitMode     = "transactional"   # transactional (all or nothing) | partialBatch
+    maxParallelism = 2
+    retryCount     = 2
+    objects        = @($Partitions | ForEach-Object { @{ table = "Sales"; partition = $_ } })
+} | ConvertTo-Json -Depth 5
+$url = "groups/$WorkspaceId/datasets/$DatasetId/refreshes"
+Invoke-PowerBIRestMethod -Url $url -Method Post -Body $body</code></pre>
+<p>A <code>POST</code> to <code>refreshes</code> <strong>with a JSON body</strong> is the enhanced refresh API: it lets you name tables and partitions, set parallelism, choose transactional or batch commits, and ask the service to retry. Without a body the same call is a plain "Refresh now". Microsoft documents enhanced refresh as a capacity (Premium/PPU/Fabric) feature; in a Pro workspace use the plain call.</p>
+</li>
+<li>
+<p>Replace <code>$Partitions</code> with two real partition names you copied in step 18 (for a November 2026 refresh, for example <code>"2026Q3", "2026Q410"</code>; the sample names in the script follow the same scheme), and fill <code>$WorkspaceId</code> and <code>$DatasetId</code> from the browser URL (<code>/groups/&lt;workspace&gt;/datasets/&lt;model&gt;/</code>). Leave <code>$DryRun = $true</code> and run the script: it prints the full request URL and JSON body without signing in. Check the body: two <code>objects</code>, each with <code>table</code> and <code>partition</code>.</p>
+</li>
+<li><strong>If you have a capacity and permission to sign in:</strong> install the module once (<code>Install-Module MicrosoftPowerBIMgmt -Scope CurrentUser</code>), set <code>$DryRun = $false</code>, run. <code>Connect-PowerBIServiceAccount</code> opens a browser sign-in; the script posts the refresh, reads the newest refresh's <code>requestId</code>, polls <code>GET .../refreshes/&lt;requestId&gt;</code> every 15 seconds while the status is <code>Unknown</code> or <code>InProgress</code>, then prints a per-partition table. Compare with <strong>Refresh history</strong> in the service: the entry's type is <em>Via Enhanced API</em>. For an unattended pipeline you would use <code>-ServicePrincipal</code> with an Entra app registration, which Module 7 covers.</li>
+<li>Read the polling loop once more and relate it to the orchestration slide: a <code>202 Accepted</code> only means the request was queued; <code>Completed</code> or <code>Failed</code> comes from polling. In a Fabric data pipeline the <strong>Semantic model refresh</strong> activity does the same thing for you after the warehouse load, and the model's <strong>Settings → Refresh → failure notifications</strong> nominate Sam as a contact.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> the dry run prints <code>POST https://api.powerbi.com/v1.0/myorg/groups/&lt;ws&gt;/datasets/&lt;ds&gt;/refreshes</code> and a JSON body with <code>"commitMode": "transactional"</code>, <code>"retryCount": 2</code> and two <code>objects</code> entries for table <code>Sales</code>. If you ran it live, the status ends at <code>Completed</code> and each listed partition shows <code>Completed</code>.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>File → Save</strong> <code>Meridian-L3-M03.pbip</code>. Confirm in the Queries pane: <code>Sales</code> sourced from <code>Odbc.DataSource</code> with the <code>FilterRange</code> step and the incremental refresh icon in the Data pane; <code>fnGetPages</code> and <code>fnGetPagesWeb</code> as function queries; <code>StoreEvents</code> loaded with 100 rows; <code>Recursion_Demo</code> load-disabled; <code>RangeStart</code>/<code>RangeEnd</code> present. <code>Total Revenue</code> = <strong>$50,613,219.96</strong>.</li>
+<li>What you built: a Sales table whose date filter folds to the database, an incremental refresh policy of 5 years archive / 1 month refresh with detect data changes on <code>ShipDate</code>, a published model whose partitions you listed and bootstrapped over XMLA, a <code>List.Generate</code> paging function that tolerates schema drift and is written so the service can refresh it, a recursive function you can read, and a dry-run enhanced refresh script.</li>
+<li>What's next: Module 4 opens <code>Meridian-L3-M03.pbip</code> and builds Lena's and Tomás's advanced DAX pack (cohorts, ABC, basket analysis, currency conversion, parent-child) on this model. It expects <code>Sales</code>, <code>Dates</code> (marked as a date table), <code>Customers</code>, <code>Products</code>, <code>Stores</code> and <code>Employees</code> to be present and loads <code>exchange_rates.csv</code> itself.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Hybrid table (capacity only).</strong> In the policy dialog tick <strong>Get the latest data in real time with DirectQuery</strong>, publish to a capacity workspace and refresh. Inspect the partitions in Tabular Editor 2 and run the step-20 query. — <em>Answer:</em> one additional partition appears after the November 2026 one, with <strong>Mode = DirectQuery</strong>; it covers dates from the end of the refresh window onward and queries <code>meridian.db</code> live through the gateway. The row counts are unchanged (no Sales rows after 31 October 2026), but every visual now sends a query for the DirectQuery period, which you can watch in <strong>Performance analyzer</strong>. Switch it off again before saving <code>Meridian-L3-M03.pbip</code> unless your whole class is on a capacity.</li>
+<li><strong>Make the detect-data-changes column honest.</strong> Add a load-disabled query <code>Sales_MaxShip</code> that computes the maximum <code>ShipDate</code> per <code>OrderDate</code> month from the database, and find the month whose maximum ShipDate falls outside the month. — <em>Answer:</em> <code>Table.Group(Navigation, {"Month"}, {{"MaxShip", each List.Max([ShipDate])}})</code> after adding <code>Month = Text.Start([OrderDate], 7)</code>; October 2026 shows <code>2026-11-07</code>, because <strong>143</strong> October orders shipped in November (REFERENCE_NUMBERS: $34,992.01 of October revenue by ShipDate lands in November). This is exactly the case where <code>MAX(ShipDate)</code> moves after the month closes and detect data changes correctly reloads the October partition.</li>
+<li><strong>Stop at <code>total_pages</code> instead of an empty page.</strong> Rewrite the <code>List.Generate</code> condition in <code>fnGetPages</code> to use the <code>total_pages</code> field from the first body so that the function never requests a page that does not exist. — <em>Answer:</em> keep <code>total = fnGetPage(1)[total_pages]</code> as a step before <code>pages</code> and change the condition to <code>each [n] &lt;= total</code>; the next-state function then needs no <code>try</code>. Result is still <strong>100</strong> rows. Prefer this form whenever the API reports its page count: one fewer request and no dependence on a 404 to end the loop.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>ODBC: ERROR [IM002] Data source name not found</em> or no SQLite driver in the ODBC list</td>
+<td>Driver not installed, or 32-bit driver with 64-bit Desktop</td>
+<td>Install the 64-bit SQLite3 ODBC driver; restart Desktop; check <code>Driver={SQLite3 ODBC Driver}</code> spelling</td>
+</tr>
+<tr>
+<td>View Native Query greyed out on <code>FilterRange</code></td>
+<td>A step that does not fold (type change, index) sits before the filter, or the filter compares text with Date/Time</td>
+<td>Move <code>FilterRange</code> directly after <code>Navigation</code>; use <code>DateTime.ToText(RangeStart, "yyyy-MM-dd")</code> on the parameters</td>
+</tr>
+<tr>
+<td><em>We cannot apply operator &gt;= to types Text and DateTime</em></td>
+<td>Comparing the text <code>OrderDate</code> with the raw parameter</td>
+<td>Convert the parameters to ISO text as in step 2, or change the column type first (loses folding on this driver)</td>
+</tr>
+<tr>
+<td><code>ShipDate</code> missing from the Detect data changes list</td>
+<td>Column is Date or Text, not Date/Time</td>
+<td>Type it <code>type datetime</code> in <code>ChangedType</code> and Close &amp; Apply again</td>
+</tr>
+<tr>
+<td>Service refresh fails: <em>Unable to connect to the data source</em> / gateway not found</td>
+<td>ODBC to a local file needs a gateway with the same driver</td>
+<td>Install the gateway on your machine, add the driver, map the data source in the model's <strong>Gateway and cloud connections</strong></td>
+</tr>
+<tr>
+<td>Tabular Editor cannot connect: <em>XMLA endpoint is read-only</em> or workspace not listed</td>
+<td>Pro workspace, or capacity XMLA setting is Read</td>
+<td>Use a Fabric/Premium/PPU workspace with XMLA endpoint = <strong>Read Write</strong>; on Pro follow the step-19 route</td>
+</tr>
+<tr>
+<td><code>StoreEvents</code> shows an error: <em>The field 'Attendees' of the record wasn't found</em></td>
+<td><code>Table.FromRecords</code> called on records of mixed shape, or <code>MissingField.UseNull</code> omitted</td>
+<td>Use the function exactly as in step 27; the schema selection with <code>MissingField.UseNull</code> happens inside the selector</td>
+</tr>
+<tr>
+<td>Published model says <em>This dataset includes a dynamic data source</em> and refresh is disabled</td>
+<td>A <code>Web.Contents</code> whose first argument is concatenated</td>
+<td>Move the varying parts to <code>RelativePath</code> and <code>Query</code> (step 30)</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All M, TMSL, DAX and PowerShell used in this lab, in order:</p>
+<pre class="highlight"><code class="language-m">// Part A — Sales (Advanced Editor); path is yours
+let
+    Source = Odbc.DataSource(
+        "Driver={SQLite3 ODBC Driver};Database=C:\Users\&lt;you&gt;\Documents\bi-courses\shared-data\data\database\meridian.db",
+        [HierarchicalNavigation = true]),
+    Navigation = Source{[Name = "Sales", Kind = "Table"]}[Data],
+    FilterRange = Table.SelectRows(Navigation,
+        each [OrderDate] &gt;= DateTime.ToText(RangeStart, "yyyy-MM-dd")
+         and [OrderDate] &lt;  DateTime.ToText(RangeEnd,   "yyyy-MM-dd")),
+    ChangedType = Table.TransformColumnTypes(FilterRange, {
+        {"OrderDate", type date}, {"ShipDate", type datetime},
+        {"ProductID", Int64.Type}, {"Quantity", Int64.Type},
+        {"UnitPrice", type number}, {"Discount", type number},
+        {"LineTotal", Currency.Type}, {"LineCost", Currency.Type}})
+in
+    ChangedType
+
+// Part A — policy (dialog, not code): archive 5 Years, refresh 1 Months, Detect data changes = ShipDate,
+// real-time DirectQuery off, only complete month off.</code></pre>
+<pre class="highlight"><code class="language-dax">// Part B — per-year verification (DAX query view / DAX Studio)
+EVALUATE
+SUMMARIZECOLUMNS (
+    Dates[Year],
+    "Lines", COUNTROWS ( Sales ),
+    "Revenue", [Total Revenue]
+)
+ORDER BY Dates[Year]
+
+// Part B — Pro route measure
+Sales Lines = COUNTROWS ( Sales )</code></pre>
+<pre class="highlight"><code class="language-json">// Part C — TMSL: load the 2022 partition only (SSMS → New Query → XMLA)
+{ "refresh": { "type": "full", "applyRefreshPolicy": false,
+  "objects": [ { "database": "Meridian-L3-M03-Bootstrap", "table": "Sales", "partition": "2022" } ] } }
+
+// Part C — TMSL: re-apply the policy as of a given date, whole table
+{ "refresh": { "type": "full", "applyRefreshPolicy": true, "effectiveDate": "2026-11-19",
+  "objects": [ { "database": "Meridian-L3-M03-Bootstrap", "table": "Sales" } ] } }</code></pre>
+<pre class="highlight"><code class="language-csharp">// Part C — Tabular Editor 2 Advanced Scripting equivalents (Ctrl+S to execute)
+Model.Tables["Sales"].ApplyRefreshPolicy();
+Model.Tables["Sales"].Partitions["2022"].RequestRefresh(RefreshType.Full);</code></pre>
+<pre class="highlight"><code class="language-m">// Part D — fnGetPages (local simulation): see snippets/PartD_fnGetPages_local.m, reproduced in step 27
+// Part D — StoreEvents
+let
+    Source = fnGetPages("C:\Users\&lt;you&gt;\Documents\bi-courses\powerbi\level-3\module-03-incremental-refresh-advanced-m\snippets\api_sim\")
+in
+    Source
+// Part D — fnGetPagesWeb: identical except
+fnGetPage = (n as number) as nullable record =&gt;
+    try Json.Document(Web.Contents("https://api.example.com",
+        [ RelativePath = "events", Query = [ page = Text.From(n), page_size = "20" ],
+          Headers = [ Accept = "application/json" ] ]))
+    otherwise null
+// Part D — the refresh-breaking form, for contrast only
+Json.Document(Web.Contents("https://api.example.com/events?page=" &amp; Text.From(n)))
+
+// Part E — Recursion_Demo: see snippets/PartE_Recursion.m, reproduced in step 33</code></pre>
+<pre class="highlight"><code class="language-powershell"># Part F — see snippets/PartF_EnhancedRefresh.ps1; the request
+$url = "groups/$WorkspaceId/datasets/$DatasetId/refreshes"
+Invoke-PowerBIRestMethod -Url $url -Method Post -Body $body
+# poll
+$status = Invoke-PowerBIRestMethod -Url "$url/$requestId" -Method Get | ConvertFrom-Json</code></pre>
+<p>Checkpoint values (per-year and per-month line counts from <code>REFERENCE_NUMBERS.md</code> and <code>meridian.db</code>; Part D values computed with Python over <code>snippets/api_sim/*.json</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code>FilterRange</code> folds; 2025 window = 39,694 rows; full window = 169,502; Total Revenue $50,613,219.96; policy 5 Years / 1 Months, Detect data changes = ShipDate</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Lines: 2022 = 27,933 · 2023 = 31,924 · 2024 = 35,749 · 2025 = 39,694 · 2026 = 34,202 (2026Q1 7,078 · 2026Q2 11,385 · 2026Q3 12,538 · 2026Q410 3,201 · 2026Q411 0, names for a November 2026 refresh); total 169,502; second refresh shorter than first</td>
+</tr>
+<tr>
+<td>C</td>
+<td>After Apply Refresh Policy: 0 rows; after 2022-only refresh: 27,933 lines, $8,207,620.96, other years blank</td>
+</tr>
+<tr>
+<td>D</td>
+<td>100 rows; 20 null Attendees; SUM Attendees 5,431; SUM Cost $147,455.11; Trail Cleanup = 20 events</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Fact5 = 120; MonthCount = 10</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Dry run prints POST .../refreshes with transactional, retryCount 2, two Sales partitions; live run ends Completed</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-02-fabric-for-bi/index.html">← L3 · 02 Microsoft Fabric for the BI developer</a><a class="pn next" href="../module-04-advanced-dax-patterns/index.html">L3 · 04 DAX VII — advanced patterns →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

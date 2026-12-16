@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubric: Level 1 capstone — Meridian Sales Performance report · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li class="current"><a href="index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 12</a> / Rubric</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="project-brief.html">Project brief</a><a href="rubric.html" class="on">Rubric</a><a href="solution-walkthrough.html">Solution walkthrough</a><a href="module-12-capstone-slides.pptx" download>Slides ⬇</a></nav><h1 id="capstone-rubric-meridian-sales-performance-report-100-points">Capstone rubric: Meridian Sales Performance report (100 points)</h1>
+<p><strong>Course:</strong> Power BI · Level 1 · Module 12 (capstone)<br />
+<strong>Passing:</strong> 70 · <strong>Distinction:</strong> 85 · <strong>Weight:</strong> 40% of the Level 1 grade</p>
+<p>Six areas, 25 criteria. Every criterion has four performance levels. Points for each level are shown in the header of each table; graders may award an intermediate value only where the descriptor says "per …". Reference values come from <code>shared-data/REFERENCE_NUMBERS.md</code>; the grading walkthrough in <code>solution-walkthrough.md</code> shows how to check each line in about 15 minutes.</p>
+<p>Level names used throughout:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Exemplary</strong></td>
+<td>Complete, correct, and shows judgement beyond the minimum</td>
+</tr>
+<tr>
+<td><strong>Proficient</strong></td>
+<td>Complete and correct; meets the brief</td>
+</tr>
+<tr>
+<td><strong>Developing</strong></td>
+<td>Present but incomplete, inconsistent or with a correctable error</td>
+</tr>
+<tr>
+<td><strong>Missing</strong></td>
+<td>Absent, or so wrong it does not serve its purpose</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="a-data-model-20-points">A. Data &amp; model (20 points)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Exemplary</th>
+<th>Proficient</th>
+<th>Developing</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1. Star schema</strong> (6)</td>
+<td>6: Sales fact with Products, Stores, Customers, Dates dimensions; no extra or duplicate tables; <code>_Measures</code> is the only non-data table</td>
+<td>5: Correct star; one leftover table (e.g. an unused dates.csv) still loaded</td>
+<td>3: Star present but one relationship missing or one dimension flattened into Sales</td>
+<td>0: Flat table, or relationships absent</td>
+</tr>
+<tr>
+<td><strong>A2. Relationships</strong> (5)</td>
+<td>5: All four are many-to-one, single direction, active; ShipDate relationship inactive if present</td>
+<td>4: Correct, but one relationship is Both direction with no justification</td>
+<td>2: One relationship has wrong cardinality (e.g. many-to-many) or filters the wrong way</td>
+<td>0: Two or more wrong, or auto-detected relationships left unchecked</td>
+</tr>
+<tr>
+<td><strong>A3. Date table</strong> (4)</td>
+<td>4: DAX Dates table marked as date table; auto date/time off; MonthName sorted by MonthNumber; <code>Calendar</code> hierarchy present</td>
+<td>3: Marked and sorted; auto date/time left on or hierarchy missing</td>
+<td>2: Date table present but not marked, or auto date/time hidden tables used in visuals</td>
+<td>0: No date table; visuals use Sales[OrderDate] hierarchy from auto date/time</td>
+</tr>
+<tr>
+<td><strong>A4. Hygiene</strong> (3)</td>
+<td>3: All foreign keys and technical columns hidden; currency columns formatted; Status/Channel etc. have sensible summarization (none)</td>
+<td>2: Keys hidden; one or two numeric columns default to Sum where they should not</td>
+<td>1: Some keys visible in the Data pane</td>
+<td>0: Nothing hidden or formatted</td>
+</tr>
+<tr>
+<td><strong>A5. Verified totals</strong> (2)</td>
+<td>2: Total Revenue $50,613,219.96 and 2025 revenue $11,815,659.61 both match; row count 169,502</td>
+<td>1: One of the two matches</td>
+<td>1: Totals match but only after the grader removes a stray filter</td>
+<td>0: Totals do not match the reference</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b-measures-20-points">B. Measures (20 points)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Exemplary</th>
+<th>Proficient</th>
+<th>Developing</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B1. Count and home</strong> (4)</td>
+<td>4: ≥18 explicit measures in <code>_Measures</code> (the 12 from Module 7, the 5 carried from Modules 9–10 and ≥4 new, or 15 + ≥3 new when rejoining), table shows the calculator icon, no implicit measures used in visuals</td>
+<td>3: 15–17 explicit measures in <code>_Measures</code></td>
+<td>2: 15+ measures but some live in Sales or other tables, or one visual uses an implicit Sum</td>
+<td>0: Fewer than 12 explicit measures, or visuals rely mainly on implicit aggregations</td>
+</tr>
+<tr>
+<td><strong>B2. The 12 Module 7 measures</strong> (5)</td>
+<td>5: All 12 present, all return the reference value unfiltered (Order Count 108,695; AOV $465.64; Lines per Order 1.56; Margin % 46.02%; Customer Count 22,726)</td>
+<td>4: 12 present, one returns a wrong value (e.g. AOV uses COUNT not DISTINCTCOUNT)</td>
+<td>2: 10–11 present and correct, or 12 present with 2–3 wrong</td>
+<td>0: Fewer than 10, or most wrong</td>
+</tr>
+<tr>
+<td><strong>B3. New measures written</strong> (6)</td>
+<td>6: ≥4 new measures (not counting <code>Selected Store</code>, <code>Online Revenue</code>, <code>Online Share</code>, <code>Overview Title</code> and <code>Channel Title</code>, which Modules 9–10 built), each using at least two functions or measure references, each returning the reference value (e.g. Revenue per Store $1,265,330.50; Avg Units per Order 1.93; House Brand Revenue % 31.59%)</td>
+<td>5: Exactly 3 new, all correct</td>
+<td>3: 3 new, one wrong value or one that is trivially a renamed SUM</td>
+<td>0: Fewer than 2 new measures, or new measures copied verbatim from the solution with no verification evidence</td>
+</tr>
+<tr>
+<td><strong>B4. Level 1 scope</strong> (2)</td>
+<td>2: No time-intelligence or Level 2 functions; CALCULATE used only in the single-filter form</td>
+<td>2: Same</td>
+<td>1: One YoY-style measure present (points lost here even if correct)</td>
+<td>0: Multiple Level 2 techniques used</td>
+</tr>
+<tr>
+<td><strong>B5. Formatting and naming</strong> (3)</td>
+<td>3: Every measure has a format (currency, whole number, percent 1–2 dp); names are Title Case nouns; descriptions set on the new measures</td>
+<td>2: All formatted; one inconsistent name or decimal setting</td>
+<td>1: Several measures unformatted (e.g. Margin % shows 0.4602)</td>
+<td>0: No formatting applied</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c-visuals-interactivity-25-points">C. Visuals &amp; interactivity (25 points)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Exemplary</th>
+<th>Proficient</th>
+<th>Developing</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C1. Four named pages</strong> (3)</td>
+<td>3: Pages named exactly <em>Executive summary</em>, <em>Sales trends</em>, <em>Products &amp; brands</em>, <em>Stores &amp; customers</em>, in order; Store detail and tooltip hidden</td>
+<td>2: All four present, one name differs or hidden pages visible</td>
+<td>1: Three of four pages present</td>
+<td>0: Fewer than three</td>
+</tr>
+<tr>
+<td><strong>C2. Executive summary</strong> (4)</td>
+<td>4: 4–6 KPI cards, one trend, one composition, one store/region visual, Year slicer; a CEO can read Q1, Q2 and Q4 in 30 seconds</td>
+<td>3: All elements present but crowded or one KPI duplicated</td>
+<td>2: Missing one element type (e.g. no trend)</td>
+<td>0: Page is a dump of tables or has fewer than three visuals</td>
+</tr>
+<tr>
+<td><strong>C3. Sales trends</strong> (3)</td>
+<td>3: Month × Year line (seasonality visible), Online Share by year, Year × Category matrix or clustered columns; growth readable without a YoY measure</td>
+<td>2: Two of the three visuals</td>
+<td>1: One trend visual, or years not comparable side by side</td>
+<td>0: No trend visual</td>
+</tr>
+<tr>
+<td><strong>C4. Products &amp; brands</strong> (3)</td>
+<td>3: Category revenue and Margin %, brand share, Top 10 products (Top N filter), Category/Subcategory matrix</td>
+<td>2: Three of the four</td>
+<td>1: Two of the four</td>
+<td>0: Page missing or shows only a table</td>
+</tr>
+<tr>
+<td><strong>C5. Stores &amp; customers</strong> (3)</td>
+<td>3: Store ranking, region map or bar, Revenue per Store, LoyaltyTier, Segment, Customer Count; new stores identifiable</td>
+<td>2: Five of the six</td>
+<td>1: Three or four</td>
+<td>0: Page missing</td>
+</tr>
+<tr>
+<td><strong>C6. Chart choice</strong> (2)</td>
+<td>2: Every chart type suits its question (trend → line, composition → bar/donut with ≤8 slices, ranking → sorted bar, part-to-whole over time → 100% stacked or line of %)</td>
+<td>2: Same</td>
+<td>1: One misuse (e.g. pie of 35 subcategories; line chart of categories)</td>
+<td>0: Repeated misuse</td>
+</tr>
+<tr>
+<td><strong>C7. Drill-through</strong> (2)</td>
+<td>2: Right-click any store → Store detail; page shows the store name and ≥4 measures; Back button works</td>
+<td>2: Same</td>
+<td>1: Drill-through exists but Back button missing or page shows wrong store context</td>
+<td>0: No drill-through</td>
+</tr>
+<tr>
+<td><strong>C8. Bookmarks and buttons</strong> (2)</td>
+<td>2: ≥2 bookmarks, each wired to a button, each does what its label says after the grader changes slicers</td>
+<td>2: Same</td>
+<td>1: Bookmarks exist but one button is unwired or captures a stale state</td>
+<td>0: No bookmarks</td>
+</tr>
+<tr>
+<td><strong>C9. Tooltip page</strong> (1)</td>
+<td>1: Tooltip page (hidden, tooltip size) shows on hover over ≥1 Products visual with ≥2 measures</td>
+<td>1: Same</td>
+<td>0.5: Tooltip page exists but not attached</td>
+<td>0: None</td>
+</tr>
+<tr>
+<td><strong>C10. Slicers and interactions</strong> (2)</td>
+<td>2: Year slicer synced on all four pages; interactions edited deliberately (e.g. all-years card unaffected); slicers labelled</td>
+<td>2: Same</td>
+<td>1: Slicer present on each page but not synced, or an interaction obviously wrong</td>
+<td>0: No slicers</td>
+</tr>
+</tbody>
+</table>
+<h2 id="d-design-accessibility-15-points">D. Design &amp; accessibility (15 points)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Exemplary</th>
+<th>Proficient</th>
+<th>Developing</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D1. Theme and consistency</strong> (3)</td>
+<td>3: Meridian theme applied; fonts, colours and card styles identical across pages; category colours consistent across all visuals</td>
+<td>2: Theme applied; one visual overrides colours inconsistently</td>
+<td>1: Theme applied but default colours left on several visuals</td>
+<td>0: Default Power BI theme</td>
+</tr>
+<tr>
+<td><strong>D2. Layout</strong> (3)</td>
+<td>3: Grid alignment, Z-pattern (KPIs top-left, detail bottom-right), consistent margins, no overlapping visuals, nav bar in the same place on every page</td>
+<td>2: Aligned; one page crowded</td>
+<td>1: Noticeable misalignment or overlap</td>
+<td>0: Visuals scattered</td>
+</tr>
+<tr>
+<td><strong>D3. Insight titles</strong> (3)</td>
+<td>3: Every chart title states a finding with a number ("Online is 49% of 2026 revenue, up from 36% in 2022")</td>
+<td>2: Every chart has a sentence title; a few lack numbers</td>
+<td>1: Mix of insight titles and field-name titles</td>
+<td>0: Default titles</td>
+</tr>
+<tr>
+<td><strong>D4. Alt text and accessibility</strong> (3)</td>
+<td>3: Alt text on every visual describes the insight; tab order sensible; contrast adequate; no colour-only encoding without labels</td>
+<td>2: Alt text on every visual, some generic ("bar chart of revenue")</td>
+<td>1: Alt text on some visuals</td>
+<td>0: None</td>
+</tr>
+<tr>
+<td><strong>D5. Number formats and mobile</strong> (3)</td>
+<td>3: Formats consistent per the brief; mobile layout on all four pages with KPIs at top</td>
+<td>2: Formats consistent; mobile layout on Executive summary only</td>
+<td>1: Mobile layout present but formats inconsistent, or vice versa</td>
+<td>0: Neither</td>
+</tr>
+</tbody>
+</table>
+<h2 id="e-publishing-10-points">E. Publishing (10 points)</h2>
+<p>Score <strong>either</strong> the Service column <strong>or</strong> the offline column for E1–E3, never both.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Exemplary</th>
+<th>Proficient</th>
+<th>Developing</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E1. Published / documented</strong> (3)</td>
+<td>3: Report in <em>Meridian Analytics (Dev)</em>; semantic model and report both present; <strong>or</strong> offline: PDF export of all four pages plus notes with exact paths</td>
+<td>3: Same</td>
+<td>1: Published to My workspace instead, or PDF without notes</td>
+<td>0: Not published and no PDF</td>
+</tr>
+<tr>
+<td><strong>E2. Dashboard</strong> (3)</td>
+<td>3: Dashboard with ≥4 tiles from ≥2 pages, titled, tiles sized sensibly; <strong>or</strong> offline: four tiles named with source page and reason</td>
+<td>2: 4 tiles, all from one page, or untitled</td>
+<td>1: 1–3 tiles, or notes list tiles without source</td>
+<td>0: No dashboard / no tile notes</td>
+</tr>
+<tr>
+<td><strong>E3. App</strong> (2)</td>
+<td>2: App published with report and dashboard, Executive summary as landing page, link submitted; <strong>or</strong> offline: app name, landing page, audience and paths described</td>
+<td>2: Same</td>
+<td>1: App created but report or dashboard missing, or link not submitted</td>
+<td>0: No app / no notes</td>
+</tr>
+<tr>
+<td><strong>E4. Submission completeness</strong> (2)</td>
+<td>2: All checklist items present, correctly named, self-check included</td>
+<td>2: Same</td>
+<td>1: One item missing or misnamed (self-check missing = this level)</td>
+<td>0: Two or more missing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="f-findings-memo-10-points">F. Findings memo (10 points)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Exemplary</th>
+<th>Proficient</th>
+<th>Developing</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F1. Five insights, correct numbers</strong> (4)</td>
+<td>4: Five insights; every number matches the reference data (within rounding); each number is visible in the report</td>
+<td>3: Five insights; one number off by a rounding or filter slip</td>
+<td>2: Three or four insights, or two wrong numbers</td>
+<td>0: Fewer than three insights, or numbers mostly wrong</td>
+</tr>
+<tr>
+<td><strong>F2. Insight, not description</strong> (3)</td>
+<td>3: Each is a claim Dana could act on or question ("the three new East stores average under $420k vs ~$800k for mature stores")</td>
+<td>2: Most are claims; one is a description ("the chart shows revenue by region")</td>
+<td>1: Mostly descriptions</td>
+<td>0: No findings, just a list of visuals</td>
+</tr>
+<tr>
+<td><strong>F3. Audience and length</strong> (2)</td>
+<td>2: One page, ≤450 words, addressed to Dana, no tool jargon (no "measure", "slicer", "DAX")</td>
+<td>2: Same</td>
+<td>1: Over one page, or jargon throughout</td>
+<td>0: Missing</td>
+</tr>
+<tr>
+<td><strong>F4. Caveats</strong> (1)</td>
+<td>1: States the date range, partial 2026, and that returns are not in the model</td>
+<td>1: Same</td>
+<td>0.5: One caveat</td>
+<td>0: None</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="score-sheet">Score sheet</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Max</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Data &amp; model</td>
+<td>20</td>
+<td></td>
+</tr>
+<tr>
+<td>B. Measures</td>
+<td>20</td>
+<td></td>
+</tr>
+<tr>
+<td>C. Visuals &amp; interactivity</td>
+<td>25</td>
+<td></td>
+</tr>
+<tr>
+<td>D. Design &amp; accessibility</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr>
+<td>E. Publishing</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr>
+<td>F. Findings memo</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Grader comments (three specific fixes, ranked by points gained):</p>
+<p>1.<br />
+2.<br />
+3.</p>
+<hr />
+<h1 id="self-check-students-fill-this-in-and-submit-it-as-self-checkmd">Self-check (students: fill this in and submit it as <code>Self-check.md</code>)</h1>
+<p>Be honest; the self-check is not graded for accuracy, but it is required. For each line, tick the level you believe you reached and write the number or evidence a grader would use. If you cannot write evidence, you are probably at Developing.</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What I checked</th>
+<th>My level (E / P / D / M)</th>
+<th>Evidence (number, page, visual)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Model view shows Sales + 4 dimensions + <code>_Measures</code>, nothing else</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Four relationships many-to-one, single, active</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Dates marked; auto date/time off; MonthName sorted</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Keys hidden; currency formatted</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Unfiltered Total Revenue = $50,613,219.96; 2025 = $11,815,659.61</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Number of explicit measures in <code>_Measures</code>: ___</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Order Count 108,695 · AOV $465.64 · Lines per Order 1.56 · Margin % 46.02%</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B3</td>
+<td>My new measures (beyond the 17 carried from Modules 7–10) and their unfiltered values: ___</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B4</td>
+<td>I searched for SAMEPERIODLASTYEAR / DATEADD / TOTALYTD and found none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Every measure has a format</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Page names exact; Store detail and tooltip hidden</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Executive summary: cards ___, trend ___, composition ___, store/region ___, slicer ___</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Sales trends: month × year line, Online Share by year, year × category</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Products &amp; brands: category, brand, top 10, matrix</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Stores &amp; customers: ranking, region, Revenue per Store, tier, segment, customers</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C6</td>
+<td>I can name the question each chart answers</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C7</td>
+<td>Drill-through tested from a store; Back works</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C8</td>
+<td>Bookmarks: ___ and ___; both re-tested after my last change</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C9</td>
+<td>Tooltip page attached to: ___</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C10</td>
+<td>Year slicer synced on 4 pages; interactions checked</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>D1</td>
+<td>Theme applied; colours consistent</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Grid alignment; nav bar same place on every page</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Every chart title is a sentence with a number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Alt text on every visual (count: ___ visuals, ___ with alt text)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Formats consistent; mobile layout on: ___</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>E1</td>
+<td>Published to Meridian Analytics (Dev) / PDF + notes</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Dashboard tiles: ___ (list)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>E3</td>
+<td>App link / app notes: ___</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>E4</td>
+<td>Checklist complete; this self-check included</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Five insights with numbers; each number found in a visual</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Each insight is a claim, not a description</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>F3</td>
+<td>One page, ≤450 words, no jargon</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Caveats present</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>My predicted score:</strong> ___ / 100<br />
+<strong>The one thing I would fix with another hour:</strong> ___</p><nav class="prevnext"><a class="pn prev" href="../module-11-publish-share/index.html">← L1 · 11 Publishing and sharing</a><a class="pn next" href="../../level-2/module-01-modeling-advanced/index.html">L2 · 01 Modeling II — multiple facts and tricky relationships →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

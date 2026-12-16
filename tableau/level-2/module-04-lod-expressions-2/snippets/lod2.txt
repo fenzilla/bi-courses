@@ -1,0 +1,125 @@
+Module 04: Level of Detail expressions II — snippets
+Copy from here into the calculation editor (Analysis > Create Calculated Field).
+Field names assume the Module 2/3 renames: [Order ID], [Order Line ID], [Order Date],
+[Customer ID] (Sales table), [Line Total], [Quantity], [Category], [Subcategory],
+[Product Name], [Region], [Return ID] (Returns table).
+Module 3 fields reused: First Order Date, Cohort Year, Order Value.
+
+---------------------------------------------------------------------------
+Part A — Repeat purchase rate
+---------------------------------------------------------------------------
+// Orders per Customer
+{FIXED [Customer ID] : COUNTD([Order ID])}
+
+// Is Repeat Customer
+[Orders per Customer] >= 2
+
+// Repeat Purchase Rate            -> 92.2%
+COUNTD(IF [Is Repeat Customer] THEN [Customer ID] END) / COUNTD([Customer ID])
+
+---------------------------------------------------------------------------
+Part B — New vs returning revenue by year
+---------------------------------------------------------------------------
+// Cohort Year (Module 3; recreate if missing)
+YEAR({FIXED [Customer ID] : MIN([Order Date])})
+
+// Customer Status
+IF YEAR([Order Date]) = [Cohort Year] THEN "New" ELSE "Returning" END
+
+---------------------------------------------------------------------------
+Part C — Basket size
+---------------------------------------------------------------------------
+// Lines per Order
+{FIXED [Order ID] : COUNT([Order Line ID])}
+
+// Avg Lines per Order             -> 1.56   (AVG([Lines per Order]) = 1.98 is WRONG)
+COUNT([Order Line ID]) / COUNTD([Order ID])
+
+// Avg Items per Order             -> 1.93
+SUM([Quantity]) / COUNTD([Order ID])
+
+// Order Count via LOD             -> 108,695 (reciprocal trick)
+SUM(1 / [Lines per Order])
+
+---------------------------------------------------------------------------
+Part D — Share of category inside a filtered view
+---------------------------------------------------------------------------
+// Category Revenue (FIXED)
+{FIXED [Category] : SUM([Line Total])}
+
+// % of Category (FIXED)           -> ignores Region dimension filter (10.57% for online Kayaks)
+SUM([Line Total]) / SUM([Category Revenue (FIXED)])
+
+// % of Category (EXCLUDE)         -> respects Region filter (24.73% for online Kayaks)
+SUM([Line Total]) / SUM({EXCLUDE [Subcategory] : SUM([Line Total])})
+
+---------------------------------------------------------------------------
+Part E — Nested LOD: top product per subcategory
+---------------------------------------------------------------------------
+// Product Revenue in Subcategory (inner)
+{FIXED [Subcategory], [Product Name] : SUM([Line Total])}
+
+// Top Product Revenue in Subcategory (outer; inner written out in full)
+{FIXED [Subcategory] : MAX({FIXED [Subcategory], [Product Name] : SUM([Line Total])})}
+
+// Is Top Product                  -> filter to True: 35 rows
+{FIXED [Subcategory], [Product Name] : SUM([Line Total])} = [Top Product Revenue in Subcategory]
+
+---------------------------------------------------------------------------
+Part F — Customer lifetime value bands + parameter
+Parameter: CLV Threshold | Float | current 5000 | Range 500–10000 step 500
+---------------------------------------------------------------------------
+// Customer Lifetime Revenue
+{FIXED [Customer ID] : SUM([Line Total])}
+
+// CLV Band
+IF [Customer Lifetime Revenue] < 500 THEN "<$500"
+ELSEIF [Customer Lifetime Revenue] < 2000 THEN "$500-2k"
+ELSEIF [Customer Lifetime Revenue] < 5000 THEN "$2k-5k"
+ELSE "$5k+" END
+
+// High Value                      -> 1,363 customers at 5000
+[Customer Lifetime Revenue] >= [CLV Threshold]
+
+// High Value Lines (parameter inside the FIXED expression)
+{FIXED [Customer ID] : SUM(IF [Line Total] >= [CLV Threshold] / 10 THEN 1 END)}
+
+---------------------------------------------------------------------------
+Part G — Cross-fact LOD (Returns is a second base table related to Customers, Products, Stores, Dates; fix on the Customers table's key)
+---------------------------------------------------------------------------
+// Returns per Customer            (NULL for customers with no returns; wrap in ZN() to chart)
+{FIXED [Customer ID (Customers)] : COUNT([Return ID])}
+
+// Ever Returned
+[Returns per Customer] > 0
+
+// Share Who Ever Returned         -> 41.7% with Sales' Customer ID; 39.5% with Customers' key
+COUNTD(IF [Ever Returned] THEN [Customer ID] END) / COUNTD([Customer ID])
+
+---------------------------------------------------------------------------
+Stretch goals
+---------------------------------------------------------------------------
+// Bought Camping
+{FIXED [Customer ID] : SUM(IF [Category] = "Camping" THEN 1 END)} > 0
+
+// Bought Water Sports
+{FIXED [Customer ID] : SUM(IF [Category] = "Water Sports" THEN 1 END)} > 0
+
+// Bought Both                     -> 8,513 customers
+[Bought Camping] AND [Bought Water Sports]
+
+// Customer Span Days
+DATEDIFF('day', {FIXED [Customer ID] : MIN([Order Date])}, {FIXED [Customer ID] : MAX([Order Date])})
+
+// Avg Gap per Customer            -> mean over repeat customers = 294.8 days
+IF [Orders per Customer] > 1 THEN [Customer Span Days] / ([Orders per Customer] - 1) END
+
+---------------------------------------------------------------------------
+Lecture-only examples (not required in the lab)
+---------------------------------------------------------------------------
+// Store Year Revenue (multi-dimension FIXED with a date part)
+{FIXED [Store ID], YEAR([Order Date]) : SUM([Line Total])}
+
+// Year Revenue and % of Year      -> Water Sports 2025 = 39.23%
+{FIXED YEAR([Order Date]) : SUM([Line Total])}
+SUM([Line Total]) / SUM([Year Revenue])

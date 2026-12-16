@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Date tables and time basics · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li class="current"><a href="index.html">06 · Date tables and time basics</a></li><li><a href="../module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 06</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-06-date-tables-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-06-lenas-fiscal-year-request">Lab 06: Lena's fiscal-year request</h1>
+<p><strong>Course:</strong> Power BI · Level 1 · Module 06<br />
+<strong>Time:</strong> 75 minutes (Part A 10 · Part B 30 · Part C 10 · Part D 15 · wrap-up 10)<br />
+<strong>Stakeholder request:</strong> Lena Okafor, Finance Controller, asks: "Every number I get is by calendar year. Meridian's fiscal year starts 1 October. I need revenue by fiscal year and fiscal quarter, and I need it to stay right when the data refreshes."<br />
+<strong>You will build:</strong> a DAX calculated date table named <code>Dates</code> covering 2022–2026 with calendar and fiscal columns, marked as the model's date table, sorted correctly, with a Year &gt; Quarter &gt; Month hierarchy, plus an inactive ShipDate relationship, in a file with auto date/time switched off.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M05.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M06.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>Meridian-L1-M05.pbix</code>; <code>snippets/dates.dax</code> and <code>snippets/dates.m</code> from this module folder (you can type the code from this lab instead).</li>
+<li>Concepts from the lecture this lab exercises, in order: the auto date/time trap (deck section 2), building a date table in DAX with CALENDAR and ADDCOLUMNS (section 3), Mark as date table, sort by column and hierarchies (section 4), fiscal columns (section 5), role-playing dates and the inactive relationship (section 6), the date-table checklist.</li>
+<li>Vocabulary: a <strong>calculated table</strong> is a table defined by a DAX expression inside the model rather than loaded by Power Query. An <strong>inactive relationship</strong> is one Power BI stores but does not use unless a measure asks for it.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Power BI Desktop and create a new blank report.</li>
+<li><strong>Home → Get data → Text/CSV</strong> and load, one at a time, from <code>shared-data/data/L1-core/</code>: <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>sales_all.csv</code> (169,502 rows), and <code>dates.csv</code> (1,826 rows). Load them as-is; do not transform.</li>
+<li>In <strong>Model view</strong>, create four relationships by dragging: <code>Sales[ProductID]</code> → <code>Products[ProductID]</code>, <code>Sales[StoreID]</code> → <code>Stores[StoreID]</code>, <code>Sales[CustomerID]</code> → <code>Customers[CustomerID]</code>, <code>Sales[OrderDate]</code> → <code>Dates[Date]</code>. Each should be Many-to-one, single direction.</li>
+<li>Select <code>Sales[LineTotal]</code> and, on the ribbon's <strong>Column tools</strong> tab, set the format to Currency with 2 decimals.</li>
+<li>Save as <code>Meridian-L1-M05.pbix</code>. You now have what Module 5 produced, minus the hidden columns and cosmetic settings, which do not affect this lab.</li>
+</ol>
+<hr />
+<h2 id="part-a-turn-off-auto-datetime-10-min">Part A: Turn off auto date/time (≈10 min)</h2>
+<p>Power BI Desktop quietly builds a hidden date table for every date column in the model. You are about to build one real date table, so switch the automatic ones off first.</p>
+<ol>
+<li>Open <code>Meridian-L1-M05.pbix</code>.</li>
+<li>In <strong>Report view</strong>, on a blank page, drag <code>Sales[OrderDate]</code> from the Data pane onto the canvas. A table visual appears showing <strong>Year, Quarter, Month, Day</strong> rather than dates. That hierarchy comes from a hidden table, not from your model. Note the small hierarchy icon beside <code>OrderDate</code> in the Data pane.</li>
+<li><strong>File → Options and settings → Options</strong>.</li>
+<li>In the left list, under <strong>CURRENT FILE</strong>, click <strong>Data load</strong>.</li>
+<li>Under <strong>Time intelligence</strong>, clear the <strong>Auto date/time</strong> checkbox.</li>
+<li>Still in the Options dialog, under <strong>GLOBAL</strong>, click <strong>Data load</strong> and clear <strong>Auto date/time</strong> there too. This makes every <em>new</em> file you create start with the feature off. It does not change other existing files.</li>
+<li>Click <strong>OK</strong>.</li>
+<li>Look at the Data pane: the hierarchy icon beside <code>Sales[OrderDate]</code> (and beside <code>ShipDate</code>, <code>Products[LaunchDate]</code>, <code>Stores[OpenDate]</code>, <code>Customers[BirthDate]</code> and <code>Customers[JoinDate]</code>) is gone. The visual you created in step 2 now shows plain dates.</li>
+<li>Delete that test visual.</li>
+<li><strong>File → Save</strong>. Then look at the file in File Explorer: the size has dropped. You cannot see the hidden tables disappear in Model view because they were never shown there, but the smaller file is the evidence they are gone.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Options dialog, Current file → Data load, with the Auto date/time checkbox cleared.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> No column in the Data pane shows a date-hierarchy icon any more, and dragging <code>Sales[OrderDate]</code> onto the canvas produces a list of dates, not Year/Quarter/Month/Day. The saved <code>.pbix</code> is smaller than it was before step 3 (the exact number of kilobytes depends on your Desktop version, so compare before and after rather than looking for a specific size).</p>
+</blockquote>
+<h2 id="part-b-build-the-dax-date-table-30-min">Part B: Build the DAX date table (≈30 min)</h2>
+<h3 id="b1-retire-the-csv-based-dates-table">B1. Retire the CSV-based Dates table</h3>
+<p>The model already has a table named <code>Dates</code> loaded from <code>dates.csv</code>. A calculated table cannot share that name, so rename the query and stop it loading.</p>
+<ol>
+<li><strong>Home → Transform data</strong> to open the Power Query editor.</li>
+<li>In the Queries pane on the left, right-click the <strong>Dates</strong> query → <strong>Rename</strong>. Type <code>Dates_csv</code> and press Enter.</li>
+<li>Right-click <strong>Dates_csv</strong> again and clear <strong>Enable load</strong>. The query name turns italic. (Alternative: right-click → <strong>Delete</strong>. Keeping it disabled means you can compare against it later and reload it if something goes wrong.)</li>
+<li><strong>Home → Close &amp; Apply</strong>.</li>
+<li>A dialog may warn that the table <code>Dates</code> will be removed from the model and visuals that use it will break. That is expected: click <strong>OK</strong> (or the equivalent confirmation). If any Module 5 visuals used <code>Dates[Year]</code> they now show errors; you will rebuild them in Part D.</li>
+<li>Check <strong>Model view</strong>: the <code>Dates</code> table is gone and so is the relationship from <code>Sales[OrderDate]</code>.</li>
+</ol>
+<h3 id="b2-create-the-calculated-table">B2. Create the calculated table</h3>
+<ol start="7">
+<li>Switch to <strong>Table view</strong> (the grid icon on the left edge of the window).</li>
+<li>On the ribbon's <strong>Table tools</strong> tab (or the <strong>Home</strong> tab in Table view), click <strong>New table</strong>. A formula bar opens with <code>Table =</code>.</li>
+<li>Delete the placeholder text and paste the full expression below. It is also in <code>snippets/dates.dax</code>.</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Dates =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2022, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" &amp; ROUNDUP ( MONTH ( [Date] ) / 3, 0 ),
+    "YearQuarter", YEAR ( [Date] ) &amp; "-Q" &amp; ROUNDUP ( MONTH ( [Date] ) / 3, 0 ),
+    "MonthNumber", MONTH ( [Date] ),
+    "MonthName", FORMAT ( [Date], "MMMM" ),
+    "MonthShort", FORMAT ( [Date], "MMM" ),
+    "YearMonth", FORMAT ( [Date], "YYYY-MM" ),
+    "DayOfWeek", WEEKDAY ( [Date], 2 ),
+    "DayName", FORMAT ( [Date], "dddd" ),
+    "IsWeekend", WEEKDAY ( [Date], 2 ) &gt;= 6,
+    "FiscalYear", IF ( MONTH ( [Date] ) &gt;= 10, YEAR ( [Date] ) + 1, YEAR ( [Date] ) ),
+    "FiscalQuarter", "FQ" &amp; ( INT ( MOD ( MONTH ( [Date] ) + 2, 12 ) / 3 ) + 1 ),
+    "FiscalYearLabel", "FY" &amp; IF ( MONTH ( [Date] ) &gt;= 10, YEAR ( [Date] ) + 1, YEAR ( [Date] ) )
+)</code></pre>
+<p>What each piece does:</p>
+<ul>
+<li><code>CALENDAR ( start, end )</code> returns a one-column table named <code>Date</code> with one row per day, no gaps.</li>
+<li><code>ADDCOLUMNS</code> adds columns in pairs: <code>"Name", expression</code>. Inside an expression, <code>[Date]</code> is the current row's date.</li>
+<li><code>ROUNDUP ( MONTH / 3, 0 )</code> gives the calendar quarter 1–4; <code>"Q" &amp;</code> turns it into text like <code>Q4</code>.</li>
+<li><code>FORMAT ( [Date], "MMMM" )</code> returns the full month name; <code>"MMM"</code> the three-letter name; <code>"dddd"</code> the day name; <code>"YYYY-MM"</code> a sortable year-month like <code>2025-10</code>.</li>
+<li><code>WEEKDAY ( [Date], 2 )</code> counts Monday as 1 and Sunday as 7, so weekend is <code>&gt;= 6</code>.</li>
+<li><code>FiscalYear</code>: Meridian's fiscal year starts 1 October, so October, November and December belong to the <em>next</em> year's fiscal year.</li>
+<li><code>FiscalQuarter</code>: <code>MOD ( MONTH + 2, 12 )</code> shifts October to 0 and September to 11; <code>INT ( / 3 ) + 1</code> turns that into FQ1–FQ4.<br />
+10. Press <strong>Enter</strong>. The table appears in the grid and in the Data pane with the name <code>Dates</code>.<br />
+11. Click the <code>Date</code> column header and confirm the data type (on the <strong>Column tools</strong> tab) is <strong>Date</strong>. If it shows Date/time, change it to <strong>Date</strong>; the time part is always midnight so nothing is lost.<br />
+12. Select the <code>FiscalYear</code> column and set <strong>Summarization</strong> (Column tools) to <strong>Don't summarize</strong>. Do the same for <code>Year</code>, <code>MonthNumber</code> and <code>DayOfWeek</code>. This stops Power BI adding up years when you drag them onto a visual.</li>
+</ul>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Table view showing the Dates table with the Date, Year, Quarter, MonthName, FiscalYear and FiscalQuarter columns, and the row 2025-10-01 showing FiscalYear 2026 and FiscalQuarter FQ1.</em></p>
+</blockquote>
+<h3 id="b3-relate-mark-sort-build-the-hierarchy">B3. Relate, mark, sort, build the hierarchy</h3>
+<ol start="13">
+<li>Switch to <strong>Model view</strong>. Drag <code>Sales[OrderDate]</code> onto <code>Dates[Date]</code>. Double-click the new relationship line (or <strong>Modeling → Manage relationships</strong> and edit it) and confirm: Cardinality <strong>Many to one (*:1)</strong>, Cross-filter direction <strong>Single</strong>, <strong>Make this relationship active</strong> checked. Click <strong>OK</strong>.</li>
+<li>Switch to <strong>Table view</strong> and select the <code>Dates</code> table in the Data pane.</li>
+<li>On the ribbon's <strong>Table tools</strong> tab, click <strong>Mark as date table</strong> (it may be a drop-down; choose <strong>Mark as date table</strong>).</li>
+<li>In the dialog, turn the option on and choose <strong>Date</strong> as the date column. Power BI validates the column (unique, no blanks, no gaps, Date type) and shows a green confirmation. Click <strong>OK</strong>.</li>
+<li>Select the <code>MonthName</code> column. <strong>Column tools → Sort by column → MonthNumber</strong>.</li>
+<li>Select <code>MonthShort</code>. <strong>Column tools → Sort by column → MonthNumber</strong>.</li>
+<li>Select <code>DayName</code>. <strong>Column tools → Sort by column → DayOfWeek</strong>.</li>
+<li>Select <code>FiscalYearLabel</code>. <strong>Column tools → Sort by column → FiscalYear</strong>.</li>
+<li>In the Data pane, right-click <code>Dates[Year]</code> → <strong>Create hierarchy</strong>. A hierarchy named <code>Year Hierarchy</code> appears containing <code>Year</code>.</li>
+<li>Right-click the new hierarchy → <strong>Rename</strong> → type <code>Calendar</code>.</li>
+<li>Right-click <code>Dates[Quarter]</code> → <strong>Add to hierarchy → Calendar</strong>.</li>
+<li>Right-click <code>Dates[MonthName]</code> → <strong>Add to hierarchy → Calendar</strong>. The hierarchy now reads Year &gt; Quarter &gt; MonthName.</li>
+<li>Optional but useful for Lena: right-click <code>FiscalYearLabel</code> → <strong>Create hierarchy</strong>, rename it <code>Fiscal</code>, then add <code>FiscalQuarter</code> and <code>MonthName</code> to it.</li>
+<li><strong>File → Save</strong> (still as <code>Meridian-L1-M05.pbix</code> for now; you save under the new name at the end).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B:</strong> In Table view the status bar for <code>Dates</code> shows <strong>1,826 rows</strong> (2022-01-01 to 2026-12-31). Build a quick table visual with <code>Dates[Date]</code> set to <strong>Count</strong> and <code>Dates[IsWeekend]</code>: the <code>True</code> row shows <strong>522</strong> weekend days and <code>False</code> shows <strong>1,304</strong>. The row for 2025-10-01 shows <code>FiscalYear</code> <strong>2026</strong>, <code>FiscalQuarter</code> <strong>FQ1</strong>, <code>FiscalYearLabel</code> <strong>FY2026</strong>; the row for 2026-09-30 shows <strong>2026 / FQ4</strong>; the row for 2026-10-01 shows <strong>2027 / FQ1</strong>. A column chart of <code>Sum of LineTotal</code> by <code>Dates[MonthName]</code> runs January to December, not alphabetically.</p>
+</blockquote>
+<h2 id="part-c-the-inactive-shipdate-relationship-10-min">Part C: The inactive ShipDate relationship (≈10 min)</h2>
+<p>Sales has a second date column, <code>ShipDate</code>. The same <code>Dates</code> table should describe it, but only one relationship between two tables can be active.</p>
+<ol>
+<li>Switch to <strong>Model view</strong>.</li>
+<li>Drag <code>Sales[ShipDate]</code> onto <code>Dates[Date]</code>.</li>
+<li>Power BI creates the relationship as <strong>inactive</strong> because an active one already exists between <code>Sales</code> and <code>Dates</code>. It is drawn as a <strong>dashed</strong> line.</li>
+<li>Double-click the dashed line to open the relationship dialog. Confirm: <code>Sales</code> (ShipDate) to <code>Dates</code> (Date), Cardinality <strong>Many to one</strong>, Cross-filter direction <strong>Single</strong>, and <strong>Make this relationship active</strong> is <em>cleared</em>. Do not tick it; if you did, Power BI would refuse because the OrderDate relationship is active. Click <strong>OK</strong> (or <strong>Cancel</strong> if you changed nothing).</li>
+<li><strong>Modeling → Manage relationships</strong>. You should see two rows for <code>Sales</code> ↔ <code>Dates</code>: <code>OrderDate</code> with the <strong>Active</strong> box checked, <code>ShipDate</code> with it cleared.</li>
+<li>Close the dialog and save.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Model view with two lines between Sales and Dates, one solid (OrderDate) and one dashed (ShipDate).</em></p>
+<p>✅ <strong>Checkpoint C:</strong> Manage relationships lists five relationships: Sales→Products, Sales→Stores, Sales→Customers, Sales(OrderDate)→Dates (active) and Sales(ShipDate)→Dates (inactive). Nothing in any visual has changed, because the inactive relationship is not used until a measure asks for it (stretch goal 3 today; Level 2 properly).</p>
+</blockquote>
+<h2 id="part-d-verify-with-lenas-matrix-15-min">Part D: Verify with Lena's matrix (≈15 min)</h2>
+<ol>
+<li>Switch to <strong>Report view</strong> and add a new page; rename it <code>Fiscal check</code>.</li>
+<li>Insert a <strong>Matrix</strong> visual (Visualizations pane).</li>
+<li>Drag <code>Dates[FiscalYearLabel]</code> to <strong>Rows</strong>, <code>Dates[Quarter]</code> to <strong>Columns</strong>, and <code>Sales[LineTotal]</code> to <strong>Values</strong> (it summarizes as Sum).</li>
+<li>Read the <strong>FY2026</strong> row total. It covers 1 October 2025 to 30 September 2026.</li>
+<li>Read the cell at <strong>FY2026 × Q4</strong>. FY2026 contains exactly one calendar fourth quarter, October–December 2025, so this cell is calendar Q4 2025.</li>
+<li>Notice the <strong>FY2027</strong> row: it holds only October 2026, the last month in the data, because Meridian's file ends on 2026-10-31. This is correct, not an error.</li>
+<li>Insert a second matrix with <code>Dates[Year]</code> on Rows and <code>Sales[LineTotal]</code> in Values; read the <strong>2025</strong> row.</li>
+<li>Insert a column chart with the <strong>Calendar</strong> hierarchy on the X-axis and <code>Sales[LineTotal]</code> on the Y-axis. Use the drill-down arrows at the top of the visual to go from years to quarters to months; months appear in calendar order.</li>
+<li>If Module 5 visuals on other pages broke in Part B1, re-point them to the new <code>Dates</code> columns (click the broken field in the Visualizations pane and replace it).</li>
+<li><strong>File → Save As → <code>Meridian-L1-M06.pbix</code></strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the matrix with FiscalYearLabel rows FY2022–FY2027, Quarter columns Q1–Q4, and the FY2026 total of $12,961,664.15.</em></p>
+<p>✅ <strong>Checkpoint D:</strong> FY2026 total = <strong>$12,961,664.15</strong>. FY2026 × Q4 cell = <strong>$2,990,922.43</strong> (calendar Q4 2025). Calendar 2025 row in the second matrix = <strong>$11,815,659.61</strong>. FY2027 row = <strong>$786,398.48</strong> (October 2026 only; computed as SUM of LineTotal for OrderDate in October 2026). All four are SUM of <code>LineTotal</code> filtered through the active OrderDate relationship.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Saved as <code>Meridian-L1-M06.pbix</code>.</li>
+<li>What you built: auto date/time is off for this file and for new files; a DAX calculated <code>Dates</code> table (2022–2026, 14 columns including FiscalYear, FiscalQuarter and FiscalYearLabel) marked as the date table, with month and day names sorted by number and a <code>Calendar</code> hierarchy; an active OrderDate and an inactive ShipDate relationship.</li>
+<li>What's next: Module 7 opens this file and builds Meridian's first twelve measures. Module 7 expects the table to be named exactly <code>Dates</code>, marked as a date table, with the <code>Calendar</code> hierarchy (Module 8 puts it on the X-axis of the revenue line chart), and with the inactive ShipDate relationship in place.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Build the same table in Power Query M.</strong> <strong>Home → Transform data → Home → New source → Blank query</strong>. <strong>Home → Advanced Editor</strong>, replace the contents with the code below (also in <code>snippets/dates.m</code>), click <strong>Done</strong>, rename the query <code>Dates_M</code>, right-click it and clear <strong>Enable load</strong>, then <strong>Close &amp; Apply</strong>. Compare it in the editor with <code>Dates_csv</code>: same 1,826 rows, same columns. — <em>Answer:</em></li>
+</ol>
+<pre class="highlight"><code class="language-m">let
+    StartDate = #date(2022, 1, 1),
+    EndDate = #date(2026, 12, 31),
+    DayCount = Duration.Days(EndDate - StartDate) + 1,
+    DateList = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),
+    AsTable = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}),
+    Typed = Table.TransformColumnTypes(AsTable, {{"Date", type date}}),
+    Year = Table.AddColumn(Typed, "Year", each Date.Year([Date]), Int64.Type),
+    Quarter = Table.AddColumn(Year, "Quarter", each "Q" &amp; Text.From(Date.QuarterOfYear([Date])), type text),
+    YearQuarter = Table.AddColumn(Quarter, "YearQuarter", each Text.From([Year]) &amp; "-" &amp; [Quarter], type text),
+    MonthNumber = Table.AddColumn(YearQuarter, "MonthNumber", each Date.Month([Date]), Int64.Type),
+    MonthName = Table.AddColumn(MonthNumber, "MonthName", each Date.MonthName([Date]), type text),
+    MonthShort = Table.AddColumn(MonthName, "MonthShort", each Date.ToText([Date], "MMM"), type text),
+    YearMonth = Table.AddColumn(MonthShort, "YearMonth", each Date.ToText([Date], "yyyy-MM"), type text),
+    DayOfWeek = Table.AddColumn(YearMonth, "DayOfWeek", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type),
+    DayName = Table.AddColumn(DayOfWeek, "DayName", each Date.DayOfWeekName([Date]), type text),
+    IsWeekend = Table.AddColumn(DayName, "IsWeekend", each [DayOfWeek] &gt;= 6, type logical),
+    FiscalYear = Table.AddColumn(IsWeekend, "FiscalYear", each if [MonthNumber] &gt;= 10 then [Year] + 1 else [Year], Int64.Type),
+    FiscalQuarter = Table.AddColumn(FiscalYear, "FiscalQuarter", each "FQ" &amp; Text.From(Number.IntegerDivide(Number.Mod([MonthNumber] + 2, 12), 3) + 1), type text),
+    FiscalYearLabel = Table.AddColumn(FiscalQuarter, "FiscalYearLabel", each "FY" &amp; Text.From([FiscalYear]), type text)
+in
+    FiscalYearLabel</code></pre>
+<p>Key differences from the DAX version: <code>List.Dates</code> needs a <em>count</em> of days, so <code>Duration.Days ( EndDate - StartDate ) + 1</code>; <code>Date.DayOfWeek</code> with <code>Day.Monday</code> returns 0 for Monday, hence <code>+ 1</code>; <code>Number.Mod</code> and <code>Number.IntegerDivide</code> replace <code>MOD</code> and <code>INT</code>. In M, <code>"MM"</code> means month and <code>"mm"</code> means minutes, so the format strings are case-sensitive.</p>
+<ol start="2">
+<li>
+<p><strong>Make the end date follow the data.</strong> Change the first line inside <code>ADDCOLUMNS</code> so the table always ends on 31 December of the last year with sales. — <em>Answer:</em> replace <code>DATE ( 2026, 12, 31 )</code> with <code>DATE ( YEAR ( MAX ( Sales[OrderDate] ) ), 12, 31 )</code>. Today that still gives 2026-12-31; when 2027 data arrives the table grows by itself. Keep the fixed start date so the table does not follow <code>Customers[BirthDate]</code>.</p>
+</li>
+<li>
+<p><strong>Preview the inactive relationship.</strong> Create a measure (<strong>Home → New measure</strong>) and put it beside <code>Sum of LineTotal</code> in a matrix by <code>Dates[YearMonth]</code> filtered to 2026. — <em>Answer:</em></p>
+</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Revenue by Ship Date =
+CALCULATE (
+    SUM ( Sales[LineTotal] ),
+    USERELATIONSHIP ( Sales[ShipDate], Dates[Date] )
+)</code></pre>
+<p>The two columns differ only in months with online sales that shipped across a month boundary. In <strong>2026-10</strong> the order-date value is $786,398.48 and the ship-date value is $782,615.86; <strong>2026-11</strong> shows blank by order date but <strong>$34,992.01</strong> by ship date (October orders that shipped in November). CALCULATE with one simple filter is the one Level 2 function we borrow in Level 1 (Module 10 and the capstone use it); copy it exactly; Level 2 Module 4 explains it. USERELATIONSHIP is Level 2 only.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"A table with the name 'Dates' already exists" when pressing Enter on the new table</td>
+<td>The CSV query is still loading under the name Dates</td>
+<td>Part B1: rename the query to <code>Dates_csv</code> and clear Enable load, Close &amp; Apply, then retry</td>
+</tr>
+<tr>
+<td>Mark as date table shows a red validation error</td>
+<td>The Date column is not of type Date, has blanks, or has gaps or duplicates</td>
+<td>Check the column type (Column tools → Data type → Date); confirm you used <code>CALENDAR</code> with whole years; make sure you selected <code>Date</code>, not <code>DateKey</code> or <code>YearMonth</code></td>
+</tr>
+<tr>
+<td>Month chart runs April, August, December…</td>
+<td><code>MonthName</code> is text and sorts alphabetically</td>
+<td>Select <code>MonthName</code> → Column tools → Sort by column → <code>MonthNumber</code> (step 17)</td>
+</tr>
+<tr>
+<td>Month names appear in another language</td>
+<td><code>FORMAT</code> uses the model's locale</td>
+<td>Acceptable for this course; to force English use <code>FORMAT ( [Date], "MMMM", "en-US" )</code></td>
+</tr>
+<tr>
+<td>The ShipDate relationship is solid and OrderDate is dashed</td>
+<td>You created ShipDate first, or ticked Make this relationship active</td>
+<td>Manage relationships → edit each one so OrderDate is Active and ShipDate is not</td>
+</tr>
+<tr>
+<td>Matrix shows a blank row / wrong totals under FiscalYearLabel</td>
+<td>OrderDate relationship missing or inactive after Part B1</td>
+<td>Model view: confirm a solid line from <code>Sales[OrderDate]</code> to <code>Dates[Date]</code>; recreate it if needed</td>
+</tr>
+<tr>
+<td>FY2027 appears in the matrix</td>
+<td>Expected: October 2026 belongs to FY2027</td>
+<td>Nothing to fix; its value is $786,398.48</td>
+</tr>
+<tr>
+<td><code>Year</code> or <code>FiscalYear</code> sums to a huge number in a visual</td>
+<td>Default summarization is Sum for whole numbers</td>
+<td>Column tools → Summarization → Don't summarize (step 12)</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-dax">Dates =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2022, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" &amp; ROUNDUP ( MONTH ( [Date] ) / 3, 0 ),
+    "YearQuarter", YEAR ( [Date] ) &amp; "-Q" &amp; ROUNDUP ( MONTH ( [Date] ) / 3, 0 ),
+    "MonthNumber", MONTH ( [Date] ),
+    "MonthName", FORMAT ( [Date], "MMMM" ),
+    "MonthShort", FORMAT ( [Date], "MMM" ),
+    "YearMonth", FORMAT ( [Date], "YYYY-MM" ),
+    "DayOfWeek", WEEKDAY ( [Date], 2 ),
+    "DayName", FORMAT ( [Date], "dddd" ),
+    "IsWeekend", WEEKDAY ( [Date], 2 ) &gt;= 6,
+    "FiscalYear", IF ( MONTH ( [Date] ) &gt;= 10, YEAR ( [Date] ) + 1, YEAR ( [Date] ) ),
+    "FiscalQuarter", "FQ" &amp; ( INT ( MOD ( MONTH ( [Date] ) + 2, 12 ) / 3 ) + 1 ),
+    "FiscalYearLabel", "FY" &amp; IF ( MONTH ( [Date] ) &gt;= 10, YEAR ( [Date] ) + 1, YEAR ( [Date] ) )
+)</code></pre>
+<p>Stretch 2 (data-driven end date), first argument of <code>ADDCOLUMNS</code>:</p>
+<pre class="highlight"><code class="language-dax">CALENDAR ( DATE ( 2022, 1, 1 ), DATE ( YEAR ( MAX ( Sales[OrderDate] ) ), 12, 31 ) )</code></pre>
+<p>Stretch 3 (preview measure):</p>
+<pre class="highlight"><code class="language-dax">Revenue by Ship Date =
+CALCULATE (
+    SUM ( Sales[LineTotal] ),
+    USERELATIONSHIP ( Sales[ShipDate], Dates[Date] )
+)</code></pre>
+<p>Stretch 1 (Power Query M) is the <code>let … in</code> block shown under Stretch goals and in <code>snippets/dates.m</code>.</p>
+<p>Model settings expected at the end:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auto date/time (Current file and Global)</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Table <code>Dates</code></td>
+<td>DAX calculated table, 1,826 rows, 14 columns, marked as date table on <code>Date</code></td>
+</tr>
+<tr>
+<td>Query <code>Dates_csv</code></td>
+<td>Load disabled (or deleted)</td>
+</tr>
+<tr>
+<td>Sort by column</td>
+<td>MonthName/MonthShort → MonthNumber; DayName → DayOfWeek; FiscalYearLabel → FiscalYear</td>
+</tr>
+<tr>
+<td>Hierarchy <code>Calendar</code></td>
+<td>Year &gt; Quarter &gt; MonthName</td>
+</tr>
+<tr>
+<td>Relationships Sales ↔ Dates</td>
+<td>OrderDate → Date active; ShipDate → Date inactive; both Many-to-one, Single</td>
+</tr>
+</tbody>
+</table>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>No date-hierarchy icons in the Data pane; saved file smaller than before</td>
+</tr>
+<tr>
+<td>B</td>
+<td>1,826 rows; 522 weekend days; 2025-10-01 → FiscalYear 2026, FQ1; months in calendar order</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Five relationships; ShipDate → Date listed as not Active</td>
+</tr>
+<tr>
+<td>D</td>
+<td>FY2026 = $12,961,664.15; FY2026 × Q4 = $2,990,922.43; calendar 2025 = $11,815,659.61; FY2027 = $786,398.48</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-05-data-modeling/index.html">← L1 · 05 Data modeling fundamentals</a><a class="pn next" href="../module-07-dax-first-measures/index.html">L1 · 07 DAX I — calculated columns and measures →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

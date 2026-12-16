@@ -1,0 +1,31 @@
+View,Workbook,Project,Owner,Views_90d,Unique_Viewers_90d,Last_Viewed,Last_Published
+Sales Overview,Meridian Executive,Meridian Analytics/Prod,priya.natarajan@meridianoutfitters.example,1842,61,2026-11-14,2026-09-02
+Store Performance,Store Operations,Meridian Analytics/Prod,marcus.oyelaran@meridianoutfitters.example,1217,44,2026-11-14,2026-08-21
+Products,Meridian Executive,Meridian Analytics/Prod,priya.natarajan@meridianoutfitters.example,903,38,2026-11-13,2026-09-02
+Target vs Actual,Store Operations,Meridian Analytics/Prod,marcus.oyelaran@meridianoutfitters.example,688,29,2026-11-14,2026-08-21
+Margin by Category,Finance Pack,Meridian Analytics/Prod,lena.okafor@meridianoutfitters.example,541,17,2026-11-12,2026-10-05
+Returns Analysis,Merchandising,Meridian Analytics/Prod,tomas.reyes@meridianoutfitters.example,497,22,2026-11-13,2026-07-30
+Online Funnel,E-commerce,Meridian Analytics/Prod,priya.natarajan@meridianoutfitters.example,455,19,2026-11-14,2026-10-19
+Store Catchment Map,Store Operations,Meridian Analytics/Prod,marcus.oyelaran@meridianoutfitters.example,312,26,2026-11-11,2026-08-21
+Inventory Position,Store Operations,Meridian Analytics/Prod,marcus.oyelaran@meridianoutfitters.example,287,15,2026-11-10,2026-08-21
+Fiscal Year Summary,Finance Pack,Meridian Analytics/Prod,lena.okafor@meridianoutfitters.example,246,12,2026-11-09,2026-10-05
+Regional Scorecard,Store Operations,Meridian Analytics/Prod,marcus.oyelaran@meridianoutfitters.example,233,9,2026-11-14,2026-08-21
+Promo Code Impact,E-commerce,Meridian Analytics/Prod,priya.natarajan@meridianoutfitters.example,198,14,2026-11-07,2026-10-19
+Revenue Forecast,Finance Pack,Meridian Analytics/Prod,lena.okafor@meridianoutfitters.example,176,11,2026-11-12,2026-10-05
+Brand Mix,Merchandising,Meridian Analytics/Prod,tomas.reyes@meridianoutfitters.example,154,13,2026-11-05,2026-07-30
+Top N Products,Merchandising,Meridian Analytics/Prod,tomas.reyes@meridianoutfitters.example,131,10,2026-11-13,2026-07-30
+Customer Cohorts,E-commerce,Meridian Analytics/Prod,priya.natarajan@meridianoutfitters.example,97,8,2026-11-03,2026-10-19
+Store Clusters,Store Operations Dev,Meridian Analytics/Dev,sam.kowalczyk@meridianoutfitters.example,64,3,2026-11-12,2026-11-10
+Pareto Products,Merchandising Dev,Meridian Analytics/Dev,tomas.reyes@meridianoutfitters.example,41,2,2026-11-08,2026-11-06
+Rolling 12 Months,Finance Pack,Meridian Analytics/Prod,lena.okafor@meridianoutfitters.example,38,6,2026-10-28,2026-10-05
+Web Sessions by Device,E-commerce Dev,Meridian Analytics/Dev,priya.natarajan@meridianoutfitters.example,27,2,2026-11-01,2026-10-30
+Loyalty Tier Revenue,Marketing Archive,Default,priya.natarajan@meridianoutfitters.example,12,3,2026-09-22,2025-11-14
+Store Map (old),Marketing Archive,Default,sam.kowalczyk@meridianoutfitters.example,4,1,2026-08-30,2025-06-03
+Daily Sales Check,Sam Sandbox,Default,sam.kowalczyk@meridianoutfitters.example,3,1,2026-08-19,2026-02-11
+Sheet 1,Book1,Default,luis.brown@meridianoutfitters.example,0,0,2026-05-14,2026-05-14
+Promo Code Test v2,E-commerce Dev,Meridian Analytics/Dev,priya.natarajan@meridianoutfitters.example,0,0,2026-07-02,2026-06-30
+Copy of Returns Draft,Merchandising Dev,Meridian Analytics/Dev,tomas.reyes@meridianoutfitters.example,0,0,2026-06-18,2026-06-18
+Inventory 2023 Snapshot,Archive 2023,Default,marcus.oyelaran@meridianoutfitters.example,0,0,2026-01-27,2024-01-15
+Budget Upload Check,Finance Pack Dev,Meridian Analytics/Dev,lena.okafor@meridianoutfitters.example,0,0,2026-04-09,2026-04-09
+Legacy KPI Tiles,Marketing Archive,Default,priya.natarajan@meridianoutfitters.example,0,0,2025-12-02,2025-03-21
+Exec Summary v1,Archive 2023,Default,dana.whitfield@meridianoutfitters.example,0,0,2025-10-30,2024-06-10

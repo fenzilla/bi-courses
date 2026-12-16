@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau Level 1: Foundations (Desktop Specialist level) · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../index.html">Start here</a><a href="../../powerbi/index.html">Power BI</a><a href="../index.html">Tableau</a><a href="../../data/index.html">Data</a><a href="../../downloads/index.html">Downloads</a><a href="../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../index.html">Tableau</a></p><details class="sb-level" open><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="index.html">Level overview and syllabus</a></p><ol><li><a href="module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Start here</a> / <a href="../index.html">Tableau</a> / Level 1</nav><article class="content"><h1 id="tableau-level-1-foundations-desktop-specialist-level">Tableau Level 1: Foundations (Desktop Specialist level)</h1><div class="level-start"><a class="btn" href="module-01-ecosystem/index.html">Start Module 01 →</a><a class="btn ghost" href="../../downloads/Meridian-Tableau-Level-1.zip">Download Level 1 (zip)</a></div>
+<p><strong>Audience:</strong> Excel-literate business users with no Tableau experience.<br />
+<strong>Outcome:</strong> connect to data, shape it, analyze it, build an interactive dashboard, publish it, and sit the Tableau Desktop Specialist exam with confidence.<br />
+<strong>Time:</strong> 12 modules × (60 min lecture + 60–90 min lab + 15 min quiz) plus a 4–6 hour capstone, about 30 hours in all.<br />
+<strong>Data:</strong> <code>shared-data/data/L1-core/</code> (Meridian Outfitters, synthetic, identical for every student). Reference totals live in <code>shared-data/REFERENCE_NUMBERS.md</code>; the field definitions in <code>shared-data/DATA_DICTIONARY.md</code>.</p>
+<p>Everything in this level tells one story. You are a new analyst at Meridian Outfitters, a US outdoor-gear retailer with 39 stores, an online shop and $50,613,219.96 of sales since January 2022. Each lab is a request from a named stakeholder (Dana Whitfield, CEO; Marcus Oyelaran, VP Retail Operations; Priya Natarajan, Head of E-commerce; Tomás Reyes, Merchandising Director; Lena Okafor, Finance Controller; Sam Kowalczyk, IT / Data Platform lead), and every lab opens the workbook the previous lab saved.</p>
+<h2 id="syllabus">Syllabus</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Module</th>
+<th>Lecture (60 min)</th>
+<th>Lab (stakeholder → deliverable)</th>
+<th>Checkpoint you can verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><a href="module-01-ecosystem/index.html">The Tableau ecosystem</a></td>
+<td>Product family, licences, workflow, Desktop UI tour</td>
+<td>Dana: install, connect to <code>sales_all.csv</code>, first bar chart → <code>Meridian-L1-M01.twbx</code></td>
+<td>Total revenue $50,613,219.96</td>
+</tr>
+<tr>
+<td>02</td>
+<td><a href="module-02-connecting/index.html">Connecting to data</a></td>
+<td>Connectors, Data Source page, live vs extract, unions, joins, relationships</td>
+<td>Sam: wildcard-union 58 monthly files, relate to Products / Stores / Customers / Dates, rename every field, extract → <code>Meridian-L1-M02.twbx</code> and <code>Meridian Sales.tdsx</code></td>
+<td>169,502 rows from 58 files; Online $21,886,208.83</td>
+</tr>
+<tr>
+<td>03</td>
+<td><a href="module-03-data-prep-in-desktop/index.html">Data preparation in Desktop</a></td>
+<td>Types and roles, default properties, aliases, hierarchies, groups, bins, sets, Data Interpreter, split, pivot</td>
+<td>Tomás and Lena: clean a raw product export, enrich Meridian Sales (Product and Location hierarchies, Brand Type group), pivot the budget file → <code>Meridian-L1-M03.twbx</code></td>
+<td>361 rows → 343 products; 13 null Unit Cost rows (12 products); budget 480 rows</td>
+</tr>
+<tr>
+<td>04</td>
+<td><a href="module-04-grammar-of-tableau/index.html">The grammar of Tableau</a></td>
+<td>Dimensions vs measures, discrete vs continuous, aggregation, level of detail, Marks card, Show Me, sorting, Measure Names/Values, dates</td>
+<td>Dana: ten views, one rule each → <code>Meridian-L1-M04.twbx</code></td>
+<td>COUNTD(Customer ID) 22,726; AVG(Line Total) $298.60</td>
+</tr>
+<tr>
+<td>05</td>
+<td><a href="module-05-core-charts/index.html">Core chart types</a></td>
+<td>Choosing a chart, bars, lines, dual axis, scatter, highlight table, treemap, maps</td>
+<td>Marcus: Revenue Trend, Revenue by Category, Category × Year, Units vs Margin, Store Map, Revenue &amp; Margin %, Subcategory Treemap → <code>Meridian-L1-M05.twbx</code></td>
+<td>Jul 2025 $1,590,105.83; Margin % 46.02%</td>
+</tr>
+<tr>
+<td>06</td>
+<td><a href="module-06-filters-sorting-parameters/index.html">Filters, sorting and parameters</a></td>
+<td>Filter types, order of operations, context filters, filter cards, parameters, nested sort</td>
+<td>Priya: Region filter on every sheet, Top N Products with the <code>Top N</code> parameter, <code>Select Measure</code> → <code>Meridian-L1-M06.twbx</code></td>
+<td>Mountain top product in context: Storm Paddle 160 $83,201.40</td>
+</tr>
+<tr>
+<td>07</td>
+<td><a href="module-07-calculated-fields/index.html">Calculated fields I</a></td>
+<td>Editor, row-level vs aggregate, number / string / date / logical functions, type conversion, folders</td>
+<td>Lena: 11 new calculations in a <strong>Calculations</strong> folder (14 in all) → <code>Meridian-L1-M07.twbx</code></td>
+<td>AOV $465.64; Discount Amount $3,982,066.65; FY2026 $12,961,664.15</td>
+</tr>
+<tr>
+<td>08</td>
+<td><a href="module-08-table-calculations/index.html">Table calculations</a></td>
+<td>Quick table calcs, Compute Using, partitioning vs addressing, nesting, LOOKUP filters</td>
+<td>Marcus and Tomás: Running Total, YoY Growth, % of Total by Year, Store Rank in Region, 3-Month Moving Avg, Pareto Preview → <code>Meridian-L1-M08.twbx</code></td>
+<td>Water Sports 39.23% of 2025; 22 of 35 subcategories reach 80%</td>
+</tr>
+<tr>
+<td>09</td>
+<td><a href="module-09-dashboards/index.html">Dashboards</a></td>
+<td>Size, containers, objects, filter cards, legends, actions, device layouts</td>
+<td>Marcus: KPI tiles, <strong>Sales Overview</strong> and <strong>Products</strong> dashboards with filter, highlight and URL actions → <code>Meridian-L1-M09.twbx</code></td>
+<td>Water Sports selected → $19.8M; Mountain → $4,652,022.13</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="module-10-formatting-best-practices/index.html">Formatting and visual best practices</a></td>
+<td>Format hierarchy, number formats, colour and <code>Preferences.tps</code>, tooltips, reference lines, annotations, axes, titles, anti-patterns, accessibility</td>
+<td>Marcus: Meridian theme, Viz in Tooltip, target line, July 2025 annotation, critique and rebuild → <code>Meridian-L1-M10.twbx</code></td>
+<td>Average category line $7,230,460</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="module-11-stories-publishing/index.html">Stories, publishing and sharing</a></td>
+<td>Stories, Tableau Public, Cloud vs Server, publishing, permissions, refresh and Bridge, subscriptions, alerts, exports</td>
+<td>Dana, Sam and Lena: five-point Meridian Growth Story, publish, publish the data source, exports → <code>Meridian-L1-M11.twbx</code> + published viz</td>
+<td>Online share 36.04% (2022) → 49.00% (2026)</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="module-12-capstone/index.html">Capstone: Meridian Sales Performance</a></td>
+<td>Brief, rubric, build order, presenting, Desktop Specialist exam prep</td>
+<td>Dana: three dashboards, a story, ≥12 calculated fields (≥3 table calcs), parameters, actions, published, findings memo → <code>Meridian-L1-Capstone.twbx</code></td>
+<td>Online Revenue Share 43.24%; Revenue per Store $1,265,330.50</td>
+</tr>
+</tbody>
+</table>
+<p>Each module folder holds <code>README.md</code> (overview, objectives, file list), <code>deck.json</code> (the lecture spec) and its rendered <code>module-XX-&lt;slug&gt;-slides.pptx</code>, <code>lab.md</code> and <code>quiz.md</code>; Modules 07, 08 and 10 add a <code>snippets/</code> folder, and Module 12 replaces the lab and quiz with <code>project-brief.md</code>, <code>rubric.md</code> and <code>solution-walkthrough.md</code>. Decks are rendered with <code>node tools/build_all.js tableau/level-1</code> from the repository root; do not edit the <code>.pptx</code> files by hand.</p>
+<h2 id="setup-tableau-public-desktop-trial-or-creator-licence">Setup: Tableau Public, Desktop trial or Creator licence</h2>
+<p>All three work for the whole level. Pick one at the start and stay with it; switching mid-course means re-saving the workbook chain.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Tableau Public (free)</th>
+<th>Tableau Desktop 14-day trial</th>
+<th>Tableau Desktop with a Creator licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cost</td>
+<td>Free, needs a public.tableau.com account</td>
+<td>Free for 14 days, needs an email</td>
+<td>Paid, or provided by your employer or school</td>
+</tr>
+<tr>
+<td>Connects to</td>
+<td>Files (CSV, Excel, JSON) and a few web sources such as Google Sheets</td>
+<td>Everything, including databases and Tableau Cloud</td>
+<td>Everything</td>
+</tr>
+<tr>
+<td>Saves to</td>
+<td>Your Tableau Public profile only (extracts always; no local <code>.twbx</code> unless you download it from the browser)</td>
+<td>Local <code>.twb</code> / <code>.twbx</code></td>
+<td>Local <code>.twb</code> / <code>.twbx</code> and Tableau Cloud / Server</td>
+</tr>
+<tr>
+<td>Publishing</td>
+<td>Tableau Public only (hide the viz from your profile)</td>
+<td>Tableau Public, or Tableau Cloud if you also have a Cloud trial or site</td>
+<td>Tableau Public and Tableau Cloud / Server</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Self-paced learners with no budget</td>
+<td>Cohorts that finish in under two weeks, or learners who then move to Public</td>
+<td>Employees who will keep using Tableau</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Installation</strong> is Part A of Lab 01, with both routes written out step by step.</p>
+<p><strong>Where the labs diverge for Tableau Public users.</strong> Every lab marks the differences with a line starting <strong>Tableau Public:</strong> or <strong>[Public]</strong>. In short:</p>
+<ul>
+<li><strong>Saving (every lab).</strong> "Save as <code>Meridian-L1-MXX.twbx</code>" means <strong>File → Save to Tableau Public As…</strong>, name it "Meridian L1 MXX", then turn off <em>Show Viz on Profile</em>. Download the <code>.twbx</code> from the browser if you want a local copy. Public converts every connection to an extract when you save, so the "create an extract" steps in Labs 02 and 03 happen on their own.</li>
+<li><strong>Lab 02.</strong> The <em>Save Extract As</em> dialog does not appear, and <strong>Add to Saved Data Sources</strong> (<code>Meridian Sales.tdsx</code>) is not available; skip that step.</li>
+<li><strong>Lab 09.</strong> The <strong>Download</strong> object (a stretch goal) is not available in Public.</li>
+<li><strong>Lab 11.</strong> Part B has a Tableau Public path (publish, hide from profile, disable download, copy the embed code) and a Tableau Cloud path (project, Publish Workbook, web authoring, subscription, data-driven alert, Bridge). Public users take the first; Part C's "publish the data source" becomes saving a <code>.tdsx</code>. There is also an offline alternative for learners with neither account.</li>
+<li><strong>Capstone.</strong> Publishing to Public (hidden) and to Cloud are graded identically; a <code>publishing-notes.md</code> plus PDF exports is the offline fallback.</li>
+</ul>
+<p>Desktop trial users who run past 14 days can install Tableau Public and open their <code>.twbx</code> files there; everything in Level 1 fits inside Public's limits (15 million rows per data source, 10 GB per account).</p>
+<h2 id="schedules">Schedules</h2>
+<p><strong>12-week schedule (one module a week, about 2.5 hours of class time plus homework).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Module</th>
+<th>In class</th>
+<th>Homework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>01</td>
+<td>Lecture; Lab 01 Parts A–D</td>
+<td>Lab 01 Parts E–F; quiz</td>
+</tr>
+<tr>
+<td>2</td>
+<td>02</td>
+<td>Lecture; Lab 02 Parts A–C</td>
+<td>Lab 02 Parts D–E (rename table, extract); quiz</td>
+</tr>
+<tr>
+<td>3</td>
+<td>03</td>
+<td>Lecture; Lab 03 Part A</td>
+<td>Lab 03 Parts B–C; quiz</td>
+</tr>
+<tr>
+<td>4</td>
+<td>04</td>
+<td>Lecture; Lab 04 views 1–6</td>
+<td>Views 7–10; quiz</td>
+</tr>
+<tr>
+<td>5</td>
+<td>05</td>
+<td>Lecture; Lab 05 Part A</td>
+<td>Lab 05 Part B; quiz</td>
+</tr>
+<tr>
+<td>6</td>
+<td>06</td>
+<td>Lecture; Lab 06 Parts A–C</td>
+<td>Parts D–F; quiz</td>
+</tr>
+<tr>
+<td>7</td>
+<td>07</td>
+<td>Lecture; Lab 07 Parts A–C</td>
+<td>Part D; quiz</td>
+</tr>
+<tr>
+<td>8</td>
+<td>08</td>
+<td>Lecture; Lab 08 Parts A–E</td>
+<td>Parts F–G; quiz</td>
+</tr>
+<tr>
+<td>9</td>
+<td>09</td>
+<td>Lecture; Lab 09 Parts A–C</td>
+<td>Parts D–E; quiz</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10</td>
+<td>Lecture; Lab 10 Parts A–G</td>
+<td>Part H (critique); quiz</td>
+</tr>
+<tr>
+<td>11</td>
+<td>11</td>
+<td>Lecture; Lab 11 Parts A and D</td>
+<td>Parts B–C (publishing); quiz</td>
+</tr>
+<tr>
+<td>12</td>
+<td>12</td>
+<td>Capstone launch deck; data source check and calculations; pair review</td>
+<td>Finish the capstone; submit within two weeks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6-week schedule (two modules a week, about 5 hours of class time plus 3–4 hours of homework).</strong> Each session covers two lectures back to back (shortened to 45 minutes each by skipping the in-deck quizzes, which students do at home) and the first half of each lab; students finish both labs and both quizzes before the next session.</p>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Modules</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>01 + 02</td>
+<td>Install before class if possible (Lab 01 Part A). The Module 02 rename table is homework</td>
+</tr>
+<tr>
+<td>2</td>
+<td>03 + 04</td>
+<td>Module 03 Part C (pivot) can be skipped in class and done at home</td>
+</tr>
+<tr>
+<td>3</td>
+<td>05 + 06</td>
+<td>The seven Module 05 sheets must be named exactly; check them before starting Module 06</td>
+</tr>
+<tr>
+<td>4</td>
+<td>07 + 08</td>
+<td>Module 08's five sheet names feed the Module 09 dashboard</td>
+</tr>
+<tr>
+<td>5</td>
+<td>09 + 10</td>
+<td>Module 10 Part H (critique) works well as a group discussion</td>
+</tr>
+<tr>
+<td>6</td>
+<td>11 + 12</td>
+<td>Module 11 Parts B–C at home; the capstone is launched in class and submitted two weeks later</td>
+</tr>
+</tbody>
+</table>
+<p>Self-paced learners: budget 2.5 hours per module and do the modules in order; the file chain does not allow skipping, but every lab has a <em>Rejoining</em> section that rebuilds the minimum you need in 5–15 minutes if a file is lost.</p>
+<h2 id="grading">Grading</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Weight</th>
+<th>How it is scored</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quizzes (Modules 01–11)</td>
+<td>20%</td>
+<td>11 knowledge checks of 12–13 questions, each with an answer key and one-line explanations; average of the best 10</td>
+</tr>
+<tr>
+<td>Labs (Modules 01–11)</td>
+<td>40%</td>
+<td>Each lab is pass / revise on its checkpoints: every checkpoint number matches <code>REFERENCE_NUMBERS.md</code> (or the method stated beside it) and the saved <code>Meridian-L1-MXX.twbx</code> opens. Instructors may spot-check two checkpoints per lab</td>
+</tr>
+<tr>
+<td>Capstone (Module 12)</td>
+<td>40%</td>
+<td>100-point rubric in <code>module-12-capstone/rubric.md</code> (data source 15, calculations 20, charts and table calcs 20, dashboards 20, design 15, publishing and memo 10). Pass 70, distinction 85; one resubmission allowed</td>
+</tr>
+</tbody>
+</table>
+<p>Quiz questions marked <strong>[TDS]</strong> are written in the style of the Tableau Desktop Specialist exam and mapped to its domains below.</p>
+<h2 id="tableau-desktop-specialist-exam-mapping">Tableau Desktop Specialist exam mapping</h2>
+<p>The Desktop Specialist exam has four domains. Level 1 covers all four; the table shows where each is taught and which quiz questions rehearse it.</p>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Weight</th>
+<th>Modules</th>
+<th>Where you practise it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Connecting to and preparing data (connections and extracts, data model: relationships and joins, unions, data properties: rename, hide, change type, default properties)</td>
+<td>25%</td>
+<td>02, 03</td>
+<td>Lab 02 (union, relationships, extract, renames), Lab 03 (types, roles, aliases, hierarchies, groups, bins, sets, Data Interpreter, split, pivot); quizzes 02 and 03</td>
+</tr>
+<tr>
+<td>2. Exploring and analyzing data (charts, dates, filters, sorting, parameters, calculated fields, table calculations, maps, Show Me)</td>
+<td>35%</td>
+<td>04, 05, 06, 07, 08</td>
+<td>Labs 04–08; quizzes 04–08 (the largest share of [TDS] questions)</td>
+</tr>
+<tr>
+<td>3. Sharing insights (dashboards, objects, actions, device layouts, stories, publishing, exporting, file types)</td>
+<td>25%</td>
+<td>09, 10, 11</td>
+<td>Labs 09–11; quizzes 09–11</td>
+</tr>
+<tr>
+<td>4. Understanding Tableau concepts (dimensions vs measures, discrete vs continuous, aggregation, order of operations, worksheet vs dashboard vs story, Cloud vs Server, licences, file types)</td>
+<td>15%</td>
+<td>01, 04, 06, 08</td>
+<td>Quiz 01 (products, licences, <code>.twb</code> vs <code>.twbx</code>), Lab 04 (grammar), Lab 06 (order of operations), Lab 08 (table calcs run last)</td>
+</tr>
+</tbody>
+</table>
+<p>The Module 12 deck closes with an exam summary (slides "Tableau Desktop Specialist: the exam at a glance", "Exam domains, weights and where this level covered them", "Study tips for the Specialist exam"). Students who complete all twelve labs have met every objective on the exam guide; a week of review with the quizzes and the stretch goals is the recommended preparation.</p>
+<h2 id="the-file-chain">The file chain</h2>
+<p>Labs are cumulative. Each lab opens the file saved by the previous one and saves a new packaged workbook (<code>.twbx</code>, which bundles the extract). Tableau Public users save to their profile as "Meridian L1 MXX" instead.</p>
+<pre class="highlight"><code>Lab 01  sales_all.csv ─────────────► Meridian-L1-M01.twbx   (raw CSV field names: OrderDate, LineTotal)
+Lab 02  + sales_monthly/ (58 files), products, stores, customers, dates
+        → data source "Meridian Sales", fields renamed with spaces,
+          Module 1 sheets and source removed ──► Meridian-L1-M02.twbx + Meridian Sales.tdsx
+Lab 03  + Products Raw, Store Budget 2026 sources; Product and Location hierarchies,
+          Brand Type group, Unit Price (bin), Top 10 set ─────────────► Meridian-L1-M03.twbx
+Lab 04  ten grammar sheets ─────────────────────────────────────────► Meridian-L1-M04.twbx
+Lab 05  Revenue Trend, Revenue by Category, Category × Year, Units vs Margin, Store Map,
+          Revenue &amp; Margin %, Subcategory Treemap; calcs Gross Margin, Margin % ──► Meridian-L1-M05.twbx
+Lab 06  Region filter (context), Top N Products, parameters Top N and Select Measure,
+          calc Selected Measure, Subcategory Ranking ───────────────► Meridian-L1-M06.twbx
+Lab 07  Calculations folder (14 fields) ────────────────────────────► Meridian-L1-M07.twbx
+Lab 08  Running Total, YoY Growth, % of Total by Year, Store Rank in Region,
+          3-Month Moving Avg, Pareto Preview, % of Total (no Accessories) ──► Meridian-L1-M08.twbx
+Lab 09  KPI Revenue / KPI Margin % / KPI Orders / KPI AOV; dashboards Sales Overview, Products ──► Meridian-L1-M09.twbx
+Lab 10  Meridian theme, Store Monthly Trend (tooltip), Monthly Target parameter,
+          Region Title, Finance Sales View (clean) ─────────────────► Meridian-L1-M10.twbx
+Lab 11  Revenue by Year, Seasonality by Category, Online Share by Year, KPI Revenue (alert),
+          story Meridian Growth Story; published ───────────────────► Meridian-L1-M11.twbx + viz URL
+Lab 12  Executive summary, Products &amp; brands, Stores &amp; customers; story Meridian in five points ──► Meridian-L1-Capstone.twbx</code></pre>
+<p>Three conventions hold across the chain:</p>
+<ul>
+<li><strong>Field names.</strong> Module 01 uses the raw CSV headers. Lab 02 Part D renames every field with spaces (<code>Order Date</code>, <code>Line Total</code>, <code>Store ID</code>, <code>Product Name</code>, <code>Birth Date</code>, …; the full table is in that step) and converts <code>Product ID</code> to a dimension. Modules 03–12 use the spaced names everywhere. The two extra sources Module 03 adds (Products Raw, Store Budget 2026) keep their own files' headers.</li>
+<li><strong>The data source</strong> is called <strong>Meridian Sales</strong> from Lab 02 onward: one logical table <em>Sales</em> (a wildcard union of <code>sales_monthly/sales_*.csv</code>) related many-to-one to <em>Products</em>, <em>Stores</em>, <em>Customers</em> and <em>Dates</em>, stored as an extract. No later module adds a connection to it, and the capstone forbids new data sources.</li>
+<li><strong>Sheet, field and parameter names</strong> are reused by name in later labs, so spell them exactly as the lab says. If a file is lost, the <em>Rejoining</em> section of the next lab rebuilds what that lab needs.</li>
+</ul>
+<h2 id="how-to-use-this-course">How to use this course</h2>
+<p><strong>Instructors.</strong> Read <code>docs/AUTHORING_GUIDE.md</code> for the conventions, then each module's <code>README.md</code>. The speaker notes in each deck are the full lecture; render the decks once with <code>node tools/build_all.js tableau/level-1</code> and present from the <code>.pptx</code>. Run the demo slides live, then hand off to the lab with the deck's lab slide. During labs, walk the checkpoints: every one is a number students can verify against <code>shared-data/REFERENCE_NUMBERS.md</code> (the appendix "Values computed by Tableau Level 1 authors" holds the extra ones). Collect the <code>.twbx</code> (or the Public link) after each lab, and use the capstone's <code>solution-walkthrough.md</code> for a 15-minute grading pass. Where your cohort uses Tableau Public, read the Public notes in Labs 02, 09 and 11 before class.</p>
+<p><strong>Self-paced learners.</strong> Work through the modules in order. For each one: read the README, read the deck's speaker notes (they are written to be read, not just heard), do the lab with the checkpoints as your safety net, then take the quiz and mark it with the key. Keep one folder for the whole course with the data and every <code>Meridian-L1-MXX.twbx</code>; if you lose a file, use the next lab's <em>Rejoining</em> section. Stretch goals are optional but map closely to exam questions. Expect about 2.5 hours per module and 5 hours for the capstone, and do not open <code>solution-walkthrough.md</code> until you have submitted.</p>
+<p><strong>Everyone.</strong> We cannot run Tableau inside this repository, so screenshots are described rather than included, menus are named as of Tableau 2025.x, and any feature that is version- or licence-dependent is flagged in the text. If a menu label differs on your version, the lab describes where to look as well as what it is called.</p></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

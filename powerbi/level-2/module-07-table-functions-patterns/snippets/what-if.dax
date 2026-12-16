@@ -1,0 +1,22 @@
+// Lab 07 Part C: what-if parameter "Discount Scenario"
+// Modeling → New parameter → Numeric range
+//   Name Discount Scenario | Data type Decimal number | Min 0 | Max 0.3 | Increment 0.01 | Default 0.1
+// Desktop generates the first two objects. Format the column as Percentage, 0 decimals.
+
+Discount Scenario = GENERATESERIES ( 0, 0.3, 0.01 )
+
+Discount Scenario Value = SELECTEDVALUE ( 'Discount Scenario'[Discount Scenario], 0.1 )
+
+// ---- Your measures (home table _Measures; format Currency, 2 decimals) ----
+Projected Revenue =
+SUMX (
+    Sales,
+    Sales[Quantity] * Sales[UnitPrice] * ( 1 - [Discount Scenario Value] )
+)
+
+Revenue Delta vs Actual = [Projected Revenue] - [Total Revenue]
+
+// Expected at 10 %:  Projected Revenue 49,135,867.26 ; Delta -1,477,352.70
+// Method: SUM(Quantity * UnitPrice) over all 169,502 lines = 54,595,408.07 (gross), x 0.9;
+//         actual revenue SUM(LineTotal) = 50,613,219.96; average actual line discount 7.29 %.
+// At 0 %: 54,595,408.07.  At 30 %: 38,216,785.65.

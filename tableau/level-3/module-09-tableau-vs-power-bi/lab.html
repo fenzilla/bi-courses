@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Tableau and Power BI, an honest comparison · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li class="current"><a href="index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 09</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-09-tableau-vs-power-bi-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-09-rebuild-translate-recommend">Lab 09: Rebuild, translate, recommend</h1>
+<p><strong>Course:</strong> Tableau · Level 3 · Module 09<br />
+<strong>Time:</strong> 90 minutes (Parts A, C, D). Part B is an extra 30 minutes for students who have also completed Power BI Level 1 or 2; everyone else reads it.<br />
+<strong>Stakeholder request:</strong> Dana Whitfield, CEO, asks: "The store managers have been shown a Power BI page by a consultant and the analytics team swears by Tableau. Show me the same executive page in both, tell me what translates, and give me a one-page recommendation I can take to the board."<br />
+<strong>You will build:</strong> the Power BI Level 1 capstone's <strong>Executive summary</strong> page as a Tableau dashboard (with a Store Detail drill-through equivalent); optionally the Tableau Level 2 <strong>Drill-into-set</strong> behaviour in Power BI; a 15-construct translation cheat sheet; a one-page platform memo for Meridian.<br />
+<strong>Start from:</strong> <code>Meridian-L3-M08.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L3-M09.twbx</code>, plus <code>translation-cheatsheet.md</code> and <code>platform-recommendation.md</code> in the same folder</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>shared-data/data/L1-core/sales_all.csv</code>, <code>products.csv</code>, <code>stores.csv</code>, <code>dates.csv</code> (only if rejoining); <code>powerbi/level-1/module-12-capstone/solution-walkthrough.md</code> (Part 3, "Page 1: Executive summary") as the specification you rebuild; <code>shared-data/REFERENCE_NUMBERS.md</code>.</li>
+<li>Concepts from the lecture this lab exercises, in order: worksheet-first vs model-first (slides "The core philosophies", "How each tool answers 'Water Sports share of revenue'"), modeling and calculation translation ("Data modeling", "Calculations, construct by construct", "One pattern, both dialects: first order date per customer"), the KPI tile demo ("Demo: the same KPI tile, both ways"), actions vs cross-filter / drill-through / bookmarks ("Interactivity: actions versus report behaviours"), licensing shape and ecosystems ("Licensing shape, not prices", "Ecosystems: where each platform lives"), the six scenarios, coexistence and migration ("When to pick which: six scenarios", "Coexistence: one semantic layer, two front ends", "Migration realities: what translates and what does not", "A migration method that survives contact with reality").</li>
+<li>Tableau Desktop 2025.x or Tableau Public for Part A. Part B needs Power BI Desktop and <code>Meridian-L2-Capstone.pbix</code> or <code>Meridian-L1-Capstone.pbix</code>.</li>
+<li>Snippets: every Tableau calculation and DAX formula is in <code>snippets/lab-formulas.txt</code>. Model answers for Parts C and D are in <code>snippets/translation-cheatsheet.md</code> and <code>snippets/platform-recommendation.md</code>; write your own first.</li>
+<li>Tableau names fields with spaces: <code>Line Total</code>, <code>Line Cost</code>, <code>Order ID</code>, <code>Order Date</code>, <code>Store Name</code>, <code>Store ID</code>. Power BI names are <code>Sales[LineTotal]</code>, <code>Stores[StoreName]</code> and so on. Keep each dialect's spelling in the cheat sheet.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>You need a Tableau data source with Sales related to Products, Stores and Dates, and the <code>Margin %</code> calc. Two routes, about 10 minutes either way:</p>
+<ol>
+<li><strong>Certified source (preferred).</strong> <strong>Connect → Tableau Server / Tableau Cloud</strong> → sign in → pick <strong>Meridian Sales (Certified)</strong> from Module 1. All fields, folders and <code>Margin %</code> arrive with it.</li>
+<li>
+<p><strong>From files.</strong> <strong>Connect → Text file</strong> → <code>sales_all.csv</code>. In the logical layer drag in <code>products.csv</code> (relate <code>Product ID</code> = <code>Product ID</code>), <code>stores.csv</code> (<code>Store ID</code>), <code>dates.csv</code> (<code>Order Date</code> = <code>Date</code>). <strong>Extract</strong> the data source. Create <strong>Margin %</strong>:<br />
+    <pre class="highlight"><code class="language-text">(SUM([Line Total]) - SUM([Line Cost])) / SUM([Line Total])</code></pre></p>
+</li>
+<li>
+<p>Sanity check: a text sheet with <code>SUM(Line Total)</code> reads <strong>$50,613,219.96</strong> and <code>COUNTD(Order ID)</code> reads <strong>108,695</strong>.</p>
+</li>
+</ol>
+<hr />
+<h2 id="part-a-the-executive-summary-page-in-tableau-40-min">Part A: The Executive summary page, in Tableau (≈40 min)</h2>
+<p>Specification: the Power BI capstone page has five cards (Total Revenue, Gross Margin, Margin %, Order Count, Online Share), a monthly revenue line, a sorted category bar with labels, a 100% stacked column of revenue by channel per year, a store map filtered to physical stores, a Year slicer, and a drill-through to the hidden <strong>Store detail</strong> page. Build each piece as a Tableau sheet, then compose.</p>
+<h3 id="a1-the-five-kpi-tiles">A1. The five KPI tiles</h3>
+<ol>
+<li>Open <code>Meridian-L3-M08.twbx</code> and <strong>File → Save As</strong> <code>Meridian-L3-M09.twbx</code>.</li>
+<li>New worksheet, rename <strong>KPI Revenue</strong>. Drag <code>Line Total</code> onto <strong>Text</strong> on the Marks card. Toolbar fit → <strong>Entire View</strong>. <strong>Worksheet → Show Title</strong> off. Right-click the <code>SUM(Line Total)</code> pill → <strong>Format…</strong> → Numbers → <strong>Custom</strong>: <code>$#,##0,,"M"</code>. The tile reads <strong>$50.6M</strong>.</li>
+<li>
+<p>Duplicate the sheet (right-click tab → <strong>Duplicate</strong>) four times and rename them <strong>KPI Margin</strong>, <strong>KPI Margin %</strong>, <strong>KPI Orders</strong>, <strong>KPI Online Share</strong>. Replace the Text field on each:</p>
+<ul>
+<li>
+<p><strong>KPI Margin</strong>: create <strong>Gross Margin</strong> and drop it on Text:<br />
+  <pre class="highlight"><code class="language-text">SUM([Line Total]) - SUM([Line Cost])</code></pre></p>
+</li>
+<li>
+<p><strong>KPI Margin %</strong>: <code>Margin %</code> on Text, format <strong>Percentage</strong>, 2 decimals.</p>
+</li>
+<li><strong>KPI Orders</strong>: <code>Order ID</code> on Text → right-click the pill → <strong>Measure → Count (Distinct)</strong>.</li>
+<li><strong>KPI Online Share</strong>: create <strong>Online Share</strong> and drop it on Text, format Percentage, 1 decimal:<br />
+  <pre class="highlight"><code class="language-text">SUM(IF [Channel] = "Online" THEN [Line Total] END) / SUM([Line Total])</code></pre><br />
+  This is the Tableau spelling of the Power BI <code>Online Share = DIVIDE ( CALCULATE ( [Total Revenue], Stores[Channel] = "Online" ), [Total Revenue] )</code>. Both keep the denominator under the view's filters and force the numerator to Online. Note the difference in kind: the DAX lives in the model and every visual can use it; your Tableau calc lives in this workbook (or in the published source if you save it there later).</li>
+</ul>
+</li>
+<li>
+<p>On each tile, double-click under the mark to add a caption, or simply give the dashboard a text label row in A6. The Power BI cards show the measure name as the card title; in Tableau the equivalent is the sheet title, which you hid, so use <strong>Worksheet → Show Caption</strong> or a Text object.</p>
+</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: five small sheets each showing one large number: $50.6M, $23.3M, 46.02%, 108,695, 43.2%.</em></p>
+<p>✅ <strong>Checkpoint A1:</strong> the tiles read <strong>$50,613,219.96</strong> (unformatted) / <strong>$50.6M</strong>, <strong>$23,292,778.06</strong>, <strong>46.02%</strong>, <strong>108,695</strong> and <strong>43.2%</strong> (43.24% at two decimals). Values from REFERENCE_NUMBERS grand totals and "Online share of revenue, all years". If Online Share shows 100% or null, <code>Channel</code> is on a filter or the IF compares against <code>"WEB"</code> (that is the Store ID, not the Channel).</p>
+</blockquote>
+<h3 id="a2-revenue-trend-with-yoy">A2. Revenue trend with YoY</h3>
+<p>The Power BI page has a monthly line. The capstone brief forbade time intelligence in Level 1, so Power BI students read growth off the bars; you have table calcs, so add the YoY the Tableau way.</p>
+<ol start="5">
+<li>New worksheet <strong>Revenue Trend</strong>. Drag <code>Order Date</code> onto Columns; right-click the pill → choose the <strong>continuous Month</strong> (<code>May 2015</code> style, the lower group in the menu). Drag <code>Line Total</code> onto Rows. Mark type Line.</li>
+<li>New worksheet <strong>YoY by Year</strong>. <code>Order Date</code> on Columns as discrete <strong>Year</strong>. <code>Line Total</code> on Rows, mark type Bar. Drag <code>Line Total</code> again onto <strong>Label</strong>; right-click the label pill → <strong>Quick Table Calculation → Percent Difference</strong>. It computes relative to the previous year across the table by default. Right-click the pill again → <strong>Format…</strong> → Percentage, 2 decimals.</li>
+<li>
+<p>Optional explicit version, so you can see what the quick table calc wrote (create <strong>YoY %</strong> and use it instead of the quick calc):<br />
+    <pre class="highlight"><code class="language-text">(ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1))
+/ ABS(LOOKUP(ZN(SUM([Line Total])), -1))</code></pre><br />
+    The Power BI equivalent (Level 2) is a measure <code>YoY % = DIVIDE ( [Total Revenue] - CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) ), CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) ) )</code>, or the visual calculation <code>PREVIOUS([Total Revenue])</code>. The DAX version is reusable on any visual; the table calc and the visual calc both depend on Year being on the axis.</p>
+</li>
+<li>
+<p>Edit the title of YoY by Year to read <code>2026 is January–October only</code> on a second line in a smaller font: the −8.96% for 2026 is the partial-year trap the Power BI capstone memo warned about.</p>
+</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A2:</strong> the YoY labels read <strong>14.13%</strong> (2023), <strong>11.73%</strong> (2024), <strong>12.90%</strong> (2025) and <strong>−8.96%</strong> (2026); hovering the 2025 bar shows <strong>$11,815,659.61</strong>. The Revenue Trend line peaks at <strong>$1,667,118.48</strong> in July 2026. Values from REFERENCE_NUMBERS "Revenue by year" and "Monthly series". If 2022 shows a value instead of blank, the table calc is computing Table (across) over something other than Year; set <strong>Compute Using → Year of Order Date</strong>.</p>
+</blockquote>
+<h3 id="a3-category-bar-and-channel-mix">A3. Category bar and channel mix</h3>
+<ol start="9">
+<li>New worksheet <strong>Category Bar</strong>. <code>Category</code> on Rows, <code>Line Total</code> on Columns, sorted descending (toolbar sort). Drag <code>Line Total</code> onto <strong>Label</strong> → right-click → <strong>Quick Table Calculation → Percent of Total</strong>. Format Percentage, 2 decimals. Title: <code>Water Sports is 39% of revenue, more than the next three categories combined</code> (the Power BI insight title, which you can now verify: 14.77 + 11.01 + 10.22 = 36.00%).</li>
+<li>New worksheet <strong>Channel Mix</strong>. <code>Order Date</code> on Columns as discrete <strong>Year</strong>. <code>Line Total</code> on Rows. Drag <code>Channel</code> onto <strong>Color</strong>. Right-click the <code>SUM(Line Total)</code> pill on Rows → <strong>Quick Table Calculation → Percent of Total</strong>, then right-click again → <strong>Compute Using → Channel</strong> so each year sums to 100%. Mark type Bar. This is the 100% stacked column; Tableau has no chart type for it, you build it from the percent-of-total table calc.</li>
+<li>Drag <code>Line Total</code> onto Label on Channel Mix, apply the same Percent of Total / Compute Using Channel, format Percentage 1 decimal.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A3:</strong> Category Bar labels: <strong>Water Sports 39.20%</strong>, Camping 14.77%, Climbing 11.01%, Apparel 10.22%, Hiking 9.63%, Footwear 9.63%, Accessories 5.54%. Channel Mix Online segment: <strong>36.0%</strong> (2022) rising to <strong>49.0%</strong> (2026); 2025 reads <strong>45.7%</strong>. From REFERENCE_NUMBERS "Revenue by category" and "Revenue by channel and year". If every Channel Mix bar reads 100%, Compute Using is still Table (down): set it to Channel.</p>
+</blockquote>
+<h3 id="a4-the-store-map">A4. The store map</h3>
+<ol start="12">
+<li>New worksheet <strong>Store Map</strong>. Double-click <code>Longitude</code> then <code>Latitude</code> from the Stores table (the fields in <code>stores.csv</code>, not Tableau's generated ones, so WEB's placeholder Denver coordinates are under your control). Drag <code>Store ID</code> and <code>Store Name</code> onto <strong>Detail</strong>, <code>Line Total</code> onto <strong>Size</strong>, <code>Region</code> onto <strong>Color</strong>.</li>
+<li>Drag <code>Channel</code> onto <strong>Filters</strong> and keep <strong>Store</strong> only. This is the Power BI visual-level filter <code>Channel = Store</code>. The status bar reads <strong>39 marks</strong>.</li>
+<li>Edit the tooltip (Marks card → <strong>Tooltip</strong>) to show <code>Store Name</code>, <code>Region</code> and <code>SUM(Line Total)</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A4:</strong> 39 marks. Hovering Meridian Grand Rapids shows <strong>$823,480.17</strong>; Meridian Portland (ME, S038) shows <strong>$242,526.19</strong>. The colour legend has four regions (Online is filtered out). If you see 40 marks or a bubble in Denver far larger than the rest, the Channel filter is missing and WEB is plotting at head office.</p>
+</blockquote>
+<h3 id="a5-store-detail-the-drill-through-equivalent">A5. Store Detail: the drill-through equivalent</h3>
+<p>The Power BI page lets a user right-click a store → <strong>Drill through → Store detail</strong>, a hidden page with cards and charts for that store and a Back button. The Tableau equivalent is a <strong>Filter action run on Menu</strong> targeting a second dashboard, plus a Navigation object back.</p>
+<ol start="15">
+<li>New worksheet <strong>Store KPI</strong>: <code>Line Total</code> on Text (currency, 2 decimals); drag <code>Store Name</code> onto <strong>Detail</strong>. <strong>Worksheet → Show Title</strong>; double-click the title and replace the text with <strong>Insert → Store Name</strong> so it reads the clicked store's name. Fit Entire View.</li>
+<li>New worksheet <strong>Store Orders</strong>: <code>Order ID</code> on Text as <strong>Count (Distinct)</strong>. Fit Entire View, title <code>Orders</code>.</li>
+<li>New worksheet <strong>Store Monthly</strong>: <code>Order Date</code> continuous Month on Columns, <code>Line Total</code> on Rows, line. New worksheet <strong>Store Categories</strong>: <code>Category</code> on Rows, <code>Line Total</code> on Columns, bar, sorted.</li>
+<li><strong>New Dashboard</strong>, rename <strong>Store Detail</strong>, size Fixed 1400 × 900. Vertical container: a Horizontal container with <strong>Store KPI</strong> and <strong>Store Orders</strong>; below it <strong>Store Monthly</strong> and <strong>Store Categories</strong> side by side. Add a <strong>Navigation</strong> object (Objects pane), <strong>Edit Button…</strong>: Navigate to <strong>Executive Summary</strong> (you will create it in A6; come back and set it then), Button style Text Button, text <code>← Executive Summary</code>.</li>
+<li>Right-click the <strong>Store Detail</strong> dashboard tab → <strong>Hide All Sheets</strong> keeps the four sheets out of the tab strip. (A Tableau dashboard tab itself cannot be hidden from viewers the way a Power BI drill-through page is; name it clearly instead.)</li>
+</ol>
+<h3 id="a6-compose-the-executive-summary-and-wire-it-up">A6. Compose the Executive Summary and wire it up</h3>
+<ol start="20">
+<li><strong>New Dashboard</strong>, rename <strong>Executive Summary</strong>, Fixed 1400 × 900. Drop a Vertical container. Inside: a <strong>Text</strong> object <code>Meridian Sales Performance: Executive Summary</code> (bold, 20); a Horizontal container with the five KPI tiles (<strong>Distribute Contents Evenly</strong>); a Horizontal container with <strong>Revenue Trend</strong> (left, two thirds) and <strong>YoY by Year</strong> (right); a Horizontal container with <strong>Category Bar</strong>, <strong>Channel Mix</strong> and <strong>Store Map</strong>.</li>
+<li>Add five small Text objects (or captions) under the tiles: <code>Total Revenue</code>, <code>Gross Margin</code>, <code>Margin %</code>, <code>Orders</code>, <code>Online Share</code>.</li>
+<li><strong>The slicer.</strong> Use the <strong>Revenue Trend</strong> sheet's arrow → <strong>Filters → Year of Order Date</strong>. The filter card appears. Its arrow → <strong>Multiple Values (list)</strong>; arrow again → <strong>Apply to Worksheets → All Using This Data Source</strong>. Place the card top right. This is the Power BI Year slicer synced across every visual; Tableau syncs by scoping the filter to the data source.</li>
+<li><strong>Drill-through.</strong> <strong>Dashboard → Actions… → Add Action → Filter</strong>. Name <code>Open Store Detail</code>. Source Sheets: <strong>Store Map</strong> only. Run action on: <strong>Menu</strong>. Target Sheets: choose the <strong>Store Detail</strong> dashboard in the dropdown and tick all four sheets. Target Filters: <strong>Selected Fields</strong> → Add Filter: <code>Store Name</code> → <code>Store Name</code>. Clearing the selection will: <strong>Show all values</strong>. <strong>OK</strong>.</li>
+<li>Go back to the Store Detail dashboard's Navigation button and set its destination to <strong>Executive Summary</strong> now that it exists.</li>
+<li>Test: click Grand Rapids on the map; the tooltip shows the link <strong>Open Store Detail</strong>; click it. Store Detail opens filtered, Store KPI's title reads <strong>Meridian Grand Rapids</strong>. Click the Navigation button (Alt + click in Desktop) to return.</li>
+<li><strong>Edit interactions equivalent.</strong> The Power BI reference keeps one "All-years revenue" card that ignores the slicer. Add a sixth tile <strong>KPI All Years</strong>: create <strong>Revenue (All Years)</strong> and drop it on Text:<br />
+    <pre class="highlight"><code class="language-text">{ FIXED : SUM([Line Total]) }</code></pre><br />
+    A FIXED LOD with no dimensions ignores ordinary dimension filters (including the Year filter card, which is a dimension filter), exactly as a Power BI card with the slicer interaction set to None. Place it under the filter card with the caption <code>All years</code>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Executive Summary dashboard with five tiles across the top, the trend and YoY bars in the middle, the category bar, channel mix and map along the bottom, and the Year filter card top right.</em></p>
+<p>✅ <strong>Checkpoint A5 (Year filter = 2025):</strong> tiles read <strong>$11,815,659.61</strong>, <strong>$5,445,304.14</strong>, <strong>46.09%</strong>, <strong>25,485</strong>, <strong>45.7%</strong>; KPI All Years still reads <strong>$50,613,219.96</strong>; Category Bar shows Water Sports <strong>$4,634,831.55</strong>; Store Detail for Grand Rapids with the filter cleared shows <strong>$823,480.17</strong> and <strong>1,758</strong> orders. From REFERENCE_NUMBERS ("Revenue by year", "Gross Margin by year", "2025 revenue by category", "Meridian Grand Rapids (S025): orders"). If the FIXED tile also changes with the year, the Year filter was added to <strong>Context</strong> (right-click the pill → remove Add to Context); context filters are evaluated before FIXED LODs.</p>
+</blockquote>
+<p><strong>What did not translate.</strong> Write these three sentences on a Text object at the foot of the dashboard or in your notes; they feed Part C:<br />
+- The Power BI page's <strong>mobile layout</strong> maps to <strong>Dashboard → Device Layouts → Add Layout → Phone</strong>; the Power BI <strong>theme JSON</strong> has no workbook-level equivalent, so colours were set per sheet (or copied from the Module 3 design-system workbook).<br />
+- The hidden <strong>drill-through page</strong> became a visible dashboard tab reached by a <strong>Menu</strong> action; Tableau cannot hide a dashboard from viewers, only sheets.<br />
+- The <strong>Edit interactions → None</strong> card became a <strong>FIXED LOD</strong>, a calculation rather than a switch.</p>
+<h2 id="part-b-the-drill-into-set-behaviour-in-power-bi-30-min-dual-course-students-others-read">Part B: The Drill-into-set behaviour, in Power BI (≈30 min, dual-course students; others read)</h2>
+<p>Marcus's Level 2 Module 7 dashboard: click regions to add them to a set and see proportional brushing by category; click a KPI tile to swap the trend measure; toggle Map/Table; a Reset that could not reset the Year filter. Rebuild it with Power BI's idiom (a slicer over a disconnected table, a field parameter, bookmarks) and record what you could not reproduce.</p>
+<ol start="27">
+<li>Open <code>Meridian-L2-Capstone.pbix</code> (or <code>Meridian-L1-Capstone.pbix</code>) and <strong>File → Save as</strong> <code>Meridian-L3-M09-PartB.pbix</code>.</li>
+<li>
+<p><strong>The set.</strong> <strong>Modeling → New table</strong>:<br />
+    <pre class="highlight"><code class="language-dax">Region Selector = VALUES ( Stores[Region] )</code></pre><br />
+    Leave it <strong>unrelated</strong> in Model view (a disconnected table is the Power BI shape of a Tableau set that does not filter the view).</p>
+</li>
+<li>
+<p>Measures, in <code>_Measures</code>:<br />
+    <pre class="highlight"><code class="language-dax">Selected Revenue =
+CALCULATE (
+    [Total Revenue],
+    TREATAS ( VALUES ( 'Region Selector'[Region] ), Stores[Region] )
+)
+
+Selected Share = DIVIDE ( [Selected Revenue], [Total Revenue] )</code></pre><br />
+<code>TREATAS</code> applies the slicer's selection to <code>Stores[Region]</code> inside this measure only; <code>Total Revenue</code> is untouched because the table is disconnected. That is <code>SUM(IF [Selected Regions] THEN [Line Total] END)</code> next to <code>SUM([Line Total])</code>.</p>
+</li>
+<li>
+<p><strong>Visuals.</strong> A slicer on <code>'Region Selector'[Region]</code> (multi-select, Ctrl-click or turn off single select). A clustered bar: Y-axis <code>Products[Category]</code>, X-axis <code>Total Revenue</code> and <code>Selected Revenue</code>; data labels on <code>Selected Share</code> via a tooltip or a third bar. Sort by Total Revenue.</p>
+</li>
+<li><strong>The KPI swap.</strong> <strong>Modeling → New parameter → Fields</strong>: add <code>Total Revenue</code>, <code>Order Count</code>, <code>Margin %</code>; name it <strong>Trend Measure</strong>; tick <strong>Add slicer to this page</strong>. A line chart: X-axis <code>Dates[Year]</code>, Y-axis the <strong>Trend Measure</strong> field parameter. No CASE statement, no constant on Detail: the parameter is a table of field references.</li>
+<li><strong>Map/Table toggle.</strong> Place a map and a matrix in the same spot. <strong>View → Selection</strong> pane and <strong>View → Bookmarks</strong>. Hide the matrix, <strong>Add</strong> bookmark <code>Show Map</code> (Data unticked, Display ticked, Current page ticked); hide the map, show the matrix, add <code>Show Table</code>. Two <strong>Buttons → Blank</strong>, each <strong>Action → Bookmark</strong>.</li>
+<li><strong>Reset.</strong> Clear every slicer, show the map, <strong>Add</strong> bookmark <code>Reset view</code> (Data ticked, Current page unticked). A button with Action → Bookmark → Reset view. Change the Region slicer, the Trend Measure slicer and the Year slicer, then press Reset: everything returns, including the Year slicer, which Tableau Desktop could not do.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B:</strong> with <strong>Online</strong> and <strong>West</strong> selected in the Region slicer, the Water Sports bar shows Total Revenue <strong>$19,838,886.94</strong> and Selected Revenue <strong>$12,044,536.64</strong> (Selected Share <strong>60.7%</strong>); Camping <strong>$4,635,498.10</strong> (62.0%). With Trend Measure = Order Count, the 2025 point reads <strong>25,485</strong>. From Tableau Level 2 Module 7 Checkpoint A2 and REFERENCE_NUMBERS. If Total Revenue shrinks when you pick a region, <code>Region Selector</code> is related to Stores: delete the relationship.</p>
+</blockquote>
+<p><strong>Document what could not be reproduced</strong> (write it in <code>translation-cheatsheet.md</code> under a heading "Interactivity gaps"; the model answer lists these):<br />
+1. <strong>Click-a-bar-to-add-to-set.</strong> Tableau's set action lets a plain click on the Region Bar add to a persistent set used in calculations. Power BI cross-filtering is per-page, needs Ctrl for multi-select, and does not feed a measure; the disconnected slicer is the equivalent, but the gesture is a slicer click, not a bar click.<br />
+2. <strong>Parameter action from a mark.</strong> Clicking a KPI tile to change the trend measure has no Power BI equivalent; a visual cannot set a slicer or field parameter. Users click the field-parameter slicer instead.<br />
+3. <strong>Data-driven zone visibility.</strong> Tableau shows or hides a zone when a boolean field or parameter changes. Power BI visibility is a bookmark state the author captured; one bookmark per state, no data-driven condition (the Power BI roadmap has discussed conditional visibility; treat it as unavailable until you see it in your tenant).<br />
+4. <strong>Highlight limited to selected fields.</strong> Tableau's highlight action can target only <code>Category</code>; Power BI cross-highlight applies to whatever the visuals share and can only be switched off per visual pair with Edit interactions.<br />
+5. In the other direction: Power BI's <strong>Reset view</strong> bookmark resets the Year slicer, which Tableau's dashboard could not.</p>
+<h2 id="part-c-the-translation-cheat-sheet-25-min">Part C: The translation cheat sheet (≈25 min)</h2>
+<ol start="34">
+<li>Create <code>translation-cheatsheet.md</code> next to your workbook. Use a four-column table: <strong>Construct</strong>, <strong>Tableau</strong>, <strong>Power BI</strong>, <strong>Notes / gotchas</strong>. At least <strong>15 rows</strong>. Every Tableau entry is a formula or an exact UI path; every Power BI entry is DAX, M, or an exact UI path. Start from the eleven below (from the deck and Parts A–B) and add at least four of your own from Levels 1–3.</li>
+<li>Required rows (at minimum): row-level calc ↔ calculated column / SUMX; aggregate calc ↔ measure; <code>{FIXED [Customer ID]: MIN([Order Date])}</code> ↔ calculated column <code>CALCULATE ( MIN ( Sales[OrderDate] ) )</code>; <code>WINDOW_SUM(SUM([Line Total]), -11, 0)</code> ↔ <code>DATESINPERIOD</code> measure or <code>MOVINGAVERAGE</code> / <code>RUNNINGSUM</code> visual calc; context filter ↔ not needed; parameter action ↔ field parameter / slicer; <code>USERNAME()</code> data source filter ↔ RLS role with <code>USERPRINCIPALNAME()</code>; Prep flow ↔ dataflow Gen2; published data source ↔ shared semantic model; story ↔ bookmarks + navigator; dual axis ↔ line-and-clustered-column; LOD INCLUDE ↔ <code>AVERAGEX</code> over <code>VALUES</code>; <code>RANK_DENSE</code> ↔ <code>RANKX</code> (Dense).</li>
+<li>Add a short section <strong>Interactivity gaps</strong> (from Part B, or from reading it) and a section <strong>Vocabulary collisions</strong> (dashboard, filter, parameter, extract/import, workbook/report).</li>
+<li>Check every formula compiles in your head against the Level 2 labs: Tableau aggregate rules (no mixing aggregate and row-level) and DAX context rules (a measure in a calculated column needs CALCULATE).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> ≥15 rows; both the FIXED and the WINDOW_SUM rows carry a verifiable number: first-order-year cohort 2025 = <strong>1,892 customers</strong>; rolling 12 months to Oct 2026 = <strong>$13,068,366.99</strong>. Compare with <code>snippets/translation-cheatsheet.md</code> only after writing your own.</p>
+</blockquote>
+<h2 id="part-d-the-platform-recommendation-memo-20-min">Part D: The platform recommendation memo (≈20 min)</h2>
+<ol start="38">
+<li>Create <code>platform-recommendation.md</code>: one page, five headings: <strong>Context</strong>, <strong>Options</strong>, <strong>Criteria and scoring</strong>, <strong>Recommendation</strong>, <strong>Risks and reversibility</strong>.</li>
+<li><strong>State your assumptions</strong> explicitly in Context: Meridian's size (39 stores + WEB, 255 employees, an analytics team of about 6 Creators, roughly 60 regular viewers today: 39 store managers, 5 regional managers, executives and HQ), its Microsoft 365 estate (assume E3 or E5; say which), its Salesforce footprint (assume none for CRM unless you argue otherwise), and the existing Tableau investment (the Level 3 platform you have built: certified source, Prep flows, Pulse metrics, embedded page).</li>
+<li><strong>Options:</strong> (1) Tableau as the standard; (2) Power BI as the standard; (3) coexistence with a governed semantic layer (deck slide "Coexistence: one semantic layer, two front ends").</li>
+<li><strong>Criteria matrix:</strong> 6–8 criteria with weights summing to 100 (suggested: 3-year licence cost shape, fit with the existing estate, analyst productivity, viewer adoption, governance and lifecycle, AI roadmap fit, migration cost and risk, skills available). Score each option 1–5, multiply, total. No list prices: write "per vendor pricing page, checked <date>" and reason about shape.</li>
+<li><strong>Make a call.</strong> One option, one paragraph, with the two assumptions that drive it. Then one paragraph on when the opposite call would be right.</li>
+<li><strong>Risks:</strong> three, each with a mitigation. Finish with the reversibility clause from the deck's big idea.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> the memo fits on one page (≈450–600 words), names a single recommended option, states its assumptions, and the matrix totals are arithmetically consistent. Read <code>snippets/platform-recommendation.md</code> afterwards: it makes a specific call under stated assumptions and shows the opposite case.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save <code>Meridian-L3-M09.twbx</code> (File → Save; <strong>File → Export Packaged Workbook</strong> if your data source is file-based and not yet embedded). Keep <code>translation-cheatsheet.md</code> and <code>platform-recommendation.md</code> beside it; the capstone's architecture document cites both.</li>
+<li>What you built: the Power BI Executive summary page as a Tableau dashboard with a Menu-action drill-through and a FIXED-LOD "ignore the slicer" tile; (optionally) the Drill-into-set behaviour in Power BI with a disconnected slicer, TREATAS, a field parameter and bookmarks; a 15-construct cheat sheet with the interactivity gaps written down; a one-page recommendation with a weighted matrix.</li>
+<li>What's next: Module 10, the Level 3 capstone, opens <code>Meridian-L3-M09.twbx</code> and asks for a platform-strategy section in the architecture document; your memo is its first draft.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Phone layout.</strong> On Executive Summary, <strong>Dashboard → Device Layouts → Add Layout → Phone</strong>; keep the five tiles, Revenue Trend and Category Bar; remove the map (the Power BI reference omitted it on phone too). — <em>Answer:</em> the phone layout shows the same tile values; the Year filter card must be re-added to the phone layout explicitly because device layouts start from the default layout's objects and you can remove objects per device.</li>
+<li><strong>Rolling 12 months both ways.</strong> Tableau: on a monthly line, <code>WINDOW_SUM(SUM([Line Total]), -11, 0)</code>; Power BI: <code>Rolling 12M = CALCULATE ( [Total Revenue], DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH ) )</code>. — <em>Answer:</em> October 2026 reads <strong>$13,068,366.99</strong> in both; October 2025 reads <strong>$11,543,712.01</strong>. The Tableau version breaks if you filter the months off the view (keep them and hide, or use a FIXED-on-month scaffold); the DAX version does not.</li>
+<li><strong>Rank with ties.</strong> Tableau: <code>RANK_DENSE(SUM([Line Total]))</code> on a category table; Power BI: <code>Category Rank = RANKX ( ALL ( Products[Category] ), [Total Revenue], , DESC, Dense )</code>. — <em>Answer:</em> Water Sports 1 … Accessories 7 in both; Hiking (4,873,910.96) and Footwear (4,873,053.34) are ranks 5 and 6, not tied, so Dense and Skip agree here.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Online Share tile reads 100% or blank</td>
+<td><code>Channel</code> is on Filters, or the IF compares to <code>"WEB"</code></td>
+<td>Remove the filter from the tile; compare <code>[Channel] = "Online"</code></td>
+</tr>
+<tr>
+<td>YoY label shows a value for 2022 or wrong years</td>
+<td>Table calc computing across the wrong field</td>
+<td>Right-click the pill → <strong>Compute Using → Year of Order Date</strong></td>
+</tr>
+<tr>
+<td>Every Channel Mix bar is 100%</td>
+<td>Percent of Total computing Table (down)</td>
+<td><strong>Compute Using → Channel</strong></td>
+</tr>
+<tr>
+<td>Map shows 40 marks with a huge Denver bubble</td>
+<td>Channel filter missing; WEB plotted at head office</td>
+<td>Add <code>Channel</code> to Filters, keep Store</td>
+</tr>
+<tr>
+<td>Open Store Detail link missing from tooltip</td>
+<td>Action runs on Select or targets the current dashboard</td>
+<td>Set <strong>Run action on: Menu</strong>; target the <strong>Store Detail</strong> sheets</td>
+</tr>
+<tr>
+<td>KPI All Years changes with the Year filter</td>
+<td>Year filter is a context filter</td>
+<td>Remove <strong>Add to Context</strong>; FIXED LODs are evaluated after context filters</td>
+</tr>
+<tr>
+<td>(Part B) Total Revenue shrinks with the region slicer</td>
+<td><code>Region Selector</code> is related to Stores</td>
+<td>Delete the relationship; TREATAS does the linking</td>
+</tr>
+<tr>
+<td>(Part B) Reset bookmark does not clear the Year slicer</td>
+<td>Bookmark saved with <strong>Data</strong> unticked</td>
+<td>Update the bookmark with Data ticked</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (also in <code>snippets/lab-formulas.txt</code>):</p>
+<pre class="highlight"><code class="language-text">Margin %              = (SUM([Line Total]) - SUM([Line Cost])) / SUM([Line Total])
+Gross Margin          = SUM([Line Total]) - SUM([Line Cost])
+Online Share          = SUM(IF [Channel] = "Online" THEN [Line Total] END) / SUM([Line Total])
+YoY %                 = (ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1))
+                        / ABS(LOOKUP(ZN(SUM([Line Total])), -1))        -- compute using Year
+Percent of Total      = SUM([Line Total]) / TOTAL(SUM([Line Total]))     -- quick table calc; Channel Mix computes using Channel
+Revenue (All Years)   = { FIXED : SUM([Line Total]) }
+Rolling 12M (stretch) = WINDOW_SUM(SUM([Line Total]), -11, 0)
+Category Rank (stretch) = RANK_DENSE(SUM([Line Total]))</code></pre>
+<pre class="highlight"><code class="language-dax">Region Selector = VALUES ( Stores[Region] )
+
+Selected Revenue =
+CALCULATE ( [Total Revenue], TREATAS ( VALUES ( 'Region Selector'[Region] ), Stores[Region] ) )
+
+Selected Share = DIVIDE ( [Selected Revenue], [Total Revenue] )
+
+Online Share = DIVIDE ( CALCULATE ( [Total Revenue], Stores[Channel] = "Online" ), [Total Revenue] )
+
+YoY % =
+VAR PY = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+RETURN DIVIDE ( [Total Revenue] - PY, PY )
+
+Rolling 12M = CALCULATE ( [Total Revenue], DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH ) )
+
+Category Rank = RANKX ( ALL ( Products[Category] ), [Total Revenue], , DESC, Dense )</code></pre>
+<p>Actions and objects: <code>Open Store Detail</code> (Filter, Menu, Store Map → Store Detail sheets, Selected Fields Store Name → Store Name); Navigation <code>← Executive Summary</code>; Year filter card applied to All Using This Data Source. Part B: field parameter <code>Trend Measure</code> (Total Revenue, Order Count, Margin %); bookmarks <code>Show Map</code>, <code>Show Table</code> (Display only), <code>Reset view</code> (Data, all pages).</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>$50,613,219.96 · $23,292,778.06 · 46.02% · 108,695 · 43.2%</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>YoY 14.13% · 11.73% · 12.90% · −8.96%; 2025 = $11,815,659.61; peak Jul 2026 $1,667,118.48</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Water Sports 39.20%; Online 36.0% (2022) → 49.0% (2026), 45.7% in 2025</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>39 marks; Grand Rapids $823,480.17; Portland ME $242,526.19</td>
+</tr>
+<tr>
+<td>A5 (2025)</td>
+<td>$11,815,659.61 · $5,445,304.14 · 46.09% · 25,485 · 45.7%; All Years $50,613,219.96; Grand Rapids detail $823,480.17 / 1,758</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Water Sports selected $12,044,536.64 (60.7%); Camping $4,635,498.10 (62.0%); Orders 2025 = 25,485</td>
+</tr>
+<tr>
+<td>C</td>
+<td>≥15 rows; 1,892 customers (2025 cohort); $13,068,366.99 (rolling 12M, Oct 2026)</td>
+</tr>
+<tr>
+<td>D</td>
+<td>One page, one recommendation, assumptions stated, matrix totals consistent</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-08-statistics-advanced-analytics/index.html">← L3 · 08 Statistics and advanced analytics with TabPy</a><a class="pn next" href="../module-10-capstone/index.html">L3 · 10 Level 3 capstone — Meridian Enterprise Analytics →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

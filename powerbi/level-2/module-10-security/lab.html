@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Security · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li class="current"><a href="index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 10</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-10-security-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-10-security">Lab 10: Security</h1>
+<p><strong>Course:</strong> Power BI · Level 2 · Module 10<br />
+<strong>Time:</strong> 80–90 minutes (Parts A–D ≈ 55 min; Parts E–F ≈ 30 min)<br />
+<strong>Stakeholder request:</strong> Sam Kowalczyk, IT / Data Platform lead, asks: "Before this model goes to Dev → Test → Prod, lock it down: regional managers see their region, store managers see their store and their team, Dana and Marcus see everything, and nobody gets around it by exporting or by being a workspace member."<br />
+<strong>You will build:</strong> three RLS roles ("Region Manager" dynamic, "Store Manager" hierarchy, "Executive" unfiltered), a temporary static role for learning, an optional object-level security rule, and a published, tested model in the Dev workspace.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M09.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M10.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed:<ul>
+<li><code>shared-data/data/L2-analyst/security_region_access.csv</code> (7 rows: Email, Region)</li>
+<li><code>shared-data/data/L2-analyst/employees.csv</code> (already in your model from Module 01)</li>
+</ul>
+</li>
+<li>Formulas to copy from: <code>snippets/rls.dax</code></li>
+<li>Concepts from the lecture this lab exercises, in order (slide titles quoted): the security layers ("Six layers, top to bottom", "Workspace roles decide more than access", "What row-level security is, and is not"); roles, filter propagation and static vs dynamic ("Roles and filter expressions", "A filter on Stores travels to the many side", "Single direction vs both directions", "Static vs dynamic roles", "The security table pattern, with an All value"); hierarchy RLS and the direction problem ("Hierarchy RLS: a manager sees their subtree", "The direction problem", "Filter Stores directly from the subtree"); testing with View as ("Testing a role properly"); publishing, role membership and the Admin/Member bypass ("Assigning members in the service", "Warning: who RLS does NOT apply to"); role union and no-filter roles ("Roles and filter expressions") and what RLS does not protect ("What RLS does and does not protect"); OLS and column masking ("Object-level security vs row-level security", "Column masking with a measure: the poor man's OLS").</li>
+<li>Optional for Part E: Tabular Editor 2 (free, <code>tabulareditor.com</code>) installed so that it appears on Desktop's <strong>External tools</strong> ribbon tab.</li>
+<li>Required for Part F: a Fabric trial, Pro or PPU workspace called <strong>Meridian Dev</strong> (or any workspace where you are Admin). If you have none, read Part F and do the questions at its end.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>Open <code>Meridian-L2-M01.pbix</code> or later (anything with Employees, Returns and Targets). If you have only the Level 1 capstone file:</p>
+<ol>
+<li><strong>Home → Get data → Text/CSV</strong>, load <code>L2-analyst/employees.csv</code>, <code>returns.csv</code> and <code>targets_monthly.csv</code>.</li>
+<li>In <strong>Model view</strong>, relate <code>Employees[StoreID]</code> → <code>Stores[StoreID]</code> (many-to-one, single direction), <code>Returns[StoreID]</code> → <code>Stores[StoreID]</code>, <code>Targets[StoreID]</code> → <code>Stores[StoreID]</code>.</li>
+<li>On Employees add the calculated column from Module 01 (<strong>Table tools → New column</strong>):</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Path = PATH ( Employees[EmployeeID], Employees[ManagerID] )</code></pre>
+<ol start="4">
+<li>Confirm a card with <strong>Total Revenue</strong> = <code>$50,613,219.96</code>.</li>
+</ol>
+<hr />
+<h2 id="part-a-a-static-role-10-min">Part A: A static role (≈10 min)</h2>
+<p>A static role hard-codes the filter. It is the quickest way to learn how roles work and how filters propagate, and it is still the right tool when a fixed audience always sees a fixed slice (for example, an external auditor who only ever sees one region).</p>
+<ol>
+<li>Open <code>Meridian-L2-M09.pbix</code>. In <strong>Report view</strong>, create a new page named <strong>Security test</strong> with a card showing <strong>Total Revenue</strong>, a table of <code>Stores[Region]</code> and <strong>Total Revenue</strong>, and a table of <code>Employees[FullName]</code>, <code>Employees[Title]</code>, <code>Employees[StoreID]</code>. Keep this page; you will use it in every part.</li>
+<li><strong>Modeling → Manage roles</strong>. Click <strong>New</strong> (the button may read <strong>Create</strong> depending on your release) and name the role <code>West Only</code>.</li>
+<li>In the table list, select <strong>Stores</strong>. Switch to the DAX editor if the dialog opens in the filter-builder view (look for a <strong>Switch to DAX editor</strong> link or toggle) and enter:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">[Region] = "West"</code></pre>
+<ol start="4">
+<li>Click the <strong>check mark</strong> (validate) to confirm the expression is valid, then <strong>Save</strong>.</li>
+<li><strong>Modeling → View as</strong>. Tick <strong>West Only</strong> and click <strong>OK</strong>. A yellow banner appears at the top of the report: <em>Now viewing report as: West Only</em>.</li>
+<li>Look at the Security test page. The card should now show only West revenue, the Region table shows a single row, and the Employees table shows only West store staff (why Employees? Because Stores → Employees is one-to-many and the filter flows to the many side).</li>
+<li>Click <strong>Stop viewing</strong> on the banner.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the View as banner reading "Now viewing report as: West Only" above a card showing $9,223,765.26.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> While viewing as <strong>West Only</strong>, <strong>Total Revenue</strong> reads <strong>$9,223,765.26</strong> (REFERENCE_NUMBERS, Revenue by region → West) and the Region table shows only <em>West</em>. Without the role, the card is <strong>$50,613,219.96</strong>.</p>
+</blockquote>
+<h2 id="part-b-dynamic-rls-with-a-security-table-20-min">Part B: Dynamic RLS with a security table (≈20 min)</h2>
+<p>Static roles do not scale: five regions would mean five roles, and a change of manager means editing the model. A <strong>dynamic</strong> role has one filter expression that reads <em>who is signed in</em> (<code>USERPRINCIPALNAME()</code>) and looks up what they may see in a <strong>security table</strong>.</p>
+<h3 id="b1-load-the-security-table">B1. Load the security table</h3>
+<ol>
+<li><strong>Home → Get data → Text/CSV</strong>, choose <code>security_region_access.csv</code>, click <strong>Transform Data</strong>.</li>
+<li>In Power Query rename the query to <code>Security Region Access</code>. Check that <strong>Email</strong> and <strong>Region</strong> are both Text and that there are 7 rows. <strong>Home → Close &amp; Apply</strong>.</li>
+<li>In <strong>Model view</strong>, drag the new table off to the side. <strong>Do not create a relationship</strong> from it to Stores or to anything else.</li>
+</ol>
+<p>Why disconnected? A relationship from <code>Security Region Access[Region]</code> to <code>Stores[Region]</code> is not possible as one-to-many in the direction you need (the security table is the <em>many</em> side: Marcus and Dana both have <code>All</code>, and a manager could have several regions), so filtering Stores from it would need a many-to-many or a bidirectional relationship with "Apply security filter in both directions". That works, but it adds a bidirectional path to a model that Module 09 just cleaned up, and the <code>All</code> value has no matching store anyway. A disconnected table plus a DAX lookup inside the role filter is simpler, faster and keeps the model shape unchanged.</p>
+<ol start="4">
+<li>In <strong>Model view</strong>, select the <code>Security Region Access</code> table and set <strong>Is hidden</strong> on, so report builders never see it.</li>
+</ol>
+<h3 id="b2-create-the-dynamic-role">B2. Create the dynamic role</h3>
+<ol start="5">
+<li><strong>Modeling → Manage roles → New</strong>, name it <code>Region Manager</code>.</li>
+<li>Select the <strong>Stores</strong> table and in the DAX editor enter:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">VAR userRegions =
+    CALCULATETABLE (
+        VALUES ( 'Security Region Access'[Region] ),
+        'Security Region Access'[Email] = USERPRINCIPALNAME ()
+    )
+RETURN
+    IF ( "All" IN userRegions, TRUE (), Stores[Region] IN userRegions )</code></pre>
+<p>Read it line by line: <code>userRegions</code> is the set of Region values on rows whose Email equals the signed-in user. If that set contains <code>All</code>, every Stores row passes (<code>TRUE()</code>). Otherwise a Stores row passes only if its Region is in the set. A user who is not in the table gets an empty set, so <code>"All" IN userRegions</code> is FALSE and <code>Stores[Region] IN userRegions</code> is FALSE: they see <strong>nothing</strong>. That is the behaviour you want: security should fail closed.</p>
+<ol start="7">
+<li>Validate and <strong>Save</strong>.</li>
+</ol>
+<h3 id="b3-add-a-diagnostic-measure-temporary">B3. Add a diagnostic measure (temporary)</h3>
+<ol start="8">
+<li><strong>Home → New measure</strong> on any table:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">Who Am I = USERPRINCIPALNAME ()</code></pre>
+<ol start="9">
+<li>Put it in a card on the Security test page. Without View as it shows your own Windows sign-in or Power BI account.</li>
+</ol>
+<h3 id="b4-test-as-each-regional-manager">B4. Test as each regional manager</h3>
+<ol start="10">
+<li><strong>Modeling → View as</strong>. Tick <strong>Region Manager</strong> <em>and</em> tick <strong>Other user</strong>, then type the first email below. Click <strong>OK</strong>.</li>
+<li>Read the Total Revenue card and the Who Am I card. Click <strong>Stop viewing</strong> and repeat for each row.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Other user</th>
+<th>Expected Total Revenue</th>
+<th>Regions visible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catherine.king@meridianoutfitters.example</code></td>
+<td>$9,223,765.26</td>
+<td>West</td>
+</tr>
+<tr>
+<td><code>kari.anderson@meridianoutfitters.example</code></td>
+<td>$4,652,022.13</td>
+<td>Mountain</td>
+</tr>
+<tr>
+<td><code>stacie.ross@meridianoutfitters.example</code></td>
+<td>$6,130,369.16</td>
+<td>Central</td>
+</tr>
+<tr>
+<td><code>luis.brown@meridianoutfitters.example</code></td>
+<td>$8,720,854.58</td>
+<td>East</td>
+</tr>
+<tr>
+<td><code>benjamin.garcia@meridianoutfitters.example</code></td>
+<td>$21,886,208.83</td>
+<td>Online</td>
+</tr>
+<tr>
+<td><code>marcus.oyelaran@meridianoutfitters.example</code></td>
+<td>$50,613,219.96</td>
+<td>all five</td>
+</tr>
+<tr>
+<td><code>nobody@meridianoutfitters.example</code></td>
+<td>(blank)</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: View as dialog with "Other user" ticked and catherine.king@meridianoutfitters.example typed, Region Manager checked.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> Viewing as <strong>Region Manager</strong> / Other user <code>luis.brown@meridianoutfitters.example</code>, <strong>Total Revenue</strong> = <strong>$8,720,854.58</strong> and the Region table shows only <em>East</em>. As <code>marcus.oyelaran@…</code> the card returns to <strong>$50,613,219.96</strong>. As an unknown email every visual is blank.</p>
+</blockquote>
+<p>Now delete the <strong>West Only</strong> role (<strong>Manage roles → select it → Delete</strong>). It served its purpose; leaving test roles in a production model is a common audit finding.</p>
+<h2 id="part-c-hierarchy-rls-for-store-managers-20-min">Part C: Hierarchy RLS for store managers (≈20 min)</h2>
+<p>Marcus wants a store manager to see their own store, and a regional manager who happens to be assigned to the same role to see all stores under them. The Employees table has <code>ManagerID</code>, and Module 01 gave it a <code>Path</code> column such as <code>E0001|E0002|E0003|E0008</code> (CEO → VP → Regional Manager West → Heidi Lee, store manager of S001). A manager "sees" every employee whose Path contains the manager's own EmployeeID.</p>
+<h3 id="c1-filter-employees">C1. Filter Employees</h3>
+<ol>
+<li><strong>Modeling → Manage roles → New</strong>, name it <code>Store Manager</code>.</li>
+<li>Select <strong>Employees</strong> and enter:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">PATHCONTAINS (
+    Employees[Path],
+    LOOKUPVALUE ( Employees[EmployeeID], Employees[Email], USERPRINCIPALNAME () )
+)</code></pre>
+<ol start="3">
+<li>Validate, <strong>Save</strong>. <strong>Modeling → View as → Store Manager + Other user</strong> <code>heidi.lee@meridianoutfitters.example</code>.</li>
+<li>Look at the Employees table on the test page: 6 rows (Heidi and her five S001 staff). Now look at the <strong>Total Revenue</strong> card: it still shows <strong>$50,613,219.96</strong>. The Employees filter did not reach Stores or Sales.</li>
+</ol>
+<h3 id="c2-understand-the-direction-problem">C2. Understand the direction problem</h3>
+<p>The relationship is <code>Employees[StoreID]</code> (many) → <code>Stores[StoreID]</code> (one). Security filters, like all filters, flow from the one side to the many side. Filtering Employees therefore filters nothing upstream: Stores is untouched and so is Sales. You have two options:</p>
+<ul>
+<li><strong>Option 1: bidirectional security.</strong> In <strong>Model view</strong>, open the Employees → Stores relationship, set <strong>Cross filter direction</strong> to <strong>Both</strong> and tick <strong>Apply security filter in both directions</strong>. Now filtering Employees also filters Stores, and Stores filters Sales. It works, but it reintroduces a bidirectional relationship (Module 09 warned about ambiguity and performance), and it couples security to a relationship someone may later change.</li>
+<li><strong>Option 2: filter Stores directly.</strong> Keep the relationship single-direction and write a second filter, on Stores, that computes the set of StoreIDs in the manager's subtree. This is the approach we take.</li>
+</ul>
+<ol start="5">
+<li>Click <strong>Stop viewing</strong>.</li>
+</ol>
+<h3 id="c3-filter-stores-directly">C3. Filter Stores directly</h3>
+<ol start="6">
+<li><strong>Modeling → Manage roles</strong>, select <strong>Store Manager</strong>, now select the <strong>Stores</strong> table and enter:</li>
+</ol>
+<pre class="highlight"><code class="language-dax">VAR me =
+    LOOKUPVALUE ( Employees[EmployeeID], Employees[Email], USERPRINCIPALNAME () )
+RETURN
+    Stores[StoreID]
+        IN CALCULATETABLE (
+            VALUES ( Employees[StoreID] ),
+            FILTER ( ALL ( Employees ), PATHCONTAINS ( Employees[Path], me ) )
+        )</code></pre>
+<p><code>me</code> is the signed-in user's EmployeeID. <code>FILTER(ALL(Employees), PATHCONTAINS(...))</code> is the manager's subtree (<code>ALL</code> is needed because the role's own Employees filter would otherwise already be applied, which is harmless here but makes the intent explicit). <code>VALUES(Employees[StoreID])</code> collapses that subtree to its distinct stores, and the row passes if the Store's ID is in that set. Because Stores → Sales, Stores → Returns and Stores → Targets are all one-to-many, every fact is now filtered too.</p>
+<ol start="7">
+<li>Validate, <strong>Save</strong>. <strong>View as → Store Manager + Other user</strong> <code>heidi.lee@meridianoutfitters.example</code>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Security test page viewed as Heidi Lee: Total Revenue $772,687.47, Region table shows only West, Employees table shows 6 rows.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> As <code>heidi.lee@meridianoutfitters.example</code>, <strong>Total Revenue</strong> = <strong>$772,687.47</strong> (computed with pandas: SUM of <code>LineTotal</code> in <code>sales_all.csv</code> where <code>StoreID = "S001"</code>; 2,572 order lines, 1,641 orders) and the Employees table shows 6 rows. As <code>catherine.king@meridianoutfitters.example</code> (Regional Manager West, E0003) the same role gives <strong>$9,223,765.26</strong>, because her subtree contains the managers of all 12 West stores, which matches the West region figure exactly. As <code>marcus.oyelaran@…</code> the role gives <strong>$50,613,219.96</strong> (his subtree covers all 40 stores, including WEB).</p>
+</blockquote>
+<ol start="8">
+<li>Test the hardened variant from <code>snippets/rls.dax</code> (it wraps the expression in <code>IF(ISBLANK(me), FALSE(), ...)</code>) if you want unknown users to get an explicit empty result rather than relying on <code>PATHCONTAINS</code> with a blank item. Either way an unknown email sees no stores.</li>
+</ol>
+<h2 id="part-d-the-executive-role-5-min">Part D: The Executive role (≈5 min)</h2>
+<ol>
+<li><strong>Modeling → Manage roles → New</strong>, name it <code>Executive</code>. Do <strong>not</strong> add any table filter. <strong>Save</strong>.</li>
+<li><strong>View as → Executive</strong> (no other user needed): everything is visible.</li>
+<li>Now tick <strong>both</strong> <code>Region Manager</code> and <code>Executive</code>, Other user <code>luis.brown@meridianoutfitters.example</code>. Total Revenue is <strong>$50,613,219.96</strong>, not $8.7M.</li>
+</ol>
+<p>Why have a role with no filter at all? Two reasons.</p>
+<ul>
+<li><strong>Membership of several roles is a union (OR).</strong> Luis in Region Manager <em>and</em> Executive sees everything, because Executive contributes "all rows". So Executive is how you grant a Viewer unrestricted access explicitly, without touching the security table.</li>
+<li><strong>A Viewer who is in no role sees nothing.</strong> Once a model has at least one role, a read-only user who is not a member of any role gets an error ("you don't have permission to view this data") rather than the full model. Without an Executive role, the only way to give Dana full access would be to put her in the security table with <code>All</code> (which the Region Manager role already does) or to make her a workspace Member (which bypasses RLS but also lets her edit, which Sam does not want).</li>
+</ul>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> You have exactly three roles: <strong>Region Manager</strong>, <strong>Store Manager</strong>, <strong>Executive</strong>. Module 11 looks for these names.</p>
+</blockquote>
+<h2 id="part-e-hiding-a-column-with-object-level-security-15-min-optional-tooling">Part E: Hiding a column with object-level security (≈15 min, optional tooling)</h2>
+<p>RLS hides <em>rows</em>. Sam also wants regional managers not to see <code>Customers[Email]</code> at all. Hiding the column in Report view is cosmetic: a user with Build permission can un-hide it in Analyze in Excel. <strong>Object-level security (OLS)</strong> removes the table or column from the model for members of a role. Desktop cannot author OLS in the Manage roles dialog; you need <strong>Tabular Editor</strong> (or the TMDL view / a TMDL file in Module 11).</p>
+<p>If Tabular Editor 2 is installed:</p>
+<ol>
+<li><strong>External tools → Tabular Editor 2</strong>. It opens connected to the model in your open Desktop file.</li>
+<li>In the left tree expand <strong>Tables → Customers</strong> and select the <strong>Email</strong> column.</li>
+<li>In the properties pane find <strong>Object Level Security</strong>. It lists each role. Set <strong>Region Manager</strong> to <strong>None</strong> (leave Executive and Store Manager at <strong>Default</strong>).</li>
+<li><strong>File → Save</strong> (Ctrl+S). Tabular Editor writes the change back to Desktop.</li>
+<li>Back in Desktop, <strong>View as → Region Manager + Other user</strong> <code>catherine.king@meridianoutfitters.example</code>. In the <strong>Data</strong> pane, <code>Customers[Email]</code> is gone. Drop <code>Customers[Email]</code> into a table visual <em>before</em> starting View as and then view as the role: the visual shows an error, because the field no longer exists for that role. This is the OLS trade-off: visuals that reference a secured column break for restricted users, so report authors must design pages per audience.</li>
+<li><strong>Stop viewing</strong> and save.</li>
+</ol>
+<p>If Tabular Editor is not installed, create the "poor man's OLS" measure instead, which masks the value rather than removing the column:</p>
+<pre class="highlight"><code class="language-dax">Customer Email (masked) =
+VAR isExec =
+    "All"
+        IN CALCULATETABLE (
+            VALUES ( 'Security Region Access'[Region] ),
+            'Security Region Access'[Email] = USERPRINCIPALNAME ()
+        )
+VAR email =
+    SELECTEDVALUE ( Customers[Email] )
+RETURN
+    IF ( isExec, email, LEFT ( email, 2 ) &amp; "*****@" &amp; "masked" )</code></pre>
+<p>Put <code>Customers[CustomerID]</code> and the measure in a table; view as <code>catherine.king@…</code> and then <code>marcus.oyelaran@…</code>. Masking is not security: the raw column is still in the model and still exportable by anyone with Build permission. It is a UX convenience until OLS can be applied.</p>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> As Catherine King the Email field is either absent (OLS) or masked (<code>an*****@masked</code> style); as Marcus the full address shows.</p>
+</blockquote>
+<h2 id="part-f-publish-assign-members-test-in-the-service-15-min">Part F: Publish, assign members, test in the service (≈15 min)</h2>
+<ol>
+<li>Delete the <strong>Who Am I</strong> card and measure (or hide the measure). <strong>File → Save</strong> as <code>Meridian-L2-M10.pbix</code>.</li>
+<li><strong>Home → Publish</strong>, choose the <strong>Meridian Dev</strong> workspace.</li>
+<li>In the Power BI service open the workspace, hover the <strong>Meridian-L2-M10</strong> semantic model, click <strong>More options (…) → Security</strong>.</li>
+<li>
+<p>The three roles appear on the left. Select <strong>Region Manager</strong>. In the <strong>Members</strong> box type the email of a real test account in your tenant (the <code>@meridianoutfitters.example</code> addresses are fictional and will not resolve; use a colleague who is <em>not</em> a workspace member, or a test user) and click <strong>Add → Save</strong>.</p>
+<blockquote>
+<p>In a real deployment you add a Microsoft Entra <strong>security group</strong> per role, not individuals, and that account's email must also be in <code>Security Region Access</code>.</p>
+</blockquote>
+</li>
+<li>
+<p>Hover <strong>Region Manager → More options (…) → Test as role</strong>. The report opens with a banner <em>Now viewing as: Region Manager</em>. You will see the data filtered to <strong>your own</strong> email's rows in the security table, which is almost certainly none, so visuals are blank. That is correct behaviour and is itself a useful test (fail closed). Use the banner's role dropdown to switch to <strong>Executive</strong> and confirm everything appears.</p>
+</li>
+<li>Now open the report normally (not Test as role). You see <strong>everything</strong>. That is because you are a workspace <strong>Admin</strong>. RLS only applies to users with <strong>Viewer</strong> access or app consumers; <strong>Admin, Member and Contributor</strong> have edit permission on the semantic model and bypass every role. If a regional manager must be restricted, they must be a Viewer (or an app audience member), never a Member.</li>
+<li>Share the report with your test account as a <strong>Viewer</strong> (or publish an app) and ask them to open it: they should see only the rows of the regions mapped to their email, or nothing if they are not in the security table.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> The semantic model's Security page lists Region Manager (with at least one member), Store Manager and Executive. Test as role → Executive shows $50,613,219.96; Test as role → Region Manager with your own account shows blank visuals unless your email is in the security table.</p>
+</blockquote>
+<p>If you have no workspace: write down (a) which workspace role a regional manager must have, (b) where in the service role members are assigned, and (c) why "Test as role" with your own account probably shows nothing.</p>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L2-M10.pbix</code>.</li>
+<li>What you built: a disconnected security table and a dynamic <strong>Region Manager</strong> role that handles <code>All</code>; a hierarchy <strong>Store Manager</strong> role that filters Employees <em>and</em> Stores (so facts follow) without bidirectional relationships; an <strong>Executive</strong> role that grants full access explicitly; optionally OLS on <code>Customers[Email]</code>; a published model with role members and a service-side test.</li>
+<li>What's next: Module 11 saves this file as a PBIP, inspects the roles in TMDL and promotes the model through a deployment pipeline where security groups are assigned per stage.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Verify facts follow Stores.</strong> Add the Module 01 measures <code>Target Revenue</code>, <code>Return Count</code> and <code>Refund Amount</code>, and Module 06's <code>Units On Hand</code>, to the test page (create <code>Target Revenue = SUM(Targets[TargetRevenue])</code> and <code>Return Count = COUNTROWS(Returns)</code> only if you rejoined without them). View as <strong>Region Manager</strong> / <code>catherine.king@…</code>. — <em>Answer:</em> Target Revenue = <strong>$10,267,178.00</strong>, Return Count = <strong>2,356</strong> and Units On Hand = <strong>23,813</strong> (pandas: SUM of <code>TargetRevenue</code>, COUNT of returns and SUM of <code>UnitsOnHand</code> at 2026-10-31 for StoreIDs with Region = West). As <strong>Store Manager</strong> / <code>heidi.lee@…</code>: Target Revenue = <strong>$861,443.00</strong>, Return Count = <strong>191</strong>, Refund Amount = <strong>$40,917.62</strong>. All four facts relate to Stores one-to-many, so a Stores filter reaches them with no extra role filter. The capstone's RLS test matrix records exactly these per-region values.</li>
+<li><strong>Apply a sensitivity label.</strong> In Desktop, <strong>Home → Sensitivity</strong> (visible only when your tenant has Microsoft Purview Information Protection enabled for Power BI) and choose <strong>Confidential</strong> or your organisation's equivalent. Republish. — <em>Answer:</em> the label shows in the service next to the semantic model and is inherited by the report and by any Excel export; export files carry the label's protection (encryption, if the label is configured for it). If the menu is missing, the tenant setting <em>Allow users to apply sensitivity labels for content</em> is off or you lack a Purview licence; note this in your lab notes rather than skipping it silently.</li>
+<li><strong>Many-to-many in the security table.</strong> Add a row <code>kari.anderson@meridianoutfitters.example,Central</code> to a copy of the CSV and refresh. — <em>Answer:</em> View as Kari now gives <strong>$10,782,391.29</strong> (Mountain $4,652,022.13 + Central $6,130,369.16). The <code>IN userRegions</code> pattern already supports several rows per user; a <code>LOOKUPVALUE</code>-based filter would have errored here because LOOKUPVALUE requires a single result.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>View as shows everything for every email in Region Manager</td>
+<td>You typed the email in <strong>Other user</strong> but did not tick the <strong>Region Manager</strong> role, or the filter is on the wrong table</td>
+<td>Tick both; confirm the filter is on <strong>Stores</strong> in Manage roles</td>
+</tr>
+<tr>
+<td>Region Manager works in Desktop but every Viewer sees nothing in the service</td>
+<td>Their sign-in UPN differs from the Email column (case, alias, guest <code>#EXT#</code> format)</td>
+<td><code>USERPRINCIPALNAME()</code> compares exact strings; fix the security table to the real UPN, or compare with <code>LOWER()</code> on both sides</td>
+</tr>
+<tr>
+<td>Store Manager filters Employees but revenue is unfiltered</td>
+<td>Only the Employees filter exists; the relationship is many-to-one <em>into</em> Stores</td>
+<td>Add the Stores filter from Part C3 (or, less preferred, bidirectional + Apply security filter in both directions)</td>
+</tr>
+<tr>
+<td>Error "a table of multiple values was supplied where a single value was expected"</td>
+<td><code>LOOKUPVALUE</code> found duplicate emails in Employees, or you used LOOKUPVALUE for the region lookup with multiple rows</td>
+<td>Check for duplicate emails; use the <code>CALCULATETABLE ( VALUES ( ... ) )</code> + <code>IN</code> pattern</td>
+</tr>
+<tr>
+<td>In the service you see all data even in the restricted role</td>
+<td>Your account is Admin/Member/Contributor; RLS does not apply to you</td>
+<td>Use <strong>Test as role</strong>, or test with a Viewer account</td>
+</tr>
+<tr>
+<td>Tabular Editor saves but Desktop shows no change</td>
+<td>Desktop needs a moment to re-sync the model; the changes are metadata only</td>
+<td>Click <strong>Refresh</strong> on the Data pane or switch to Model view; confirm with View as</td>
+</tr>
+<tr>
+<td>"Test as role" shows blank visuals</td>
+<td>Your own email is not in <code>Security Region Access</code></td>
+<td>Expected (fail closed); switch the banner to Executive to confirm the model is fine</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-dax">-- Prerequisite (Module 01), calculated column on Employees
+Path = PATH ( Employees[EmployeeID], Employees[ManagerID] )
+
+-- Part A: role "West Only", table Stores (deleted at end of Part B)
+[Region] = "West"
+
+-- Part B: role "Region Manager", table Stores
+VAR userRegions =
+    CALCULATETABLE (
+        VALUES ( 'Security Region Access'[Region] ),
+        'Security Region Access'[Email] = USERPRINCIPALNAME ()
+    )
+RETURN
+    IF ( "All" IN userRegions, TRUE (), Stores[Region] IN userRegions )
+
+-- Part B: diagnostic measure (remove before publishing)
+Who Am I = USERPRINCIPALNAME ()
+
+-- Part C: role "Store Manager", table Employees
+PATHCONTAINS (
+    Employees[Path],
+    LOOKUPVALUE ( Employees[EmployeeID], Employees[Email], USERPRINCIPALNAME () )
+)
+
+-- Part C: role "Store Manager", table Stores
+VAR me =
+    LOOKUPVALUE ( Employees[EmployeeID], Employees[Email], USERPRINCIPALNAME () )
+RETURN
+    Stores[StoreID]
+        IN CALCULATETABLE (
+            VALUES ( Employees[StoreID] ),
+            FILTER ( ALL ( Employees ), PATHCONTAINS ( Employees[Path], me ) )
+        )
+
+-- Part D: role "Executive": no filters
+
+-- Part E (fallback): masking measure
+Customer Email (masked) =
+VAR isExec =
+    "All"
+        IN CALCULATETABLE (
+            VALUES ( 'Security Region Access'[Region] ),
+            'Security Region Access'[Email] = USERPRINCIPALNAME ()
+        )
+VAR email =
+    SELECTEDVALUE ( Customers[Email] )
+RETURN
+    IF ( isExec, email, LEFT ( email, 2 ) &amp; "*****@" &amp; "masked" )
+
+-- Stretch 1 (both exist from Module 01; shown for rejoiners)
+Target Revenue = SUM ( Targets[TargetRevenue] )
+Return Count = COUNTROWS ( Returns )</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A (West Only)</td>
+<td>$9,223,765.26</td>
+</tr>
+<tr>
+<td>B (Region Manager as luis.brown)</td>
+<td>$8,720,854.58; as marcus.oyelaran $50,613,219.96; unknown email blank</td>
+</tr>
+<tr>
+<td>B table</td>
+<td>West $9,223,765.26 · Mountain $4,652,022.13 · Central $6,130,369.16 · East $8,720,854.58 · Online $21,886,208.83</td>
+</tr>
+<tr>
+<td>C (Store Manager as heidi.lee)</td>
+<td>$772,687.47, 6 employees; as catherine.king $9,223,765.26; as marcus.oyelaran $50,613,219.96</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Three roles: Region Manager, Store Manager, Executive; Region Manager + Executive as luis.brown = $50,613,219.96</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Email absent (OLS) or masked for catherine.king; full for marcus.oyelaran</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Security page lists three roles; Test as role → Executive $50,613,219.96</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>West: Target $10,267,178.00, Returns 2,356, Units On Hand 23,813 · S001: Target $861,443.00, Returns 191, Refunds $40,917.62</td>
+</tr>
+<tr>
+<td>Stretch 3</td>
+<td>Kari with Mountain + Central = $10,782,391.29</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-09-performance/index.html">← L2 · 09 Performance tuning</a><a class="pn next" href="../module-11-deployment-lifecycle/index.html">L2 · 11 Deployment and lifecycle management →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

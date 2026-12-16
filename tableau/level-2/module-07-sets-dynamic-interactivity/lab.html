@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Sets, groups and dynamic interactivity · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li class="current"><a href="index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../module-10-performance/index.html">10 · Performance</a></li><li><a href="../module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 07</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-07-sets-dynamic-interactivity-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-07-the-drill-into-set-dashboard">Lab 07: The Drill-into-set dashboard</h1>
+<p><strong>Course:</strong> Tableau · Level 2 · Module 07<br />
+<strong>Time:</strong> 85–90 minutes (Parts A–F; Part F is independent and can be done first if the dashboard parts run long)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "I want to click two regions and see how they stack up against the whole company in every category, switch the trend between revenue, orders and margin by clicking the number, flip the map to a table when I need the figures, and get back to the starting view without reloading."<br />
+<strong>You will build:</strong> a dashboard named <strong>Drill-into-set</strong> driven by one set action, four parameter actions, two dynamic-zone-visibility booleans, a show/hide filter panel, a reset pattern, a legend highlight and a cross-dashboard filter action; plus a combined set of top products and high-return products for Tomás.<br />
+<strong>Start from:</strong> <code>Meridian-L2-M06.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L2-M07.twbx</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed only if rejoining: <code>shared-data/data/L1-core/sales_all.csv</code>, <code>products.csv</code>, <code>stores.csv</code>, <code>dates.csv</code>; <code>shared-data/data/L2-analyst/returns.csv</code>.</li>
+<li>Concepts from the lecture this lab exercises, in order: sets and sets in calculations (slides "Three ways to define who is in the set", "Using a set once it exists", "Sets inside calculations: a set is a boolean", "Group vs set: pick the right tool"), set actions and proportional brushing ("The Change Set Values dialog", "Pattern 1: proportional brushing", "Pattern 2: drill into set (asymmetric drill-down)", "Pattern 3: selected vs rest", demo "Brushing the Category bar from the Region bar"), parameter actions and the CASE swap ("Setting up a parameter action", "Swapping the measure with CASE", "The aggregation choice in the Change Parameter dialog"), dynamic zone visibility ("Dynamic zone visibility in five steps (2022.3+)", "Three requirements for a visibility field", "Dynamic zone visibility vs sheet swapping"), show/hide panel and reset patterns ("Collapsible panels and the show/hide button", "Reset patterns, honestly"), legend highlighting and navigation with context ("Legend highlighting and navigation with context"), filter cards vs actions and performance ("Dashboard filter cards vs actions", "Performance considerations for set and parameter actions"), combined sets ("Three ways to define who is in the set").</li>
+<li><strong>Level 1 pieces this lab reuses:</strong> the <strong>Store Map</strong> sheet (Level 1 Module 5) in Part C and the <strong>Products</strong> dashboard (Level 1 Module 9) in Part E. If you started Level 2 from <code>tableau/level-2/starter/</code>, you do not have them: build both from <em>Rejoining</em> steps 3–4 below (about five minutes) before Part C.</li>
+<li>Tableau Desktop 2025.x or Tableau Public. Everything in this lab works on Tableau Public. Dynamic zone visibility (Part C) needs <strong>2022.3 or newer</strong>; <em>Remove values from set</em> (Part D) needs 2020.2 or newer. Older versions: use the sheet-swapping fallback described in Part C.</li>
+<li>Snippets: every formula is in <code>snippets/interactivity.txt</code>.</li>
+<li>Keyboard note: in Tableau Desktop, Navigation buttons and Show/Hide buttons respond to <strong>Alt + click</strong> outside presentation mode (<strong>F7</strong>). Set, parameter, filter and highlight actions respond to a plain click.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>You need the Module 1 data model (Sales related to Products, Stores, Dates and Returns), the <code>Margin %</code> calc and the two Level 1 dashboards (<strong>Sales Overview</strong>, <strong>Products</strong>). Minimum rebuild, about 12 minutes:</p>
+<ol>
+<li><strong>Connect → Text file</strong> → <code>sales_all.csv</code>. In the logical layer drag in <code>products.csv</code> (relate <code>ProductID</code>), <code>stores.csv</code> (<code>StoreID</code>) and <code>dates.csv</code> (<code>OrderDate</code> = <code>Date</code>); then drop <code>returns.csv</code> onto <strong>Products</strong> (<code>ProductID</code>), and drag the Returns table onto Stores (<code>StoreID</code>) and Dates (<code>ReturnDate</code> = <code>Date</code>) so it is a second base table as in Module 1, not a child of Sales. Rename the fields with spaces (<code>Line Total</code>, <code>Line Cost</code>, <code>Order ID</code>, <code>Order Line ID</code>, <code>Return ID</code>, <code>Store Name</code>, <code>Product Name</code>). Create an extract.</li>
+<li>Calculated field <strong>Margin %</strong>: <code>(SUM([Line Total]) - SUM([Line Cost])) / SUM([Line Total])</code>.</li>
+<li>Sheet <strong>Store Map</strong>: double-click <code>Latitude</code> and <code>Longitude</code> (from stores), <code>Store Name</code> on Detail, <code>SUM(Line Total)</code> on Size. Sheet <strong>Trend by Year</strong>: <code>YEAR(Order Date)</code> on Columns, <code>SUM(Line Total)</code> on Rows (you will replace the measure in Part B).</li>
+<li>Dashboard <strong>Products</strong> (needed for Part E): a bar of <code>Product Name</code> by <code>SUM(Line Total)</code>, sorted descending, with <code>Region</code> on Detail, on a dashboard named exactly <strong>Products</strong>.</li>
+<li>Sanity check: a text sheet of <code>SUM(Line Total)</code> reads <strong>$50,613,219.96</strong> and <code>COUNT(Return ID)</code> reads <strong>12,937</strong>.</li>
+</ol>
+<hr />
+<h2 id="part-a-selected-regions-set-set-action-and-proportional-brushing-20-min">Part A: Selected Regions set, set action and proportional brushing (≈20 min)</h2>
+<h3 id="a1-the-set-and-the-brushing-calc">A1. The set and the brushing calc</h3>
+<ol>
+<li>Open <code>Meridian-L2-M06.twbx</code> and <strong>File → Save As</strong> <code>Meridian-L2-M07.twbx</code> straight away.</li>
+<li>In the Data pane, right-click <code>Region</code> (from Stores) → <strong>Create → Set…</strong>. On the <strong>General</strong> tab, tick <strong>West</strong> only. Name the set <strong>Selected Regions</strong>. <strong>OK</strong>. The set appears under <em>Sets</em> at the bottom of the Data pane.</li>
+<li>
+<p><strong>Analysis → Create Calculated Field</strong>. Name <strong>Selected Revenue</strong>:<br />
+    <pre class="highlight"><code class="language-text">SUM(IF [Selected Regions] THEN [Line Total] END)</code></pre><br />
+    A set used inside a calculation is TRUE for rows whose region is in the set and FALSE otherwise; rows outside the set return NULL, which SUM ignores.</p>
+</li>
+<li>
+<p>Create <strong>Selected Share</strong>:<br />
+    <pre class="highlight"><code class="language-text">SUM(IF [Selected Regions] THEN [Line Total] END) / SUM([Line Total])</code></pre><br />
+    Right-click it → <strong>Default Properties → Number Format → Percentage</strong>, 1 decimal.</p>
+</li>
+</ol>
+<h3 id="a2-the-region-bar-the-source">A2. The Region bar (the source)</h3>
+<ol start="5">
+<li>New worksheet, rename <strong>Region Bar</strong>. <code>Region</code> on Rows, <code>Line Total</code> on Columns. Sort descending (toolbar sort icon). Mark type Bar.</li>
+<li>Drag <code>Selected Regions</code> onto <strong>Color</strong>. The legend shows <strong>In</strong> and <strong>Out</strong>. Right-click <strong>In</strong> in the legend → <strong>Edit Alias…</strong> → <code>Selected</code>; alias <strong>Out</strong> → <code>Other</code>. Pick a strong colour for Selected and light grey for Other.</li>
+<li><strong>Worksheet → Show Title</strong> on; double-click the title and type <code>Click a region to add it to the comparison</code> on a second line in a smaller font.</li>
+</ol>
+<h3 id="a3-the-brushing-bar-the-target">A3. The brushing bar (the target)</h3>
+<ol start="8">
+<li>New worksheet, rename <strong>Category Brushing</strong>. <code>Category</code> on Rows. Drag <code>Line Total</code> onto Columns; then drag <strong>Selected Revenue</strong> onto the same axis (drop it on the axis until you see the two-column green icon) so Tableau creates <strong>Measure Values</strong> on Columns and <strong>Measure Names</strong> on Color. Sort Category descending by <code>SUM(Line Total)</code> (right-click the Category pill → <strong>Sort → Field: Line Total, Sum, Descending</strong>).</li>
+<li>On the Color legend set <code>SUM(Line Total)</code> to light grey and <code>Selected Revenue</code> to the same strong colour you used for <em>Selected</em>. The Marks card for Measure Values: mark type <strong>Bar</strong>; on the <strong>Size</strong> card, make the bars thin enough that both show (or leave them side by side; both are fine for reading the share).</li>
+<li>Drag <strong>Selected Share</strong> onto <strong>Label</strong>. Format it as a percentage if it is not already. Hide the title (<strong>Worksheet → Show Title</strong> off) and rename the Measure Names header aliases: right-click the legend items → <strong>Edit Alias…</strong>: <code>Total</code> and <code>Selected regions</code>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Category Brushing with seven grey bars and shorter coloured bars beside them, Water Sports at the top labelled 18.0%.</em></p>
+<p>✅ <strong>Checkpoint A1 (West only):</strong> on Category Brushing, Water Sports shows <code>SUM(Line Total)</code> <strong>$19,838,886.94</strong> and Selected Revenue <strong>$3,564,670.21</strong> (18.0%); Camping <strong>$7,476,682.82</strong> and <strong>$1,371,983.91</strong>. Method: Python, <code>sales_all</code> joined to <code>stores</code>, SUM(LineTotal) by Category where Region = West.</p>
+</blockquote>
+<h3 id="a4-the-dashboard-and-the-set-action">A4. The dashboard and the set action</h3>
+<ol start="11">
+<li><strong>New Dashboard</strong>, rename <strong>Drill-into-set</strong>. Size <strong>Fixed size</strong>, <strong>1400 × 900</strong>. (Level 2 dashboards are 1400 × 900, larger than Level 1's 1200 × 800: they carry more objects and are read on a laptop or large monitor rather than projected. Modules 10 and 12 use the same size.)</li>
+<li>Drag a <strong>Vertical</strong> container onto the canvas. Inside it: a <strong>Text</strong> object titled <code>Meridian: Drill-into-set</code> (bold, 20). Below it a <strong>Horizontal</strong> container; drop <strong>Region Bar</strong> on its left and <strong>Category Brushing</strong> on its right.</li>
+<li><strong>Dashboard → Actions… → Add Action → Change Set Values…</strong>. Name it <code>Add region to set</code>. Source Sheets: tick <strong>Region Bar</strong> only. Run action on: <strong>Select</strong>. Target Set: your data source, <strong>Selected Regions</strong>. <em>Running the action will:</em> <strong>Add values to set</strong>. <em>Clearing the selection will:</em> <strong>Keep set values</strong>. <strong>OK</strong> twice.</li>
+<li>Test: click the <strong>Online</strong> bar. Both Online and West turn to the Selected colour, and the Category Brushing bars grow. Click an empty area of Region Bar: nothing changes (that is <em>Keep set values</em>).</li>
+<li>Right-click <code>Selected Regions</code> in the Data pane → <strong>Show Set</strong>. A set control appears on the Region Bar worksheet; on the dashboard, use Region Bar's arrow → <strong>Sets → Selected Regions</strong> to add it as a floating card. Untick <strong>West</strong> in the card and watch the brushing bars shrink; tick it again. The control and the action edit the same set.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the dashboard with Online and West highlighted on the left bar and the brushing bar showing Water Sports at 60.7%.</em></p>
+<p>✅ <strong>Checkpoint A2 (set = {Online, West}):</strong> Selected Revenue by Category reads <strong>Water Sports $12,044,536.64 (60.7%)</strong>, <strong>Camping $4,635,498.10 (62.0%)</strong>, <strong>Climbing $3,459,674.82</strong>, <strong>Apparel $3,190,507.37</strong>, <strong>Footwear $3,031,561.18</strong>, <strong>Hiking $2,999,209.66</strong>, <strong>Accessories $1,748,986.32</strong>. Total selected = <strong>$31,109,974.09</strong>; the rest of Meridian = <strong>$19,503,245.87</strong> (the two sum to $50,613,219.96). Method: Python, SUM(LineTotal) by Category where Region IN (Online, West). If your overlay replaced West with Online instead of adding, the action says <em>Assign values to set</em>: edit it to <em>Add values to set</em>.</p>
+</blockquote>
+<h2 id="part-b-parameter-action-kpi-tiles-swap-the-trend-measure-15-min">Part B: Parameter action, KPI tiles swap the trend measure (≈15 min)</h2>
+<ol start="16">
+<li>Right-click in the Data pane → <strong>Create Parameter…</strong>. Name <strong>Selected KPI</strong>, Data type <strong>String</strong>, Allowable values <strong>List</strong>: <code>Revenue</code>, <code>Orders</code>, <code>Margin %</code>. Current value <strong>Revenue</strong>. <strong>OK</strong>.</li>
+<li>Create three constant calculated fields (one per tile): <strong>KPI Name (Revenue)</strong> = <code>"Revenue"</code>, <strong>KPI Name (Orders)</strong> = <code>"Orders"</code>, <strong>KPI Name (Margin)</strong> = <code>"Margin %"</code>.</li>
+<li>
+<p>Build three KPI tiles (the Level 1 pattern: no Rows or Columns, a measure on <strong>Text</strong>, fit <strong>Entire View</strong>, title hidden):</p>
+<ul>
+<li><strong>KPI Revenue</strong>: <code>Line Total</code> on Text (format <code>$#,##0,,"M"</code> → <strong>$50.6M</strong>); drag <strong>KPI Name (Revenue)</strong> onto <strong>Detail</strong>.</li>
+<li><strong>KPI Orders</strong>: <code>Order ID</code> on Text, <strong>Measure → Count (Distinct)</strong> (→ <strong>108,695</strong>); <strong>KPI Name (Orders)</strong> on Detail.</li>
+<li><strong>KPI Margin</strong>: <code>Margin %</code> on Text (percentage, 1 decimal → <strong>46.0%</strong>); <strong>KPI Name (Margin)</strong> on Detail.<br />
+If you have the Module 6 KPI tiles with ▲▼ indicators, duplicate those instead and just add the Detail field.</li>
+</ul>
+</li>
+<li>
+<p>Create <strong>Trend Measure</strong>:<br />
+    <pre class="highlight"><code class="language-text">CASE [Selected KPI]
+  WHEN "Revenue" THEN SUM([Line Total])
+  WHEN "Orders"  THEN COUNTD([Order ID])
+  ELSE [Margin %]
+END</code></pre></p>
+</li>
+<li>
+<p>New worksheet <strong>Trend by KPI</strong>: <code>Order Date</code> on Columns as <strong>Year</strong> (discrete), <strong>Trend Measure</strong> on Rows, mark type Line. Double-click the title and replace the text with <code>Trend:</code> then <strong>Insert → Parameters.Selected KPI</strong>. The title reads <strong>Trend: Revenue</strong>.</p>
+</li>
+<li>On the dashboard, add a <strong>Horizontal</strong> container between the title and the bar row; drop the three KPI tiles into it, <strong>Distribute Contents Evenly</strong>. Drop <strong>Trend by KPI</strong> below the bar row.</li>
+<li><strong>Dashboard → Actions… → Add Action → Change Parameter…</strong>. Name <code>Pick KPI: Revenue</code>. Source: <strong>KPI Revenue</strong>, run on <strong>Select</strong>. Target Parameter: <strong>Selected KPI</strong>. Source Field: <strong>KPI Name (Revenue)</strong>, Aggregation <strong>None</strong>. Clearing the selection will: <strong>Keep current value</strong>. <strong>OK</strong>. Repeat for the other two tiles with their own KPI Name field (three actions in total; each dialog can only send one field).</li>
+<li>Test: click <strong>KPI Orders</strong>. The line redraws and the title reads <strong>Trend: Orders</strong>. Click <strong>KPI Margin</strong>: <strong>Trend: Margin %</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B:</strong> with <em>Orders</em> selected, the 2025 point is <strong>25,485</strong> and 2026 is <strong>21,946</strong>; with <em>Revenue</em>, 2025 is <strong>$11,815,659.61</strong>; with <em>Margin %</em>, 2025 is <strong>46.09%</strong> and 2022 <strong>45.92%</strong> (hover the points). Values from REFERENCE_NUMBERS. If the Source Field dropdown only offers <code>Line Total</code>, the KPI Name field is not on that tile's Detail.</p>
+</blockquote>
+<h2 id="part-c-dynamic-zone-visibility-map-or-table-15-min">Part C: Dynamic zone visibility, map or table (≈15 min)</h2>
+<ol start="24">
+<li><strong>Create Parameter</strong> <strong>View Mode</strong>: String, List <code>Map</code>, <code>Table</code>, current value <strong>Map</strong>.</li>
+<li>
+<p>Two constant calcs: <strong>Tab Label Map</strong> = <code>"Map"</code> and <strong>Tab Label Table</strong> = <code>"Table"</code>. Two booleans:<br />
+    <pre class="highlight"><code class="language-text">Show Map   = [View Mode] = "Map"
+Show Table = [View Mode] = "Table"</code></pre></p>
+</li>
+<li>
+<p>Two tiny "tab" sheets: <strong>Tab Map</strong>: drag <strong>Tab Label Map</strong> onto <strong>Text</strong>, fit Entire View, title hidden, mark type Text, font 12 bold; give the worksheet a light background via <strong>Format → Shading</strong>. <strong>Tab Table</strong>: the same with <strong>Tab Label Table</strong>.</p>
+</li>
+<li>The two views to swap: you already have <strong>Store Map</strong> from Level 1 (if not, rebuild it per <em>Rejoining</em>). New worksheet <strong>Region Table</strong>: <code>Region</code> on Rows, <code>Category</code> on Columns, <code>Line Total</code> on Text, add row and column grand totals (<strong>Analysis → Totals</strong>).</li>
+<li>On the dashboard, add a <strong>Vertical</strong> container to the right of <strong>Trend by KPI</strong> (or below it; the page is tall, so let the dashboard scroll if needed). Inside it, top: a <strong>Horizontal</strong> container with <strong>Tab Map</strong> and <strong>Tab Table</strong> (fixed height about 36 px). Below that: a <strong>Vertical</strong> container holding <strong>Store Map</strong>, and another <strong>Vertical</strong> container holding <strong>Region Table</strong>.</li>
+<li>Select the container that holds <strong>Store Map</strong> (click the sheet, then its arrow → <strong>Select Container: Vertical</strong>). In the <strong>Layout</strong> tab tick <strong>Control visibility using value</strong> and choose <strong>Show Map</strong>. Select the container holding <strong>Region Table</strong> and choose <strong>Show Table</strong>. The table vanishes (View Mode is Map).</li>
+<li><strong>Add Action → Change Parameter</strong>: name <code>Tab: Map</code>, source <strong>Tab Map</strong>, run on <strong>Select</strong>, target <strong>View Mode</strong>, source field <strong>Tab Label Map</strong>, aggregation None, clearing <strong>Keep current value</strong>. Repeat as <code>Tab: Table</code> from <strong>Tab Table</strong> with <strong>Tab Label Table</strong>.</li>
+<li>Test: click <strong>Table</strong>. The map disappears and the table takes its place; click <strong>Map</strong> to swap back.</li>
+</ol>
+<p><em>Fallback for Tableau Server older than 2022.3 (sheet swapping):</em> put Store Map and Region Table in one vertical container with titles hidden and fit Entire View; on each sheet add a filter on a calc <code>[View Mode]</code> keeping only <code>Map</code> (map sheet) or <code>Table</code> (table sheet). The sheet with no rows collapses. The deck's compare slide lists why this is fragile.</p>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> Region Table's row totals read <strong>Online $21,886,208.83</strong>, <strong>West $9,223,765.26</strong>, <strong>East $8,720,854.58</strong>, <strong>Central $6,130,369.16</strong>, <strong>Mountain $4,652,022.13</strong>; grand total <strong>$50,613,219.96</strong>. If <strong>Show Map</strong> is missing from the visibility dropdown, it is not boolean or depends on the view: it must be exactly <code>[View Mode] = "Map"</code>.</p>
+</blockquote>
+<h2 id="part-d-collapsible-filter-panel-and-the-reset-pattern-12-min">Part D: Collapsible filter panel and the reset pattern (≈12 min)</h2>
+<ol start="32">
+<li>At the bottom of the Dashboard pane select <strong>Floating</strong>, drag a <strong>Vertical</strong> container onto the dashboard at about x = 1100, y = 60, w = 280, h = 320 (Layout tab). Give it a white background and a grey border.</li>
+<li>From the <strong>Trend by KPI</strong> arrow → <strong>Filters → Year of Order Date</strong>; drag the resulting card into the floating container. Also add the <strong>Selected Regions</strong> set control (from Part A) and the <strong>Selected KPI</strong> parameter control (Region Bar arrow → <strong>Parameters → Selected KPI</strong>) into the container.</li>
+<li>Select the floating container → arrow → <strong>Add Show/Hide Button</strong>. Arrow on the new button → <strong>Edit Button…</strong>: Button style <strong>Text Button</strong>, text <code>Filters</code> for both states; <strong>OK</strong>. Alt + click the button: the panel collapses. Leave it hidden.</li>
+<li><strong>Reset sheet:</strong> new worksheet <strong>Reset</strong>. Calc <strong>Reset Value</strong> = <code>"Revenue"</code>. Drag <strong>Reset Value</strong> onto <strong>Text</strong>; type the mark's text as <code>↺ Reset</code> (edit the Text label and keep the field inside, or set the font colour of the field white and add the word Reset). Fit Entire View, title hidden. Place it on the dashboard next to the Filters button (floating, about 90 × 36 px).</li>
+<li><strong>Add Action → Change Parameter</strong>: name <code>Reset KPI</code>, source <strong>Reset</strong>, run on <strong>Select</strong>, target <strong>Selected KPI</strong>, source field <strong>Reset Value</strong>, aggregation None. Test: click KPI Orders, then click Reset: the title returns to <strong>Trend: Revenue</strong>.</li>
+<li><strong>Set reset:</strong> edit the action <code>Add region to set</code> (Dashboard → Actions, select it, <strong>Edit…</strong>) and change <em>Clearing the selection will</em> to <strong>Remove all values from set</strong>. Test: click Online, then click a blank area of Region Bar (or press <strong>Esc</strong> while the bar is selected). Every region returns to <em>Other</em> and the brushing bars go to zero. Decide with the group which behaviour Marcus wants; <em>Keep set values</em> with a second action on <strong>Menu</strong> that uses <em>Remove values from set</em> is the alternative (add it as <code>Remove region (menu)</code> if you prefer that behaviour).</li>
+<li><strong>Document the limitation.</strong> Add a small <strong>Text</strong> object under the Reset button: <code>Reset returns the KPI to Revenue. Deselect the regions to clear the comparison. The Year filter is reset only by the Revert button on Tableau Cloud/Public.</code> This is true: Tableau has no bookmark-style reset, a parameter action resets only its parameter, a set action's clearing behaviour resets only its set, and no action can change a manual filter card. In Tableau Desktop there is no Revert at all.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> after clicking KPI Margin then Reset, Trend by KPI's title reads <strong>Trend: Revenue</strong> and the 2025 point is <strong>$11,815,659.61</strong>. After deselecting the regions, Category Brushing's Selected Revenue bars are empty and the Selected Share labels disappear (NULL ÷ total).</p>
+</blockquote>
+<h2 id="part-e-legend-highlighting-and-navigation-with-context-10-min">Part E: Legend highlighting and navigation with context (≈10 min)</h2>
+<ol start="39">
+<li>New worksheet <strong>Legend Category</strong>: <code>Category</code> on Rows and on <strong>Color</strong>, mark type Square, <code>SUM(Line Total)</code> on Detail, title hidden, fit Entire View, headers shown. Place it in the floating filter container or beside the brushing bar.</li>
+<li>Put <code>Category</code> on <strong>Detail</strong> of <strong>Trend by KPI</strong> and <strong>Store Map</strong> (highlighting only reaches sheets that have the field). The trend now has one line per category; if you prefer a single line, skip the trend and use the map only.</li>
+<li><strong>Add Action → Highlight</strong>. Name <code>Highlight category</code>. Source <strong>Legend Category</strong>, run on <strong>Select</strong>. Target sheets: <strong>Category Brushing</strong>, <strong>Store Map</strong>. Target Highlighting: <strong>Selected Fields → Category</strong>. <strong>OK</strong>. Click <strong>Water Sports</strong> in the legend sheet: its bar and the stores carrying it stay bright, everything else fades. Compare with the built-in highlighter icon on the Measure Names colour legend, which only affects sheets using that legend.</li>
+<li><strong>Navigation with context.</strong> <strong>Add Action → Filter</strong>. Name <code>Open Products for region</code>. Source <strong>Region Bar</strong>, run on <strong>Menu</strong>. Target Sheets: choose the <strong>Products</strong> dashboard from the dropdown and tick its sheets. Target Filters: <strong>Selected Fields</strong>, add <strong>Region → Region</strong>. Clearing the selection will: <strong>Show all values</strong>. <strong>OK</strong>.</li>
+<li>Click <strong>West</strong> on Region Bar; the tooltip shows a link <strong>Open Products for region</strong>. Click it: Tableau switches to the <strong>Products</strong> dashboard filtered to West. Add a <strong>Navigation</strong> object on Products back to <strong>Drill-into-set</strong> (<code>← Drill-into-set</code>, Text Button).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> on the Products dashboard after the menu action from <strong>West</strong>, the top product bar reads <strong>Expedition Paddle 330</strong> and the total revenue on that dashboard (if it has a KPI) is <strong>$9,223,765.26</strong>. Method: West revenue from REFERENCE_NUMBERS. If the action does not switch dashboards, the target sheets you ticked are on the current dashboard, not on Products.</p>
+</blockquote>
+<h2 id="part-f-combined-set-top-10-products-and-high-return-products-12-min">Part F: Combined set, Top 10 products and high-return products (≈12 min)</h2>
+<ol start="44">
+<li>Right-click <code>Product Name</code> → <strong>Create → Set…</strong>. <strong>Top</strong> tab → <strong>By field</strong>: <strong>Top 10</strong> by <code>Line Total</code>, <strong>Sum</strong>. Name <strong>Top 10 Products</strong>.</li>
+<li>
+<p>Right-click <code>Product Name</code> → <strong>Create → Set…</strong>. <strong>Condition</strong> tab → <strong>By formula</strong>:<br />
+    <pre class="highlight"><code class="language-text">COUNT([Return ID]) / COUNT([Order Line ID]) &gt; 0.05</code></pre><br />
+    Name <strong>High-Return Products</strong>. (<code>Return ID</code> comes from the Returns table, which Module 1 related to Products as a second base table; <code>Order Line ID</code> counts sales lines per product. Both aggregate at Product Name through the shared Products table.)</p>
+</li>
+<li>
+<p>Right-click <strong>Top 10 Products</strong> → <strong>Create Combined Set…</strong>. Second set <strong>High-Return Products</strong>; choose <strong>Shared members in both sets</strong>. Name <strong>Top 10 &amp; High Return</strong>.</p>
+</li>
+<li>New worksheet <strong>Set Check</strong>: <code>Product Name</code> on Rows, <code>Line Total</code> on Text, and create <strong>Product Return Rate</strong> = <code>COUNT([Return ID]) / COUNT([Order Line ID])</code> (percentage, 2 decimals) on Text too. Drag <strong>Top 10 Products</strong> onto Filters: ten rows, every one Water Sports gear, return rates between <strong>2.86%</strong> (Expedition Paddle 330) and <strong>4.71%</strong> (Storm Kayak 710).</li>
+<li>Replace the filter with <strong>High-Return Products</strong>: <strong>189</strong> products. Replace it with <strong>Top 10 &amp; High Return</strong>: <strong>no rows</strong>. The intersection is empty.</li>
+<li>Tell Tomás what that means: Meridian's ten best sellers are all Water Sports, the category with the lowest return rate after Climbing (3.83% of lines, REFERENCE_NUMBERS), so none crosses the 5% line. The high-return list is dominated by Apparel (53 products) and Footwear (48). Add <strong>Set Check</strong> as a hidden sheet or a second dashboard tab named <strong>Returns watchlist</strong> with the High-Return filter.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> Top 10 Products = <strong>10</strong> members with total revenue <strong>$6,881,731.20</strong>; High-Return Products = <strong>189</strong> of 343; Top 10 &amp; High Return = <strong>0</strong> members. Method: Python, revenue = SUM(LineTotal) by ProductID from <code>sales_all.csv</code>, return rate = count of <code>returns.csv</code> rows ÷ count of sales lines per product. If your High-Return count differs, check that Returns is <em>related</em> to Products as a second base table, as in Module 1 (a physical join into Sales would drop unreturned lines or risk duplicates).</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L2-M07.twbx</code>. Tableau Public: <strong>Server → Tableau Public → Save to Tableau Public As…</strong>; set actions, parameter actions, dynamic zone visibility and show/hide buttons all work on Public, and the Public toolbar has the <strong>Revert</strong> button that Desktop lacks.</li>
+<li>What you built: the <code>Selected Regions</code> set with an Add-to-set action and a proportional-brushing bar; three parameter actions that swap the trend measure via <code>Trend Measure</code>; a Map/Table toggle with <code>Show Map</code> and <code>Show Table</code> on dynamic zone visibility; a collapsible filter panel, a Reset sheet and a documented reset limitation; a legend highlight action and a Menu filter action that opens Products for the clicked region; the <code>Top 10 &amp; High Return</code> combined set (empty, and that is the finding).</li>
+<li>What's next: Module 8 opens this file and builds a new layered map, <strong>Store Catchment</strong>, from the stores GeoJSON with BUFFER and DISTANCE; your <strong>Store Map</strong> and its Map/Table toggle stay as they are.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Asymmetric drill-down.</strong> Create a set <code>Selected Categories</code> on <code>Category</code> (General tab, nothing ticked), a calc <code>Drill Subcategory = IF [Selected Categories] THEN [Subcategory] ELSE "" END</code>, and a sheet with <code>Category</code> then <code>Drill Subcategory</code> on Rows. Set action: Assign values to set, clearing Remove all values from set. — <em>Answer:</em> clicking Camping shows its 5 subcategories (35 total exist, 5 per category) while the other six categories show one blank row; deselecting collapses everything. Hide the blank header by right-clicking it → Hide.</li>
+<li><strong>Selected vs rest trend.</strong> Put <code>Selected Regions</code> on Color of a copy of <strong>Trend by KPI</strong> (parameter on Revenue) with aliases Selected / Rest of Meridian. — <em>Answer:</em> with {Online, West} in the set, the Selected line for 2025 is <strong>$7,379,124.92</strong> (Python: SUM(LineTotal) for 2025 where Region IN (Online, West)); the two lines sum to $11,815,659.61 in 2025.</li>
+<li><strong>Widen the watchlist.</strong> Change Top 10 Products to Top 50 and rebuild the combined set. — <em>Answer:</em> <strong>5</strong> products are in both: Granite Paddleboard 470 (5.32%), Lite Kayak 360 (5.29%), Ridge Sleeping Pad 870 (5.97%), Storm Lanterns &amp; Lighting 110 (5.13%), Granite Lanterns &amp; Lighting 970 (5.24%). With the threshold at 4% instead, the original Top 10 ∩ &gt;4% has <strong>5</strong> members.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Second region click replaces the first instead of adding</td>
+<td>Set action uses <em>Assign values to set</em></td>
+<td>Edit the action → <em>Add values to set</em></td>
+</tr>
+<tr>
+<td><code>Selected Regions</code> is greyed out in the Change Set Values dialog</td>
+<td><code>Region</code> is not on the source sheet</td>
+<td>Put <code>Region</code> on Rows, Color or Detail of Region Bar</td>
+</tr>
+<tr>
+<td>Source Field list in Change Parameter shows only <code>Line Total</code></td>
+<td>The constant KPI Name calc is not on the tile</td>
+<td>Drag <code>KPI Name (…)</code> onto <strong>Detail</strong> of that tile</td>
+</tr>
+<tr>
+<td><code>Show Map</code> does not appear under Control visibility using value</td>
+<td>Calc is not boolean, or depends on the view (e.g. uses SUM)</td>
+<td>Use exactly <code>[View Mode] = "Map"</code>; parameters and FIXED LODs qualify</td>
+</tr>
+<tr>
+<td>Trend Measure shows error "Cannot mix aggregate and non-aggregate"</td>
+<td>A CASE branch is not aggregated</td>
+<td>Every branch must be SUM, COUNTD or an aggregate calc such as <code>Margin %</code></td>
+</tr>
+<tr>
+<td>Show/Hide or Navigation button does nothing</td>
+<td>Desktop needs Alt + click outside presentation mode</td>
+<td>Hold <strong>Alt</strong>, or press <strong>F7</strong></td>
+</tr>
+<tr>
+<td>High-Return Products has far more or fewer than 189 members</td>
+<td>Returns joined into Sales in the physical layer (dropping or duplicating lines), or Returns not related to Products</td>
+<td>Relate Returns to Products, Stores, Customers and Dates as a second base table, as in Module 1</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (also in <code>snippets/interactivity.txt</code>):</p>
+<pre class="highlight"><code class="language-text">Selected Revenue      = SUM(IF [Selected Regions] THEN [Line Total] END)
+Selected Share        = SUM(IF [Selected Regions] THEN [Line Total] END) / SUM([Line Total])
+KPI Name (Revenue)    = "Revenue"
+KPI Name (Orders)     = "Orders"
+KPI Name (Margin)     = "Margin %"
+Margin %              = (SUM([Line Total]) - SUM([Line Cost])) / SUM([Line Total])
+Trend Measure         = CASE [Selected KPI]
+                          WHEN "Revenue" THEN SUM([Line Total])
+                          WHEN "Orders"  THEN COUNTD([Order ID])
+                          ELSE [Margin %]
+                        END
+Title (Trend by KPI)  = Trend: &lt;Parameters.Selected KPI&gt;
+Tab Label Map         = "Map"
+Tab Label Table       = "Table"
+Show Map              = [View Mode] = "Map"
+Show Table            = [View Mode] = "Table"
+Reset Value           = "Revenue"
+High-Return Products  (Condition, by formula) = COUNT([Return ID]) / COUNT([Order Line ID]) &gt; 0.05
+Product Return Rate   = COUNT([Return ID]) / COUNT([Order Line ID])
+Drill Subcategory     = IF [Selected Categories] THEN [Subcategory] ELSE "" END   (stretch)</code></pre>
+<p>Actions created: <code>Add region to set</code> (Change Set Values, Select, Add values, clearing Keep → changed to Remove all in Part D); <code>Pick KPI: Revenue / Orders / Margin %</code> (Change Parameter, Select, None); <code>Tab: Map</code>, <code>Tab: Table</code> (Change Parameter); <code>Reset KPI</code> (Change Parameter); <code>Highlight category</code> (Highlight, Selected Fields Category); <code>Open Products for region</code> (Filter, Menu, Region → Region, targets on the Products dashboard).</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 (West)</td>
+<td>Water Sports total $19,838,886.94, selected $3,564,670.21; Camping $7,476,682.82 / $1,371,983.91</td>
+</tr>
+<tr>
+<td>A2 (Online + West)</td>
+<td>Water Sports $12,044,536.64; Camping $4,635,498.10; Climbing $3,459,674.82; Apparel $3,190,507.37; Footwear $3,031,561.18; Hiking $2,999,209.66; Accessories $1,748,986.32; selected total $31,109,974.09; rest $19,503,245.87</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Orders 2025 = 25,485; Revenue 2025 = $11,815,659.61; Margin % 2025 = 46.09%</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Online $21,886,208.83; West $9,223,765.26; East $8,720,854.58; Central $6,130,369.16; Mountain $4,652,022.13</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Title back to <em>Trend: Revenue</em>; brushing bars empty after deselect</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Products dashboard filtered to West: $9,223,765.26</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Top 10 = 10 ($6,881,731.20); High-Return = 189; intersection = 0</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-06-advanced-charts/index.html">← L2 · 06 Advanced chart types</a><a class="pn next" href="../module-08-maps-spatial/index.html">L2 · 08 Maps and spatial analysis →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Formatting and visual best practices · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level" open><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../module-09-dashboards/index.html">09 · Dashboards</a></li><li class="current"><a href="index.html">10 · Formatting and visual best practices</a></li><li><a href="../module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 10</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-10-formatting-best-practices-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-10-formatting-and-visual-best-practices">Lab 10: Formatting and visual best practices</h1>
+<p><strong>Course:</strong> Tableau · Level 1 · Module 10<br />
+<strong>Time:</strong> 80–90 minutes (Parts A–G ≈ 55 min, Part H ≈ 30 min)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "The Sales Overview works, but Dana is going to see it next week. Make it look like it came from a professional team, make the numbers readable, and tell me what is wrong with the dashboard Finance sent me."<br />
+<strong>You will build:</strong> a Meridian workbook theme (fonts, line defaults, a custom color palette), readable number formats, a store trend inside the map tooltip, reference lines, an annotation, dynamic titles, and a clean rebuild of a deliberately bad dashboard.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M09.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M10.twbx</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>Meridian-L1-M09.twbx</code>; <code>shared-data/data/L1-core/sales_all.csv</code> (for the Python check in Part F); the snippets in <code>snippets/</code> (<code>Preferences.tps</code>, <code>calculations.txt</code>, <code>peak_month_2025.py</code>).</li>
+<li>Concepts from the lecture this lab exercises, in order: the formatting hierarchy and Format → Workbook (slides "Three levels, most specific wins", "The Format pane tabs", "Scopes inside the Format pane", "Demo: setting the Meridian workbook defaults"); custom number formats ("Custom number format codes", "Built-in number and date formats"); color types and <code>Preferences.tps</code> ("Three kinds of color encoding", "A custom palette: Preferences.tps", "Assigning and refining color"); Viz in Tooltip ("Editing tooltips and Viz in Tooltip"); reference lines ("The Analytics pane", "Where a reference line gets its value", "Demo: average line and store trend in a tooltip"); annotations ("Annotations: three kinds"); dynamic titles and the dashboard-title workaround ("Dynamic titles and captions"); design principles and anti-patterns ("Design principles that hold up", "Anti-patterns you will see this year", "Before and after: Marcus's Sales Overview"); accessibility ("Accessibility").</li>
+<li>Sheet and field names below are the ones Lab 9 used: sheets <strong>Revenue Trend</strong> (monthly line), <strong>Revenue by Category</strong> (bar), <strong>Store Map</strong> (symbol map), four KPI text sheets (<strong>KPI Revenue</strong>, <strong>KPI Margin %</strong>, <strong>KPI Orders</strong>, <strong>KPI AOV</strong>) and the dashboards <strong>Sales Overview</strong> and <strong>Products</strong>; fields carry the Lab 2 spaced names <strong>Order Date</strong>, <strong>Store Name</strong>, <strong>Line Total</strong>, <strong>Line Cost</strong> (Region and Category were never renamed). If you rejoin, use the same names; the tooltip filter in Part D depends on <strong>Store Name</strong> being spelled exactly so.</li>
+<li>Tableau Public users: everything in this lab works in Tableau Public (Desktop). <code>Preferences.tps</code> goes in the same <code>My Tableau Repository</code> folder. Save to your profile as "Meridian L1 M10" and hide it from your gallery.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau and connect to <strong>Text file</strong> → <code>shared-data/data/L1-core/sales_all.csv</code>. On the Data Source page drag <code>products.csv</code> and <code>stores.csv</code> onto the canvas and relate them on <strong>ProductID</strong> and <strong>StoreID</strong> (Lab 2).</li>
+<li>Rename the data source <strong>Meridian Sales</strong> and rename the fields as in the Module 2 rename table: <code>LineTotal</code> → <strong>Line Total</strong>, <code>LineCost</code> → <strong>Line Cost</strong>, <code>OrderDate</code> → <strong>Order Date</strong>, <code>OrderID</code> → <strong>Order ID</strong>, <code>StoreName</code> → <strong>Store Name</strong>, <code>StoreID</code> → <strong>Store ID</strong>.</li>
+<li>Create the Module 5 and 7 calculated fields: <code>Gross Margin</code> = <code>SUM([Line Total]) - SUM([Line Cost])</code>, <code>Margin %</code> = <code>[Gross Margin] / SUM([Line Total])</code> and <code>Average Order Value</code> = <code>SUM([Line Total]) / COUNTD([Order ID])</code>.</li>
+<li>Create a parameter <strong>Select Measure</strong> (String, list: Revenue, Units, Gross Margin) and a calculated field <code>Selected Measure</code> = <code>CASE [Select Measure] WHEN "Revenue" THEN SUM([Line Total]) WHEN "Units" THEN SUM([Quantity]) ELSE [Gross Margin] END</code> (Lab 6).</li>
+<li>Build the sheets: <strong>Revenue Trend</strong> (continuous <code>MONTH(Order Date)</code> on Columns, <code>SUM(Line Total)</code> on Rows, line), <strong>Revenue by Category</strong> (<code>Category</code> on Rows, <code>SUM(Line Total)</code> on Columns, sorted descending), <strong>Store Map</strong> (<code>Latitude</code> and <code>Longitude</code> from the Stores table with their geographic roles, <code>Longitude</code> on Columns, <code>Latitude</code> on Rows, <code>Store Name</code> on Detail, <code>SUM(Line Total)</code> on Size, <code>Channel</code> = Store on Filters), <strong>KPI Revenue</strong> (<code>SUM(Line Total)</code> on Text), <strong>KPI Margin %</strong> (<code>Margin %</code> on Text), <strong>KPI Orders</strong> (<code>COUNTD(Order ID)</code> on Text) and <strong>KPI AOV</strong> (<code>Average Order Value</code> on Text).</li>
+<li>Create a dashboard <strong>Sales Overview</strong>, fixed size 1200 × 800, with the KPI tiles across the top, the trend beneath, the category bar bottom-left and the map bottom-right. Add a <code>Region</code> filter card and apply it to all worksheets using this data source.</li>
+</ol>
+<p>You can now start Part A.</p>
+<hr />
+<h2 id="part-a-workbook-defaults-8-min">Part A: Workbook defaults (≈8 min)</h2>
+<p>Set the defaults once so every sheet, and every sheet you build later, agrees.</p>
+<ol>
+<li>Open <code>Meridian-L1-M09.twbx</code>. Go to any worksheet (not a dashboard) and choose <strong>Format → Workbook…</strong>. The Format Workbook pane replaces the Data pane on the left.</li>
+<li>Under <strong>Fonts</strong>, click <strong>All</strong> and set the font to <strong>Tableau Book</strong>, size <strong>10</strong>. Every text element on every sheet changes.</li>
+<li>Click <strong>Worksheet Titles</strong> and set <strong>Tableau Semibold</strong>, size <strong>12</strong>. Click <strong>Dashboard Titles</strong> and set <strong>Tableau Semibold</strong>, size <strong>16</strong>.</li>
+<li>Click <strong>Tooltips</strong> and confirm <strong>Tableau Book 10</strong> (it inherits from All; leave it).</li>
+<li>Under <strong>Lines</strong>, set <strong>Gridlines</strong> to <strong>Off</strong>. Set <strong>Zero Lines</strong> to a light grey solid line (choose the second-lightest grey in the color picker, solid, thinnest width). Leave <strong>Reference Lines</strong> at the default for now.</li>
+<li>Click through <strong>Revenue Trend</strong>, <strong>Revenue by Category</strong> and <strong>Store Map</strong>. Each one now has no gridlines and 10-point text.</li>
+<li>On <strong>Revenue Trend</strong>, prove the hierarchy: choose <strong>Format → Font</strong>, and under <strong>Sheet → Title</strong> set size <strong>14</strong>. Only this sheet's title grows. Then click <strong>Clear</strong> at the bottom of the Format pane to remove the override again (we want all sheets consistent).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Format Workbook pane with Fonts set to Tableau Book 10 and Gridlines Off, and three sheet tabs showing matching text sizes.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> Open <strong>KPI Revenue</strong>. The number still reads the unformatted grand total <strong>50,613,219.96</strong> (we fix the format in Part C), in 10-point Tableau Book, and the sheet has no gridlines. If a sheet still shows 9-point text, it carries a worksheet-level override: open <strong>Format → Font</strong> on that sheet and click <strong>Clear</strong>.</p>
+</blockquote>
+<h2 id="part-b-the-meridian-palette-10-min">Part B: The Meridian palette (≈10 min)</h2>
+<p>Tableau reads custom palettes from a small XML file named <code>Preferences.tps</code>.</p>
+<ol>
+<li>Close Tableau (it reads the file only on start-up). Save your workbook first.</li>
+<li>In a text editor, create a new file and paste the contents below (also in <code>snippets/Preferences.tps</code>):</li>
+</ol>
+<pre class="highlight"><code class="language-xml">&lt;?xml version='1.0'?&gt;
+&lt;workbook&gt;
+  &lt;preferences&gt;
+    &lt;color-palette name="Meridian" type="regular"&gt;
+      &lt;color&gt;#2C5F2D&lt;/color&gt;
+      &lt;color&gt;#97BC62&lt;/color&gt;
+      &lt;color&gt;#50808E&lt;/color&gt;
+      &lt;color&gt;#E8893E&lt;/color&gt;
+      &lt;color&gt;#D9C7A3&lt;/color&gt;
+      &lt;color&gt;#6D2E46&lt;/color&gt;
+      &lt;color&gt;#028090&lt;/color&gt;
+      &lt;color&gt;#36454F&lt;/color&gt;
+    &lt;/color-palette&gt;
+  &lt;/preferences&gt;
+&lt;/workbook&gt;</code></pre>
+<p>The eight colors are Meridian's brand set: forest <code>2C5F2D</code>, moss <code>97BC62</code>, slate <code>50808E</code>, amber <code>E8893E</code>, sand <code>D9C7A3</code>, berry <code>6D2E46</code>, teal <code>028090</code>, charcoal <code>36454F</code>. <code>type="regular"</code> makes it a categorical palette.</p>
+<ol start="3">
+<li>Save the file as <code>Preferences.tps</code> (not <code>.tps.txt</code>; in Notepad choose <em>All files</em> as the type) in your <strong>My Tableau Repository</strong> folder. On Windows this is <code>C:\Users\&lt;you&gt;\Documents\My Tableau Repository</code>; on macOS it is <code>~/Documents/My Tableau Repository</code>. If a <code>Preferences.tps</code> already exists there, add the <code>&lt;color-palette&gt;</code> block inside its <code>&lt;preferences&gt;</code> element instead of replacing the file.</li>
+<li>Optional check before restarting: from the repo root run <code>python3 -c "import xml.dom.minidom as m; m.parse('tableau/level-1/module-10-formatting-best-practices/snippets/Preferences.tps')"</code>. No output means the XML is valid. One stray character makes Tableau ignore the whole file silently.</li>
+<li>Reopen Tableau and your workbook. Go to <strong>Revenue by Category</strong>. If <code>Category</code> is not already on <strong>Color</strong>, drag it there.</li>
+<li>Click the <strong>Color</strong> card → <strong>Edit Colors…</strong>. In the <strong>Select Color Palette</strong> dropdown choose <strong>Meridian</strong> and click <strong>Assign Palette</strong>, then <strong>OK</strong>. The seven categories take the first seven colors in order of the legend sort.</li>
+<li>Make the assignment follow the field: in the Data pane, right-click <strong>Category</strong> → <strong>Default Properties → Color…</strong>. The same dialog opens; choose <strong>Meridian</strong>, <strong>Assign Palette</strong>, <strong>OK</strong>. Now every current and future sheet that colors by Category uses the same hues.</li>
+<li>Open <strong>Store Map</strong>. Drag <strong>Region</strong> (Stores table) to <strong>Color</strong> if it is not already there. Right-click <strong>Region</strong> in the Data pane → <strong>Default Properties → Color…</strong> → <strong>Meridian</strong> → <strong>Assign Palette</strong>. Five regions use the first five colors. On the Color card set <strong>Opacity</strong> to <strong>75%</strong> and <strong>Border</strong> to a thin white line so overlapping stores stay distinguishable.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Edit Colors dialog with "Meridian" selected and the seven categories mapped to forest, moss, slate, amber, sand, berry, teal.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> On <strong>Revenue by Category</strong> the longest bar, <strong>Water Sports</strong> (<strong>$19,838,886.94</strong>, 39.20% of revenue), is the first palette color, forest green <code>#2C5F2D</code>, and the same green appears for Water Sports on any other sheet you color by Category (check the <strong>Products</strong> dashboard). If <strong>Meridian</strong> is missing from the palette list, the file is in the wrong folder, has the wrong extension or has an XML error.</p>
+</blockquote>
+<h2 id="part-c-number-formats-8-min">Part C: Number formats (≈8 min)</h2>
+<ol>
+<li>In the Data pane right-click <strong>Line Total</strong> → <strong>Default Properties → Number Format…</strong>. Choose <strong>Custom</strong> and type:</li>
+</ol>
+<pre class="highlight"><code class="language-text">$0.0,,"M"</code></pre>
+<p>Click <strong>OK</strong>. <strong>KPI Revenue</strong> now reads <strong>$50.6M</strong> and the axis of <strong>Revenue by Category</strong> shows $5.0M, $10.0M, $15.0M, $20.0M.</p>
+<ol start="2">
+<li>Right-click <strong>Margin %</strong> → <strong>Default Properties → Number Format…</strong> → <strong>Custom</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">0.0%</code></pre>
+<p><strong>KPI Margin %</strong> reads <strong>46.0%</strong>.<br />
+3. On <strong>Revenue Trend</strong>, right-click the vertical axis → <strong>Edit Axis…</strong>. Under <strong>Axis Titles</strong>, set <strong>Title</strong> to <code>Revenue ($M)</code> and untick the automatic subtitle. Click <strong>OK</strong>. The axis inherits the <code>$0.0,,"M"</code> format from the field, so the ticks read $0.5M, $1.0M, $1.5M.<br />
+4. For the <strong>KPI Orders</strong> tile, right-click <strong>COUNTD(Order ID)</strong> on Text → <strong>Format…</strong> → <strong>Numbers → Number (Custom)</strong>, 0 decimals, display units <strong>None</strong>. It reads <strong>108,695</strong>. (A format set via the pill applies to this sheet only; that is fine for a count that is used nowhere else.)<br />
+5. Optional: on <strong>Store Map</strong>, add a second copy of <code>SUM(Line Total)</code> to <strong>Tooltip</strong> and give that pill the custom format below so WEB shows $21.9M and a physical store shows $823.5K:</p>
+<pre class="highlight"><code class="language-text">[&gt;=1000000]$0.0,,"M";$0.0,"K"</code></pre>
+<p>This conditional syntax is widely used but not prominently documented; if your version ignores the bracket, use <code>$#,##0,"K"</code> instead.</p>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> <strong>KPI Revenue</strong> reads <strong>$50.6M</strong>, <strong>KPI Margin %</strong> reads <strong>46.0%</strong>, and the <strong>Revenue Trend</strong> axis title reads <em>Revenue ($M)</em> with ticks in $M. Method: $50,613,219.96 ÷ 1,000,000 = 50.6; Margin % = ($50,613,219.96 − $27,320,441.90) ÷ $50,613,219.96 = 46.02% → 46.0%.</p>
+</blockquote>
+<h2 id="part-d-viz-in-tooltip-on-the-store-map-10-min">Part D: Viz in Tooltip on the Store Map (≈10 min)</h2>
+<p>Marcus wants to hover a store and see its monthly trend without leaving the map.</p>
+<ol>
+<li>Right-click the <strong>Revenue Trend</strong> tab → <strong>Duplicate</strong>. Rename the copy <strong>Store Monthly Trend</strong>.</li>
+<li>On <strong>Store Monthly Trend</strong>, if <strong>Category</strong> or any other field is on Color, remove it; keep a single line of <code>SUM(Line Total)</code> by continuous <code>MONTH(Order Date)</code>. Right-click the title → <strong>Hide Title</strong>. Right-click the vertical axis → <strong>Edit Axis…</strong>, clear the title text and click <strong>OK</strong>. Hide the month axis title the same way.</li>
+<li>Make it small: in the toolbar fit dropdown choose <strong>Entire View</strong>. The tooltip will size it by the <code>maxwidth</code>/<code>maxheight</code> attributes.</li>
+<li>Go to <strong>Store Map</strong>. On the Marks card click <strong>Tooltip</strong>. Place the cursor on a new line under the existing text and choose <strong>Insert → Sheets → Store Monthly Trend</strong>. Tableau inserts a tag like:</li>
+</ol>
+<pre class="highlight"><code class="language-text">&lt;Sheet name="Store Monthly Trend" maxwidth="300" maxheight="300" filter="&lt;All Fields&gt;"&gt;</code></pre>
+<ol start="5">
+<li>Edit the tag so it reads exactly:</li>
+</ol>
+<pre class="highlight"><code class="language-text">&lt;Sheet name="Store Monthly Trend" maxwidth="400" maxheight="300" filter="&lt;Store Name&gt;"&gt;</code></pre>
+<p><code>filter="&lt;Store Name&gt;"</code> tells Tableau to filter the inserted sheet to the store you hover and nothing else. Untick <strong>Include command buttons</strong> so the hover is a clean card. Click <strong>OK</strong>.</p>
+<ol start="6">
+<li>Hover <strong>Meridian Grand Rapids</strong> (Michigan, Central region). A 400-pixel-wide monthly line appears inside the tooltip. Notice the <strong>Store Monthly Trend</strong> tab now shows a small tooltip icon and the sheet is hidden from dashboards.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Store Map with a tooltip open over Grand Rapids showing the store name, $823.5K and a small monthly line chart.</em></p>
+<p>✅ <strong>Checkpoint D:</strong> Hovering <strong>Meridian Grand Rapids</strong> shows revenue <strong>$823,480.17</strong> (or <strong>$823.5K</strong> if you did step C5) and a line chart whose peaks are in the summer months. Hovering <strong>meridianoutfitters.com</strong> (WEB) shows <strong>$21,886,208.83</strong> and a line roughly twenty times taller. If the inserted chart shows the same line for every store, the filter is still <code>&lt;All Fields&gt;</code> and Store Name is not on the map's Marks card: put <strong>Store Name</strong> on <strong>Detail</strong>.</p>
+</blockquote>
+<h2 id="part-e-reference-lines-8-min">Part E: Reference lines (≈8 min)</h2>
+<ol>
+<li>Open <strong>Revenue by Category</strong>. Click the <strong>Analytics</strong> tab (next to <strong>Data</strong>). Drag <strong>Reference Line</strong> onto the view and drop it on <strong>Table</strong> in the pop-up.</li>
+<li>In the dialog: <strong>Scope</strong> Entire Table; <strong>Value</strong> <code>SUM(Line Total)</code>, aggregation <strong>Average</strong>; <strong>Label</strong> Value; <strong>Tooltip</strong> Automatic; <strong>Line</strong> a dashed grey. Click <strong>OK</strong>.</li>
+<li>Right-click the new line → <strong>Format…</strong>. Under <strong>Reference Line Label → Numbers</strong> choose <strong>Custom</strong> and type <code>$#,##0</code> so the label reads a whole-dollar figure rather than $7.2M.</li>
+<li>Now a target line on the trend. Open <strong>Revenue Trend</strong>. In the Data pane click the ▾ at the top right → <strong>Create Parameter…</strong>. Name <strong>Monthly Target</strong>, data type <strong>Float</strong>, current value <strong>1200000</strong>, display format Currency with 0 decimals, <strong>Allowable values</strong> Range, minimum <strong>500000</strong>, maximum <strong>2000000</strong>, step <strong>50000</strong>. Click <strong>OK</strong>.</li>
+<li>Right-click <strong>Monthly Target</strong> in the Data pane → <strong>Show Parameter</strong>.</li>
+<li>From the <strong>Analytics</strong> tab drag <strong>Reference Line</strong> onto the trend and drop on <strong>Table</strong>. <strong>Value</strong> → choose <strong>Monthly Target</strong> from the parameter section of the dropdown. <strong>Label</strong> Custom: <code>Target &lt;Value&gt;</code>. Line solid amber (<code>#E8893E</code> from the Meridian palette). Click <strong>OK</strong>.</li>
+<li>Move the parameter slider to <strong>1,500,000</strong>. The line moves; only four months clear it: July 2025 ($1.59M), December 2025 ($1.53M), June 2026 ($1.58M) and July 2026 ($1.67M).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> The average line on <strong>Revenue by Category</strong> is labelled <strong>$7,230,460</strong>. Method: total revenue ÷ 7 categories = $50,613,219.96 ÷ 7 = $7,230,459.99 (the dollars-only format rounds up). Only <strong>Water Sports</strong> ($19.8M) and <strong>Camping</strong> ($7.5M) are above the line. The target line on <strong>Revenue Trend</strong> sits at $1.2M and moves when you change <strong>Monthly Target</strong>.</p>
+</blockquote>
+<h2 id="part-f-annotate-the-peak-month-8-min">Part F: Annotate the peak month (≈8 min)</h2>
+<p>Find the peak month of 2025 yourself before trusting the chart.</p>
+<ol>
+<li>From the repo root run the script in <code>snippets/peak_month_2025.py</code> (or the one-liner below). Method: filter <code>sales_all.csv</code> to OrderDate in 2025, sum <strong>LineTotal</strong> by calendar month (the first seven characters of the ISO date), take the maximum.</li>
+</ol>
+<pre class="highlight"><code class="language-python">import csv
+from collections import defaultdict
+rev = defaultdict(float)
+for row in csv.DictReader(open("shared-data/data/L1-core/sales_all.csv")):
+    if row["OrderDate"].startswith("2025"):
+        rev[row["OrderDate"][:7]] += float(row["LineTotal"])
+peak = max(rev, key=rev.get)
+print(peak, round(rev[peak], 2))   # 2025-07 1590105.83</code></pre>
+<ol start="2">
+<li>The result is <strong>2025-07, $1,590,105.83</strong>: July 2025 is the peak month of 2025. (July 2026 at $1,667,118.48 is higher still, which is why the annotation names the year.) Cross-check against the monthly table in <code>REFERENCE_NUMBERS.md</code> (July 2025 = 1,590,105.83).</li>
+<li>On <strong>Revenue Trend</strong>, hover the July 2025 mark to confirm the tooltip shows $1.6M (format from Part C). Right-click that mark → <strong>Annotate → Mark</strong>.</li>
+<li>In the Edit Annotation box delete the default text and type <code>Peak month:</code> then <strong>Insert → MONTH(Order Date)</strong>, a space, and <strong>Insert → SUM(Line Total)</strong>. Click <strong>OK</strong>. The annotation reads <strong>Peak month: July 2025 $1.6M (the year in the label matters: July 2026 is higher)</strong> and will update if the data is refreshed.</li>
+<li>Right-click the annotation → <strong>Format…</strong> and give it a white box with a thin grey border so it reads over the line. Drag it up and to the left so it does not cover the December peak.</li>
+<li>Optional: right-click an empty spot over June–August → <strong>Annotate → Area</strong>, drag a box over the three summer months and type <code>Summer season</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> The annotation on <strong>Revenue Trend</strong> points at <strong>July 2025</strong> and shows <strong>$1.6M</strong>; your script printed <strong>2025-07 1590105.83</strong>. If the annotation shows a different month, you right-clicked a neighbouring mark: delete it and zoom in before right-clicking.</p>
+</blockquote>
+<h2 id="part-g-dynamic-titles-8-min">Part G: Dynamic titles (≈8 min)</h2>
+<ol>
+<li>On <strong>Revenue by Category</strong>, make sure the measure on Columns is <code>Selected Measure</code> (the CASE calculation from Lab 6 driven by the <strong>Select Measure</strong> parameter). If you rebuilt from scratch, swap <code>SUM(Line Total)</code> for <code>Selected Measure</code> now.</li>
+<li>Double-click the sheet title. Delete the text, choose <strong>Insert → Parameters.Select Measure</strong>, then type <code>by Category</code> after the inserted tag. The title source reads:</li>
+</ol>
+<pre class="highlight"><code class="language-text">&lt;Parameters.Select Measure&gt; by Category</code></pre>
+<p>Click <strong>OK</strong>. Show the parameter (right-click <strong>Select Measure</strong> → <strong>Show Parameter</strong>) and switch it to <strong>Units</strong>: the title changes to <em>Units by Category</em>.</p>
+<ol start="3">
+<li>Now the dashboard title. Open <strong>Sales Overview</strong>, double-click its title and look at the <strong>Insert</strong> menu: it offers parameters and the sheet name, but not the <strong>Region</strong> filter. A filter is a set of allowed values, not a single value, so a dashboard title cannot display it. We give it a worksheet whose only job is to be a title.</li>
+<li>Create a calculated field <strong>Region Title</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">IF MIN([Region]) = MAX([Region]) THEN MIN([Region]) ELSE "All Regions" END</code></pre>
+<p>When the Region filter leaves one region, MIN and MAX agree and the calculation returns its name; otherwise it returns "All Regions". (<code>ATTR([Region])</code> does the same but shows <code>*</code> for mixed values.)</p>
+<ol start="5">
+<li>New worksheet, name it <strong>Region Title</strong>. Drag <strong>Region Title</strong> onto <strong>Detail</strong> (it is an aggregate, so it does not change the level of detail of an empty view). Double-click the title and set it to:</li>
+</ol>
+<pre class="highlight"><code class="language-text">Sales Overview: &lt;AGG(Region Title)&gt;</code></pre>
+<p>Choose the dashboard-title font size (16, Tableau Semibold). Right-click the empty view → <strong>Format…</strong> and set the worksheet shading to none; hide any headers so only the title shows. Set the fit to <strong>Entire View</strong>.</p>
+<ol start="6">
+<li>On <strong>Sales Overview</strong>, remove the built-in dashboard title (<strong>Dashboard → Show Title</strong> untick) and drop the <strong>Region Title</strong> sheet into the top of the dashboard, height about 50 px.</li>
+<li>Click the <strong>Region</strong> filter card's ▾ → <strong>Apply to Worksheets → All Using This Data Source</strong> (it should already be set from Lab 9; this confirms <strong>Region Title</strong> is included).</li>
+<li>Add a <strong>Text</strong> object at the bottom of the dashboard with the caption <code>Data: Meridian sales 2022-01 to 2026-10. Revenue = sum of line totals after discount.</code> in 9-point grey. Finally add a caption to the trend sheet: on <strong>Revenue Trend</strong>, <strong>Worksheet → Show Caption</strong>, and set it to <code>Data through &lt;Data Update Time&gt;</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint G:</strong> With the Region filter set to <strong>West</strong> only, the top of <strong>Sales Overview</strong> reads <strong>Sales Overview: West</strong> and the KPI tile reads <strong>$9.2M</strong> (West revenue = $9,223,765.26). With all regions ticked it reads <strong>Sales Overview: All Regions</strong> and <strong>$50.6M</strong>. Switching <strong>Select Measure</strong> to <strong>Units</strong> retitles the bar chart <em>Units by Category</em>.</p>
+</blockquote>
+<h2 id="part-h-the-critique-30-min">Part H: The critique (≈30 min)</h2>
+<p>Lena's team sent Marcus a dashboard called <strong>Finance Sales View</strong>. You cannot open it, but here is an exact description. Read it, list at least six problems, then rebuild it properly.</p>
+<blockquote>
+<p><strong>Finance Sales View</strong>, size <strong>Automatic</strong>. Nine sheets tiled in a 3 × 3 grid with no padding. Top-left: a pie chart of revenue by <strong>Subcategory</strong> (35 slices, Tableau 20 palette repeated, legend of 35 entries down the right edge). Top-middle: a bar chart of revenue by Category, each bar a different color from Tableau 20, with no axis title and raw values like 19838886.94 on the labels. Top-right: a dual-axis chart with revenue bars (left axis, $0 to $12M) and a Margin % line (right axis, 45.9% to 46.1%, <strong>not synchronized</strong>), titled "Sheet 7"; the margin line appears to climb steeply with revenue. Middle row: a 3D-effect bar chart exported from Excel and added as an image; a text table of 40 stores in 8-point font; a map colored red for stores below $700K and green above, with no legend. Bottom row: a line of monthly revenue starting its axis at $300,000; a scatter of units vs margin with default titles "Sheet 8"; a KPI tile reading 0.4602 above the word "AGG(Margin %)". No dashboard title. Every sheet title is a default like "Sheet 5" or "Sheet 8".</p>
+</blockquote>
+<ol>
+<li>In a text object on a new dashboard called <strong>Critique</strong>, or in your notes, list <strong>at least six</strong> specific problems. For each, name the anti-pattern (from the lecture) and the fix. Compare with the model answer in the answer key when done.</li>
+<li>Rebuild it as a clean four-view dashboard named <strong>Finance Sales View (clean)</strong>:<ul>
+<li><strong>Dashboard → Size</strong> fixed <strong>1200 × 800</strong>.</li>
+<li>Top: a horizontal container with <strong>KPI Revenue</strong> ($50.6M), <strong>KPI Margin %</strong> (46.0%) and <strong>KPI Orders</strong> (108,695), each with the Measure Names header hidden (right-click header → untick <strong>Show Header</strong>) and a one-word title.</li>
+<li>Middle, full width: <strong>Revenue Trend</strong> with the target line and the July 2025 annotation, title <code>Revenue up 12.9% in 2025; summer peaks each year, July 2025 at $1.6M</code>.</li>
+<li>Bottom-left: <strong>Revenue by Category</strong> with the average line, Meridian palette, title from Part G.</li>
+<li>Bottom-right: a new sheet <strong>Margin % by Category</strong>: <code>Category</code> on Rows, <code>Margin %</code> on Columns, bars in one color (charcoal <code>#36454F</code>), axis fixed from <strong>0</strong> to <strong>60%</strong> (right-click axis → <strong>Edit Axis</strong> → Fixed), sorted by Margin % descending, title <code>Margin % by Category (company 46.0%)</code> with a constant reference line at the company margin: drag <strong>Reference Line</strong>, Value <strong>Constant</strong> <code>0.4602</code>, label Custom <code>Company 46.0%</code>.</li>
+<li>Replace the red/green map idea: color stores by <strong>Region</strong> (Meridian palette) and let the <strong>size</strong> of the mark carry revenue; if a status is needed, add the <strong>Above Target</strong> calculation <code>SUM([Line Total]) &gt;= [Monthly Target]</code> to <strong>Shape</strong> (tick/cross) as well as color.</li>
+<li>Outer padding 8 px on every object (Layout tab), consistent inner padding 4 px, no borders.</li>
+<li>Add alt text to each sheet object: object ▾ menu → <strong>Accessibility → Edit Alt Text</strong> (Tableau 2023.1 or later; if your version lacks it, write the description in a hidden text object instead).</li>
+</ul>
+</li>
+<li>Compare the two dashboards side by side and write one sentence in the <strong>Critique</strong> text object that states the single most important fix.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the clean Finance Sales View: three KPI tiles, a full-width trend with an amber target line and the July annotation, the category bar with its average line, and a charcoal Margin % bar with the 46.0% company line.</em></p>
+<p>✅ <strong>Checkpoint H:</strong> Your rebuilt dashboard has exactly <strong>4 views plus the KPI row</strong>, a fixed size of <strong>1200 × 800</strong>, no sheet named "Sheet N", every number formatted ($50.6M, 46.0%, 108,695), the <strong>Margin % by Category</strong> axis fixed 0–60% with a line at <strong>46.0%</strong>, and your critique lists <strong>≥ 6</strong> problems that match the anti-pattern list.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L1-M10.twbx</code> (<strong>File → Save As</strong>, type <em>Tableau Packaged Workbook</em>). Tableau Public: save to your profile as "Meridian L1 M10" and hide it.</li>
+<li>What you built: a workbook with consistent fonts, a Meridian brand palette that follows <strong>Category</strong> and <strong>Region</strong> onto every sheet, readable number formats, a map whose tooltip shows each store's monthly trend, an average line and a parameter-driven target line, an annotated record month, titles that respond to parameters and to the Region filter, and a clean rebuild of a bad dashboard with a written critique.</li>
+<li>What's next: Module 11 opens <code>Meridian-L1-M10.twbx</code>, turns Sales Overview and the clean Finance view into a five-point story about Meridian's growth, and publishes the workbook.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Diverging color done right.</strong> On a new sheet, put <code>YEAR(Order Date)</code> on Columns, <code>Category</code> on Rows and a quick table calculation <strong>Percent Difference</strong> (Compute Using Table (across)) of <code>SUM(Line Total)</code> on Color with the <strong>Orange-Blue Diverging</strong> palette; in <strong>Edit Colors → Advanced</strong> set <strong>Center</strong> to <strong>0</strong>. — <em>Answer:</em> every 2023–2025 cell is blue (positive growth); the 2026 column is orange because 2026 is Jan–Oct only (−8.96% overall). The center must be set explicitly, otherwise Tableau centers on the data's midpoint and positive growth looks negative.</li>
+<li><strong>Bullet graph with a distribution band.</strong> On <strong>Revenue by Category</strong> add a <strong>Distribution Band</strong> from the Analytics pane, <strong>Computation</strong> Percentages 60, 80 of <strong>Average</strong> of <code>SUM(Line Total)</code>. — <em>Answer:</em> bands at 60% and 80% of $7,230,459.99, i.e. <strong>$4,338,276</strong> and <strong>$5,784,368</strong>; Climbing ($5.57M), Apparel ($5.17M), Hiking and Footwear ($4.87M) fall between the bands; Accessories ($2.81M) is below both.</li>
+<li><strong>Logarithmic axis.</strong> Duplicate <strong>Store Map</strong> as a bar chart of revenue by <strong>Store Name</strong> sorted descending, then set the axis <strong>Scale</strong> to <strong>Logarithmic</strong>. — <em>Answer:</em> WEB ($21.9M) no longer dwarfs the 39 physical stores (between $242,526.19 for Portland and $823,480.17 for Grand Rapids), and the differences among stores become visible; add "log scale" to the axis title because readers assume linear.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Meridian</strong> is not in the palette list</td>
+<td>File saved as <code>Preferences.tps.txt</code>, in the wrong folder, or Tableau was not restarted; or an XML error</td>
+<td>Check the extension and folder (<code>My Tableau Repository</code>), validate with the Python one-liner, restart Tableau</td>
+</tr>
+<tr>
+<td>KPI shows <code>$50.6M</code> on one sheet but <code>50,613,219.96</code> on another</td>
+<td>Format was set on the pill (sheet level) rather than on the field</td>
+<td>Right-click <strong>Line Total</strong> in the Data pane → <strong>Default Properties → Number Format</strong></td>
+</tr>
+<tr>
+<td>Tooltip chart shows the same line for every store</td>
+<td>Filter attribute is <code>&lt;All Fields&gt;</code> and <strong>Store Name</strong> is not on the map's Marks card</td>
+<td>Edit the tag to <code>filter="&lt;Store Name&gt;"</code> and put <strong>Store Name</strong> on <strong>Detail</strong></td>
+</tr>
+<tr>
+<td>Average line reads <strong>$7.2M</strong> instead of $7,230,460</td>
+<td>Label inherits the field's <code>$0.0,,"M"</code> format</td>
+<td>Right-click the line → <strong>Format…</strong> → Reference Line Label → Numbers → Custom <code>$#,##0</code></td>
+</tr>
+<tr>
+<td>Region Title shows <code>*</code> or stays "All Regions" with one region selected</td>
+<td>You used <code>ATTR</code> (shows <code>*</code> when mixed) or the Region filter is not applied to the Region Title sheet</td>
+<td>Use the MIN = MAX calculation; set the filter to <strong>Apply to Worksheets → All Using This Data Source</strong></td>
+</tr>
+<tr>
+<td>Annotation disappears when you filter to another region</td>
+<td>Mark annotations belong to a mark; when the mark is filtered out, the annotation hides</td>
+<td>Expected behaviour; use a <strong>Point</strong> annotation if it must always show</td>
+</tr>
+<tr>
+<td>Parameter line does not move</td>
+<td>Reference line value is a <strong>Constant</strong>, not the parameter</td>
+<td>Right-click the line → <strong>Edit</strong> → Value → <strong>Monthly Target</strong></td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas, format codes and tags used in this lab, in order:</p>
+<pre class="highlight"><code class="language-text">-- Part B: snippets/Preferences.tps (categorical palette "Meridian")
+&lt;?xml version='1.0'?&gt;
+&lt;workbook&gt;
+  &lt;preferences&gt;
+    &lt;color-palette name="Meridian" type="regular"&gt;
+      &lt;color&gt;#2C5F2D&lt;/color&gt; &lt;color&gt;#97BC62&lt;/color&gt; &lt;color&gt;#50808E&lt;/color&gt;
+      &lt;color&gt;#E8893E&lt;/color&gt; &lt;color&gt;#D9C7A3&lt;/color&gt; &lt;color&gt;#6D2E46&lt;/color&gt;
+      &lt;color&gt;#028090&lt;/color&gt; &lt;color&gt;#36454F&lt;/color&gt;
+    &lt;/color-palette&gt;
+  &lt;/preferences&gt;
+&lt;/workbook&gt;
+
+-- Part C: number formats
+Line Total (Default Properties)      $0.0,,"M"
+Margin % (Default Properties)        0.0%
+Store tooltip (optional)             [&gt;=1000000]$0.0,,"M";$0.0,"K"
+Reference line label                 $#,##0
+
+-- Part D: tooltip tag
+&lt;Sheet name="Store Monthly Trend" maxwidth="400" maxheight="300" filter="&lt;Store Name&gt;"&gt;
+
+-- Part E: parameter
+Monthly Target: Float, current 1200000, range 500000–2000000 step 50000
+
+-- Part F: annotation text
+Peak month: &lt;MONTH(Order Date)&gt; &lt;SUM(Line Total)&gt;
+
+-- Part G
+Sheet title:   &lt;Parameters.Select Measure&gt; by Category
+Region Title = IF MIN([Region]) = MAX([Region]) THEN MIN([Region]) ELSE "All Regions" END
+Title sheet:   Sales Overview: &lt;AGG(Region Title)&gt;
+Caption:       Data through &lt;Data Update Time&gt;
+
+-- Part H
+Above Target = SUM([Line Total]) &gt;= [Monthly Target]
+Margin % by Category: axis Fixed 0–0.6; constant reference line 0.4602 labelled "Company 46.0%"</code></pre>
+<pre class="highlight"><code class="language-python"># Part F method (snippets/peak_month_2025.py)
+import csv
+from collections import defaultdict
+rev = defaultdict(float)
+for row in csv.DictReader(open("shared-data/data/L1-core/sales_all.csv")):
+    if row["OrderDate"].startswith("2025"):
+        rev[row["OrderDate"][:7]] += float(row["LineTotal"])
+peak = max(rev, key=rev.get)       # '2025-07', 1590105.83</code></pre>
+<p><strong>Part H model critique</strong> (any six of these earn full marks; the fix is in brackets):</p>
+<ol>
+<li><strong>Pie of 35</strong> subcategories with a 35-entry legend. Unreadable slivers. [Sorted bar of top subcategories, or Category bar with drill-down.]</li>
+<li><strong>Rainbow categories</strong>: every category bar a different Tableau 20 color while the label already names it. [One color, or the Meridian palette consistently and only when color is reused elsewhere.]</li>
+<li><strong>Unsynchronized dual axis</strong>: Margin % on a 45.9–46.1% axis next to revenue bars makes a 0.2-point wobble look like margin tracks revenue. [Synchronize if units match; here they don't, so two separate charts: revenue trend and Margin % by Category on a 0–60% axis.]</li>
+<li><strong>Truncated axis</strong> on the monthly revenue line starting at $300,000. [Include zero, or state in the title that the chart shows change.]</li>
+<li><strong>3D chart pasted as an image</strong>: bar tops cannot be read against the axis and the image does not filter. [Rebuild as a native 2D bar.]</li>
+<li><strong>Tiny fonts</strong>: a 40-row store table in 8-point text. [Move stores to their own dashboard or a Top N; body text 10 pt minimum.]</li>
+<li><strong>Red/green only</strong> map with no legend. [Meridian palette by Region with size for revenue; if status is needed, add a shape as a redundant cue and a legend.]</li>
+<li><strong>No number formats / no units</strong>: 19838886.94, 0.4602, "AGG(Margin %)". [$19.8M, 46.0%, header hidden, tile titled Margin %.]</li>
+<li><strong>Default titles</strong> "Sheet 5", "Sheet 7", no dashboard title. [Insight titles: "Revenue up 12.9% in 2025…".]</li>
+<li><strong>Automatic size</strong> and nine views with no padding: the Z-pattern is lost and the layout reflows on every screen. [Fixed 1200 × 800, four views, 8 px padding.]</li>
+<li><strong>Accessibility</strong>: 8-pt text, red/green, no alt text. [Contrast, 10–12 pt, alt text on each object.]</li>
+</ol>
+<p>The single most important fix: <strong>answer one question with four views at a fixed size</strong>; most of the other problems disappear when the nine sheets become four.</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>KPI Revenue shows 50,613,219.96 in Tableau Book 10, no gridlines</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Water Sports = $19,838,886.94 (39.20%), colored <code>#2C5F2D</code> on every sheet</td>
+</tr>
+<tr>
+<td>C</td>
+<td>$50.6M; 46.0%; trend axis titled Revenue ($M)</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Grand Rapids tooltip $823,480.17 ($823.5K) with monthly line; WEB $21,886,208.83</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Average line $7,230,460 (= $50,613,219.96 ÷ 7 = $7,230,459.99); target line at $1.2M, movable</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Peak month July 2025 = $1,590,105.83 (shown as $1.6M)</td>
+</tr>
+<tr>
+<td>G</td>
+<td>"Sales Overview: West" with $9.2M (West = $9,223,765.26); "All Regions" with $50.6M</td>
+</tr>
+<tr>
+<td>H</td>
+<td>4 views + KPI row, 1200 × 800, Margin % axis 0–60% with 46.0% line, ≥ 6 problems listed</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-09-dashboards/index.html">← L1 · 09 Dashboards</a><a class="pn next" href="../module-11-stories-publishing/index.html">L1 · 11 Stories, publishing and sharing →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

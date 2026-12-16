@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Dashboards · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level" open><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../module-08-table-calculations/index.html">08 · Table calculations</a></li><li class="current"><a href="index.html">09 · Dashboards</a></li><li><a href="../module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 09</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-09-dashboards-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-09-dashboards">Lab 09: Dashboards</h1>
+<p><strong>Course:</strong> Tableau · Level 1 · Module 09<br />
+<strong>Time:</strong> 80–90 minutes (Parts A–E; Part E is short and can be skipped if time is tight)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "Give me one screen with the headline numbers, the trend, the categories and the store map, where I can click a category or a region and have everything else follow, and a second page for Tomás's product views."<br />
+<strong>You will build:</strong> two linked, fixed-size dashboards, <strong>Sales Overview</strong> and <strong>Products</strong>, driven by filter, highlight and URL actions, with a phone layout.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M08.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M09.twbx</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>Meridian-L1-M08.twbx</code>. If you are rejoining, <code>shared-data/data/L1-core/sales_all.csv</code>, <code>products.csv</code> and <code>stores.csv</code>.</li>
+<li>Worksheets this lab uses (built in Modules 5, 6 and 8; exact names matter for the steps below): <strong>Revenue Trend</strong> (line, month), <strong>Revenue by Category</strong> (bar), <strong>Store Map</strong> (symbol map sized by revenue), <strong>Subcategory Treemap</strong>, <strong>Category × Year</strong> (highlight table), <strong>Top N Products</strong> (driven by the <strong>Top N</strong> parameter).</li>
+<li>Calculated fields: <code>Gross Margin</code> and <code>Margin %</code> (Module 5) and <code>Average Order Value</code> (Module 7). Field names are the Module 2 spaced names (<code>Line Total</code>, <code>Order ID</code>, <code>Store ID</code>).</li>
+<li>Concepts from the lecture this lab exercises: the KPI tile pattern (slides "KPI number formats: millions and whole dollars", "The KPI tile pattern"), fixed size and containers ("Dashboard size: fixed vs automatic (and range)", "Tiled vs floating", "Layout containers: the skeleton of every good dashboard", "The Layout tab: padding, borders, backgrounds", "Demo: the Sales Overview skeleton"), filter cards and legends ("Dashboard objects", "Filter cards and legends on a dashboard"), actions ("The six dashboard actions" through "Demo: three actions on Sales Overview"), titles, navigation, show/hide and device layouts ("Dashboard titles and dynamic sheet titles", "Device layouts: one dashboard, several screens", "Show/hide buttons and performance habits").</li>
+<li><strong>Tableau Public users:</strong> everything in this lab works in Tableau Public except the Download object (Part F stretch) and the Performance Recording mention; save to your profile as "Meridian L1 M09" and hide it from the gallery.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau and connect to <strong>Text file</strong> → <code>sales_all.csv</code>. On the Data Source page drag <code>products.csv</code> and <code>stores.csv</code> onto the canvas and relate them on <strong>ProductID</strong> and <strong>StoreID</strong>. Click <strong>Sheet 1</strong>.</li>
+<li>Rename the data source <strong>Meridian Sales</strong> and rename fields in the Data pane as in the Module 2 rename table: <code>Order ID</code>, <code>Order Date</code>, <code>Line Total</code>, <code>Line Cost</code>, <code>Store ID</code>, <code>Store Name</code>, <code>Product Name</code>. (Right-click a field → <strong>Rename</strong>.)</li>
+<li>
+<p>Create two calculated fields (<strong>Analysis → Create Calculated Field</strong>):<br />
+    <pre class="highlight"><code class="language-text">Gross Margin = SUM([Line Total]) - SUM([Line Cost])
+Margin % = [Gross Margin] / SUM([Line Total])</code></pre></p>
+</li>
+<li>
+<p>Build these worksheets (each takes 1–2 minutes):</p>
+<ul>
+<li><strong>Revenue Trend</strong>: <code>Order Date</code> (continuous, <strong>Month</strong>) on Columns, <code>SUM(Line Total)</code> on Rows. Line.</li>
+<li><strong>Revenue by Category</strong>: <code>Category</code> on Rows, <code>SUM(Line Total)</code> on Columns, sorted descending. Bar.</li>
+<li><strong>Store Map</strong>: give <code>Latitude</code> and <code>Longitude</code> (Stores table) the Latitude and Longitude geographic roles, put <code>Longitude</code> on Columns and <code>Latitude</code> on Rows, <code>Store Name</code> and <code>Region</code> on <strong>Detail</strong>, <code>SUM(Line Total)</code> on <strong>Size</strong>, <code>Region</code> on <strong>Color</strong>, and <code>Channel</code> on <strong>Filters</strong> = Store. WEB carries Denver head-office placeholder coordinates, so the filter is what keeps the online store off the map (Module 5, Part B3).</li>
+<li><strong>Subcategory Treemap</strong>: <code>Subcategory</code> on <strong>Label</strong> and <strong>Detail</strong>, <code>SUM(Line Total)</code> on <strong>Size</strong> and <strong>Color</strong>; mark type <strong>Square</strong>.</li>
+<li><strong>Category × Year</strong>: <code>YEAR(Order Date)</code> on Columns, <code>Category</code> on Rows, <code>SUM(Line Total)</code> on <strong>Color</strong> and <strong>Label</strong>; mark type <strong>Square</strong>.</li>
+<li><strong>Top N Products</strong>: create parameter <strong>Top N</strong> (Integer, current value 10, range 5–25). <code>Product Name</code> on Rows, <code>SUM(Line Total)</code> on Columns; drag <code>Product Name</code> to Filters → <strong>Top</strong> tab → <strong>By field</strong>, Top <strong>Top N</strong> by <code>SUM(Line Total)</code>. Right-click the parameter → <strong>Show Parameter</strong>.</li>
+</ul>
+</li>
+<li>You can now start Part A. Your dashboards will look slightly different from a classmate's who kept the Module 5 formatting; the checkpoint numbers are identical.</li>
+</ol>
+<hr />
+<h2 id="part-a-four-kpi-sheets-15-min">Part A: Four KPI sheets (≈15 min)</h2>
+<p>Tableau has no "card" visual. A KPI tile is a worksheet whose only mark is one text cell showing a grand total.</p>
+<ol>
+<li>Click the <strong>New Worksheet</strong> icon at the bottom of the window. Double-click the tab and rename it <strong>KPI Revenue</strong>.</li>
+<li>Drag <code>Line Total</code> from the Data pane onto <strong>Text</strong> on the Marks card. Leave Columns and Rows empty. The view shows a single number.</li>
+<li>
+<p>Right-click the <code>SUM(Line Total)</code> pill on the Marks card → <strong>Format…</strong>. In the Format pane, under <strong>Default → Numbers</strong>, choose <strong>Custom</strong> and type:<br />
+    <pre class="highlight"><code class="language-text">$#,##0,,"M"</code></pre><br />
+    The number now reads <strong>$50.6M</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Text</strong> on the Marks card, then the <strong>…</strong> button next to the text to open the label editor. Select the <code>&lt;SUM(Line Total)&gt;</code> token, set font size <strong>40</strong>, <strong>Bold</strong>, alignment <strong>Center</strong>. Click <strong>OK</strong>.</p>
+</li>
+<li>On the toolbar, change the fit dropdown (it reads <strong>Standard</strong>) to <strong>Entire View</strong>.</li>
+<li><strong>Worksheet → Show Title</strong>: untick it so the sheet shows only the number. (You will label the tiles on the dashboard.)</li>
+<li>Right-click the <strong>KPI Revenue</strong> tab → <strong>Duplicate</strong>. Rename the copy <strong>KPI Margin %</strong>. On the Marks card, drag <code>Margin %</code> onto the <code>SUM(Line Total)</code> pill on <strong>Text</strong> to replace it. Format it (right-click pill → <strong>Format…</strong> → Numbers → <strong>Percentage</strong>, 1 decimal place). It reads <strong>46.0%</strong>.</li>
+<li>Duplicate again → <strong>KPI Orders</strong>. Replace the Text pill with <code>Order ID</code>; right-click the new pill → <strong>Measure → Count (Distinct)</strong>. Format → Numbers → <strong>Number (Custom)</strong>, 0 decimals, thousands separator on. It reads <strong>108,695</strong>.</li>
+<li>Duplicate again → <strong>KPI AOV</strong>. Replace the Text pill with <strong>Average Order Value</strong>, the aggregate calculation from Module 7 (<code>SUM([Line Total]) / COUNTD([Order ID])</code>; if you rejoined and do not have it, create it now with <strong>Analysis → Create Calculated Field</strong> under that exact name). Format → Numbers → <strong>Currency (Custom)</strong>, 0 decimals. It reads <strong>$466</strong>.</li>
+<li>Check that all four sheets have <strong>Entire View</strong> fit and hidden titles.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: four worksheet tabs KPI Revenue, KPI Margin %, KPI Orders, KPI AOV; the active one shows a single large centred "$50.6M".</em></p>
+<p>✅ <strong>Checkpoint A:</strong> The four KPI sheets read <strong>$50.6M</strong>, <strong>46.0%</strong>, <strong>108,695</strong> and <strong>$466</strong>. Method: SUM(Line Total) = $50,613,219.96 formatted to millions; Margin % = 46.02% to one decimal; COUNTD(Order ID) = 108,695; Average Order Value = $465.64 to whole dollars. If Revenue shows $50,613,220 instead of $50.6M, the custom format was typed on the wrong pill or without both commas.</p>
+</blockquote>
+<h2 id="part-b-the-sales-overview-dashboard-25-min">Part B: The Sales Overview dashboard (≈25 min)</h2>
+<h3 id="b1-size-and-skeleton">B1. Size and skeleton</h3>
+<ol start="11">
+<li>Click the <strong>New Dashboard</strong> icon at the bottom of the window (grid with a plus). Double-click the tab and rename it <strong>Sales Overview</strong> (exact spelling; Module 10 depends on it).</li>
+<li>In the Dashboard pane on the left, under <strong>Size</strong>, open the dropdown and choose <strong>Fixed size</strong>. Set Width <strong>1200</strong> and Height <strong>800</strong>.</li>
+<li>Under <strong>Objects</strong>, drag <strong>Vertical</strong> onto the empty canvas. It becomes the outer container.</li>
+<li>Drag a <strong>Text</strong> object into the vertical container. In the editor type <strong>Meridian Sales Overview</strong>, size 20, bold, then <strong>OK</strong>. Hover the text object, open its <strong>Layout</strong> tab and set <strong>Height</strong> (under Position and Size, or by dragging the bottom edge) to about 60 px. (If the Layout tab shows the item is not inside the vertical container, drag it into the container in the <strong>Item hierarchy</strong>.)</li>
+<li>Drag a <strong>Horizontal</strong> container into the vertical container, below the title. A grey shadow shows the drop position; release when the shadow spans the full width under the title.</li>
+<li>From <strong>Sheets</strong>, drag <strong>KPI Revenue</strong> into the horizontal container. Drag <strong>KPI Margin %</strong> to its right (release when the shadow is the right half of the container), then <strong>KPI Orders</strong>, then <strong>KPI AOV</strong>.</li>
+<li>Select the horizontal container: click any KPI, then click the small down arrow on its border → <strong>Select Container: Horizontal</strong>. On the container's own down arrow choose <strong>Distribute Contents Evenly</strong>. The four tiles become equal widths.</li>
+<li>With the container still selected, open the <strong>Layout</strong> tab: set <strong>Outer Padding</strong> to 8 and <strong>Border</strong> to a thin light grey line. Drag the container's bottom edge so the KPI row is about 130 px tall.</li>
+<li>Drag <strong>Revenue Trend</strong> into the vertical container beneath the KPI row, full width.</li>
+<li>Drag another <strong>Horizontal</strong> container beneath Revenue Trend. Drop <strong>Revenue by Category</strong> into it, then <strong>Store Map</strong> to its right.</li>
+<li>Open the <strong>Layout</strong> tab and inspect the <strong>Item hierarchy</strong>. It should read: Tiled → Vertical → [Text, Horizontal (4 KPIs), Revenue Trend, Horizontal (Revenue by Category, Store Map)]. Fix any stray item by dragging it in the hierarchy.</li>
+</ol>
+<h3 id="b2-legends-and-the-region-filter-card">B2. Legends and the Region filter card</h3>
+<ol start="22">
+<li>The Store Map brought its <strong>Region</strong> colour legend and a <strong>SUM(Line Total)</strong> size legend, docked in a column on the right. Click the size legend's border and press the <strong>X</strong> to remove it (size is self-explanatory).</li>
+<li>Click the Region colour legend, open its down arrow and tick <strong>Floating</strong>. Drag it onto an empty part of the map (the Pacific, bottom-left). Resize it small.</li>
+<li>If Revenue by Category or the treemap added any other legend, remove or float it the same way.</li>
+<li>Add the Region filter card: hover <strong>Store Map</strong>, click its down arrow → <strong>Filters → Region</strong>. A filter card appears on the right.</li>
+<li>On the filter card's down arrow choose <strong>Single Value (Dropdown)</strong>. On the same arrow choose <strong>Apply to Worksheets → All Using This Data Source</strong> (this is what makes the KPIs respond; if it was already set in Module 6, Tableau shows it ticked).</li>
+<li>On the card's down arrow tick <strong>Floating</strong>. Drag it to the top-right corner, over the right end of the title row. In the <strong>Layout</strong> tab set <strong>x = 980, y = 8, w = 200, h = 50</strong> (adjust so it does not cover the KPI row).</li>
+<li>Set the dropdown to <strong>(All)</strong>. Rename the card if you like: down arrow → <strong>Edit Title</strong> → "Region".</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Sales Overview at 1200×800: title row with Region dropdown top-right, four equal KPI tiles, full-width trend line, bar chart bottom-left, map bottom-right with a small floating colour legend over the ocean.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> With the Region dropdown set to <strong>(All)</strong>, KPI Revenue reads <strong>$50.6M</strong>. Change it to <strong>Online</strong>: KPI Revenue reads <strong>$21.9M</strong> (Online = $21,886,208.83) and the map goes empty because the Store Map's Channel = Store filter (Module 5) already excludes WEB, the only Online store. Set it back to <strong>(All)</strong>. If the KPIs did not change, step 26 was not applied to all worksheets.</p>
+</blockquote>
+<h2 id="part-c-actions-20-min">Part C: Actions (≈20 min)</h2>
+<h3 id="c1-use-as-filter">C1. Use as Filter</h3>
+<ol start="29">
+<li>Hover <strong>Revenue by Category</strong> on the dashboard and click the small <strong>funnel</strong> icon on its border (tooltip: <em>Use as Filter</em>). It turns white/highlighted.</li>
+<li>Click the <strong>Water Sports</strong> bar. Revenue Trend, Store Map and all four KPIs now show only Water Sports. Click the bar again to clear.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C1:</strong> With <strong>Water Sports</strong> selected, KPI Revenue reads <strong>$19.8M</strong> (Water Sports all years = $19,838,886.94) and KPI Margin % stays around 46%. Click the bar again: KPI Revenue returns to $50.6M.</p>
+</blockquote>
+<h3 id="c2-highlight-action-on-region">C2. Highlight action on Region</h3>
+<ol start="31">
+<li><strong>Dashboard → Actions…</strong> → <strong>Add Action → Highlight…</strong>.</li>
+<li>Name: <strong>Highlight Region from map</strong>. Source Sheets: tick only <strong>Store Map</strong>. Run action on: <strong>Hover</strong>. Target Sheets: tick all other sheets. Target Highlighting: <strong>Selected Fields → Region</strong>. <strong>OK</strong>, <strong>OK</strong>.</li>
+<li>Hover a store in Colorado. Every mark that belongs to the Mountain region (other Mountain stores) lights up and the rest fade. If nothing happens on the bar chart, that is expected: Region is not in that view. If nothing happens anywhere, go to the <strong>Store Map</strong> worksheet and make sure <code>Region</code> is on <strong>Detail</strong> or <strong>Color</strong>.</li>
+</ol>
+<h3 id="c3-url-action-to-the-store-page">C3. URL action to the store page</h3>
+<ol start="34">
+<li><strong>Dashboard → Actions… → Add Action → Go to URL…</strong>.</li>
+<li>
+<p>Name: <strong>Open store page</strong>. Source Sheets: <strong>Store Map</strong> only. Run action on: <strong>Menu</strong>. URL Target: <strong>New Browser Tab</strong>. In the URL box type:<br />
+    <pre class="highlight"><code class="language-text">https://www.example.com/stores/&lt;Store ID&gt;</code></pre><br />
+    Use the small <strong>▸</strong> arrow to the right of the URL box to insert <code>Store ID</code> rather than typing it, so the field name matches exactly. Click <strong>Test Link</strong> (it opens example.com with the first store's ID), then <strong>OK</strong>, <strong>OK</strong>.</p>
+</li>
+<li>
+<p>Click a store on the map. At the bottom of the tooltip a link <strong>Open store page</strong> appears; click it to open <code>https://www.example.com/stores/S016</code> (or whichever store).</p>
+</li>
+</ol>
+<h3 id="c4-tidy-the-generated-filter-action">C4. Tidy the generated filter action</h3>
+<ol start="37">
+<li><strong>Dashboard → Actions…</strong>. You will see an action named something like <strong>Filter 1 (generated)</strong>: this is what <em>Use as Filter</em> created. Select it → <strong>Edit…</strong>.</li>
+<li>Rename it <strong>Category filters all</strong>. Confirm Run action on: <strong>Select</strong>. Under <strong>Clearing the selection will</strong>, choose <strong>Show all values</strong>. <strong>OK</strong>, <strong>OK</strong>.</li>
+<li>Click <strong>Camping</strong>, then click it again. All sheets return to their unfiltered state.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Actions dialog listing three actions: Category filters all (Filter), Highlight Region from map (Highlight), Open store page (URL).</em></p>
+<p>✅ <strong>Checkpoint C:</strong> Set the Region dropdown to <strong>Mountain</strong>. KPI Revenue reads <strong>$4.7M</strong>. To see the exact value, right-click the KPI Revenue tile → <strong>View Data…</strong>: the Summary tab shows Line Total <strong>4,652,022.13</strong> (Mountain all years = $4,652,022.13; View Data may omit the separators). Set the dropdown back to <strong>(All)</strong>.</p>
+</blockquote>
+<h2 id="part-d-the-products-dashboard-navigation-and-a-showhide-filter-panel-15-min">Part D: The Products dashboard, navigation and a show/hide filter panel (≈15 min)</h2>
+<ol start="40">
+<li><strong>New Dashboard</strong>; rename it <strong>Products</strong> (exact spelling). Size: <strong>Fixed size</strong>, 1200 × 800.</li>
+<li>Drag a <strong>Vertical</strong> container onto the canvas, then a <strong>Text</strong> object into it reading <strong>Meridian Products</strong> (size 20, bold).</li>
+<li>Drag a <strong>Horizontal</strong> container below the title. Drop <strong>Top N Products</strong> into it, then <strong>Subcategory Treemap</strong> to its right.</li>
+<li>Drag <strong>Category × Year</strong> below the horizontal container, full width.</li>
+<li>The <strong>Top N</strong> parameter control should appear on the right (it was shown in Module 6). If not: hover <strong>Top N Products</strong> → down arrow → <strong>Parameters → Top N</strong>. Leave it tiled on the right for now.</li>
+<li>Double-click the <strong>Top N Products</strong> sheet title on the dashboard. In the editor delete the text, type <strong>Top</strong>, press space, click <strong>Insert → Parameters.Top N</strong>, press space and type <strong>Products by Revenue</strong>. <strong>OK</strong>. Change the parameter: the title follows.</li>
+<li><strong>Navigation from Products to Sales Overview:</strong> drag a <strong>Navigation</strong> object from Objects into the title row (drop it to the right of the title text; it becomes a button). Click its down arrow → <strong>Edit Button…</strong>. Navigate to: <strong>Sales Overview</strong>. Button style: <strong>Text Button</strong>, title <strong>← Sales Overview</strong>. <strong>OK</strong>.</li>
+<li>Go to the <strong>Sales Overview</strong> dashboard and add a Navigation object the same way: Navigate to <strong>Products</strong>, title <strong>Products →</strong>. Place it in the title row to the left of the Region dropdown (use <strong>Floating</strong> and position x ≈ 780, y ≈ 8 if the tiled drop misbehaves).</li>
+<li><strong>Test the buttons:</strong> in Tableau Desktop a Navigation button only responds to <strong>Alt + click</strong> (or in <strong>Presentation mode</strong>, F7). Alt-click <strong>Products →</strong>, then Alt-click <strong>← Sales Overview</strong>.</li>
+<li><strong>Show/hide filter panel on Products:</strong> at the bottom of the Dashboard pane select <strong>Floating</strong>, then drag a <strong>Vertical</strong> container onto the Products dashboard. Place it at x = 900, y = 70, w = 280, h = 300 (Layout tab). In the Layout tab give it a white <strong>Background</strong> and a grey <strong>Border</strong>.</li>
+<li>Drag the <strong>Top N</strong> parameter control into this floating container. Add a Category filter card: hover <strong>Top N Products</strong> → down arrow → <strong>Filters → Category</strong>, then drag that card into the floating container too. Set it to <strong>Multiple Values (List)</strong> and <strong>Apply to Worksheets → Selected Worksheets</strong> → tick the three Products sheets.</li>
+<li>Select the floating container (down arrow → <strong>Select Container</strong>), then on the container's down arrow choose <strong>Add Show/Hide Button</strong>. A small button appears. Click the button's down arrow → <strong>Edit Button…</strong> and set Button Style <strong>Text Button</strong>, text <strong>Filters</strong> for both the shown and hidden states. <strong>OK</strong>.</li>
+<li>Alt-click the Filters button: the panel disappears; Alt-click again: it returns.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Products dashboard with the title, a "← Sales Overview" button, Top N Products and treemap side by side, highlight table below, and a floating filter panel with a Filters toggle button.</em></p>
+<p>✅ <strong>Checkpoint D:</strong> Set <strong>Top N</strong> to 10 and Category to <strong>(All)</strong>. The first bar in Top N Products is <strong>Expedition Paddle 330</strong> ($803,626.14) and the title reads <strong>Top 10 Products by Revenue</strong>. Both dashboards exist as tabs named exactly <strong>Sales Overview</strong> and <strong>Products</strong>.</p>
+</blockquote>
+<h2 id="part-e-phone-layout-8-min">Part E: Phone layout (≈8 min)</h2>
+<ol start="53">
+<li>On <strong>Sales Overview</strong>, click <strong>Device Preview</strong> at the top of the Dashboard pane. A device frame appears above the canvas.</li>
+<li>In the Device type dropdown choose <strong>Phone</strong>, then click <strong>Add Phone Layout</strong>. Tableau generates a one-column layout.</li>
+<li>In the Dashboard pane, the layout now has <strong>Default</strong> and <strong>Phone</strong>. With <strong>Phone</strong> selected, switch its mode from <strong>Default</strong> to <strong>Custom</strong>.</li>
+<li>Rearrange so the order is: title, four KPIs, Revenue Trend, Revenue by Category. Select <strong>Store Map</strong> and remove it from the phone layout (it is unreadable at phone width; this does not affect the Default layout).</li>
+<li>Click <strong>Device Preview</strong> again to return to the Default layout and confirm nothing moved.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> The Dashboard pane lists <strong>Default</strong> and <strong>Phone</strong> layouts for Sales Overview; the phone preview shows one column with the KPIs under the title and no map.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>File → Save As</strong> → <code>Meridian-L1-M09.twbx</code> (Tableau Packaged Workbook). Tableau Public: <strong>File → Save to Tableau Public As…</strong> → "Meridian L1 M09", then hide it from your profile.</li>
+<li>What you built: four KPI text sheets; a fixed 1200×800 <strong>Sales Overview</strong> with nested containers, a floating Region dropdown and legend, a filter action, a highlight action and a URL action; a <strong>Products</strong> dashboard with a dynamic title, two-way Navigation buttons and a show/hide filter panel; a phone layout.</li>
+<li>What's next: Module 10 opens <code>Meridian-L1-M09.twbx</code> and formats both dashboards (fonts, palette, tooltips, reference lines) and asks you to critique a bad dashboard.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Download button.</strong> On Sales Overview, drag a <strong>Download</strong> object into the title row; <strong>Edit Button…</strong> → Export to <strong>PDF</strong>, title <strong>Export PDF</strong>. — <em>Answer:</em> In Desktop, Alt-click the button to open the export dialog; on Tableau Cloud a viewer gets a one-click PDF of the dashboard. Not available in Tableau Public. Then drag a <strong>Blank</strong> object between the Download button and the Region dropdown to add spacing; set its width to about 20 px in the Layout tab.</li>
+<li><strong>Dashboard-level Year filter.</strong> Add a Year filter card: hover <strong>Revenue Trend</strong> → down arrow → <strong>Filters → YEAR(Order Date)</strong> (if Year is not offered, first add <code>YEAR(Order Date)</code> to the trend's Filters shelf on the worksheet). Set it to <strong>Single Value (Dropdown)</strong>, <strong>Apply to Worksheets → All Using This Data Source</strong>, float it next to Region. — <em>Answer:</em> With Year = 2025 and Region = (All), KPI Revenue reads <strong>$11.8M</strong> (2025 = $11,815,659.61) and KPI Orders reads <strong>25,485</strong>.</li>
+<li><strong>Second clearing behaviour.</strong> Duplicate the Sales Overview dashboard, change the <strong>Category filters all</strong> action to <strong>Exclude all values</strong> on clearing. — <em>Answer:</em> Every target sheet goes blank until a category is clicked; this is the "drill-through detail panel" pattern. Delete the duplicate afterwards so Module 10 finds exactly two dashboards.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KPI shows <code>$50,613,220</code> or <code>50613219.96</code> instead of <code>$50.6M</code></td>
+<td>Custom format typed with one comma, or applied to the Data pane field instead of the pill</td>
+<td>Right-click the pill on Text → Format… → Numbers → Custom → <code>$#,##0,,"M"</code> with two commas</td>
+</tr>
+<tr>
+<td>KPI number is tiny or shows <code>Abc</code></td>
+<td>Fit is Standard, or the field landed on Detail instead of Text</td>
+<td>Toolbar fit → Entire View; drag the pill onto the <strong>Text</strong> button</td>
+</tr>
+<tr>
+<td>Region dropdown changes the map but not the KPIs or trend</td>
+<td>Filter card scope is Only This Worksheet</td>
+<td>Card down arrow → Apply to Worksheets → All Using This Data Source</td>
+</tr>
+<tr>
+<td>Distribute Contents Evenly is greyed out</td>
+<td>You selected a sheet, not the container; or the KPIs are not all inside the same container</td>
+<td>Use Select Container from the sheet's down arrow, or drag items into the container in the Item hierarchy</td>
+</tr>
+<tr>
+<td>Highlight action does nothing</td>
+<td><code>Region</code> is not in the Store Map view</td>
+<td>Open the Store Map worksheet and drag <code>Region</code> to <strong>Detail</strong></td>
+</tr>
+<tr>
+<td>URL action opens <code>…/stores/%3CStore%20ID%3E</code> or an empty page</td>
+<td>Field name typed by hand and misspelled</td>
+<td>In the action's URL box delete the token and insert <code>Store ID</code> from the ▸ arrow menu</td>
+</tr>
+<tr>
+<td>Navigation or Show/Hide button does nothing when clicked</td>
+<td>Desktop requires Alt+click outside presentation mode</td>
+<td>Hold <strong>Alt</strong> while clicking, or press <strong>F7</strong> for Presentation mode</td>
+</tr>
+<tr>
+<td>Legend sits in a column and squashes the map</td>
+<td>Legend is tiled</td>
+<td>Legend down arrow → Floating, then drag it over the map</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas and formats used in this lab, in order:</p>
+<pre class="highlight"><code class="language-text">-- Part A: KPI formats (right-click pill on Text → Format… → Numbers → Custom)
+KPI Revenue   SUM([Line Total])            format  $#,##0,,"M"    → $50.6M
+KPI Margin %  [Margin %]                   format  0.0%            → 46.0%
+KPI Orders    COUNTD([Order ID])           format  #,##0           → 108,695
+KPI AOV       Average Order Value          format  $#,##0          → $466
+
+-- Calculated fields (Analysis → Create Calculated Field)
+Gross Margin        = SUM([Line Total]) - SUM([Line Cost])     -- Module 5, reused
+Margin %            = [Gross Margin] / SUM([Line Total])       -- Module 5, reused
+Average Order Value = SUM([Line Total]) / COUNTD([Order ID])   -- Module 7, reused (create if missing)
+
+-- Part C3: URL action (Run on Menu, New Browser Tab)
+https://www.example.com/stores/&lt;Store ID&gt;
+
+-- Part D: dynamic sheet title (Insert → Parameters.Top N)
+Top &lt;Parameters.Top N&gt; Products by Revenue</code></pre>
+<p>Actions on Sales Overview:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Source</th>
+<th>Run on</th>
+<th>Target / detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Category filters all</td>
+<td>Filter</td>
+<td>Revenue by Category</td>
+<td>Select</td>
+<td>All other sheets; clearing → Show all values</td>
+</tr>
+<tr>
+<td>Highlight Region from map</td>
+<td>Highlight</td>
+<td>Store Map</td>
+<td>Hover</td>
+<td>All other sheets; Selected Fields → Region</td>
+</tr>
+<tr>
+<td>Open store page</td>
+<td>URL</td>
+<td>Store Map</td>
+<td>Menu</td>
+<td><code>https://www.example.com/stores/&lt;Store ID&gt;</code>, New Browser Tab</td>
+</tr>
+</tbody>
+</table>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>$50.6M · 46.0% · 108,695 · $466 (from $50,613,219.96; 46.02%; 108,695; $465.64)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Region = Online → KPI Revenue $21.9M ($21,886,208.83); map empty</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Water Sports selected → KPI Revenue $19.8M ($19,838,886.94)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Region = Mountain → KPI Revenue $4.7M; View Data shows 4,652,022.13</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Top 10 first bar Expedition Paddle 330 = $803,626.14; title "Top 10 Products by Revenue"</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Default and Phone layouts exist; phone is one column, no map</td>
+</tr>
+<tr>
+<td>Stretch 2</td>
+<td>Year = 2025 → $11.8M ($11,815,659.61) and 25,485 orders</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-08-table-calculations/index.html">← L1 · 08 Table calculations</a><a class="pn next" href="../module-10-formatting-best-practices/index.html">L1 · 10 Formatting and visual best practices →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

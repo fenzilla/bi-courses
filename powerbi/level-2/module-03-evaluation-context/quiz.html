@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: DAX II — evaluation context · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li class="current"><a href="index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 03</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-03-evaluation-context-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-03-knowledge-check-dax-ii-evaluation-context">Module 03 knowledge check: DAX II — evaluation context</h1>
+<p>Answer all questions, then check the key at the bottom. Most questions ask you to <strong>predict</strong> a value; write the number down before you look. Questions marked <strong>[PL-300]</strong> are written in the style of that certification exam. Assume the Meridian model from Lab 3: Sales (169,502 lines, unique <code>OrderLineID</code>) related many-to-one to Products (343), Stores (40), Customers (24,000) and Dates, all single direction; <code>Total Revenue = SUM ( Sales[LineTotal] )</code> = $50,613,219.96.</p>
+<ol>
+<li>
+<p>You add a calculated column to Sales: <code>Line Share = Sales[LineTotal] / SUM ( Sales[LineTotal] )</code>. What does it show on a line whose LineTotal is $100?</p>
+<ul>
+<li>A. The line's share of its order</li>
+<li>B. 100 / 50,613,219.96, the line's share of all revenue</li>
+<li>C. 1, because the row context restricts SUM to this row</li>
+<li>D. An error: a column cannot mix a bare column reference with SUM</li>
+</ul>
+</li>
+<li>
+<p>True or false: a row context exists in a measure placed in a card visual.</p>
+</li>
+<li>
+<p>Which of these creates a row context?</p>
+<ul>
+<li>A. A slicer on Products[Category]</li>
+<li>B. The Filters pane</li>
+<li>C. <code>SUMX ( Sales, ... )</code></li>
+<li>D. <code>CALCULATE ( ... )</code> in a measure</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You need a calculated column on Products that returns each product's lifetime revenue. Which formula is correct?</p>
+<ul>
+<li>A. <code>SUM ( Sales[LineTotal] )</code></li>
+<li>B. <code>CALCULATE ( SUM ( Sales[LineTotal] ) )</code></li>
+<li>C. <code>RELATED ( Sales[LineTotal] )</code></li>
+<li>D. <code>SUMX ( Products, Sales[LineTotal] )</code></li>
+</ul>
+</li>
+<li>
+<p>A matrix has Products[Category] on rows and Dates[Year] on columns with <code>Total Revenue</code> in values. What does the cell Camping × 2025 show, and how many filters does its filter context contain from the matrix?</p>
+<ul>
+<li>A. $7,476,682.82; one filter</li>
+<li>B. $1,718,974.56; two filters</li>
+<li>C. $11,815,659.61; one filter</li>
+<li>D. $1,718,974.56; one filter, because Year and Category combine into one</li>
+</ul>
+</li>
+<li>
+<p>In the same matrix, what does the grand total (bottom-right) cell show for <code>Rows In Context = COUNTROWS ( Sales )</code>?</p>
+<ul>
+<li>A. 169,502</li>
+<li>B. The sum of all 35 inner cells, which may differ from 169,502</li>
+<li>C. Blank, because no filter is applied</li>
+<li>D. 35, one per cell</li>
+</ul>
+</li>
+<li>
+<p>True or false: <code>Sales[Category] = RELATED ( Products[Category] )</code> works as a calculated column on Sales because the relationship is many-to-one from Sales to Products and RELATED follows it from the many side.</p>
+</li>
+<li>
+<p>You write a calculated column on Customers: <code>Lines = COUNTROWS ( RELATEDTABLE ( Sales ) )</code>. Customer C000001 has 6 order lines. What does the row show?</p>
+<ul>
+<li>A. 169,502</li>
+<li>B. 6</li>
+<li>C. 1</li>
+<li>D. Blank</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> A measure is defined as <code>Avg Product Revenue = AVERAGEX ( Products, [Total Revenue] )</code>. In the model, 343 products all have sales. On a card with no filters, the measure returns:</p>
+<ul>
+<li>A. $50,613,219.96</li>
+<li>B. $147,560.41</li>
+<li>C. $298.60</li>
+<li>D. $465.64</li>
+</ul>
+</li>
+<li>
+<p>The same measure is rewritten as <code>AVERAGEX ( Products, SUM ( Sales[LineTotal] ) )</code>. Now it returns:</p>
+<ul>
+<li>A. $50,613,219.96</li>
+<li>B. $147,560.41</li>
+<li>C. 343 × $50,613,219.96</li>
+<li>D. An error, because SUM cannot be used inside AVERAGEX</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> A table <code>Promo</code> has no unique key and contains two identical rows (PromoCode SPRING10, Discount 0.10). You add the calculated column <code>CALCULATE ( SUM ( Promo[Discount] ) )</code>. What does each of those two rows show, and why?</p>
+<ul>
+<li>A. 0.10, because CALCULATE filters by the current row only</li>
+<li>B. 0.20, because context transition filters by every column value and both rows match</li>
+<li>C. Blank, because duplicate rows cannot be transitioned</li>
+<li>D. An error: circular dependency</li>
+</ul>
+</li>
+<li>
+<p>True or false: in <code>COUNTROWS ( FILTER ( Products, Products[ListPrice] &gt; Products[ListPrice] ) )</code> written as a calculated column on Products, the first <code>Products[ListPrice]</code> refers to the inner FILTER row and the second refers to the outer calculated-column row.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You want to test a new measure's results grouped by Products[Category] without adding anything to the model or building a visual. Which approach fits?</p>
+<ul>
+<li>A. Create the measure, build a matrix, then delete the measure</li>
+<li>B. In DAX query view, use <code>DEFINE MEASURE</code> followed by <code>EVALUATE SUMMARIZECOLUMNS ( Products[Category], ... )</code></li>
+<li>C. Add a calculated table with <code>SUMMARIZE</code> and view it in Table view</li>
+<li>D. Use Performance Analyzer to copy the visual's query</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Tomás Reyes has a Category × Year matrix with <code>Total Revenue</code> and a Region slicer set to West. He adds your <code>Is Category Filtered = ISFILTERED ( Products[Category] )</code> measure and is surprised that the grand total row says <em>False</em> even though "Region is filtering everything". Explain in 2–3 sentences why it says False and what would have to change in the model for it to say True.</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>The numerator reads the current row (row context); SUM has no filter context in a calculated column and returns the grand total, so every line shows its share of all revenue.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>False</td>
+<td>Row context exists only in calculated columns and inside iterators. A measure on a card has filter context (possibly empty) and no row context.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>C</td>
+<td>Iterators (SUMX, AVERAGEX, FILTER, ADDCOLUMNS) create a row context for each row they visit. Slicers, the Filters pane and CALCULATE create or modify filter context.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B</td>
+<td>CALCULATE performs context transition: the current Products row becomes a filter that flows to Sales, so SUM returns that product's revenue. A returns the grand total; C is invalid (RELATED goes many-to-one and Sales is the many side); D iterates Products but Sales[LineTotal] has no row.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>B</td>
+<td>Two filters: Products[Category] = Camping and Dates[Year] = 2025. They flow to Sales and leave 5,277 lines summing to $1,718,974.56 (REFERENCE_NUMBERS year × category).</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A</td>
+<td>The grand total has no matrix filters, so COUNTROWS counts the whole Sales table. The inner cells also sum to 169,502 here, but the total is a separate evaluation, not a sum of cells.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>True</td>
+<td>RELATED is used in a row context on the many side and walks the active many-to-one relationship to return a single value from the one side.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>B</td>
+<td>RELATEDTABLE is CALCULATETABLE in disguise: it transitions the current Customers row into a filter and returns that customer's 6 Sales rows.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>B</td>
+<td>The measure reference carries a hidden CALCULATE, so each product row transitions and returns its own revenue; the average of 343 non-blank values that sum to $50,613,219.96 is $147,560.41.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A</td>
+<td>Without CALCULATE there is no transition; each of the 343 iterations returns the grand total and their average is the grand total. (C would be the SUMX result.)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B</td>
+<td>Context transition filters by all column values of the current row. Two identical rows produce a filter matching both, so the SUM is 0.10 + 0.10 = 0.20 on each. Give the table a unique key.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>False</td>
+<td>Both references resolve to the innermost row context, the FILTER row. The comparison is always false, FILTER returns an empty table and COUNTROWS returns blank. Use a VAR (or EARLIER) to reach the outer row.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>B</td>
+<td>DAX query view runs EVALUATE queries against the model; DEFINE MEASURE creates a query-scoped measure that does not change the model. SUMMARIZECOLUMNS groups by Category and evaluates the measure per group.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>—</td>
+<td>Model answer: the grand total cell has no matrix filter on Category, and the Region slicer filters Stores, which flows to Sales through the one-to-many relationship but does not continue up to Products, because filters travel only from the one side to the many side. ISFILTERED ( Products[Category] ) therefore sees no filter and returns False. It would return True only if a filter reached Products, for example by making the Sales → Products relationship bidirectional (which Module 01 advised against) or by adding a Category slicer.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Certification mapping.</strong> Questions 4, 9, 11 and 13 map to PL-300 <em>Model the data</em>: "Create calculated columns", "Implement measures using DAX" (including CALCULATE and iterators), and "Use DAX query view to evaluate and troubleshoot DAX expressions".</p></details><nav class="prevnext"><a class="pn prev" href="../module-02-power-query-advanced/index.html">← L2 · 02 Power Query advanced — M, functions, folding, dataflows</a><a class="pn next" href="../module-04-calculate/index.html">L2 · 04 DAX III — CALCULATE and filter modifiers →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

@@ -1,0 +1,86 @@
+[
+  {
+    "ID": "MERIDIAN_PROVIDE_FORMAT_STRING_FOR_MEASURES",
+    "Name": "[Formatting] Provide format string for visible measures",
+    "Category": "Formatting",
+    "Description": "Every visible measure needs an explicit format string so that cards, tooltips and Copilot show it consistently. Mirrors the Microsoft rule of the same intent; severity raised to Error for Meridian.",
+    "Severity": 3,
+    "Scope": "Measure",
+    "Expression": "not IsHidden and string.IsNullOrWhiteSpace(FormatString)",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "MERIDIAN_ADD_DESCRIPTIONS_TO_MEASURES",
+    "Name": "[Maintenance] Add descriptions to visible measures",
+    "Category": "Maintenance",
+    "Description": "Descriptions appear as tooltips in the Data pane, feed the measure dictionary (Module 11) and are read by Copilot (Module 9). Use snippets/set_descriptions_and_formats.csx to draft them in bulk, then refine.",
+    "Severity": 3,
+    "Scope": "Measure",
+    "Expression": "not IsHidden and string.IsNullOrWhiteSpace(Description)",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "MERIDIAN_DO_NOT_SUMMARIZE_NUMERIC_COLUMNS",
+    "Name": "[Performance] Do not summarize numeric columns",
+    "Category": "Performance",
+    "Description": "Visible numeric columns with Summarize By set to Sum/Average/etc. create implicit measures that bypass the measure layer, give wrong totals (Dates[Year] summed) and block some features. Set them to None and use explicit measures.",
+    "Severity": 3,
+    "Scope": "DataColumn, CalculatedColumn",
+    "Expression": "not IsHidden and SummarizeBy <> AggregateFunction.None and (DataType = DataType.Int64 or DataType = DataType.Decimal or DataType = DataType.Double)",
+    "FixExpression": "SummarizeBy = AggregateFunction.None",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "MERIDIAN_DATE_COLUMNS_SHOULD_NOT_SUMMARIZE",
+    "Name": "[Performance] Date columns should not summarize",
+    "Category": "Performance",
+    "Description": "A date column that summarizes (Earliest/Latest/Count) behaves like an implicit measure in visuals. Set Summarize By to None.",
+    "Severity": 3,
+    "Scope": "DataColumn, CalculatedColumn",
+    "Expression": "DataType = DataType.DateTime and SummarizeBy <> AggregateFunction.None",
+    "FixExpression": "SummarizeBy = AggregateFunction.None",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "MERIDIAN_HIDE_FOREIGN_KEYS",
+    "Name": "[Formatting] Hide foreign keys",
+    "Category": "Formatting",
+    "Description": "Columns on the many side of a relationship (Sales[ProductID], Returns[StoreID] ...) should be hidden; report authors should use the dimension's columns instead.",
+    "Severity": 2,
+    "Scope": "DataColumn",
+    "Expression": "not IsHidden and Model.Relationships.Any(r => r.FromColumn = it)",
+    "FixExpression": "IsHidden = true",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "MERIDIAN_HIDE_UNRELATED_KEY_COLUMNS",
+    "Name": "[Performance] High-cardinality identifier columns should be hidden or removed",
+    "Category": "Performance",
+    "Description": "Identifier columns that take part in no relationship (Sales[OrderLineID], Sales[OrderID], Returns[ReturnID], WebSessions[SessionID]) are the largest columns in the model (Module L2-09). Hide them if a measure needs them (DISTINCTCOUNT of OrderID), remove them otherwise.",
+    "Severity": 2,
+    "Scope": "DataColumn",
+    "Expression": "not IsHidden and Name.EndsWith(\"ID\") and not Model.Relationships.Any(r => r.FromColumn = it or r.ToColumn = it)",
+    "FixExpression": "IsHidden = true",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "MERIDIAN_RELATIONSHIP_COLUMNS_SHOULD_BE_INTEGER",
+    "Name": "[Performance] Relationship columns should be of integer data type",
+    "Category": "Performance",
+    "Description": "Relationships on text (StoreID, CustomerID) or date/time columns (Sales[OrderDate] to Dates[Date]) are slower to join than integer keys. Accept and document, or re-key on DateKey / surrogate integers in Power Query. Mirrors the Microsoft rule; left at Warning because fixing it changes the model shape.",
+    "Severity": 2,
+    "Scope": "Relationship",
+    "Expression": "FromColumn.DataType <> DataType.Int64 or ToColumn.DataType <> DataType.Int64",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "MERIDIAN_USE_THE_DIVIDE_FUNCTION_FOR_DIVISION",
+    "Name": "[DAX Expressions] Use the DIVIDE function for division",
+    "Category": "DAX Expressions",
+    "Description": "The / operator returns an error on division by zero; DIVIDE returns blank (or an alternate result) and lets the engine optimise. Mirrors the Microsoft rule.",
+    "Severity": 2,
+    "Scope": "Measure, CalculatedColumn, CalculationItem",
+    "Expression": "RegEx.IsMatch(Expression,\"\\]\\s*\\/(?!\\/)(?!\\*)\") or RegEx.IsMatch(Expression,\"\\)\\s*\\/(?!\\/)(?!\\*)\")",
+    "CompatibilityLevel": 1200
+  }
+]

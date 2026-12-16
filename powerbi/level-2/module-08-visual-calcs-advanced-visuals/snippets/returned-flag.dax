@@ -1,0 +1,24 @@
+// Module 8, Part C: calculated columns on Sales for the key influencers visual.
+// Returns is NOT related to Sales in the Meridian model, so use LOOKUPVALUE.
+// Modeling -> New column (with the Sales table selected).
+
+Was Returned =
+NOT ISBLANK (
+    LOOKUPVALUE (
+        Returns[ReturnID],
+        Returns[OrderLineID], Sales[OrderLineID]
+    )
+)
+
+Discount Band =
+SWITCH (
+    TRUE (),
+    Sales[Discount] = 0, "0%",
+    Sales[Discount] <= 0.10, "1-10%",
+    Sales[Discount] <= 0.20, "11-20%",
+    "21-30%"
+)
+
+// Optional measure to verify the flag: 12,937 returned lines, 7.63 % of 169,502
+Returned Lines = CALCULATE ( COUNTROWS ( Sales ), Sales[Was Returned] = TRUE () )
+Return Rate = DIVIDE ( [Returned Lines], COUNTROWS ( Sales ) )

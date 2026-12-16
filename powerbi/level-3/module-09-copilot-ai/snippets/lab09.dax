@@ -1,0 +1,84 @@
+// Lab 9 answer key: every correct measure, in lab order. Table: _Measures unless stated.
+
+// ---- Part B1: revenue by category for 2025 with share of total (DAX query view) ----
+DEFINE
+    MEASURE _Measures[Category Share of Year %] =
+        DIVIDE (
+            [Total Revenue],
+            CALCULATE ( [Total Revenue], REMOVEFILTERS ( Products[Category] ) )
+        )
+EVALUATE
+    SUMMARIZECOLUMNS (
+        Products[Category],
+        TREATAS ( { 2025 }, Dates[Year] ),
+        "Revenue", [Total Revenue],
+        "Share %", [Category Share of Year %]
+    )
+ORDER BY [Revenue] DESC
+// Expected: Water Sports 4,634,831.55 / 39.23%; Camping 1,718,974.56 / 14.55%; ...; total 11,815,659.61 / 100%
+
+// ---- Part B2: cohort retention by first-order year ----
+// Calculated column on Customers (skip if Module 4 already created it)
+First Order Year =
+    YEAR ( CALCULATE ( MIN ( Sales[OrderDate] ) ) )
+
+// Measures
+Cohort Size =
+    CALCULATE ( DISTINCTCOUNT ( Sales[CustomerID] ), REMOVEFILTERS ( Dates ) )
+
+Retained Customers =
+    DISTINCTCOUNT ( Sales[CustomerID] )
+
+Retention % =
+    DIVIDE ( [Retained Customers], [Cohort Size] )
+// Matrix: rows Customers[First Order Year], columns Dates[Year], values Retained Customers / Retention %
+// Expected: cohort 2025 = 1,892; 2026 retained = 1,141 (60.31%); cohort 2022 → 2025 = 7,783 (68.21%)
+
+// ---- Part B3: corrected versions of the three planted errors ----
+Revenue YoY % =
+    VAR _py = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+    RETURN DIVIDE ( [Total Revenue] - _py, _py )
+// 2025 = 12.90%; 2024 = 11.73%
+
+New Customers (Cohort) =
+    CALCULATE (
+        DISTINCTCOUNT ( Sales[CustomerID] ),
+        TREATAS ( VALUES ( Dates[Year] ), Customers[First Order Year] ),
+        REMOVEFILTERS ( Dates )
+    )
+// By Dates[Year]: 11,410 · 5,288 · 2,853 · 1,892 · 1,283
+
+ABC Class (Dynamic) =
+    VAR _thisRev = [Total Revenue]
+    VAR _all =
+        CALCULATETABLE (
+            ADDCOLUMNS ( VALUES ( Products[ProductID] ), "@rev", [Total Revenue] ),
+            REMOVEFILTERS ( Products )
+        )
+    VAR _total = SUMX ( _all, [@rev] )
+    VAR _cum = SUMX ( FILTER ( _all, [@rev] >= _thisRev ), [@rev] )
+    VAR _share = DIVIDE ( _cum, _total )
+    RETURN
+        IF ( ISBLANK ( _thisRev ), BLANK (),
+            SWITCH ( TRUE (), _share <= 0.70, "A", _share <= 0.90, "B", "C" ) )
+// Products per class: A 130 · B 96 · C 117
+
+// ---- Correct measures from copilot_outputs.md, kept as written ----
+Return Rate % = DIVIDE ( COUNTROWS ( Returns ), COUNTROWS ( Sales ) )          // 7.63%; 2025 = 7.51%
+Average Refund = AVERAGE ( Returns[RefundAmount] )                              // $218.61
+Online Revenue % =
+    DIVIDE ( CALCULATE ( [Total Revenue], Stores[Channel] = "Online" ), [Total Revenue] )   // 43.24%; 2025 = 45.65%
+Resellable Return % =
+    DIVIDE (
+        CALCULATE ( COUNTROWS ( Returns ), Returns[Condition] = "Resellable" ),
+        COUNTROWS ( Returns )
+    )                                                                             // 59.85%
+
+// ---- Part C: rebuilt Returns overview ----
+Return Reason Share % =
+    DIVIDE ( COUNTROWS ( Returns ), CALCULATE ( COUNTROWS ( Returns ), REMOVEFILTERS ( Returns[Reason] ) ) )
+// Wrong size 34.78%
+
+// ---- Part D: narrative custom values ----
+Top Category Name =
+    MAXX ( TOPN ( 1, VALUES ( Products[Category] ), [Total Revenue] ), Products[Category] )

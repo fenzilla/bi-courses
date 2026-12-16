@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Data preparation in Desktop · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level" open><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../module-02-connecting/index.html">02 · Connecting to data</a></li><li class="current"><a href="index.html">03 · Data preparation in Desktop</a></li><li><a href="../module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 03</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-03-data-prep-in-desktop-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-03-data-preparation-in-desktop">Lab 03: Data preparation in Desktop</h1>
+<p><strong>Course:</strong> Tableau · Level 1 · Module 03<br />
+<strong>Time:</strong> 75–90 minutes (Part A ≈ 35 min, Part B ≈ 30 min, Part C ≈ 15 min)<br />
+<strong>Stakeholder request:</strong> Tomás Reyes, Merchandising Director, asks: "Our ERP team sent me a raw product export and it is a mess. Can you get it into Tableau so I can trust the categories and prices, and while you are in there, set up the sales workbook so I can drill from category down to product and compare our house brand to the partner brands?" Lena Okafor adds: "And please load the 2026 store budget file. It has one column per month, which Tableau hates."<br />
+<strong>You will build:</strong> Three data sources in one workbook: a cleaned <em>Products Raw</em> source (Data Interpreter, custom split, type fixes, a CASE calculation), the enriched <em>Meridian Sales</em> source (hierarchies, geographic roles, a group, bins, a set, aliases) and a pivoted <em>Store Budget 2026</em> source.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M02.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M03.twbx</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed:<ul>
+<li><code>shared-data/data/L1-core/messy/products_export_raw.csv</code></li>
+<li><code>shared-data/data/L1-core/messy/store_budget_2026_wide.csv</code></li>
+<li>Your <code>Meridian-L1-M02.twbx</code> from Lab 02 (contains the data source <strong>Meridian Sales</strong>)</li>
+</ul>
+</li>
+<li>Concepts from the lecture this lab exercises, in order: data types and changing them (slides "The six data types and their icons", "Changing a data type: three places, one result"), dimension vs measure and discrete vs continuous ("Dimension or measure?", "Discrete vs continuous"), geographic roles ("Geographic roles"), aliases ("Aliases: rename a value, keep the data"), Describe and View Data ("Know your field: Describe and View Data"), hierarchies ("Hierarchies: drill from the top down"), groups ("Groups: merge members into a new dimension"), bins ("Bins: turn a measure into ranges"), sets ("Sets: in or out"), Data Interpreter ("The Data Interpreter: junk rows at the top"), splits and SPLIT() ("Splitting a combined column: three ways", "SPLIT and friends in a calculated field"), pivot ("Pivot: columns to rows").</li>
+<li>Field names: in <strong>Meridian Sales</strong> this lab uses the spaced names from Module 2 (<code>Line Total</code>, <code>Unit Price</code>, <code>Product Name</code>, <code>Store ID</code>). The two new sources you connect here (<strong>Products Raw</strong> and <strong>Store Budget 2026</strong>) keep whatever headers their files carry (<code>Product Id</code>, <code>Unit Cost ($)</code>, <code>StoreID</code>).</li>
+<li><strong>Tableau Public users:</strong> everything in this lab works in Tableau Public. "Save" means <strong>File → Save to Tableau Public As…</strong>, name it "Meridian L1 M03" and hide it from your profile. Public shows the Data Source page the same way as Desktop.</li>
+<li>Module 4 opens this file and expects these exact names: hierarchies <strong>Product</strong> and <strong>Location</strong>, a group field <strong>Brand Type</strong>, and a data source named <strong>Products Raw</strong>. Spell them exactly.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau Desktop. <strong>Connect → Text file</strong>, choose <code>shared-data/data/L1-core/sales_all.csv</code> (the single-file equivalent of the Module 2 union).</li>
+<li>On the Data Source page, drag <code>products.csv</code>, <code>stores.csv</code> and <code>customers.csv</code> from the left panel onto the canvas one at a time, next to <code>sales_all.csv</code>, so that Tableau creates relationships (orange "noodles"). Accept the suggested keys: ProductID, StoreID, CustomerID.</li>
+<li>Rename the data source (click its name at the top left of the Data Source page) to <strong>Meridian Sales</strong>.</li>
+<li>Rename the fields with spaces as in the Module 2 rename table (Lab 2, Part D step 28): at minimum <code>LineTotal</code> → <strong>Line Total</strong>, <code>LineCost</code> → <strong>Line Cost</strong>, <code>UnitPrice</code> → <strong>Unit Price</strong>, <code>OrderDate</code> → <strong>Order Date</strong>, <code>ProductName</code> → <strong>Product Name</strong>, <code>StoreName</code> → <strong>Store Name</strong>, <code>ProductID</code> → <strong>Product ID</strong>, <code>StoreID</code> → <strong>Store ID</strong>, <code>CustomerID</code> → <strong>Customer ID</strong>. Convert <strong>Product ID</strong> to a dimension.</li>
+<li>Choose <strong>Extract</strong> at the top right and click <strong>Sheet 1</strong> to create it when prompted.</li>
+</ol>
+<p>You now have everything Part B needs. You will have 169,502 rows; SUM(Line Total) = $50,613,219.96.</p>
+<hr />
+<h2 id="part-a-tomass-raw-product-export-35-min">Part A: Tomás's raw product export (≈35 min)</h2>
+<h3 id="a1-connect-and-run-the-data-interpreter">A1. Connect and run the Data Interpreter</h3>
+<ol>
+<li>Open <code>Meridian-L1-M02.twbx</code>. Go to <strong>Data → New Data Source → Text file</strong> and open <code>shared-data/data/L1-core/messy/products_export_raw.csv</code>.</li>
+<li>Look at the grid. The columns are named <strong>F1</strong> to <strong>F12</strong> (or the first column is named after the title line), and the real header names sit in the second data row. This is what two junk rows do.</li>
+<li>In the left panel, under the connection name, tick <strong>Use Data Interpreter</strong>.</li>
+<li>The grid refreshes. The column headers now read <strong>Product Id, SKU, Product Name, Category, Subcategory, Brand, Unit Cost ($), List Price, Weight_g, LaunchDate, Status, Color/Size</strong>.</li>
+<li>Optional: click <strong>Review the results</strong>. Tableau opens an Excel workbook that highlights the rows it kept and the two it discarded. Close it without saving.</li>
+<li>Click the data source name at the top left (it reads <em>products_export_raw</em>) and rename it to <strong>Products Raw</strong>.</li>
+<li>Make sure the connection type at the top right is <strong>Live</strong> for now (a CSV is small; we will extract at the end).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Data Source page with "Use Data Interpreter" ticked, 12 named columns, and "361 rows" shown at the top right of the grid.</em></p>
+<p>✅ <strong>Checkpoint A1:</strong> The top right of the grid reads <strong>361 rows</strong>. The two junk lines are gone. Method: 363 lines in the file minus 2 junk rows; counted with Python <code>pandas.read_csv(..., skiprows=2)</code>.</p>
+</blockquote>
+<h3 id="a2-custom-split-colorsize">A2. Custom split Color/Size</h3>
+<ol start="8">
+<li>Scroll right to the <strong>Color/Size</strong> column. Hover its header and click the small <strong>▾</strong> dropdown that appears, then choose <strong>Custom Split…</strong>.</li>
+<li>In the dialog, set <strong>Use the separator</strong> to a space, a slash and a space: <code>/</code> (three characters). Set <strong>Split off</strong> to <strong>All</strong> columns. Click <strong>OK</strong>.</li>
+<li>Two new columns appear at the right, named <strong>Color/Size - Split 1</strong> and <strong>Color/Size - Split 2</strong>, each with an <code>=</code> in its icon (they are calculated fields).</li>
+<li>Double-click the header <strong>Color/Size - Split 1</strong> and rename it <strong>Color</strong>. Rename <strong>Color/Size - Split 2</strong> to <strong>Size</strong>.</li>
+<li>Right-click the <strong>Color</strong> header and choose <strong>Edit Calculation…</strong> (or <strong>Edit</strong> on the Data pane later). Note what Tableau wrote for you; it is equivalent to:</li>
+</ol>
+<pre class="highlight"><code class="language-text">TRIM( SPLIT( [Color/Size], " / ", 1 ) )</code></pre>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A2:</strong> Create a sheet (click the <strong>Sheet 1</strong> tab or the new-sheet icon), drag <strong>Color</strong> to Rows: <strong>8 distinct colors</strong>. Replace it with <strong>Size</strong>: <strong>6 sizes</strong> (L, M, One Size, S, XL, XS). Method: pandas <code>str.split(' / ')</code> on all 361 rows, <code>nunique()</code> of each part.</p>
+</blockquote>
+<h3 id="a3-fix-the-numeric-types-and-count-what-breaks">A3. Fix the numeric types and count what breaks</h3>
+<ol start="13">
+<li>Back on the Data Source page, look at the icon above <strong>Unit Cost ($)</strong>: it is <strong>Abc</strong> (string) because the column contains the text <code>N/A</code>. Click the icon and choose <strong>Number (decimal)</strong>.</li>
+<li>Do the same for <strong>List Price</strong>: it is Abc because 31 values start with <code>$</code>. Click the icon and choose <strong>Number (decimal)</strong>.</li>
+<li>Tableau converts what it can. Every <code>N/A</code> and every <code>$34.99</code>-style value becomes <strong>null</strong>. Nothing warns you. Go to a sheet to measure the damage.</li>
+<li>On a new sheet (rename it <strong>A3 Null check</strong>), drag <strong>Product Id</strong> to Text on the Marks card and change the aggregation to <strong>COUNT</strong> (right-click the pill → <strong>Measure → Count</strong>). It reads <strong>361</strong>.</li>
+<li>Drag <strong>Unit Cost ($)</strong> to Text as well and set it to <strong>Count</strong> (COUNT ignores nulls). Then drag <strong>List Price</strong>, also <strong>Count</strong>.</li>
+<li>The null counts are the differences: 361 − COUNT(Unit Cost) and 361 − COUNT(List Price). Alternatively, create a calculated field and drag it to Text:</li>
+</ol>
+<pre class="highlight"><code class="language-text">// Null Unit Costs
+SUM( IF ISNULL([Unit Cost ($)]) THEN 1 ELSE 0 END )</code></pre>
+<pre class="highlight"><code class="language-text">// Null List Prices
+SUM( IF ISNULL([List Price]) THEN 1 ELSE 0 END )</code></pre>
+<ol start="19">
+<li>Rename the fields on the Data Source page by double-clicking the headers: <strong>Unit Cost ($)</strong> → <strong>Unit Cost</strong>, <strong>List Price</strong> stays as is.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A3:</strong> COUNT(Product Id) = <strong>361</strong>. Null Unit Costs = <strong>13</strong> (12 distinct products; one of the <code>N/A</code> rows is a duplicate row). Null List Prices = <strong>31</strong> (30 distinct products). Method: pandas <code>to_numeric(errors='coerce').isna().sum()</code> on the 361 rows; distinct counts on the 343 de-duplicated rows. If your sheet shows 12 and 30, you are counting after removing duplicates, which is also correct for the de-duplicated product list.</p>
+</blockquote>
+<p><strong>Why we accept the nulls for now.</strong> The correct fix for the <code>$</code> values is a calculated field <code>FLOAT(REPLACE([List Price (string)], "$", ""))</code> on the original string column, which you learn in Module 7. The <em>stretch goal</em> below walks through it. For the <code>N/A</code> rows there is no recoverable value; null is honest.</p>
+<h3 id="a4-fix-category-casing-with-a-calculated-field">A4. Fix Category casing with a calculated field</h3>
+<ol start="20">
+<li>Right-click <strong>Category</strong> in the Data pane and choose <strong>Describe…</strong>. Under <em>Domain</em> click <strong>Load</strong>. You see <strong>24 distinct values</strong> such as <code>CAMPING</code>, <code>camping</code>, <code>Camping</code> (trailing spaces) and <code>Water Sports</code>. Close the dialog.</li>
+<li>Excel users would reach for <code>PROPER()</code>. <strong>Tableau has no PROPER function.</strong> The usual imitation is to upper-case the first letter and lower-case the rest. Create it to see why it is not enough: <strong>Analysis → Create Calculated Field…</strong>, name it <strong>Category Naive</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">TRIM( UPPER(LEFT([Category],1)) + LOWER(MID([Category],2)) )</code></pre>
+<ol start="22">
+<li>Drag <strong>Category Naive</strong> to Rows on a new sheet. There are 7 rows, but one reads <strong>Water sports</strong> with a lower-case <em>s</em>. The imitation only capitalises the first word.</li>
+<li>Create the field you will actually keep. <strong>Analysis → Create Calculated Field…</strong>, name it <strong>Category Clean</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">CASE UPPER(TRIM([Category]))
+    WHEN "ACCESSORIES"  THEN "Accessories"
+    WHEN "APPAREL"      THEN "Apparel"
+    WHEN "CAMPING"      THEN "Camping"
+    WHEN "CLIMBING"     THEN "Climbing"
+    WHEN "FOOTWEAR"     THEN "Footwear"
+    WHEN "HIKING"       THEN "Hiking"
+    WHEN "WATER SPORTS" THEN "Water Sports"
+    ELSE "Unknown: " + TRIM([Category])
+END</code></pre>
+<ol start="24">
+<li>Replace <strong>Category Naive</strong> on Rows with <strong>Category Clean</strong>. Drag <strong>Product Id</strong> to Text and set it to <strong>Count (Distinct)</strong> (right-click → Measure → Count (Distinct)). Rename the sheet <strong>A4 Category Clean</strong>.</li>
+<li>Right-click <strong>Category Naive</strong> in the Data pane and <strong>Delete</strong> it; it has served its purpose. Right-click <strong>Category</strong> (the raw one) → <strong>Hide</strong> so nobody uses it by mistake.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A4:</strong> Exactly <strong>7 rows</strong>, all properly cased, no "Unknown" row. COUNTD(Product Id) per category: Accessories 48, Apparel 53, Camping 49, Climbing 48, Footwear 48, Hiking 48, Water Sports 49 (sum 343). Method: pandas <code>strip().title()</code> on Category then <code>groupby().ProductId.nunique()</code>; <code>title()</code> happens to be correct for these seven names.</p>
+</blockquote>
+<h3 id="a5-prove-the-duplicates">A5. Prove the duplicates</h3>
+<ol start="26">
+<li>On a new sheet named <strong>A5 Duplicates</strong>, drag <strong>Product Id</strong> to Text twice. Set the first pill to <strong>Count</strong> and the second to <strong>Count (Distinct)</strong>.</li>
+<li>Read the two numbers: 361 rows but only 343 distinct products. The difference, 18, is the number of exact duplicate rows the ERP export contains. Tableau does not remove duplicates for you at the data source; in Module 7 you learn to work around them with <code>COUNTD</code> and, in Level 2, with LOD expressions or Tableau Prep.</li>
+<li>Right-click <strong>Product Id</strong> in the Data pane and <strong>Convert to Dimension</strong> (it was guessed as a measure because it is numeric). Right-click <strong>Weight_g</strong> and confirm it is a measure, which is correct.</li>
+<li>Check <strong>LaunchDate</strong>: its icon should be a calendar. If it shows Abc, click the icon on the Data Source page and choose <strong>Date</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A5:</strong> COUNT(Product Id) = <strong>361</strong>, COUNTD(Product Id) = <strong>343</strong>, difference <strong>18</strong>. Method: pandas <code>len(df)</code>, <code>df['Product Id'].nunique()</code>, <code>df.duplicated().sum()</code>.</p>
+</blockquote>
+<hr />
+<h2 id="part-b-enrich-meridian-sales-30-min">Part B: Enrich Meridian Sales (≈30 min)</h2>
+<p>Switch to the <strong>Meridian Sales</strong> data source (click it at the top of the Data pane). All Part B work is in this source. Where this lab says <em>Products</em>, <em>Stores</em>, <em>Sales</em> it means the tables inside Meridian Sales.</p>
+<h3 id="b1-hierarchies">B1. Hierarchies</h3>
+<ol start="30">
+<li>In the Data pane, find <strong>Subcategory</strong> (Products table) and drag it directly onto <strong>Category</strong>. In the <em>Create Hierarchy</em> dialog, name it <strong>Product</strong> and click OK.</li>
+<li>Drag <strong>Product Name</strong> onto the <strong>Product</strong> hierarchy, below <strong>Subcategory</strong>. The order must read Category → Subcategory → Product Name. Drag within the hierarchy to reorder if needed.</li>
+<li>Find <strong>State</strong> (Stores table) and drag it onto <strong>Region</strong>. Name the hierarchy <strong>Location</strong>. Drag <strong>City</strong> into it below <strong>State</strong>. Order: Region → State → City.</li>
+<li>New sheet, rename it <strong>B1 Drill</strong>. Drag <strong>Category</strong> to Rows and <strong>Line Total</strong> to Text. Click the <strong>+</strong> on the Category pill to drill to Subcategory. Click <strong>+</strong> again to drill to Product Name. Click <strong>−</strong> twice to collapse.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Data pane showing the Product hierarchy (Category, Subcategory, Product Name) and the Location hierarchy (Region, State, City) with their hierarchy icons.</em></p>
+<p>✅ <strong>Checkpoint B1:</strong> With Category drilled to Subcategory, the view shows <strong>35 rows</strong> (5 subcategories × 7 categories). Fully collapsed, Water Sports = <strong>$19,838,886.94</strong>. Method: REFERENCE_NUMBERS "Revenue by category"; Subcategory count from DATA_DICTIONARY.</p>
+</blockquote>
+<h3 id="b2-geographic-roles">B2. Geographic roles</h3>
+<ol start="34">
+<li>In the Data pane, right-click <strong>State</strong> → <strong>Geographic Role → State/Province</strong>. Its icon becomes a globe, and two generated fields, <strong>Latitude (generated)</strong> and <strong>Longitude (generated)</strong>, appear under Measures.</li>
+<li>Right-click <strong>City</strong> → <strong>Geographic Role → City</strong>.</li>
+<li>New sheet named <strong>B2 Map</strong>. Double-click <strong>State</strong>. Tableau draws a map of the United States with a mark per state.</li>
+<li>Drag <strong>City</strong> to Detail on the Marks card. The marks now sit on cities. Drag <strong>Line Total</strong> to Size.</li>
+<li>Look at the bottom-right corner of the map. If it says <em>n unknown</em>, click it → <strong>Edit Locations…</strong> and inspect. With State in the view, Portland (OR) and Richmond (VA) resolve correctly.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B2:</strong> The map shows marks in <strong>27 states</strong> and <strong>38 cities</strong>. There is a Denver mark that is larger than expected because the WEB store is coded City = Denver, State = CO; filter <strong>Channel</strong> to <strong>Store</strong> (drag Channel to Filters, tick Store) and the Denver mark shrinks to the physical store only. Method: <code>stores.csv</code> distinct State and City counts with pandas.</p>
+</blockquote>
+<h3 id="b3-group-brand-type">B3. Group: Brand Type</h3>
+<ol start="39">
+<li>Right-click <strong>Brand</strong> (Products table) → <strong>Create → Group…</strong>.</li>
+<li>In the dialog, click <strong>Meridian</strong> and press <strong>Group</strong>. Tableau names the group <em>Meridian</em>; type over it with <strong>House</strong>.</li>
+<li>Click <strong>Aurora</strong>, then shift-click <strong>TrailWorks</strong> to select the other seven brands, and press <strong>Group</strong>. Rename the group <strong>Partner</strong>.</li>
+<li>At the top of the dialog, change <em>Field Name</em> to <strong>Brand Type</strong>. Leave <strong>Include 'Other'</strong> unticked (every member is grouped). Click <strong>OK</strong>.</li>
+<li>New sheet named <strong>B3 Brand Type</strong>. Drag <strong>Brand Type</strong> to Rows, <strong>Line Total</strong> to Text. Right-click the Line Total pill → <strong>Format…</strong>, set Numbers to <strong>Currency (Standard)</strong>. Better: right-click <strong>Line Total</strong> in the Data pane → <strong>Default Properties → Number Format → Currency (Standard)</strong> so every sheet gets it (Module 1 set this on the old data source; Meridian Sales needs it set once).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B3:</strong> House = <strong>$15,987,709.41</strong>, Partner = <strong>$34,625,510.55</strong>, total <strong>$50,613,219.96</strong>. Method: House = REFERENCE_NUMBERS "Revenue by brand" Meridian row; Partner = grand total minus House; verified with pandas merge of sales_all and products, grouped by <code>Brand == 'Meridian'</code>.</p>
+</blockquote>
+<h3 id="b4-bins-and-a-histogram">B4. Bins and a histogram</h3>
+<ol start="44">
+<li>Right-click <strong>Unit Price</strong> (Sales table) → <strong>Create → Bins…</strong>.</li>
+<li>The dialog shows Min <strong>15.62</strong> and Max <strong>1,514.99</strong>. Set <strong>Size of bins</strong> to <strong>50</strong>. Leave the name <strong>Unit Price (bin)</strong>. Click OK. The bin field appears under Dimensions with a histogram icon.</li>
+<li>Right-click <strong>Unit Price</strong> → <strong>Default Properties → Aggregation → Average</strong>. From now on dragging Unit Price out gives AVG, which is what a price should do.</li>
+<li>New sheet named <strong>B4 Histogram</strong>. Drag <strong>Unit Price (bin)</strong> to Columns. Drag <strong>Sales (Count)</strong> (the auto-generated count field at the bottom of the Sales table, called <em>sales_all.csv (Count)</em> if you rejoined from the single file) to Rows.</li>
+<li>Right-click the <strong>Unit Price (bin)</strong> pill on Columns → <strong>Show Missing Values</strong> so empty bands still appear on the axis.</li>
+<li>Hover the tallest bar.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B4:</strong> <strong>28 non-empty bins</strong>. The tallest bar is the <strong>100</strong> bin (100.00–149.99) with <strong>26,164</strong> order lines; the <strong>0</strong> bin has 19,217 and the <strong>50</strong> bin 25,992. Total of all bars = 169,502. Method: pandas <code>(UnitPrice // 50 * 50).value_counts()</code>.</p>
+</blockquote>
+<h3 id="b5-a-computed-set">B5. A computed set</h3>
+<ol start="50">
+<li>Right-click <strong>Product Name</strong> → <strong>Create → Set…</strong>. Name it <strong>Top 10 Products by Revenue</strong>.</li>
+<li>Click the <strong>Top</strong> tab. Choose <strong>By field</strong>, <strong>Top 10</strong> by <strong>Line Total</strong>, <strong>Sum</strong>. Click OK. The set appears under <em>Sets</em> in the Data pane.</li>
+<li>New sheet named <strong>B5 Top 10</strong>. Drag <strong>Product Name</strong> to Rows, <strong>Line Total</strong> to Columns, and the set <strong>Top 10 Products by Revenue</strong> to Color. Sort descending (toolbar sort button).</li>
+<li>Right-click the set pill on Color → <strong>Show Members in Set</strong>, then switch back to <strong>Show In/Out of Set</strong> to see both behaviours.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B5:</strong> Ten products are <strong>In</strong>. The top one is <strong>Expedition Paddle 330</strong> at <strong>$803,626.14</strong>; tenth is <strong>Storm Kayak 710</strong> at <strong>$615,770.19</strong>. The ten together make <strong>$6,881,731.20</strong>, 13.6% of revenue. Method: REFERENCE_NUMBERS "Top 10 products by revenue"; sum computed with pandas <code>nlargest(10).sum()</code>.</p>
+</blockquote>
+<h3 id="b6-aliases-and-housekeeping">B6. Aliases and housekeeping</h3>
+<ol start="54">
+<li>Right-click <strong>Channel</strong> (Stores table) → <strong>Aliases…</strong>. In the <em>Value (Alias)</em> column next to <strong>Store</strong>, type <strong>In-store</strong>. Leave Online as is. Click OK.</li>
+<li>On sheet <strong>B3 Brand Type</strong>, drag <strong>Channel</strong> to Columns. The header reads <strong>In-store</strong> and <strong>Online</strong>. The underlying value is still "Store", so the filter in B2 still works.</li>
+<li>Right-click <strong>Channel</strong> → <strong>Default Properties → Sort…</strong>, choose <strong>Manual</strong>, and move <strong>Online</strong> above <strong>In-store</strong> if Priya prefers her channel first. (Optional.)</li>
+<li>Tidy the Data pane: click the <strong>▾</strong> dropdown at the top of the Data pane and choose <strong>Group by Folder</strong>. Right-click <strong>Region</strong> → <strong>Folders → Create Folder…</strong>, name it <strong>Geography</strong>, and drag the <strong>Location</strong> hierarchy and <strong>Country</strong> into it. Create a folder <strong>Product attributes</strong> for the Product hierarchy, Brand, Brand Type, Color, Size, Status.</li>
+<li>Hide the join keys you will never chart: right-click <strong>Product ID</strong>, <strong>Store ID</strong>, <strong>Customer ID</strong> in the <strong>Sales</strong> table → <strong>Hide</strong>. Keep the copies in the dimension tables (Module 7 uses <code>[Store ID]</code> from Sales in a calculation, so if you prefer, hide only Product ID and Customer ID).</li>
+<li>Right-click <strong>Line Total</strong> → <strong>Default Properties → Comment…</strong> and type: <em>Revenue. Quantity × Unit Price × (1 − Discount). Order-line grain.</em> Hover the field to see it.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B6:</strong> On B3 with Channel on Columns, <strong>In-store = $28,727,011.13</strong> and <strong>Online = $21,886,208.83</strong>. Method: REFERENCE_NUMBERS "Revenue by region" Online row; Store = grand total minus Online; verified with pandas.</p>
+</blockquote>
+<hr />
+<h2 id="part-c-pivot-lenas-budget-file-15-min">Part C: Pivot Lena's budget file (≈15 min)</h2>
+<ol start="60">
+<li><strong>Data → New Data Source → Text file</strong>, open <code>shared-data/data/L1-core/messy/store_budget_2026_wide.csv</code>.</li>
+<li>The grid shows <strong>40 rows</strong> and <strong>13 columns</strong>: StoreID, Budget Jan, Budget Feb, … Budget Dec. Rename the data source <strong>Store Budget 2026</strong>.</li>
+<li>Click the <strong>Budget Jan</strong> header, then shift-click <strong>Budget Dec</strong> so all twelve budget columns are selected (StoreID must <em>not</em> be selected).</li>
+<li>Click the <strong>▾</strong> on any selected header and choose <strong>Pivot</strong>.</li>
+<li>The twelve columns are replaced by two: <strong>Pivot Field Names</strong> and <strong>Pivot Field Values</strong>. The row count at the top right now reads <strong>480</strong>.</li>
+<li>Double-click <strong>Pivot Field Names</strong> and rename it <strong>Month Raw</strong>. Double-click <strong>Pivot Field Values</strong> and rename it <strong>Budget</strong>. Confirm Budget's icon is <strong>#</strong> (number): because every source column was numeric, Tableau typed it automatically.</li>
+<li>Strip the "Budget " prefix. Either: hover <strong>Month Raw</strong> → <strong>▾ → Custom Split…</strong>, separator a single space, split off <strong>Last 1</strong> column, and rename the result <strong>Month</strong>. Or create a calculated field <strong>Month</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">TRIM( REPLACE( [Month Raw], "Budget ", "" ) )</code></pre>
+<ol start="67">
+<li>Right-click <strong>Month Raw</strong> → <strong>Hide</strong>.</li>
+<li>New sheet named <strong>C Budget</strong>. Drag <strong>Month</strong> to Columns, <strong>Budget</strong> to Text. Months sort alphabetically (Apr, Aug, Dec…). Right-click <strong>Month</strong> in the Data pane → <strong>Default Properties → Sort… → Manual</strong> and drag them into Jan–Dec order. (Module 7 shows the DATEPARSE alternative.)</li>
+<li>Add <strong>StoreID</strong> to Rows. Add a grand total: <strong>Analysis → Totals → Show Row Grand Totals</strong> and <strong>Show Column Grand Totals</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Data Source page of Store Budget 2026 after the pivot, three columns (StoreID, Month, Budget) and "480 rows" at the top right.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> <strong>480 rows</strong> (40 stores × 12 months). Grand total Budget = <strong>$50,881,000</strong>. Jan column total = <strong>$4,149,000</strong>. S001 row total = <strong>$1,528,000</strong>. The WEB store is included (40 rows in the source). Method: pandas <code>melt</code> then <code>.sum()</code>; totals verified by column and by row.</p>
+</blockquote>
+<hr />
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>Data → Products Raw → Extract Data…</strong> and <strong>Data → Store Budget 2026 → Extract Data…</strong> so both new sources are embedded as .hyper extracts (Meridian Sales was already an extract in Lab 02). Tableau Public does this on save.</li>
+<li><strong>File → Save As…</strong> <code>Meridian-L1-M03.twbx</code> (packaged workbook, so all three extracts travel with it).</li>
+<li>What you built:<ul>
+<li><strong>Products Raw</strong>: Data Interpreter, Color and Size split fields, numeric Unit Cost and List Price, <code>Category Clean</code> with 7 members, evidence of 18 duplicate rows.</li>
+<li><strong>Meridian Sales</strong>: hierarchies <strong>Product</strong> and <strong>Location</strong>, geographic roles, <strong>Brand Type</strong> group, <strong>Unit Price (bin)</strong>, set <strong>Top 10 Products by Revenue</strong>, Channel alias, folders, hidden keys, default number format and aggregation.</li>
+<li><strong>Store Budget 2026</strong>: 480-row pivoted table with StoreID, Month, Budget.</li>
+</ul>
+</li>
+<li>What's next: Module 4 opens this file and uses the Product and Location hierarchies and Brand Type group to teach the grammar of Tableau: what blue and green pills do on each shelf.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li>
+<p><strong>Recover the <code>$</code> list prices.</strong> In Products Raw, change <strong>List Price</strong> back to <strong>String</strong> on the Data Source page, then create a calculated field <strong>List Price Clean</strong>:</p>
+<pre class="highlight"><code class="language-text">FLOAT( REPLACE( TRIM([List Price]), "$", "" ) )</code></pre>
+<p><em>Answer:</em> Null List Prices drops from 31 to <strong>0</strong>; SUM(List Price Clean) over the 361 rows = <strong>$98,743.36</strong> (vs $90,873.67 with the nulls). Max = $1,514.99. Method: pandas <code>str.replace('$','')</code> then <code>to_numeric().sum()</code>.</p>
+</li>
+<li>
+<p><strong>Replace Data Source.</strong> Build a sheet on <strong>Products Raw</strong> showing COUNTD(Product Id) by <strong>Category Clean</strong>. Then add <code>products.csv</code> as a fourth data source, and use <strong>Data → Replace Data Source…</strong> from Products Raw to it. <em>Answer:</em> Fields match only where names match exactly: Product Id vs ProductID and Category Clean (which does not exist in products.csv) show a red <strong>!</strong> in the Data pane. Right-click each → <strong>Replace References…</strong> and pick ProductID and Category. The sheet then shows the same seven categories with the same distinct counts (48/53/49/48/48/48/49), and no duplicates because products.csv has 343 rows. Delete the fourth data source afterwards (right-click → Close) or keep it; Module 4 does not mind either way.</p>
+</li>
+<li>
+<p><strong>Budget vs actual preview.</strong> In Store Budget 2026, use <strong>Custom Split</strong> on <strong>Month Raw</strong> with separator space, <strong>Last 1</strong>, instead of the REPLACE calc, and compare. <em>Answer:</em> Identical twelve values; the split version is itself a SPLIT calculation (<code>TRIM(SPLIT([Month Raw], " ", -1))</code>) that you can see with Edit. The negative token counts from the end.</p>
+</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Columns are named F1…F12 and header text appears as the first row</td>
+<td>Data Interpreter not turned on</td>
+<td>Tick <strong>Use Data Interpreter</strong> in the left panel of the Data Source page</td>
+</tr>
+<tr>
+<td><strong>Custom Split</strong> produced only one column or the wrong pieces</td>
+<td>Separator typed as <code>/</code> instead of <code>/</code> (with spaces)</td>
+<td>Edit the split, or use <strong>All</strong> columns with separator <code>/</code>; trailing spaces are handled by TRIM anyway</td>
+</tr>
+<tr>
+<td>SUM is not offered for Unit Cost or List Price; the field is under Dimensions with Abc</td>
+<td>Column is still a string because of <code>N/A</code> or <code>$</code></td>
+<td>Click the Abc icon on the Data Source page → <strong>Number (decimal)</strong>; expect 13 and 31 nulls</td>
+</tr>
+<tr>
+<td>Category Clean shows a row starting "Unknown:"</td>
+<td>A raw value not covered by the CASE, usually a typo in a WHEN string</td>
+<td>Open <strong>Describe → Load</strong> on raw Category, compare upper-cased trimmed values to the 7 WHEN strings</td>
+</tr>
+<tr>
+<td>Hierarchy order is wrong (Product Name above Category)</td>
+<td>Dropped the field in the wrong place</td>
+<td>Drag fields up or down inside the hierarchy in the Data pane</td>
+</tr>
+<tr>
+<td>Map shows "unknown" locations or marks in the wrong Portland</td>
+<td>City role without State in the view</td>
+<td>Keep State in the view (Detail) or use the Location hierarchy; <strong>Edit Locations</strong> for anything left</td>
+</tr>
+<tr>
+<td>Pivot option is greyed out</td>
+<td>StoreID is included in the selection, or only one column is selected</td>
+<td>Select only the twelve Budget columns (click first, shift-click last)</td>
+</tr>
+<tr>
+<td>Row count after pivot is not 480</td>
+<td>Not all twelve columns pivoted, or pivoted twice</td>
+<td>Click <strong>▾</strong> on the pivot → <strong>Remove Pivot</strong>, then redo with all twelve</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-text">// A2 — what Custom Split generates (Products Raw)
+Color = TRIM( SPLIT( [Color/Size], " / ", 1 ) )
+Size  = TRIM( SPLIT( [Color/Size], " / ", 2 ) )
+
+// A3 — null counters (Products Raw)
+Null Unit Costs  = SUM( IF ISNULL([Unit Cost ($)]) THEN 1 ELSE 0 END )
+Null List Prices = SUM( IF ISNULL([List Price])    THEN 1 ELSE 0 END )
+
+// A4 — naive title case (demonstrates the problem; deleted afterwards)
+Category Naive = TRIM( UPPER(LEFT([Category],1)) + LOWER(MID([Category],2)) )
+
+// A4 — the keeper
+Category Clean =
+CASE UPPER(TRIM([Category]))
+    WHEN "ACCESSORIES"  THEN "Accessories"
+    WHEN "APPAREL"      THEN "Apparel"
+    WHEN "CAMPING"      THEN "Camping"
+    WHEN "CLIMBING"     THEN "Climbing"
+    WHEN "FOOTWEAR"     THEN "Footwear"
+    WHEN "HIKING"       THEN "Hiking"
+    WHEN "WATER SPORTS" THEN "Water Sports"
+    ELSE "Unknown: " + TRIM([Category])
+END
+
+// C — month name from the pivoted header (Store Budget 2026)
+Month = TRIM( REPLACE( [Month Raw], "Budget ", "" ) )
+// equivalent Custom Split result:
+Month = TRIM( SPLIT( [Month Raw], " ", -1 ) )
+
+// Stretch 1 — recover $-prefixed prices (List Price set back to String first)
+List Price Clean = FLOAT( REPLACE( TRIM([List Price]), "$", "" ) )</code></pre>
+<p>Non-formula settings: Brand Type group (House = Meridian; Partner = Aurora, Blue Fjord, Cascadia Gear, Granite Peak, NorthForge, Summit Ridge, TrailWorks); Unit Price (bin) size 50; set Top 10 Products by Revenue = Top 10 Product Name by SUM(Line Total); Channel alias Store → In-store; geographic roles State/Province on State, City on City; default aggregation AVG on Unit Price; default number format Currency on Line Total.</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>361 rows after Data Interpreter</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>8 colors; 6 sizes</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>COUNT(Product Id) 361; null Unit Cost 13 (12 distinct products); null List Price 31 (30 distinct products)</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>7 categories; COUNTD per category 48 / 53 / 49 / 48 / 48 / 48 / 49 = 343</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>COUNT 361, COUNTD 343, 18 duplicates</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>35 subcategory rows; Water Sports $19,838,886.94</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>27 states, 38 cities on the map</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>House $15,987,709.41; Partner $34,625,510.55; total $50,613,219.96</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>28 bins; 100 bin = 26,164 lines; 0 bin 19,217; 50 bin 25,992</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Expedition Paddle 330 $803,626.14 first; Storm Kayak 710 $615,770.19 tenth; top 10 sum $6,881,731.20</td>
+</tr>
+<tr>
+<td>B6</td>
+<td>In-store $28,727,011.13; Online $21,886,208.83</td>
+</tr>
+<tr>
+<td>C</td>
+<td>480 rows; total $50,881,000; Jan $4,149,000; S001 $1,528,000</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>0 nulls; SUM(List Price Clean) $98,743.36</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-02-connecting/index.html">← L1 · 02 Connecting to data</a><a class="pn next" href="../module-04-grammar-of-tableau/index.html">L1 · 04 The grammar of Tableau →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

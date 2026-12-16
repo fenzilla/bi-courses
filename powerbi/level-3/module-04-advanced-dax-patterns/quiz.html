@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: DAX VII — advanced patterns · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li class="current"><a href="index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 04</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-04-advanced-dax-patterns-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-04-knowledge-check-dax-vii-advanced-patterns">Module 04 knowledge check: DAX VII — advanced patterns</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[PL-300]</strong> are written in the style of the PL-300 exam (objective in brackets).</p>
+<ol>
+<li>
+<p>Tomás wants an <em>ABC Class</em> slicer on his Products page, and he also wants the classes to recompute when he filters to a single year. Which statement is correct?</p>
+<ul>
+<li>A. One dynamic measure can do both</li>
+<li>B. A slicer needs a column, which is computed at refresh and is therefore static; recomputing under filters needs a measure, which cannot be a slicer. Build both</li>
+<li>C. A calculation group can make the calculated column dynamic</li>
+<li>D. Setting the column's summarization to "Don't summarize" makes it recompute at query time</li>
+</ul>
+</li>
+<li>
+<p>True or false: in the <code>Revenue by Band</code> measure, <code>SUMX ( 'Price Bands', CALCULATE ( [Total Revenue], FILTER ( VALUES ( Sales[UnitPrice] ), ... ) ) )</code>, a slicer on <code>Dates[Year]</code> has no effect because <code>Price Bands</code> is disconnected.</p>
+</li>
+<li>
+<p><strong>[PL-300 · Model the data: create calculated columns]</strong> You write a calculated column on <code>Products</code> that iterates <code>Products</code> again with an iterator and calls the measure <code>[Total Revenue]</code> inside it. The column returns the current product's own revenue for every iterated row. Why?</p>
+<ul>
+<li>A. Measures cannot be referenced in calculated columns</li>
+<li>B. Context transition converts both row contexts on <code>Products</code> into filters and their intersection is the current product; use a table built without context transition (for example <code>GROUPBY</code> with <code>CURRENTGROUP</code>) or <code>ALL</code>-based filters instead</li>
+<li>C. <code>SUMX</code> always returns the first row's value in a calculated column</li>
+<li>D. The column must be created in Power Query</li>
+</ul>
+</li>
+<li>
+<p>In the cohort retention matrix, the "Months Since = 0" column should equal the cohort size. For the Jan 2024 cohort it shows 164 at month 0 but the row for month 3 shows 164 as well. What is the most likely error?</p>
+<ul>
+<li>A. <code>EOMONTH</code> was given <code>CohortStart</code> instead of the shifted <code>PeriodStart</code></li>
+<li>B. The <code>Months Since</code> table is related to <code>Dates</code></li>
+<li>C. <code>DISTINCTCOUNT</code> should be <code>COUNTROWS</code></li>
+<li>D. <code>EDATE</code> should be <code>DATEADD</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Priya reports that the yearly <em>Lost Customers</em> values (4,074 · 5,662 · 6,210 · 8,450) do not add up to the total row. She asks you to "fix the total". What do you tell her? (2–3 sentences)</p>
+</li>
+<li>
+<p>True or false: <code>TREATAS ( OrdersWithChosen, Sales[OrderID] )</code> applies a table of order IDs as a filter on <code>Sales[OrderID]</code> even though no relationship exists between the variable table and <code>Sales</code>.</p>
+</li>
+<li>
+<p>In the basket-affinity measure, why does the pattern need a second, disconnected copy of <code>Products</code> (<code>Products Filter</code>)?</p>
+<ul>
+<li>A. Because the <code>Products</code> table is too large to slice</li>
+<li>B. Because one table cannot carry two independent filters (the chosen product and the companion product) at the same time</li>
+<li>C. Because <code>SELECTEDVALUE</code> only works on calculated tables</li>
+<li>D. Because <code>TREATAS</code> requires its source table to be disconnected</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300 · Develop a data model: create calculated tables and measures]</strong> A measure converts revenue to EUR with <code>SUMX ( VALUES ( Dates[Date] ), [Total Revenue] * LOOKUPVALUE ( ExchangeRates[Rate], ExchangeRates[RateDate], Dates[Date], ExchangeRates[ToCurrency], "EUR" ) )</code>. Three dates in the period have no rate row. What happens to the result?</p>
+<ul>
+<li>A. LOOKUPVALUE raises an error and the visual shows an error icon</li>
+<li>B. The three days contribute BLANK to the sum, so the converted total is silently lower than it should be</li>
+<li>C. The engine uses the previous day's rate automatically</li>
+<li>D. The measure returns BLANK for the whole period</li>
+</ul>
+</li>
+<li>
+<p>Lena asks why "2025 revenue in EUR" differs between the daily-rate measure (€11,309,440.71) and the average-rate measure (€11,276,473.83). Which explanation is correct?</p>
+<ul>
+<li>A. One of the two measures has a rounding bug</li>
+<li>B. The daily method weights each day's rate by that day's revenue; the average method weights every day equally. Meridian's revenue is concentrated in July and December, so the two differ</li>
+<li>C. The average-rate measure ignores the year filter</li>
+<li>D. LOOKUPVALUE returns the rate of the first day of the year</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300 · Model the data: create hierarchies / parent-child]</strong> <code>Employees[Path]</code> for Heidi Lee is <code>E0001|E0002|E0003|E0008</code>. Which expression returns <code>E0003</code>?</p>
+<ul>
+<li>A. <code>PATHLENGTH ( Employees[Path] )</code></li>
+<li>B. <code>PATHITEM ( Employees[Path], 3 )</code></li>
+<li>C. <code>PATHCONTAINS ( Employees[Path], "E0003" )</code></li>
+<li>D. <code>PATHITEMREVERSE ( Employees[Path], 3 )</code></li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300 · Visualize and analyze: hierarchies in a matrix]</strong> A matrix on the <code>Org Hierarchy</code> shows "Dana Whitfield" again as a child of Dana Whitfield, with the full company revenue. Which change in the measure fixes it?</p>
+<ul>
+<li>A. Replace <code>PATHITEM</code> with <code>PATHLENGTH</code> in the Level columns</li>
+<li>B. Compute the browse depth with <code>ISINSCOPE</code> on each level; when it exceeds the depth of the node in scope, return BLANK so the matrix hides the row</li>
+<li>C. Set the Level columns' default summarization to None</li>
+<li>D. Make the Employees–Stores relationship bidirectional</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Marcus wants a daily chart of "orders open at end of day" (placed but not shipped) for the WEB store, and he has a <code>Stores[StoreID]</code> slicer on the page. A colleague proposes <code>COUNTROWS ( FILTER ( ALL ( Sales ), Sales[OrderDate] &lt;= MAX ( Dates[Date] ) &amp;&amp; Sales[ShipDate] &gt; MAX ( Dates[Date] ) ) )</code>. What is right and what is risky about it, and what would you write instead? (2–3 sentences)</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>Slicers, axes and legends need columns, computed at refresh; query-time recomputation needs a measure, which cannot be a slicer. The standard answer is a static column plus a dynamic measure.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>False</td>
+<td><code>VALUES ( Sales[UnitPrice] )</code> and <code>[Total Revenue]</code> are evaluated in the current filter context, so the Year slicer reduces both. Only the band table is disconnected.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td>Context transition turns every active row context into a filter; two row contexts on the same table intersect to the current row. Build the per-product table with <code>GROUPBY</code>/<code>CURRENTGROUP</code> (no transition) or clear the filters explicitly.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A</td>
+<td><code>EOMONTH ( CohortStart, 0 )</code> makes every column's range end in the cohort month itself, so month 3 counts the same customers as month 0. The range must be <code>PeriodStart</code> to <code>EOMONTH ( PeriodStart, 0 )</code>.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>—</td>
+<td>Model answer: the total row evaluates the measure once over the whole date range, not as a sum of the years; set-based measures (built from distinct customer IDs with EXCEPT/INTERSECT) are non-additive by design, because summing the years would count the same customer several times. The total is correct; if she wants a sum of yearly values, that is a different number and should be labelled as such.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>True</td>
+<td><code>TREATAS</code> creates a virtual relationship: it applies the values of a table expression as a filter on the target column(s), with no physical relationship required.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>B</td>
+<td>The chosen product (from the slicer) and the companion product (on the rows) are two filters on the same fact. One <code>Products</code> table can only hold one filter per column, so the chosen product comes from a disconnected copy and is pushed onto <code>Sales[ProductID]</code> inside the measure.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>B</td>
+<td>A missing lookup returns BLANK, revenue × BLANK is BLANK, and <code>SUMX</code> skips it: the day disappears from the total without any error. Ship a <code>Days Without Rate</code> check and fill gaps upstream or with the last available rate.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>B</td>
+<td>Daily conversion is a revenue-weighted average of the rates; the simple average weights all 365 days equally. The 0.29 % gap on 2025 EUR comes from rates on the heavy July and December days.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>B</td>
+<td><code>PATHITEM</code> returns the item at the given position counting from the root (left). <code>PATHLENGTH</code> returns 4, <code>PATHCONTAINS</code> returns TRUE, <code>PATHITEMREVERSE ( ..., 3 )</code> returns <code>E0002</code>.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B</td>
+<td>The repeated name is the fill-down for a short path. Comparing the <code>ISINSCOPE</code>-based browse depth with the node's depth and returning BLANK hides the rows deeper than the node really is.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>—</td>
+<td>Model answer: the two-date filter is correct, because the active relationship only filters by OrderDate and open orders need both dates tested; <code>MAX ( Dates[Date] )</code> correctly gives the end of the day on the axis. The risk is <code>ALL ( Sales )</code>, which removes every filter on the fact's expanded table, including the WEB slicer and any Products or Customers filter; it only "works" here because store sales ship same-day and are never open. Prefer <code>CALCULATE ( COUNTROWS ( Sales ), REMOVEFILTERS ( Dates ), Sales[OrderDate] &lt;= AsOf, Sales[ShipDate] &gt; AsOf )</code> with <code>AsOf</code> in a variable, which removes only the date filter.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-03-incremental-refresh-advanced-m/index.html">← L3 · 03 Incremental refresh and advanced Power Query</a><a class="pn next" href="../module-05-external-tools/index.html">L3 · 05 Tabular Editor, DAX Studio and the external-tools ecosystem →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

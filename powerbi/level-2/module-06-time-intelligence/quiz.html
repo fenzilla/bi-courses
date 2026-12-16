@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: DAX V — time intelligence · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level"><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../../level-1/module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../../level-1/module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../../level-1/module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../../level-1/module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../../level-1/module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../../level-1/module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../../level-1/module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../../level-1/module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../../level-1/module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../../level-1/module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li class="current"><a href="index.html">06 · DAX V — time intelligence</a></li><li><a href="../module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../module-10-security/index.html">10 · Security</a></li><li><a href="../module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 06</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-06-time-intelligence-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-06-knowledge-check-dax-v-time-intelligence">Module 06 knowledge check: DAX V — time intelligence</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[PL-300]</strong> are written in the style of that certification exam (objective: <em>Model the data → Create model calculations by using DAX</em>, which includes time-intelligence and semi-additive measures).</p>
+<ol>
+<li>
+<p>What does a time-intelligence function such as <code>SAMEPERIODLASTYEAR ( Dates[Date] )</code> actually return?</p>
+<ul>
+<li>A. A scalar revenue value for the prior year</li>
+<li>B. A one-column table of dates that CALCULATE uses as a filter</li>
+<li>C. A modified copy of the Dates table with a PriorYear column</li>
+<li>D. A Boolean telling CALCULATE which year to use</li>
+</ul>
+</li>
+<li>
+<p>True or false: Time-intelligence functions work correctly on <code>Sales[OrderDate]</code> as long as the Sales table is sorted by date.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You create <code>Revenue PY = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )</code>. In a matrix by <code>Dates[Year]</code> every row is blank. The relationship <code>Sales[OrderDate]</code> → <code>Dates[Date]</code> is active. What is the most likely cause?</p>
+<ul>
+<li>A. <code>Dates</code> is not marked as a date table</li>
+<li>B. The measure must use <code>Sales[OrderDate]</code> instead</li>
+<li>C. <code>SAMEPERIODLASTYEAR</code> requires a second argument</li>
+<li>D. The relationship must be bidirectional</li>
+</ul>
+</li>
+<li>
+<p>A slicer selects 1–10 June 2025. Which function returns <strong>all</strong> of 2024, not just 1–10 June 2024?</p>
+<ul>
+<li>A. <code>DATEADD ( Dates[Date], -1, YEAR )</code></li>
+<li>B. <code>SAMEPERIODLASTYEAR ( Dates[Date] )</code></li>
+<li>C. <code>PARALLELPERIOD ( Dates[Date], -1, YEAR )</code></li>
+<li>D. <code>PREVIOUSMONTH ( Dates[Date] )</code></li>
+</ul>
+</li>
+<li>
+<p>True or false: On a matrix row for March 2026, <code>PREVIOUSYEAR ( Dates[Date] )</code> returns March 2025.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> Meridian's fiscal year runs from 1 October to 30 September. Which measure returns fiscal year-to-date revenue?</p>
+<ul>
+<li>A. <code>TOTALYTD ( [Total Revenue], Dates[Date], "10/1" )</code></li>
+<li>B. <code>TOTALYTD ( [Total Revenue], Dates[Date], "9/30" )</code></li>
+<li>C. <code>TOTALYTD ( [Total Revenue], Dates[FiscalYear] )</code></li>
+<li>D. <code>CALCULATE ( [Total Revenue], DATESYTD ( Dates[Date] ), Dates[FiscalYear] = 2026 )</code></li>
+</ul>
+</li>
+<li>
+<p>Which expression returns revenue for the twelve months ending on the last date of the current filter context?</p>
+<ul>
+<li>A. <code>CALCULATE ( [Total Revenue], DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -12, MONTH ) )</code></li>
+<li>B. <code>CALCULATE ( [Total Revenue], DATEADD ( Dates[Date], -12, MONTH ) )</code></li>
+<li>C. <code>CALCULATE ( [Total Revenue], DATESINPERIOD ( Dates[Date], TODAY (), -12, MONTH ) )</code></li>
+<li>D. <code>CALCULATE ( [Total Revenue], PARALLELPERIOD ( Dates[Date], -12, MONTH ) )</code></li>
+</ul>
+</li>
+<li>
+<p>True or false: <code>Revenue Rolling 12M</code> evaluated on the December 2025 row must equal <code>Total Revenue</code> for calendar year 2025 ($11,815,659.61).</p>
+</li>
+<li>
+<p><strong>Scenario.</strong> Dana sees <code>Revenue YoY %</code> of −8.96 % for 2026 on the executive page and asks whether the business is shrinking. Sales data ends on 2026-10-31. What do you tell her, and how do you fix the measure? (2–3 sentences)</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> You need <code>Revenue PY (to date)</code> so that the 2026 row compares January–October 2026 with January–October 2025. Which filter should be added alongside <code>SAMEPERIODLASTYEAR ( Dates[Date] )</code> inside CALCULATE?</p>
+<ul>
+<li>A. <code>Dates[Year] = 2025</code></li>
+<li>B. <code>Dates[Date] &lt;= EDATE ( MAX ( Sales[OrderDate] ), -12 )</code> with the MAX captured in a VAR before CALCULATE</li>
+<li>C. <code>REMOVEFILTERS ( Dates )</code></li>
+<li>D. <code>Dates[MonthNumber] &lt;= 10</code></li>
+</ul>
+</li>
+<li>
+<p>Why do the built-in time-intelligence functions give wrong answers on a retail 4-4-5 week calendar?</p>
+<ul>
+<li>A. They require the date table to contain week numbers</li>
+<li>B. They shift by calendar days, months and years and know nothing about week-based periods or 53-week years</li>
+<li>C. They only work on fiscal years that end on 31 December</li>
+<li>D. They cannot be used with calculation groups</li>
+</ul>
+</li>
+<li>
+<p><strong>[PL-300]</strong> <code>Inventory</code> holds month-end snapshots of <code>UnitsOnHand</code>. A matrix by Year shows <code>SUM ( Inventory[UnitsOnHand] )</code> = 1,810,662 for 2026, but the warehouse team says stock at the end of October 2026 was 134,219. Which measure returns 134,219 on the 2026 row and on the Total row?</p>
+<ul>
+<li>A. <code>CALCULATE ( SUM ( Inventory[UnitsOnHand] ), LASTDATE ( Dates[Date] ) )</code></li>
+<li>B. <code>AVERAGE ( Inventory[UnitsOnHand] )</code></li>
+<li>C. <code>CALCULATE ( SUM ( Inventory[UnitsOnHand] ), LASTNONBLANK ( Dates[Date], CALCULATE ( SUM ( Inventory[UnitsOnHand] ) ) ) )</code></li>
+<li>D. <code>SUMX ( VALUES ( Dates[YearMonth] ), CALCULATE ( SUM ( Inventory[UnitsOnHand] ) ) )</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Marcus builds <code>Units On Hand (LASTDATE)</code> with <code>LASTDATE ( Dates[Date] )</code>. Month rows look right but the Year 2026 row and the Total row are blank. Explain why in one or two sentences and name the fix.</p>
+</li>
+<li>
+<p><strong>[PL-300]</strong> Lena wants the average revenue per month for the period selected in a Year slicer. Which measure is correct?</p>
+<ul>
+<li>A. <code>AVERAGE ( Sales[LineTotal] )</code></li>
+<li>B. <code>DIVIDE ( [Total Revenue], 12 )</code></li>
+<li>C. <code>AVERAGEX ( VALUES ( Dates[YearMonth] ), [Total Revenue] )</code></li>
+<li>D. <code>AVERAGEX ( Sales, Sales[LineTotal] )</code></li>
+</ul>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>Every time-intelligence function is a table function returning dates; CALCULATE replaces the existing Dates[Date] filter with that table.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>False</td>
+<td>Fact date columns have gaps (days with no sales) and cannot be marked; always pass the marked date table's Date column.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A</td>
+<td>Without the date-table mark, the Year filter from the matrix stays in place alongside the shifted dates and the intersection is empty, so every row is blank. B is backwards; C and D are false.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>C</td>
+<td>PARALLELPERIOD expands the selection to the whole year before shifting. DATEADD and SAMEPERIODLASTYEAR keep the 1–10 June shape; PREVIOUSMONTH returns May 2025.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>False</td>
+<td>PREVIOUSYEAR returns the entire previous year (all of 2025), not the same month; SAMEPERIODLASTYEAR returns March 2025.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>B</td>
+<td>The optional argument is the fiscal year END date. "10/1" would start the year on 2 October; C passes a non-date column; D uses the calendar year start and hard-codes a year.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A</td>
+<td>DATESINPERIOD anchored at MAX(Dates[Date]) walks back exactly twelve months per row. B shifts the selection instead of extending it; C anchors every row at today; D is a shift of whole periods, not a window.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>True</td>
+<td>The window at 2025-12-31 is 2025-01-01 to 2025-12-31, which is calendar 2025; this is the standard sanity check for a rolling measure.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>—</td>
+<td>Model answer: the business grew; 2026 holds only ten months and the naive measure compares them with all twelve months of 2025. Cap the prior-year dates at the same elapsed point (Dates[Date] &lt;= EDATE(last sales date, −12)), which gives Jan–Oct 2025 = $9,504,432.82 and +13.18 % growth, in line with monthly YoY figures around 15 % late in the year.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>B</td>
+<td>Multiple filter arguments on the same column are intersected, so the prior-year set is trimmed to dates on or before 2025-10-31. A hard-codes a year; C removes the date filter entirely; D would also trim complete prior years on the 2025 row and breaks for fiscal views.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B</td>
+<td>Built-in functions assume the Gregorian calendar; week-based periods need offset columns (or a calculation group built on them, Module 7).</td>
+</tr>
+<tr>
+<td>12</td>
+<td>C</td>
+<td>LASTNONBLANK finds the last date that has a snapshot (2026-10-31). A returns blank on 2026 and Total because the Dates table ends on 2026-12-31 with no snapshot; B averages rows, not balances; D sums across months again.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>—</td>
+<td>Model answer: LASTDATE takes the last date in the filter context, which for 2026 and the Total is 2026-12-31 because Dates covers the whole year, and no inventory snapshot exists on that date. Use LASTNONBLANK with CALCULATE(SUM(...)) or LASTNONBLANKVALUE so the measure finds the last date that actually has data (2026-10-31 = 134,219).</td>
+</tr>
+<tr>
+<td>14</td>
+<td>C</td>
+<td>Iterate the months in context, evaluate the measure for each, and average the results ($984,638.30 for 2025). A and D average order lines (~$299); B assumes twelve months and is wrong for 2026's ten.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-05-iterators-variables/index.html">← L2 · 05 DAX IV — iterators and variables</a><a class="pn next" href="../module-07-table-functions-patterns/index.html">L2 · 07 DAX VI — table functions, calculation groups and field parameters →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

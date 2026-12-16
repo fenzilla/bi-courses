@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: The BI landscape and the Power BI ecosystem · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li class="current"><a href="index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 01</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-01-landscape-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-01-danas-first-look-at-revenue">Lab 01: Dana's first look at revenue</h1>
+<p><strong>Course:</strong> Power BI · Level 1 · Module 01<br />
+<strong>Time:</strong> 60–75 minutes (plus up to 15 minutes if you still need to install Power BI Desktop)<br />
+<strong>Stakeholder request:</strong> Dana Whitfield, CEO, asks: "Before we build anything fancy, I just want one number I can trust: how much revenue has Meridian made since 2022, and how is it trending by year?"<br />
+<strong>You will build:</strong> A one-page Power BI report with a card showing total revenue and a column chart of revenue by year, saved as the first file in the course chain.<br />
+<strong>Start from:</strong> Nothing. This is the first lab; there is no previous file.<br />
+<strong>Save as:</strong> <code>Meridian-L1-M01.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>shared-data/data/L1-core/sales_all.csv</code> (169,502 rows, one per order line). Copy the whole <code>L1-core</code> folder to a short local path such as <code>C:\Meridian\data\L1-core</code>. Create a second folder, <code>C:\Meridian\work</code>, for your <code>.pbix</code> files. Avoid folders that OneDrive syncs and paths with spaces.</li>
+<li>A Windows 10 (64-bit) or Windows 11 PC, or a way to run Windows (see Part A).</li>
+<li>Concepts from the lecture this lab exercises: the analytics workflow (the "The analytics workflow" slide), Desktop vs Service (the "Power BI Desktop vs Power BI Service" slide), the Desktop UI tour (the "Power BI Desktop: the window at a glance" and "The four views and the ribbon" slides), Get data and default summarization (the "Getting data: from the Get data button to a loaded table" slide), and the demo (the "Demo: Dana's first look at revenue" slide).</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>Not applicable: Lab 01 starts from scratch. If you later lose <code>Meridian-L1-M01.pbix</code>, redo Parts C to E of this lab (about 25 minutes).</p>
+<hr />
+<h2 id="part-a-install-power-bi-desktop-15-min-skip-if-already-installed">Part A: Install Power BI Desktop (≈15 min, skip if already installed)</h2>
+<p>Power BI Desktop runs on Windows only. There is no Mac or Linux version, and the browser-based Power BI Service cannot replace it for these labs because it cannot open local files or build the data model the way Desktop does.</p>
+<p><strong>On Windows (recommended path):</strong></p>
+<ol>
+<li>Open the <strong>Microsoft Store</strong> app from the Start menu.</li>
+<li>Search for <strong>Power BI Desktop</strong> (publisher: Microsoft Corporation) and click <strong>Get</strong> (or <strong>Install</strong>). The Store version updates itself automatically every month, which keeps you in step with the course.</li>
+<li>If the Microsoft Store is blocked on your machine (common on company laptops), download the installer instead from the Microsoft Download Center page for Power BI Desktop (search "Download Power BI Desktop" on microsoft.com), choose the 64-bit <code>.exe</code>, and run it with the default options. You will need to re-download new versions yourself.</li>
+<li>Launch <strong>Power BI Desktop</strong>. A welcome window appears; close it. If a sign-in prompt appears, you can skip it: signing in is only needed to publish (Module 11). If you do sign in, use a work or school account; personal accounts such as outlook.com are not accepted by the Power BI Service.</li>
+<li>Check your version: <strong>Help → About</strong>. The course assumes a 2026 monthly release. Any release from the last few months is fine.</li>
+</ol>
+<p><strong>On a Mac:</strong> you need Windows. Pick one of these before the lab, because each takes time to set up:</p>
+<ul>
+<li><strong>Parallels Desktop</strong> (paid): runs Windows 11 for ARM in a virtual machine on both Intel and Apple-silicon Macs. The smoothest option.</li>
+<li><strong>Another virtual machine</strong>: VMware Fusion (free for personal use) or UTM (free) can run Windows 11 for ARM on Apple silicon, or Windows 10/11 on Intel Macs. Give the VM at least 8 GB of RAM.</li>
+<li><strong>A cloud Windows desktop</strong>: Windows 365 Cloud PC, Azure Virtual Desktop, or a Windows virtual machine from any cloud provider, accessed through Remote Desktop. Your organization's IT team may already offer one; ask Sam's equivalent.</li>
+<li><strong>Boot Camp</strong> only works on older Intel Macs.</li>
+</ul>
+<p>Inside Windows, follow steps 1–5 above. Copy the <code>L1-core</code> folder into the Windows file system (not a shared Mac folder) to avoid slow or failing file connectors.</p>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A:</strong> Power BI Desktop opens to an empty report. <strong>Help → About</strong> shows a version number and the words "Power BI Desktop". If you have signed in, your name appears at the top right; if not, a <strong>Sign in</strong> link appears there instead. Both are fine.</p>
+</blockquote>
+<h2 id="part-b-tour-the-window-10-min">Part B: Tour the window (≈10 min)</h2>
+<p>Nothing to build yet; just find each part so the rest of the lab is familiar. Keep the empty report open.</p>
+<ol>
+<li>Look at the <strong>ribbon</strong> across the top. Click each tab in turn and read the group names: <strong>Home</strong>, <strong>Insert</strong>, <strong>Modeling</strong>, <strong>View</strong>, <strong>Optimize</strong>, <strong>Help</strong>. Return to <strong>Home</strong>.</li>
+<li>On the <strong>Home</strong> tab, find the <strong>Get data</strong> button at the left. Click the small arrow under it to see the short list of common sources (Excel workbook, Text/CSV, Web, SQL Server and others). Press <strong>Esc</strong> to close the list without choosing anything.</li>
+<li>Next to <strong>Get data</strong>, find the <strong>OneLake catalog</strong> button. It browses Microsoft Fabric items in the cloud; you will not use it in Level 1. Do not click it now, or if you do, close the window it opens.</li>
+<li>Look at the <strong>left edge</strong> of the window for the column of view icons. Hover over each to read its tooltip: <strong>Report view</strong> (top, selected), <strong>Table view</strong>, <strong>Model view</strong>, <strong>DAX query view</strong>. Depending on your release you may also see a <strong>TMDL view</strong> marked as preview; ignore it.</li>
+<li>Click <strong>Table view</strong>, then <strong>Model view</strong>, then back to <strong>Report view</strong>. Both are empty because you have not loaded data yet.</li>
+<li>On the right, identify the three panes side by side: <strong>Filters</strong>, <strong>Visualizations</strong>, and <strong>Data</strong>. Each has a small arrow at its top that collapses it to a thin strip; click the arrow on the <strong>Filters</strong> pane to collapse it, then click the strip to expand it again.</li>
+<li>Look at the <strong>bottom</strong> of the canvas: a tab labelled <strong>Page 1</strong> and a <strong>+</strong> button for adding pages, like worksheet tabs in Excel.</li>
+<li>Open <strong>View</strong> on the ribbon. Note the <strong>Show panes</strong> group (or similar), where you can turn panes back on if one disappears. Return to <strong>Home</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Power BI Desktop in Report view, empty canvas, with the Home tab active and the Filters, Visualizations and Data panes visible on the right.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> You can point to the four view icons on the left, the six ribbon tabs across the top, and the three panes on the right. The <strong>Data</strong> pane is empty and says there is no data yet.</p>
+</blockquote>
+<h2 id="part-c-load-the-sales-data-10-min">Part C: Load the sales data (≈10 min)</h2>
+<ol>
+<li><strong>Home → Get data → Text/CSV</strong>. (Click the arrow under <strong>Get data</strong> and choose <strong>Text/CSV</strong>, or click the main button and pick <strong>Text/CSV</strong> from the gallery, then <strong>Connect</strong>.)</li>
+<li>Browse to your local copy of <code>L1-core</code>, select <code>sales_all.csv</code>, and click <strong>Open</strong>.</li>
+<li>A preview window appears. Check the three dropdowns at the top read <strong>File origin: 65001: Unicode (UTF-8)</strong>, <strong>Delimiter: Comma</strong>, and <strong>Data type detection: Based on first 200 rows</strong>. Check the columns: <code>OrderID</code>, <code>OrderLineID</code>, <code>OrderDate</code>, <code>ShipDate</code>, <code>CustomerID</code>, <code>ProductID</code>, <code>StoreID</code>, <code>Quantity</code>, <code>UnitPrice</code>, <code>Discount</code>, <code>LineTotal</code>, <code>LineCost</code>, <code>PromoCode</code>. <code>OrderDate</code> and <code>ShipDate</code> should show a calendar icon (date type); <code>LineTotal</code> should show a decimal number icon.</li>
+<li>Click <strong>Load</strong> (not <strong>Transform data</strong>; that opens Power Query, which is Module 3). A progress window appears for a few seconds.</li>
+<li>In the <strong>Data</strong> pane on the right, expand the table <strong>sales_all</strong>. You should see its 13 fields. Numeric fields (<code>Quantity</code>, <code>UnitPrice</code>, <code>Discount</code>, <code>LineTotal</code>, <code>LineCost</code>, <code>ProductID</code>) show a small sigma (Σ) icon, which means Power BI will summarize them by default.</li>
+<li>Click <strong>Table view</strong> on the left edge. The rows appear in a grid. Look at the status bar at the bottom left: it reports the table name and row count.</li>
+<li>Return to <strong>Report view</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Table view showing sales_all with the status bar reading 169,502 rows.</em></p>
+<p>✅ <strong>Checkpoint C:</strong> In Table view the status bar reads <strong>Table: sales_all (169,502 rows)</strong>. In the Data pane, <code>sales_all</code> has <strong>13</strong> fields, and <code>OrderDate</code> shows a date (calendar) icon. If the count is different, see Troubleshooting.</p>
+</blockquote>
+<h2 id="part-d-build-danas-revenue-card-and-the-chart-by-year-20-min">Part D: Build Dana's revenue card and the chart by year (≈20 min)</h2>
+<h3 id="d1-format-revenue-as-currency">D1: Format revenue as currency</h3>
+<p>Doing this once means every visual shows dollars.</p>
+<ol>
+<li>In the <strong>Data</strong> pane, click the field name <strong>LineTotal</strong> (click the text, not the checkbox) so it is highlighted.</li>
+<li>A <strong>Column tools</strong> tab appears on the ribbon. Click it.</li>
+<li>In the <strong>Formatting</strong> group, open the <strong>Format</strong> dropdown and choose <strong>Currency</strong>. Leave the currency symbol as <strong>$ English (United States)</strong> and set the decimal places box to <strong>2</strong>.</li>
+<li>In the <strong>Properties</strong> group of the same tab, confirm <strong>Summarization</strong> reads <strong>Sum</strong>. This is the default summarization: the reason you will get a total without writing a formula.</li>
+</ol>
+<h3 id="d2-the-total-revenue-card">D2: The total revenue card</h3>
+<ol start="5">
+<li>Click an empty area of the report canvas so no visual is selected.</li>
+<li>In the <strong>Visualizations</strong> pane, click the <strong>Card</strong> visual (the icon showing a large "123"). Recent releases also offer a newer card visual, listed separately with a different icon; use the classic <strong>Card</strong> so the setting names below match. An empty card appears on the canvas.</li>
+<li>With the card selected, drag <strong>LineTotal</strong> from the <strong>Data</strong> pane into the <strong>Fields</strong> well of the card (or tick its checkbox). The well reads <strong>Sum of LineTotal</strong> and the card shows <strong>$50.61M</strong>.</li>
+<li>Still with the card selected, click the <strong>Format visual</strong> icon in the Visualizations pane (the paintbrush). Expand <strong>Callout value</strong>.</li>
+<li>Set <strong>Display units</strong> to <strong>None</strong> and <strong>Value decimal places</strong> to <strong>2</strong>. The card now reads <strong>$50,613,219.96</strong>.</li>
+<li>Optionally expand <strong>Category label</strong> and leave it on, so the card is titled "Sum of LineTotal". (Module 7 replaces this implicit measure with a proper "Total Revenue" measure.)</li>
+<li>Drag the card's corner handle to make it about a quarter of the canvas wide and move it to the top left.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a card visual at the top left of the canvas reading $50,613,219.96 with the label Sum of LineTotal.</em></p>
+<p>✅ <strong>Checkpoint D1:</strong> The card reads <strong>$50,613,219.96</strong>. Method: SUM of <code>LineTotal</code> across all 169,502 rows, no filters. If you see <strong>50.61M</strong>, Display units is still Auto. If you see a count or a different number, see Troubleshooting.</p>
+</blockquote>
+<h3 id="d3-revenue-by-year">D3: Revenue by year</h3>
+<ol start="12">
+<li>Click an empty area of the canvas so the card is no longer selected.</li>
+<li>In the <strong>Visualizations</strong> pane, click <strong>Clustered column chart</strong>. An empty chart appears; move it to the right of the card and enlarge it.</li>
+<li>Drag <strong>OrderDate</strong> from the Data pane into the <strong>X-axis</strong> well. Because Power BI's Auto date/time feature is on by default, it arrives as a <strong>Date Hierarchy</strong> with the levels Year, Quarter, Month, Day. The chart shows the top level, <strong>Year</strong>.</li>
+<li>Drag <strong>LineTotal</strong> into the <strong>Y-axis</strong> well. It reads <strong>Sum of LineTotal</strong>. You should see five columns, 2022 to 2026, rising each year except 2026, which is lower because the data ends in October 2026.</li>
+<li>Hover over each column. The tooltip shows the year and the exact value.</li>
+<li>Optional: in <strong>Format visual</strong>, turn on <strong>Data labels</strong> so the values print above the columns (they will appear in millions, such as 8.21M, which is fine).</li>
+<li>Optional: in <strong>Format visual → Title</strong>, change the title text to <strong>Revenue by year</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a clustered column chart with five columns labelled 2022, 2023, 2024, 2025, 2026, the 2025 column the tallest, and a tooltip over 2025 reading $11,815,659.61.</em></p>
+<p>✅ <strong>Checkpoint D2:</strong> Hovering the five columns shows these values (SUM of <code>LineTotal</code> by year of <code>OrderDate</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>$8,207,620.96</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>$9,366,952.25</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>$10,465,846.94</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>$11,815,659.61</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>$10,757,140.20 (January to October only)</td>
+</tr>
+</tbody>
+</table>
+<p>If you see one column per day or per date instead of per year, see Troubleshooting.</p>
+</blockquote>
+<h2 id="part-e-rename-the-page-and-save-5-min">Part E: Rename the page and save (≈5 min)</h2>
+<ol>
+<li>At the bottom of the canvas, double-click the <strong>Page 1</strong> tab (or right-click it and choose <strong>Rename Page</strong>). Type <strong>Revenue overview</strong> and press <strong>Enter</strong>.</li>
+<li><strong>File → Save as</strong>. Browse to your work folder (for example <code>C:\Meridian\work</code>).</li>
+<li>Enter the file name <strong>Meridian-L1-M01</strong> and keep the file type as <strong>Power BI files (*.pbix)</strong>. Click <strong>Save</strong>.</li>
+<li>Check the window title bar now reads <strong>Meridian-L1-M01 - Power BI Desktop</strong>.</li>
+<li>Close Power BI Desktop, then reopen the file by double-clicking it in File Explorer. The card and chart should reappear exactly as you left them, because a <code>.pbix</code> file stores the data as well as the report.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> <code>Meridian-L1-M01.pbix</code> exists in your work folder, is larger than 1 MB (it contains the 169,502 rows), and reopens to a page named <strong>Revenue overview</strong> with the card reading <strong>$50,613,219.96</strong>.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L1-M01.pbix</code> (done in Part E).</li>
+<li>What you built: a working Power BI Desktop installation; one loaded table of 169,502 order lines; a card and a column chart answering Dana's question using only default summarization and the automatic date hierarchy.</li>
+<li>What's next: Module 02 opens this file. Sam from IT hands over the full set of raw extracts (products, stores, customers, dates, an Excel workbook and a folder of 58 monthly sales files), and you will replace this single-file sales query with the combined folder.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li>Add a second card showing total <strong>Quantity</strong> (units sold). — <em>Answer:</em> Click blank canvas, choose <strong>Card</strong>, drag <code>Quantity</code> into it; set Display units to None. It reads <strong>210,224</strong>.</li>
+<li>Change the card from revenue to the number of distinct orders. Duplicate the revenue card (Ctrl+C, Ctrl+V), drag <code>OrderID</code> into its field well in place of <code>LineTotal</code>, then click the arrow on the field in the well and choose <strong>Count (Distinct)</strong>. — <em>Answer:</em> <strong>108,695</strong> distinct orders (there are 169,502 lines because orders have 1–4 lines each).</li>
+<li>Add a <strong>Clustered bar chart</strong> of <code>LineTotal</code> by <code>PromoCode</code>. — <em>Answer:</em> the blank (no promo code) bar is by far the largest at <strong>$26,759,378.54</strong>; LOYAL5 is the largest named code at <strong>$5,160,483.19</strong>, and BF25 the smallest at <strong>$4,080,750.16</strong>.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The card reads <strong>50.61M</strong> instead of the full number</td>
+<td>Display units default to Auto</td>
+<td>Select the card, <strong>Format visual → Callout value → Display units → None</strong>, decimal places <strong>2</strong></td>
+</tr>
+<tr>
+<td>The card reads <strong>Count of LineTotal</strong> or a small number like 169,502</td>
+<td><code>LineTotal</code> loaded as text, so the default summarization is Count</td>
+<td>Remove the query (<strong>Home → Transform data</strong> is Module 3; for now, <strong>Home → Get data</strong> again and check the preview shows a decimal icon on <code>LineTotal</code>), or check the file was not edited and re-saved by Excel</td>
+</tr>
+<tr>
+<td>The column chart shows hundreds of thin columns (one per date) instead of five years</td>
+<td>OrderDate was placed as a plain date, not the Date Hierarchy, or Auto date/time is off</td>
+<td>In the X-axis well, click the arrow on the field and choose <strong>Date Hierarchy</strong>. If that option is missing: <strong>File → Options and settings → Options → Current file → Data Load → Auto date/time</strong>, tick it, then reload</td>
+</tr>
+<tr>
+<td>Row count is not 169,502</td>
+<td>The file was opened and saved in Excel (which can truncate or reformat), or a partial download</td>
+<td>Re-copy <code>sales_all.csv</code> from <code>shared-data/data/L1-core</code>, then <strong>Home → Refresh</strong></td>
+</tr>
+<tr>
+<td>Dates appear as text (an "ABC" icon on <code>OrderDate</code>)</td>
+<td>Locale or encoding mismatch in the preview</td>
+<td>In the preview, confirm File origin is UTF-8 and the date column shows a calendar icon; the file uses ISO <code>yyyy-mm-dd</code> dates, which load correctly in any locale</td>
+</tr>
+<tr>
+<td>Microsoft Store shows no Install button, or the app is missing</td>
+<td>Store blocked by company policy, or a 32-bit / unsupported Windows build</td>
+<td>Use the Download Center installer (Part A step 3); Power BI Desktop requires 64-bit Windows 10 or 11</td>
+</tr>
+<tr>
+<td>On a Mac, Desktop cannot see the <code>L1-core</code> folder</td>
+<td>Files are in a shared macOS folder the VM mounts slowly or read-only</td>
+<td>Copy the folder into the Windows file system inside the VM (for example <code>C:\Meridian\data</code>)</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>This lab uses no DAX, M or SQL formulas: both visuals rely on the default <strong>Sum</strong> summarization of <code>LineTotal</code> and the automatic date hierarchy on <code>OrderDate</code>. (The stretch goal uses the field-well summarization <strong>Count (Distinct)</strong> on <code>OrderID</code>, also without a formula.)</p>
+<p>Settings used, in order:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td><code>LineTotal</code> → <strong>Column tools → Format = Currency</strong>, 2 decimals, Summarization = Sum</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Card visual, field = <code>LineTotal</code> (Sum), <strong>Callout value → Display units = None</strong>, decimal places = 2</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Clustered column chart, X-axis = <code>OrderDate</code> (Date Hierarchy, Year level), Y-axis = <code>LineTotal</code> (Sum)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Page renamed <strong>Revenue overview</strong>; saved as <code>Meridian-L1-M01.pbix</code></td>
+</tr>
+</tbody>
+</table>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Power BI Desktop opens; Help → About shows a version</td>
+</tr>
+<tr>
+<td>B</td>
+<td>4 view icons, 6 ribbon tabs, 3 panes located</td>
+</tr>
+<tr>
+<td>C</td>
+<td>sales_all: 169,502 rows, 13 fields</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>Sum of LineTotal = $50,613,219.96</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>2022 $8,207,620.96 · 2023 $9,366,952.25 · 2024 $10,465,846.94 · 2025 $11,815,659.61 · 2026 $10,757,140.20</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Meridian-L1-M01.pbix reopens with page "Revenue overview"</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>Sum of Quantity = 210,224</td>
+</tr>
+<tr>
+<td>Stretch 2</td>
+<td>Count (Distinct) of OrderID = 108,695</td>
+</tr>
+<tr>
+<td>Stretch 3</td>
+<td>(blank) $26,759,378.54; LOYAL5 $5,160,483.19; FALL10 $5,033,168.95; SPRING10 $5,017,757.78; SUMMER15 $4,561,681.34; BF25 $4,080,750.16</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><span></span><a class="pn next" href="../module-02-get-data/index.html">L1 · 02 Getting data →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

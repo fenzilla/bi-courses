@@ -1,0 +1,29 @@
+// Module 8, Part A: visual calculations
+// Add each one with the matrix selected: Home -> New visual calculation.
+// Matrix layout: Dates[Year] > Dates[MonthName] on rows, [Total Revenue] in values.
+// MonthName must be sorted by MonthNumber (Column tools -> Sort by column).
+
+Running Total = RUNNINGSUM ( [Total Revenue] )
+
+MoM Change % =
+DIVIDE (
+    [Total Revenue] - PREVIOUS ( [Total Revenue] ),
+    PREVIOUS ( [Total Revenue] )
+)
+
+-- Ranks across all 58 months on the ROWS axis
+Rank All Months = RANK ( DENSE, ROWS, ORDERBY ( [Total Revenue], DESC ) )
+
+-- Restarts at each Year (the highest level of the rows hierarchy).
+-- If your Desktop build rejects the trailing reset argument, use the
+-- Rank template from the New visual calculation drop-down and add the
+-- reset argument IntelliSense offers (HIGHESTPARENT).
+Rank in Year =
+RANK ( DENSE, ROWS, ORDERBY ( [Total Revenue], DESC ), HIGHESTPARENT )
+
+% of Year = DIVIDE ( [Total Revenue], COLLAPSE ( [Total Revenue], ROWS ) )
+
+3M Moving Avg = MOVINGAVERAGE ( [Total Revenue], 3 )
+
+-- Optional: running total that restarts every year (a YTD without date functions)
+Running Total YTD = RUNNINGSUM ( [Total Revenue], HIGHESTPARENT )

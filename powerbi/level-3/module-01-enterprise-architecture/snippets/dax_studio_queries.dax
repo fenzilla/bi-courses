@@ -1,0 +1,46 @@
+-- Part B step 31: run in DAX Studio with Server Timings ON and
+-- "Clear Cache then Run". Expect an aggregation HIT: the Server Timings
+-- grid shows a "RewriteAttempted" event whose details say matchFound and
+-- name WebSessions_Agg, and the storage-engine query is a VertiPaq SCAN
+-- (Import), not a SQL event.
+EVALUATE
+SUMMARIZECOLUMNS (
+    WebDevice[Device],
+    "Sessions", [Sessions],
+    "Conversions", [Conversions],
+    "Revenue", [Web Revenue Attributed]
+)
+ORDER BY WebDevice[Device]
+-- Expected: Desktop 105078 / 6659 / 1404549.59
+--           Mobile  174078 / 11228 / 2371384.08
+--           Tablet   20844 / 1259 /  266895.57
+
+-- Step 32: expect a MISS. SessionHour exists only in the detail table, so the
+-- rewrite fails (attemptFailed, "column not in aggregation") and the
+-- storage-engine event is class SQL with a SELECT ... GROUP BY SessionHour
+-- sent to the source. Total runtime is noticeably higher.
+EVALUATE
+SUMMARIZECOLUMNS (
+    WebSessions[SessionHour],
+    "Sessions", [Sessions]
+)
+ORDER BY WebSessions[SessionHour]
+-- Expected: 24 rows, each between 12,222 (hour 3) and 12,668 (hour 11).
+
+-- Step 33: a hit through the Dates dimension (Import calculated table).
+EVALUATE
+SUMMARIZECOLUMNS (
+    Dates[Year],
+    "Sessions", [Sessions],
+    "Conversion Rate", [Conversion Rate]
+)
+-- Expected: 2025 167,749 (6.42%); 2026 132,251 (6.33%).
+
+-- Stretch 2: see the join type change when "Assume referential integrity"
+-- is ticked on WebSessions -> WebDevice. Run with Server Timings on and read the
+-- SQL text: LEFT OUTER JOIN before, INNER JOIN after.
+EVALUATE
+SUMMARIZECOLUMNS (
+    WebDevice[Device],
+    "Avg Pages", AVERAGE ( WebSessions[PagesViewed] )
+)

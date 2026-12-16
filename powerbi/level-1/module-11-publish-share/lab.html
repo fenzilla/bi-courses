@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Publishing and sharing · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li class="current"><a href="index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 11</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-11-publish-share-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-11-publish-dashboard-app-refresh">Lab 11: Publish, dashboard, app, refresh</h1>
+<p><strong>Course:</strong> Power BI · Level 1 · Module 11<br />
+<strong>Time:</strong> 60–75 minutes<br />
+<strong>Stakeholder request:</strong> Dana Whitfield, CEO, asks: "I want the Meridian numbers on one screen on my phone, and an email the moment total revenue passes $50 million." Sam Kowalczyk, IT / Data Platform lead, adds: "Publish to a Dev workspace, not My workspace, and tell me how refresh is going to work."<br />
+<strong>You will build:</strong> a published report and semantic model in a <code>Meridian Analytics (Dev)</code> workspace, a <code>Meridian Executive</code> dashboard with a data alert, a working (or documented) refresh plan, and an app for an Executives audience.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M10.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M11.pbix</code> plus the published items in the Service</p>
+<blockquote class="callout c9888"><p>⚠️ <strong>This lab requires a Power BI account</strong>: a Microsoft Fabric trial or a Power BI Pro licence, signed in to Power BI Desktop. A Free licence lets you publish only to My workspace. If you cannot get an account, read Parts A–F so you know the steps, then complete the <strong>Offline alternative</strong> at the end of this lab (export to PDF and write the publishing plan). It is a full, gradable deliverable.</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>Meridian-L1-M10.pbix</code>; <code>shared-data/data/L1-core/</code> (the CSV folder your model reads); optionally a OneDrive for Business or SharePoint Online site you can write to.</li>
+<li>Account: open a browser at the Power BI Service (<code>app.powerbi.com</code>), sign in, click your initials top-right (the account manager) and, if offered, <strong>Start trial</strong>. Wait for the confirmation before Part A.</li>
+<li>Concepts from the lecture this lab exercises, in order: the Service and workspaces (the "Desktop builds, the Service shares", "Touring the Fabric portal", "My workspace vs shared workspaces" and "Workspace roles" slides), publishing and the semantic model / report split (the "Publishing from Power BI Desktop", "What publishing creates" and "Semantic model vs report" slides), dashboards, pinning, apps, sharing (the "Dashboards vs reports", "Pinning tiles and live pages", "Apps", "Sharing options" and "Licensing for consumers" slides), refresh and gateways (the "Scheduled refresh", "Why file sources need a gateway", "Personal mode vs standard mode" and "The gateway-free alternative" slides), endorsement and labels (the "Sensitivity labels and endorsement" and "Bringing the numbers to people" slides).</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>Open <code>Meridian-L1-M08.pbix</code> or later if you have it. If you have nothing, load <code>sales_all.csv</code>, <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code> and <code>dates.csv</code> from <code>L1-core</code>, create the four relationships (Sales → Products on ProductID, Stores on StoreID, Customers on CustomerID, Dates on OrderDate → Date), create the measures below in a <code>_Measures</code> table, and build one page named <strong>Overview</strong> with four cards (Total Revenue, Gross Margin, Order Count, Average Order Value) and a line chart of Total Revenue by Dates[YearMonth]. That is enough for every part of this lab.</p>
+<p><pre class="highlight"><code class="language-dax">Total Revenue = SUM ( Sales[LineTotal] )</code></pre><br />
+<pre class="highlight"><code class="language-dax">Total Cost = SUM ( Sales[LineCost] )</code></pre><br />
+<pre class="highlight"><code class="language-dax">Gross Margin = [Total Revenue] - [Total Cost]</code></pre><br />
+<pre class="highlight"><code class="language-dax">Order Count = DISTINCTCOUNT ( Sales[OrderID] )</code></pre><br />
+<pre class="highlight"><code class="language-dax">Average Order Value = DIVIDE ( [Total Revenue], [Order Count] )</code></pre></p>
+<hr />
+<h2 id="part-a-sign-in-create-a-workspace-publish-15-min">Part A: Sign in, create a workspace, publish (≈15 min)</h2>
+<ol>
+<li>Open <code>Meridian-L1-M10.pbix</code> in Power BI Desktop. Immediately <strong>File → Save as</strong> <code>Meridian-L1-M11.pbix</code> so you never overwrite Module 10's file.</li>
+<li>In the top-right corner of Desktop, click <strong>Sign in</strong> and use the account you started the trial with. Your name should appear where the Sign in link was.</li>
+<li>Switch to the browser. In the Service, click <strong>Workspaces</strong> in the left navigation pane, then <strong>+ New workspace</strong> (at the bottom of the workspace list).</li>
+<li>Name it exactly <code>Meridian Analytics (Dev)</code>. Leave the description blank. If an <strong>Advanced</strong> section offers a licence mode, choose <strong>Trial</strong> (or <strong>Pro</strong> if you have Pro and no trial). Click <strong>Apply</strong>.</li>
+<li>The new, empty workspace opens. Note the buttons across the top: <strong>+ New item</strong>, <strong>Manage access</strong>, <strong>Settings</strong> (the gear or the <strong>...</strong> menu).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the empty Meridian Analytics (Dev) workspace with the Manage access button visible.</em></p>
+</blockquote>
+<ol start="6">
+<li>Back in Desktop: <strong>Home → Publish</strong> (the Share group, right end of the Home ribbon). If prompted, click <strong>Save</strong>.</li>
+<li>In the <strong>Publish to Power BI</strong> dialog, select <strong>Meridian Analytics (Dev)</strong> and click <strong>Select</strong>. Wait for "Success!".</li>
+<li>Click the link <strong>Open 'Meridian-L1-M11.pbix' in Power BI</strong>. The report opens in the Service in reading view.</li>
+<li>Test it: pick a year in the Year slicer, right-click a store on the map and drill through to Store detail, click your navigation buttons and the <strong>Reset</strong> button (the Reset view bookmark from Module 9). In the Service a plain click works; no Ctrl needed. Everything from Modules 9 and 10 should work in the browser.</li>
+<li>Click <strong>Meridian Analytics (Dev)</strong> in the breadcrumb at the top to return to the workspace. You should see <strong>two</strong> items named <code>Meridian-L1-M11</code>: one with the <strong>report</strong> icon and one with the <strong>semantic model</strong> icon. Hover over each to see its type.</li>
+<li>Rename both using the <strong>More options (...)</strong> menu that appears when you hover over a row → <strong>Settings</strong> (semantic model) or <strong>Rename</strong> (report): semantic model → <code>Meridian Sales</code>; report → <code>Meridian Sales Overview</code>.</li>
+<li>Open the semantic model's <strong>More options (...) → View lineage</strong> (or the workspace's <strong>Lineage view</strong> toggle, top-right). Note the arrow from the semantic model to the report. Close it.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A:</strong> The workspace lists exactly two items, <code>Meridian Sales</code> (semantic model) and <code>Meridian Sales Overview</code> (report). Opening the report and clearing all filters, the Total Revenue card reads <strong>$50,613,219.96</strong>, the same number as in Desktop, because the Service holds the data you imported when you saved.</p>
+</blockquote>
+<h2 id="part-b-build-the-meridian-executive-dashboard-15-min">Part B: Build the Meridian Executive dashboard (≈15 min)</h2>
+<ol>
+<li>Open the report <code>Meridian Sales Overview</code> and go to the <strong>Overview</strong> page in reading view.</li>
+<li>Hover over the <strong>Total Revenue</strong> card. In the visual's top-right corner, click the <strong>pin icon</strong> (tooltip "Pin visual").</li>
+<li>In the <strong>Pin to dashboard</strong> dialog, choose <strong>New dashboard</strong>, type <code>Meridian Executive</code>, and click <strong>Pin</strong>. A confirmation appears with a <strong>Go to dashboard</strong> link; do not click it yet.</li>
+<li>Repeat steps 2–3 for the other three KPI cards on the Module 10 Overview, <strong>Margin %</strong>, <strong>Order Count</strong> and <strong>Online Share</strong>, this time choosing <strong>Existing dashboard → Meridian Executive</strong>. (If you rejoined, pin whichever four cards your Overview has.)</li>
+<li>Pin the <strong>revenue trend</strong> line chart (Total Revenue by month) the same way. That is five tiles.</li>
+<li>Now pin the whole page as a live tile: in the report's top bar, open <strong>More options (...)</strong> and choose <strong>Pin to a dashboard</strong> (the page-level pin; it may be described as "Pin to dashboard" with a live page note). Choose <strong>Existing dashboard → Meridian Executive</strong> and <strong>Pin live</strong>.</li>
+<li>In the navigation pane, open <strong>Workspaces → Meridian Analytics (Dev)</strong> and click the dashboard <strong>Meridian Executive</strong> (dashboard icon).</li>
+<li>Click <strong>Edit</strong> (top bar) if tiles are not already draggable. Drag the four KPI tiles into one row across the top. Resize the trend chart tile (drag its bottom-right corner) to span the width under them. Put the live page tile at the bottom.</li>
+<li>Hover over the Total Revenue tile → <strong>More options (...) → Edit details</strong>. Set <strong>Title</strong> to <code>Total Revenue (all years)</code> and tick <strong>Display last refresh time</strong>. Apply.</li>
+<li>Set the alert: hover over the Total Revenue tile → <strong>More options (...) → Manage alerts</strong> (bell icon). Click <strong>+ Add alert rule</strong>.</li>
+<li>Configure: Title <code>Revenue over 50M</code>; Condition <strong>Above</strong>; Threshold <code>50000000</code>; Maximum notification frequency <strong>At most once an hour</strong>; tick <strong>Send me email too</strong>. <strong>Save and close</strong>.</li>
+<li>Click on the live page tile and use the year slicer inside it to confirm it stays interactive; then click one of the card tiles and note that it opens the underlying report instead.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Meridian Executive dashboard with four KPI tiles in a row, the revenue trend beneath, and the live Overview page at the bottom; the Total Revenue tile shows the bell icon.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> The dashboard has <strong>6 tiles</strong> (4 cards, 1 chart, 1 live page). The Total Revenue tile reads <strong>$50,613,219.96</strong>. Because that is above the $50,000,000 threshold, the alert fires at the next data refresh or alert evaluation (you may receive the email within an hour or after Part C's successful refresh; alerts are evaluated against refreshed data, so without a successful refresh you may not see it in class, which is expected).</p>
+</blockquote>
+<h2 id="part-c-refresh-credentials-and-the-gateway-requirement-15-min">Part C: Refresh, credentials and the gateway requirement (≈15 min)</h2>
+<ol>
+<li>In the workspace, hover over the semantic model <strong>Meridian Sales</strong> → <strong>More options (...) → Settings</strong>.</li>
+<li>Expand <strong>Data source credentials</strong>. Your folder source (the <code>DataFolder</code> path, something like <code>C:\...\L1-core</code>) shows a <strong>warning icon</strong> and a message that the data source cannot be refreshed because credentials are invalid or a gateway is required.</li>
+<li>Click <strong>Edit credentials</strong> next to it. Observe: the only authentication method offered for a file path is Windows/Anonymous, and the Service cannot reach your local drive regardless. Cancel.</li>
+<li>Expand <strong>Gateway and cloud connections</strong>. Observe that no gateway is listed (or it reads <strong>Not configured / Offline</strong>) and the data source is listed as needing one.</li>
+<li>Expand <strong>Refresh</strong>. Note the <strong>Configure a refresh schedule</strong> toggle is disabled until credentials are valid, and the note about how many time slots are allowed (8 per day on a Pro/shared workspace; 48 on a capacity or trial capacity workspace).</li>
+<li>Close Settings. On the semantic model row, click the <strong>Refresh now</strong> icon (circular arrow). Wait ~30 seconds, then <strong>More options (...) → Refresh history</strong>. Read the error: it names your data source path and says a gateway is required. This is expected.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C1:</strong> Refresh history shows <strong>one failed on-demand refresh</strong> whose message mentions the data source path and the on-premises data gateway.</p>
+</blockquote>
+<p><strong>Write down (in your lab notes) the two fixes:</strong></p>
+<ul>
+<li><strong>Fix 1, gateway (personal mode):</strong> download the <em>On-premises data gateway (personal mode)</em> from the Service (account manager → Download → Data gateway, or the gateway download page on Microsoft Learn), install it on the same PC that holds the <code>L1-core</code> folder, sign in with your Power BI account. Return to <strong>Settings → Gateway and cloud connections</strong>, switch on <strong>Use an On-premises or VNet data gateway</strong>, and map the data source to the gateway. Refresh succeeds while this PC is on. Only you can use this gateway; it supports Import only. Many organisations block installing it; if yours does, use Fix 2.</li>
+<li><strong>Fix 2, OneDrive/SharePoint (no gateway):</strong> copy <code>L1-core</code> to a OneDrive for Business or SharePoint Online document library and re-point the model's source to the SharePoint folder connector, using the <code>DataFolder</code> parameter from Module 4 to hold the site URL. The Service then refreshes cloud-to-cloud with your Microsoft 365 sign-in.</li>
+</ul>
+<p><strong>Students with OneDrive for Business or SharePoint access: do Fix 2 now.</strong></p>
+<ol start="7">
+<li>In File Explorer, copy the whole <code>L1-core</code> folder into a OneDrive for Business folder (e.g. <code>OneDrive - Meridian\PowerBI\L1-core</code>) or upload it to a SharePoint document library. Wait for sync to finish.</li>
+<li>Find the <strong>site URL</strong>. For SharePoint: the part of the address up to and including <code>/sites/&lt;name&gt;</code>, e.g. <code>https://contoso.sharepoint.com/sites/Meridian</code>. For OneDrive for Business: open OneDrive in the browser and copy the address up to <code>/personal/&lt;your_name&gt;_contoso_onmicrosoft_com</code> (that is a SharePoint personal site; use <code>https://contoso-my.sharepoint.com/personal/&lt;...&gt;</code>).</li>
+<li>In Desktop: <strong>Home → Transform data</strong>. In the Queries pane select the parameter <strong>DataFolder</strong> and change its <strong>Current Value</strong> to the site URL from step 8.</li>
+<li>Select your <strong>Sales</strong> query (the one built with the Folder connector in Module 2). Click the <strong>Source</strong> step. Since Module 4 it reads <code>Folder.Files(DataFolder &amp; "\sales_monthly")</code>. Replace the step with the SharePoint folder connector, keeping the parameter (the folder filter comes in the next step):</li>
+</ol>
+<pre class="highlight"><code class="language-m">Source = SharePoint.Files(DataFolder, [ApiVersion = 15])</code></pre>
+<ol start="11">
+<li>Insert a filter step after Source so only your sales files are included: click the filter arrow on <strong>Folder Path</strong> → <strong>Text Filters → Contains</strong> → type <code>L1-core/sales_monthly</code>. The later <strong>Combine files</strong> steps from Module 2 (Filtered Hidden Files, Invoke Custom Function, Expanded Table Column) continue to work unchanged because they see the same <code>Content</code> column.</li>
+<li>When prompted for credentials for the SharePoint site, choose <strong>Microsoft account</strong> (also labelled Organizational account) and sign in.</li>
+<li>Repeat the pattern for every remaining file query. In your Module 10 file these are <strong>Products</strong> (<code>\messy\products_export_raw.csv</code>, Module 3), <strong>Stores</strong> (<code>\stores.csv</code>; its Source still holds the literal Module 2 path, so replace the whole string), the three staging queries <strong>Customers_West</strong>, <strong>Customers_Central</strong> and <strong>Customers_East</strong> (<code>\customers_regional\...</code>, Module 4; <code>Customers</code> itself is an append and needs nothing) and <strong>StoreBudget2026</strong> (<code>\messy\store_budget_2026_wide.csv</code>, Module 3). <code>Dates</code> has been a DAX table since Module 6 and needs nothing. First <strong>delete</strong> the load-disabled leftovers <code>Products_Original</code> (Module 3) and <code>Dates_csv</code> (Module 6): the Service still lists their local paths as data sources even though they never load. Change each Source step from <code>Csv.Document(File.Contents(DataFolder &amp; "\messy\products_export_raw.csv"), ...)</code> to the Web connector on the file URL:</li>
+</ol>
+<pre class="highlight"><code class="language-m">Source = Csv.Document(
+    Web.Contents(DataFolder &amp; "/Shared%20Documents/L1-core/messy/products_export_raw.csv"),
+    [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+)</code></pre>
+<p>Adjust <code>/Shared%20Documents/</code> to your library's folder path (for a OneDrive personal site it is <code>/Documents/</code>) and the file part for each query. Confirm <strong>Products</strong> still shows 343 rows, <strong>Customers</strong> 24,000, <strong>Sales</strong> 169,502.</p>
+<ol start="14">
+<li><strong>Home → Close &amp; Apply</strong>. Save, then <strong>Home → Publish</strong> to <code>Meridian Analytics (Dev)</code> and confirm <strong>Replace</strong>.</li>
+<li>In the Service, open <strong>Meridian Sales → Settings → Data source credentials</strong>. Click <strong>Edit credentials</strong> on the SharePoint source, choose <strong>OAuth2</strong>, sign in. The warning disappears.</li>
+<li>Expand <strong>Refresh</strong>, switch the schedule <strong>On</strong>, set <strong>Daily</strong>, time zone to yours, add one time slot at <strong>06:00</strong>, tick <strong>Send refresh failure notifications to the semantic model owner</strong>. <strong>Apply</strong>.</li>
+<li>Click <strong>Refresh now</strong> and check <strong>Refresh history</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C2 (Fix 2 students):</strong> Refresh history shows a <strong>Completed</strong> on-demand refresh, and the report's Total Revenue card still reads <strong>$50,613,219.96</strong> (same files, same numbers). The alert from Part B now fires on this refresh.</p>
+<p>✅ <strong>Checkpoint C3 (everyone):</strong> Your lab notes contain the error message, both fixes in one or two sentences each, and which one Sam should use in production (standard-mode gateway or SharePoint-hosted files, not personal mode).</p>
+</blockquote>
+<h2 id="part-d-create-and-publish-an-app-10-min">Part D: Create and publish an app (≈10 min)</h2>
+<ol>
+<li>In the workspace <strong>Meridian Analytics (Dev)</strong>, click <strong>Create app</strong> (top bar).</li>
+<li><strong>Setup</strong> tab: App name <code>Meridian Analytics</code>; description <code>Executive view of Meridian Outfitters sales. Dev version.</code>; choose a theme colour. Click <strong>Next</strong> (or the <strong>Content</strong> tab).</li>
+<li><strong>Content</strong> tab: click <strong>+ Add content</strong> and tick <strong>Meridian Executive</strong> (dashboard) and <strong>Meridian Sales Overview</strong> (report). Drag the dashboard above the report so it opens first. Click <strong>Next</strong>.</li>
+<li><strong>Audience</strong> tab: rename the default audience to <code>Executives</code>. In the <strong>Manage audience access</strong> panel on the right, add yourself and (if available) a classmate or the instructor. Leave both items visible for this audience. Note the option <strong>Allow users to share the semantic models in the app audience</strong>; leave it off.</li>
+<li>Click <strong>Publish app</strong>. Confirm. Copy the <strong>app link</strong> from the success dialog.</li>
+<li>Open the app link in a new tab (or <strong>Apps</strong> in the navigation pane → <strong>Meridian Analytics</strong>). Notice the clean left menu with only the two items and no sign of the workspace or semantic model.</li>
+<li>Back in the workspace, change the dashboard (e.g. move a tile). Open the app again: it has <strong>not</strong> changed. Return to the workspace → <strong>Update app</strong> → <strong>Update app</strong> again to push the change. Reload the app to confirm.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Meridian Analytics app opened on its dashboard, with the two-item navigation on the left.</em></p>
+<p>✅ <strong>Checkpoint D:</strong> The app lists exactly <strong>2 items</strong> for the Executives audience, opens on the dashboard, and your edit appears only after <strong>Update app</strong>.</p>
+</blockquote>
+<h2 id="part-e-share-subscribe-mobile-10-min">Part E: Share, subscribe, mobile (≈10 min)</h2>
+<ol>
+<li>Open the report <strong>Meridian Sales Overview</strong>. Click <strong>Share</strong> (top bar).</li>
+<li>In the link settings, choose <strong>Specific people</strong> and type a classmate's email (if you have no classmate, choose <strong>People in your organization</strong> and simply read the options). Untick <strong>Allow recipients to share this report</strong> and leave <strong>Allow recipients to build content with the data associated with this report</strong> ticked so they could use Analyze in Excel. Click <strong>Send</strong> or <strong>Copy link</strong>.</li>
+<li>In the same dialog, open <strong>Manage permissions</strong> (or <strong>More options</strong>) and look at the <strong>Direct access</strong> list: you see yourself as owner and the people you just shared with. Close.</li>
+<li>Subscribe yourself: <strong>Subscribe to report</strong> (envelope icon in the top bar) → <strong>+ Add new subscription</strong> (or <strong>Create a subscription</strong>). Name it <code>Meridian daily</code>; recipients: you; frequency <strong>Daily</strong>, time <strong>07:00</strong>; attachment <strong>PDF</strong>; start date today. <strong>Save and close</strong>. You will receive the first email at the next scheduled time.</li>
+<li>If you have the Power BI Mobile app on your phone: sign in, open <strong>Apps → Meridian Analytics</strong>, open the dashboard, then open the report and confirm the <strong>mobile layout</strong> you built in Module 10 appears when the phone is held upright. If you have no phone available, write one sentence describing what the mobile layout would show.</li>
+<li>Optional: <strong>File → Export → PDF</strong> from the Service to see the export, and <strong>File → Export → Analyze in Excel</strong> to see the live pivot workbook (requires Excel).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> Manage permissions shows at least <strong>one direct-access entry other than you</strong> (or the link-type you chose if you had nobody to share with), and the subscription list shows <strong>Meridian daily</strong>.</p>
+</blockquote>
+<h2 id="part-f-endorsement-and-sensitivity-label-5-min">Part F: Endorsement and sensitivity label (≈5 min)</h2>
+<ol>
+<li>In the workspace, <strong>Meridian Sales</strong> (semantic model) → <strong>More options (...) → Settings</strong> → expand <strong>Endorsement and discovery</strong>.</li>
+<li>Select <strong>Promoted</strong>. (<strong>Certified</strong> is greyed out unless your admin has added you to the certifiers group; that is expected.) Tick <strong>Make discoverable</strong> if present. <strong>Apply</strong>.</li>
+<li>Return to the workspace: the semantic model row now shows a <strong>Promoted</strong> badge. Open <strong>OneLake catalog</strong> in the navigation pane and find <code>Meridian Sales</code> near the top with its badge.</li>
+<li>Sensitivity label (only if your tenant shows the option): open the report <strong>Meridian Sales Overview</strong>, and in the top bar find the <strong>sensitivity label</strong> indicator (a tag icon or text such as "Sensitivity: None"). Choose <strong>Confidential</strong> or the nearest internal label your organisation offers. If no label option appears, your tenant has not enabled Microsoft Purview Information Protection for Power BI; write that down and move on.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> The semantic model shows the <strong>Promoted</strong> badge in the workspace list and in OneLake catalog.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save <code>Meridian-L1-M11.pbix</code> in Desktop (if you did Fix 2, this file now points at SharePoint; if not, it is identical to Module 10's file plus the save).</li>
+<li>What you built: a Dev workspace with a renamed semantic model and report; the <code>Meridian Executive</code> dashboard with six tiles and a $50M alert; a refresh schedule, or a documented explanation of why it fails and the two fixes; the <code>Meridian Analytics</code> app for an Executives audience; a share, a subscription and a Promoted endorsement.</li>
+<li>What's next: Module 12 (capstone) opens <code>Meridian-L1-M11.pbix</code> (17 measures: the 12 from Module 7 plus <code>Selected Store</code>, <code>Online Revenue</code>, <code>Online Share</code>, <code>Overview Title</code> and <code>Channel Title</code> from Modules 9–10), builds the four-page <code>Meridian-L1-Capstone.pbix</code>, and publishes it into this same workspace.</li>
+</ul>
+<h2 id="offline-alternative-students-without-a-power-bi-account">Offline alternative (students without a Power BI account)</h2>
+<p>Do this instead of Parts A–F. It takes 45–60 minutes and is graded on the same objectives.</p>
+<ol>
+<li>Open <code>Meridian-L1-M10.pbix</code>, <strong>File → Save as</strong> <code>Meridian-L1-M11.pbix</code>.</li>
+<li>In Desktop, <strong>File → Export → Export to PDF</strong>. Save as <code>Meridian-L1-M11.pdf</code>. Open it and confirm every report page is present (Export to PDF skips hidden pages, so your tooltip and drill-through pages, if hidden, will not appear; note that).</li>
+<li>Create a document <code>Meridian-L1-M11-publishing-plan.md</code> (or .docx) with these sections, each 2–6 sentences or a short table:<ol>
+<li><strong>Workspace:</strong> name (<code>Meridian Analytics (Dev)</code>), why not My workspace, who gets which role (Sam Admin; you Contributor; Dana, Marcus, Lena Viewer; justify each in one clause).</li>
+<li><strong>What publishing creates:</strong> the two items, what each holds, which one gets refresh and which one gets shared, and how Priya could build her own report on the semantic model.</li>
+<li><strong>Dashboard design:</strong> the six tiles of <code>Meridian Executive</code> (four KPI cards, revenue trend, live Overview page), their arrangement, and the alert rule (tile, condition, threshold <code>50,000,000</code>, frequency, email). State the current Total Revenue ($50,613,219.96) and whether the alert fires.</li>
+<li><strong>Refresh and gateway:</strong> why a refresh of <code>C:\...\L1-core</code> fails from the Service; the personal-mode gateway fix and its limits; the OneDrive/SharePoint fix including which Power Query steps change (Folder.Files → SharePoint.Files; File.Contents → Web.Contents; the <code>DataFolder</code> parameter holding the site URL); your recommendation for Sam's production setup; the schedule (daily 06:00, 8/day limit on Pro vs 48 on capacity).</li>
+<li><strong>Distribution:</strong> the app (<code>Meridian Analytics</code>, audience <code>Executives</code>, items, update process) versus a share link; the licensing rule for Dana, Marcus and Lena (Pro each, unless Meridian buys F64+ capacity); why publish to web is forbidden for this data.</li>
+<li><strong>Governance:</strong> Promoted vs Certified for the semantic model and who may certify; which sensitivity label the report should carry and what it requires; a daily subscription for Dana (time, format).</li>
+</ol>
+</li>
+<li>Deliver <code>Meridian-L1-M11.pbix</code>, <code>Meridian-L1-M11.pdf</code> and the publishing plan.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Offline checkpoint:</strong> The PDF has one page per visible report page, and the plan names the correct role for each of the four Meridian people, the correct alert threshold, and both refresh fixes.</p>
+</blockquote>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Thin report.</strong> In a new Desktop file, <strong>Home → Get data → Power BI semantic models</strong>, pick <code>Meridian Sales</code>, and build a one-page report with a bar chart of Total Revenue by Region. Publish it to the Dev workspace. — <em>Answer:</em> The workspace now shows a second report but still one semantic model; the Lineage view shows both reports hanging off <code>Meridian Sales</code>. Online = $21,886,208.83, West = $9,223,765.26.</li>
+<li><strong>Second audience.</strong> Add an audience <code>Store Managers</code> to the app that sees only the report (not the dashboard) and add a classmate to it. — <em>Answer:</em> Audience tab → <strong>+ New audience</strong>; untick the dashboard under that audience; <strong>Update app</strong>. The classmate's app shows one item.</li>
+<li><strong>Workspace role test.</strong> Give a classmate the <strong>Viewer</strong> role on the workspace (Manage access → Add people or groups) and have them try to edit the report. — <em>Answer:</em> They can open and interact but the <strong>Edit</strong> option is absent; they also cannot see <strong>Manage access</strong>. Remove the role afterwards.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Publish dialog shows only <strong>My workspace</strong></td>
+<td>Account has no Pro, PPU or trial licence, or the trial has not finished activating</td>
+<td>Start the Fabric trial from the account manager (top-right initials); wait a few minutes; sign out and back in to Desktop</td>
+</tr>
+<tr>
+<td><strong>+ New workspace</strong> is missing or greyed out</td>
+<td>Tenant admin restricts workspace creation to a group</td>
+<td>Ask the instructor for a pre-created workspace, or publish to My workspace and read along for the workspace steps</td>
+</tr>
+<tr>
+<td>No <strong>pin icon</strong> appears on hover</td>
+<td>You are in <strong>Editing</strong> view, or the visual is a slicer/button (cannot be pinned individually)</td>
+<td>Switch to <strong>Reading view</strong>; pin a card or chart instead</td>
+</tr>
+<tr>
+<td><strong>Manage alerts</strong> is missing on a tile</td>
+<td>Alerts work only on <strong>card, KPI and gauge</strong> tiles pinned from a report (not on live page tiles or charts)</td>
+<td>Set the alert on the Total Revenue card tile, not the line chart or live page</td>
+</tr>
+<tr>
+<td>Data source credentials show a warning and <strong>Refresh</strong> schedule is disabled</td>
+<td>Source is a local file path; the Service cannot reach it</td>
+<td>Expected. Apply Fix 1 (personal gateway) or Fix 2 (OneDrive/SharePoint) in Part C</td>
+</tr>
+<tr>
+<td>SharePoint.Files returns an "access to the resource is forbidden" error</td>
+<td>Wrong site URL (you used the full folder path instead of the site root) or wrong auth method</td>
+<td>Use only the site root (<code>.../sites/&lt;name&gt;</code>) in <code>DataFolder</code> and filter on <strong>Folder Path</strong>; sign in with Microsoft/Organizational account</td>
+</tr>
+<tr>
+<td>App link opens "You need permission" for a classmate</td>
+<td>They are not in the audience, or they lack a Pro/trial licence and the workspace is not on F64+/Premium capacity</td>
+<td>Add them to the <strong>Executives</strong> audience and <strong>Update app</strong>; confirm their licence</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (Rejoining measures and Part C, Fix 2 M steps):</p>
+<pre class="highlight"><code class="language-dax">Total Revenue = SUM ( Sales[LineTotal] )
+Total Cost = SUM ( Sales[LineCost] )
+Gross Margin = [Total Revenue] - [Total Cost]
+Order Count = DISTINCTCOUNT ( Sales[OrderID] )
+Average Order Value = DIVIDE ( [Total Revenue], [Order Count] )</code></pre>
+<pre class="highlight"><code class="language-m">// Sales query, Source step (replaces Folder.Files(DataFolder &amp; "\sales_monthly") from Module 4)
+Source = SharePoint.Files(DataFolder, [ApiVersion = 15])
+// then: Table.SelectRows(Source, each Text.Contains([Folder Path], "L1-core/sales_monthly"))
+
+// Single-file queries (Products, Stores, Customers_West/Central/East, StoreBudget2026), Source step
+// (replaces Csv.Document(File.Contents(DataFolder &amp; "\messy\products_export_raw.csv"), ...) and the like)
+Source = Csv.Document(
+    Web.Contents(DataFolder &amp; "/Shared%20Documents/L1-core/messy/products_export_raw.csv"),
+    [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+)</code></pre>
+<p>Alert rule: tile <strong>Total Revenue</strong>, condition <strong>Above</strong>, threshold <strong>50000000</strong>, at most once an hour, email on.</p>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>2 items in workspace; Total Revenue $50,613,219.96 in the Service</td>
+</tr>
+<tr>
+<td>B</td>
+<td>6 tiles; alert set on Total Revenue above $50,000,000 (fires because $50,613,219.96 &gt; $50,000,000)</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>One failed refresh; error names the data source path and the gateway</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>(Fix 2) Completed refresh; Total Revenue unchanged at $50,613,219.96</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Notes contain both fixes and a production recommendation</td>
+</tr>
+<tr>
+<td>D</td>
+<td>App with 2 items; change visible only after Update app</td>
+</tr>
+<tr>
+<td>E</td>
+<td>At least one direct-access entry; subscription <code>Meridian daily</code></td>
+</tr>
+<tr>
+<td>F</td>
+<td>Promoted badge on <code>Meridian Sales</code></td>
+</tr>
+<tr>
+<td>Offline</td>
+<td>PDF with all visible pages; plan with correct roles, threshold, both fixes</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-10-report-design/index.html">← L1 · 10 Report design and storytelling</a><a class="pn next" href="../module-12-capstone/index.html">L1 · 12 Level 1 capstone — Meridian Sales Performance report →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

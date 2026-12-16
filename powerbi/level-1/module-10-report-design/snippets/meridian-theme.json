@@ -1,0 +1,77 @@
+{
+  "name": "Meridian Outfitters",
+  "dataColors": [
+    "#1F5F3F",
+    "#D9892B",
+    "#4A5A6A",
+    "#5E9A6E",
+    "#F2B96A",
+    "#8899AA",
+    "#0F3D28",
+    "#C9B48C"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#333333",
+  "tableAccent": "#D9892B",
+  "good": "#1F5F3F",
+  "neutral": "#D9892B",
+  "bad": "#4A5A6A",
+  "textClasses": {
+    "title": {
+      "fontSize": 14,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#333333"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#333333"
+    },
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI",
+      "color": "#1F5F3F"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontSize": 14,
+            "fontFamily": "Segoe UI Semibold",
+            "fontColor": { "solid": { "color": "#333333" } },
+            "alignment": "left"
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "fontSize": 28,
+            "fontFamily": "Segoe UI",
+            "color": { "solid": { "color": "#1F5F3F" } }
+          }
+        ],
+        "categoryLabels": [
+          {
+            "show": true,
+            "fontSize": 12,
+            "fontFamily": "Segoe UI",
+            "color": { "solid": { "color": "#4A5A6A" } }
+          }
+        ]
+      }
+    }
+  }
+}

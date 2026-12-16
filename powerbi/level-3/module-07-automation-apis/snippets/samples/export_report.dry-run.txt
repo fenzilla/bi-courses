@@ -1,0 +1,45 @@
+DRY RUN: nothing will be sent
+
+GET https://api.powerbi.com/v1.0/myorg/groups?$filter=name eq 'Meridian Analytics (Dev)'
+Authorization: Bearer <token>
+  200 OK (dry-run)
+
+GET https://api.powerbi.com/v1.0/myorg/groups/a1b2c3d4-0000-4000-8000-000000000007/reports
+Authorization: Bearer <token>
+  200 OK (dry-run)
+
+workspace=a1b2c3d4-0000-4000-8000-000000000007
+report=e9f0a1b2-0000-4000-8000-00000000000e
+dataset=d5e6f7a8-0000-4000-8000-00000000000d
+
+POST https://api.powerbi.com/v1.0/myorg/groups/a1b2c3d4-0000-4000-8000-000000000007/reports/e9f0a1b2-0000-4000-8000-00000000000e/ExportTo
+Authorization: Bearer <token>
+{
+  "format": "PDF",
+  "powerBIReportConfiguration": {
+    "reportLevelFilters": [
+      {
+        "filter": "Stores/Region eq 'West'"
+      }
+    ]
+  }
+}
+  202 Accepted (dry-run)
+
+GET https://api.powerbi.com/v1.0/myorg/groups/a1b2c3d4-0000-4000-8000-000000000007/reports/e9f0a1b2-0000-4000-8000-00000000000e/exports/MUxEV1R...dry-run-export-id
+Authorization: Bearer <token>
+  200 OK (dry-run) status=NotStarted
+
+GET https://api.powerbi.com/v1.0/myorg/groups/a1b2c3d4-0000-4000-8000-000000000007/reports/e9f0a1b2-0000-4000-8000-00000000000e/exports/MUxEV1R...dry-run-export-id
+Authorization: Bearer <token>
+  200 OK (dry-run) status=Running
+
+GET https://api.powerbi.com/v1.0/myorg/groups/a1b2c3d4-0000-4000-8000-000000000007/reports/e9f0a1b2-0000-4000-8000-00000000000e/exports/MUxEV1R...dry-run-export-id
+Authorization: Bearer <token>
+  200 OK (dry-run) status=Succeeded
+
+GET https://api.powerbi.com/v1.0/myorg/groups/a1b2c3d4-0000-4000-8000-000000000007/reports/e9f0a1b2-0000-4000-8000-00000000000e/exports/MUxEV1R...dry-run-export-id/file
+Authorization: Bearer <token>
+  200 OK application/pdf (dry-run, no bytes)
+
+Dry run: would save 0 bytes to Meridian-West.pdf

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAX I — calculated columns and measures · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li><a href="../module-05-data-modeling/index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li class="current"><a href="index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / Module 07</nav><article class="content"><h1 id="module-07-dax-i-calculated-columns-and-measures">Module 07: DAX I — calculated columns and measures</h1><div class="steps"><a class="step" href="module-07-dax-first-measures-slides.pptx" download><span class="step-n">1</span><span class="step-verb">Watch</span><span class="step-title">Slides (PowerPoint) ⬇</span><span class="step-hint">Download the deck; the speaker notes are the lecture.</span></a><a class="step" href="lab.html"><span class="step-n">2</span><span class="step-verb">Do</span><span class="step-title">Lab</span><span class="step-hint">Hands-on, step by step, with checkpoints.</span></a><a class="step" href="quiz.html"><span class="step-n">3</span><span class="step-verb">Check</span><span class="step-title">Quiz</span><span class="step-hint">Check yourself; answers are hidden until you reveal them.</span></a></div><p class="bundle-note">Prefer offline? <a href="../../../downloads/Meridian-PowerBI-Level-1.zip">Download all of Level 1</a> (slides, labs, quizzes and data in one zip).</p>
+<p><strong>Course:</strong> Power BI · Level 1 · Module 07<br />
+<strong>Estimated time:</strong> 60 min lecture + 75 min lab (≈ 2 h 15 min)<br />
+<strong>Previous:</strong> Module 06 (Date tables and time basics) → <code>Meridian-L1-M06.pbix</code><br />
+<strong>Next:</strong> Module 08 (Core visuals) opens <code>Meridian-L1-M07.pbix</code></p>
+<h2 id="what-this-module-covers">What this module covers</h2>
+<p>The model you built in Modules 05 and 06 can finally calculate something. This module introduces DAX (Data Analysis Expressions), the formula language of Power BI, and the two objects you create with it most often: <strong>measures</strong> and <strong>calculated columns</strong>. You learn the aggregation functions that cover most Level 1 reports (SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, COUNTROWS, DISTINCTCOUNT), why every division in a measure uses DIVIDE, and the single most important idea in Power BI, <strong>filter context</strong>: each cell of a visual filters the model, then the measure runs on the rows that are left. The module closes with the housekeeping habits that make a model pleasant to inherit: a <code>_Measures</code> table, formats, naming conventions, quick measures (briefly) and readable, commented DAX.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>By the end of this module you can:</p>
+<ol>
+<li><strong>Explain</strong> what DAX is and name the three objects it produces (measures, calculated columns, calculated tables).</li>
+<li><strong>Distinguish</strong> a calculated column from a measure by when it is computed, where it is stored, and which context it runs in, and <strong>choose</strong> the right one for a given request.</li>
+<li><strong>Write</strong> explicit measures using SUM, AVERAGE, COUNTROWS, DISTINCTCOUNT and DIVIDE, referencing other measures by name.</li>
+<li><strong>Describe</strong> how a visual's filter context determines a measure's value, using a matrix by Year as the example.</li>
+<li><strong>Organize</strong> measures in a dedicated <code>_Measures</code> table with correct formats and Title Case names.</li>
+<li><strong>Format</strong> DAX in the DAX Formatter style with comments.</li>
+</ol>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Modules 01–06 completed; <code>Meridian-L1-M06.pbix</code> saved (star schema: Sales → Products, Stores, Customers, Dates; DAX date table marked as date table; auto date/time off).</li>
+<li>Comfort with Excel formulas such as <code>=SUM(B2:B500)</code> and <code>=A2/B2</code>.</li>
+</ul>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>README.md</code></td>
+<td>This overview</td>
+</tr>
+<tr>
+<td><code>deck.json</code></td>
+<td>Lecture deck spec (39 slide objects, 43 rendered; 5 quizzes). Render with <code>node tools/build_deck.js powerbi/level-1/module-07-dax-first-measures/deck.json</code></td>
+</tr>
+<tr>
+<td><code>lab.md</code></td>
+<td>Lab 7: build the <code>_Measures</code> table and twelve measures, one calculated column, verification matrices</td>
+</tr>
+<tr>
+<td><code>quiz.md</code></td>
+<td>12-question knowledge check, 3 marked [PL-300]</td>
+</tr>
+<tr>
+<td><code>snippets/measures.dax</code></td>
+<td>Every formula from the lab, formatted, with expected values</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-meridian-story">The Meridian story</h2>
+<p><strong>Lena Okafor</strong>, Finance Controller, has been reading revenue off a card labelled "Sum of LineTotal" since Module 01 and does not trust it. She asks for a set of named, formatted, documented measures, above all <strong>Gross Margin</strong> and <strong>Margin %</strong>, that every report at Meridian uses the same way. You build the first twelve:</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>DAX</th>
+<th>Expected (no filters)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Revenue</td>
+<td><code>SUM ( Sales[LineTotal] )</code></td>
+<td>$50,613,219.96</td>
+</tr>
+<tr>
+<td>Total Cost</td>
+<td><code>SUM ( Sales[LineCost] )</code></td>
+<td>$27,320,441.90</td>
+</tr>
+<tr>
+<td>Gross Margin</td>
+<td><code>[Total Revenue] - [Total Cost]</code></td>
+<td>$23,292,778.06</td>
+</tr>
+<tr>
+<td>Margin %</td>
+<td><code>DIVIDE ( [Gross Margin], [Total Revenue] )</code></td>
+<td>46.02%</td>
+</tr>
+<tr>
+<td>Units Sold</td>
+<td><code>SUM ( Sales[Quantity] )</code></td>
+<td>210,224</td>
+</tr>
+<tr>
+<td>Order Count</td>
+<td><code>DISTINCTCOUNT ( Sales[OrderID] )</code></td>
+<td>108,695</td>
+</tr>
+<tr>
+<td>Line Count</td>
+<td><code>COUNTROWS ( Sales )</code></td>
+<td>169,502</td>
+</tr>
+<tr>
+<td>Customer Count</td>
+<td><code>DISTINCTCOUNT ( Sales[CustomerID] )</code></td>
+<td>22,726</td>
+</tr>
+<tr>
+<td>Average Order Value</td>
+<td><code>DIVIDE ( [Total Revenue], [Order Count] )</code></td>
+<td>$465.64</td>
+</tr>
+<tr>
+<td>Lines per Order</td>
+<td><code>DIVIDE ( [Line Count], [Order Count] )</code></td>
+<td>1.56</td>
+</tr>
+<tr>
+<td>Average Discount</td>
+<td><code>AVERAGE ( Sales[Discount] )</code></td>
+<td>7.29%</td>
+</tr>
+<tr>
+<td>Revenue per Customer</td>
+<td><code>DIVIDE ( [Total Revenue], [Customer Count] )</code></td>
+<td>$2,227.11</td>
+</tr>
+</tbody>
+</table>
+<p>Module 08 (Marcus's Sales Overview) and every later module build visuals on these twelve measures, so the names and the <code>_Measures</code> table must match exactly.</p>
+<h2 id="certification-mapping">Certification mapping</h2>
+<p>PL-300 · <em>Model the data</em>: "Create calculated columns", "Create measures", "Implement measures using DAX", "Use basic statistical functions", and the first exposure to filter context. Three quiz questions are written in exam style.</p><nav class="prevnext"><a class="pn prev" href="../module-06-date-tables/index.html">← L1 · 06 Date tables and time basics</a><a class="pn next" href="../module-08-core-visuals/index.html">L1 · 08 Core visuals →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

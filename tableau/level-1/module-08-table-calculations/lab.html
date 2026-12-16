@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Table calculations · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level" open><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li class="current"><a href="index.html">08 · Table calculations</a></li><li><a href="../module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 08</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-08-table-calculations-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-08-table-calculations">Lab 08: Table calculations</h1>
+<p><strong>Course:</strong> Tableau · Level 1 · Module 08<br />
+<strong>Time:</strong> 75–90 minutes (Part A–E ≈ 60 min; Parts F–G ≈ 20 min)<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "For the dashboard next week I need cumulative revenue, month-on-month growth against last year, each category's share by year, where every store ranks in its region, and a smoothed trend line. Tomás also wants a first look at which subcategories make up 80% of revenue."<br />
+<strong>You will build:</strong> six worksheets, each driven by a table calculation whose direction you set deliberately, plus a filter that hides a row without re-basing percent of total.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M07.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M08.twbx</code></p>
+<blockquote>
+<p><strong>Sheet names matter.</strong> Module 9 opens <code>Meridian-L1-M08.twbx</code> and expects worksheets named exactly <strong>Running Total</strong>, <strong>YoY Growth</strong>, <strong>% of Total by Year</strong>, <strong>Store Rank in Region</strong> and <strong>3-Month Moving Avg</strong>. Name them as you go.</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: nothing new. <code>Meridian-L1-M07.twbx</code> already contains the extract built from <code>shared-data/data/L1-core/</code> (sales union related to Products, Stores, Customers, Dates).</li>
+<li>Field names: this lab writes the Module 2 spaced names <code>[Line Total]</code>, <code>[Order Date]</code>, <code>[Store Name]</code>, <code>[Category]</code>, <code>[Subcategory]</code>, <code>[Region]</code>. If you rejoin, rename the fields the same way (step 3 below).</li>
+<li>Concepts from the lecture this lab exercises, in deck order: what a table calc is and the Δ pill (slides "A table calculation runs on the query result, not the data", "Order of operations: table calcs run last", "Aggregate calc vs table calc", "Demo: your first table calculation"); Quick Table Calculations and their functions ("Quick Table Calculations (1 of 2)", "Quick Table Calculations (2 of 2)", "What the quick calcs write: running total, difference", "More table functions: total, rank, window, position", "Difference and Percent Difference on yearly revenue"); Compute Using, Table (across/down), Specific Dimensions and the Edit Table Calculation dialog ("Partitioning vs addressing" through "Demo: rank of stores within region", in particular "The six Compute Using choices", "The Edit Table Calculation dialog" and "Specific Dimensions: the rules of thumb"); secondary calculations and the Pareto ("Nested table calcs: how a Pareto curve is built", "The same Pareto written by hand", "Pareto preview: Meridian's subcategories"); filtering with LOOKUP ("Filter without changing the calc: the LOOKUP trick").</li>
+<li>Tableau Public users: everything in this lab works in Tableau Public. Save to your profile as "Meridian L1 M08" and hide it from your public gallery.</li>
+<li>All formulas are also in <code>snippets/table_calcs.txt</code>.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau and connect to <strong>Text file</strong> → <code>shared-data/data/L1-core/sales_all.csv</code>.</li>
+<li>On the Data Source page, drag <code>products.csv</code> and <code>stores.csv</code> onto the canvas to create relationships (Sales–Products on ProductID; Sales–Stores on StoreID). Dates and Customers are not needed for this lab.</li>
+<li>Rename the data source <strong>Meridian Sales</strong> and rename the fields as in the Module 2 rename table, at minimum <code>LineTotal</code> → <strong>Line Total</strong>, <code>OrderDate</code> → <strong>Order Date</strong>, <code>StoreName</code> → <strong>Store Name</strong>, <code>StoreID</code> → <strong>Store ID</strong>. (Right-click the field → <strong>Rename</strong>.)</li>
+<li>Optionally create an extract (<strong>Data Source page → Extract</strong>). Go to Sheet 1. You can now start Part A; the Module 7 calculated fields are not required here.</li>
+</ol>
+<hr />
+<h2 id="part-a-running-total-12-min">Part A: Running Total (≈12 min)</h2>
+<p>A running total of monthly revenue, first over the whole period and then restarting each year.</p>
+<ol>
+<li>Create a new worksheet (<strong>Worksheet → New Worksheet</strong>, or the "+" tab) and rename it <strong>Running Total</strong> (double-click the tab).</li>
+<li>Drag <strong>Order Date</strong> to <strong>Columns</strong>. Right-click the pill → choose the <strong>Month</strong> option in the lower, continuous group (the one that shows <em>May 2015</em> as its example). The pill turns green and reads <strong>MONTH(Order Date)</strong>.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Rows</strong>. You have the monthly revenue line from Module 5, peaking every summer and December.</li>
+<li>Hover the last point (October 2026) and confirm it reads <strong>$786,398.48</strong>. This is the plain monthly value before any table calc.</li>
+<li>Right-click the <strong>SUM(Line Total)</strong> pill on Rows → <strong>Quick Table Calculation → Running Total</strong>.</li>
+<li>Look at the pill: it now carries a small <strong>Δ</strong> triangle. Hover it and read the tooltip: <em>Running sum of SUM(Line Total) computed along Table (across)</em>.</li>
+</ol>
+<pre class="highlight"><code class="language-text">RUNNING_SUM(SUM([Line Total]))</code></pre>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the monthly line now climbs steadily from bottom-left to top-right, ending near $50M; the Rows pill shows the Δ triangle.</em></p>
+<p>✅ <strong>Checkpoint A1:</strong> Hover the last point (October 2026). The running total reads <strong>$50,613,219.96</strong>, the grand total of <code>Line Total</code> (REFERENCE_NUMBERS: Revenue). Hover December 2022: <strong>$8,207,620.96</strong> (the 2022 total). Hover December 2023: <strong>$17,574,573.21</strong> (SUM of 2022 + 2023).</p>
+</blockquote>
+<p>Now make it restart every year.</p>
+<ol start="7">
+<li>Drag <strong>Order Date</strong> from the Data pane onto <strong>Color</strong> on the Marks card. Tableau defaults to <strong>YEAR(Order Date)</strong>; keep that. The single line is now five coloured segments, one per year. Because your axis is a continuous month that includes the year, each year's segment sits in its own part of the axis.</li>
+<li>Hover the Δ pill and read the tooltip. With Table (across), a dimension on Color is not on Columns, so Tableau usually treats Year as a partition already and the segments may restart on their own. Do not rely on that: a shelf-based setting changes meaning the moment a pill moves. Right-click the <strong>SUM(Line Total)</strong> Δ pill → <strong>Edit Table Calculation</strong>.</li>
+<li>Under <strong>Compute Using</strong>, choose <strong>Specific Dimensions</strong>. Tick <strong>Month of Order Date</strong> and <strong>untick Year of Order Date</strong>. Tableau highlights one year's marks in yellow in the view to show the partition. (Tick both for a moment and watch every segment continue to the grand total; then untick Year again.)</li>
+<li>Close the dialog. Each year's segment starts from zero in January and ends at that year's total: a sawtooth.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A2:</strong> Hover December 2025: <strong>$11,815,659.61</strong> (REFERENCE_NUMBERS: 2025 revenue). Hover June 2025: <strong>$4,921,695.53</strong> (REFERENCE_NUMBERS: 2025 YTD through 30 June). October 2026 now reads <strong>$10,757,140.20</strong> (2026 Jan–Oct).</p>
+</blockquote>
+<ol start="11">
+<li>Hover the Δ pill again: the tooltip now reads <em>computed along Month of Order Date for each Year of Order Date</em>. "Along" is addressing; "for each" is partitioning.</li>
+</ol>
+<h2 id="part-b-yoy-growth-12-min">Part B: YoY Growth (≈12 min)</h2>
+<p>A month × year text table where each cell shows growth against the same month one year earlier.</p>
+<ol>
+<li>New worksheet named <strong>YoY Growth</strong>.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Columns</strong>. Right-click → <strong>Month</strong> in the <strong>upper, discrete</strong> group (example <em>May</em>). The pill is blue and reads <strong>MONTH(Order Date)</strong>: January to December as headers.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Rows</strong>. Keep the default discrete <strong>YEAR(Order Date)</strong>: 2022 to 2026 as row headers.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Text</strong> on the Marks card. You have a 12 × 5 text table of monthly revenue (2026 is blank for November and December).</li>
+<li>Right-click <strong>SUM(Line Total)</strong> on the Marks card → <strong>Quick Table Calculation → Percent Difference</strong>.</li>
+<li>Read the result: the January column is blank and every other cell compares with the month to its left. That is month-over-month, because the default is <strong>Table (across)</strong>.</li>
+<li>Right-click the Δ pill → <strong>Compute Using → Table (down)</strong>. Now the 2022 row is blank and every other cell compares with the same month in the row above: year-over-year.</li>
+<li>Right-click the Δ pill → <strong>Format…</strong> if you want one decimal; the default percentage display is fine for the checkpoint.</li>
+</ol>
+<pre class="highlight"><code class="language-text">(ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1))
+  / ABS(LOOKUP(ZN(SUM([Line Total])), -1))</code></pre>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a 12-column by 5-row text table; the 2022 row is empty; the 2025 row reads 20.0%, −0.2%, 17.0%, 11.7%, 18.2%, −2.3%, 21.1%, 16.6%, 17.6%, 7.4%, 12.4%, 13.8%.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> The <strong>2025 row</strong> matches the <em>Monthly revenue 2024 vs 2025</em> table in REFERENCE_NUMBERS:</p>
+<table>
+<thead>
+<tr>
+<th>Jan</th>
+<th>Feb</th>
+<th>Mar</th>
+<th>Apr</th>
+<th>May</th>
+<th>Jun</th>
+<th>Jul</th>
+<th>Aug</th>
+<th>Sep</th>
+<th>Oct</th>
+<th>Nov</th>
+<th>Dec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20.03%</td>
+<td>−0.17%</td>
+<td>16.95%</td>
+<td>11.69%</td>
+<td>18.24%</td>
+<td>−2.32%</td>
+<td>21.06%</td>
+<td>16.61%</td>
+<td>17.62%</td>
+<td>7.44%</td>
+<td>12.39%</td>
+<td>13.83%</td>
+</tr>
+</tbody>
+</table>
+<p>Sanity check on the yearly level: duplicate this sheet, remove MONTH(Order Date) from Columns, and the single column reads <strong>14.13%</strong> (2023), <strong>11.73%</strong> (2024), <strong>12.90%</strong> (2025), <strong>−8.96%</strong> (2026, a partial year, so ignore it). Delete the duplicate afterwards.</p>
+</blockquote>
+<h2 id="part-c-of-total-by-year-10-min">Part C: % of Total by Year (≈10 min)</h2>
+<p>Each category's share of revenue, where every year's column sums to 100%.</p>
+<ol>
+<li>New worksheet named <strong>% of Total by Year</strong>.</li>
+<li>Drag <strong>Category</strong> to <strong>Rows</strong> and <strong>Order Date</strong> to <strong>Columns</strong> (discrete <strong>YEAR</strong>, the default).</li>
+<li>Drag <strong>Line Total</strong> to <strong>Text</strong>. You have the year × category grid from REFERENCE_NUMBERS (<em>Revenue by year × category</em>).</li>
+<li>Right-click <strong>SUM(Line Total)</strong> on the Marks card → <strong>Quick Table Calculation → Percent of Total</strong>.</li>
+<li>Hover the Δ pill. The default here is <strong>Table (across)</strong>: each cell is its share of that <strong>category's</strong> five-year total, so each <strong>row</strong> sums to 100%. Water Sports 2022 reads 15.63%. That is not what Marcus asked for.</li>
+<li>Right-click the Δ pill → <strong>Compute Using → Table (down)</strong>. Now each <strong>column</strong> (year) sums to 100%.</li>
+<li>Show column totals to prove it: <strong>Analysis → Totals → Show Column Grand Totals</strong>. Every year reads 100.00%.</li>
+</ol>
+<pre class="highlight"><code class="language-text">SUM([Line Total]) / TOTAL(SUM([Line Total]))</code></pre>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> The <strong>Water Sports</strong> row reads <strong>37.78%</strong> (2022), <strong>37.62%</strong> (2023), <strong>38.01%</strong> (2024), <strong>39.23%</strong> (2025), <strong>42.78%</strong> (2026). Method: for each year, Water Sports revenue ÷ that year's total revenue from the <em>Revenue by year × category</em> table, e.g. 2025 = 4,634,831.55 ÷ 11,815,659.61 = 39.23%. (Across all years the Water Sports share is 39.20%; the per-year shares differ from that single figure, which is exactly why Marcus wants it by year.)</p>
+</blockquote>
+<h2 id="part-d-store-rank-in-region-12-min">Part D: Store Rank in Region (≈12 min)</h2>
+<p>Rank every store against the other stores in its region.</p>
+<ol>
+<li>New worksheet named <strong>Store Rank in Region</strong>.</li>
+<li>Drag <strong>Region</strong> to <strong>Rows</strong>, then <strong>Store Name</strong> to <strong>Rows</strong> to the right of Region. You get 40 rows grouped under five regions (Online contains only the web store).</li>
+<li>Drag <strong>Line Total</strong> to <strong>Text</strong>.</li>
+<li>Right-click <strong>SUM(Line Total)</strong> on the Marks card → <strong>Quick Table Calculation → Rank</strong>.</li>
+<li>Read the result. With the default <strong>Table (down)</strong> all 40 stores form one list: the web store is <strong>1</strong>, Meridian Grand Rapids <strong>2</strong>, Meridian Colorado Springs <strong>3</strong>, Meridian Bozeman <strong>4</strong>.</li>
+<li>Right-click the Δ pill → <strong>Edit Table Calculation</strong>. Under <strong>Compute Using</strong> choose <strong>Specific Dimensions</strong>. <strong>Tick Store Name</strong> and <strong>untick Region</strong>. The yellow highlight shrinks from the whole table to a single region: Region is now a partition and the rank restarts inside each one.</li>
+<li>Close the dialog. Right-click the <strong>Store Name</strong> pill on Rows → <strong>Sort… → Sort By: Field, Descending, Field Name: Line Total, Aggregation: Sum</strong>. Rank 1 now sits at the top of each region.</li>
+<li>To see revenue next to the rank, drag <strong>Line Total</strong> from the Data pane onto the table a second time (or use <strong>Measure Names/Measure Values</strong> as in Module 4) so you have both the rank and the dollar value.</li>
+</ol>
+<pre class="highlight"><code class="language-text">RANK(SUM([Line Total]))</code></pre>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: five region blocks; the first store in each block shows rank 1; the Online block has a single row.</em></p>
+<p>✅ <strong>Checkpoint D:</strong> Rank 1 in each region (computed from <code>sales_all.csv</code> joined to <code>stores.csv</code>, SUM of LineTotal per store, ranked within Region):</p>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Rank 1 store</th>
+<th>Revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Central</td>
+<td>Meridian Grand Rapids (S025)</td>
+<td>$823,480.17</td>
+</tr>
+<tr>
+<td>East</td>
+<td>Meridian Boston (S029)</td>
+<td>$802,016.83</td>
+</tr>
+<tr>
+<td>Mountain</td>
+<td>Meridian Colorado Springs (S015)</td>
+<td>$811,368.66</td>
+</tr>
+<tr>
+<td>Online</td>
+<td>meridianoutfitters.com (WEB)</td>
+<td>$21,886,208.83</td>
+</tr>
+<tr>
+<td>West</td>
+<td>Meridian Flagstaff (S011)</td>
+<td>$784,552.54</td>
+</tr>
+</tbody>
+</table>
+<p>Also: Meridian Portland (S038) is rank <strong>13 of 13</strong> in East and Meridian Madison (S024) is <strong>8 of 8</strong> in Central (both appear in REFERENCE_NUMBERS <em>Bottom 5 stores</em>).</p>
+</blockquote>
+<h2 id="part-e-3-month-moving-avg-12-min">Part E: 3-Month Moving Avg (≈12 min)</h2>
+<p>Actual monthly revenue and a three-month moving average on one chart.</p>
+<ol>
+<li>New worksheet named <strong>3-Month Moving Avg</strong>.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Columns</strong>; right-click → continuous <strong>Month</strong> (lower group), as in Part A.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Rows</strong>. Then drag <strong>Line Total</strong> to <strong>Rows</strong> a second time, to the right of the first pill. You now have two identical line charts stacked vertically.</li>
+<li>Right-click the <strong>second</strong> SUM(Line Total) pill → <strong>Quick Table Calculation → Moving Average</strong>. The lower chart smooths out.</li>
+<li>Right-click that Δ pill → <strong>Edit Table Calculation</strong> and read the defaults: Calculation Type <em>Moving Calculation</em>, Summarize values using <em>Average</em>, <strong>Previous values: 2</strong>, <strong>Next values: 0</strong>, <em>Current value</em> ticked. That is exactly "previous two months plus this month". Leave <strong>Null if there are not enough values</strong> unticked so January and February 2022 average what is available. Close the dialog.</li>
+<li>Right-click the second pill → <strong>Dual Axis</strong>. The two lines now share one chart with an axis on each side.</li>
+<li>Right-click the <strong>right-hand axis</strong> → <strong>Synchronize Axis</strong>, then right-click it again and untick <strong>Show Header</strong> so only the left axis remains.</li>
+<li>On the Marks card, both marks are now <strong>All / SUM(Line Total) / SUM(Line Total) Δ</strong>. Click the second one and change its colour (click <strong>Color</strong> → pick a darker shade) so the smoothed line stands out. Optionally make the first mark a <strong>Bar</strong> so bars show actuals and the line shows the trend.</li>
+<li>Double-click the sheet title and change it to <strong>Monthly revenue and 3-month moving average</strong> so a reader knows which line is which (the Marks card legend shows both pills with the same name; that is acceptable for this lab).</li>
+</ol>
+<pre class="highlight"><code class="language-text">WINDOW_AVG(SUM([Line Total]), -2, 0)</code></pre>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a spiky monthly line (or bars) and a smoother line through it, one shared axis, 2022 to 2026.</em></p>
+<p>✅ <strong>Checkpoint E:</strong> Hover <strong>October 2026</strong>: actual <strong>$786,398.48</strong>, moving average <strong>$1,138,876.64</strong> (= average of Aug $1,477,405.72, Sep $1,152,825.72, Oct $786,398.48). Hover <strong>July 2025</strong>: actual <strong>$1,590,105.83</strong> (REFERENCE_NUMBERS monthly table), moving average <strong>$1,373,539.47</strong> (= average of May $1,188,574.38, Jun $1,341,938.21, Jul $1,590,105.83). <strong>January 2022</strong> shows the same value for both, <strong>$351,772.19</strong>, because there are no earlier marks and nulls are not forced.</p>
+</blockquote>
+<h2 id="part-f-pareto-preview-for-tomas-10-min">Part F: Pareto preview for Tomás (≈10 min)</h2>
+<p>Running total of percent of total: a secondary calculation.</p>
+<ol>
+<li>New worksheet named <strong>Pareto Preview</strong> (this name is not required by Module 9).</li>
+<li>Drag <strong>Subcategory</strong> to <strong>Columns</strong> and <strong>Line Total</strong> to <strong>Rows</strong>. You have 35 bars.</li>
+<li>Sort descending: click the <strong>sort descending</strong> button on the toolbar (or right-click Subcategory → Sort → By field, Descending, Line Total, Sum). Kayaks is first.</li>
+<li>Right-click <strong>SUM(Line Total)</strong> on Rows → <strong>Quick Table Calculation → Percent of Total</strong>. Kayaks reads 9.69%.</li>
+<li>Right-click the Δ pill → <strong>Edit Table Calculation</strong>. Tick <strong>Add secondary calculation</strong>. In the secondary panel choose <strong>Running Total</strong>, Summarize using <strong>Sum</strong>, Compute Using <strong>Table (across)</strong>. Notice the dialog now has two tabs: <em>Primary Calculation Type</em> and <em>Secondary Calculation Type</em>, each with its own Compute Using.</li>
+<li>Close the dialog. The bars now climb from 9.69% at Kayaks to 100% at the last subcategory.</li>
+<li>Add a reference line at 80%: <strong>Analytics pane → Reference Line → drag onto the view → Entire Table</strong>, Value <strong>Constant</strong> <code>0.8</code>, Label <strong>Value</strong>. The bars that cross the line tell Tomás how many subcategories make up 80% of revenue.</li>
+<li>Change the mark type to <strong>Line</strong> on the Marks card if you prefer a curve, or keep bars.</li>
+</ol>
+<pre class="highlight"><code class="language-text">RUNNING_SUM(SUM([Line Total]) / TOTAL(SUM([Line Total])))</code></pre>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint F:</strong> Hover the bars (computed from <code>sales_all.csv</code> joined to <code>products.csv</code>, revenue by Subcategory sorted descending, cumulative share): <strong>Kayaks 9.69%</strong>; after the fifth bar, <strong>Paddles, 39.20%</strong> (the five Water Sports subcategories, equal to the Water Sports category share); the <strong>21st</strong> bar, <strong>Winter Boots, 79.55%</strong>; the <strong>22nd</strong>, <strong>Helmets, 81.50%</strong>. So <strong>22 of 35 subcategories</strong> are needed to pass 80% of revenue. The last bar, Water Bottles, reads 100.00%.</p>
+</blockquote>
+<h2 id="part-g-filter-without-breaking-the-calc-8-min">Part G: Filter without breaking the calc (≈8 min)</h2>
+<p>Hide Accessories from the % of Total sheet while the shares stay out of the full total.</p>
+<ol>
+<li>Right-click the <strong>% of Total by Year</strong> tab → <strong>Duplicate</strong>. Rename the copy <strong>% of Total (no Accessories)</strong>.</li>
+<li>First see the problem: drag <strong>Category</strong> to <strong>Filters</strong>, untick <strong>Accessories</strong>, click OK. Water Sports 2025 jumps from 39.23% to <strong>41.62%</strong> because the table calc now divides by a total that excludes Accessories. Remove the Category filter (drag it off the shelf).</li>
+<li>Create a calculated field (<strong>Analysis → Create Calculated Field…</strong>) named <strong>Hide Accessories</strong>:</li>
+</ol>
+<pre class="highlight"><code class="language-text">LOOKUP(MIN([Category]), 0)</code></pre>
+<ol start="4">
+<li>Click OK. Notice in the Data pane the new field has the <strong>Δ</strong> icon: it is a table calculation that returns each mark's own category.</li>
+<li>Drag <strong>Hide Accessories</strong> to <strong>Filters</strong>. In the filter dialog untick <strong>Accessories</strong>, click OK.</li>
+<li>The Accessories row disappears, but Water Sports 2025 still reads <strong>39.23%</strong> and the column totals (if still showing) read <strong>94.26%</strong> for 2025: the six visible rows add up to 100% minus Accessories' 5.74%.</li>
+<li>Right-click the <strong>Hide Accessories</strong> pill on Filters → <strong>Edit Table Calculation</strong> → <strong>Compute Using → Cell</strong>, so each mark evaluates only itself regardless of future rearranging. Close.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint G:</strong> With <code>Hide Accessories</code> on Filters and Accessories unticked: Water Sports <strong>39.23%</strong> in 2025 and <strong>42.78%</strong> in 2026 (unchanged from Checkpoint C). With a normal Category filter instead: <strong>41.62%</strong> and <strong>44.91%</strong> (the wrong, re-based figures; method: Water Sports ÷ (year total − Accessories)).</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Save as <code>Meridian-L1-M08.twbx</code> (<strong>File → Save As</strong>, type <em>Packaged Workbook</em>). Tableau Public: <strong>File → Save to Tableau Public As…</strong> "Meridian L1 M08", then hide it from your profile.</li>
+<li>What you built: five dashboard-ready sheets (Running Total, YoY Growth, % of Total by Year, Store Rank in Region, 3-Month Moving Avg), each with a deliberately set Compute Using; a Pareto preview using a secondary calculation; a table-calc filter that hides a row without re-basing percent of total.</li>
+<li>What's next: Module 9 opens this file and assembles the five named sheets into Marcus's interactive Sales dashboard with filter and highlight actions.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Overlay the years.</strong> On <em>Running Total</em>, change the Columns pill from the continuous month date value to the <strong>month date part made continuous</strong>: right-click → choose <strong>Month</strong> from the upper (discrete) group, then right-click again → <strong>Continuous</strong>. The axis becomes January to December and the five yearly running totals overlay as five lines. — <em>Answer:</em> the 2025 line ends at <strong>$11,815,659.61</strong> in December and the 2026 line stops at October at <strong>$10,757,140.20</strong>. Compute Using is still <em>Month of Order Date for each Year of Order Date</em>; nothing about the calc changed, only the axis.</li>
+<li><strong>Pareto curve with INDEX().</strong> On <em>Pareto Preview</em>, create <code>Position = INDEX()</code>, drag it to Columns, right-click → <strong>Continuous</strong>, and set its Compute Using to <strong>Subcategory</strong>. Move Subcategory from Columns to <strong>Detail</strong>. — <em>Answer:</em> a smooth curve from (1, 9.69%) to (35, 100%); the 80% reference line is crossed between positions 21 and 22.</li>
+<li><strong>Show Missing Values.</strong> Duplicate <em>Running Total</em>, remove Year from Color, change the quick table calc to <strong>Difference</strong> (right-click Δ pill → Quick Table Calculation → Difference), then add <strong>Store ID</strong> = <code>S038</code> (Meridian Portland, Maine, opened 2025) and <strong>Category</strong> = <code>Camping</code> to Filters. This series has no sales in <strong>April 2026</strong>, so that month has no mark. Hover May 2026: the difference reads <strong>+$261.71</strong>, which is May ($2,385.39) minus <strong>March</strong> ($2,123.68); Tableau silently skipped the gap. Now right-click the MONTH pill → <strong>Show Missing Values</strong>. — <em>Answer:</em> April 2026 appears as an empty position on the axis, and the May 2026 difference becomes <strong>null</strong>, because the previous mark is now the (empty) April. Null is the honest answer; the +$261.71 was a two-month change dressed up as a one-month change.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Running total ends at a different value than $50,613,219.96</td>
+<td>A filter from Module 6/7 is still on the sheet, or the extract is incomplete</td>
+<td>Clear the Filters shelf on this sheet; check <strong>Data Source</strong> shows 169,502 rows</td>
+</tr>
+<tr>
+<td>After adding Year to Color, each year's segment still climbs to the grand total</td>
+<td>Year of Order Date is ticked (addressed) in Specific Dimensions</td>
+<td>Edit Table Calculation → untick <strong>Year of Order Date</strong></td>
+</tr>
+<tr>
+<td>YoY Growth shows month-over-month (January blank, others small)</td>
+<td>Compute Using is still <strong>Table (across)</strong></td>
+<td>Right-click Δ pill → Compute Using → <strong>Table (down)</strong></td>
+</tr>
+<tr>
+<td>% of Total rows sum to 100% instead of columns</td>
+<td>Compute Using is <strong>Table (across)</strong></td>
+<td>Compute Using → <strong>Table (down)</strong>; verify with <strong>Analysis → Totals → Show Column Grand Totals</strong></td>
+</tr>
+<tr>
+<td>Rank is 1–40 instead of restarting per region</td>
+<td>Region is ticked in Specific Dimensions, or Compute Using is Table (down)</td>
+<td>Specific Dimensions → tick <strong>Store Name</strong> only</td>
+</tr>
+<tr>
+<td>Moving average line is on a separate chart</td>
+<td>Dual Axis not applied, or applied but not synchronized</td>
+<td>Right-click the second Rows pill → <strong>Dual Axis</strong>; right-click the right axis → <strong>Synchronize Axis</strong></td>
+</tr>
+<tr>
+<td><code>LOOKUP(MIN([Category]), 0)</code> filter changes the percentages anyway</td>
+<td>You left the ordinary Category filter on the shelf too</td>
+<td>Remove the Category dimension filter; only the Δ filter should remain</td>
+</tr>
+<tr>
+<td>"Cannot mix aggregate and non-aggregate" when writing a table calc</td>
+<td>A raw field inside a table function, e.g. <code>LOOKUP([Category], 0)</code></td>
+<td>Wrap it in an aggregate: <code>LOOKUP(MIN([Category]), 0)</code></td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (Tableau writes the first six for you via Quick Table Calculations; you only type the last two):</p>
+<pre class="highlight"><code class="language-text">// Part A: Running Total
+RUNNING_SUM(SUM([Line Total]))
+// Compute Using → Specific Dimensions: Month of Order Date ticked, Year of Order Date unticked
+
+// Part B: Percent Difference, Compute Using → Table (down)
+(ZN(SUM([Line Total])) - LOOKUP(ZN(SUM([Line Total])), -1))
+  / ABS(LOOKUP(ZN(SUM([Line Total])), -1))
+
+// Part C: Percent of Total, Compute Using → Table (down)
+SUM([Line Total]) / TOTAL(SUM([Line Total]))
+
+// Part D: Rank, Compute Using → Specific Dimensions: Store Name only
+RANK(SUM([Line Total]))
+
+// Part E: Moving Average, previous 2, next 0, current included
+WINDOW_AVG(SUM([Line Total]), -2, 0)
+
+// Part F: Percent of Total with secondary Running Total
+RUNNING_SUM(SUM([Line Total]) / TOTAL(SUM([Line Total])))
+
+// Part G: table-calc filter (typed by you)
+// Hide Accessories
+LOOKUP(MIN([Category]), 0)
+
+// Stretch 2 (typed by you)
+// Position
+INDEX()</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Running total at Oct 2026 = $50,613,219.96; Dec 2022 = $8,207,620.96; Dec 2023 = $17,574,573.21</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Restarting per year: Dec 2025 = $11,815,659.61; Jun 2025 = $4,921,695.53; Oct 2026 = $10,757,140.20</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2025 row: 20.03, −0.17, 16.95, 11.69, 18.24, −2.32, 21.06, 16.61, 17.62, 7.44, 12.39, 13.83 (%); yearly 14.13 / 11.73 / 12.90</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Water Sports: 37.78% (2022), 37.62% (2023), 38.01% (2024), 39.23% (2025), 42.78% (2026)</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Rank 1: Grand Rapids (Central), Boston (East), Colorado Springs (Mountain), WEB (Online), Flagstaff (West)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Oct 2026 MA = $1,138,876.64 vs actual $786,398.48; Jul 2025 MA = $1,373,539.47 vs actual $1,590,105.83</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Kayaks 9.69%; cumulative 39.20% after 5 bars; 79.55% at bar 21 (Winter Boots); 81.50% at bar 22 (Helmets); 22 subcategories to pass 80%</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Water Sports 2025 stays 39.23% with the LOOKUP filter; 41.62% with a normal filter</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-07-calculated-fields/index.html">← L1 · 07 Calculated fields I</a><a class="pn next" href="../module-09-dashboards/index.html">L1 · 09 Dashboards →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

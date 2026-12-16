@@ -1,0 +1,84 @@
+// =====================================================================
+// Power BI Level 2 - Module 03: DAX II - evaluation context
+// Calculated columns for Lab 3 Part A and the stretch goals.
+// Create each with the named table selected: Table tools -> New column.
+// Expected values are for the shipped Meridian data (no filters).
+// Columns marked WRONG are built on purpose and DELETED in Part E.
+// =====================================================================
+
+// ---------- Sales ----------
+
+// WRONG on purpose. Expected: 50,613,219.96 on every one of 169,502 rows.
+// Row context does not filter; SUM sees the whole table.
+All Revenue Wrong =
+SUM ( Sales[LineTotal] )
+
+// Expected: one of 7 categories per row. RELATED follows many-to-one.
+Category =
+RELATED ( Products[Category] )
+
+// ---------- Products ----------
+
+// WRONG on purpose. Expected: 50,613,219.96 on all 343 rows.
+Product Revenue Wrong =
+SUM ( Sales[LineTotal] )
+
+// Expected top row: Expedition Paddle 330 = 803,626.14
+// CALCULATE performs context transition: the current Products row
+// becomes a filter that flows to Sales.
+Product Revenue =
+CALCULATE ( SUM ( Sales[LineTotal] ) )
+
+// Expected: identical to Product Revenue on every row.
+// RELATEDTABLE is CALCULATETABLE in disguise, so it also transitions.
+Product Revenue X =
+SUMX ( RELATEDTABLE ( Sales ), Sales[LineTotal] )
+
+// ---------- Customers ----------
+
+// Expected: 1,892 customers with a 2025 date; 1,274 blank (never ordered).
+// Without CALCULATE every row would read 2022-01-01.
+First Order Date =
+CALCULATE ( MIN ( Sales[OrderDate] ) )
+
+// Expected: 20,959 customers with Order Count >= 2.
+Order Count =
+CALCULATE ( DISTINCTCOUNT ( Sales[OrderID] ) )
+
+// ---------- Stretch 1: ranking two ways (Products) ----------
+
+// Legacy style. EARLIER reaches the outer row context on Products.
+Revenue Rank (EARLIER) =
+COUNTROWS (
+    FILTER (
+        Products,
+        Products[Product Revenue] > EARLIER ( Products[Product Revenue] )
+    )
+) + 1
+
+// Modern style. Capture the outer value in a VAR before FILTER opens
+// its own row context. Expected: Expedition Paddle 330 = 1,
+// Thermal Dry Bag 270 = 2, Storm Paddle 160 = 3. No ties in the data.
+Revenue Rank =
+VAR ThisRevenue = Products[Product Revenue]
+RETURN
+    COUNTROWS (
+        FILTER ( Products, Products[Product Revenue] > ThisRevenue )
+    ) + 1
+
+// Broken on purpose (do not keep): both references resolve to the inner
+// row, the comparison is never true, FILTER is empty, result is BLANK.
+// Revenue Rank Broken =
+// COUNTROWS (
+//     FILTER ( Products, Products[Product Revenue] > Products[Product Revenue] )
+// ) + 1
+
+// ---------- Stretch 2: sliceable first-order year (Customers) ----------
+
+// Expected counts: 2022 11,410 | 2023 5,288 | 2024 2,853 | 2025 1,892 | 2026 1,283
+First Order Year =
+IF (
+    ISBLANK ( Customers[First Order Date] ),
+    BLANK (),
+    YEAR ( Customers[First Order Date] )
+)

@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solution walkthrough: Level 3 capstone — Meridian Enterprise Analytics · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level" open><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li class="current"><a href="index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 3</a> / <a href="index.html">Module 10</a> / Solution walkthrough</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="project-brief.html">Project brief</a><a href="rubric.html">Rubric</a><a href="solution-walkthrough.html" class="on">Solution walkthrough</a><a href="practice-exam.html">Practice exam</a><a href="module-10-capstone-slides.pptx" download>Slides ⬇</a></nav><h1 id="capstone-solution-walkthrough-meridian-enterprise-analytics">Capstone solution walkthrough: Meridian Enterprise Analytics</h1>
+<p><strong>Course:</strong> Tableau · Level 3 · Module 10 (capstone)<br />
+<strong>Audience:</strong> instructors and graders; students only after submission<br />
+<strong>Reference submission:</strong> the <code>Meridian-L3-Capstone/</code> folder described below (one good answer, not the only one)</p>
+<p>Nine parts: (1) the reference architecture with its Mermaid diagram, (2) the decisions and why, (3) the artifact list with expected values, (4) the RLS test matrix, (5) refresh and Conductor schedule design plus the automation script, (6) the cost and licensing sketch, (7) the Pulse spec and the churn view, (8) the runbook, (9) a 30-minute grading walkthrough mapped to <code>rubric.md</code>.</p>
+<p><strong>Where the numbers come from.</strong> Values marked <em>REF</em> are in <code>shared-data/REFERENCE_NUMBERS.md</code> (main tables or appendices). Values marked <em>M0x</em> were published in a Level 3 module's deck, lab or snippets and are reused unchanged. Values marked <em>computed</em> were produced for this module with pandas over <code>shared-data/data/</code> and the module snippets; the method is stated beside each. We cannot run Tableau, Prep, TabPy or a Cloud site here: everything below describes what the product does and what the student's evidence should show, and where a product result may differ (k-means, tie-breaking in quintiles, PDF page size) a tolerance is given.</p>
+<hr />
+<h2 id="part-1-the-reference-architecture">Part 1: The reference architecture</h2>
+<div class="mermaid">flowchart LR
+  subgraph SRC["Sources (owner: IT / business systems)"]
+    F1["sales_monthly/ 58 files + new months"]
+    F2["L2 CSVs: returns, targets, inventory, employees, entitlements"]
+    DB[("meridian.db via Bridge or a reachable copy")]
+    WS["web_sessions.csv 300,000 rows"]
+  end
+  subgraph PREP["Prep layer (owner: Analytics, operated by IT)"]
+    FLOW["Prep Conductor flow: Input Folder + As Of Date params, incremental on OrderDate"]
+    PY["Script step rfm_score.py on TabPy"]
+    HYPER["build_hyper.py + publish_datasource.py (web sessions)"]
+  end
+  subgraph SEM["Semantic layer (owner: Analytics; VC owner: IT)"]
+    VC["Virtual connection Meridian DB - Retail + data policy (7-row entitlement table)"]
+    DS1["Meridian Sales (Certified): incremental extract"]
+    DS2["Meridian Customers (RFM): RFM segment + churn score"]
+    DS3["Meridian Web Sessions: aggregated extract"]
+  end
+  subgraph CONS["Consumption (owner: Analytics; content owners named)"]
+    TPL["Meridian-Design-System.twbx (locked project)"]
+    WB["Executive workbook: Overview / Products / Stores / Churn risk"]
+    PULSE["Pulse: 5 metrics + Dana's digest"]
+    EMB["Board portal: Embedding API v3 + connected-app JWT"]
+    API["refresh_export_tag.py (REST) · lineage_query.graphql (Metadata)"]
+  end
+  subgraph OPS["Operations (owner: IT)"]
+    AI["Admin Insights · Jobs page · Catalog lineage · quality warnings"]
+  end
+  TABPY[("TabPy: churn_score deployed function (M08)")]
+  F1 --&gt; FLOW
+  F2 --&gt; DS1
+  DB --&gt; VC --&gt; DS1
+  WS --&gt; HYPER --&gt; DS3
+  FLOW --&gt; DS1
+  FLOW --&gt; PY --&gt; DS2
+  TABPY -. live SCRIPT_REAL (option) .-&gt; WB
+  DS2 --&gt; WB
+  DS1 --&gt; TPL --&gt; WB
+  DS3 --&gt; WB
+  DS1 --&gt; PULSE
+  WB --&gt; EMB
+  DS1 --&gt; API
+  WB --&gt; API
+  AI -.-&gt; DS1
+  AI -.-&gt; WB</div>
+<p>Read it left to right. Sources are files and a database nobody on the analytics team edits. The Prep layer is the only place data is transformed: the flow conforms the monthly files and scores customers with the Python step; a second, scripted route builds the web-sessions <code>.hyper</code> because Prep's wildcard union is slower than pantab on 300,000 rows. The semantic layer is three published sources, with the regional rule enforced in the data policy on the virtual connection so that any future source built on <code>meridian.db</code> inherits it. Consumption is the template and the workbook derived from it, Pulse, the embedded portal and the scripts. Operations is Admin Insights, the Jobs page and Catalog; the dotted lines mean "watches", not "feeds".</p>
+<p><strong>Data flow and grain</strong> (what A2 checks):</p>
+<table>
+<thead>
+<tr>
+<th>Hop</th>
+<th>Grain</th>
+<th>Rows</th>
+<th>Source of the count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sales_monthly/</code> → flow → Meridian Sales</td>
+<td>Order line</td>
+<td>169,502 (58 months), 169,542 after <code>sales_2026-11.csv</code></td>
+<td>REF; M02 snippet (40 rows, $13,023.14; computed)</td>
+</tr>
+<tr>
+<td>Flow aggregate → <code>rfm_score.py</code> → Meridian Customers (RFM)</td>
+<td>Customer who ever bought</td>
+<td>22,726</td>
+<td>REF (customers who purchased); M02 script output</td>
+</tr>
+<tr>
+<td><code>churn_scores_2026-10-31.csv</code> (or TabPy at view time)</td>
+<td>Customer</td>
+<td>22,726</td>
+<td>M08 snippet (22,727 lines incl. header; computed)</td>
+</tr>
+<tr>
+<td><code>web_sessions.csv</code> → <code>.hyper</code> → Meridian Web Sessions</td>
+<td>Session; aggregated extract at SessionDate × Device × Channel</td>
+<td>300,000 → 11,858</td>
+<td>REF L3 M01 appendix</td>
+</tr>
+<tr>
+<td>Meridian Sales → Pulse</td>
+<td>Month (Order Date)</td>
+<td>58 → 59 months</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Executive view → <code>Executive_&lt;date&gt;.pdf</code></td>
+<td>One dashboard</td>
+<td>1 page per tab exported</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-2-decisions-and-why">Part 2: Decisions and why</h2>
+<p>The options table in a strong <code>architecture.md</code> looks like this. The <em>trade-off accepted</em> column is what A1 grades.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Options</th>
+<th>Chosen</th>
+<th>Trade-off accepted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Where the regional rule lives</td>
+<td>(a) Data policy on the virtual connection · (b) Data source filter on each published source · (c) Workbook or quick filter</td>
+<td><strong>(a)</strong>; (b) when Data Management is unavailable</td>
+<td>(a) needs the Data Management add-on and a database Cloud can reach (Bridge for SQLite); in return Sales, Returns and Inventory are protected by one condition. (b) is free but must be copied to each source and re-tested on every republish. (c) is never acceptable: a Creator connecting to the source bypasses it</td>
+</tr>
+<tr>
+<td>2</td>
+<td>How the flow runs</td>
+<td>(a) Prep Conductor schedule + linked task · (b) Scheduled Python (<code>pantab</code> → <code>publish_datasource.py --refresh</code>) · (c) Manual run in Prep Builder</td>
+<td><strong>(a)</strong>; (b) as fallback</td>
+<td>(a) is visible on the Jobs page, retries, and the linked task starts the extract refresh only after the flow succeeds, which removes the "refreshed before the flow finished" bug; it needs Data Management. (b) is cheaper and more flexible but its failures are only in a log IT must read. (c) is how numbers go wrong on a holiday</td>
+</tr>
+<tr>
+<td>3</td>
+<td>How churn is scored</td>
+<td>(a) Live <code>SCRIPT_REAL</code> to TabPy in the view · (b) Batch score in the Prep flow (a second script step calling the same model JSON) · (c) Pre-scored CSV published monthly</td>
+<td><strong>(b)</strong> for Prod, (a) kept for the analyst zone, (c) for students without TabPy</td>
+<td>(a) scores what the user filters and shows the model is real, but every dashboard load depends on TabPy being up and the table calc must be addressed per customer. (b) scores once a night, is cached in the extract, and the score is the same on every dashboard; the model is frozen between retrains. (c) is identical in output to (b) but someone must remember to run it</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extract strategy</td>
+<td>(a) Incremental on Order Date · (b) Full nightly · (c) Live</td>
+<td><strong>(a)</strong> for Sales (append-only) and the aggregated <strong>(b)</strong> for Web Sessions</td>
+<td>Incremental never picks up edits to old rows; Meridian's monthly files are never edited after month end, so a full refresh on the first Sunday of the month is the safety net. Web Sessions is aggregated to 11,858 rows, so a full refresh is seconds and incremental is not worth the complexity</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Pulse security</td>
+<td>(a) Pulse on the certified source with RLS · (b) Pulse on a copy without RLS in a locked <code>Certified/Executive</code> sub-project</td>
+<td><strong>(b)</strong></td>
+<td>Pulse metric definitions on an RLS-protected source compute per follower, which is correct but means the regional managers' digests show regional totals that look like company totals. Meridian's five metrics are company-level and for executives; the source lives in a locked <code>Certified/Executive</code> sub-project (an addition to the Module 7 tree) with View for the Executives group (Module 6) only. Documented as the one place the regional rule does not apply</td>
+</tr>
+</tbody>
+</table>
+<p>Any of these can be argued the other way. The grade is for the argument, not the choice.</p>
+<h2 id="part-3-artifacts-and-expected-values">Part 3: Artifacts and expected values</h2>
+<h3 id="31-the-flow-platformmeridian-sales-flowtfl">3.1 The flow (<code>platform/Meridian-Sales-Flow.tfl</code>)</h3>
+<p>Steps, in order: <strong>Input</strong> wildcard union <code>sales_*.csv</code> from parameter <code>Input Folder</code> (text, default the <code>sales_monthly/</code> path) with incremental refresh on <code>OrderDate</code>; <strong>Clean</strong> (types, trim, <code>As Of Date</code> parameter used in a calculated field <code>Is Before As Of = [OrderDate] &lt;= [As Of Date]</code>); <strong>Join</strong> to Products, Stores, Customers for the conformed output; <strong>Output 1</strong> → published source <em>Meridian Sales (Certified)</em>, Append; <strong>Aggregate</strong> <em>Customer RFM Input</em> (CustomerID; MAX OrderDate as LastOrderDate; COUNTD OrderID as Orders; SUM LineTotal as Revenue); <strong>Script</strong> TabPy, file <code>rfm_score.py</code>, function <code>rfm_score</code>; <strong>Output 2</strong> → <em>Meridian Customers (RFM)</em> (Module 2's source; <em>Meridian Customer Scores</em> if the student extended it with the churn score and said so), Full refresh (the whole customer table is rescored nightly, 22,726 rows).</p>
+<p>Expected <code>rfm_score</code> output (M02; reproduced here with <code>python3 -I rfm_score.py shared-data/data/L1-core/sales_all.csv</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>Customers</th>
+<th>Segment</th>
+<th>Customers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Champions</td>
+<td>3,404</td>
+<td>Needs Attention</td>
+<td>2,026</td>
+</tr>
+<tr>
+<td>Loyal</td>
+<td>5,687</td>
+<td>At Risk</td>
+<td>1,899</td>
+</tr>
+<tr>
+<td>Big Spenders</td>
+<td>2,644</td>
+<td>Lost</td>
+<td>3,573</td>
+</tr>
+<tr>
+<td>Recent</td>
+<td>3,493</td>
+<td><strong>Total</strong></td>
+<td><strong>22,726</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Quintiles are 4,545 / 4,545 / 4,545 / 4,545 / 4,546 for each of R, F and M; sum of Monetary = $50,613,219.96. Top three by score then Monetary: C015400 ($10,636.48), C012632 ($10,570.82), C002355 ($10,332.30), all 555 Champions. Tolerance: a student whose aggregate step breaks ties differently (Prep's COUNTD vs the script's nunique agree; a <code>COUNT</code> of OrderLineID instead of COUNTD of OrderID does not) may be off by tens of customers in Loyal and Needs Attention; accept if explained.</p>
+<p><strong>Incremental proof</strong> (computed from the M02 snippet <code>sales_2026-11.csv</code>: 40 rows, OrderDate 2026-11-01 to 2026-11-18, SUM LineTotal 13,023.14):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Before</th>
+<th>After run 1</th>
+<th>After run 2 (no new file)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order lines</td>
+<td>169,502</td>
+<td><strong>169,542</strong></td>
+<td>169,542</td>
+</tr>
+<tr>
+<td>SUM(LineTotal)</td>
+<td>$50,613,219.96</td>
+<td><strong>$50,626,243.10</strong></td>
+<td>$50,626,243.10</td>
+</tr>
+<tr>
+<td>Distinct months</td>
+<td>58</td>
+<td>59</td>
+<td>59</td>
+</tr>
+</tbody>
+</table>
+<p>With the M01 file <code>new_rows_2026-11.csv</code> (20 rows, OrderDate 2026-11-03 to 2026-11-29, $12,602.67): 169,522 and $50,625,822.63. A student who dropped both files in (they carry different order numbers, SO-208696…208709 and SO-208801…208823, so one must be renamed, e.g. <code>sales_2026-11b.csv</code>) gets 169,562 and $50,638,845.77; accept with the arithmetic shown and the file names stated. Students should also note that the RFM output changes after the load (as-of date moves to the latest November order date; a handful of customers move segment); the counts above are for the 58-month folder.</p>
+<h3 id="32-the-certified-source">3.2 The certified source</h3>
+<p><em>00 Totals</em> sheet, no filters, not filtered as a user:</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Expected</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SUM(Line Total)</td>
+<td>$50,613,219.96</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>COUNTD(Order ID)</td>
+<td>108,695</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Margin %</td>
+<td>46.02%</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>COUNT(Return ID)</td>
+<td>12,937</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>SUM(Target Revenue)</td>
+<td>$57,267,737</td>
+<td>REF (L2 M12 appendix)</td>
+</tr>
+<tr>
+<td>Units on hand, latest snapshot</td>
+<td>134,219</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>COUNT(Employee ID)</td>
+<td>255</td>
+<td>REF</td>
+</tr>
+</tbody>
+</table>
+<p>Site metadata to check: project <em>Meridian Analytics / Certified / Sales</em> (or <em>Prod</em> if the Module 7 migration was not run; <code>permissions.md</code> must say which); certified badge with a note like "Certified 2026-11-19: totals verified against REFERENCE_NUMBERS, RLS tested 7/7, nightly incremental 02:30, owner analytics@…"; description; ≥ 15 field comments (Revenue, Order Date, Line Total, Line Cost, Discount, Promo Code, Region, Channel, Store ID, Product ID, Customer ID, Return ID, Refund Amount, Target Revenue, Units On Hand is the natural fifteen); folders <em>Sales</em>, <em>Products</em>, <em>Stores</em>, <em>Customers</em>, <em>Returns</em>, <em>Targets</em>, <em>Inventory</em>, <em>Security</em>; hidden: raw keys, <code>Path</code>, <code>Table Name</code>, <code>Security Email</code>. Data quality warning (type <em>Warning</em>, high visibility optional): "November 2026 is partial (through 18 Nov)". Lineage in Catalog shows the workbook, the five Pulse metrics and the Web Sessions source as separate assets.</p>
+<p><em>Meridian Web Sessions</em>: 300,000 sessions; identified 126,000 (42.0%); conversion 6.38%; attributed revenue $4,042,829.24 (REF). By device: Desktop 105,078 / 6.34% / $1,404,549.59 · Mobile 174,078 / 6.45% / $2,371,384.08 · Tablet 20,844 / 6.04% / $266,895.57 (REF). October 2026 alone: 12,143 sessions, 770 conversions (6.34%), $158,587.93 (computed: <code>w[SessionStart in 2026-10]</code>). If aggregated: 11,858 rows (REF).</p>
+<h3 id="33-the-workbook-workbooksmeridian-l3-capstonetwbx">3.3 The workbook (<code>workbooks/Meridian-L3-Capstone.twbx</code>)</h3>
+<p>Derived from the Module 3 template: the Tokens sheet is still present (hidden), palette family loaded, 1400 × 900, header strip 72 px, 8 px padding everywhere. Tabs through <code>Active Tab</code> with <code>Show Overview / Show Products / Show Stores</code> (M03). A fourth tab <em>Churn risk</em> uses <code>Show Churn = [Active Tab] = "Churn risk"</code>.</p>
+<p><strong>Overview.</strong> KPI row (M03 KPI tile sheet × 4) with the Level 2 capstone's like-for-like fields:</p>
+<table>
+<thead>
+<tr>
+<th>Tile</th>
+<th>2026 Jan–Oct</th>
+<th>2025 Jan–Oct</th>
+<th>Change</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue</td>
+<td>$10,757,140.20</td>
+<td>$9,504,432.82</td>
+<td><strong>+13.18%</strong> ▲</td>
+<td>REF</td>
+</tr>
+<tr>
+<td>Margin %</td>
+<td>46.11%</td>
+<td>46.09%</td>
+<td>+0.02 pts ▲</td>
+<td>REF (full-year 2025 rounds the same)</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td>21,946</td>
+<td>19,266</td>
+<td>+13.91% ▲</td>
+<td>REF; L2 M12 walkthrough</td>
+</tr>
+<tr>
+<td>Online share</td>
+<td>49.00%</td>
+<td>45.65% (FY 2025)</td>
+<td>+3.3 pts ▲</td>
+<td>REF</td>
+</tr>
+</tbody>
+</table>
+<p>Rolling 12 months ending 2026-10-31 $13,068,366.99 (REF). Web sessions KPI from the second source: 300,000 and 6.38%. Analyst zone: a detail table of order lines, hidden unless <code>ISMEMBEROF("Meridian Analysts") OR [Preview Role] = "Analyst"</code>. Empty state: <code>No Rows = {FIXED : COUNT([Order Line ID])} = 0</code> with the dashboard filters in context; triggers for Region = Online with Format = Flagship (M03).</p>
+<p><strong>Products.</strong> Dates scaffold (M04 Part A): the Dates table related to Sales so every month exists for every Category × Store; <code>Revenue (ZN) = ZN(SUM([Line Total]))</code>. Marcus's gap: Portland S038, Camping, Mar 2026 $2,123.68 · Apr 2026 <strong>$0</strong> · May 2026 $2,385.39 (REF). The grand total must still be $50,613,219.96; if it is larger the scaffold was joined. Regex (M04 Part E): <code>REGEXP_EXTRACT([SKU], 'MO-([A-Z]{3})-')</code> gives ACC 24,886 · APP 27,737 · CAM 22,893 · CLI 23,744 · FOO 24,763 · HIK 23,671 · WAT 21,808 lines (REF); <code>INT(REGEXP_EXTRACT([Promo Code], '(\d+)$'))</code> gives 25 for BF25, 5 for LOYAL5, 10, 15, 10; <code>REGEXP_REPLACE([Promo Code], '\d+$', '')</code> gives the family; lines with a promo code 50.09% (REF); revenue by promo code as in REF (BF25 $4,080,750.16 … SUMMER15 $4,561,681.34).</p>
+<p><strong>Stores.</strong> Inventory aging (M04 Part B) with <code>Anchor Date</code> default 2026-10-31: <code>Units at Anchor</code> = 134,219 (REF); by region Online 56,838 · East 25,585 · West 23,813 · Central 15,990 · Mountain 11,993 (REF); store-product pairs below reorder point 69 of 2,540 (West 26 · Central 20 · East 15 · Mountain 8 · Online 0), at or below 90 (REF). Aging buckets: with Meridian's data every one of the 2,540 pairs had stock at the anchor, so <em>0 - In stock</em> holds all of them; the point of the chart is that the scaffold shows every pair, including ones with zero units in some months. Dynamic range (M04 Part D) with <code>Months Back</code> = 12: Revenue In Range $13,068,366.99, LY $11,543,712.01, Range Growth <strong>+13.21%</strong> (REF); <code>Months Back</code> = 1 gives Oct 2026 $786,398.48 vs Oct 2025 $679,695.64, +15.70% (REF). FYTD at the anchor: FY2027 = Oct 2026 only = $786,398.48 (REF). Store attainment 2026 to date: Online 95.03 · Central 93.16 · West 93.14 · East 93.08 · Mountain 92.86 (REF).</p>
+<p><strong>Churn risk.</strong> See Part 7.2.</p>
+<p><strong>Accessibility</strong> (<code>workbooks/accessibility.md</code>, M03 Part D): text <code>#333333</code> on white ≈ 12.6:1 (REF); the M03 deck's finding that moss <code>#97BC62</code> text on white fails AA for body text and is replaced by forest <code>#2C5F2D</code> or by labels in <code>#333333</code>; no font under 9 pt; alt text on each dashboard object (Layout pane → <em>Add accessibility text</em> in 2025.x; if the student's version lacks it, a caption per object is accepted); keyboard path: tab row → filter pane toggle → filters → sheets; colour plus shape or label for status.</p>
+<h3 id="34-delivery-files">3.4 Delivery files</h3>
+<p><code>delivery/embed/index.html</code> (Embedding API v3):</p>
+<pre class="highlight"><code class="language-html">&lt;script type="module"
+  src="https://&lt;site&gt;.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"&gt;&lt;/script&gt;
+&lt;tableau-viz id="viz" src="https://&lt;site&gt;.online.tableau.com/t/&lt;site&gt;/views/MeridianL3Capstone/Overview"
+  token="&lt;JWT inserted by the page server or pasted for the demo&gt;" toolbar="hidden" hide-tabs&gt;
+  &lt;viz-filter field="Region" value="West"&gt;&lt;/viz-filter&gt;
+&lt;/tableau-viz&gt;
+&lt;script type="module"&gt;
+  const viz = document.getElementById("viz");
+  viz.addEventListener("firstinteractive", () =&gt; console.log("loaded"));
+  viz.addEventListener("markselectionchanged", async (e) =&gt; {
+    const marks = await e.detail.getMarksAsync();
+    console.log("selected marks", marks.data[0].data.length);
+  });
+&lt;/script&gt;</code></pre>
+<p><code>make_jwt.py</code> claims (the student prints these with <code>--print-claims</code>; the signature is never printed):</p>
+<pre class="highlight"><code class="language-json">{"iss": "&lt;connected app client id&gt;", "sub": "board.portal@meridianoutfitters.example",
+ "aud": "tableau", "jti": "&lt;uuid4&gt;", "exp": "&lt;now + 5 min&gt;", "scp": ["tableau:views:embed"]}</code></pre>
+<p>Header: <code>{"alg": "HS256", "typ": "JWT", "kid": "&lt;secret id&gt;", "iss": "&lt;client id&gt;"}</code>. Secrets from <code>TABLEAU_CA_CLIENT_ID</code>, <code>TABLEAU_CA_SECRET_ID</code>, <code>TABLEAU_CA_SECRET</code>. The <code>sub</code> must be a site user; the board portal account is a Viewer in the Executives group with an <em>All</em> entitlement row, which the student should add to the entitlement table and mention in the security model (A3). Public fallback: the Public embed code plus the claims block and two sentences on what the JWT adds (no second sign-in; the viewer's identity drives RLS).</p>
+<p><code>scripts/lineage_query.graphql</code> (Metadata API, <code>POST /api/metadata/graphql</code>):</p>
+<pre class="highlight"><code class="language-graphql">query MeridianLineage {
+  publishedDatasources(filter: {name: "Meridian Sales (Certified)"}) {
+    name owner { username } isCertified
+    downstreamWorkbooks { name owner { username } projectName
+      sheets { name } dashboards { name } }
+    downstreamMetricDefinitions { name }
+    fields(filter: {name: "Line Total"}) {
+      name upstreamColumns { name table { name } }
+      downstreamSheets { name workbook { name } }
+    }
+    upstreamTables { name schema database { name connectionType } }
+  }
+}</code></pre>
+<p>Expected shape of <code>lineage_result.json</code>: one data source; downstream the capstone workbook (and any Module 3–8 workbooks still connected); five metric definitions; <code>Line Total</code> upstream to <code>LineTotal</code> in <code>Sales</code> (or <code>vw_SalesDetail</code>) in <code>meridian.db</code>, downstream to every sheet that uses revenue. The architecture.md sentence on renaming: "Before renaming Line Total, run impact analysis in Catalog, warn the owners of the downstream workbooks, set a quality warning, rename in Dev, repoint one workbook, then release." Field availability in the Metadata API (<code>downstreamMetricDefinitions</code>) depends on the Cloud release; accept <code>downstreamMetrics</code> or an equivalent if the result file shows the metrics.</p>
+<h2 id="part-4-rls-test-matrix">Part 4: RLS test matrix</h2>
+<p>Filter as User (status bar, signed in to Cloud), or the browser as each user, against the certified source. The same seven rows apply whether the rule is the data policy or the data source filter.</p>
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th>Region</th>
+<th>SUM(Line Total) all years</th>
+<th>2026 Jan–Oct</th>
+<th>2025 Target Revenue</th>
+<th>Units on hand 2026-10-31</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>catherine.king@…</td>
+<td>West</td>
+<td>$9,223,765.26</td>
+<td>$1,671,490.67</td>
+<td>$2,120,542</td>
+<td>23,813</td>
+</tr>
+<tr>
+<td>kari.anderson@…</td>
+<td>Mountain</td>
+<td>$4,652,022.13</td>
+<td>$832,423.69</td>
+<td>—</td>
+<td>11,993</td>
+</tr>
+<tr>
+<td>stacie.ross@…</td>
+<td>Central</td>
+<td>$6,130,369.16</td>
+<td>$1,136,956.07</td>
+<td>—</td>
+<td>15,990</td>
+</tr>
+<tr>
+<td>luis.brown@…</td>
+<td>East</td>
+<td>$8,720,854.58</td>
+<td>$1,845,212.57</td>
+<td>—</td>
+<td>25,585</td>
+</tr>
+<tr>
+<td>benjamin.garcia@…</td>
+<td>Online</td>
+<td>$21,886,208.83</td>
+<td>$5,271,057.20</td>
+<td>—</td>
+<td>56,838</td>
+</tr>
+<tr>
+<td>dana.whitfield@…</td>
+<td>All</td>
+<td>$50,613,219.96</td>
+<td>$10,757,140.20</td>
+<td>$12,578,883</td>
+<td>134,219</td>
+</tr>
+<tr>
+<td>marcus.oyelaran@…</td>
+<td>All</td>
+<td>$50,613,219.96</td>
+<td>$10,757,140.20</td>
+<td>$12,578,883</td>
+<td>134,219</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: all-years and 2026 by region REF; Catherine's 2025 target and the 2025 total REF (L2 M12 rubric and target table); inventory by region REF. The Targets and Inventory columns are the proof that Returns, Targets and Inventory are covered: with the data policy they are covered because every protected table maps a policy column; with the data source filter they are covered because the entitlement table is cross-joined inside the Stores logical table and every fact relates to Stores. A student whose Kari row shows $50,613,219.96 has the OR clause reversed or the email mismatched; a student whose Dana row shows one region or nothing lost the All rows to an equality join. The board portal service account (E1) should be an eighth row with <em>All</em>.</p>
+<h2 id="part-5-refresh-schedule-and-the-automation-script">Part 5: Refresh, schedule and the automation script</h2>
+<h3 id="51-schedule-design-a4-and-b2">5.1 Schedule design (A4 and B2)</h3>
+<p>All times site-local; Meridian's site is US Mountain time (Denver head office).</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Job</th>
+<th>When</th>
+<th>Depends on</th>
+<th>Consumer latency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Source files land in <code>sales_monthly/</code> (store POS export)</td>
+<td>01:00 daily</td>
+<td>POS systems</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Prep Conductor: <em>Meridian Sales Flow</em> (incremental; RFM rescored)</td>
+<td>02:00 daily</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Linked task: extract refresh <em>Meridian Sales (Certified)</em> (incremental)</td>
+<td>on success of 2 (≈ 02:30)</td>
+<td>2</td>
+<td>Dashboards show yesterday by 03:00</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extract refresh <em>Meridian Web Sessions</em> (full, aggregated)</td>
+<td>02:30 daily</td>
+<td><code>build_hyper.py</code> run at 02:15</td>
+<td>Overview sessions KPI by 03:00</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Full refresh of <em>Meridian Sales (Certified)</em> (safety net for edited history)</td>
+<td>1st Sunday 04:00</td>
+<td>3</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Pulse recompute</td>
+<td>after 3 (Pulse follows the source refresh)</td>
+<td>3</td>
+<td>Dana's digest at 07:00 reflects yesterday</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>refresh_export_tag.py --export-pdf</code></td>
+<td>Monday 06:30</td>
+<td>3</td>
+<td>Board portal PDF before the 08:00 meeting</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>refresh_export_tag.py --tag-stale</code></td>
+<td>1st of month 05:00</td>
+<td>Admin Insights refresh</td>
+<td>Lifecycle policy acts within a week</td>
+</tr>
+<tr>
+<td>9</td>
+<td>TabPy model retrain (<code>train_churn.py</code>) and redeploy</td>
+<td>Quarterly, manual, Dev first</td>
+<td>—</td>
+<td>Score definition changes announced in the digest</td>
+</tr>
+</tbody>
+</table>
+<p>Failure handling: Conductor and extract failures email the owner (site setting <em>Send email when a flow or refresh fails</em>) and the <code>#meridian-data</code> channel via the mail-to-channel address; the Jobs page is the first check in the runbook. The script exits non-zero so the scheduler (cron, Task Scheduler or a CI runner) raises an alert.</p>
+<h3 id="52-refresh_export_tagpy-reference">5.2 <code>refresh_export_tag.py</code> (reference)</h3>
+<pre class="highlight"><code class="language-python">"""refresh_export_tag.py — refresh the certified source, export the Executive
+view to a dated PDF, tag stale workbooks. Secrets from TABLEAU_PAT_NAME /
+TABLEAU_PAT_SECRET only. --dry-run prints the plan and exits 0."""
+import argparse, datetime as dt, os, sys
+
+def build_plan(a):
+    today = dt.date.today().isoformat()
+    plan = [f"sign in to {a.server} site {a.site} with PAT ${{TABLEAU_PAT_NAME}}"]
+    if a.refresh:
+        plan += [f"GET  datasources?filter=name:eq:{a.datasource}",
+                 "POST datasources/&lt;id&gt;/refresh", "wait_for_job(&lt;job&gt;) ; exit 1 on failure"]
+    if a.export_pdf:
+        plan += [f"GET  views?filter=name:eq:{a.view}",
+                 f"GET  views/&lt;id&gt;/pdf (A4 landscape) -&gt; Executive_{today}.pdf"]
+    if a.tag_stale:
+        plan += [f"GET  workbooks (all) ; keep updatedAt &lt; today-{a.days}d",
+                 "PUT  workbooks/&lt;id&gt;/tags ['stale'] for each (never delete)"]
+    plan += ["sign out"]
+    return plan
+
+def run(a, plan):
+    import tableauserverclient as TSC
+    name, secret = os.environ.get("TABLEAU_PAT_NAME"), os.environ.get("TABLEAU_PAT_SECRET")
+    if not (name and secret):
+        sys.exit("set TABLEAU_PAT_NAME and TABLEAU_PAT_SECRET")
+    server = TSC.Server(a.server, use_server_version=True)
+    with server.auth.sign_in(TSC.PersonalAccessTokenAuth(name, secret, site_id=a.site)):
+        if a.refresh:
+            ds = next(d for d in TSC.Pager(server.datasources) if d.name == a.datasource)
+            job = server.datasources.refresh(ds)
+            server.jobs.wait_for_job(job)          # raises on failure -&gt; exit code 1
+            print("refresh ok", job.id)
+        if a.export_pdf:
+            view = next(v for v in TSC.Pager(server.views) if v.name == a.view)
+            opts = TSC.PDFRequestOptions(page_type=TSC.PDFRequestOptions.PageType.A4,
+                                         orientation=TSC.PDFRequestOptions.Orientation.Landscape)
+            server.views.populate_pdf(view, opts)
+            out = f"Executive_{dt.date.today().isoformat()}.pdf"
+            open(out, "wb").write(view.pdf); print("wrote", out)
+        if a.tag_stale:
+            cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=a.days)
+            for wb in TSC.Pager(server.workbooks):
+                if wb.updated_at &lt; cutoff and "stale" not in wb.tags:
+                    wb.tags.add("stale"); server.workbooks.update(wb); print("tagged", wb.name)
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--server", required=True); p.add_argument("--site", required=True)
+    p.add_argument("--datasource", default="Meridian Sales (Certified)")
+    p.add_argument("--view", default="Overview"); p.add_argument("--days", type=int, default=90)
+    for f in ("refresh", "export-pdf", "tag-stale", "dry-run"):
+        p.add_argument("--" + f, action="store_true")
+    a = p.parse_args()
+    plan = build_plan(a); print("\n".join(plan))
+    if a.dry_run: sys.exit(0)
+    run(a, plan)</code></pre>
+<p>Notes for graders: <code>updated_at</code> is the workbook's last modification, which is what the REST API exposes; "last viewed" needs Admin Insights (<em>TS Events</em>) or the Metadata API, and a student who joins the Admin Insights extract to decide staleness is Exemplary. <code>wait_for_job</code> raises <code>JobFailedException</code> on failure, which gives the non-zero exit. On the M07 sample site, 12 of 40 items are stale at 90 days as of 2026-11-19 (computed over <code>sample_site_content.csv</code>: <code>LastViewed &lt; 2026-08-21</code>); a real run against the student's Dev project will tag however many of their own workbooks qualify, usually the Module 3–8 lab workbooks.</p>
+<h2 id="part-6-cost-and-licensing-sketch">Part 6: Cost and licensing sketch</h2>
+<p>The grade is for the method, not the figure: who needs which seat, which add-ons, a dated source for the prices, and the total. The prices below are <strong>illustrative placeholders</strong> chosen to be in the range of published list prices in recent years; the student must replace them with prices read from the vendor's pricing page on the day they write, and cite the date. Do not accept an undated table.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>People</th>
+<th>Seat</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analytics team (build sources, flows, templates)</td>
+<td>3</td>
+<td>Creator</td>
+<td>Desktop, Prep Builder, publish and certify</td>
+</tr>
+<tr>
+<td>IT / Data Platform (admin, virtual connection, Conductor)</td>
+<td>2</td>
+<td>Creator (site admin)</td>
+<td>Virtual connections need a Creator; site administration</td>
+</tr>
+<tr>
+<td>Executives (Dana, Marcus, Priya, Tomás, Lena)</td>
+<td>5</td>
+<td>Explorer</td>
+<td>Pulse, custom views, web edit of personal copies</td>
+</tr>
+<tr>
+<td>Regional managers</td>
+<td>5</td>
+<td>Explorer (can publish) or Viewer</td>
+<td>Explorer if they maintain their own regional views</td>
+</tr>
+<tr>
+<td>Store managers</td>
+<td>39</td>
+<td>Viewer</td>
+<td>Consume, subscribe, follow metrics</td>
+</tr>
+<tr>
+<td>Board portal service account</td>
+<td>1</td>
+<td>Viewer</td>
+<td>Embedded views only</td>
+</tr>
+<tr>
+<td><strong>Total users</strong></td>
+<td><strong>55</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Illustrative unit price</th>
+<th>Qty</th>
+<th>Illustrative yearly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Creator</td>
+<td>$75 / user / month</td>
+<td>5</td>
+<td>$4,500</td>
+</tr>
+<tr>
+<td>Explorer</td>
+<td>$42 / user / month</td>
+<td>10</td>
+<td>$5,040</td>
+</tr>
+<tr>
+<td>Viewer</td>
+<td>$15 / user / month</td>
+<td>40</td>
+<td>$7,200</td>
+</tr>
+<tr>
+<td>Data Management (virtual connections, data policies, Conductor, Catalog)</td>
+<td>per-user add-on, e.g. $5.50 / user / month</td>
+<td>55</td>
+<td>$3,630</td>
+</tr>
+<tr>
+<td>Advanced Management (optional: CMT, activity log, RMT)</td>
+<td>per-deployment add-on; quote</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Bridge</td>
+<td>included with Cloud</td>
+<td>—</td>
+<td>$0</td>
+</tr>
+<tr>
+<td>TabPy</td>
+<td>open source; one small VM</td>
+<td>1</td>
+<td>≈ $600 hosting</td>
+</tr>
+<tr>
+<td><strong>Illustrative total</strong></td>
+<td></td>
+<td></td>
+<td><strong>≈ $21,000 / year</strong></td>
+</tr>
+</tbody>
+</table>
+<p>What a strong document adds: the marginal cost of decision 1 (Data Management is the price of enforcing the rule once; without it the fallback costs analyst time per source instead), the saving from Viewer seats for the 39 store managers who only follow metrics, and the note that Tableau+ bundles may change the arithmetic. Students who built the Module 9 memo already have the Power BI comparison; one line comparing totals is enough here.</p>
+<h2 id="part-7-pulse-metrics-and-the-churn-view">Part 7: Pulse metrics and the churn view</h2>
+<h3 id="71-pulse-spec-pulsepulse-specmd">7.1 Pulse spec (<code>pulse/pulse-spec.md</code>)</h3>
+<p>All computed values below are October 2026 unless stated (computed: pandas over <code>sales_all.csv</code> and <code>returns.csv</code> filtered to OrderDate / ReturnDate in 2026-10; targets from <code>targets_monthly.csv</code> Year 2026 Month 10).</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+<th>Time</th>
+<th>Adjustable filters</th>
+<th>Goal and source</th>
+<th>Oct 2026</th>
+<th>Comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue</td>
+<td>SUM(Line Total)</td>
+<td>Order Date, monthly</td>
+<td>Region, Category</td>
+<td>Monthly target from targets: Oct 2026 $823,556</td>
+<td><strong>$786,398.48</strong> = 95.49% of goal</td>
+<td>Oct 2025 $679,695.64, <strong>+15.70%</strong> (REF)</td>
+</tr>
+<tr>
+<td>Margin %</td>
+<td>(SUM Line Total − SUM Line Cost) ÷ SUM Line Total</td>
+<td>Order Date, monthly</td>
+<td>Region, Category</td>
+<td>46.0% floor (all-years 46.02%, REF)</td>
+<td><strong>45.61%</strong></td>
+<td>Sep 2026 46.15%</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td>COUNTD(Order ID)</td>
+<td>Order Date, monthly</td>
+<td>Region, Channel</td>
+<td>none</td>
+<td><strong>2,094</strong></td>
+<td>Oct 2025 1,819 (+15.1%)</td>
+</tr>
+<tr>
+<td>Online Share %</td>
+<td>SUM(IF Channel = "Online" THEN Line Total END) ÷ SUM(Line Total) (the WEB store)</td>
+<td>Order Date, monthly</td>
+<td>Category</td>
+<td>50% (Priya)</td>
+<td><strong>48.38%</strong> (REF)</td>
+<td>Sep 2026 52.22% (REF)</td>
+</tr>
+<tr>
+<td>Return Rate</td>
+<td>COUNT(Return ID) ÷ COUNT(Order Line ID)</td>
+<td>Return Date, monthly (returns dated when they happen; Module 6's lab chose Order Date, 3.09% for October: both bases in the spec)</td>
+<td>Region, Category</td>
+<td>≤ 8.0% (2025 was 7.51%, REF)</td>
+<td><strong>9.31%</strong> (298 ÷ 3,201)</td>
+<td>Sep 2026 7.81% (293 ÷ 3,750)</td>
+</tr>
+</tbody>
+</table>
+<p>September 2026 for context: revenue $1,152,825.72 against a target of $1,236,548 (93.23%, REF). October's return rate is high because the denominator is October's order lines (3,201, the smallest month of 2026) while returns of September purchases arrive in October; a strong spec says so. Digest: Dana follows all five, weekly on Monday 07:00, with Revenue and Return rate also daily; the regional managers follow Revenue and Return rate with the Region filter set. Validation table: each October value checked against the <em>Metrics</em> sheet in the workbook.</p>
+<p>Pulse writes the digest text itself and it varies by release; graders check the five definitions, the goals, the followers and the validation table, not the prose.</p>
+<h3 id="72-the-churn-view">7.2 The churn view</h3>
+<p>Scores come from the Module 8 logistic regression on recency, frequency and monetary (<code>churn_model.json</code>: trained as of 2026-04-30, label = no order in the following six months). Either the TabPy route from Module 8, <code>SCRIPT_REAL("return tabpy.query('churn_score', _arg1, _arg2, _arg3)['response']", AVG([Recency Days]), AVG([Frequency]), AVG([Monetary]))</code> with Compute Using Customer ID (the three FIXED LODs anchored to the As Of Date parameter), or the pre-scored <code>churn_scores_2026-10-31.csv</code> (22,726 rows) related on Customer ID.</p>
+<p>Expected (computed over the M08 snippet):</p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customers scored</td>
+<td>22,726</td>
+</tr>
+<tr>
+<td>Mean risk</td>
+<td>0.5222 (median 0.5202)</td>
+</tr>
+<tr>
+<td>Range</td>
+<td>0.4851 – 0.5756</td>
+</tr>
+<tr>
+<td>Top decile threshold (P90)</td>
+<td><strong>0.5373</strong> → 2,281 customers</td>
+</tr>
+<tr>
+<td>Top decile with Monetary ≥ $5,000 (Priya's list)</td>
+<td><strong>35</strong></td>
+</tr>
+<tr>
+<td>Top-decile profile</td>
+<td>mean recency 952 days, mean frequency 2.49 orders</td>
+</tr>
+<tr>
+<td>Highest scores</td>
+<td>C021602 0.5756 (recency 1,756 d, 1 order) · C023235 0.5756 · C019067 0.5753</td>
+</tr>
+<tr>
+<td>Mean risk by Segment / Loyalty Tier</td>
+<td>0.5220–0.5229 everywhere: the score does not separate segments</td>
+</tr>
+<tr>
+<td>Model hold-out</td>
+<td>accuracy 0.505, <strong>AUC 0.4992</strong> (<code>churn_model.json</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>What the caveat zone should say, in the student's words: on Meridian's synthetic data the model is barely better than a coin toss (AUC ≈ 0.50); the score is almost entirely driven by recency (coefficient 0.0356 per standardised unit vs −0.0232 for frequency and 0.0072 for monetary), so the top decile is simply the customers who have not bought for about two and a half years. It is at most a <strong>recency ranking</strong> for Priya's re-engagement list (Module 8 showed the top-50 list is the biggest spenders with a coin flip attached) and useless as a <strong>probability</strong>; "0.52 risk" must not be read as "52% likely to churn", and the Module 8 Risk Band labels are not action tiers. A student who recommends retraining with more features, or replacing the model with a plain recency rule and saying so, is Exemplary in D2. Tolerance: with live TabPy and the as-of date moved to 2026-11-18 by the incremental load, recency shifts by 18 days for everyone and the threshold moves slightly; counts within ±2% are fine. Scores from the deployed function must be identical to the CSV for the same inputs (same JSON coefficients).</p>
+<h2 id="part-8-the-runbook-handoverrunbookmd">Part 8: The runbook (<code>handover/runbook.md</code>)</h2>
+<p>One page. The reference version:</p>
+<p><strong>1. Refresh failed.</strong> <em>Symptom:</em> failure email; Overview as-of date not yesterday; Pulse digest unchanged. <em>First check:</em> <strong>Jobs</strong> page (site menu → Jobs), filter <em>Failed</em>, last 24 h. <em>Diagnose:</em> if the Conductor flow failed, open the job → error: input file missing or renamed (check <code>sales_monthly/</code> for a new file that does not match <code>sales_*.csv</code>), schema drift (a column renamed in the new file: open the flow in Prep Builder, <em>Input</em> step shows the new field in red), TabPy unreachable (script step error: ping the TabPy host, restart the service). If the linked extract refresh failed after a successful flow: credentials embedded in the source expired (<strong>Data source → Connections → Edit connection</strong>), or the Bridge client is offline (<strong>Settings → Bridge</strong>). <em>Fix:</em> correct and <strong>Run now</strong> on the flow (the linked task follows); for Bridge, restart the client on its machine. <em>Tell:</em> Sam's channel; Dana only if the Monday PDF is affected. <em>Prevent:</em> file-name validation step in the flow; PAT and connection credential expiry dates in the risk register with 30-day reminders.</p>
+<p><strong>2. Wrong number on a dashboard.</strong> <em>Symptom:</em> Lena says a tile is wrong. <em>First check:</em> <strong>Catalog → the certified source → Lineage</strong>: which workbook, sheet and field. Then the <em>00 Totals</em> sheet against REFERENCE_NUMBERS. <em>Diagnose:</em> totals right but tile wrong → the workbook (a filter, a calc, a scaffold join: check the grand total on the sheet); totals wrong → the source (duplicate load: distinct months on the Jobs page, a month file loaded twice shows as revenue above $50.6M by a whole month; a fact joined not related shows as inflation on one measure only) → the flow (open the last run's row counts) → the file. <em>Fix:</em> for a duplicate load, run the monthly <strong>full refresh</strong> (schedule 5) now; for a calc, fix in Dev, repoint, release. <em>Tell:</em> set a <strong>data quality warning</strong> on the source while fixing; tell the owners lineage lists. <em>Prevent:</em> the <em>00 Totals</em> check in the certification checklist on every republish.</p>
+<p><strong>3. A user cannot see their data.</strong> <em>Symptom:</em> a regional manager sees nothing, or everything, or someone else's region. <em>First check:</em> <strong>Filter as User</strong> in Desktop (signed in) with that user's email. <em>Diagnose:</em> nothing → no entitlement row, or the email on the site differs from the entitlement table (case, domain), or the user is not in the group the permission template requires (<strong>Users → the user → Groups</strong>); everything → an <em>All</em> row by mistake or the policy not applied to that table; another region → wrong row. For the embedded portal: the <code>sub</code> claim user has no entitlement row. <em>Fix:</em> correct <code>security_region_access.csv</code>, rerun the flow (the policy table reloads) or refresh the source; for a permission problem, add the user to the group, never grant to the user directly. <em>Tell:</em> the user and their manager; the governance log. <em>Prevent:</em> entitlement table owned by HR with a monthly reconciliation to <code>employees.csv</code>; the seven-row test matrix on every change.</p>
+<p><strong>4. A slow dashboard.</strong> <em>Symptom:</em> Overview takes more than 5 s. <em>First check:</em> <strong>Help → Settings and Performance → Start Performance Recording</strong> in Desktop, load the dashboard, stop; read the longest bar. <em>Diagnose:</em> long <em>Executing Query</em> → source is live when it should be an extract, or a filter uses "Only relevant values" on a high-cardinality field, or the analyst zone's detail table renders for everyone (check the visibility calc); long <em>Computing Layout</em> → too many marks (sheet over 5,000 marks) or the scaffold shows every store × product × month; many small queries → one sheet per KPI with separate filters, use the KPI tile sheet with Measure Names instead. On Cloud, <strong>Admin Insights → Performance of Views</strong> shows whether it is one user or everyone. <em>Fix:</em> extract, remove relevant-values filters, hide the analyst zone for non-analysts, aggregate the scaffold to the view's grain, run <strong>Workbook Optimizer</strong> before republishing. <em>Tell:</em> the owner in the lineage list. <em>Prevent:</em> the performance budget in <code>standards.md</code> (under 5 s, no sheet over 5,000 marks, ≤ 3 quick filters) checked at certification.</p>
+<h2 id="part-9-the-30-minute-grading-walkthrough">Part 9: The 30-minute grading walkthrough</h2>
+<p>Open <code>architecture.md</code> first; everything else is checked against it.</p>
+<table>
+<thead>
+<tr>
+<th>Min</th>
+<th>Do</th>
+<th>Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Read <code>architecture.md</code>: options table (≥ 3 decisions with trade-offs), Mermaid renders with owners, data-flow counts (169,502 / 22,726 / 11,858), security model names the unprotected items, schedule table, dated cost, ≥ 6 risks</td>
+<td>A1–A4</td>
+</tr>
+<tr>
+<td>5–8</td>
+<td><code>grep -ri -E "secret|token|password|eyJ" Meridian-L3-Capstone/</code> and read hits: environment variable names are fine; values are not. Open the scripts' headers</td>
+<td>F4 (and the E zeros)</td>
+</tr>
+<tr>
+<td>8–11</td>
+<td><code>incremental-proof.md</code>: 169,502 → 169,542 and $50,613,219.96 → $50,626,243.10 (or the M01 pair), second run +0; <code>schedule.md</code> linked task. Open the flow if submitted: parameters, incremental flag, script step function name</td>
+<td>B1, B2</td>
+</tr>
+<tr>
+<td>11–14</td>
+<td>On the site: Prod project, certified badge and note, description, comments, extract type incremental; open the workbook's <em>00 Totals</em>: six values; quality warning; Web Sessions source totals</td>
+<td>B3</td>
+</tr>
+<tr>
+<td>14–17</td>
+<td><code>rls-test-matrix.md</code> seven rows; spot-check two in the browser or Filter as User (Kari $4,652,022.13; Dana $50,613,219.96)</td>
+<td>B4</td>
+</tr>
+<tr>
+<td>17–21</td>
+<td>Workbook: tabs switch; <code>Preview Role</code> hides the analyst zone; empty state; KPI +13.18%; Products: Portland Camping Apr 2026 = 0 and grand total unchanged; SKU code counts; Stores: 134,219 and 69 pairs; Months Back 12 → +13.21%; Churn: 2,281 / 35 and the caveat with AUC 0.4992; <code>accessibility.md</code> has measurements and one change</td>
+<td>C1–C4, D2</td>
+</tr>
+<tr>
+<td>21–23</td>
+<td><code>pulse-spec.md</code>: five definitions, goals with sources, Oct 2026 values (95.49%; 9.31%), followers, validation; open one metric on the site if available</td>
+<td>D1</td>
+</tr>
+<tr>
+<td>23–27</td>
+<td><code>python3 scripts/refresh_export_tag.py --server … --site … --refresh --export-pdf --tag-stale --dry-run</code> prints the plan and exits 0; read <code>run.txt</code> (job id, PDF name, tagged list); open <code>index.html</code> source: <code>&lt;tableau-viz&gt;</code>, filter, listener; <code>embed/README.md</code> claims block; <code>lineage_result.json</code> has downstream workbooks and the Line Total upstream column</td>
+<td>E1–E4</td>
+</tr>
+<tr>
+<td>27–29</td>
+<td>Governance pack: checklist applied to the student's source with evidence; permission table; lifecycle thresholds with the four sample numbers (12 / 10 / 3 / 6 of 40); migration rollback step</td>
+<td>F1–F3</td>
+</tr>
+<tr>
+<td>29–30</td>
+<td><code>runbook.md</code>: four incidents, each with an exact first check; <code>presentation.pdf</code> ≤ 8 slides (G1 is scored live)</td>
+<td>G2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="common-grading-judgement-calls">Common grading judgement calls</h3>
+<ul>
+<li><strong>Data source filter instead of a data policy</strong>, documented in the options table with the Data Management cost as the reason: full marks on B4 and A1. Undocumented: one level lower on B4.</li>
+<li><strong>Two November files loaded</strong> (169,562 lines): accept if the arithmetic is shown and the quality warning says so.</li>
+<li><strong>RFM counts off by a few dozen</strong> in Loyal / Needs Attention with a different tie rule: accept with the explanation; off by thousands means the aggregate used COUNT of lines, not COUNTD of orders.</li>
+<li><strong>Churn scores identical to four decimals for everyone</strong>: the SCRIPT_REAL calc was addressed on Table instead of Customer ID; Developing on D2.</li>
+<li><strong>Pulse return rate as refunds ÷ revenue</strong>: Developing on D1; it is a legitimate metric but not the one Lena defined.</li>
+<li><strong>Presentation at 16 minutes</strong>: Proficient, not Developing; the cap applies from 17.</li>
+<li><strong>Pairs</strong>: both names on the document; the panel asks each partner at least one question; one score for both unless the panel notes a clear imbalance.</li>
+</ul><nav class="prevnext"><a class="pn prev" href="../module-09-tableau-vs-power-bi/index.html">← L3 · 09 Tableau and Power BI, an honest comparison</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true, theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default"});</script></body></html>

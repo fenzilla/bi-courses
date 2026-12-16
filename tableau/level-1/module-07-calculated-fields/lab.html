@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Calculated fields I · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level" open><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li class="current"><a href="index.html">07 · Calculated fields I</a></li><li><a href="../module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 07</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-07-calculated-fields-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-07-calculated-fields-i">Lab 07: Calculated fields I</h1>
+<p><strong>Course:</strong> Tableau · Level 1 · Module 07<br />
+<strong>Time:</strong> 75 minutes (Part A 15 · Part B 15 · Part C 25 · Part D 20)<br />
+<strong>Stakeholder request:</strong> Lena Okafor, Finance Controller, asks: "I keep rebuilding the same numbers by hand every month. Give me one workbook with reusable fields for shipping lead time, discounting, price bands, season, customer age and our October fiscal year, and prove each one against my totals."<br />
+<strong>You will build:</strong> eleven calculated fields (row-level and aggregate) in a Data pane folder called <strong>Calculations</strong>, each verified on a small worksheet, plus the "cannot mix" error reproduced and fixed.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M06.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M07.twbx</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>Meridian-L1-M06.twbx</code>. For rejoining: <code>shared-data/data/L1-core/sales_all.csv</code>, <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>.</li>
+<li>Concepts from the lecture this lab exercises, in order: the calculation editor and comments (slides "Three ways to open the editor", "Anatomy of the editor", "Your first calculation, with a comment", "Three kinds of calculation (plus one for Level 2)"); row-level vs aggregate and the "cannot mix" error ("Row-level vs aggregate calculations", "The error everyone meets once", "SUM([A]) / SUM([B]) is not SUM([A] / [B])", "Reading pills to know which kind you have"); date, logical, string and type-conversion functions ("Number functions" through "Type conversion", including "Date functions", "Logical functions: IF, CASE, IIF" and "Nulls and Booleans"); ad-hoc calcs, default number formats and folders ("Ad-hoc calculations: try before you commit", "Default number format on a calculation", "Organizing calculations into folders").</li>
+<li>Field names below are the spaced names from Module 02 (<code>[Order Date]</code>, <code>[Unit Price]</code>, <code>[Store ID]</code>, <code>[Line Total]</code>, <code>[Birth Date]</code>). If you rejoin, rename the fields the same way first; autocomplete in the editor shows you what exists. <code>[Store ID]</code> is the Sales table's copy; if you hid it in Module 3, unhide it (Data pane ▾ → Show Hidden Fields) or use the Stores table's <code>[Store ID]</code>, which gives the same result.</li>
+<li>All calculations are also in <code>snippets/calculations.txt</code>. Typing them yourself is the point of this lab; copy only if you get stuck.</li>
+<li><strong>Tableau Public users:</strong> everything in this lab works identically. Save to your profile as "Meridian L1 M07" and hide it from your public gallery.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau and connect to <strong>Text file</strong> → <code>sales_all.csv</code>.</li>
+<li>On the Data Source page, drag <code>products.csv</code>, <code>stores.csv</code> and <code>customers.csv</code> onto the canvas one at a time to create <strong>relationships</strong> (the orange "noodles"). Confirm the keys: <code>ProductID</code> ↔ <code>ProductID</code>, <code>StoreID</code> ↔ <code>StoreID</code>, <code>CustomerID</code> ↔ <code>CustomerID</code>. Rename the data source <strong>Meridian Sales</strong> and rename the fields with spaces as in the Module 2 rename table (<code>Order Date</code>, <code>Ship Date</code>, <code>Order ID</code>, <code>Order Line ID</code>, <code>Line Total</code>, <code>Line Cost</code>, <code>Unit Price</code>, <code>Store ID</code>, <code>Customer ID</code>, <code>Product ID</code>, <code>Birth Date</code>, <code>Promo Code</code>).</li>
+<li>Go to Sheet 1. Drag <strong>Line Total</strong> to Text; the single number must read <strong>50,613,219.96</strong>. If it does, you are ready. You will not have Gross Margin and Margin % from Module 05; create them now, exactly as Module 5 did (both are aggregate calculations):</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">// Gross Margin
+SUM([Line Total]) - SUM([Line Cost])</code></pre>
+<pre class="highlight"><code class="language-tableau">// Margin %
+[Gross Margin] / SUM([Line Total])</code></pre>
+<p>You will also lack the Module 6 <code>Select Measure</code> parameter and <code>Selected Measure</code> calculation; this lab only counts them in the folder at the end, so the folder will hold 13 fields instead of 14.</p>
+<hr />
+<h2 id="part-a-the-editor-and-your-first-date-calculation-15-min">Part A: The editor and your first date calculation (≈15 min)</h2>
+<ol>
+<li>Open <code>Meridian-L1-M06.twbx</code>. Right-click any sheet tab → <strong>New Worksheet</strong>.</li>
+<li><strong>Analysis → Create Calculated Field</strong>. The calculation editor opens with the name box at the top, the formula area in the middle and the status line at the bottom left.</li>
+<li>In the name box type <code>Order Lead Time (days)</code>.</li>
+<li>In the formula area type the calculation below. Type slowly: after you type <code>[</code> an autocomplete list appears; press <strong>Tab</strong> or <strong>Enter</strong> to accept a suggestion. Lines beginning with <code>//</code> are comments; Tableau ignores them.</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">// Days between the order and the shipment.
+// Store sales ship the same day, so this is 0 for stores.
+DATEDIFF('day', [Order Date], [Ship Date])</code></pre>
+<ol start="5">
+<li>Click the small <strong>▸</strong> arrow on the right edge of the editor to open the <strong>function reference</strong>. Pick <strong>Date</strong> in the dropdown and click <strong>DATEDIFF</strong> to read its syntax. Close the pane with the same arrow.</li>
+<li>Check the status line reads <strong>The calculation is valid.</strong> Click <strong>OK</strong>.</li>
+<li>In the Data pane, find the new field. It has a small <strong>=</strong> before its <strong>#</strong> icon: that marks a calculated field. Hover over it to see the formula in a tooltip.</li>
+<li>Drag <strong>Order Lead Time (days)</strong> to <strong>Text</strong> on the Marks card. Drag <strong>Channel</strong> (from the Stores table) to <strong>Rows</strong>.</li>
+<li>The pill reads <code>SUM(Order Lead Time (days))</code>, which is meaningless here. Right-click the pill → <strong>Measure → Average</strong>.</li>
+<li>Rename the sheet (double-click the tab) to <code>Lead Time by Channel</code>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the calculation editor with the DATEDIFF formula, two comment lines above it, and "The calculation is valid." in the status line.</em></p>
+<p>✅ <strong>Checkpoint A:</strong> The sheet shows <strong>Online 2.29</strong> and <strong>Store 0.00</strong> (Average of Order Lead Time). Method: mean of <code>ShipDate − OrderDate</code> in days over all 169,502 lines, grouped by store channel; the Online figure is the "Average WEB ship lag" in <code>REFERENCE_NUMBERS.md</code>. If Store is not exactly 0, your Channel field is not from the Stores table, or the relationship to Stores is on the wrong key.</p>
+</blockquote>
+<h2 id="part-b-row-level-flags-and-a-row-level-amount-15-min">Part B: Row-level flags and a row-level amount (≈15 min)</h2>
+<p>A comparison on its own is a complete calculation. Tableau files the True/False result under <strong>Dimensions</strong>.</p>
+<ol start="11">
+<li><strong>Analysis → Create Calculated Field</strong>. Name: <code>Is Discounted</code>. Formula:</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">[Discount] &gt; 0</code></pre>
+<ol start="12">
+<li>Click <strong>OK</strong>. Note that the field appears in the Data pane with a <strong>T|F</strong> icon in the Dimensions area.</li>
+<li>Create another: name <code>Is Online</code>, formula:</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">[Store ID] = "WEB"</code></pre>
+<ol start="14">
+<li>Create a row-level dollar amount. Name: <code>Discount Amount</code>. Formula:</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">// Dollars given away on this line, before rounding.
+[Quantity] * [Unit Price] * [Discount]</code></pre>
+<p>This one has no aggregate function, so Tableau treats it like any measure: it computes the value on every row and lets you choose SUM, AVG, etc. on the shelf.</p>
+<ol start="15">
+<li>New worksheet. Drag <strong>Is Discounted</strong> to <strong>Rows</strong>, <strong>Is Online</strong> to <strong>Columns</strong>, and <strong>Order Line ID</strong> to <strong>Text</strong>. The pill defaults to <code>CNT(Order Line ID)</code> or <code>CNTD(…)</code>; if not, right-click → <strong>Measure → Count</strong>.</li>
+<li>Drag <strong>Discount Amount</strong> onto the Marks card <strong>Text</strong> as well; it defaults to <code>SUM</code>. Rename the sheet <code>Discount Flags</code>.</li>
+<li>Right-click <strong>Discount Amount</strong> in the Data pane → <strong>Default Properties → Number Format… → Currency (Standard)</strong>. Click OK; the sheet re-formats immediately.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: a 2×2 text table with True/False on both axes, line counts and discount dollars in each cell.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> Row <strong>True</strong> (discounted) totals <strong>91,627</strong> lines and row <strong>False</strong> totals <strong>77,875</strong> lines (169,502 together). Column <strong>True</strong> (online) totals <strong>73,590</strong> lines. The grand total of SUM(Discount Amount) is <strong>$3,982,066.65</strong>. Method (Python/pandas on <code>sales_all.csv</code>): <code>(Quantity*UnitPrice*Discount).sum()</code>; counts are <code>(Discount&gt;0).sum()</code> and <code>(StoreID=="WEB").sum()</code>. Note: gross sales <code>SUM(Quantity×UnitPrice)</code> = $54,595,408.07, and gross minus discount is <strong>$50,613,341.42</strong>, which is <strong>$121.46 more than revenue</strong> ($50,613,219.96) because each <code>LineTotal</code> was rounded to cents in the source file. That tiny gap is expected; mention it to Lena rather than "fixing" it.</p>
+</blockquote>
+<h2 id="part-c-if-and-case-bands-25-min">Part C: IF and CASE bands (≈25 min)</h2>
+<ol start="18">
+<li><strong>Analysis → Create Calculated Field</strong>. Name: <code>Price Band</code>. Formula (order matters: IF stops at the first true condition, so go from smallest to largest):</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">IF [Unit Price] &lt; 50 THEN "Under $50"
+ELSEIF [Unit Price] &lt; 150 THEN "$50–150"
+ELSEIF [Unit Price] &lt; 500 THEN "$150–500"
+ELSE "$500+"
+END</code></pre>
+<ol start="19">
+<li>Before clicking OK, <strong>delete the word <code>END</code></strong> and watch the status line turn into a red triangle. Click the triangle and read the message. Put <code>END</code> back; the status returns to <strong>The calculation is valid.</strong> Click <strong>OK</strong>.</li>
+<li>New worksheet. <strong>Price Band</strong> to <strong>Rows</strong>, <strong>Order Line ID</strong> to <strong>Text</strong> as <strong>Count</strong> (<code>CNT</code>). Rename the sheet <code>Lines by Price Band</code>.</li>
+<li>The bands sort alphabetically (<code>$150–500</code>, <code>$50–150</code>, <code>$500+</code>, <code>Under $50</code>). Fix it: drag the row headers into the order Under $50, $50–150, $150–500, $500+ (manual sort).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C1:</strong> Line counts per band are <strong>Under $50 = 19,217</strong>, <strong>$50–150 = 52,156</strong>, <strong>$150–500 = 80,341</strong>, <strong>$500+ = 17,788</strong> (sum 169,502). Method (pandas): <code>pd.cut(UnitPrice, [0,50,150,500,inf], right=False)</code> then <code>value_counts()</code>; no line has a Unit Price of exactly 50, 150 or 500, so boundary handling does not matter here (min 15.62, max 1,514.99).</p>
+</blockquote>
+<ol start="22">
+<li>Create <code>Season</code>. CASE compares one expression against exact values, so write all twelve months out:</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">// Meteorological seasons on the order month.
+CASE DATEPART('month', [Order Date])
+    WHEN 12 THEN "Winter"
+    WHEN 1 THEN "Winter"
+    WHEN 2 THEN "Winter"
+    WHEN 3 THEN "Spring"
+    WHEN 4 THEN "Spring"
+    WHEN 5 THEN "Spring"
+    WHEN 6 THEN "Summer"
+    WHEN 7 THEN "Summer"
+    WHEN 8 THEN "Summer"
+    WHEN 9 THEN "Fall"
+    WHEN 10 THEN "Fall"
+    WHEN 11 THEN "Fall"
+END</code></pre>
+<ol start="23">
+<li>New worksheet. <strong>Season</strong> to <strong>Columns</strong>, <strong>Line Total</strong> to <strong>Rows</strong> (SUM). You get four bars. Drag the column headers into the order Winter, Spring, Summer, Fall. Rename the sheet <code>Revenue by Season</code>.</li>
+<li>Add <strong>Category</strong> to <strong>Color</strong> and notice which categories make Summer the tallest bar.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: four bars, Summer clearly tallest, stacked by Category with Water Sports dominating Summer.</em></p>
+<p>✅ <strong>Checkpoint C2:</strong> SUM(Line Total) by Season: <strong>Winter $9,204,973.88</strong>, <strong>Spring $12,050,084.35</strong>, <strong>Summer $19,141,898.23</strong>, <strong>Fall $10,216,263.50</strong> (total $50,613,219.96). Method (pandas): map <code>OrderDate.dt.month</code> to season with the same 12/1/2, 3/4/5, 6/7/8, 9/10/11 grouping, then <code>groupby(season).LineTotal.sum()</code>.</p>
+</blockquote>
+<ol start="25">
+<li>Create <code>Customer Age at Order</code>:</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">// Counts year boundaries crossed, so it can be one year high before the birthday.
+DATEDIFF('year', [Birth Date], [Order Date])</code></pre>
+<p><code>Birth Date</code> is in the Customers table. DATEDIFF with <code>'year'</code> counts calendar-year boundaries, not full years lived, so a customer born in December 1990 ordering in March 2025 shows 35, not 34. Finance accepts this approximation; the note in the comment makes it explicit.</p>
+<ol start="26">
+<li>Create <code>Age Band</code>. This one references the calculation you just made, which is fine: calcs can use other calcs.</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">IF [Customer Age at Order] &lt; 25 THEN "Under 25"
+ELSEIF [Customer Age at Order] &lt; 35 THEN "25–34"
+ELSEIF [Customer Age at Order] &lt; 45 THEN "35–44"
+ELSEIF [Customer Age at Order] &lt; 55 THEN "45–54"
+ELSEIF [Customer Age at Order] &lt; 65 THEN "55–64"
+ELSE "65+"
+END</code></pre>
+<ol start="27">
+<li>New worksheet. <strong>Age Band</strong> to <strong>Rows</strong>, <strong>Customer Age at Order</strong> to <strong>Text</strong>, then right-click the pill → <strong>Measure → Average</strong>. Drag <strong>Order Line ID</strong> (Count) onto Text too. Rename the sheet <code>Age Bands</code>.</li>
+<li>Show the grand total: <strong>Analysis → Totals → Show Column Grand Totals</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C3:</strong> The grand total row shows <strong>AVG(Customer Age at Order) = 46.11</strong> over 169,502 lines. Per band: Under 25 → 20,371 lines (avg 20.98); 25–34 → 30,041 (29.50); 35–44 → 29,947 (39.54); 45–54 → 28,920 (49.57); 55–64 → 30,161 (59.45); 65+ → 30,062 (69.58). Method (pandas): <code>OrderDate.dt.year − BirthDate.dt.year</code> per line (the same year-boundary rule DATEDIFF uses), then <code>mean()</code> and <code>pd.cut</code> into the bands above. Ages range 16–76 and no customer has a missing birth date.</p>
+</blockquote>
+<h2 id="part-d-aggregate-calculations-the-error-and-housekeeping-20-min">Part D: Aggregate calculations, the error, and housekeeping (≈20 min)</h2>
+<ol start="29">
+<li>New worksheet. <strong>Double-click an empty area of the Rows shelf</strong>. A text box appears on the shelf. Type the formula below and press <strong>Enter</strong>. This is an <em>ad-hoc calculation</em>: it exists only on this shelf.</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">SUM([Line Total]) / COUNTD([Order ID])</code></pre>
+<ol start="30">
+<li>The number appears as a single bar. Drag the new pill from the Rows shelf <strong>into the Data pane</strong>; Tableau asks for a name. Type <code>Average Order Value</code> and press Enter. It is now a saved calculated field. Notice its pill reads <strong>AGG(Average Order Value)</strong>: the aggregation is built in and the Measure submenu offers no alternatives.</li>
+<li>Right-click <strong>Average Order Value</strong> in the Data pane → <strong>Default Properties → Number Format… → Currency (Standard)</strong>.</li>
+<li>Do the same for <strong>Margin %</strong>: <strong>Default Properties → Number Format… → Percentage</strong>, 2 decimal places, if Module 5 did not already set it. (Gross Margin and Margin % were created in Module 05 and travelled with the workbook.)</li>
+<li>Drag <strong>Average Order Value</strong> to <strong>Text</strong> on a clean sheet; drag <strong>Margin %</strong> next to it. Rename the sheet <code>Finance KPIs</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D1:</strong> <strong>Average Order Value = $465.64</strong> and <strong>Margin % = 46.02%</strong> (both in <code>REFERENCE_NUMBERS.md</code>). Method: $50,613,219.96 ÷ 108,695 distinct orders; ($50,613,219.96 − $27,320,441.90) ÷ $50,613,219.96.</p>
+</blockquote>
+<ol start="34">
+<li>Create <code>Order Year Label</code>. Meridian's fiscal year starts 1 October, so October–December belong to the <em>next</em> fiscal year. <code>STR</code> is required because you cannot join text to a number with <code>+</code>.</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">// Meridian's fiscal year starts 1 October: Oct 2025 belongs to FY2026.
+"FY" + STR(
+    IF DATEPART('month', [Order Date]) &gt;= 10
+    THEN YEAR([Order Date]) + 1
+    ELSE YEAR([Order Date])
+    END
+)</code></pre>
+<ol start="35">
+<li>New worksheet. <strong>Order Year Label</strong> to <strong>Rows</strong>, <strong>Line Total</strong> to <strong>Text</strong> (SUM). Rename the sheet <code>Revenue by Fiscal Year</code>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D2:</strong> <strong>FY2026 = $12,961,664.15</strong> (from <code>REFERENCE_NUMBERS.md</code>: Oct 2025–Sep 2026). You will also see FY2022 (Jan–Sep 2022 only) = $6,080,399.80 and FY2027 (Oct 2026 only) = $786,398.48. Method (pandas): <code>np.where(month &gt;= 10, year + 1, year)</code>, group, sum.</p>
+</blockquote>
+<ol start="36">
+<li>Now reproduce the error on purpose. <strong>Analysis → Create Calculated Field</strong>, name <code>Share of Revenue</code>, and type exactly:</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">[Line Total] / SUM([Line Total])</code></pre>
+<ol start="37">
+<li>The status line shows a red triangle. Click it. The message is <strong>Cannot mix aggregate and non-aggregate arguments with this function.</strong> <code>[Line Total]</code> is one value per row; <code>SUM([Line Total])</code> is one value per mark. Tableau cannot divide a list by a single number inside one formula.</li>
+<li>Fix it by making both sides aggregate:</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">SUM([Line Total]) / SUM([Line Total])</code></pre>
+<p>The status line is valid again. Click <strong>OK</strong>. On a sheet this returns <strong>1</strong> for every mark, which is correct but useless: a true percent of total needs a <em>table calculation</em>, which is Module 08. Keep the field anyway; Module 08 edits it.</p>
+<ol start="39">
+<li>Organize. Click the <strong>▾</strong> at the top right of the Data pane. If the pane is grouped by table, choose <strong>Group by Folder</strong>.</li>
+<li>Right-click <strong>Order Lead Time (days)</strong> → <strong>Folders → Create Folder…</strong>. Name it <code>Calculations</code>.</li>
+<li>Drag every calculated field into the folder: Gross Margin, Margin %, Selected Measure, Order Lead Time (days), Is Discounted, Is Online, Discount Amount, Price Band, Season, Customer Age at Order, Age Band, Average Order Value, Order Year Label, Share of Revenue. (Alternatively right-click each → <strong>Folders → Add to Folder → Calculations</strong>.)</li>
+<li>Right-click <strong>Order Lead Time (days)</strong> → <strong>Default Properties → Number Format… → Number (Custom)</strong>, 2 decimal places, suffix <code>days</code>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Data pane grouped by folder, with a "Calculations" folder expanded showing fourteen fields, each with the = prefix.</em></p>
+<p>✅ <strong>Checkpoint D3:</strong> The Data pane has a folder <strong>Calculations</strong> containing <strong>14</strong> calculated fields, and the <code>Lead Time by Channel</code> sheet now reads <strong>2.29 days</strong> and <strong>0.00 days</strong>.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>File → Save As</strong> → <code>Meridian-L1-M07.twbx</code> (Tableau Packaged Workbook). On Tableau Public: <strong>File → Save to Tableau Public As…</strong> → "Meridian L1 M07", then hide it from your profile.</li>
+<li>What you built: 11 new calculated fields across all five function families, two of them aggregate (<code>Average Order Value</code>, <code>Share of Revenue</code>), the rest row-level; 7 verification sheets; default number formats on 4 fields; one tidy folder.</li>
+<li>What's next: Module 08 opens this file, turns <code>Share of Revenue</code> into a real percent-of-total table calculation, and uses <code>Order Year Label</code> and <code>Season</code> as partitions for running totals and year-over-year change.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Category code from the SKU.</strong> Create <code>SKU Category Code = SPLIT([SKU], '-', 2)</code> and build a sheet of Category Code × Category with a count of lines. — <em>Answer:</em> seven one-to-one pairs: ACC → Accessories (24,886 lines), APP → Apparel (27,737), CAM → Camping (22,893), CLI → Climbing (23,744), FOO → Footwear (24,763), HIK → Hiking (23,671), WAT → Water Sports (21,808). The code is a clean proxy for Category.</li>
+<li><strong>Promo label without blanks.</strong> <code>Promo Label = IFNULL([Promo Code], "No promo")</code>, then count lines by Promo Label. — <em>Answer:</em> "No promo" = 84,591 lines (the <code>(none)</code> row in the promo table of <code>REFERENCE_NUMBERS.md</code>); the five codes are unchanged.</li>
+<li><strong>Weekend flag.</strong> <code>Is Weekend Order = DATEPART('weekday', [Order Date]) IN (1, 7)</code> (Tableau's default week starts Sunday = 1). Revenue True vs False? — <em>Answer:</em> weekend <strong>$17,844,457.31</strong> (59,635 lines) vs weekday <strong>$32,768,762.65</strong>. Two of seven days produce 35% of revenue: the "weekend lift" the data dictionary promised. If your numbers are swapped or off, check the data source's <strong>Date Properties → Week start</strong> (right-click the data source → Date Properties…).</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red triangle: "Cannot mix aggregate and non-aggregate arguments with this function"</td>
+<td>A row-level field and an aggregate in one expression</td>
+<td>Aggregate the row-level side (<code>SUM(...)</code>) or wrap text/date fields in <code>ATTR(...)</code>; see Part D step 38</td>
+</tr>
+<tr>
+<td>Red triangle: "Expected 'END' to match 'IF'" or similar</td>
+<td>Missing <code>END</code>, or <code>ELSEIF</code> typed as <code>ELSE IF</code></td>
+<td>Every <code>IF</code> and <code>CASE</code> closes with one <code>END</code>; <code>ELSEIF</code> is one word</td>
+</tr>
+<tr>
+<td>Red triangle: "Reference to undefined field [Order Date]"</td>
+<td>Field name differs (e.g. <code>OrderDate</code>) or the table is not related</td>
+<td>Drag the field from the Data pane into the formula instead of typing it</td>
+</tr>
+<tr>
+<td>Red triangle: "Expected type string, found integer" when concatenating</td>
+<td><code>+</code> between text and a number</td>
+<td>Wrap the number in <code>STR(...)</code> (Part D step 34)</td>
+</tr>
+<tr>
+<td>Checkpoint A shows Store ≠ 0 or Online ≠ 2.29</td>
+<td><code>Channel</code> taken from the wrong table, or SUM instead of AVG</td>
+<td>Use Channel from the Stores table; right-click the pill → Measure → Average</td>
+</tr>
+<tr>
+<td>Price Band or Season appears under Measures, or bars will not reorder</td>
+<td>Tableau classified the string calc as a measure (rare) or the sort is by field</td>
+<td>Drag the field to Dimensions; use <strong>Sort → Manual</strong> or drag headers</td>
+</tr>
+<tr>
+<td>"Create Folder" is missing from the Folders submenu</td>
+<td>Data pane is grouped by data source table</td>
+<td>Data pane ▾ → <strong>Group by Folder</strong>, then retry</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order (also in <code>snippets/calculations.txt</code>):</p>
+<pre class="highlight"><code class="language-tableau">// Order Lead Time (days)
+// Days between the order and the shipment.
+// Store sales ship the same day, so this is 0 for stores.
+DATEDIFF('day', [Order Date], [Ship Date])
+
+// Is Discounted
+[Discount] &gt; 0
+
+// Is Online
+[Store ID] = "WEB"
+
+// Discount Amount
+[Quantity] * [Unit Price] * [Discount]
+
+// Price Band
+IF [Unit Price] &lt; 50 THEN "Under $50"
+ELSEIF [Unit Price] &lt; 150 THEN "$50–150"
+ELSEIF [Unit Price] &lt; 500 THEN "$150–500"
+ELSE "$500+"
+END
+
+// Season
+CASE DATEPART('month', [Order Date])
+    WHEN 12 THEN "Winter"
+    WHEN 1 THEN "Winter"
+    WHEN 2 THEN "Winter"
+    WHEN 3 THEN "Spring"
+    WHEN 4 THEN "Spring"
+    WHEN 5 THEN "Spring"
+    WHEN 6 THEN "Summer"
+    WHEN 7 THEN "Summer"
+    WHEN 8 THEN "Summer"
+    WHEN 9 THEN "Fall"
+    WHEN 10 THEN "Fall"
+    WHEN 11 THEN "Fall"
+END
+
+// Customer Age at Order
+DATEDIFF('year', [Birth Date], [Order Date])
+
+// Age Band
+IF [Customer Age at Order] &lt; 25 THEN "Under 25"
+ELSEIF [Customer Age at Order] &lt; 35 THEN "25–34"
+ELSEIF [Customer Age at Order] &lt; 45 THEN "35–44"
+ELSEIF [Customer Age at Order] &lt; 55 THEN "45–54"
+ELSEIF [Customer Age at Order] &lt; 65 THEN "55–64"
+ELSE "65+"
+END
+
+// Average Order Value (created ad hoc, then saved)
+SUM([Line Total]) / COUNTD([Order ID])
+
+// Order Year Label
+"FY" + STR(
+    IF DATEPART('month', [Order Date]) &gt;= 10
+    THEN YEAR([Order Date]) + 1
+    ELSE YEAR([Order Date])
+    END
+)
+
+// Share of Revenue — broken version (does not validate):
+// [Line Total] / SUM([Line Total])
+// Share of Revenue — fixed version (returns 1; becomes a table calc in Module 08):
+SUM([Line Total]) / SUM([Line Total])
+
+// Stretch goals
+SPLIT([SKU], '-', 2)
+IFNULL([Promo Code], "No promo")
+DATEPART('weekday', [Order Date]) IN (1, 7)</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>AVG lead time: Online 2.29 days, Store 0.00 days</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Discounted lines 91,627 / not 77,875; online lines 73,590; SUM(Discount Amount) $3,982,066.65</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Price Band lines: Under $50 19,217 · $50–150 52,156 · $150–500 80,341 · $500+ 17,788</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Season revenue: Winter $9,204,973.88 · Spring $12,050,084.35 · Summer $19,141,898.23 · Fall $10,216,263.50</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>AVG(Customer Age at Order) = 46.11; bands 20,371 / 30,041 / 29,947 / 28,920 / 30,161 / 30,062 lines</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>Average Order Value $465.64; Margin % 46.02%</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>FY2026 revenue $12,961,664.15</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Folder "Calculations" with 14 fields; lead time formatted "2.29 days"</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-06-filters-sorting-parameters/index.html">← L1 · 06 Filters, sorting and parameters</a><a class="pn next" href="../module-08-table-calculations/index.html">L1 · 08 Table calculations →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

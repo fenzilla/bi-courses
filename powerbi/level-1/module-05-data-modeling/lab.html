@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Data modeling fundamentals · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="powerbi">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../index.html">Power BI</a><a href="../../../tableau/index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Power BI</a></p><details class="sb-level" open><summary>Level 1: Foundations</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-landscape/index.html">01 · The BI landscape and the Power BI ecosystem</a></li><li><a href="../module-02-get-data/index.html">02 · Getting data</a></li><li><a href="../module-03-power-query-essentials/index.html">03 · Power Query essentials</a></li><li><a href="../module-04-power-query-intermediate/index.html">04 · Power Query intermediate</a></li><li class="current"><a href="index.html">05 · Data modeling fundamentals</a></li><li><a href="../module-06-date-tables/index.html">06 · Date tables and time basics</a></li><li><a href="../module-07-dax-first-measures/index.html">07 · DAX I — calculated columns and measures</a></li><li><a href="../module-08-core-visuals/index.html">08 · Core visuals</a></li><li><a href="../module-09-interactivity/index.html">09 · Interactivity</a></li><li><a href="../module-10-report-design/index.html">10 · Report design and storytelling</a></li><li><a href="../module-11-publish-share/index.html">11 · Publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance report</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (PL-300)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-modeling-advanced/index.html">01 · Modeling II — multiple facts and tricky relationships</a></li><li><a href="../../level-2/module-02-power-query-advanced/index.html">02 · Power Query advanced — M, functions, folding, dataflows</a></li><li><a href="../../level-2/module-03-evaluation-context/index.html">03 · DAX II — evaluation context</a></li><li><a href="../../level-2/module-04-calculate/index.html">04 · DAX III — CALCULATE and filter modifiers</a></li><li><a href="../../level-2/module-05-iterators-variables/index.html">05 · DAX IV — iterators and variables</a></li><li><a href="../../level-2/module-06-time-intelligence/index.html">06 · DAX V — time intelligence</a></li><li><a href="../../level-2/module-07-table-functions-patterns/index.html">07 · DAX VI — table functions, calculation groups and field parameters</a></li><li><a href="../../level-2/module-08-visual-calcs-advanced-visuals/index.html">08 · Visual calculations and advanced visuals</a></li><li><a href="../../level-2/module-09-performance/index.html">09 · Performance tuning</a></li><li><a href="../../level-2/module-10-security/index.html">10 · Security</a></li><li><a href="../../level-2/module-11-deployment-lifecycle/index.html">11 · Deployment and lifecycle management</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-architecture/index.html">01 · Enterprise architecture and composite models</a></li><li><a href="../../level-3/module-02-fabric-for-bi/index.html">02 · Microsoft Fabric for the BI developer</a></li><li><a href="../../level-3/module-03-incremental-refresh-advanced-m/index.html">03 · Incremental refresh and advanced Power Query</a></li><li><a href="../../level-3/module-04-advanced-dax-patterns/index.html">04 · DAX VII — advanced patterns</a></li><li><a href="../../level-3/module-05-external-tools/index.html">05 · Tabular Editor, DAX Studio and the external-tools ecosystem</a></li><li><a href="../../level-3/module-06-paginated-reports/index.html">06 · Paginated reports</a></li><li><a href="../../level-3/module-07-automation-apis/index.html">07 · Automation, APIs and embedding</a></li><li><a href="../../level-3/module-08-governance-adoption/index.html">08 · Governance and adoption</a></li><li><a href="../../level-3/module-09-copilot-ai/index.html">09 · Copilot and AI in Power BI</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics Platform</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Power BI</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 05</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-05-data-modeling-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-05-build-the-meridian-star-schema">Lab 05: Build the Meridian star schema</h1>
+<p><strong>Course:</strong> Power BI · Level 1 · Module 05<br />
+<strong>Time:</strong> 60–75 minutes<br />
+<strong>Stakeholder request:</strong> Marcus Oyelaran, VP Retail Operations, asks: "I want to slice revenue by store, region, category and year and trust that the numbers add up. Right now every category shows the same total."<br />
+<strong>You will build:</strong> a star-schema model with Sales as the fact table related to Products, Stores, Customers and Dates, tidied up in Model view so that report building in Module 8 is fast and error-free.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M04.pbix</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M05.pbix</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>Meridian-L1-M04.pbix</code>. If rejoining: <code>shared-data/data/L1-core/products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code>, <code>sales_all.csv</code>.</li>
+<li>Concepts from the lecture this lab exercises, in the same order:<ul>
+<li>Why a flat table double-counts (deck section 1, the double-count demo)</li>
+<li>Facts, dimensions, grain (section 2)</li>
+<li>Relationships: cardinality, cross-filter direction, active/inactive, autodetect, the relationship checklist (section 3)</li>
+<li>Model view: hide, summarization, format strings, data categories, sort by column, display folders (section 4)</li>
+</ul>
+</li>
+<li>Your Module 4 file contains these tables: <strong>Products</strong> (343 rows, with the merged Category Manager column), <strong>Stores</strong> (40), <strong>Customers</strong> (24,000), <strong>Dates</strong> (1,826), <strong>Sales</strong> (169,502), <strong>StoreBudget2026</strong> (480), <strong>CategoryManager</strong> (7, unless you already disabled its load in Lab 4), and the <strong>DataFolder</strong> parameter. The load-disabled queries from Modules 3–4 (<code>Products_Original</code>, <code>Customers_West/Central/East</code>, <code>SalesByStore</code>) are not tables and do not appear in Model view. There are no deliberately created relationships yet, but Power BI may have autodetected some.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Power BI Desktop, <strong>File → New</strong>.</li>
+<li><strong>Home → Get data → Text/CSV</strong>, load each of <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>, <code>dates.csv</code> and <code>sales_all.csv</code> with <strong>Load</strong> (not Transform). Rename the queries to <strong>Products</strong>, <strong>Stores</strong>, <strong>Customers</strong>, <strong>Dates</strong>, <strong>Sales</strong> (right-click the table in the Data pane → <strong>Rename</strong>).</li>
+<li>Check the row counts in <strong>Table view</strong>: Products 343, Stores 40, Customers 24,000, Dates 1,826, Sales 169,502.</li>
+<li>Confirm data types in Power Query (<strong>Home → Transform data</strong>): <code>Sales[OrderDate]</code>, <code>Sales[ShipDate]</code> and <code>Dates[Date]</code> must be <strong>Date</strong> (calendar icon), <code>Sales[ProductID]</code> and <code>Products[ProductID]</code> must be <strong>Whole Number</strong>, <code>LineTotal</code>, <code>LineCost</code>, <code>UnitPrice</code>, <code>Discount</code> must be <strong>Decimal Number</strong>. <strong>Close &amp; Apply</strong>.</li>
+<li>You will not have StoreBudget2026 or CategoryManager; skip the steps that mention them. Everything else works identically.</li>
+</ol>
+<hr />
+<h2 id="part-a-see-the-problem-10-min">Part A: See the problem (≈10 min)</h2>
+<h3 id="a1-clear-whatever-power-bi-guessed">A1. Clear whatever Power BI guessed</h3>
+<ol>
+<li>Open <code>Meridian-L1-M04.pbix</code>. <strong>File → Save as</strong> → <code>Meridian-L1-M05.pbix</code> so the Module 4 file stays untouched.</li>
+<li>Click the <strong>Model view</strong> icon (third icon on the left edge of the window). Look at the lines between the tables. Any line you see was created by autodetection, not by you.</li>
+<li><strong>Home → Manage relationships</strong>. The dialog lists every relationship in the model.</li>
+<li>Select each row in turn and click <strong>Delete</strong> (confirm when asked). Repeat until the list is empty. If the list is already empty, nothing was detected; carry on.</li>
+<li>Click <strong>Close</strong>. Model view should show the tables with no connecting lines.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Model view with seven table cards and no relationship lines.</em></p>
+</blockquote>
+<h3 id="a2-reproduce-the-double-count">A2. Reproduce the double count</h3>
+<ol start="6">
+<li>Switch to <strong>Report view</strong> (first icon on the left edge). On Page 1, insert a <strong>Table</strong> visual from the Visualizations pane.</li>
+<li>In the Data pane, expand <strong>Products</strong> and tick <strong>Category</strong>. Expand <strong>Sales</strong> and tick <strong>LineTotal</strong>.</li>
+<li>Read the table. There are seven category rows and a Total row.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A:</strong> Every one of the seven categories shows <strong>$50,613,219.96</strong> (it may display without the currency symbol yet, as 50613219.96), and the Total row shows the same figure. This is the double-count problem: with no relationship, Category cannot filter Sales, so each row sums all 169,502 lines. If some rows differ, a relationship still exists; go back to <strong>Manage relationships</strong> and delete it.</p>
+</blockquote>
+<ol start="9">
+<li>Leave this table on the page. Do not touch it; it will correct itself in Part B.</li>
+<li>Rename Page 1 to <strong>Verify</strong> (double-click the page tab).</li>
+</ol>
+<hr />
+<h2 id="part-b-build-the-star-20-min">Part B: Build the star (≈20 min)</h2>
+<h3 id="b1-remove-the-categorymanager-query-from-the-model">B1. Remove the CategoryManager query from the model</h3>
+<p>CategoryManager was a seven-row lookup you merged into Products in Module 4. Its columns now live in Products, so the standalone table has no job in the model. Rather than relate it, stop loading it.</p>
+<ol start="11">
+<li><strong>Home → Transform data</strong> to open Power Query.</li>
+<li>In the Queries pane, right-click <strong>CategoryManager</strong> and untick <strong>Enable load</strong>. Click <strong>Continue</strong> on the warning about removing the table from the report. The query name turns italic, meaning it still runs (Products' merge step depends on it) but no table is created.</li>
+<li><strong>Home → Close &amp; Apply</strong>. CategoryManager disappears from the Data pane and Model view. Products still has 343 rows and still has its manager column.</li>
+</ol>
+<blockquote>
+<p>If you skipped Module 4's merge and have no CategoryManager query, skip steps 11–13.</p>
+</blockquote>
+<h3 id="b2-create-the-four-relationships">B2. Create the four relationships</h3>
+<p>Build them in Model view by dragging from the <strong>fact</strong> column to the <strong>dimension</strong> column, so you get used to thinking "many points to one".</p>
+<ol start="14">
+<li>In <strong>Model view</strong>, drag the table cards so <strong>Sales</strong> is in the middle and <strong>Products</strong>, <strong>Stores</strong>, <strong>Customers</strong> and <strong>Dates</strong> surround it. Put <strong>StoreBudget2026</strong> off to one side.</li>
+<li>In the <strong>Sales</strong> card, find <strong>ProductID</strong>. Drag it and drop it on <strong>ProductID</strong> in the <strong>Products</strong> card. A line appears with <strong>*</strong> at Sales and <strong>1</strong> at Products.</li>
+<li>Double-click the new line to open <strong>Edit relationship</strong>. Confirm: Cardinality <strong>Many to one (*:1)</strong>, Cross-filter direction <strong>Single</strong>, <strong>Make this relationship active</strong> ticked. Click <strong>Save</strong> (or <strong>OK</strong>).</li>
+<li>Drag <strong>Sales[StoreID]</strong> onto <strong>Stores[StoreID]</strong>. Double-click the line and confirm the same three settings.</li>
+<li>Drag <strong>Sales[CustomerID]</strong> onto <strong>Customers[CustomerID]</strong>. Confirm the same three settings.</li>
+<li>Drag <strong>Sales[OrderDate]</strong> onto <strong>Dates[Date]</strong>. Confirm the same three settings. Note that the column names differ; that is fine, Power BI relates values, not names.</li>
+<li><strong>Home → Manage relationships</strong>. Compare the list with this checklist. There must be exactly four rows, all Active.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>From (many)</th>
+<th>To (one)</th>
+<th>Columns</th>
+<th>Direction</th>
+<th>Active</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td>Products</td>
+<td>ProductID → ProductID</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Stores</td>
+<td>StoreID → StoreID</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Customers</td>
+<td>CustomerID → CustomerID</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Dates</td>
+<td>OrderDate → Date</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Manage relationships dialog with the four rows above, all ticked Active.</em></p>
+</blockquote>
+<ol start="21">
+<li><strong>Why StoreBudget2026 stays unrelated.</strong> StoreBudget2026 is a second fact table at the store × month grain (480 rows = 40 stores × 12 months). It could be related to Stores, but it has no daily date to relate to Dates, so a Category × Year matrix would show budget on rows where it does not belong and invite wrong budget-versus-actual comparisons. Level 2 teaches the proper pattern (a month-level relationship and measures). For now leave it with no relationships. Optionally right-click the <strong>StoreBudget2026</strong> card header in Model view and choose <strong>Hide in report view</strong> so it does not distract report builders.</li>
+</ol>
+<h3 id="b3-watch-the-table-heal">B3. Watch the table heal</h3>
+<ol start="22">
+<li>Go back to <strong>Report view</strong>, page <strong>Verify</strong>. The table from Part A now shows seven different numbers.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B:</strong> The row <strong>Water Sports</strong> reads <strong>$19,838,886.94</strong> and the Total row still reads <strong>$50,613,219.96</strong>. Water Sports is 19,838,886.94 ÷ 50,613,219.96 = <strong>39.20%</strong> of revenue. If the categories are still identical, one of the four relationships is missing or inactive. If a category shows blank, the data types on the two key columns do not match (see Troubleshooting).</p>
+</blockquote>
+<hr />
+<h2 id="part-c-tidy-up-in-model-view-25-min">Part C: Tidy up in Model view (≈25 min)</h2>
+<p>Do all of Part C in <strong>Model view</strong>, using the <strong>Properties</strong> pane on the right. Click a column inside a table card to select it; the pane shows <strong>General</strong>, <strong>Formatting</strong> and <strong>Advanced</strong> sections. The same settings are on the ribbon's <strong>Column tools</strong> tab if you prefer.</p>
+<h3 id="c1-hide-the-foreign-keys-in-sales">C1. Hide the foreign keys in Sales</h3>
+<ol start="23">
+<li>In the <strong>Sales</strong> card, hover over <strong>ProductID</strong> and click the <strong>eye</strong> icon that appears (or right-click → <strong>Hide in report view</strong>). The column greys out.</li>
+<li>Repeat for <strong>Sales[StoreID]</strong> and <strong>Sales[CustomerID]</strong>.</li>
+<li>Switch to <strong>Report view</strong> briefly: these three columns no longer appear under Sales in the Data pane. The readable versions (ProductName, StoreName, customer names) live in the dimensions. Relationships keep working on hidden columns. Return to <strong>Model view</strong>.</li>
+</ol>
+<h3 id="c2-turn-off-default-summarization-on-ids-and-numeric-labels">C2. Turn off default summarization on IDs and numeric labels</h3>
+<ol start="26">
+<li>Select <strong>Products[ProductID]</strong>. In <strong>Properties → Advanced</strong>, set <strong>Summarize by</strong> to <strong>None</strong>.</li>
+<li>Repeat for <strong>Sales[ProductID]</strong> (even though it is hidden), <strong>Dates[DateKey]</strong>, <strong>Dates[Year]</strong>, <strong>Dates[Quarter]</strong>, <strong>Dates[MonthNumber]</strong>, <strong>Dates[DayOfWeek]</strong>, <strong>Dates[FiscalYear]</strong>. Tip: hold <strong>Ctrl</strong> and click several columns in the same table, then set the property once.</li>
+<li>Leave <strong>Sum</strong> on <strong>Sales[Quantity]</strong>, <strong>Sales[UnitPrice]</strong>, <strong>Sales[Discount]</strong>, <strong>Sales[LineTotal]</strong>, <strong>Sales[LineCost]</strong> and the Products price columns; those are genuine measures.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C2:</strong> In Report view, the sigma (Σ) icon is gone from Dates[Year] and Products[ProductID] in the Data pane. Dragging Dates[Year] into a new table visual lists 2022, 2023, 2024, 2025, 2026 instead of a sum.</p>
+</blockquote>
+<h3 id="c3-format-strings">C3. Format strings</h3>
+<ol start="29">
+<li>Select <strong>Sales[LineTotal]</strong>. In <strong>Properties → Formatting</strong>, set <strong>Format</strong> to <strong>Currency</strong>, choose the <strong>$</strong> symbol (<strong>Currency format → $ English (United States)</strong> or your local dollar), and set <strong>Decimal places</strong> to <strong>2</strong>.</li>
+<li>Repeat for <strong>Sales[LineCost]</strong>, <strong>Sales[UnitPrice]</strong>, <strong>Products[ListPrice]</strong> and <strong>Products[UnitCost]</strong>.</li>
+<li>Select <strong>Sales[Discount]</strong>. Set <strong>Format</strong> to <strong>Percentage</strong>, <strong>Decimal places</strong> 2. (Discount is stored as a fraction, 0 to 0.30, so 0.0729 displays as 7.29%.)</li>
+<li>Select <strong>Sales[Quantity]</strong>. Keep <strong>Whole number</strong> and turn on the <strong>Thousands separator</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C3:</strong> The table on the <strong>Verify</strong> page now shows <strong>$50,613,219.96</strong> in the Total row with a dollar sign and two decimals. A card visual of Sales[Discount] with the aggregation changed to <strong>Average</strong> (click the dropdown arrow on the field in the Values well → <strong>Average</strong>) reads <strong>7.29%</strong>. Delete the card afterwards.</p>
+</blockquote>
+<h3 id="c4-data-categories-for-geography">C4. Data categories for geography</h3>
+<ol start="33">
+<li>Select <strong>Stores[City]</strong>. In <strong>Properties → Advanced</strong>, set <strong>Data category</strong> to <strong>City</strong>.</li>
+<li><strong>Stores[State]</strong> → <strong>State or Province</strong>. <strong>Stores[Country]</strong> → <strong>Country</strong>. <strong>Stores[Latitude]</strong> → <strong>Latitude</strong>. <strong>Stores[Longitude]</strong> → <strong>Longitude</strong>.</li>
+<li>Also set <strong>Stores[Latitude]</strong> and <strong>Stores[Longitude]</strong> to <strong>Summarize by: None</strong> (you never want to add coordinates).</li>
+<li>Optional: set <strong>Customers[City]</strong> → City and <strong>Customers[State]</strong> → State or Province, for customer maps later.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Stores[City] selected in Model view with Data category showing City; a small globe icon appears next to City in the Data pane.</em></p>
+</blockquote>
+<h3 id="c5-sort-by-column">C5. Sort by column</h3>
+<ol start="37">
+<li>Select <strong>Dates[MonthName]</strong>. In <strong>Properties → Advanced</strong>, set <strong>Sort by column</strong> to <strong>MonthNumber</strong>.</li>
+<li>Select <strong>Dates[MonthShort]</strong> → <strong>Sort by column: MonthNumber</strong>.</li>
+<li>Select <strong>Dates[DayName]</strong> → <strong>Sort by column: DayOfWeek</strong> (1 = Monday in Meridian's data).</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C5:</strong> In Report view, a clustered column chart with <strong>Dates[MonthName]</strong> on the X-axis and <strong>Sales[LineTotal]</strong> on the Y-axis runs January to December and peaks in June and July (the summer Camping and Water Sports season). Delete the chart afterwards or keep it on a scratch page.</p>
+</blockquote>
+<h3 id="c6-display-folders">C6. Display folders</h3>
+<ol start="40">
+<li>In the <strong>Dates</strong> card, hold <strong>Ctrl</strong> and select <strong>Year</strong>, <strong>Quarter</strong>, <strong>YearQuarter</strong>, <strong>MonthNumber</strong>, <strong>MonthName</strong>, <strong>MonthShort</strong>, <strong>YearMonth</strong>, <strong>DayOfWeek</strong>, <strong>DayName</strong>, <strong>IsWeekend</strong>. In <strong>Properties → General</strong>, type <strong>Calendar</strong> into <strong>Display folder</strong> and press Enter.</li>
+<li>Select <strong>FiscalYear</strong> and <strong>FiscalQuarter</strong>; display folder <strong>Fiscal</strong>.</li>
+<li>In the <strong>Stores</strong> card, select <strong>City</strong>, <strong>State</strong>, <strong>Region</strong>, <strong>Country</strong>, <strong>Latitude</strong>, <strong>Longitude</strong>; display folder <strong>Location</strong>.</li>
+<li>In <strong>Report view</strong>, expand Dates in the Data pane: the columns now sit inside <strong>Calendar</strong> and <strong>Fiscal</strong> folders, with Date and DateKey loose at the top.</li>
+</ol>
+<h3 id="c7-arrange-the-star">C7. Arrange the star</h3>
+<ol start="44">
+<li>Back in <strong>Model view</strong>, arrange the cards as a star: <strong>Sales</strong> in the centre, <strong>Products</strong> top-left, <strong>Stores</strong> top-right, <strong>Customers</strong> bottom-left, <strong>Dates</strong> bottom-right, <strong>StoreBudget2026</strong> off to the far right. Collapse cards you do not need to read (the arrow in the card header) so the star is easy to see.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: Model view showing Sales in the middle with four relationship lines radiating to the dimensions, each marked 1 and *.</em></p>
+</blockquote>
+<hr />
+<h2 id="part-d-verify-the-model-10-min">Part D: Verify the model (≈10 min)</h2>
+<ol start="45">
+<li><strong>Report view</strong>, page <strong>Verify</strong>. Delete the Part A table (or keep it; it is now correct). Insert a <strong>Matrix</strong> visual.</li>
+<li>Rows: <strong>Products[Category]</strong>. Columns: <strong>Dates[Year]</strong>. Values: <strong>Sales[LineTotal]</strong>.</li>
+<li>Read the column total for <strong>2025</strong> and the row total for <strong>Water Sports</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D1:</strong> The 2025 column total is <strong>$11,815,659.61</strong>. The Water Sports row total is <strong>$19,838,886.94</strong>. The Water Sports × 2025 cell is <strong>$4,634,831.55</strong>. The grand total is <strong>$50,613,219.96</strong>.</p>
+</blockquote>
+<ol start="48">
+<li>Insert a <strong>Table</strong> visual next to the matrix. Fields: <strong>Stores[Region]</strong> and <strong>Sales[LineTotal]</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D2:</strong> Five rows. <strong>Online $21,886,208.83</strong>, West $9,223,765.26, East $8,720,854.58, Central $6,130,369.16, Mountain $4,652,022.13. Total $50,613,219.96.</p>
+</blockquote>
+<ol start="49">
+<li>Add a <strong>Slicer</strong> with <strong>Dates[Year]</strong>, select <strong>2025</strong>. The matrix and table both shrink to 2025 values (Online 2025 = $5,393,310.76). Clear the slicer. This is filter propagation: the filter flows from Dates into Sales and nowhere else.</li>
+<li>Click a Products slicer test: add a slicer on <strong>Products[Category]</strong>, select <strong>Water Sports</strong>, and note that the Region table changes (filter flows Products → Sales, and the Region table reads Sales) while a slicer on <strong>Stores[Format]</strong> would still list all four formats (Sales does not filter Stores back, because direction is Single). Clear the slicers.</li>
+</ol>
+<hr />
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>File → Save</strong>. Confirm the name is <code>Meridian-L1-M05.pbix</code>.</li>
+<li>What you built: a star schema with four many-to-one, single-direction relationships from Sales to Products, Stores, Customers and Dates; CategoryManager removed from load; StoreBudget2026 parked unrelated; foreign keys hidden; IDs and calendar labels set to Don't summarize; currency and percent formats; geography categories on Stores; MonthName, MonthShort and DayName sorted correctly; display folders on Dates and Stores; and a Verify page that matches the answer key.</li>
+<li>What's next: Module 6 opens this file to replace dates.csv with a DAX date table, mark it as the date table, build the <code>Calendar</code> hierarchy, turn off auto date/time and create the inactive ShipDate relationship.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Create the inactive ShipDate relationship.</strong> In Model view drag <strong>Sales[ShipDate]</strong> onto <strong>Dates[Date]</strong>. Power BI creates it as inactive (dashed line) because an active Sales–Dates relationship already exists. Open <strong>Manage relationships</strong> and confirm the new row is unticked. Look at the Verify page. — <em>Answer:</em> Nothing changes. An inactive relationship carries no filters until a DAX measure activates it with USERELATIONSHIP, which Module 6 teaches. If you tick Active, Power BI refuses or deactivates the OrderDate one, because only one active path between two tables is allowed. Leave it inactive and save.</li>
+<li><strong>Prove single direction.</strong> Put a slicer on <strong>Products[Category]</strong> and a table of <strong>Customers[LoyaltyTier]</strong> (no measure). Select Water Sports. — <em>Answer:</em> The LoyaltyTier table still shows all tiers (None, Bronze, Silver, Gold). The filter travels Products → Sales but cannot leave Sales to reach Customers, because the Sales→Customers relationship is single direction and Sales is the many side. Add Sales[LineTotal] to the table and now the numbers change, because the measure is computed in Sales, where the filter does arrive.</li>
+<li><strong>Check what autodetect would have done.</strong> <strong>File → Options and settings → Options → Current File → Data Load</strong> and look at the <strong>Autodetect new relationships after data is loaded</strong> setting. Untick it for this file. — <em>Answer:</em> With the setting off, any new table you load in later modules arrives with no relationships, and you create them deliberately, which is the habit this module teaches. Module 6 adds a new Dates table and this setting prevents a surprise relationship on it.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dragging Sales[OrderDate] onto Dates[Date] offers <strong>Many to many</strong> or says the relationship cannot be created</td>
+<td>The two columns have different data types (Date vs Date/Time, or text), or Dates[Date] has duplicates</td>
+<td>In Power Query set both columns to <strong>Date</strong>. Check Dates has 1,826 rows with <strong>Remove duplicates</strong> showing no change</td>
+</tr>
+<tr>
+<td>Category rows show <strong>(Blank)</strong> with a large value</td>
+<td>Keys do not match: ProductID is text in one table and a whole number in the other, or stray spaces in StoreID</td>
+<td>Match the types in Power Query; use <strong>Trim</strong> on text keys. All 169,502 Sales rows should find a product</td>
+</tr>
+<tr>
+<td>All categories still show the grand total after Part B</td>
+<td>A relationship is inactive, or you created it on the wrong columns (e.g. ProductID → SKU)</td>
+<td><strong>Manage relationships</strong>: compare to the checklist, delete and recreate</td>
+</tr>
+<tr>
+<td><strong>Sort by column</strong> errors with "cannot be sorted because more than one value..."</td>
+<td>The sort column is not unique per text value (e.g. sorting YearMonth by MonthNumber)</td>
+<td>Only sort MonthName/MonthShort by MonthNumber and DayName by DayOfWeek</td>
+</tr>
+<tr>
+<td>CategoryManager still appears as a table</td>
+<td><strong>Enable load</strong> was not unticked, or Close &amp; Apply was not run</td>
+<td>Repeat steps 11–13</td>
+</tr>
+<tr>
+<td>Map in Module 8 later misplaces stores</td>
+<td>Data categories not set, or Latitude/Longitude still summing</td>
+<td>Redo steps 33–35</td>
+</tr>
+<tr>
+<td>Numbers show without $ or with many decimals</td>
+<td>Format set on the wrong column, or set in the visual rather than the model</td>
+<td>Select the column in Model view and set the format in Properties → Formatting</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>This lab uses no DAX or M formulas. The specification is the relationship checklist:</p>
+<table>
+<thead>
+<tr>
+<th>From (many)</th>
+<th>To (one)</th>
+<th>Columns</th>
+<th>Cardinality</th>
+<th>Direction</th>
+<th>Active</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td>Products</td>
+<td>ProductID → ProductID</td>
+<td>Many to one</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Stores</td>
+<td>StoreID → StoreID</td>
+<td>Many to one</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Customers</td>
+<td>CustomerID → CustomerID</td>
+<td>Many to one</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Dates</td>
+<td>OrderDate → Date</td>
+<td>Many to one</td>
+<td>Single</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Dates</td>
+<td>ShipDate → Date</td>
+<td>Many to one</td>
+<td>Single</td>
+<td><strong>No</strong> (stretch goal 1)</td>
+</tr>
+<tr>
+<td>StoreBudget2026</td>
+<td>—</td>
+<td>none</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Model settings:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hidden in report view</td>
+<td>Sales[ProductID], Sales[StoreID], Sales[CustomerID]; optionally the StoreBudget2026 table</td>
+</tr>
+<tr>
+<td>Summarize by: None</td>
+<td>Products[ProductID], Sales[ProductID], Dates[DateKey], Dates[Year], Dates[Quarter], Dates[MonthNumber], Dates[DayOfWeek], Dates[FiscalYear], Stores[Latitude], Stores[Longitude]</td>
+</tr>
+<tr>
+<td>Currency, $, 2 decimals</td>
+<td>Sales[LineTotal], Sales[LineCost], Sales[UnitPrice], Products[ListPrice], Products[UnitCost]</td>
+</tr>
+<tr>
+<td>Percentage, 2 decimals</td>
+<td>Sales[Discount]</td>
+</tr>
+<tr>
+<td>Whole number, thousands separator</td>
+<td>Sales[Quantity]</td>
+</tr>
+<tr>
+<td>Data category</td>
+<td>Stores[City]=City, Stores[State]=State or Province, Stores[Country]=Country, Stores[Latitude]=Latitude, Stores[Longitude]=Longitude</td>
+</tr>
+<tr>
+<td>Sort by column</td>
+<td>Dates[MonthName] by MonthNumber, Dates[MonthShort] by MonthNumber, Dates[DayName] by DayOfWeek</td>
+</tr>
+<tr>
+<td>Display folders</td>
+<td>Dates: Calendar, Fiscal. Stores: Location</td>
+</tr>
+<tr>
+<td>Not loaded</td>
+<td>CategoryManager (Enable load off)</td>
+</tr>
+</tbody>
+</table>
+<p>Checkpoint values (Revenue = SUM of Sales[LineTotal]):</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: every category, no relationships</td>
+<td>$50,613,219.96</td>
+</tr>
+<tr>
+<td>B: Water Sports, all years</td>
+<td>$19,838,886.94 (39.20% of total)</td>
+</tr>
+<tr>
+<td>C2: Dates[Year] in a table</td>
+<td>2022, 2023, 2024, 2025, 2026 (a list, not a sum)</td>
+</tr>
+<tr>
+<td>C3: Average of Sales[Discount]</td>
+<td>7.29%</td>
+</tr>
+<tr>
+<td>C5: LineTotal by MonthName</td>
+<td>January first, December last; peak in June–July</td>
+</tr>
+<tr>
+<td>D1: matrix Category × Year, 2025 total</td>
+<td>$11,815,659.61</td>
+</tr>
+<tr>
+<td>D1: Water Sports × 2025</td>
+<td>$4,634,831.55</td>
+</tr>
+<tr>
+<td>D1: grand total</td>
+<td>$50,613,219.96</td>
+</tr>
+<tr>
+<td>D2: Region Online</td>
+<td>$21,886,208.83</td>
+</tr>
+<tr>
+<td>D2: Region West / East / Central / Mountain</td>
+<td>$9,223,765.26 / $8,720,854.58 / $6,130,369.16 / $4,652,022.13</td>
+</tr>
+<tr>
+<td>Slicer Year = 2025, Region Online</td>
+<td>$5,393,310.76</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-04-power-query-intermediate/index.html">← L1 · 04 Power Query intermediate</a><a class="pn next" href="../module-06-date-tables/index.html">L1 · 06 Date tables and time basics →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

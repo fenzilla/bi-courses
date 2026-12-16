@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: The grammar of Tableau · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level" open><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li class="current"><a href="index.html">04 · The grammar of Tableau</a></li><li><a href="../module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 04</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-04-grammar-of-tableau-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-04-ten-views-one-rule-each">Lab 04: Ten views, one rule each</h1>
+<p><strong>Course:</strong> Tableau · Level 1 · Module 04<br />
+<strong>Time:</strong> 75 minutes<br />
+<strong>Stakeholder request:</strong> Dana Whitfield, CEO, asks: "Which categories make the money, is it the same every year, and how many customers are actually buying from us?"<br />
+<strong>You will build:</strong> ten small worksheets from the <strong>Meridian Sales</strong> data source, each named for the grammar rule it demonstrates, with every number checked against the reference sheet.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M03.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M04.twbx</code></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed: <code>Meridian-L1-M03.twbx</code>. If you are rejoining: <code>shared-data/data/L1-core/sales_all.csv</code>, <code>products.csv</code>, <code>stores.csv</code>, <code>customers.csv</code>.</li>
+<li>Concepts from the lecture this lab exercises, in order: VizQL and dimensions vs measures (slides "VizQL in one slide", "Dimensions slice, measures aggregate", "Dimension or measure is a role, not a data type"); discrete vs continuous ("Discrete (blue) vs continuous (green)", "All four combinations exist", "Demo: watching a pill change"); aggregation, ATTR and Aggregate Measures ("The aggregation menu on a measure pill", "ATTR and the asterisk", "Seeing the rows: Analysis → Aggregate Measures"); level of detail ("The level of detail of a view is the set of dimensions in it", "Region on Color, then Region on Detail", "Same table, four different counts"); the Marks card ("Marks card properties"); sorting ("Five ways to sort"); Measure Names/Values ("Measure Names and Measure Values"); dates ("Date parts vs date values vs exact date", "The date hierarchy on a pill (+ sign)"); swap, fit and crosstab ("Three everyday tools", "Demo: duplicate as crosstab").</li>
+<li>Field names: Module 02 renamed every field with spaces (<code>Line Total</code>, <code>Order Date</code>, <code>Customer ID</code>, <code>Product Name</code>), and this lab uses those names throughout. If you rejoin below, do the same renames.</li>
+<li><strong>Tableau Public users:</strong> everything in this lab works in Tableau Public. Save to your profile as "Meridian L1 M04" and untick <em>Show Viz on Profile</em>.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<ol>
+<li>Open Tableau Desktop. <strong>Connect → To a File → Text file</strong>, choose <code>sales_all.csv</code>.</li>
+<li>On the Data Source page, drag <code>products.csv</code>, <code>stores.csv</code> and <code>customers.csv</code> onto the canvas one at a time. Each creates a relationship (a "noodle"). Check the keys: ProductID = ProductID, StoreID = StoreID, CustomerID = CustomerID.</li>
+<li>Rename the data source (click its name at the top left) to <strong>Meridian Sales</strong>, then rename the fields with spaces as in the Module 2 rename table (Lab 2, Part D step 28): <code>Order Date</code>, <code>Order ID</code>, <code>Order Line ID</code>, <code>Line Total</code>, <code>Line Cost</code>, <code>Customer ID</code>, <code>Product ID</code>, <code>Store ID</code>, <code>Product Name</code>, <code>Store Name</code>, <code>Unit Price</code>.</li>
+<li>In the Data pane, right-click <code>Product ID</code> → <strong>Convert to Dimension</strong> if it is listed under Measures.</li>
+<li>Optional: <strong>Extract</strong> (choose Extract on the Data Source page) so queries are fast. You do not need the Module 03 hierarchies or groups for this lab.</li>
+</ol>
+<hr />
+<h2 id="part-a-roles-and-pill-types-views-13-20-min">Part A: Roles and pill types (views 1–3, ≈20 min)</h2>
+<h3 id="view-1-rule-1-dimensions-slice-measures-aggregate">View 1: "Rule 1 – Dimensions slice, measures aggregate"</h3>
+<ol>
+<li>Click the <strong>New Worksheet</strong> tab at the bottom (or <strong>Worksheet → New Worksheet</strong>).</li>
+<li>In the Data pane, drag <strong>Category</strong> to the <strong>Rows</strong> shelf. Seven headers appear.</li>
+<li>Drag <strong>Line Total</strong> to the <strong>Columns</strong> shelf. Tableau writes <code>SUM(Line Total)</code> on the pill and draws seven bars.</li>
+<li>Hover a bar. The tooltip shows Category and SUM(Line Total). Look at the bottom-left status bar: <strong>7 marks</strong>.</li>
+<li>On the toolbar, click the <strong>Sort Descending</strong> button (the bar icon with a down arrow). Water Sports moves to the top.</li>
+<li>Right-click the <code>SUM(Line Total)</code> pill on Columns and choose <strong>Discrete</strong>. The axis becomes a column of text headers. Note that you can no longer compare lengths. Press <strong>Ctrl+Z</strong> to undo.</li>
+<li>Double-click the sheet tab name and rename it <strong>Rule 1 – Dimensions slice, measures aggregate</strong>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: seven horizontal bars sorted descending, Water Sports on top, the status bar reading "7 marks".</em></p>
+<p>✅ <strong>Checkpoint A1:</strong> Hover the Water Sports bar: SUM(Line Total) = <strong>$19,838,886.94</strong>. Accessories, at the bottom, = <strong>$2,805,470.07</strong>. (Both from REFERENCE_NUMBERS.md, Revenue by category.)</p>
+</blockquote>
+<h3 id="view-2-rule-2-a-discrete-date-makes-headers">View 2: "Rule 2 – A discrete date makes headers"</h3>
+<ol start="8">
+<li>Right-click the sheet tab → <strong>Duplicate</strong>. Rename the copy <strong>Rule 2 – A discrete date makes headers</strong>.</li>
+<li>Drag <strong>Order Date</strong> to the <strong>Columns</strong> shelf, dropping it to the <strong>left</strong> of <code>SUM(Line Total)</code>. Tableau creates a blue pill labelled <code>YEAR(Order Date)</code>.</li>
+<li>The view now shows five panes, 2022 to 2026, each containing the seven category bars: a side-by-side bar chart. Count the marks in the status bar: <strong>35</strong>.</li>
+<li>Notice the sort from view 1 survived: within each year the categories are in the order of their all-years total.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A2:</strong> Hover Water Sports in the 2025 pane: <strong>$4,634,831.55</strong>. In 2026 (Jan–Oct only): <strong>$4,601,405.60</strong>.</p>
+</blockquote>
+<h3 id="view-3-rule-3-continuous-dates-make-an-axis">View 3: "Rule 3 – Continuous dates make an axis"</h3>
+<ol start="12">
+<li><strong>New Worksheet</strong>. Rename it <strong>Rule 3 – Continuous dates make an axis</strong>.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Rows</strong>.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Columns</strong>. It arrives as blue <code>YEAR(Order Date)</code> with five bars.</li>
+<li>Right-click the <code>YEAR(Order Date)</code> pill. The menu has two blocks of Year / Quarter / Month / Day. Choose <strong>Month</strong> from the <strong>second</strong> block (the one whose Month shows an example like <em>May 2015</em>). The pill turns green, reads <code>MONTH(Order Date)</code>, and the view becomes a single line with 58 points on one time axis from January 2022 to October 2026.</li>
+<li>Hover the highest point: July 2025.</li>
+<li>Now right-click the pill again and choose <strong>Month</strong> from the <strong>first</strong> block (the example reads <em>May</em>). The pill turns blue, the axis becomes twelve headers, January to December, and the line now has twelve points: every July from all five years combined.</li>
+<li>Drag <strong>Order Date</strong> from the Data pane to <strong>Color</strong>. Tableau adds it as blue <code>YEAR(Order Date)</code>. You now see five lines, one per year, each tracing the same summer peak and December bump. This is the seasonality view.</li>
+<li>Leave the view in this state (discrete Month on Columns, Year on Color).</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: five colored lines over twelve month headers, all peaking in July, the 2026 line stopping at October.</em></p>
+<p>✅ <strong>Checkpoint A3:</strong> In step 16, the July 2025 point reads <strong>$1,590,105.83</strong> (Monthly revenue 2025 table). In step 17, before adding Year to Color, the single July point is the sum of all five Julys: <strong>$6,785,046.04</strong> (computed as SUM of LineTotal where month = 7, all years).</p>
+</blockquote>
+<hr />
+<h2 id="part-b-aggregation-and-level-of-detail-views-48-30-min">Part B: Aggregation and level of detail (views 4–8, ≈30 min)</h2>
+<h3 id="view-4-rule-4-dimensions-set-the-level-of-detail">View 4: "Rule 4 – Dimensions set the level of detail"</h3>
+<ol start="20">
+<li>Right-click the <strong>Rule 1</strong> tab → <strong>Duplicate</strong>. Rename the copy <strong>Rule 4 – Dimensions set the level of detail</strong>. Confirm the status bar reads <strong>7 marks</strong>.</li>
+<li>Drag <strong>Region</strong> (from the Stores table) to <strong>Color</strong> on the Marks card. Each bar is cut into five colored segments and a Region legend appears. Status bar: <strong>35 marks</strong>.</li>
+<li>Hover the Online segment of Water Sports.</li>
+<li>Now drag the <strong>Region</strong> pill from <strong>Color</strong> to <strong>Detail</strong> on the Marks card. The legend disappears and every segment turns the same blue, but hover the bar: the segment borders are still there. Status bar: still <strong>35 marks</strong>.</li>
+<li>Drag the <strong>Region</strong> pill off the Marks card and drop it anywhere on the Data pane. One solid bar per category again. Status bar: <strong>7 marks</strong>.</li>
+<li>Put <strong>Region</strong> back on <strong>Color</strong> so the saved sheet shows the stacked version.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B4:</strong> In step 22, Water Sports / Online = <strong>$8,479,866.43</strong> (computed as SUM of LineTotal where Category = Water Sports and Region = Online). The full Water Sports bar is still $19,838,886.94 at every step.</p>
+</blockquote>
+<h3 id="view-5-rule-5-aggregation-is-a-choice">View 5: "Rule 5 – Aggregation is a choice"</h3>
+<ol start="26">
+<li>Right-click the <strong>Rule 1</strong> tab → <strong>Duplicate</strong>. Rename it <strong>Rule 5 – Aggregation is a choice</strong>.</li>
+<li>Right-click the <code>SUM(Line Total)</code> pill on Columns → <strong>Measure (Sum) → Average</strong>. The pill reads <code>AVG(Line Total)</code> and the bars change dramatically: Water Sports is still first, but the gap to the others is now about the price of a kayak versus a headlamp, not total sales.</li>
+<li>Drag a second copy of <strong>Line Total</strong> from the Data pane to the <strong>Columns</strong> shelf, to the right of the AVG pill. Leave it as SUM. You now have two bar charts side by side: average line value and total revenue.</li>
+<li>Right-click the <code>SUM(Line Total)</code> axis at the bottom → <strong>Edit Axis</strong> and simply look at the range, then <strong>Cancel</strong>. The point is that the two measures are on different scales.</li>
+<li>Discuss (write one sentence in a sheet caption via <strong>Worksheet → Show Caption</strong>): Why does Accessories sell the most units but earn the least?</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B5:</strong> Remove Category from Rows for a moment (drag it off): the single AVG(Line Total) bar reads <strong>$298.60</strong> and SUM reads $50,613,219.96. Put Category back. The method: $298.60 is the arithmetic mean of LineTotal across all 169,502 order lines ($50,613,219.96 ÷ 169,502 = $298.5995). This is <strong>not</strong> average order value ($465.64), which divides by orders, not lines. By category, Water Sports AVG = <strong>$909.71</strong>, Accessories AVG = <strong>$112.73</strong>.</p>
+</blockquote>
+<h3 id="view-6-rule-6-count-is-not-countd">View 6: "Rule 6 – COUNT is not COUNTD"</h3>
+<ol start="31">
+<li><strong>New Worksheet</strong>. Rename it <strong>Rule 6 – COUNT is not COUNTD</strong>.</li>
+<li>Drag <strong>Order Line ID</strong> to the <strong>Text</strong> property on the Marks card. Because it is a dimension, Tableau does not aggregate it; the view tries to list every ID. Press <strong>Ctrl+Z</strong>.</li>
+<li>Instead, right-click <strong>Order Line ID</strong> in the Data pane → <strong>Create → Calculated Field</strong>. Name it <code>Line Count</code> and enter:</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">COUNT([Order Line ID])</code></pre>
+<ol start="34">
+<li>Click <strong>OK</strong>. Create two more calculated fields the same way:</li>
+</ol>
+<pre class="highlight"><code class="language-tableau">// Order Count
+COUNTD([Order ID])</code></pre>
+<pre class="highlight"><code class="language-tableau">// Customer Count
+COUNTD([Customer ID])</code></pre>
+<ol start="35">
+<li>Drag <strong>Line Count</strong> to <strong>Text</strong>. Then drag <strong>Order Count</strong> onto the number in the view; Tableau converts the view to Measure Names / Measure Values. Drag <strong>Customer Count</strong> onto the view as well.</li>
+<li>Drag <strong>Measure Names</strong> from the Rows shelf to the <strong>Columns</strong> shelf if it is not already there, so the three numbers sit side by side.</li>
+</ol>
+<blockquote class="callout c128161"><p>💡 You could instead drag <code>Order ID</code> to Text and change the aggregation via the pill (<strong>Measure → Count (Distinct)</strong>). Tableau does this because you dropped a dimension onto a measure property. Both routes are valid; calculated fields are reusable.</p>
+<p>✅ <strong>Checkpoint B6:</strong> Line Count = <strong>169,502</strong>; Order Count = <strong>108,695</strong>; Customer Count = <strong>22,726</strong> (Grand totals table). 22,726 of the 24,000 customers in <code>customers.csv</code> have bought at least once.</p>
+</blockquote>
+<h3 id="view-7-rule-7-aggregate-measures-hides-the-rows">View 7: "Rule 7 – Aggregate Measures hides the rows"</h3>
+<ol start="37">
+<li><strong>New Worksheet</strong>. Rename it <strong>Rule 7 – Aggregate Measures hides the rows</strong>.</li>
+<li>Drag <strong>Store Name</strong> to the <strong>Filters</strong> shelf. In the dialog, tick only <strong>Meridian Bozeman</strong> and click <strong>OK</strong>.</li>
+<li>Drag <strong>Order Date</strong> to the <strong>Filters</strong> shelf. Choose <strong>Months</strong> (not Month/Year), then tick only <strong>February 2025</strong>. If you see a list of months without years, choose <strong>Month / Year</strong> instead and tick <strong>February 2025</strong>. Click <strong>OK</strong>.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Columns</strong> and <strong>Category</strong> to <strong>Rows</strong>. You see a few bars. Status bar: <strong>5 marks</strong> (Bozeman sold Climbing, Apparel, Footwear, Hiking and Accessories that month).</li>
+<li>On the menu bar, open <strong>Analysis</strong> and untick <strong>Aggregate Measures</strong>. The pill now reads <code>Line Total</code> with no SUM. Status bar: <strong>8 marks</strong>, one per order line. Apparel shows two overlapping bars ($59.99 and $492.98) and Footwear two ($109.99 and $112.49).</li>
+<li>Change the mark type dropdown on the Marks card from <strong>Automatic</strong> to <strong>Circle</strong> so the overlapping lines are easier to see.</li>
+<li>Hover each circle and read the individual line values.</li>
+<li>Re-tick <strong>Analysis → Aggregate Measures</strong>. Back to 5 aggregated marks. Leave the view aggregated.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: five category rows with eight circles total, Climbing's single circle far to the right at about $915.</em></p>
+<p>✅ <strong>Checkpoint B7:</strong> The eight disaggregated marks sum to <strong>$2,067.87</strong>, with values $914.97, $59.99, $109.99, $112.49, $54.99, $299.97, $22.49, $492.98. Aggregated, Climbing = $914.97 and Apparel = $552.97. (Computed: rows in sales_all.csv where StoreID = S016 and OrderDate in February 2025.)</p>
+</blockquote>
+<h3 id="view-8-rule-8-attr-shows-for-mixed-values">View 8: "Rule 8 – ATTR shows * for mixed values"</h3>
+<ol start="45">
+<li><strong>New Worksheet</strong>. Rename it <strong>Rule 8 – ATTR shows * for mixed values</strong>.</li>
+<li>Drag <strong>Store Name</strong> to <strong>Rows</strong>. Forty headers appear.</li>
+<li>Drag <strong>Region</strong> to the <strong>Text</strong> property on the Marks card. Because Text is a Marks card property, Tableau wraps it: the pill reads <code>ATTR(Region)</code>. Every store shows its region: West, Mountain, Central, East, or Online for <code>meridianoutfitters.com</code>. No asterisks, because every store belongs to exactly one region.</li>
+<li>Drag <strong>Category</strong> from the Data pane onto the <code>ATTR(Region)</code> pill on the Marks card to replace it. The pill reads <code>ATTR(Category)</code> and every row shows <strong>*</strong>. Every store sells more than one category, so there is no single value.</li>
+<li>Now drag <strong>Category</strong> from the Marks card to the <strong>Rows</strong> shelf, to the right of Store Name. The asterisks vanish and the table grows: 40 stores × 7 categories = <strong>280 rows</strong>. A dimension pill changes the level of detail; ATTR does not.</li>
+<li>Press <strong>Ctrl+Z</strong> to return to the asterisk version, then drag <strong>Region</strong> back to <strong>Text</strong> as well, so the sheet shows both: <code>ATTR(Region)</code> resolved and <code>ATTR(Category)</code> as <strong>*</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint B8:</strong> 40 rows, Region column fully populated, Category column entirely asterisks. In step 49 the status bar reads <strong>280 marks</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="part-c-several-measures-dates-in-tables-and-the-scatter-views-910-20-min">Part C: Several measures, dates in tables, and the scatter (views 9–10, ≈20 min)</h2>
+<h3 id="view-9-rule-9-measure-names-and-measure-values">View 9: "Rule 9 – Measure Names and Measure Values"</h3>
+<ol start="51">
+<li><strong>New Worksheet</strong>. Rename it <strong>Rule 9 – Measure Names and Measure Values</strong>.</li>
+<li>Drag <strong>Order Date</strong> to <strong>Rows</strong>. It arrives as blue <code>YEAR(Order Date)</code>: five headers.</li>
+<li>Drag <strong>Line Total</strong> to the <strong>Text</strong> property. Five numbers appear.</li>
+<li>Drag <strong>Line Cost</strong> from the Data pane and drop it directly <strong>onto the numbers</strong> in the view (the cursor shows a small table icon). Tableau replaces the single measure with <strong>Measure Values</strong> on Text and adds <strong>Measure Names</strong> to Columns. A <strong>Measure Values</strong> card appears below the Marks card listing <code>SUM(Line Total)</code> and <code>SUM(Line Cost)</code>.</li>
+<li>Drag <strong>Quantity</strong> onto the Measure Values card, below the other two. Three columns now.</li>
+<li>In the Measure Values card, right-click <code>SUM(Line Total)</code> → <strong>Format...</strong> and set Numbers to <strong>Currency (Standard)</strong>. Do the same for Line Cost. Set Quantity to <strong>Number (Standard)</strong> with 0 decimals.</li>
+<li>Click the <strong>Swap Rows and Columns</strong> toolbar button (or <strong>Ctrl+W</strong>) to see the measures as rows and years as columns, then swap back.</li>
+<li>Open the <strong>Fit</strong> dropdown on the toolbar and choose <strong>Entire View</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C9:</strong> The table should read:</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Line Total</th>
+<th>Line Cost</th>
+<th>Quantity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>$8,207,620.96</td>
+<td>$4,438,423.07</td>
+<td>34,633</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>$9,366,952.25</td>
+<td>$5,064,807.41</td>
+<td>39,625</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>$10,465,846.94</td>
+<td>$5,650,220.33</td>
+<td>44,211</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>$11,815,659.61</td>
+<td>$6,370,355.47</td>
+<td>49,357</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>$10,757,140.20</td>
+<td>$5,796,635.62</td>
+<td>42,398</td>
+</tr>
+</tbody>
+</table>
+<p>(Revenue by year table in REFERENCE_NUMBERS.md; 2026 is January to October only.)</p>
+<h3 id="view-10-rule-10-detail-decides-how-many-marks">View 10: "Rule 10 – Detail decides how many marks"</h3>
+<ol start="59">
+<li><strong>New Worksheet</strong>. Rename it <strong>Rule 10 – Detail decides how many marks</strong>.</li>
+<li>Drag <strong>Quantity</strong> to <strong>Columns</strong> and <strong>Line Total</strong> to <strong>Rows</strong>. With two continuous measures and no dimension you get a single mark: one circle at (210,224, $50,613,219.96). Status bar: <strong>1 mark</strong>.</li>
+<li>Drag <strong>Product Name</strong> to <strong>Detail</strong> on the Marks card. The single circle explodes into <strong>343 marks</strong>, one per product. The mark type is Circle (Tableau picked it automatically for two measures).</li>
+<li>Hover the top-right-most circle: Expedition Paddle 330.</li>
+<li>Drag <strong>Category</strong> from the Data pane onto the <strong>Product Name</strong> pill on the Marks card to replace it. Now <strong>7 marks</strong>, one per category. Water Sports is far up the revenue axis; Apparel is furthest right on units.</li>
+<li>Drag <strong>Category</strong> from Detail to <strong>Color</strong> so the seven circles are distinguishable, then increase mark size with the <strong>Size</strong> slider.</li>
+<li>Open <strong>Show Me</strong> (top right). Notice which charts are lit for one dimension and two measures, and that the scatter plot is one of them. Hover a greyed-out chart to read its requirements. Close Show Me without clicking anything.</li>
+<li>Right-click the sheet tab → <strong>Duplicate as Crosstab</strong>. A text table appears with Category on Rows and the two measures. Rename it <strong>Rule 10 – crosstab</strong>. Compare the numbers to the Revenue by category table in REFERENCE_NUMBERS.md.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: seven colored circles, Water Sports high and left-of-centre, Apparel low and far right.</em></p>
+<p>✅ <strong>Checkpoint C10:</strong> In step 62, Expedition Paddle 330 = <strong>569 units, $803,626.14</strong>. In step 63, Water Sports = (<strong>27,084</strong>, <strong>$19,838,886.94</strong>) and Apparel = (<strong>34,451</strong>, <strong>$5,172,548.28</strong>). Status bar reads 343 marks then 7 marks.</p>
+</blockquote>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li><strong>File → Save As</strong>, choose <strong>Tableau Packaged Workbook (.twbx)</strong>, name it <code>Meridian-L1-M04.twbx</code>. On Tableau Public: <strong>File → Save to Tableau Public As...</strong>, name "Meridian L1 M04", then on the web page untick <em>Show Viz on Profile</em>.</li>
+<li>What you built: eleven sheets (ten rules plus one crosstab) that together demonstrate dimension vs measure, discrete vs continuous, aggregation, ATTR, Aggregate Measures, level of detail via Color and Detail, Measure Names/Values, date parts vs date values, swap, fit and crosstab.</li>
+<li>What's next: Module 05 opens this file and turns views 1, 3, 4 and 10 into finished charts for Marcus's Sales Overview.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li>On a duplicate of <strong>Rule 4</strong>, put <strong>Region</strong> on Rows to the left of Category and apply a <strong>nested</strong> sort (right-click Category → Sort... → Nested, by Line Total descending). In which regions does the inner order differ from the overall order, and which two categories swap? — <em>Answer:</em> The overall order is Water Sports, Camping, Climbing, Apparel, Hiking, Footwear, Accessories. Hiking and Footwear differ by only $857.62 overall ($4,873,910.96 vs $4,873,053.34), and with a nested sort they swap in <strong>West</strong> (Footwear $904,052 &gt; Hiking $866,881) and <strong>Mountain</strong> (Footwear $444,832 &gt; Hiking $437,544); East, Central and Online keep the overall order. Verify with a crosstab of Region × Category.</li>
+<li>On <strong>Rule 1</strong>, sort Category by <strong>SUM(Quantity)</strong> without adding Quantity to the view (right-click Category → Sort... → Field, Quantity, Sum, descending). Which category is now first and which last? — <em>Answer:</em> Apparel first (34,451 units), Water Sports last (27,084 units). Revenue and units rank almost in opposite order.</li>
+<li>On <strong>Rule 3</strong>, change the continuous pill to <strong>Exact Date</strong> and read the status bar. How many marks, and why? — <em>Answer:</em> 1,765 marks, one per distinct order date between 2022-01-01 and 2026-10-31 (every day in the range has at least one sale; 4 years × 365 + 1 leap day + 304 days of 2026 = 1,765). Exact Date does no truncation at all.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dragging Order Date to Columns gives five bars, not a line</td>
+<td>The pill is the discrete YEAR date part (blue)</td>
+<td>Right-click the pill and choose Month from the second (continuous, green) block, or Exact Date</td>
+</tr>
+<tr>
+<td>Line Total on a shelf shows no SUM( ) and the view is slow or full of overlapping marks</td>
+<td>Analysis → Aggregate Measures is unticked</td>
+<td>Tick <strong>Analysis → Aggregate Measures</strong></td>
+</tr>
+<tr>
+<td>Region on Color produces no segments; all bars stay solid</td>
+<td>You dropped Region on Tooltip or Filters instead of Color</td>
+<td>Check the Marks card; drag the pill to the Color property</td>
+</tr>
+<tr>
+<td>Count of Customer ID shows 169,502</td>
+<td>COUNT counts rows, not people</td>
+<td>Use COUNTD (right-click pill → Measure → Count (Distinct))</td>
+</tr>
+<tr>
+<td>ATTR(Region) shows * for some stores</td>
+<td>A store maps to two regions, usually because the relationship uses the wrong key</td>
+<td>On the Data Source page confirm Sales–Stores relates on Store ID = Store ID only</td>
+</tr>
+<tr>
+<td>Measure Values table shows one column per year instead of one per measure</td>
+<td>Measure Names landed on Rows</td>
+<td>Drag Measure Names from Rows to Columns, or Swap Rows and Columns</td>
+</tr>
+<tr>
+<td>Field names look like <code>LineTotal</code> with no space</td>
+<td>The data source did not get the Module 02 renames</td>
+<td>Rename the fields (right-click → Rename) using the Module 2 table; the lab steps are otherwise identical</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>All formulas used in this lab, in order:</p>
+<pre class="highlight"><code class="language-tableau">// Line Count
+COUNT([Order Line ID])
+
+// Order Count
+COUNTD([Order ID])
+
+// Customer Count
+COUNTD([Customer ID])</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Water Sports $19,838,886.94; Accessories $2,805,470.07</td>
+<td>REFERENCE_NUMBERS, revenue by category</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Water Sports 2025 $4,634,831.55; 2026 $4,601,405.60</td>
+<td>REFERENCE_NUMBERS, year × category</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>July 2025 $1,590,105.83; all Julys $6,785,046.04</td>
+<td>REFERENCE_NUMBERS monthly table; SUM(LineTotal) where month = 7</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>Water Sports / Online $8,479,866.43</td>
+<td>SUM(LineTotal) where Category = Water Sports and Region = Online</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>AVG(Line Total) $298.60; Water Sports $909.71; Accessories $112.73</td>
+<td>Mean of LineTotal over 169,502 lines (and per category)</td>
+</tr>
+<tr>
+<td>B6</td>
+<td>169,502 / 108,695 / 22,726</td>
+<td>REFERENCE_NUMBERS grand totals</td>
+</tr>
+<tr>
+<td>B7</td>
+<td>8 marks summing to $2,067.87</td>
+<td>Rows where StoreID = S016 and OrderDate in Feb 2025</td>
+</tr>
+<tr>
+<td>B8</td>
+<td>40 rows; Region resolved, Category = *; 280 marks with Category on Rows</td>
+<td>40 stores × 7 categories</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>Yearly table above</td>
+<td>REFERENCE_NUMBERS revenue by year (Line Cost = Cost column, Quantity = Units)</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>343 marks then 7; Expedition Paddle 330 = 569 units, $803,626.14</td>
+<td>Products table has 343 rows, all sold; top product from REFERENCE_NUMBERS</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-03-data-prep-in-desktop/index.html">← L1 · 03 Data preparation in Desktop</a><a class="pn next" href="../module-05-core-charts/index.html">L1 · 05 Core chart types →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

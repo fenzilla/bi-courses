@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Connecting to data · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level" open><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li class="current"><a href="index.html">02 · Connecting to data</a></li><li><a href="../module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level"><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../../level-2/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-2/module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../../level-2/module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../../level-2/module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../../level-2/module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li><a href="../../level-2/module-05-advanced-table-calcs/index.html">05 · Advanced table calculations</a></li><li><a href="../../level-2/module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../../level-2/module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../../level-2/module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../../level-2/module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../../level-2/module-10-performance/index.html">10 · Performance</a></li><li><a href="../../level-2/module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../../level-2/module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 1</a> / <a href="index.html">Module 02</a> / Lab</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html" class="on">Lab</a><a href="quiz.html">Quiz</a><a href="module-02-connecting-slides.pptx" download>Slides ⬇</a></nav><h1 id="lab-02-sams-hand-over-union-relate-extract">Lab 02: Sam's hand-over — union, relate, extract</h1>
+<p><strong>Course:</strong> Tableau · Level 1 · Module 02<br />
+<strong>Time:</strong> 75–90 minutes (Parts A–E; the rename table in Part D is the slow part; stretch goals extra)<br />
+<strong>Stakeholder request:</strong> Sam Kowalczyk, IT / Data Platform lead, asks: "I can only export sales one month at a time. Can you stitch the 58 monthly files together with the product, store, customer and date tables into one data source the whole team can reuse?"<br />
+<strong>You will build:</strong> a data source called <strong>Meridian Sales</strong>: a wildcard union of the 58 monthly sales files, related to Products, Stores, Customers and Dates, tidied, stored as an extract, and saved both inside a packaged workbook and as a reusable <code>.tdsx</code>.<br />
+<strong>Start from:</strong> <code>Meridian-L1-M01.twbx</code> (or see <em>Rejoining</em> below)<br />
+<strong>Save as:</strong> <code>Meridian-L1-M02.twbx</code> (and <code>Meridian Sales.tdsx</code>)</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Files needed, all in <code>shared-data/data/L1-core/</code>:<ul>
+<li><code>sales_monthly/sales_2022-01.csv</code> … <code>sales_2026-10.csv</code> (58 files, same 13 columns as <code>sales_all.csv</code>)</li>
+<li><code>products.csv</code> (343 rows), <code>stores.csv</code> (40), <code>customers.csv</code> (24,000), <code>dates.csv</code> (1,826)</li>
+<li><code>sales_all.csv</code> (used only to start the data source and as a reference total)</li>
+</ul>
+</li>
+<li>Concepts from the lecture this lab exercises, in order: Data Source page anatomy and live vs extract (slides "Anatomy of the Data Source page", "Logical layer vs physical layer", "Live connection vs extract"); wildcard unions and the generated Path / Table Name fields ("Manual union vs wildcard union", "Building the wildcard union", "Fields Tableau generates for a union"); relationships, noodles and performance options ("The Meridian Sales data source", "What a noodle actually does", "Joins vs relationships", "Performance Options on a relationship"); renaming, hiding, extracts and saving .tds/.tdsx ("Fix fields at the source, not on every sheet", "Four file types you will save"); joins in the physical layer ("The four join types", "Where joins bite: duplication"; stretch goal only).</li>
+<li>Field names: Module 1 used the raw CSV headers (<code>OrderDate</code>, <code>LineTotal</code>). Part D of this lab renames every field with spaces (<code>Order Date</code>, <code>Line Total</code>), and every later module uses the spaced names. Steps before Part D still show the raw names because that is what you see on screen until you rename them.</li>
+<li><strong>Tableau Public users:</strong> everything in Parts A–E works in Tableau Public. Two differences are marked with <strong>[Public]</strong> notes: Public always creates the extract itself when you save, and it saves to your Tableau Public profile instead of to a <code>.twbx</code> on disk.</li>
+</ul>
+<h3 id="rejoining-if-you-dont-have-the-previous-file">Rejoining if you don't have the previous file</h3>
+<p>Module 1 built a single sheet from <code>sales_all.csv</code>. If you do not have <code>Meridian-L1-M01.twbx</code>, open Tableau, choose <strong>To a File → Text file</strong>, pick <code>sales_all.csv</code>, click <strong>Sheet 1</strong>, drag <strong>LineTotal</strong> to Text (it should read <strong>50,613,219.96</strong>), and save as <code>Meridian-L1-M01.twbx</code>. That is all you need to start this lab.</p>
+<hr />
+<h2 id="part-a-a-new-data-source-and-the-wildcard-union-20-min">Part A: A new data source and the wildcard union (≈20 min)</h2>
+<ol>
+<li>Open <code>Meridian-L1-M01.twbx</code>. On any worksheet, choose <strong>Data → New Data Source</strong> (or click the cylinder-with-plus icon in the toolbar).</li>
+<li>Under <strong>To a File</strong>, click <strong>Text file</strong>. Browse to <code>shared-data/data/L1-core/sales_all.csv</code> and click <strong>Open</strong>. Tableau opens the Data Source page with <code>sales_all.csv</code> already on the canvas.</li>
+<li>Take thirty seconds to find each part of the page from the lecture: the data source name top-left (it reads <em>sales_all</em>, possibly with a number appended because the Module 1 data source has the same name), the <strong>Live / Extract</strong> radio buttons and <strong>Filters: Add</strong> on the right, the canvas in the middle, and the data grid below. Click the small grid icon on the left edge of the data grid to switch to the <strong>metadata grid</strong>, then click it again to switch back.</li>
+<li>In the left pane, notice the <strong>Use Data Interpreter</strong> checkbox under the connection. Leave it <strong>unticked</strong>; this file is clean. You will use it in Module 3.</li>
+<li>A wildcard union searches only the folder its connection points to, and the monthly files live in a subfolder. Add a second connection to that folder: in the left pane, click <strong>Add</strong> next to <strong>Connections</strong>, choose <strong>Text file</strong>, browse into <code>L1-core/sales_monthly/</code>, pick <code>sales_2022-01.csv</code> and click <strong>Open</strong>.</li>
+<li>On the canvas, right-click the <strong>sales_all.csv</strong> table and choose <strong>Remove</strong>. The canvas is now empty.</li>
+<li>In the left pane, make sure the <code>sales_2022-01</code> connection is selected (click its name) so its files are listed, then drag <strong>sales_2022-01.csv</strong> onto the empty canvas.</li>
+<li>Right-click the <code>sales_2022-01.csv</code> table on the canvas and choose <strong>Convert to Union…</strong>.</li>
+<li>
+<p>In the Union dialog, click the <strong>Wildcard (automatic)</strong> tab. In the <strong>Include</strong> box under <em>Files</em>, type:</p>
+<pre class="highlight"><code class="language-text">sales_*.csv</code></pre>
+</li>
+<li>
+<p>Leave <strong>Expand search to subfolders</strong> and <strong>Expand search to parent folder</strong> both <strong>unticked</strong> (the parent folder holds <code>sales_all.csv</code>, which also matches the pattern and would double every row). Click <strong>OK</strong>. The table on the canvas now shows a union icon and its name ends in <code>+</code>.</p>
+</li>
+<li>Right-click the union table and choose <strong>Rename</strong>. Name it <code>Sales</code>.</li>
+<li>Switch to the <strong>metadata grid</strong> and scroll to the bottom of the field list. Confirm that Tableau has added <strong>Path</strong> and <strong>Table Name</strong> (you may also see <strong>File Paths</strong>, depending on your version). Switch back to the data grid.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the Data Source page with two connections in the left pane (sales_all and sales_2022-01), a single table named Sales with the union icon on the logical canvas, and Path / Table Name visible at the end of the metadata grid.</em></p>
+</blockquote>
+<ol start="13">
+<li>Click the <strong>Sheet 1</strong> tab at the bottom, then <strong>Worksheet → New Worksheet</strong>. Rename the new sheet <code>Union check</code> (double-click its tab). Make sure the new data source (<em>sales_all</em> for now) is selected at the top of the Data pane.</li>
+<li>Drag <strong>Sales (Count)</strong> from the Data pane onto <strong>Text</strong> on the Marks card. It reads <strong>169,502</strong>.</li>
+<li>Drag <strong>Table Name</strong> onto <strong>Text</strong> as well. Right-click the green <em>Table Name</em> pill on the Marks card and choose <strong>Measure → Count (Distinct)</strong>. It reads <strong>58</strong>.</li>
+<li>Drag <strong>LineTotal</strong> onto <strong>Text</strong>. SUM(LineTotal) reads <strong>50,613,219.96</strong>.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint A:</strong> <code>Union check</code> shows <strong>169,502</strong> rows, <strong>58</strong> distinct Table Name values, and SUM(LineTotal) = <strong>$50,613,219.96</strong> — exactly what <code>sales_all.csv</code> gave you in Module 1. Doubled numbers mean the parent folder was included; smaller numbers mean the pattern missed files.</p>
+</blockquote>
+<h2 id="part-b-relationships-to-the-four-dimension-tables-20-min">Part B: Relationships to the four dimension tables (≈20 min)</h2>
+<ol start="17">
+<li>Return to the <strong>Data Source</strong> tab. In the left pane, click the <strong>sales_all</strong> connection so its files (<code>customers.csv</code>, <code>dates.csv</code>, <code>products.csv</code>, <code>sales_all.csv</code>, <code>stores.csv</code>) are listed.</li>
+<li>Drag <strong>products.csv</strong> onto the logical canvas, to the right of <strong>Sales</strong>, and release when a drop zone appears. A noodle connects the two tables and the relationship editor opens below the canvas. Tableau proposes <strong>ProductID = ProductID</strong> because the names match. Accept it.</li>
+<li>In the relationship editor, expand <strong>Performance Options</strong>. Under <em>Cardinality</em>, set the <strong>Sales</strong> side to <strong>Many</strong> and the <strong>products.csv</strong> side to <strong>One</strong>. Under <em>Referential Integrity</em>, leave both sides at <strong>Some records match</strong>.</li>
+<li>Right-click the <code>products.csv</code> table and <strong>Rename</strong> it <code>Products</code>.</li>
+<li>Drag <strong>stores.csv</strong> onto the canvas, dropping it on the <strong>Sales</strong> table (so the noodle connects to Sales, not to Products). Accept the proposed <strong>StoreID = StoreID</strong>. Set cardinality <strong>Many</strong> (Sales) to <strong>One</strong> (stores.csv), referential integrity <strong>Some records match</strong>. Rename the table <code>Stores</code>.</li>
+<li>Drag <strong>customers.csv</strong> onto <strong>Sales</strong>. Accept <strong>CustomerID = CustomerID</strong>. Set <strong>Many</strong> to <strong>One</strong>, <strong>Some records match</strong>. Rename it <code>Customers</code>.</li>
+<li>Drag <strong>dates.csv</strong> onto <strong>Sales</strong>. This time the relationship editor says no matching fields were found, because Sales calls the field <em>OrderDate</em> and the table calls it <em>Date</em>. In the left dropdown choose <strong>OrderDate</strong>; in the right dropdown choose <strong>Date</strong>. Set <strong>Many</strong> (Sales) to <strong>One</strong> (dates.csv), <strong>Some records match</strong>. Rename the table <code>Dates</code>.</li>
+</ol>
+<blockquote class="callout c128247"><p>📷 <em>Screenshot: the logical canvas with Sales in the centre and four noodles to Products, Stores, Customers and Dates; the relationship editor below shows OrderDate = Date with Performance Options expanded.</em></p>
+<p>✅ <strong>Checkpoint B:</strong> Four noodles, all starting at <strong>Sales</strong>. Click each noodle in turn and confirm the pairs: ProductID = ProductID, StoreID = StoreID, CustomerID = CustomerID, OrderDate = Date. If a noodle connects Products to Stores (or any two dimensions), drag the dimension table off the canvas and drop it onto Sales again.</p>
+</blockquote>
+<h2 id="part-c-describe-check-row-counts-per-table-10-min">Part C: Describe check — row counts per table (≈10 min)</h2>
+<ol start="24">
+<li>Create a new worksheet and rename it <code>Table counts</code>.</li>
+<li>In the Data pane, <strong>double-click</strong> each of these fields in turn: <strong>Products (Count)</strong>, <strong>Stores (Count)</strong>, <strong>Customers (Count)</strong>, <strong>Dates (Count)</strong>, <strong>Sales (Count)</strong>. Tableau builds a text table with <em>Measure Names</em> on Rows and <em>Measure Values</em> on Text automatically.</li>
+<li>Read the five numbers.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint C:</strong> Products <strong>343</strong>, Stores <strong>40</strong>, Customers <strong>24,000</strong>, Dates <strong>1,826</strong>, Sales <strong>169,502</strong>. Because these are relationships, each table reports its <em>own</em> row count; nothing has been multiplied or dropped.</p>
+</blockquote>
+<h2 id="part-d-tidy-rename-extract-save-25-min">Part D: Tidy, rename, extract, save (≈25 min)</h2>
+<ol start="27">
+<li>Return to the <strong>Data Source</strong> tab. In the data grid, hover over the <strong>Path</strong> column header, click the dropdown arrow and choose <strong>Hide</strong>. Do the same for <strong>Table Name</strong> (and <strong>File Paths</strong> if it is present). Hidden fields leave the Data pane and are excluded from the extract.</li>
+<li>
+<p>Rename every field so it reads as English. On the Data Source page click a column header in the data grid (or switch to the <strong>metadata grid</strong>, which is faster for many fields), choose <strong>Rename</strong>, and type the new name. Work through the five tables; the table below is the complete list. Fields not listed (Quantity, Discount, SKU, Category, Subcategory, Brand, Color, Size, Status, Channel, Format, City, State, Region, Country, Latitude, Longitude, Email, Gender, Segment, Date, Year, Quarter) keep their names. Every later module refers to these spaced names, so spell them exactly.</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Rename</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td><code>OrderID</code> → <strong>Order ID</strong> · <code>OrderLineID</code> → <strong>Order Line ID</strong> · <code>OrderDate</code> → <strong>Order Date</strong> · <code>ShipDate</code> → <strong>Ship Date</strong> · <code>CustomerID</code> → <strong>Customer ID</strong> · <code>ProductID</code> → <strong>Product ID</strong> · <code>StoreID</code> → <strong>Store ID</strong> · <code>UnitPrice</code> → <strong>Unit Price</strong> · <code>LineTotal</code> → <strong>Line Total</strong> · <code>LineCost</code> → <strong>Line Cost</strong> · <code>PromoCode</code> → <strong>Promo Code</strong></td>
+</tr>
+<tr>
+<td>Products</td>
+<td><code>ProductID</code> → <strong>Product ID</strong> · <code>ProductName</code> → <strong>Product Name</strong> · <code>UnitCost</code> → <strong>Unit Cost</strong> · <code>ListPrice</code> → <strong>List Price</strong> · <code>Weight_g</code> → <strong>Weight (g)</strong> · <code>LaunchDate</code> → <strong>Launch Date</strong></td>
+</tr>
+<tr>
+<td>Stores</td>
+<td><code>StoreID</code> → <strong>Store ID</strong> · <code>StoreName</code> → <strong>Store Name</strong> · <code>OpenDate</code> → <strong>Open Date</strong> · <code>SquareFeet</code> → <strong>Square Feet</strong></td>
+</tr>
+<tr>
+<td>Customers</td>
+<td><code>CustomerID</code> → <strong>Customer ID</strong> · <code>FirstName</code> → <strong>First Name</strong> · <code>LastName</code> → <strong>Last Name</strong> · <code>BirthDate</code> → <strong>Birth Date</strong> · <code>JoinDate</code> → <strong>Join Date</strong> · <code>LoyaltyTier</code> → <strong>Loyalty Tier</strong> · <code>MarketingOptIn</code> → <strong>Marketing Opt-In</strong></td>
+</tr>
+<tr>
+<td>Dates</td>
+<td><code>DateKey</code> → <strong>Date Key</strong> · <code>YearQuarter</code> → <strong>Year Quarter</strong> · <code>MonthNumber</code> → <strong>Month Number</strong> · <code>MonthName</code> → <strong>Month Name</strong> · <code>MonthShort</code> → <strong>Month Short</strong> · <code>YearMonth</code> → <strong>Year Month</strong> · <code>DayOfWeek</code> → <strong>Day Of Week</strong> · <code>DayName</code> → <strong>Day Name</strong> · <code>IsWeekend</code> → <strong>Is Weekend</strong> · <code>FiscalYear</code> → <strong>Fiscal Year</strong> · <code>FiscalQuarter</code> → <strong>Fiscal Quarter</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Then fix the one role Tableau guesses wrong. <strong>Product ID</strong> is a whole number, so on a worksheet it sits under Measures. Go to any sheet, right-click <strong>Product ID</strong> in the Sales table → <strong>Convert to Dimension</strong>, and do the same for <strong>Product ID</strong> in the Products table. An ID is something you group by, never something you add up. Renaming a field here changes its display name everywhere in the workbook; the metadata grid still shows the <em>Remote Field Name</em> so you can trace it back to the CSV header.</p>
+</li>
+<li>
+<p>Click the data source name top-left (<em>sales_all</em>) and rename it:</p>
+<pre class="highlight"><code class="language-text">Meridian Sales</code></pre>
+</li>
+<li>
+<p>Top-right, click <strong>Extract</strong>. Nothing happens yet; Tableau creates the extract when you leave the page.</p>
+</li>
+<li>Click the <strong>Table counts</strong> sheet tab. The <strong>Save Extract As</strong> dialog appears. Save <code>Meridian Sales.hyper</code> in the same folder as your workbook. Wait for the extract to finish (a few seconds).<br />
+<strong>[Public]</strong> Tableau Public skips this dialog; the extract is created automatically when you save, and you cannot choose where it lives.</li>
+<li>Remove the Module 1 scaffolding so <strong>Meridian Sales</strong> is the only data source in the workbook: right-click each of the Module 1 sheet tabs (<strong>Total Revenue</strong>, <strong>Revenue by Year</strong>, <strong>Discrete vs Continuous</strong>) → <strong>Delete Sheet</strong>, then in the Data pane right-click the Module 1 data source (<em>sales_all</em>, the one without the extract icon) → <strong>Close</strong>. Tableau refuses to close a data source a sheet still uses, which is why the sheets go first. The capstone rubric deducts a point for a leftover data source, and Module 11 reuses the sheet name <em>Revenue by Year</em>.</li>
+<li><strong>File → Save As</strong>, choose *<em>Tableau Packaged Workbook (<em>.twbx)</em></em> and save as <code>Meridian-L1-M02.twbx</code>.<br />
+<strong>[Public]</strong> <strong>File → Save to Tableau Public As…</strong>, name it <code>Meridian L1 M02</code>, then on your profile set it to hidden.</li>
+<li>In the Data pane, right-click the <strong>Meridian Sales</strong> data source name and choose <strong>Add to Saved Data Sources…</strong>. Keep the type *<em>Tableau Packaged Data Source (<em>.tdsx)</em></em> and save as <code>Meridian Sales.tdsx</code>. It now appears under <strong>Saved Data Sources</strong> on the Start page.<br />
+<strong>[Public]</strong> This menu item is not available in Tableau Public; skip this step.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint D:</strong> The Data pane shows exactly one data source, <strong>Meridian Sales</strong>, with a small extract icon (two cylinders) next to it; Path and Table Name are no longer listed; fields read <strong>Order Date</strong>, <strong>Line Total</strong>, <strong>Store Name</strong> (no raw <code>OrderDate</code>-style names remain); <strong>Product ID</strong> is a dimension; <code>Meridian-L1-M02.twbx</code> and <code>Meridian Sales.tdsx</code> exist on disk.</p>
+</blockquote>
+<h2 id="part-e-verify-revenue-by-region-and-category-10-min">Part E: Verify revenue by Region and Category (≈10 min)</h2>
+<ol start="35">
+<li>Create a new worksheet, rename it <code>Revenue check</code>.</li>
+<li>Drag <strong>Line Total</strong> to <strong>Text</strong>. SUM(Line Total) = <strong>50,613,219.96</strong>.</li>
+<li>From the <strong>Stores</strong> table, drag <strong>Region</strong> to <strong>Rows</strong>. Five rows appear.</li>
+<li>Choose <strong>Analysis → Totals → Show Column Grand Totals</strong>. The grand total still reads 50,613,219.96.</li>
+<li>Drag <strong>Region</strong> off the Rows shelf. From the <strong>Products</strong> table, drag <strong>Category</strong> to <strong>Rows</strong>. Seven rows appear.</li>
+</ol>
+<blockquote class="callout c9989"><p>✅ <strong>Checkpoint E:</strong> Revenue by Region: Online <strong>$21,886,208.83</strong>, West <strong>$9,223,765.26</strong>, East <strong>$8,720,854.58</strong>, Central <strong>$6,130,369.16</strong>, Mountain <strong>$4,652,022.13</strong>. Revenue by Category: Water Sports <strong>$19,838,886.94</strong> (top), Accessories $2,805,470.07 (bottom). Grand total <strong>$50,613,219.96</strong> in both views. If the total is larger than this with Category on Rows, a dimension was joined instead of related; see Troubleshooting.</p>
+</blockquote>
+<ol start="40">
+<li><strong>File → Save</strong> (Ctrl+S / Cmd+S).</li>
+</ol>
+<h2 id="wrap-up">Wrap-up</h2>
+<ul>
+<li>Saved: <code>Meridian-L1-M02.twbx</code> and <code>Meridian Sales.tdsx</code>.</li>
+<li>What you built: a data source <strong>Meridian Sales</strong> whose single logical table Sales is a wildcard union of 58 monthly files, related many-to-one to Products, Stores, Customers and Dates, with technical fields hidden, every field renamed with spaces (<code>Order Date</code>, <code>Line Total</code>, <code>Store Name</code>), stored as a <code>.hyper</code> extract.</li>
+<li>What's next: Module 3 opens <code>Meridian-L1-M02.twbx</code>, adds Tomás's messy product export with the Data Interpreter, and fixes data types, splits and hierarchies on this data source. Meridian Sales, with the spaced field names from Part D, is the data source every remaining Level 1 module uses.</li>
+</ul>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>The join alternative, and undo.</strong> Switch the data source to <strong>Live</strong> first (otherwise every structural change forces a re-extract). On the Data Source page, <strong>double-click</strong> the <strong>Sales</strong> table to open its physical layer. From the <em>sales_all</em> connection, drag <strong>products.csv</strong> into the physical layer next to the union. In the join dialog, keep <strong>Inner</strong> and set the clause to <strong>ProductID = ProductID</strong>. Go to <code>Table counts</code>: Sales (Count) is still <strong>169,502</strong>. Why no duplication? Because <code>products.csv</code> has exactly one row per ProductID (343 unique keys), each sales line matches exactly one product row. Now imagine joining the Level 2 <em>Returns</em> table (12,937 rows keyed by OrderLineID): a sales line with two return records would appear twice and SUM(LineTotal) would rise. Also note the join's inner type: Products with no sales would vanish from the merged table, whereas the relationship keeps them. <strong>Undo:</strong> back on the Data Source page, inside the physical layer, click the <code>products.csv</code> box's dropdown and choose <strong>Remove</strong>, close the physical layer, switch back to <strong>Extract</strong> and re-save. — <em>Answer:</em> 169,502 rows both ways for Products; duplication appears only when the right-hand table has several rows per key value.</li>
+<li><strong>How many days actually have sales?</strong> On a new sheet, drag <strong>Order Date</strong> to Text and change its aggregation to <strong>Count (Distinct)</strong> (right-click the pill → Measure → Count (Distinct)). — <em>Answer:</em> <strong>1,765</strong> of the 1,826 dates in the Dates table; the 61 missing days are 1 Nov – 31 Dec 2026, which Dates covers but sales do not. That is why we chose <em>Some records match</em> for the Dates relationship.</li>
+<li><strong>A temporary data source filter.</strong> On the Data Source page click <strong>Filters: Add → Add…</strong>, pick <strong>Order Date</strong>, choose <strong>Years</strong>, tick only <strong>2025</strong>, OK. <code>Revenue check</code> now totals <strong>$11,815,659.61</strong>. Then remove the filter (Filters: Edit → select the filter → Remove) so the full history is back. — <em>Answer:</em> $11,815,659.61 is the 2025 revenue from REFERENCE_NUMBERS; the filter applied to every sheet at once, which is the point of a data source filter.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales (Count) shows 339,004</td>
+<td>The wildcard union included <code>sales_all.csv</code> (parent-folder expansion ticked, or the connection points at <code>L1-core</code> instead of <code>sales_monthly</code>)</td>
+<td>Right-click the Sales table → Edit Union; untick the expansion boxes; confirm the search folder is <code>sales_monthly</code></td>
+</tr>
+<tr>
+<td>COUNTD(Table Name) is less than 58</td>
+<td>Typo in the pattern, or you built a manual union with a few files</td>
+<td>Edit Union → Wildcard tab → pattern exactly <code>sales_*.csv</code></td>
+</tr>
+<tr>
+<td>Dragging dates.csv proposes no fields, and OK is greyed out</td>
+<td>Field names differ (OrderDate vs Date)</td>
+<td>Pick <strong>OrderDate</strong> on the left and <strong>Date</strong> on the right in the relationship editor</td>
+</tr>
+<tr>
+<td>A noodle connects Products to Stores</td>
+<td>You dropped a dimension onto another dimension</td>
+<td>Drag the table off the canvas, then drop it directly onto <strong>Sales</strong></td>
+</tr>
+<tr>
+<td>Revenue by Category totals more than $50,613,219.96</td>
+<td>A table was joined in the physical layer instead of related, or a relationship uses the wrong fields</td>
+<td>Open the Sales physical layer and remove any joined table; check each noodle's field pair</td>
+</tr>
+<tr>
+<td>"Products (Count)" is missing from the Data pane</td>
+<td>The table was not renamed, so the field is called <em>products.csv (Count)</em></td>
+<td>Rename the logical table on the Data Source page; the count field follows</td>
+</tr>
+<tr>
+<td>Tableau keeps re-extracting after each change</td>
+<td>You set Extract before finishing the structure</td>
+<td>Switch to Live while editing, then back to Extract when done</td>
+</tr>
+</tbody>
+</table>
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<p>This lab uses no calculated fields. Aggregations set via the pill menu:</p>
+<pre class="highlight"><code class="language-text">Union check:    COUNT([Sales])          -&gt; 169,502
+                COUNTD([Table Name])    -&gt; 58
+                SUM([LineTotal])        -&gt; 50,613,219.96   (before the Part D rename; SUM([Line Total]) afterwards)
+Stretch 2:      COUNTD([Order Date])    -&gt; 1,765
+Wildcard union pattern:   sales_*.csv
+Relationships:  Sales.ProductID  = Products.ProductID   (Many to One)
+                Sales.StoreID    = Stores.StoreID       (Many to One)
+                Sales.CustomerID = Customers.CustomerID (Many to One)
+                Sales.OrderDate  = Dates.Date           (Many to One)
+Referential integrity on all four: Some records match
+Renames (Part D): every CamelCase header becomes a spaced name, e.g. OrderDate -&gt; Order Date,
+                LineTotal -&gt; Line Total, StoreID -&gt; Store ID, ProductName -&gt; Product Name,
+                BirthDate -&gt; Birth Date (full table in step 28); Product ID converted to Dimension</code></pre>
+<p>Checkpoint values:</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>169,502 rows; 58 distinct Table Name; SUM(LineTotal) $50,613,219.96</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Four relationships from Sales: ProductID, StoreID, CustomerID, OrderDate = Date</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Products 343; Stores 40; Customers 24,000; Dates 1,826; Sales 169,502</td>
+</tr>
+<tr>
+<td>D</td>
+<td>One data source, Meridian Sales, extract icon shown; Path / Table Name hidden; fields renamed with spaces; Product ID a dimension; <code>.twbx</code> and <code>.tdsx</code> saved</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Region: Online $21,886,208.83; West $9,223,765.26; East $8,720,854.58; Central $6,130,369.16; Mountain $4,652,022.13. Category: Water Sports $19,838,886.94. Total $50,613,219.96</td>
+</tr>
+<tr>
+<td>Stretch 1</td>
+<td>169,502 rows after the inner join to Products</td>
+</tr>
+<tr>
+<td>Stretch 2</td>
+<td>1,765 distinct order dates</td>
+</tr>
+<tr>
+<td>Stretch 3</td>
+<td>2025 revenue $11,815,659.61</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-01-ecosystem/index.html">← L1 · 01 The Tableau ecosystem</a><a class="pn next" href="../module-03-data-prep-in-desktop/index.html">L1 · 03 Data preparation in Desktop →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>

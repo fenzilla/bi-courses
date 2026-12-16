@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Advanced table calculations · Meridian Analytics Academy</title>
+<meta name="description" content="Free Power BI and Tableau course with slides, hands-on labs and quizzes.">
+<link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class="tableau">
+<header class="top"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">◆</span> Meridian Analytics Academy</a>
+<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<nav class="topnav"><a href="../../../index.html">Start here</a><a href="../../../powerbi/index.html">Power BI</a><a href="../../index.html">Tableau</a><a href="../../../data/index.html">Data</a><a href="../../../downloads/index.html">Downloads</a><a href="../../../instructors/index.html">For instructors</a></nav></header>
+<div class="layout with-sidebar"><nav class="sidebar" aria-label="Course modules"><p class="sb-course"><a href="../../index.html">Tableau</a></p><details class="sb-level"><summary>Level 1: Foundations (Desktop Specialist)</summary><p class="sb-overview"><a href="../../level-1/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-1/module-01-ecosystem/index.html">01 · The Tableau ecosystem</a></li><li><a href="../../level-1/module-02-connecting/index.html">02 · Connecting to data</a></li><li><a href="../../level-1/module-03-data-prep-in-desktop/index.html">03 · Data preparation in Desktop</a></li><li><a href="../../level-1/module-04-grammar-of-tableau/index.html">04 · The grammar of Tableau</a></li><li><a href="../../level-1/module-05-core-charts/index.html">05 · Core chart types</a></li><li><a href="../../level-1/module-06-filters-sorting-parameters/index.html">06 · Filters, sorting and parameters</a></li><li><a href="../../level-1/module-07-calculated-fields/index.html">07 · Calculated fields I</a></li><li><a href="../../level-1/module-08-table-calculations/index.html">08 · Table calculations</a></li><li><a href="../../level-1/module-09-dashboards/index.html">09 · Dashboards</a></li><li><a href="../../level-1/module-10-formatting-best-practices/index.html">10 · Formatting and visual best practices</a></li><li><a href="../../level-1/module-11-stories-publishing/index.html">11 · Stories, publishing and sharing</a></li><li><a href="../../level-1/module-12-capstone/index.html">12 · Level 1 capstone — Meridian Sales Performance dashboard</a></li></ol></details><details class="sb-level" open><summary>Level 2: Analyst (Certified Data Analyst)</summary><p class="sb-overview"><a href="../index.html">Level overview and syllabus</a></p><ol><li><a href="../module-01-data-model-deep-dive/index.html">01 · The Tableau data model deep dive</a></li><li><a href="../module-02-tableau-prep/index.html">02 · Tableau Prep Builder</a></li><li><a href="../module-03-lod-expressions-1/index.html">03 · Level of Detail expressions I</a></li><li><a href="../module-04-lod-expressions-2/index.html">04 · Level of Detail expressions II</a></li><li class="current"><a href="index.html">05 · Advanced table calculations</a></li><li><a href="../module-06-advanced-charts/index.html">06 · Advanced chart types</a></li><li><a href="../module-07-sets-dynamic-interactivity/index.html">07 · Sets, groups and dynamic interactivity</a></li><li><a href="../module-08-maps-spatial/index.html">08 · Maps and spatial analysis</a></li><li><a href="../module-09-analytics-pane-statistics/index.html">09 · Analytics pane and statistics</a></li><li><a href="../module-10-performance/index.html">10 · Performance</a></li><li><a href="../module-11-cloud-admin-for-analysts/index.html">11 · Tableau Cloud/Server for analysts</a></li><li><a href="../module-12-capstone/index.html">12 · Level 2 capstone — Meridian Executive Analytics</a></li></ol></details><details class="sb-level"><summary>Level 3: Advanced and Enterprise</summary><p class="sb-overview"><a href="../../level-3/index.html">Level overview and syllabus</a></p><ol><li><a href="../../level-3/module-01-enterprise-data-architecture/index.html">01 · Enterprise data architecture</a></li><li><a href="../../level-3/module-02-advanced-prep/index.html">02 · Advanced Prep and automation</a></li><li><a href="../../level-3/module-03-dashboard-design-systems/index.html">03 · Advanced dashboard design and design systems</a></li><li><a href="../../level-3/module-04-advanced-calculations/index.html">04 · Advanced calculations and data scaffolding</a></li><li><a href="../../level-3/module-05-extensions-embedding-apis/index.html">05 · Extensions, embedding and APIs</a></li><li><a href="../../level-3/module-06-pulse-ai/index.html">06 · Tableau Pulse and AI</a></li><li><a href="../../level-3/module-07-governance-administration/index.html">07 · Governance and administration</a></li><li><a href="../../level-3/module-08-statistics-advanced-analytics/index.html">08 · Statistics and advanced analytics with TabPy</a></li><li><a href="../../level-3/module-09-tableau-vs-power-bi/index.html">09 · Tableau and Power BI, an honest comparison</a></li><li><a href="../../level-3/module-10-capstone/index.html">10 · Level 3 capstone — Meridian Enterprise Analytics</a></li></ol></details></nav><main><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Start here</a> / <a href="../../index.html">Tableau</a> / <a href="../index.html">Level 2</a> / <a href="index.html">Module 05</a> / Quiz</nav><article class="content"><nav class="tabs"><a href="index.html">Overview</a><a href="lab.html">Lab</a><a href="quiz.html" class="on">Quiz</a><a href="module-05-advanced-table-calcs-slides.pptx" download>Slides ⬇</a></nav><h1 id="module-05-knowledge-check-advanced-table-calculations">Module 05 knowledge check: Advanced table calculations</h1>
+<p>Answer all questions, then check the key at the bottom. Questions marked <strong>[TDA]</strong> are written in the style of the Tableau Certified Data Analyst exam (domain: Explore and analyze data; Create content).</p>
+<ol>
+<li>
+<p>A formula contains <code>RUNNING_SUM(SUM([Line Total]) / TOTAL(SUM([Line Total])))</code>. How many Compute Using settings does this pill have?</p>
+<ul>
+<li>A. One; Compute Using applies to the whole formula</li>
+<li>B. Two; the Nested Calculations drop-down lists RUNNING_SUM and the inner TOTAL separately</li>
+<li>C. Three; one each for RUNNING_SUM, SUM and TOTAL</li>
+<li>D. None; nested calcs always use Table (across)</li>
+</ul>
+</li>
+<li>
+<p>True or false: <code>WINDOW_SUM(SUM([Line Total]), -11, 0)</code> on the first mark of a partition returns null because the window is incomplete.</p>
+</li>
+<li>
+<p><strong>[TDA]</strong> You need revenue for the twelve months ending at each month on a continuous monthly axis. Which formula is correct?</p>
+<ul>
+<li>A. <code>WINDOW_SUM(SUM([Line Total]), -12, 0)</code></li>
+<li>B. <code>WINDOW_SUM(SUM([Line Total]), -11, 0)</code></li>
+<li>C. <code>RUNNING_SUM(SUM([Line Total]))</code></li>
+<li>D. <code>WINDOW_SUM(SUM([Line Total]), -12, -1)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>[TDA]</strong> Marcus wants year-over-year growth as a single line on a continuous MONTH(Order Date) axis. The Quick Table Calculation <em>Percent Difference</em> compares with the previous month. What is the minimal change?</p>
+<ul>
+<li>A. Switch Compute Using to Table (down)</li>
+<li>B. Change the LOOKUP offset from −1 to −12 in the generated formula</li>
+<li>C. Add YEAR(Order Date) to Color</li>
+<li>D. Replace LOOKUP with PREVIOUS_VALUE</li>
+</ul>
+</li>
+<li>
+<p>What does the argument of <code>PREVIOUS_VALUE(0)</code> mean?</p>
+<ul>
+<li>A. The offset: look 0 marks back</li>
+<li>B. The value returned on the first mark of each partition, where there is no previous value</li>
+<li>C. The field whose previous value is returned</li>
+<li>D. The partition index</li>
+</ul>
+</li>
+<li>
+<p>True or false: <code>RUNNING_SUM(SUM([x]))</code> and <code>WINDOW_SUM(SUM([x]), FIRST(), 0)</code> return identical results.</p>
+</li>
+<li>
+<p>Which expression is true only on the last mark of each partition?</p>
+<ul>
+<li>A. <code>INDEX() = SIZE()</code></li>
+<li>B. <code>LAST() = 0</code></li>
+<li>C. <code>FIRST() = 0</code></li>
+<li>D. Both A and B</li>
+</ul>
+</li>
+<li>
+<p><strong>[TDA]</strong> Four stores have revenue 500, 400, 400, 300. Which function returns 1, 2, 2, 3?</p>
+<ul>
+<li>A. RANK</li>
+<li>B. RANK_UNIQUE</li>
+<li>C. RANK_DENSE</li>
+<li>D. RANK_MODIFIED</li>
+</ul>
+</li>
+<li>
+<p>A view has Region and Store Name on Rows, Percent of Total on SUM(Line Total) computed by Store Name, and a filter <code>INDEX() &lt;= [Top N]</code> computed by Store Name. With Top N = 3, what is the denominator of each store's percent?</p>
+<ul>
+<li>A. The three visible stores in its region</li>
+<li>B. All stores in its region, because the table-calc filter hides marks after the percent is computed</li>
+<li>C. All 40 stores</li>
+<li>D. The three visible stores across all regions</li>
+</ul>
+</li>
+<li>
+<p><strong>[TDA]</strong> A <code>LOOKUP(SUM([Line Total]), -12)</code> comparison is correct for most stores but lands on the wrong month for one store after a month in which that store had no sales. What fixes it?</p>
+<ul>
+<li>A. Change the offset to −11</li>
+<li>B. Right-click the date pill and choose Show Missing Values so the empty month exists as a mark</li>
+<li>C. Add Store Name to Context</li>
+<li>D. Replace LOOKUP with a FIXED LOD</li>
+</ul>
+</li>
+<li>
+<p><strong>Scenario.</strong> Lena wants each customer's lifetime revenue placed into $500 bands and used as a filter on several sheets. A colleague proposes <code>RUNNING_SUM(SUM([Line Total]))</code> computed by Customer ID. Which approach should you take and why? (2–3 sentences)</p>
+</li>
+<li>
+<p><strong>Scenario.</strong> Tomás complains that the Product Pareto sheet takes several seconds to render and asks whether a table-calc filter on <code>INDEX()</code> would speed it up. What do you tell him? (2–3 sentences)</p>
+</li>
+</ol>
+<hr />
+<details class="answers"><summary>Answer key (click to reveal)</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>Every table function in a formula is addressed separately; here RUNNING_SUM and TOTAL each appear in Nested Calculations (SUM is an ordinary aggregate, not a table calc).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>False</td>
+<td>A window that reaches before the first mark simply gets shorter; the first mark returns its own value. That is why the lab hides the first eleven points with <code>INDEX() &gt; 11</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td>Offsets are inclusive and 0 is the current mark, so −11 to 0 is twelve marks. −12 to 0 is thirteen; −12 to −1 excludes the current month; RUNNING_SUM has no moving start.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B</td>
+<td>The quick calc already uses LOOKUP; on a monthly axis the same month last year is twelve marks back. Table (down) needs a Year dimension on Rows; Color would partition, not offset.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>B</td>
+<td>PREVIOUS_VALUE returns the calculation's own previous result; its argument is the seed used on the first mark.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>True</td>
+<td>RUNNING_ functions are WINDOW_ functions with the start pinned to FIRST() and the end at the current mark.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>D</td>
+<td>LAST() is 0 on the last mark, and INDEX() equals SIZE() there too. FIRST() = 0 is the first mark.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>C</td>
+<td>RANK_DENSE closes the gap after a tie. RANK gives 1, 2, 2, 4; RANK_MODIFIED 1, 3, 3, 4; RANK_UNIQUE 1, 2, 3, 4.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>B</td>
+<td>Table-calc filters run last in the order of operations and only hide marks; the percent of total was computed over all stores in the partition (e.g. Grand Rapids stays 13.43% of Central).</td>
+</tr>
+<tr>
+<td>10</td>
+<td>B</td>
+<td>LOOKUP counts marks, not months; a missing month shifts every later offset. Domain padding restores the empty month. −11 is simply wrong; context and FIXED do not create the missing mark.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>—</td>
+<td>Model answer: use an LOD, <code>{FIXED [Customer ID] : SUM([Line Total])}</code>, and bin it. A table calc exists only at mark level in one view, cannot be binned or used as a dimension filter, and changes when the view changes; a FIXED LOD is a row-level value computed in the query that every sheet can bin and filter.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>—</td>
+<td>Model answer: no. A table-calc filter runs after the full query returns and after every table calc is computed, so it hides marks without reducing the work. The sheet is slow because 343 marks with nested RUNNING_SUM/TOTAL are computed locally; to speed it up reduce marks (e.g. an ordinary Top filter on Product Name, or aggregate to Subcategory) or precompute with a FIXED LOD.</td>
+</tr>
+</tbody>
+</table></details><nav class="prevnext"><a class="pn prev" href="../module-04-lod-expressions-2/index.html">← L2 · 04 Level of Detail expressions II</a><a class="pn next" href="../module-06-advanced-charts/index.html">L2 · 06 Advanced chart types →</a></nav></article></main></div>
+<footer class="foot"><p>Meridian Outfitters is a fictional company and all data is synthetic. Course source: <a href="https://github.com/fenzilla/bi-courses">github.com/fenzilla/bi-courses</a></p></footer>
+</body></html>
