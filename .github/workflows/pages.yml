@@ -1,8 +1,9 @@
 name: Publish course website
 
-# Builds the learner website and the offline zip bundles from the course files,
-# then publishes them with GitHub Pages. Runs on every push to the default branch.
-# One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+# Builds the learner website and the offline zip bundles from the course files and
+# publishes them to the gh-pages branch, which GitHub Pages serves. Runs on every push
+# to the default branch. If the site does not appear, check Settings -> Pages:
+# Source "Deploy from a branch", branch "gh-pages", folder "/ (root)".
 
 on:
   push:
@@ -10,16 +11,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,22 +26,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install markdown pymdown-extensions
-      - id: pages
-        uses: actions/configure-pages@v5
       - name: Build site and download bundles
-        env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: python3 tools/site/build.py
-      - uses: actions/upload-pages-artifact@v3
+      - uses: peaceiris/actions-gh-pages@v4
         with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_site
+          publish_branch: gh-pages
+          force_orphan: true
+          user_name: "Meridian Academy"
+          user_email: "meridian-academy@users.noreply.github.com"
